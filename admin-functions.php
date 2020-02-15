@@ -1,0 +1,178 @@
+<?php
+
+namespace Smackcoders\ULTIMATECF;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die;
+}
+
+/**
+ * Class Admin
+ * @package Smackcoders\ULTIMATECF
+ */
+class Admin
+{
+	protected static $instance = null,$plugin;
+	public $plugisnScreenHookSuffix=null;
+	/**
+	 * Admin constructor.
+	 */
+	public function __construct()
+	{
+
+	}
+
+	/**
+	 * Admin Instances
+	 */
+	public static function getInstance() {
+		if ( null == self::$instance ) {
+			self::$instance = new self;
+			self::$plugin = Plugin::getInstance();
+			self::$instance->doHooks();
+		}
+		return self::$instance;
+	}
+
+	/**
+	 * Admin Hooks
+	 */
+	public function doHooks(){
+
+		add_action('admin_menu', array($this,'addpluginAdminmenu'));
+		add_action('init',	array(self::$instance, 'register_post_types'), 5);
+		add_action('current_screen',array(self::$instance, 'current_screen'));
+		add_action('admin_enqueue_scripts',array($this,'enqueueAdminScripts'));
+
+	}
+
+	/**
+	 * Register new post types
+	 */
+	public static function register_post_types() {
+
+		register_post_type('ultimate-field-group', array(
+			'labels'			=> array(
+				'name'					=> 'Field Groups',
+				'singular_name'			=> 'Field Group',
+				'add_new'				=> 'Add New',
+				'add_new_item'			=> 'Add New Field Group',
+				'edit_item'				=> 'Edit Field Group',
+				'new_item'				=> 'New Field Group' ,
+				'view_item'				=> 'View Field Group', 
+				'search_items'			=> 'Search Field Groups', 
+				'not_found'				=> 'No Field Groups found',
+				'not_found_in_trash'	=> 'No Field Groups found in Trash', 
+			),
+			'public'			=> false,
+			'show_ui'			=> true,
+			'_builtin'			=> false,
+			'capability_type'	=> 'post',
+			'capabilities'		=> array(
+				'edit_post'			=> 'administrator',
+				'delete_post'		=> 'administrator',
+				'edit_posts'		=> 'administrator',
+				'delete_posts'		=> 'administrator',
+			),
+			'hierarchical'		=> true,
+			'rewrite'			=> false,
+			'query_var'			=> false,
+			'supports' 			=> array('title'),
+			'show_in_menu'		=> false,
+		));
+
+
+
+		register_post_type('smack-field', array(
+			'labels'			=> array(
+				'name'					=>  'Fields', 
+				'singular_name'			=>  'Field', 
+				'add_new'				=>  'Add New' , 
+				'add_new_item'			=>  'Add New Field' , 
+				'edit_item'				=>  'Edit Field' , 
+				'new_item'				=>  'New Field' ,
+				'view_item'				=>  'View Field',
+				'search_items'			=>  'Search Fields', 
+				'not_found'				=>  'No Fields found',
+				'not_found_in_trash'	=>  'No Fields found in Trash',
+			),
+			'public'			=> false,
+			'show_ui'			=> false,
+			'_builtin'			=> false,
+			'capability_type'	=> 'post',
+			'capabilities'		=> array(
+				'edit_post'			=> 'administrator',
+				'delete_post'		=> 'administrator',
+				'edit_posts'		=> 'administrator',
+				'delete_posts'		=> 'administrator',
+			),
+			'hierarchical'		=> true,
+			'rewrite'			=> false,
+			'query_var'			=> false,
+			'supports' 			=> array('title'),
+			'show_in_menu'		=> false,
+		));
+
+	}
+
+	/**
+	 * Plugin Menus 
+	 */
+	public function addpluginAdminmenu(){
+		$this->pluginScreenHookSuffix=add_menu_page(
+			'Ultimate Custom Fields',
+			'Ultimate Custom Fields', 
+			'manage_options', 
+			'ultimate-custom-fields-admin-menu',
+			array($this,'display_plugin_admin_page'));
+		add_submenu_page('ultimate-custom-fields-admin-menu', 'Field Groups','Field Groups', "administrator", 'edit.php?post_type=ultimate-field-group' );
+		add_submenu_page('ultimate-custom-fields-admin-menu', 'Add New','Add New', "administrator", 'post-new.php?post_type=ultimate-field-group' );		
+	}
+
+
+	public function display_plugin_admin_page(){
+		?><div id='wp-ultimate-custom-fields'>custom fields</div><?php
+	}
+
+	public function current_screen() {
+		self::$instance->admin_head();
+		global $wp_post_statuses;
+		$wp_post_statuses['publish']->label_count = _n_noop( 'Active <span class="count">(%s)</span>', 'Active <span class="count">(%s)</span>', 'smack-custom-fields' );
+	}
+
+	/**
+	 * Added meta box in field groups
+	 */
+	public static function admin_head() {
+		add_meta_box('ultimate-field-group-fields',"Fields", array(self::$instance, 'fieldDisplay'), 'ultimate-field-group', 'normal', 'high');
+		add_meta_box('ultimate-field-group-locations', "Location", array(self::$instance, 'locationDisplay'), 'ultimate-field-group', 'normal', 'high');
+		add_meta_box('ultimate-field-group-options', "Settings", array(self::$instance, 'settingsDisplay'), 'ultimate-field-group', 'normal', 'high');
+	}
+
+	public function fieldDisplay() {
+
+	}
+
+	public function locationDisplay() {
+
+	}
+
+	public function settingsDisplay() {
+
+	}
+
+	/**
+	 * Admin Scripts
+	 */
+	public function enqueueAdminScripts(){
+		if(!isset($this->pluginScreenHookSuffix)){
+			return;
+		}
+		$screen=get_current_screen();
+		if($this->pluginScreenHookSuffix == $screen->id || $screen->id == 'ultimate-field-group' || $screen->id == 'edit-ultimate-field-group' ){
+			wp_register_script(self::$plugin->getPluginSlug() . 'jquery-ui-js', plugins_url('assets/js/deps/jquery-ui.min.js', __FILE__), array('jquery'));
+			wp_enqueue_script(self::$plugin->getPluginSlug() . 'jquery-ui-js');
+
+		}
+	}
+}

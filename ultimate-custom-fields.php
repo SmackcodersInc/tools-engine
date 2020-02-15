@@ -1,0 +1,55 @@
+<?php
+
+/**
+ * The plugin bootstrap file
+ * @link              https://smackcoders.com
+ * @since             1.0.0
+ * @package           ultimate-custom-fields
+ *
+ * @wordpress-plugin
+ * Plugin Name:       Ultimate Custom Fields 
+ * Plugin URI:        https://smackcoders.com
+ * Description:       Create custom fields
+ * Version:           1.0.0
+ * Author:            Smackcoders
+ * Author URI:        https://smackcoders.com
+ * License:           GPL-2.0+
+ * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
+ * Text Domain:       ultimate-custom-fields
+ * Domain Path:       /languages
+ */
+
+namespace Smackcoders\ULTIMATECF;
+// If this file is called directly, abort.
+if ( ! defined( 'ABSPATH' ) ) {
+	die;
+}
+
+define( 'ULTIMATE_CUSTOM_FIELD', '1.0.0' );
+
+include_once(ABSPATH.'wp-admin/includes/plugin.php');
+
+/**
+ * When plugin loads 
+ */
+add_action( 'plugins_loaded', 'Smackcoders\\ULTIMATECF\\pluginInit' );
+
+require_once(__DIR__.'/admin-functions.php');
+require_once(__DIR__.'/plugin.php');
+require_once(__DIR__.'/controller/groups/field-type-functions.php');
+require_once(__DIR__.'/controller/groups/locations.php');
+
+
+/**
+ * Plugin Init Function 
+ */
+function pluginInit() {
+	Plugin::getInstance();
+	Admin::getInstance();
+	FieldType::getInstance();
+	LocationRule::getInstance();
+}
+
+register_activation_hook( __FILE__, array('Smackcoders\\ULTIMATECF\\Plugin','activate' ));
+register_deactivation_hook( __FILE__, array('Smackcoders\\ULTIMATECF\\Plugin','deactivate' ));
+
