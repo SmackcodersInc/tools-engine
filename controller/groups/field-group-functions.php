@@ -1,0 +1,209 @@
+<?php
+
+namespace Smackcoders\ULTIMATECF;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die;
+}
+
+/**
+ * Class LocationRule
+ * @package Smackcoders\ULTIMATECF
+ */
+class FieldGroup
+{
+	protected static $instance = null,$plugin,$helperInst,$fieldInst;
+
+	/**
+	 * FieldGroup constructor.
+	 */
+	public function __construct()
+	{
+
+	}
+
+	/**
+	 * FieldGroup Instances
+	 */
+	public static function getInstance() {
+		if ( null == self::$instance ) {
+			self::$instance = new self;
+			self::$plugin = Plugin::getInstance();
+			self::$helperInst = UltimateHelper::getInstance();
+			self::$fieldInst =  UltimateFields::getInstance();
+			self::$instance->doHooks();
+		}
+		return self::$instance;
+	}
+
+	public static function doHooks(){
+		add_action('save_post', array(self::$instance, 'save_post'), 10, 2);
+	}
+
+	public static function save_post($post_id,$post){
+
+		if( defined('DOING_AUTOSAVE') && DOING_AUTOSAVE ) {
+			return $post_id;
+		}
+
+		if( $post->post_type !== 'ultimate-field-group' ) {
+			return $post_id;
+		}
+
+		if( wp_is_post_revision($post_id) ) {
+			return $post_id;
+		}				
+
+		if( !empty($_POST['ultimate_smack_fields']) ) {
+
+			foreach( $_POST['ultimate_smack_fields'] as $field ) {
+
+				$specific = false;
+				$save = self::$helperInst->formattedVar( $field, 'save' );							
+
+				if( $save == 'meta' ) {
+					$specific = array(
+						'menu_order',
+						'post_parent',
+					);
+				}
+
+				if( !$field['parent'] ) {
+					$field['parent'] = $post_id;
+				}
+
+				self::$fieldInst->updateField( $field, $specific );
+
+			}
+		}
+
+		if( $_POST['ultimate_smack_delete_fields'] ) {
+
+			$ids = explode('|', $_POST['ultimate_smack_delete_fields']);
+			$ids = array_map( 'intval', $ids );
+
+			foreach( $ids as $id ) {
+
+				if( !$id ) continue;
+				acf_delete_field( $id );
+
+			}			
+
+		}
+
+		$_POST['ultimate_field_group']['ID'] = $post_id;
+		$_POST['ultimate_field_group']['title'] = $_POST['post_title'];        
+		self::$instance->updateFieldGroup( $_POST['ultimate_field_group'] );
+		return $post_id;
+	}
+
+	public static function updateFieldGroup( $field_group ) {
+
+		$field_group = self::$instance->validateFieldGroup( $field_group );
+		$field_group = wp_unslash( $field_group );		
+		$field_group = self::$instance->parseType( $field_group );
+
+		if( $field_group['location'] ) {
+
+			$field_group['location'] = array_filter( $field_group['location'] );
+			$field_group['location'] = array_values( $field_group['location'] );
+
+		}
+
+		$_field_group = $field_group;
+		self::$instance->extractVars( $_field_group, array( 'ID', 'key', 'title', 'menu_order', 'fields', 'active', '_valid' ) );
+
+		$save = array(
+			'ID'			=> $field_group['ID'],
+			'post_status'	=> $field_group['active'] ? 'publish' : 'acf-disabled',
+			'post_type'		=> 'acf-field-group',
+			'post_title'	=> $field_group['title'],
+			'post_name'		=> $field_group['key'],
+			'post_excerpt'	=> sanitize_title( $field_group['title'] ),
+			'post_content'	=> maybe_serialize( $_field_group ),
+			'menu_order'	=> $field_group['menu_order'],
+			'comment_status' => 'closed',
+			'ping_status'	=> 'closed',
+		);
+
+		$save = wp_slash( $save );
+
+		if( $field_group['ID'] ) {
+			wp_update_post( $save );
+		} else	{
+			$field_group['ID'] = wp_insert_post( $save );
+		}
+
+		return $field_group;
+	}
+
+	public static function validateFieldGroup( $field_group = array() ) {
+
+		if( is_array($field_group) && !empty($field_group['_valid']) ) {
+			return $field_group;
+		}
+
+		$field_group = wp_parse_args($field_group, array(
+			'ID'					=> 0,
+			'key'					=> '',
+			'title'					=> '',
+			'fields'				=> array(),
+			'location'				=> array(),
+			'menu_order'			=> 0,
+			'position'				=> 'normal',
+			'style'					=> 'default',
+			'label_placement'		=> 'top',
+			'instruction_placement'	=> 'label',
+			'hide_on_screen'		=> array(),
+			'active'				=> true,
+			'description'			=> '',
+		));
+
+		$field_group['ID'] = (int) $field_group['ID'];
+		$field_group['menu_order'] = (int) $field_group['menu_order'];
+		$field_group['_valid'] = 1;		
+		return $field_group;
+	}
+
+	public static function extractVars( &$array, $keys ) {
+
+		$r = array();
+
+		foreach( $keys as $key ) {
+
+			$r[ $key ] = self::$instance->extractVar( $array, $key );
+
+		}
+
+		return $r;
+	}
+
+	public static function extractVar( &$array, $key, $default = null ) {
+
+		if( is_array($array) && array_key_exists($key, $array) ) {
+
+			$v = $array[ $key ];
+			unset( $array[ $key ] );	
+
+			return $v;
+
+		}
+
+		return $default;
+	}
+	public static function parseType( $v ) {
+
+		if( is_string($v) ) {
+
+			$v = trim( $v );
+
+			if( is_numeric($v) && strval(intval($v)) === $v ) {
+
+				$v = intval( $v );
+
+			}
+
+		}
+		return $v;
+	}
+}
