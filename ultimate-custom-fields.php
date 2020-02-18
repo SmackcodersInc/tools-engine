@@ -36,9 +36,19 @@ add_action( 'plugins_loaded', 'Smackcoders\\ULTIMATECF\\pluginInit' );
 
 require_once(__DIR__.'/admin-functions.php');
 require_once(__DIR__.'/plugin.php');
-require_once(__DIR__.'/controller/groups/field-type-functions.php');
-require_once(__DIR__.'/controller/groups/locations.php');
+require_once(__DIR__.'/plugin.php');
 
+$ctrlExtensions = glob(__DIR__ . '/controller/*.php');
+
+foreach ($ctrlExtensions as $ctrlExtensionVal) {
+	require_once $ctrlExtensionVal;
+}
+
+$ctrlGroupExtensions = glob(__DIR__ . '/controller/groups/*.php');
+
+foreach ($ctrlGroupExtensions as $ctrlGroupExtensionVal) {
+	require_once $ctrlGroupExtensionVal;
+}
 
 /**
  * Plugin Init Function 
@@ -48,6 +58,9 @@ function pluginInit() {
 	Admin::getInstance();
 	FieldType::getInstance();
 	LocationRule::getInstance();
+	FieldGroup::getInstance();
+	UltimateHelper::getInstance();
+	UltimateFields::getInstance();
 }
 
 register_activation_hook( __FILE__, array('Smackcoders\\ULTIMATECF\\Plugin','activate' ));

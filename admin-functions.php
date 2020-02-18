@@ -172,6 +172,8 @@ class Admin
 		if($this->pluginScreenHookSuffix == $screen->id || $screen->id == 'ultimate-field-group' || $screen->id == 'edit-ultimate-field-group' ){
 			wp_register_script(self::$plugin->getPluginSlug() . 'jquery-ui-js', plugins_url('assets/js/deps/jquery-ui.min.js', __FILE__), array('jquery'));
 			wp_enqueue_script(self::$plugin->getPluginSlug() . 'jquery-ui-js');
+			wp_enqueue_style($this->plugin->getPluginSlug().'boostrap-css', plugins_url( 'assets/css/bootstrap.min.css', dirname(__FILE__)));
+			wp_enqueue_script($this->plugin->getPluginSlug().'bootstrap',plugins_url( 'assets/js/deps/bootstrap.min.js', dirname(__FILE__)), array( 'jquery' ),'',true );
 
 		}
 	}
