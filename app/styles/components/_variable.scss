@@ -1,0 +1,69 @@
+$gray-100: #f7fafc;
+$gray-200: #edf2f7;
+$gray-300: #e2e8f0;
+$gray-400: #cbd5e0;
+$gray-500: #a0aec0;
+$gray-600: #718096;
+$gray-700: #4a5568;
+$gray-800: #2d3748;
+$gray-900: #1a202c;
+
+$primary-100: #e6f6f5;
+$primary-200: #bfe9e6;
+$primary-300: #99dbd6;
+$primary-400: #4dc1b8;
+$primary-500: #00a699;
+$primary-600: #00958a;
+$primary-700: #00645c;
+$primary-800: #004b45;
+$primary-900: #00322e;
+
+$primary-color: $primary-500;
+
+
+$color-info: #0073aa;
+//$bg-color:#F1F1F1;
+$bg-color: $gray-100;
+
+$primary-color: #1caf9a;
+
+//$secondary-color:#ececec;
+$secondary-color: $gray-200;
+
+$hover-color: rgba($primary-color, 0.5);
+$border-rad: 6px;
+
+$grid-background: #fff;
+$badgecrm-background: #FED7E2;
+$badgecrm-color: #B83280;
+$badgehrm-background: #C3DAFE;
+$badgehrm-color: #4C51BF;
+$badgeforms-background: #B2F5EA;
+$badgeforms-color: #2C7A7B;
+$btnactive-color: #2F80ED;
+$btnactive-background: #E3EEFD;
+
+@import url('https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900');
+@import url('https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900&display=swap');
+// @import url('https://fonts.googleapis.com/css?family=Rubik:400,500,700&display=swap');
+$primary-font: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+$header-font: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+
+//$brand-success:         #5cb85c !default;
+$brand-success: #179c17;
+
+//$brand-info:            #5bc0de !default;
+$brand-info: #0073aa;
+
+$brand-warning: #f0ad4e !default;
+
+//$brand-danger: #e6413c;
+$brand-danger: #e04b4a;
+
+$list-color: #6c757d;
+$font-color: #000;
+$searchlist-color: #7a7a7a;
+$border-color: #e8e8e8;
+$sticky-border: #DDEFEF;

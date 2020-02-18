@@ -150,14 +150,15 @@ class Admin
 	}
 
 	public function fieldDisplay() {
-
+		?><div id="wp-ultimate-field-display"></div><?php
 	}
 
 	public function locationDisplay() {
-
+		?><div id="wp-ultimate-location-display"></div><?php
 	}
 
 	public function settingsDisplay() {
+		?><div id="wp-ultimate-setting-display"></div><?php
 
 	}
 
@@ -172,6 +173,8 @@ class Admin
 		if($this->pluginScreenHookSuffix == $screen->id || $screen->id == 'ultimate-field-group' || $screen->id == 'edit-ultimate-field-group' ){
 			wp_register_script(self::$plugin->getPluginSlug() . 'jquery-ui-js', plugins_url('assets/js/deps/jquery-ui.min.js', __FILE__), array('jquery'));
 			wp_enqueue_script(self::$plugin->getPluginSlug() . 'jquery-ui-js');
+			wp_register_script(self::$plugin->getPluginSlug() . 'smack_react_script', plugins_url('assets/js/admin.js', __FILE__), array('jquery'));
+                        wp_enqueue_script(self::$plugin->getPluginSlug() . 'smack_react_script');
 
 		}
 	}

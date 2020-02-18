@@ -1,0 +1,52 @@
+{
+    "name": "wp-ultimate-custom-fields",
+    "version": "1.0.0",
+    "description": "",
+    "main": "app.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "build": "webpack --progress --colors --watch --mode=development",
+        "prod": "webpack --progress --colors -p --config webpack.config.js"
+    },
+    "author": "S Jebakumar Gomer Rajadurai",
+    "license": "Smackcoders",
+    "devDependencies": {
+        "@babel/core": "^7.8.4",
+        "@babel/plugin-proposal-class-properties": "^7.5.5",
+        "@babel/plugin-transform-runtime": "^7.5.5",
+        "@babel/preset-env": "^7.8.4",
+        "@babel/preset-react": "^7.0.0",
+        "autoprefixer": "^9.6.1",
+        "babel-loader": "^8.0.6",
+        "css-loader": "^3.1.0",
+        "mini-css-extract-plugin": "^0.8.0",
+        "node-sass": "^4.12.0",
+        "postcss-loader": "^3.0.0",
+        "sass-loader": "^7.1.0",
+        "style-loader": "^0.23.1",
+        "url-loader": "^2.1.0",
+        "webpack": "^4.36.1",
+        "webpack-cli": "^3.3.6"
+    },
+    "dependencies": {
+        "@babel/runtime": "^7.5.5",
+        "array-move": "^2.1.0",
+        "axios": "^0.19.0",
+        "babel-polyfill": "^6.26.0",
+        "react": "^16.8.6",
+        "react-confirm-alert": "^2.4.1",
+        "react-datepicker": "^2.9.6",
+        "react-dom": "^16.8.6",
+        "react-paginate": "^6.3.0",
+        "react-select": "^3.0.4",
+        "react-sortable-hoc": "^1.10.1",
+        "react-toastify": "^5.3.2",
+        "react-tooltip": "^3.11.1",
+        "styled-components": "^4.3.2"
+    },
+    "browserslist": [
+        "> 1%",
+        "last 2 versions",
+        "not ie <= 8"
+    ]
+}

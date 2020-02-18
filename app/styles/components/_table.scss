@@ -1,0 +1,102 @@
+.table {
+  thead tr {
+    background: $gray-100;
+  }
+  th {
+    border-bottom: 2px solid $secondary-color;
+    border-top: 1px solid $secondary-color;
+    font-family: $header-font;
+    padding: 6px 9px;
+    color: $gray-600;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 0.9375rem;
+
+    // &:last-child {
+    //     text-align: center;
+    // }
+  }
+
+  td {
+    border-top: 1px solid $secondary-color;
+    font-family: $primary-font;
+    padding: 5px 9px;
+
+    a {
+      color: $gray-600;
+      padding: 5px;
+      cursor: pointer !important;
+
+      i {
+        font-size: 1.25rem;
+      }
+
+      @media (max-width: 768px) {
+        padding: 0px;
+      }
+
+      &:hover {
+        color: $gray-800;
+      }
+    }
+
+    // &:last-child {
+    //     text-align: center;
+    // }
+  }
+
+  .no-data {
+    text-align: center;
+    //font-weight: bold;
+    padding: 20px 0;
+    color: $brand-danger;
+  }
+
+  &.table-mapping {
+    th {
+      border-top: 0;
+      border-bottom: 2px solid $gray-300;
+      font-family: $header-font;
+      padding: 9px;
+      color: $gray-600;
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: 15px;
+      background: transparent;
+    }
+    label {
+      display: block;
+      margin: 0px;
+    }
+    // .sub-text {
+    //     color: $color-info;
+    // }
+    tbody {
+      tr {
+        td {
+          text-align: left;
+          position: relative;
+          vertical-align: middle;
+          border-top: 1px solid $gray-300;
+          padding: 9px;
+          .wpfields {
+            font-weight: 500;
+            cursor: default;
+          }
+          .sub-text {
+            font-size: 14px;
+            color: $gray-600;
+          }
+        }
+      }
+    }
+  }
+}
+
+.table-striped tbody tr:nth-of-type(2n + 1) {
+  background: white !important;
+}
+
+.table-striped tbody tr:nth-of-type(2n) {
+  background: $gray-100;
+}
