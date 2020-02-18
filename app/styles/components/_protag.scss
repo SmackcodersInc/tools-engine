@@ -1,0 +1,43 @@
+  .pro-tag, .upgrade-pro-tag {
+    position: relative;
+  }
+  .pro-tag::before, .upgrade-pro-tag::before {
+    content: "PRO";
+    position: absolute;
+    z-index: 1000;
+    color: white;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 3px 8px;
+    border-radius: 11px;
+    font-weight: 600;
+    background: #e04b4a;
+    font-size: 12px;
+    line-height: 1;
+  }
+  .pro-tag.active::before, .upgrade-pro-tag.active::before {
+    background: white;
+    color: #e04b4a;
+  }
+  .upgrade-pro-tag::before {
+    content: "UPGRADE TO PRO";
+  }
+  .nav.file-choosen-tab .nav-link {
+    position: relative;
+    padding: 25px 15px;
+    border-radius: 0 !important;
+    color: #2d3748;
+    font-family: "Poppins", sans-serif;
+    border: 1px solid #edf2f7;
+  }
+  .nav.file-choosen-tab .nav-link i {
+    margin-right: 5px;
+  }
+  .nav.file-choosen-tab .nav-link:hover {
+    background: #f7fafc;
+  }
+  .nav.file-choosen-tab .nav-link.active {
+    background: #00a699;
+    color: #ffffff;
+  }

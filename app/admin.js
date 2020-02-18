@@ -1,0 +1,83 @@
+if (!global._babelPolyfill && !window._babelPolyfill) {
+    require('babel-polyfill');
+}
+
+import React from 'react';
+import ReactDOM from 'react-dom';
+import AppProvider from './provider';
+import Index from './components/index';
+import { ToastContainer } from 'react-toastify';
+
+document.addEventListener('DOMContentLoaded', function() {
+    ReactDOM.render(
+        <div className='leads-builder-app-container'>
+            <ToastContainer
+                position='top-right'
+                autoClose={4000}
+                hideProgressBar
+                newestOnTop
+                closeOnClick
+                rtl={false}
+                pauseOnVisibilityChange
+                draggable
+                pauseOnHover
+            />
+
+            <AppProvider>
+                <Index />
+            </AppProvider>
+
+            
+        </div>,
+
+        document.getElementById('wp-ultimate-field-display')
+    );
+
+    ReactDOM.render(
+        <div className='leads-builder-app-container'>
+            <ToastContainer
+                position='top-right'
+                autoClose={4000}
+                hideProgressBar
+                newestOnTop
+                closeOnClick
+                rtl={false}
+                pauseOnVisibilityChange
+                draggable
+                pauseOnHover
+            />
+
+            <AppProvider>
+                <Index />
+            </AppProvider>
+        </div>,
+
+        document.getElementById('wp-ultimate-location-display')
+    );
+
+    ReactDOM.render(
+        <div className='leads-builder-app-container'>
+            <ToastContainer
+                position='top-right'
+                autoClose={4000}
+                hideProgressBar
+                newestOnTop
+                closeOnClick
+                rtl={false}
+                pauseOnVisibilityChange
+                draggable
+                pauseOnHover
+            />
+
+            <AppProvider>
+                <Index />
+            </AppProvider>
+        </div>,
+
+        document.getElementById('wp-ultimate-setting-display')
+    );
+
+
+
+});
+

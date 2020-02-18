@@ -150,14 +150,15 @@ class Admin
 	}
 
 	public function fieldDisplay() {
-
+		?><div id="wp-ultimate-field-display"></div><?php
 	}
 
 	public function locationDisplay() {
-
+		?><div id="wp-ultimate-location-display"></div><?php
 	}
 
 	public function settingsDisplay() {
+		?><div id="wp-ultimate-setting-display"></div><?php
 
 	}
 
