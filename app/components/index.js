@@ -11,6 +11,7 @@ export default class Index extends Component {
 
         this.state = {
             loading: false,
+            showFieldDetails: false,
         }
         this.styles = {
             headerWrapper: {
@@ -38,13 +39,17 @@ export default class Index extends Component {
                         <th style={{width: "25%"}}>Label</th>
                         <th style={{width: "25%"}}>Name</th>
                         <th style={{width: "25%"}}>Type</th>
-                    </tr>              
-                    <tr>
-                        <td colspan="100%">No fields. Click the + Add Field button to create your first field.</td>
                     </tr>
-                    <tr>
-                        <button  style={{align: "rignt"}} type="button" className="btn btn-primary btn-sm">Add Field</button>
-                    </tr>                  
+                    {(!this.state.showFieldDetails) ?
+                    <>
+                            <tr colspan="100%">
+                                <td>No fields. Click the + Add Field button to create your first field.</td>
+                            </tr>
+                            <tr>
+                                <button  style={{align: "rignt"}} type="button" className="btn btn-primary btn-sm" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Add Field</button>
+                            </tr>
+                    </>
+                    : "" }               
                 </table>
             </div>
             </>
