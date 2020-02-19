@@ -170,6 +170,7 @@ class Admin
 			return;
 		}
 		$screen=get_current_screen();
+
 		if($this->pluginScreenHookSuffix == $screen->id || $screen->id == 'ultimate-field-group' || $screen->id == 'edit-ultimate-field-group' ){
 			wp_register_script(self::$plugin->getPluginSlug() . 'jquery-ui-js', plugins_url('assets/js/deps/jquery-ui.min.js', __FILE__), array('jquery'));
 			wp_enqueue_script(self::$plugin->getPluginSlug() . 'jquery-ui-js');
@@ -181,5 +182,6 @@ class Admin
 			wp_enqueue_style(self::$plugin->getPluginSlug() . 'ultimate-fields-css', plugins_url('assets/css/ultimate_fields.css', __FILE__));
 
 		}
+
 	}
 }
