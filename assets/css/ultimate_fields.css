@@ -1,0 +1,24 @@
+@charset "UTF-8";
+/*--------------------------------------------------------
+Style Sheet for WP Ultimate Custom Fields Plugin
+SCSS Version: 2.0
+Last modified: 19.02.2020
+Author: Jebakumar Gomer Rajadurai
+----------------------------------------------------------*/
+@import url("https://fonts.googleapis.com/css?family=Roboto:400,500,700");
+@import url("https://fonts.googleapis.com/css?family=Poppins:400,500,600,700");
+
+
+.numberCircle {
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    padding: 8px;
+
+    background: #fff;
+    border: 2px solid #666;
+    color: #666;
+    text-align: center;
+
+    /* font: 32px Arial, sans-serif; */
+}

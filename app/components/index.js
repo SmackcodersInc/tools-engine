@@ -1,5 +1,6 @@
 import React, { Component, useContext, useEffect } from 'react';
 import { AppContext } from '../context';
+import AddFieidComponent from './addFieldComponent.js'
 import axios from 'axios';
 
 
@@ -33,24 +34,28 @@ export default class Index extends Component {
         return(
             <>
             <div className="container">
-                <table className="table">
+                    <div className="">
+                    <table className="border">
                     <tr style={this.styles.headerWrapper} >
                         <th style={{width: "5%"}}>Order</th>
-                        <th style={{width: "25%"}}>Label</th>
-                        <th style={{width: "25%"}}>Name</th>
-                        <th style={{width: "25%"}}>Type</th>
+                        <th style={{width: "5%"}}>Label</th>
+                        <th style={{width: "5%"}}>Name</th>
+                        <th style={{width: "5%"}}>Type</th>
                     </tr>
+                    </table>
+                    </div>
                     {(!this.state.showFieldDetails) ?
-                    <>
-                            <tr colspan="100%">
-                                <td>No fields. Click the + Add Field button to create your first field.</td>
+                    <div>
+                        <table className="border">                        
+                            <tr>
+                                <td style={{width:"5%"}}>No fields. Click the + Add Field button to create your first field.</td>
                             </tr>
                             <tr>
-                                <button  style={{align: "rignt"}} type="button" className="btn btn-primary btn-sm" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Add Field</button>
+                                <button type="button" className="btn btn-primary btn-sm float-right" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Add Field</button>
                             </tr>
-                    </>
-                    : "" }               
-                </table>
+                        </table>
+                    </div>
+                    : <AddFieidComponent/> }             
             </div>
             </>
 
