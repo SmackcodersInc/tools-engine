@@ -206,4 +206,106 @@ class FieldGroup
 		}
 		return $v;
 	}
+
+	public function getFieldGroupsView( $filter = array() ) {
+		$fieldGroups = array();
+		$rawFieldGroups = self::$instance->getRawFieldGroups();
+
+		if( $rawFieldGroups ) {
+
+			foreach( $rawFieldGroups as $rawFieldGroup ) {
+				$fieldGroups[] = self::$instance->getFieldGroup( $rawFieldGroup['ID'] );
+			}
+
+		}
+
+		return $fieldGroups;
+	}
+
+	public function getRawFieldGroups() {
+
+		$posts = get_posts(array(
+			'posts_per_page'			=> -1,
+			'post_type'					=> 'ultimate-field-group',
+			'orderby'					=> 'menu_order title',
+			'order'						=> 'ASC',
+			'suppress_filters'			=> false,
+			'cache_results'				=> true,
+			'update_post_meta_cache'	=> false,
+			'update_post_term_cache'	=> false,
+			'post_status'				=> array('publish', 'acf-disabled'),
+		));
+		$postIds = array();
+		foreach( $posts as $post ) {
+			$postIds[] = $post->ID;
+		}
+		$fieldGroups = array();
+
+		foreach( $postIds as $postId ) {
+			$fieldGroups[] = self::$instance->getRawFieldGroup( $postId );
+		}
+
+		return $fieldGroups;
+
+	}
+
+	public function getFieldGroup( $id = 0 ) {
+
+		if( is_object($id) ) {
+			$id = $id->ID;
+		}
+
+		$fieldGroup = self::$instance->getRawFieldGroup( $id );
+
+		if( !$fieldGroup ) {
+			return false;
+		}
+		$fieldGroup = self::$instance->validateFieldGroup( $fieldGroup );
+		$fieldGroup = apply_filters( 'acf/get_field_group', $fieldGroup );
+		$fieldGroup = apply_filters( 'acf/load_field_group', $fieldGroup );
+		return $fieldGroup;
+
+	}
+
+	public function getRawFieldGroup( $id = 0 ) {
+		$post = self::$instance->getFieldGroupPost( $id );
+		if( !$post ) {
+			return false;
+		}
+		if( $post->post_type !== 'ultimate-field-group' ) {
+			return false;
+		}
+		$fieldGroup = (array) maybe_unserialize( $post->post_content );
+		$fieldGroup['ID'] = $post->ID;
+		$fieldGroup['title'] = $post->post_title;
+		$fieldGroup['key'] = $post->post_name;
+		$fieldGroup['menu_order'] = $post->menu_order;
+		$fieldGroup['active'] = in_array($post->post_status, array('publish', 'auto-draft'));
+		return $fieldGroup;
+	}
+
+	public function getFieldGroupPost( $id = 0 ) {
+		if( is_numeric($id) ) {
+			return get_post( $id );
+		} elseif( is_string($id) ) {
+			$posts = get_posts(array(
+				'posts_per_page'			=> 1,
+				'post_type'					=> 'ultimate-field-group',
+				'post_status'				=> array('publish', 'smack-disabled', 'trash'),
+				'orderby' 					=> 'menu_order title',
+				'order'						=> 'ASC',
+				'suppress_filters'			=> false,
+				'cache_results'				=> true,
+				'update_post_meta_cache'	=> false,
+				'update_post_term_cache'	=> false,
+				'acf_group_key'				=> $id
+			));
+			$post_id = $posts ? $posts[0]->ID : 0;
+		}
+		if( $post_id ) {
+			return get_post( $post_id );
+		}
+		return false;
+	}
+
 }

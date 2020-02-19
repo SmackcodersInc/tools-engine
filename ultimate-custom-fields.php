@@ -50,6 +50,12 @@ foreach ($ctrlGroupExtensions as $ctrlGroupExtensionVal) {
 	require_once $ctrlGroupExtensionVal;
 }
 
+$ctrlViewExtensions = glob(__DIR__ . '/controller/views/*.php');
+
+foreach ($ctrlViewExtensions as $ctrlViewExtensionVal) {
+	require_once $ctrlViewExtensionVal;
+}
+
 /**
  * Plugin Init Function 
  */
@@ -61,6 +67,7 @@ function pluginInit() {
 	FieldGroup::getInstance();
 	UltimateHelper::getInstance();
 	UltimateFields::getInstance();
+	PostView::getInstance();
 }
 
 register_activation_hook( __FILE__, array('Smackcoders\\ULTIMATECF\\Plugin','activate' ));
