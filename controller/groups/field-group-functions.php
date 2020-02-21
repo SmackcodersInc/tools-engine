@@ -116,7 +116,7 @@ class FieldGroup
 		$save = array(
 			'ID'			=> $field_group['ID'],
 			'post_status'	=> $field_group['active'] ? 'publish' : 'acf-disabled',
-			'post_type'		=> 'acf-field-group',
+			'post_type'		=> 'ultimate-field-group',
 			'post_title'	=> $field_group['title'],
 			'post_name'		=> $field_group['key'],
 			'post_excerpt'	=> sanitize_title( $field_group['title'] ),

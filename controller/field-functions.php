@@ -37,7 +37,7 @@ class UltimateFields
 
 	public static function updateField( $field, $specific = array() ) {
 
-		$field = validateField( $field );
+		$field = self::$instance->validateField( $field );
 		$field = wp_unslash( $field );        
 		$field = self::$groupInst->parseType( $field );
 
