@@ -40,8 +40,7 @@ class PostView
 
 		add_action('load-post.php',		array(self::$instance, 'startView'));
 		add_action('load-post-new.php',	array(self::$instance, 'startView'));
-		//add_filter('wp_insert_post_empty_content',		array(self::$instance, 'wp_insert_post_empty_content'), 10, 2);
-		//add_action('save_post', 						array(self::$instance, 'save_post'), 10, 2);
+		add_action('save_post', 						array(self::$instance, 'savePost'), 10, 2);
 
 	}
 
@@ -75,8 +74,6 @@ class PostView
 				if( $context == 'side' ) {
 					$priority = 'core';
 				}
-
-				$priority = apply_filters('acf/input/meta_box_priority', $priority, $fieldGroup);
 
 				$postboxes[] = array(
 					'id'		=> $id,
@@ -135,8 +132,6 @@ class PostView
 			$specific[] = 'ID';
 			$save = self::$helperInst->getSubArray( $save, $specific );
 		}
-
-		remove_filter( 'content_save_pre', 'wp_targeted_link_rel' );
 
 		$save = wp_slash( $save );
 
@@ -210,4 +205,238 @@ class PostView
 		}
 		return '';
 	}
+
+	public function savePost( $post_id, $post ) {
+
+		self::$instance->postSave( $post_id );
+
+		if( post_type_supports($post->post_type, 'revisions') ) {
+			self::$instance->savePostRevision( $post_id );
+		}
+
+		return $post_id;	
+
+	}
+
+	public static function savePostRevision( $post_id = 0 ) {
+
+		$revision = self::$instance->getPostLatestRevision( $post_id );
+
+		if( $revision ) {
+
+			self::$instance->copyPostMeta( $post_id, $revision->ID );
+
+		}
+
+	}
+
+	public static function copyPostMeta($from_post_id = 0, $to_post_id = 0){
+
+		$meta = self::$instance->getMeta( $from_post_id );
+
+		if( $meta ) {
+
+			$meta = wp_slash( $meta );
+
+			foreach( $meta as $name => $value ) {
+				self::$instance->postUpdateMetadata( $to_post_id, $name, $value );	
+			}
+
+		}
+	}
+
+	public static function getPostLatestRevision( $post_id ) {
+
+		$revisions = wp_get_post_revisions( $post_id );
+		$revision = array_shift($revisions);
+		return $revision;	
+
+	}
+
+	public static function postSave($post_id = 0){
+
+		if( empty($_POST['ulimate_smack_fields']) ) {
+			return false;
+		}
+
+		do_action( 'save_post', $post_id );
+		add_action( 'save_post', array(self::$instance,'doSave' ));
+
+		return true;
+
+	}
+
+	public static function doSave( $post_id = 0 ) {
+
+		if( $_POST['ulimate_smack_fields'] ) {
+			self::$instance->postUpdateValues( $_POST['ulimate_smack_fields'], $post_id );
+		}	
+
+	}
+
+	public static  function postUpdateValues($values = array(), $postId = 0){
+
+		foreach( $values as $key => $value ) {
+
+			$field = self::$instance->getField( $key );
+
+			if( $field ) {
+				self::$instance->postUpdateValue( $value, $postId, $field );
+			}
+
+		}
+
+	}
+
+	public static function getField( $id = 0 ) {
+
+		if( is_object($id) ) {
+			$id = $id->ID;
+		}
+
+		$store = acf_get_store( 'fields' );
+		if( $store->has( $id ) ) {
+			return $store->get( $id );
+		}
+
+		if( acf_is_local_field($id) ) {
+			$field = acf_get_local_field( $id );
+
+		} else {
+			$field = acf_get_raw_field( $id );
+		}
+
+		if( !$field ) {
+			return false;
+		}
+
+		$field = acf_validate_field( $field );
+
+		$field['prefix'] = 'acf';
+
+		$field = apply_filters( "acf/load_field", $field );
+
+		$store->set( $field['key'], $field );
+		$store->alias( $field['key'], $field['ID'], $field['name'] );
+		
+		return $field;
+	}
+
+	public static function postUpdateValue($value = null, $postId = 0, $field ){
+
+		if( $value === null ) {
+			return self::$instance->postDeleteValue( $postId, $field );
+		}
+
+		$return = acf_update_metadata( $postId, $field['name'], $value );
+
+		self::$instance->postUpdateMetadata( $postId, $field['name'], $field['key'], true );
+
+		acf_flush_value_cache( $postId, $field['name'] );
+
+		return $return;
+
+	}
+
+	public static function postUpdateMetadata( $post_id = 0, $name = '', $value = '', $hidden = false ) {
+
+		$data = array(
+			'type'	=> 'post',
+			'id'	=> 0
+		);
+
+		if( is_numeric($post_id) ) {
+			$data['id'] = (int) $post_id;
+
+		} elseif( is_string($post_id) ) {
+
+			$bits = explode( '_', $post_id );
+			$id = array_pop( $bits );
+			$type = implode( '_', $bits );
+
+			if( function_exists("get_{$type}_meta") && is_numeric($id) ) {
+				$data['type'] = $type;
+				$data['id'] = (int) $id;
+
+			} elseif( taxonomy_exists($type) && is_numeric($id) ) {
+				$data['type'] = 'term';
+				$data['id'] = (int) $id;
+
+			} else {
+				$data['type'] = 'option';
+				$data['id'] = $post_id;
+			}
+		}	
+		if( $type === 'option' ) {
+
+			$value = wp_unslash( $value );
+			$autoload = (bool) acf_get_setting('autoload');
+			return update_option( "{$id}_{$name}", $value, $autoload );
+
+		}
+		else{
+
+			return update_metadata( $type, $id, "{$name}", $value );
+
+		}
+	}
+
+	public static function postDeleteValue( $post_id, $field ) {
+
+		$return = self::$instance->postDeleteMetaData( $post_id, $field['name'] );
+		self::$instance->postDeleteMetaData( $post_id, $field['name'], true );
+		return $return;
+
+	}
+
+	public static function postDeleteMetaData( $post_id = 0, $name = '', $hidden = false ) {
+
+		extract( self::$instance->decodePostId()($post_id) );
+		$prefix = $hidden ? '_' : '';
+
+		if( !$id ) {
+			return false;
+		}
+
+		if( $type === 'option' ) {
+			$autoload = (bool) acf_get_setting('autoload');
+			return delete_option( "{$prefix}{$id}_{$name}" );
+
+		} else {
+			return delete_metadata( $type, $id, "{$prefix}{$name}" );
+		}
+	}
+
+	public static function decodePostId( $post_id = 0 ) {
+
+		$data = array(
+			'type'	=> 'post',
+			'id'	=> 0
+		);
+
+		if( is_numeric($post_id) ) {
+			$data['id'] = (int) $post_id;
+
+		} elseif( is_string($post_id) ) {
+
+			$bits = explode( '_', $post_id );
+			$id = array_pop( $bits );
+			$type = implode( '_', $bits );
+
+			if( function_exists("get_{$type}_meta") && is_numeric($id) ) {
+				$data['type'] = $type;
+				$data['id'] = (int) $id;
+
+			} elseif( taxonomy_exists($type) && is_numeric($id) ) {
+				$data['type'] = 'term';
+				$data['id'] = (int) $id;
+
+			} else {
+				$data['type'] = 'option';
+				$data['id'] = $post_id;
+			}
+		}
+
+	}
+
 }
