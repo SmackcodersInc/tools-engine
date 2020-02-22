@@ -55,7 +55,8 @@ export default class Index extends Component {
                             </tr>
                         </table>
                     </div>
-                    : <AddFieidComponent/> }             
+                    : <AddFieidComponent/> 
+                    }             
             </div>
             </>
 

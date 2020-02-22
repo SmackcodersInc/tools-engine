@@ -6,6 +6,7 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 import AppProvider from './provider';
 import Index from './components/index';
+import LocationIndex from './location/locationIndex';
 import { ToastContainer } from 'react-toastify';
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -48,7 +49,7 @@ document.addEventListener('DOMContentLoaded', function() {
             />
 
             <AppProvider>
-                <Index />
+                <LocationIndex />
             </AppProvider>
         </div>,
 
