@@ -86,7 +86,7 @@ export default class LocationIndex extends Component {
                 <div className="">
                     <table className="border">
                         <tr className="border col-md-12">
-                            <td className="border" style={{width: "5%"}}> 
+                            <td className="border col-md-3" style={{width: "5%"}}> 
                                 <label><b>Rules</b></label> 
                                     <p>
                                         <i>Create a set of rules to determine which edit screens will use these advanced custom fields</i>
@@ -95,7 +95,7 @@ export default class LocationIndex extends Component {
                             
                                 <h6>Show this field group if</h6> 
                             <table className="border">
-                                <tr className="border col-md-12 d-flex">
+                                <tr className="border col-md-9">
                                     <td colspan="2"><Select options={this.options} ></Select></td>
                                     <td colspan="2"><Select options={this.options1} ></Select></td>
                                     <td colspan="2"><Select options={this.options2}></Select></td>
