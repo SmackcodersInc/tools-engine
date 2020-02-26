@@ -28,6 +28,16 @@ export default class Index extends Component {
             },
         };        
     }
+
+    componentDidMount() {
+        // console.log('test', document.getElementById('publish'));
+        // document.getElementById('publish').onsubmit = this.onPublish;
+    }
+
+    onPublish() {
+        window.alert("Clicked Publish");
+        console.log('publish clicked');
+    }
     
     
     render() {

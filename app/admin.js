@@ -79,27 +79,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         document.getElementById('wp-ultimate-setting-display')
     )
-    ReactDOM.render(
-        <div className='leads-builder-app-container'>
-            <ToastContainer
-                position='top-right'
-                autoClose={4000}
-                hideProgressBar
-                newestOnTop
-                closeOnClick
-                rtl={false}
-                pauseOnVisibilityChange
-                draggable
-                pauseOnHover
-            />
-
-            <AppProvider>
-                <SettingsIndex />
-            </AppProvider>
-        </div>,
-
-        document.getElementById('publishing-action')
-    )
+    
 
    
        

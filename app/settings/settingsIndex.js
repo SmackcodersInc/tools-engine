@@ -15,6 +15,10 @@ export default class SettingsIndex extends Component {
             loading: false,
             showFieldDetails: false,
             active: false,
+            styleOptionValue: { label: "Standard (WP metabox)", value: "Standard (WP metabox)"},
+            positionOptionValue: {label: "Normal (after content)", value: "Normal (after content)"},
+            labelPlacementValue: { label: "Top aligned", value: "Top aligned" },
+            instructionPlacementValue: { label: "Below labels", value: "Below labels" },
         }
         this.options = [
             {
@@ -69,25 +73,25 @@ export default class SettingsIndex extends Component {
                             <tr className="border col-md-12">
                                 <td className="border col-md-3" style={{width: "5%"}}> <label><b>Style</b></label></td>
                                 <td className="border col-md-9" colspan="9">
-                                    <Select options={this.options} ></Select>                                    
+                                    <Select value={this.state.styleOptionValue} options={this.options} ></Select>                                    
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border col-md-3" style={{width: "5%"}}> <label><b>Position</b></label></td>
                                 <td className="border col-md-9" colspan="9">
-                                    <Select options={this.options1} ></Select>                                    
+                                    <Select value={this.state.positionOptionValue} options={this.options1} ></Select>                                    
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border col-md-3" style={{width: "5%"}}> <label><b>Label placement</b></label></td>
                                 <td className="border col-md-9" colspan="9">
-                                    <Select options={this.options2} ></Select>                                    
+                                    <Select value={this.state.labelPlacementValue} options={this.options2} ></Select>                                    
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border col-md-3" style={{width: "5%"}}> <label><b>Instruction placement</b></label></td>
                                 <td className="border col-md-9" colspan="9">
-                                    <Select options={this.options3} ></Select>                                    
+                                    <Select value={this.state.instructionPlacementValue} options={this.options3} ></Select>                                    
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
@@ -98,7 +102,7 @@ export default class SettingsIndex extends Component {
                                         </p>
                                 </td>
                                 <td className="border" colspan="9">
-                                    <input className="form-control" type="number" id="orderno"></input>
+                                    <input className="form-control" type="number" id="orderno1"></input>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
@@ -123,7 +127,7 @@ export default class SettingsIndex extends Component {
                                             <i>If multiple field groups appear on an edit screen, the first field group's options will be used (the one with the lowest order number)</i>
                                         </p>
                                 </td>
-                                <td>
+                                <td className="border" colspan="9">
                                     <input type="checkbox" id="toggleall" name="toggleall" value="" />
                                     <label for="vehicle1"> Toggle All</label><br></br>
                                     <input type="checkbox" id="permalink" name="permalink" value="" />

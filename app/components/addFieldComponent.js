@@ -14,7 +14,9 @@ export default class AddFieldComponent extends Component {
             fieldName: "",
             fieldType: "",
             toggleDisplay: "no",
-            conditionalLogic: "no"
+            conditionalLogic: "no",
+            selectedOption: "Text",
+            value: {label: "Text", value: "Text"}
         }
         this.options = [
             {
@@ -83,6 +85,11 @@ export default class AddFieldComponent extends Component {
             },                                  
         ];
     }
+
+    handleChange(value) {
+        this.setState({ value: value });
+    }
+    
     render() {
         return(
             <div className="container">
@@ -110,7 +117,7 @@ export default class AddFieldComponent extends Component {
                     <tr className="border col-md-12">
                         <td className="border" style={{width: "5%"}}> <label><b>Field Type</b></label></td>
                         <td className="border" colspan="9">
-                            <Select options={this.options} ></Select>
+                            <Select value={this.state.value} options={this.options} onChange={value => this.handleChange(value)}></Select>
                         </td>
                     </tr>
                     <tr className="border col-md-12">

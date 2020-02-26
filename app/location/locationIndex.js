@@ -1,7 +1,7 @@
 import React, { Component} from 'react';
 import { AppContext } from '../context';
 import Select from 'react-select';
-
+import axios from 'axios';
 
 export default class LocationIndex extends Component {
     static contextType = AppContext;
@@ -78,7 +78,46 @@ export default class LocationIndex extends Component {
                 ]
             },
         ];
+        this.data = 
+            {"location" : [
+                    {"group_0" : [
+                        {"rule_0" : [
+                            {"param" : "post_type"},
+                            {"operator" : "=="},
+                            {"value": "post"}
+                        ]
+                        }
+                    ]
+                    },
+                ]
+            }       
     }
+
+    componentDidMount() {
+        console.log('test', document.getElementById('publish'));
+        document.getElementById('publish').onclick = this.onPublish;
+    }
+
+    onPublish() {
+        console.log("Publish");
+        var formData = new FormData();
+        formData.append('action', 'save_action');
+        formData.append('ultimate_field_group', this.data);
+
+        fetch({
+                method: 'post',
+                url: ajaxurl,
+                body: formData,
+            })
+            .then(resData => {
+                console.log("Res Data", resData);
+
+            });
+            // this.setState({
+            //     loading: false
+            // });
+    }
+    
     render() {
         return(
             <>
