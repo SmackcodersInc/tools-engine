@@ -12,72 +12,74 @@ export default class LocationIndex extends Component {
         this.state = {
             loading: false,
             showFieldDetails: false,
-        }
-        this.options = [
-            {
-              label: "Post",
-              options: [
-                { label: "Post Type", value: "Post Type" },
-                { label: "Post Template", value: "Post Template" },
-                { label: "Post Status", value: "Post Status" },
-                { label: "Post Format", value: "Post Format" },
-                { label: "Post Category", value: "Post Category" },
-                { label: "Post Taxonomy", value: "Post Taxonomy" },
-                { label: "Post", value: "Post" },
-             ]
-            },
-            {
-                label: "Page",
-                options: [                
-                  { label: "Page Template", value: "Page Template" },
-                  { label: "Page Type", value: "Page Type" },
-                  { label: "Page Parent", value: "Page Parent" },
-                  { label: "Page", value: "Page" }
-                
-                ]
-            },
-            {
-                label: "User",
-                options: [                
-                  { label: "Current User", value: "Current User" },
-                  { label: "Current User Role", value: "Current User Role" },
-                  { label: "User Form,", value: "User Form" },
-                  { label: "User Role", value: "User Role" }
-                
-                ]
-            }, 
-            {
-                label: "Forms",
-                options: [                
-                  { label: "Taxonomy", value: "Taxonomy" },
-                  { label: "Attachment", value: "Post Object" },
-                  { label: "Comment", value: "Comment" },
-                  { label: "Widget", value: "Widget" },
-                  { label: "Menu", value: "Menu" },
-                  { label: "Menu Item", value: "Menu Item" }                
-                ]
-            },
-        ];
-        this.options1 = [
-            {
-                options: [
-                    { label: "is equal to", value: "is equal to"},
-                    {label: "is not equal to", value: "is not equal to"}
-                ]
-            },
-        ];
-        this.options2 = [
-            {
-                options: [
-                    { label: "All", value: "All"},
-                    {label: "Post", value: "Post"},
-                    {label: "Page", value: "Page"},
-                    {label: "Media", value: "Media"},
-                    {label: "Field Group", value: "Field Group"},
-                    {label: "Field", value: "Field"}
-                ]
-            },
-        ];
+            locationRule: { label: "Post Type", value: "Post Type" },
+            locationRuleOptions: [
+                {
+                  label: "Post",
+                  options: [
+                    { label: "Post Type", value: "Post Type" },
+                    { label: "Post Template", value: "Post Template" },
+                    { label: "Post Status", value: "Post Status" },
+                    { label: "Post Format", value: "Post Format" },
+                    { label: "Post Category", value: "Post Category" },
+                    { label: "Post Taxonomy", value: "Post Taxonomy" },
+                    { label: "Post", value: "Post" },
+                 ]
+                },
+                {
+                    label: "Page",
+                    options: [                
+                      { label: "Page Template", value: "Page Template" },
+                      { label: "Page Type", value: "Page Type" },
+                      { label: "Page Parent", value: "Page Parent" },
+                      { label: "Page", value: "Page" }
+                    
+                    ]
+                },
+                {
+                    label: "User",
+                    options: [                
+                      { label: "Current User", value: "Current User" },
+                      { label: "Current User Role", value: "Current User Role" },
+                      { label: "User Form,", value: "User Form" },
+                      { label: "User Role", value: "User Role" }
+                    
+                    ]
+                }, 
+                {
+                    label: "Forms",
+                    options: [                
+                      { label: "Taxonomy", value: "Taxonomy" },
+                      { label: "Attachment", value: "Post Object" },
+                      { label: "Comment", value: "Comment" },
+                      { label: "Widget", value: "Widget" },
+                      { label: "Menu", value: "Menu" },
+                      { label: "Menu Item", value: "Menu Item" }                
+                    ]
+                },
+            ],
+            equateOptions: [
+                {
+                    options: [
+                        { label: "is equal to", value: "is equal to"},
+                        {label: "is not equal to", value: "is not equal to"}
+                    ]
+                },
+            ],
+            typeOptions: [
+                {
+                    options: [
+                        { label: "All", value: "All"},
+                        {label: "Post", value: "Post"},
+                        {label: "Page", value: "Page"},
+                        {label: "Media", value: "Media"},
+                        {label: "Field Group", value: "Field Group"},
+                        {label: "Field", value: "Field"}
+                    ]
+                },
+            ],
+        }        
+        
         this.data = 
             {"location" : [
                     {"group_0" : [
@@ -99,28 +101,130 @@ export default class LocationIndex extends Component {
     }
 
     onPublish() {
-        console.log("Publish");
-        var formData = new FormData();
-        formData.append('action', 'save_action');
-        formData.append('ultimate_field_group', this.data);
+        var myHeaders = new Headers();
+        myHeaders.append("Content-Type", "multipart/form-data");
 
-        fetch({
+        var formdata = new FormData();
+        formdata.append("action", "save_post");
+        formdata.append("ultimate_field_group", this.data);
+        var requestOptions = {
+        method: 'POST',
+        headers: myHeaders,
+        body: formdata,
+        redirect: 'follow'
+        };
+
+        fetch("http://192.168.1.47/wordpresstest1/wp-admin/admin-ajax.php", requestOptions)
+        .then(response => response.text())
+        .then(result => console.log(result))
+        .catch(error => console.log('error', error));
+    }
+
+    // onPublish() {
+        
+    //     console.log("Publish");
+    //     var formData = new FormData();
+    //     formData.append('action', 'save_post');
+    //     formData.append('ultimate_field_group', this.data);
+
+    //     fetch("http://192.168.1.47/wordpresstest1/wp-admin/admin-ajax.php",{
+    //             method: 'POST',
+    //             body: formData,
+    //         })
+    //         .then(result => {
+    //             console.log("Result", result);
+
+    //         })
+    //         .catch((error) => {
+    //             console.error('Error:', error);
+    //         });            
+    // }
+
+    // onPublish() {
+    //     // var XMLHttpRequest=require('xmlhttprequest').XMLHttpRequest ;
+    //     // var FormData = require('form-data');
+    //     var xhr = new XMLHttpRequest();
+    //     var formData = new FormData();
+    //     formData.set('action', 'save_post');
+    //     formData.set('ultimate_field_group', this.data);
+    //     // var options = {
+    //     //                 method: 'POST',
+    //     //                 url: ajaxurl,
+    //     //                 state: false,
+    //     // }; 
+        
+    //     xhr.open("POST", "http://192.168.1.47/wordpresstest1/wp-admin/admin-ajax.php", false);
+    //     xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+    //     xhr.send(formData);
+    // }
+
+    // onPublish() {
+        
+    //     console.log("Publish");
+    //     var formData = new FormData();
+    //     formData.append('action', 'save_post');
+    //     formData.append('ultimate_field_group', this.data);
+    //     try {
+    //         const response = axios({
+    //             method: 'post',
+    //             url: ajaxurl,
+    //             data: formData,
+    //             config: { headers: { 'Content-Type': 'multipart/form-data' } }
+    //         });
+    //         console.log(response);
+    //     }
+    //     catch (e) {
+    //         console.log(e);
+    //     }
+    // }
+    handleLocationRule(selectedValue) {
+        console.log("selected value", selectedValue);
+        this.setState({locationRule: selectedValue});
+        if(selectedValue === "Post Type") {
+            this.getPostTypeRule();
+        }
+    }
+
+    async getPostTypeRule() {
+        var formData = new FormData();
+        formData.set('action', 'getPostTypeRule');
+
+        try {
+            const response = await axios({
                 method: 'post',
                 url: ajaxurl,
-                body: formData,
-            })
-            .then(resData => {
-                console.log("Res Data", resData);
-
+                data: formData,
+                config: { headers: { 'Content-Type': 'multipart/form-data' } }
             });
-            // this.setState({
-            //     loading: false
-            // });
+            console.log("Response Post Type Rule", response);
+            if(response.status === 200) {
+                // for(i = 0; i < response.data.length; i++) {
+                //     arrayObj[i].stroke = arrayObj[i]['key1'];
+                //     delete arrayObj[i].key1;
+                // }
+                var responseData = response.data;
+                var equateOptions = responseData.map((equateoptions) => {
+                    console.log(equateoptions);
+                    ({label: equateoptions.label, value: equateoptions.name})
+                    
+                });
+                console.log("Equate Options", equateOptions);
+                this.setState({equateOptions: equateOptions});
+            }
+        }
+         
+        
+        catch (e) {
+            console.log(e)
+        }
+
     }
+
     
     render() {
         return(
             <>
+            {console.log("Data Send", this.data)}
             <div className="container">
                 <div className="">
                     <table className="border">
@@ -135,9 +239,9 @@ export default class LocationIndex extends Component {
                                 <h6>Show this field group if</h6> 
                             <table className="border">
                                 <tr className="border col-md-9">
-                                    <td colspan="2"><Select options={this.options} ></Select></td>
-                                    <td colspan="2"><Select options={this.options1} ></Select></td>
-                                    <td colspan="2"><Select options={this.options2}></Select></td>
+                                    <td colspan="2"><Select value={this.state.locationRule} options={this.state.locationRuleOptions} onChange={(event)=>{console.log(event); this.handleLocationRule(event.value);}}></Select></td>
+                                    <td colspan="2"><Select options={this.state.equateOptions} ></Select></td>
+                                    <td colspan="2"><Select options={this.state.typeOptions}></Select></td>
                                     <td colspan="2"><button type="button" className="btn btn-primary btn-sm border" onClick={(event)=>{}} colspan="2">and</button></td>
                                     <td><i className="fa fa-minus-square-o" aria-hidden="true" colspan="2"></i></td>
                                 </tr>

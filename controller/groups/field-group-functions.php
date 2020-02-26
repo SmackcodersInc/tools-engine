@@ -41,6 +41,8 @@ class FieldGroup
 	}
 
 	public static function save_post($post_id,$post){
+//		echo '<pre>';print_r($_POST);
+//		die('d');
 		return true;
 		if( defined('DOING_AUTOSAVE') && DOING_AUTOSAVE ) {
 			return $post_id;
