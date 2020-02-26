@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class LocationRule
 {
-	protected static $instance = null,$plugin;
+	protected static $instance = null,$plugin,$fieldGrpInstance;
 
 	/**
 	 * LocationRule constructor.
@@ -29,6 +29,7 @@ class LocationRule
 		if ( null == self::$instance ) {
 			self::$instance = new self;
 			self::$plugin = Plugin::getInstance();
+			self::$fieldGrpInstance = FieldGroup::getInstance();
 			self::$instance->doHooks();
 		}
 		return self::$instance;
@@ -47,7 +48,9 @@ class LocationRule
 		add_action('wp_ajax_getPostTaxonomy', array(self::$instance,'getPostTaxonomy'));
 		add_action('wp_ajax_getWidget', array(self::$instance,'getWidget'));
 		add_action('wp_ajax_getMenu', array(self::$instance,'getMenu'));
-		add_action('wp_ajax_getMenuItem', array(self::$instance,'getMenuItem'));			
+		add_action('wp_ajax_getMenuItem', array(self::$instance,'getMenuItem'));
+		add_action('wp_ajax_getPageTemplate', array(self::$instance,'getPageTemplate'));	
+
 	}
 
 	public static function getLocationTypes(){
@@ -94,7 +97,7 @@ class LocationRule
 				foreach($values as $tkey=>$tvalues){
 					foreach($tvalues as $fkey=>$fvalues){
 						$static_fields_getting[$tkey][$fkey] = array('label' => $fkey,
-							'name' => $fvalues			
+							'value' => $fvalues			
 						);
 					}
 				}
@@ -123,7 +126,7 @@ class LocationRule
 			$i = 0;
 			foreach( $wp_post_statuses as $status ) {
 
-				$postStatuses[$i][ 'name' ] = $status->name;
+				$postStatuses[$i][ 'value' ] = $status->name;
 				$postStatuses[$i][ 'label' ] = $status->label;
 				$i++;
 
@@ -152,7 +155,7 @@ class LocationRule
 
 		foreach ($postCategory as $pKey => $pValues){
 
-			$formatChoicess[$i]['name'] = $pValues->name;
+			$formatChoicess[$i]['value'] = $pValues->name;
 			$formatChoicess[$i]['slug'] = $pValues->slug;
 			$i++;
 
@@ -317,11 +320,58 @@ class LocationRule
 		if (is_array($staticValue) || is_object($staticValue)){
 			foreach($staticValue as $sKey=>$sValue){
 				$labelName[] = array('label' => $sKey,
-					'name' => $sValue			
+					'value' => $sValue			
 				);
 			}
 		}
 		return $labelName;
+
+	}
+
+	public static function getPageTemplate(){
+		$choices = array(
+			'default' => apply_filters( 'default_page_template_title',  __('Default Template', 'acf') )
+		);
+
+		$post_templates = self::$instance->getPostTemplates();
+		$choices = array_merge($choices, $post_templates);
+
+		return $choices;
+	}
+
+	public static function getPostTemplates(){
+
+		$postTemplates = array(
+			'page'	=> array()
+		);
+
+		if( method_exists('WP_Theme', 'get_page_templates') ) {
+			$postTypes = self::$instance->getPostTypes();
+			foreach( $postTypes as $postType ) {
+				$templates = wp_get_theme()->get_page_templates( null, $postType );
+				if( $templates ) {
+					$post_templates[ $postType ] = $templates;
+				}
+			}
+		}
+		return $postTemplates;
+
+	}
+
+
+	public static function getPostTypes( $args = array() ) {
+
+		$post_types = array();
+		$exclude = self::$fieldGrpInstance->extractVar( $args, 'exclude', array() );
+		$exclude[] = 'acf-field';
+		$exclude[] = 'acf-field-group';
+		$objects = get_post_types( $args, 'objects' );
+		foreach( $objects as $i => $object ) {
+			if( in_array($i, $exclude) ) continue;
+			if( $object->_builtin && !$object->public ) continue;
+			$post_types[] = $i;
+		}
+		return $post_types;
 
 	}
 
