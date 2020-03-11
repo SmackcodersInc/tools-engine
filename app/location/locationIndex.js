@@ -12,73 +12,155 @@ export default class LocationIndex extends Component {
         this.state = {
             loading: false,
             showFieldDetails: false,
-            locationRule: { label: "Post Type", value: "Post Type" },
-            locationRuleOptions: [
+            rules: {
+                locationTableArray: [0],
+                locationRule: [{ label: "Post Type", value: "Post Type" }],
+                equateRule: [{ label: "is equal to", value: "is equal to"}],
+                typeRule: [{ label: "All", value: "All"}],
+                locationRuleOptions: [
+                    {
+                      label: "Post",
+                      options: [
+                        { label: "Post Type", value: "Post Type" },
+                        { label: "Post Template", value: "Post Template" },
+                        { label: "Post Status", value: "Post Status" },
+                        { label: "Post Format", value: "Post Format" },
+                        { label: "Post Category", value: "Post Category" },
+                        { label: "Post Taxonomy", value: "Post Taxonomy" },
+                        { label: "Post", value: "Post" },
+                     ]
+                    },
+                    {
+                        label: "Page",
+                        options: [                
+                          { label: "Page Template", value: "Page Template" },
+                          { label: "Page Type", value: "Page Type" },
+                          { label: "Page Parent", value: "Page Parent" },
+                          { label: "Page", value: "Page" }
+                        
+                        ]
+                    },
+                    {
+                        label: "User",
+                        options: [                
+                          { label: "Current User", value: "Current User" },
+                          { label: "Current User Role", value: "Current User Role" },
+                          { label: "User Form,", value: "User Form" },
+                          { label: "User Role", value: "User Role" }
+                        
+                        ]
+                    }, 
+                    {
+                        label: "Forms",
+                        options: [                
+                          { label: "Taxonomy", value: "Taxonomy" },
+                          { label: "Attachment", value: "Post Object" },
+                          { label: "Comment", value: "Comment" },
+                          { label: "Widget", value: "Widget" },
+                          { label: "Menu", value: "Menu" },
+                          { label: "Menu Item", value: "Menu Item" }                
+                        ]
+                    },
+                ],
+                equateOptions: [
+                    {
+                        options: [
+                            { label: "is equal to", value: "is equal to"},
+                            {label: "is not equal to", value: "is not equal to"}
+                        ]
+                    },
+                ],
+                typeOptions: [
+                    {
+                        options: [
+                            { label: "All", value: "All"},
+                            {label: "Post", value: "Post"},
+                            {label: "Page", value: "Page"},
+                            {label: "Media", value: "Media"},
+                            {label: "Field Group", value: "Field Group"},
+                            {label: "Field", value: "Field"}
+                        ]
+                    },
+                ],
+            },
+            
+            locationRuleArray: [
                 {
-                  label: "Post",
-                  options: [
-                    { label: "Post Type", value: "Post Type" },
-                    { label: "Post Template", value: "Post Template" },
-                    { label: "Post Status", value: "Post Status" },
-                    { label: "Post Format", value: "Post Format" },
-                    { label: "Post Category", value: "Post Category" },
-                    { label: "Post Taxonomy", value: "Post Taxonomy" },
-                    { label: "Post", value: "Post" },
-                 ]
-                },
-                {
-                    label: "Page",
-                    options: [                
-                      { label: "Page Template", value: "Page Template" },
-                      { label: "Page Type", value: "Page Type" },
-                      { label: "Page Parent", value: "Page Parent" },
-                      { label: "Page", value: "Page" }
-                    
-                    ]
-                },
-                {
-                    label: "User",
-                    options: [                
-                      { label: "Current User", value: "Current User" },
-                      { label: "Current User Role", value: "Current User Role" },
-                      { label: "User Form,", value: "User Form" },
-                      { label: "User Role", value: "User Role" }
-                    
-                    ]
-                }, 
-                {
-                    label: "Forms",
-                    options: [                
-                      { label: "Taxonomy", value: "Taxonomy" },
-                      { label: "Attachment", value: "Post Object" },
-                      { label: "Comment", value: "Comment" },
-                      { label: "Widget", value: "Widget" },
-                      { label: "Menu", value: "Menu" },
-                      { label: "Menu Item", value: "Menu Item" }                
-                    ]
+                    locationTableArray: [0],
+                    locationRule: [{ label: "Post Type", value: "Post Type" }],
+                    equateRule: [{ label: "is equal to", value: "is equal to"}],
+                    typeRule: [{ label: "All", value: "All"}],
+                    locationRuleOptions: [
+                        {
+                          label: "Post",
+                          options: [
+                            { label: "Post Type", value: "Post Type" },
+                            { label: "Post Template", value: "Post Template" },
+                            { label: "Post Status", value: "Post Status" },
+                            { label: "Post Format", value: "Post Format" },
+                            { label: "Post Category", value: "Post Category" },
+                            { label: "Post Taxonomy", value: "Post Taxonomy" },
+                            { label: "Post", value: "Post" },
+                         ]
+                        },
+                        {
+                            label: "Page",
+                            options: [                
+                              { label: "Page Template", value: "Page Template" },
+                              { label: "Page Type", value: "Page Type" },
+                              { label: "Page Parent", value: "Page Parent" },
+                              { label: "Page", value: "Page" }
+                            
+                            ]
+                        },
+                        {
+                            label: "User",
+                            options: [                
+                              { label: "Current User", value: "Current User" },
+                              { label: "Current User Role", value: "Current User Role" },
+                              { label: "User Form,", value: "User Form" },
+                              { label: "User Role", value: "User Role" }
+                            
+                            ]
+                        }, 
+                        {
+                            label: "Forms",
+                            options: [                
+                              { label: "Taxonomy", value: "Taxonomy" },
+                              { label: "Attachment", value: "Post Object" },
+                              { label: "Comment", value: "Comment" },
+                              { label: "Widget", value: "Widget" },
+                              { label: "Menu", value: "Menu" },
+                              { label: "Menu Item", value: "Menu Item" }                
+                            ]
+                        },
+                    ],
+                    equateOptions: [
+                        {
+                            options: [
+                                { label: "is equal to", value: "is equal to"},
+                                {label: "is not equal to", value: "is not equal to"}
+                            ]
+                        },
+                    ],
+                    typeOptions: [
+                        {
+                            options: [
+                                { label: "All", value: "All"},
+                                {label: "Post", value: "Post"},
+                                {label: "Page", value: "Page"},
+                                {label: "Media", value: "Media"},
+                                {label: "Field Group", value: "Field Group"},
+                                {label: "Field", value: "Field"}
+                            ]
+                        },
+                    ],
                 },
             ],
-            equateOptions: [
-                {
-                    options: [
-                        { label: "is equal to", value: "is equal to"},
-                        {label: "is not equal to", value: "is not equal to"}
-                    ]
-                },
-            ],
-            typeOptions: [
-                {
-                    options: [
-                        { label: "All", value: "All"},
-                        {label: "Post", value: "Post"},
-                        {label: "Page", value: "Page"},
-                        {label: "Media", value: "Media"},
-                        {label: "Field Group", value: "Field Group"},
-                        {label: "Field", value: "Field"}
-                    ]
-                },
-            ],
-        }        
+            
+            
+        }  
+        this.selectedOption = "";     
         
         this.data = 
             {"location" : [
@@ -98,7 +180,31 @@ export default class LocationIndex extends Component {
     componentDidMount() {
         console.log('test', document.getElementById('publish'));
         document.getElementById('publish').onclick = this.onPublish;
+        this.getLocationTypes();
     }
+
+    async getLocationTypes() {
+        var formData = new FormData();
+        formData.set('action','getLocationTypes');
+        try {
+            const response = await axios({
+                method: 'post',
+                url: ajaxurl,
+                data: formData,
+                config: { headers: { 'Content-Type': 'multipart/form-data' } }
+            });
+            console.log("Response", response);
+            // if(response.status === 200) {
+            //     this.setState({typeOptions: response.data});
+            // }
+        }        
+        catch (e) {
+            console.log(e)
+        }
+    }    
+
+
+    
 
     onPublish() {
         var myHeaders = new Headers();
@@ -177,18 +283,31 @@ export default class LocationIndex extends Component {
     //         console.log(e);
     //     }
     // }
-    handleLocationRule(selectedValue) {
+    handleLocationRule(selectedValue, indexRuleArray, indexTableArray) {
         console.log("selected value", selectedValue);
         this.setState({locationRule: selectedValue});
-        if(selectedValue === "Post Type") {
-            this.getPostTypeRule();
-        }
+        this.selectedOption = selectedValue;
+        this.getOptionsTypeRule(indexRuleArray, indexTableArray);        
     }
 
-    async getPostTypeRule() {
+    async getOptionsTypeRule(indexRuleArray, indexTableArray) {
         var formData = new FormData();
-        formData.set('action', 'getPostTypeRule');
-
+        
+        formData.set('action', (this.selectedOption === "Post Type") ? 'getPostTypeRule' :
+        (this.selectedOption === "Post Template") ? 'getPostTemplateRule' :
+        (this.selectedOption === 'Post Status') ? 'getPostStatusRule' :
+        (this.selectedOption === 'Post Format') ? 'getPostFormatRule' :
+        (this.selectedOption === 'Post Category') ? 'getPostCategoryRule' :
+        (this.selectedOption === 'Post Taxonomy') ? 'getPostTaxonomy' : 
+        (this.selectedOption === 'Page Type') ? 'getPageTypeRule' : 
+        (this.selectedOption === 'Current User') ? 'getCurrentUsers' :
+        (this.selectedOption === 'Current User Role') ? 'getCurrentUserRole' :
+        (this.selectedOption === 'User Form') ? 'getUserForm' :
+        (this.selectedOption === 'Post Taxonomy') ? 'Post Taxonomy' : 
+        (this.selectedOption === 'Widget') ? 'getWidget' :
+        (this.selectedOption === 'Menu') ? 'getMenu' : 
+        (this.selectedOption === 'Menu Item') ? 'getMenuItem' : "");
+             
         try {
             const response = await axios({
                 method: 'post',
@@ -196,39 +315,29 @@ export default class LocationIndex extends Component {
                 data: formData,
                 config: { headers: { 'Content-Type': 'multipart/form-data' } }
             });
-            console.log("Response Post Type Rule", response);
+            
             if(response.status === 200) {
-                // for(i = 0; i < response.data.length; i++) {
-                //     arrayObj[i].stroke = arrayObj[i]['key1'];
-                //     delete arrayObj[i].key1;
-                // }
-                var responseData = response.data;
-                var equateOptions = responseData.map((equateoptions) => {
-                    console.log(equateoptions);
-                    ({label: equateoptions.label, value: equateoptions.name})
-                    
-                });
-                console.log("Equate Options", equateOptions);
-                this.setState({equateOptions: equateOptions});
+                console.log("Location Response", response.data);
+                    this.state.locationRuleArray[indexRuleArray].typeOptions[indexTableArray].options = response.data;
+                    this.state.locationRuleArray[indexRuleArray].typeRule[indexTableArray] = response.data[0];
+                    this.setState({locationRuleArray: this.state.locationRuleArray})
+                // this.setState({typeOptions: response.data, typeRule: response.data[0]});
             }
-        }
-         
-        
+        }        
         catch (e) {
             console.log(e)
         }
-
-    }
+    }    
 
     
     render() {
         return(
             <>
-            {console.log("Data Send", this.data)}
+            {console.log("Data Send", this.data, this.state.locationRuleArray)}
             <div className="container">
                 <div className="">
-                    <table className="border">
-                        <tr className="border col-md-12">
+                    <table className="border col-md-12">
+                        <tr className="border">
                             <td className="border col-md-3" style={{width: "5%"}}> 
                                 <label><b>Rules</b></label> 
                                     <p>
@@ -236,18 +345,32 @@ export default class LocationIndex extends Component {
                                     </p>
                             </td>
                             
-                                <h6>Show this field group if</h6> 
-                            <table className="border">
-                                <tr className="border col-md-9">
-                                    <td colspan="2"><Select value={this.state.locationRule} options={this.state.locationRuleOptions} onChange={(event)=>{console.log(event); this.handleLocationRule(event.value);}}></Select></td>
-                                    <td colspan="2"><Select options={this.state.equateOptions} ></Select></td>
-                                    <td colspan="2"><Select options={this.state.typeOptions}></Select></td>
-                                    <td colspan="2"><button type="button" className="btn btn-primary btn-sm border" onClick={(event)=>{}} colspan="2">and</button></td>
-                                    <td><i className="fa fa-minus-square-o" aria-hidden="true" colspan="2"></i></td>
-                                </tr>
-                            </table>  
-                                <h6>or</h6>
-                                <button type="button" className="btn btn-light btn-sm border" onClick={(event)=>{}} colspan="2">Add rule group</button>                   
+                                <h6>Show this field group if</h6>
+                            {this.state.locationRuleArray.map((locationrulearray, indexRuleArray) => {
+                            return(
+                            <div>
+                            <table className="border col-md-12">
+                    
+                                {locationrulearray.locationTableArray.map((locationTableArray, indexTableArray) => {
+                                return(
+                                <tr className="border">
+                                    <td colspan="2"><Select value={this.state.locationRuleArray[indexRuleArray].locationRule[indexTableArray]} options={this.state.locationRuleArray[indexRuleArray].locationRuleOptions} onChange={(event)=>{console.log(event); this.handleLocationRule(event.value, indexRuleArray, indexTableArray); this.state.locationRuleArray[indexRuleArray].locationRule[indexTableArray]=event; this.setState({locationRuleArray: this.state.locationRuleArray})}}></Select></td>
+                                    <td colspan="2"><Select value={this.state.locationRuleArray[indexRuleArray].equateRule[indexTableArray]} options={this.state.locationRuleArray[indexRuleArray].equateOptions[indexTableArray].options} onChange={(event) => {console.log(event); this.state.locationRuleArray[indexRuleArray].equateRule[indexTableArray]=event; this.setState({locationRuleArray: this.state.locationRuleArray})}}></Select></td>
+                                    <td colspan="2"><Select value={this.state.locationRuleArray[indexRuleArray].typeRule[indexTableArray]} options={this.state.locationRuleArray[indexRuleArray].typeOptions[indexTableArray].options} onChange={(event) => {this.state.locationRuleArray[indexRuleArray].typeRule[indexTableArray]=event; this.setState({locationRuleArray: this.state.locationRuleArray})}}></Select></td>
+                                    <td colspan="2"><button type="button" className="btn btn-primary btn-sm border" onClick={(event)=>{this.state.locationRuleArray[indexRuleArray].locationTableArray.push(0); this.state.locationRuleArray[indexRuleArray].locationRuleOptions.push(this.state.locationRuleArray[indexRuleArray].locationRuleOptions[0]); this.state.locationRuleArray[indexRuleArray].equateOptions.push(this.state.locationRuleArray[indexRuleArray].equateOptions[0]); this.state.locationRuleArray[indexRuleArray].typeOptions.push(this.state.locationRuleArray[indexRuleArray].typeOptions[0]); this.state.locationRuleArray[indexRuleArray].locationRule.push(this.state.locationRuleArray[indexRuleArray].locationRule[0]); this.state.locationRuleArray[indexRuleArray].equateRule.push(this.state.locationRuleArray[indexRuleArray].equateRule[0]); this.state.locationRuleArray[indexRuleArray].typeRule.push(this.state.locationRuleArray[indexRuleArray].typeRule[0]); this.setState({locationTableArray: this.state.locationTableArray})}} colspan="2">and</button></td>
+                                    {(indexRuleArray == 0 && indexTableArray == 0) ? <td></td> : <td><i className="fa fa-minus-square-o" aria-hidden="true" colspan="2" onClick={(event)=>{this.state.locationRuleArray[indexRuleArray].locationTableArray.splice(indexTableArray,1); this.state.locationRuleArray[indexRuleArray].locationRuleOptions.splice(indexTableArray,1); this.state.locationRuleArray[indexRuleArray].equateOptions.splice(indexTableArray,1); this.state.locationRuleArray[indexRuleArray].typeOptions.splice(indexTableArray,1); this.state.locationRuleArray[indexRuleArray].locationRule.splice(indexTableArray,1); this.state.locationRuleArray[indexRuleArray].equateRule.splice(indexTableArray,1); this.state.locationRuleArray[indexRuleArray].typeRule.splice(indexTableArray,1); if(this.state.locationRuleArray[indexRuleArray].locationTableArray.length == 0) {this.state.locationRuleArray.splice(indexRuleArray,1)}this.setState({locationTableArray: this.state.locationTableArray})}}></i></td>}
+                                </tr>                                
+                                )})}                                                          
+                            </table>                           
+                            
+                            <h6>or</h6>                               
+                            
+                            </div>
+                            
+                            
+                            )})}
+                                <button type="button" className="btn btn-light btn-sm border" colspan="2" 
+                                onClick={(event)=>{let tempRulesObj = JSON.parse(JSON.stringify(this.state.rules)); this.state.locationRuleArray.push(tempRulesObj); this.setState({locationRuleArray: this.state.locationRuleArray});  }}>Add rule group</button>                   
                         </tr>
                     </table>
                 </div>

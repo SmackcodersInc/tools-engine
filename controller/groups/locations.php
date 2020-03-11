@@ -117,7 +117,7 @@ class LocationRule
 
 	}
 
-	public static function getPostStatusRule( $choices, $rule ) {
+	public static function getPostStatusRule() {
 
 		global $wp_post_statuses;
 
@@ -139,8 +139,7 @@ class LocationRule
 
 	}
 
-	public static function getPostFormatRule( $choices, $rule ) {
-
+	public static function getPostFormatRule() {
 		$formatChoices = get_post_format_strings();	
 		$postFormat = $this->labelNameFormat($formatChoices);		
 		echo wp_json_encode($postFormat);
@@ -155,8 +154,8 @@ class LocationRule
 
 		foreach ($postCategory as $pKey => $pValues){
 
-			$formatChoicess[$i]['value'] = $pValues->name;
-			$formatChoicess[$i]['slug'] = $pValues->slug;
+			$formatChoicess[$i]['label'] = $pValues->name;
+			$formatChoicess[$i]['value'] = $pValues->slug;
 			$i++;
 
 		}	
