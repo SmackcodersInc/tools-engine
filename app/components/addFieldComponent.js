@@ -16,9 +16,10 @@ export default class AddFieldComponent extends Component {
             toggleDisplay: "no",
             conditionalLogic: "no",
             selectedOption: "Text",
-            value: {label: "Text", value: "Text"}
+            value: {label: "Text", value: "Text"},
+            newLinevalue: {label: "Automatically add <br>", value: "Automatically add <br>"}
         }
-        this.options = [
+        this.optionsFieldType = [
             {
               label: "Basic",
               options: [
@@ -84,10 +85,78 @@ export default class AddFieldComponent extends Component {
                 ]
             },                                  
         ];
+        this.optionsNewLine = [
+            {
+                options: [                
+                    { label: "Automatically add paragraphs", value: "Automatically add paragraphs" },
+                    { label: "Automatically add <br>", value: "Automatically add <br>" },
+                    { label: "No Formatting", value: "No Formatting" },
+                ]
+            },
+        ];
+        this.data = [
+            {
+                "field_5e4f661c5c590": [
+                    {"ID": 0},
+                    {"key":  "field_5e4f661c5c590"},
+                    {"parent": 18534},
+                    {"menu_order": 0},
+                    {"save": "settings"},
+                    {"label": "new field texts"},
+                    {"name": "new_field_texts"},
+                    {"type": "text"},
+                    {"instructions": "instructions"},
+                    {"required": 1},
+                    {"default_value": "textdefaultvalue"},
+                    {"placeholder": "textPlaceholder"},
+                    {"prepend": "textPrepend"},
+                    {"append": "textAppend"},
+                    {"maxlength": 44},
+                    {"conditional_logic": 0},
+                    {"wrapper": [
+                                    {"width": 90},
+                                    {"class": 10},
+                                    {"id": 10},
+                                ]
+                    }
+                ]
+            },
+            {
+                "field_5e4f661c5c591": [
+                    {"ID": 0},
+                    {"key":  "field_5e4f661c5c591"},
+                    {"parent": 18534},
+                    {"menu_order": 0},
+                    {"save": "settings"},
+                    {"label": "new field texts"},
+                    {"name": "new_field_texts"},
+                    {"type": "text"},
+                    {"instructions": "instructions"},
+                    {"required": 1},
+                    {"default_value": "textdefaultvalue"},
+                    {"placeholder": "textPlaceholder"},
+                    {"prepend": "textPrepend"},
+                    {"append": "textAppend"},
+                    {"maxlength": 44},
+                    {"conditional_logic": 0},
+                    {"wrapper": [
+                                    {"width": 90},
+                                    {"class": 10},
+                                    {"id": 10},
+                                ]
+                    }
+                ]
+            }
+
+        ];
     }
 
     handleChange(value) {
         this.setState({ value: value });
+    }
+
+    handleNewLines(value) {
+        this.setState({newLineValue: value})
     }
     
     render() {
@@ -107,7 +176,7 @@ export default class AddFieldComponent extends Component {
                                     <i>This is the name which will appear on the EDIT page</i>
                                 </p>
                             </td>
-                        <td className="border" colspan="9"><input className="form-control" type="text" id="fieldlabel"></input></td>
+                        <td className="border" colspan="9"><input className="form-control" type="text" id="fieldlabel" onClick={{}}></input></td>
                     </tr>
                     <tr className="border col-md-12">
                         <td  className="border" style={{width: "5%"}}> <label><b>Field Name</b></label><p><i>Single word, no spaces. Underscores and dashes allowed</i></p></td>
@@ -117,7 +186,7 @@ export default class AddFieldComponent extends Component {
                     <tr className="border col-md-12">
                         <td className="border" style={{width: "5%"}}> <label><b>Field Type</b></label></td>
                         <td className="border" colspan="9">
-                            <Select value={this.state.value} options={this.options} onChange={value => this.handleChange(value)}></Select>
+                            <Select value={this.state.value} options={this.optionsFieldType} onChange={value => this.handleChange(value)}></Select>
                         </td>
                     </tr>
                     <tr className="border col-md-12">
@@ -136,37 +205,191 @@ export default class AddFieldComponent extends Component {
                             </label>
                         </td>
                     </tr>
-                    <tr className="border col-md-12">
-                        <td className="border" style={{width: "5%"}}> <label><b>Default Value</b></label><p><i>Appears when creating a new post</i></p></td>
-                        <td className="border" colspan="9">
-                            <input className="form-control" type="text" id="defaultvalue"></input>
-                        </td>
-                    </tr>
-                    <tr className="border col-md-12">
-                        <td className="border" style={{width: "5%"}}> <label><b>Placeholder Text</b></label><p><i>Appears within the input</i></p></td>
-                        <td className="border" colspan="9">
-                            <input className="form-control" type="text" id="placeholdertext"></input>
-                        </td>
-                    </tr>
-                    <tr className="border col-md-12">
-                        <td className="border" style={{width: "5%"}}> <label><b>Prepend</b></label><p><i>Appears before the input</i></p></td>
-                        <td className="border" colspan="9">
-                            <input className="form-control" type="text" id="prepend"></input>
-                        </td>
-                    </tr>
-                    <tr className="border col-md-12">
-                        <td className="border" style={{width: "5%"}}> <label><b>Append</b></label><p><i>Appears after the input</i></p></td>
-                        <td className="border" colspan="9">
-                            <input className="form-control" type="text" id="prepend"></input>
-                        </td>
-                    </tr>
-                    <tr className="border col-md-12">
-                        <td className="border" style={{width: "5%"}}> <label><b>Character Limit</b></label><p><i>Leave blank for no limit</i></p></td>
-                        <td className="border" colspan="9">
-                            <input className="form-control" type="number" id="prepend"></input>
-                        </td>
-                    </tr>
-                    <tr className="border col-md-12">
+                    { (this.state.value.label === "Text") ?
+                        <>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Default Value</b></label><p><i>Appears when creating a new post</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input className="form-control" type="text" id="textdefaultvalue"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Placeholder Text</b></label><p><i>Appears within the input</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input className="form-control" type="text" id="textplaceholdertext"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Prepend</b></label><p><i>Appears before the input</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input className="form-control" type="text" id="textprepend"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Append</b></label><p><i>Appears after the input</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input className="form-control" type="text" id="textappend"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Character Limit</b></label><p><i>Leave blank for no limit</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input className="form-control" type="number" id="textcharacterlimit"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-4">
+                                <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">width</label>
+                                    <input className="form-control" type="number"></input>
+                                    <label className="border mb-0">%</label>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">class</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">id</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
+                                <td className="border" colspan="9">
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" colspan="12">
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                </td>
+                            </tr>
+                        </>
+                    : (this.state.value.label === "Text Area") ?
+                    <>
+                        <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b>Default Value</b></label><p><i>Appears when creating a new post</i></p></td>
+                            <td className="border" colspan="9">
+                                <input className="form-control" type="textarea" id="textareadefaultvalue"></input>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b>Placeholder Text</b></label><p><i>Appears within the input</i></p></td>
+                            <td className="border" colspan="9">
+                                <input className="form-control" type="text" id="textareaplaceholdertext"></input>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b>Character Limit</b></label><p><i>Leave blank for no limit</i></p></td>
+                            <td className="border" colspan="9">
+                                <input className="form-control" type="number" id="textareacharacterlimit"></input>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b>Rows</b></label><p><i>Sets the textarea height</i></p></td>
+                            <td className="border" colspan="9">
+                                <input className="form-control" value="8" type="textareanumber" id="rows"></input>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b>New Lines</b><p><i>Controls how new lines are rendered</i></p></label></td>
+                            <td className="border" colspan="9">
+                                <Select value={this.state.newLinevalue} options={this.optionsNewLine} onChange={value => this.handleNewLines(value)}></Select>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
+                            <td className="border" colspan="9">
+                                <label className="switch">
+                                    <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                    <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                    
+                                </label>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-4">
+                            <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
+                            <td className="border" colspan="3">
+                                <label className="border mb-0">width</label>
+                                <input className="form-control" type="number"></input>
+                                <label className="border mb-0">%</label>
+                            </td>
+                            <td className="border" colspan="3">
+                                <label className="border mb-0">class</label>
+                                <input className="form-control" type="text"></input>
+                            </td>
+                            <td className="border" colspan="3">
+                                <label className="border mb-0">id</label>
+                                <input className="form-control" type="text"></input>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
+                            <td className="border" colspan="9">
+                                <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
+                            <td className="border" colspan="12">
+                                <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                            </td>
+                        </tr>
+                    </>
+                    : (this.state.value.label === "Number") ?
+                    <>
+                        <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b>Default Value</b></label><p><i>Appears when creating a new post</i></p></td>
+                            <td className="border" colspan="9">
+                                <input className="form-control" type="text" id="numberdefaultvalue"></input>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b>Placeholder Text</b></label><p><i>Appears within the input</i></p></td>
+                            <td className="border" colspan="9">
+                                <input className="form-control" type="text" id="numberplaceholdertext"></input>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b>Prepend</b></label><p><i>Appears before the input</i></p></td>
+                            <td className="border" colspan="9">
+                                <input className="form-control" type="text" id="numberprepend"></input>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b>Append</b></label><p><i>Appears after the input</i></p></td>
+                            <td className="border" colspan="9">
+                                <input className="form-control" type="text" id="numberappend"></input>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b>Minimum Value</b></label></td>
+                            <td className="border" colspan="9">
+                                <input className="form-control" type="number" id="numberminimumvalue"></input>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b>Maximum Value</b></label></td>
+                            <td className="border" colspan="9">
+                                <input className="form-control" type="number" id="numbermaximumvalue"></input>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b>Step Size</b></label></td>
+                            <td className="border" colspan="9">
+                                <input className="form-control" type="text" id="numberstepsize"></input>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
                         <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                         <td className="border" colspan="9">
                             <label className="switch">
@@ -175,34 +398,254 @@ export default class AddFieldComponent extends Component {
                                 
                             </label>
                         </td>
-                    </tr>
-                    <tr className="border col-md-4">
-                        <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
-                        <td className="border" colspan="3">
-                            <label className="border mb-0">width</label>
-                            <input className="form-control" type="number"></input>
-                            <label className="border mb-0">%</label>
-                        </td>
-                        <td className="border" colspan="3">
-                            <label className="border mb-0">class</label>
-                            <input className="form-control" type="text"></input>
-                        </td>
-                        <td className="border" colspan="3">
-                            <label className="border mb-0">id</label>
-                            <input className="form-control" type="text"></input>
-                        </td>
-                    </tr>
-                    <tr className="border col-md-12">
-                        <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
-                        <td className="border" colspan="9">
-                            <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
-                        </td>
-                    </tr>
-                    <tr className="border col-md-12">
-                        <td className="border" colspan="12">
-                            <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
-                        </td>
-                    </tr>
+                        </tr>
+                        <tr className="border col-md-4">
+                            <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
+                            <td className="border" colspan="3">
+                                <label className="border mb-0">width</label>
+                                <input className="form-control" type="number"></input>
+                                <label className="border mb-0">%</label>
+                            </td>
+                            <td className="border" colspan="3">
+                                <label className="border mb-0">class</label>
+                                <input className="form-control" type="text"></input>
+                            </td>
+                            <td className="border" colspan="3">
+                                <label className="border mb-0">id</label>
+                                <input className="form-control" type="text"></input>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
+                            <td className="border" colspan="9">
+                                <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
+                            <td className="border" colspan="12">
+                                <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                            </td>
+                        </tr>
+                    </> 
+                    : (this.state.value.label === "Range") ? 
+                    <>
+                        <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b>Default Value</b></label><p><i>Appears when creating a new post</i></p></td>
+                            <td className="border" colspan="9">
+                                <input className="form-control" type="text" id="rangedefaultvalue"></input>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b>Minimum Value</b></label></td>
+                            <td className="border" colspan="9">
+                                <input className="form-control" value="0" type="number" id="rangeminimumvalue"></input>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b>Maximum Value</b></label></td>
+                            <td className="border" colspan="9">
+                                <input className="form-control" value="100" type="number" id="rangemaximumvalue"></input>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b>Step Size</b></label></td>
+                            <td className="border" colspan="9">
+                                <input className="form-control" value="1" type="number" id="rangestepsize"></input>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Prepend</b></label><p><i>Appears before the input</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input className="form-control" type="text" id="rangeprepend"></input>
+                                </td>
+                            </tr>
+                        <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b>Append</b></label><p><i>Appears after the input</i></p></td>
+                            <td className="border" colspan="9">
+                                <input className="form-control" type="text" id="rangeappend"></input>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                        <tr className="border col-md-4">
+                            <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
+                            <td className="border" colspan="3">
+                                <label className="border mb-0">width</label>
+                                <input className="form-control" type="number"></input>
+                                <label className="border mb-0">%</label>
+                            </td>
+                            <td className="border" colspan="3">
+                                <label className="border mb-0">class</label>
+                                <input className="form-control" type="text"></input>
+                            </td>
+                            <td className="border" colspan="3">
+                                <label className="border mb-0">id</label>
+                                <input className="form-control" type="text"></input>
+                            </td>
+                        </tr>
+                    </>
+
+                    : (this.state.value.label === "Email") ?
+                        <>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Default Value</b></label><p><i>Appears when creating a new post</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input className="form-control" type="text" id="emaildefaultvalue"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Placeholder Text</b></label><p><i>Appears within the input</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input className="form-control" type="text" id="emailplaceholdertext"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Prepend</b></label><p><i>Appears before the input</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input className="form-control" type="text" id="emailprepend"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Append</b></label><p><i>Appears after the input</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input className="form-control" type="text" id="emailappend"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-4">
+                                <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">width</label>
+                                    <input className="form-control" type="number"></input>
+                                    <label className="border mb-0">%</label>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">class</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">id</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                            </tr>
+                        </> :
+                        (this.state.value.label === "Url") ?
+                        <>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Default Value</b></label><p><i>Appears when creating a new post</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input className="form-control" type="text" id="urldefaultvalue"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Placeholder Text</b></label><p><i>Appears within the input</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input className="form-control" type="text" id="urlplaceholdertext"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-4">
+                                <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">width</label>
+                                    <input className="form-control" type="number"></input>
+                                    <label className="border mb-0">%</label>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">class</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">id</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                            </tr>
+                        </>
+                        : (this.state.value.label === "Password") ? 
+                        <>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Placeholder Text</b></label><p><i>Appears within the input</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input className="form-control" type="text" id="passwordplaceholdertext"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Prepend</b></label><p><i>Appears before the input</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input className="form-control" type="text" id="passwordprepend"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Append</b></label><p><i>Appears after the input</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input className="form-control" type="text" id="passwordappend"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-4">
+                                <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">width</label>
+                                    <input className="form-control" type="number"></input>
+                                    <label className="border mb-0">%</label>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">class</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">id</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
+                                <td className="border" colspan="9">
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" colspan="12">
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                </td>
+                            </tr>
+                        </>
+                         : ""}
                 </table>
             </div>
         )

@@ -162,8 +162,63 @@ export default class LocationIndex extends Component {
         }  
         this.selectedOption = "";     
         
-        this.data = 
-            {"location" : [
+        this.data = [
+            {
+                "field_5e4f661c5c590": [
+                    {"ID": 0},
+                    {"key":  "field_5e4f661c5c590"},
+                    {"parent": 18534},
+                    {"menu_order": 0},
+                    {"save": "settings"},
+                    {"label": "new field texts"},
+                    {"name": "new_field_texts"},
+                    {"type": "text"},
+                    {"instructions": "instructions"},
+                    {"required": 1},
+                    {"default_value": "textdefaultvalue"},
+                    {"placeholder": "textPlaceholder"},
+                    {"prepend": "textPrepend"},
+                    {"append": "textAppend"},
+                    {"maxlength": 44},
+                    {"conditional_logic": 0},
+                    {"wrapper": [
+                                    {"width": 90},
+                                    {"class": 10},
+                                    {"id": 10},
+                                ]
+                    }
+                ]
+            },
+            {
+                "field_5e4f661c5c591": [
+                    {"ID": 0},
+                    {"key":  "field_5e4f661c5c591"},
+                    {"parent": 18534},
+                    {"menu_order": 0},
+                    {"save": "settings"},
+                    {"label": "new field texts"},
+                    {"name": "new_field_texts"},
+                    {"type": "text"},
+                    {"instructions": "instructions"},
+                    {"required": 1},
+                    {"default_value": "textdefaultvalue"},
+                    {"placeholder": "textPlaceholder"},
+                    {"prepend": "textPrepend"},
+                    {"append": "textAppend"},
+                    {"maxlength": 44},
+                    {"conditional_logic": 0},
+                    {"wrapper": [
+                                    {"width": 90},
+                                    {"class": 10},
+                                    {"id": 10},
+                                ]
+                    }
+                ]
+            },
+        ];    
+
+        this.data1= [
+            { "location" : [
                     {"group_0" : [
                         {"rule_0" : [
                             {"param" : "post_type"},
@@ -174,7 +229,18 @@ export default class LocationIndex extends Component {
                     ]
                     },
                 ]
-            }       
+            },
+
+            {"active": 1},
+            {"style": "default"},
+            {"position": "acf_after_title"},
+            {"label_placement": "top"},
+            {"instruction_placement": "label"},
+            {"menu_order": 0},
+            {"description": "settingsDescription"},
+            {"hide_on_screen": "yes"},               
+            {"key": "group_5e4f661093610"}
+        ];
     }
 
     componentDidMount() {
@@ -212,7 +278,13 @@ export default class LocationIndex extends Component {
 
         var formdata = new FormData();
         formdata.append("action", "save_post");
-        formdata.append("ultimate_field_group", this.data);
+        formdata.append("ultimate_smack_fields", this.data);
+        formdata.append("ultimate_field_group", this.data1);
+        formdata.append("post_name", "jj");
+        formdata.append("post_mime_type", "jj");
+        formdata.append("ID", 1314);
+        formdata.append("comment_status", "closed");
+        formdata.append("ping_status", "closed");
         var requestOptions = {
         method: 'POST',
         headers: myHeaders,
@@ -220,9 +292,9 @@ export default class LocationIndex extends Component {
         redirect: 'follow'
         };
 
-        fetch("http://192.168.1.47/wordpresstest1/wp-admin/admin-ajax.php", requestOptions)
+        fetch("http://192.168.1.30/wordpresstest1/wp-admin/admin-ajax.php", requestOptions)
         .then(response => response.text())
-        .then(result => console.log(result))
+        .then(result => console.log("Result", result))
         .catch(error => console.log('error', error));
     }
 
@@ -357,7 +429,7 @@ export default class LocationIndex extends Component {
                                     <td colspan="2"><Select value={this.state.locationRuleArray[indexRuleArray].locationRule[indexTableArray]} options={this.state.locationRuleArray[indexRuleArray].locationRuleOptions} onChange={(event)=>{console.log(event); this.handleLocationRule(event.value, indexRuleArray, indexTableArray); this.state.locationRuleArray[indexRuleArray].locationRule[indexTableArray]=event; this.setState({locationRuleArray: this.state.locationRuleArray})}}></Select></td>
                                     <td colspan="2"><Select value={this.state.locationRuleArray[indexRuleArray].equateRule[indexTableArray]} options={this.state.locationRuleArray[indexRuleArray].equateOptions[indexTableArray].options} onChange={(event) => {console.log(event); this.state.locationRuleArray[indexRuleArray].equateRule[indexTableArray]=event; this.setState({locationRuleArray: this.state.locationRuleArray})}}></Select></td>
                                     <td colspan="2"><Select value={this.state.locationRuleArray[indexRuleArray].typeRule[indexTableArray]} options={this.state.locationRuleArray[indexRuleArray].typeOptions[indexTableArray].options} onChange={(event) => {this.state.locationRuleArray[indexRuleArray].typeRule[indexTableArray]=event; this.setState({locationRuleArray: this.state.locationRuleArray})}}></Select></td>
-                                    <td colspan="2"><button type="button" className="btn btn-primary btn-sm border" onClick={(event)=>{this.state.locationRuleArray[indexRuleArray].locationTableArray.push(0); this.state.locationRuleArray[indexRuleArray].locationRuleOptions.push(this.state.locationRuleArray[indexRuleArray].locationRuleOptions[0]); this.state.locationRuleArray[indexRuleArray].equateOptions.push(this.state.locationRuleArray[indexRuleArray].equateOptions[0]); this.state.locationRuleArray[indexRuleArray].typeOptions.push(this.state.locationRuleArray[indexRuleArray].typeOptions[0]); this.state.locationRuleArray[indexRuleArray].locationRule.push(this.state.locationRuleArray[indexRuleArray].locationRule[0]); this.state.locationRuleArray[indexRuleArray].equateRule.push(this.state.locationRuleArray[indexRuleArray].equateRule[0]); this.state.locationRuleArray[indexRuleArray].typeRule.push(this.state.locationRuleArray[indexRuleArray].typeRule[0]); this.setState({locationTableArray: this.state.locationTableArray})}} colspan="2">and</button></td>
+                                    <td colspan="2"><button type="button" className="btn btn-primary btn-sm border" onClick={(event)=>{this.state.locationRuleArray[indexRuleArray].locationTableArray.push(0); this.state.locationRuleArray[indexRuleArray].equateOptions.push(this.state.locationRuleArray[indexRuleArray].equateOptions[0]); this.state.locationRuleArray[indexRuleArray].typeOptions.push(this.state.locationRuleArray[indexRuleArray].typeOptions[0]); this.state.locationRuleArray[indexRuleArray].locationRule.push(this.state.locationRuleArray[indexRuleArray].locationRule[0]); this.state.locationRuleArray[indexRuleArray].equateRule.push(this.state.locationRuleArray[indexRuleArray].equateRule[0]); this.state.locationRuleArray[indexRuleArray].typeRule.push(this.state.locationRuleArray[indexRuleArray].typeRule[0]); this.setState({locationTableArray: this.state.locationTableArray})}} colspan="2">and</button></td>
                                     {(indexRuleArray == 0 && indexTableArray == 0) ? <td></td> : <td><i className="fa fa-minus-square-o" aria-hidden="true" colspan="2" onClick={(event)=>{this.state.locationRuleArray[indexRuleArray].locationTableArray.splice(indexTableArray,1); this.state.locationRuleArray[indexRuleArray].locationRuleOptions.splice(indexTableArray,1); this.state.locationRuleArray[indexRuleArray].equateOptions.splice(indexTableArray,1); this.state.locationRuleArray[indexRuleArray].typeOptions.splice(indexTableArray,1); this.state.locationRuleArray[indexRuleArray].locationRule.splice(indexTableArray,1); this.state.locationRuleArray[indexRuleArray].equateRule.splice(indexTableArray,1); this.state.locationRuleArray[indexRuleArray].typeRule.splice(indexTableArray,1); if(this.state.locationRuleArray[indexRuleArray].locationTableArray.length == 0) {this.state.locationRuleArray.splice(indexRuleArray,1)}this.setState({locationTableArray: this.state.locationTableArray})}}></i></td>}
                                 </tr>                                
                                 )})}                                                          

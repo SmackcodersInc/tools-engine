@@ -31,7 +31,7 @@ export default class Index extends Component {
 
     componentDidMount() {
         // console.log('test', document.getElementById('publish'));
-        // document.getElementById('publish').onsubmit = this.onPublish;
+        document.getElementById('publish').onclick = this.onPublish;
     }
 
     onPublish() {
