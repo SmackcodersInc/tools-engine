@@ -17,7 +17,8 @@ export default class AddFieldComponent extends Component {
             conditionalLogic: "no",
             selectedOption: "Text",
             value: {label: "Text", value: "Text"},
-            newLinevalue: {label: "Automatically add <br>", value: "Automatically add <br>"}
+            newLinevalue: {label: "Automatically add <br>", value: "Automatically add <br>"},
+            imagePreviewSize: { label: "Medium (300 x 300)", value: "Medium (300 x 300)" }
         }
         this.optionsFieldType = [
             {
@@ -91,6 +92,18 @@ export default class AddFieldComponent extends Component {
                     { label: "Automatically add paragraphs", value: "Automatically add paragraphs" },
                     { label: "Automatically add <br>", value: "Automatically add <br>" },
                     { label: "No Formatting", value: "No Formatting" },
+                ]
+            },
+        ];
+        this.optionsImagePreviewSize = [
+            {
+                options: [  
+                    { label: "Thumbnail (150 x 150)", value: "Thumbnail (150 x 150)" },              
+                    { label: "Medium (300 x 300)", value: "Medium (300 x 300)" },                    
+                    { label: "Large (1024 X 1024)", value: "Large (1024 X 1024)" },
+                    { label: "Medium_large", value: "Medium_large" },
+                    { label: "Post Thumbnail(1568 x 9999)", value: "Post Thumbnail(1568 x 9999)" },
+                    { label: "Full Size", value: "Full Size" },
                 ]
             },
         ];
@@ -645,7 +658,170 @@ export default class AddFieldComponent extends Component {
                                 </td>
                             </tr>
                         </>
-                         : ""}
+                         : (this.state.value.label === "Image") ? 
+                         <>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Return Format</b></label><p><i>Appears within the input</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input type="radio" id="male" name="gender" value="male" />
+                                    <label for="male">Image Array</label>
+                                    <input type="radio" id="female" name="gender" value="female" />
+                                    <label for="female">Image URL</label>
+                                    <input type="radio" id="other" name="gender" value="other" />
+                                    <label for="other">Image ID</label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Preview Size</b></label></td>
+                                <td className="border" colspan="9">
+                                    <Select value={this.state.imagePreviewSize} options={this.optionsImagePreviewSize} onChange={value => this.setState({imagePreviewSize: value})}></Select>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Library</b></label><p><i>Limit the media library choice</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input type="radio" id="male" name="gender" value="all" />
+                                    <label for="male">All</label>
+                                    <input type="radio" id="female" name="gender" value="uploadedtopost" />
+                                    <label for="female">Uploaded to post</label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Minimum</b></label><p><i>Restrict which images can be uploaded</i></p></td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">Width</label>
+                                    <input className="form-control" type="text"></input>
+                                    <label className="border mb-0">px</label>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">Height</label>
+                                    <input className="form-control" type="text"></input>
+                                    <label className="border mb-0">px</label>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">File size</label>
+                                    <input className="form-control" type="text"></input>
+                                    <label className="border mb-0">MB</label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Maximum</b></label><p><i>Restrict which images can be uploaded</i></p></td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">Width</label>
+                                    <input className="form-control" type="text"></input>
+                                    <label className="border mb-0">px</label>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">Height</label>
+                                    <input className="form-control" type="text"></input>
+                                    <label className="border mb-0">px</label>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">File size</label>
+                                    <input className="form-control" type="text"></input>
+                                    <label className="border mb-0">MB</label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td  className="border" style={{width: "5%"}}> <label><b>Allowed file types</b></label><p><i>Comma separated list. Leave blank for all types</i></p></td>
+                                <td className="border" colspan="9"><input className="form-control" type="text" id="fieldname"></input></td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-4">
+                                <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">width</label>
+                                    <input className="form-control" type="number"></input>
+                                    <label className="border mb-0">%</label>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">class</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">id</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
+                                <td className="border" colspan="9">
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" colspan="12">
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                </td>
+                            </tr>
+                         </>
+                        : (this.state.value.label === "File") ?
+                        <>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Instructions</b></label><p><i>Instructions for authors. Shown when submitting data</i></p> </td>
+                                <td className="border" colspan="9">
+                                    <textarea class="form-control rounded-0" id="exampleFormControlTextarea2" rows="3"></textarea>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Required?</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({toggleDisplay: "yes"})} else {this.setState({toggleDisplay: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-4">
+                                <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">width</label>
+                                    <input className="form-control" type="number"></input>
+                                    <label className="border mb-0">%</label>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">class</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">id</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
+                                <td className="border" colspan="9">
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" colspan="12">
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                </td>
+                            </tr>
+                        </>
+                        : "" }
+                        
                 </table>
             </div>
         )
