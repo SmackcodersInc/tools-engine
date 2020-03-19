@@ -1356,6 +1356,18 @@ export default class AddFieldComponent extends Component {
                                 </td>
                             </tr>
                         </>
+                        : (this.state.value.label === "Link") ?
+                        <>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Return Value</b></label><p><i>Specify the returned value on front end</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input type="radio" id="linkarray" name="linkarray" value="linkarray" />
+                                    <label for="male">Link Array</label>
+                                    <input type="radio" id="linkurl" name="gender" value="female" />
+                                    <label for="female">Link URL</label>
+                                </td>
+                            </tr>
+                        </>
                         : "" }
                 </table>
             </div>
