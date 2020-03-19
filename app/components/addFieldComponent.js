@@ -19,7 +19,10 @@ export default class AddFieldComponent extends Component {
             conditionalLogic: "no",
             allowNull: "no",
             selectMultipleValues: "no",
+            toggle: "no",
             stylisedUI: "no",
+            allowCustom: "no",
+            allowNullRadioButton: "no",
             selectedOption: "Text",
             value: {label: "Text", value: "Text"},
             newLinevalue: {label: "Automatically add <br>", value: "Automatically add <br>"},
@@ -58,6 +61,7 @@ export default class AddFieldComponent extends Component {
                   { label: "Select", value: "Select" },
                   { label: "Checkbox", value: "Checkbox" },
                   { label: "Radio Button", value: "Radio Button" },
+                  { label: "Button Group", value: "Button Group"},
                   { label: "True/False", value: "True/False" }
                 
                 ]
@@ -135,6 +139,15 @@ export default class AddFieldComponent extends Component {
             },
         ];
         this.optionsReturnFormat = [
+            {
+                options: [
+                    { label: "Value", value: "Value" },
+                    { label: "Label", value: "Label"},
+                    { label: "Both (Array)", value: "Both (Array)" }
+                ]
+            }
+        ];
+        this.optionsReturnValue = [
             {
                 options: [
                     { label: "Value", value: "Value" },
@@ -1037,7 +1050,313 @@ export default class AddFieldComponent extends Component {
                                     <Select value={this.state.returnFormat} options={this.optionsReturnFormat} onChange={value => this.setState({returnFormat: value})}></Select>
                                 </td>
                             </tr> 
-                        </> : "" }
+                        </> : (this.state.value.label === "Checkbox") ?
+                        <>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Choices</b></label><p><i>Enter each choice on a new line.</i></p><p><i>For more control, you may specify both a value and label like this:</i></p> <p><i>red: Red</i></p></td>
+                                <td className="border" colspan="9">
+                                <textarea class="form-control rounded-0" id="wysiwygeditorTextarea2" rows="3"></textarea>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Allow Custom</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({allowCustom: "yes"})} else {this.setState({allowCustom: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.allowCustom == "yes") ? "left" : "right"}}>{this.state.allowCustom} </span>                                    
+                                    </label>  
+                                    <label> Allow 'custom' values to be added </label>                                  
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Default Value</b></label><p><i>Enter each default value on a new line</i></p> </td>
+                                <td className="border" colspan="9">
+                                <textarea class="form-control rounded-0" id="wysiwygeditorTextarea2" rows="3"></textarea>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Layout</b></label></td>
+                                <td className="border" colspan="9">
+                                    <input type="radio" id="male" name="gender" value="verical" />
+                                    <label for="male">Vertical</label>
+                                    <input type="radio" id="female" name="gender" value="horizontal" />
+                                    <label for="female">Horizontal</label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Toggle</b></label><p><i>Prepend an extra checkbox to toggle all choices</i></p></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({toggle: "yes"})} else {this.setState({toggle: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.toggle == "yes") ? "left" : "right"}}>{this.state.toggle}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Return Value</b></label><p><i>Specify the returned value on front end</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input type="radio" id="male" name="gender" value="male" />
+                                    <label for="male">Value</label>
+                                    <input type="radio" id="female" name="gender" value="female" />
+                                    <label for="female">Label</label>
+                                    <input type="radio" id="other" name="gender" value="other"/>
+                                    <label for="other">Both (Array)</label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-4">
+                                <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">width</label>
+                                    <input className="form-control" type="number"></input>
+                                    <label className="border mb-0">%</label>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">class</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">id</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
+                                <td className="border" colspan="9">
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" colspan="12">
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                </td>
+                            </tr>
+                        </>
+                        : (this.state.value.label === "Radio Button") ?
+                        <>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Choices</b></label><p><i>Enter each choice on a new line.</i></p><p><i>For more control, you may specify both a value and label like this:</i></p> <p><i>red: Red</i></p></td>
+                                <td className="border" colspan="9">
+                                <textarea class="form-control rounded-0" id="radiobuttonTextarea" rows="3"></textarea>
+                                </td>
+                            </tr> 
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Allow Null?</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({allowNullRadioButton: "yes"})} else {this.setState({allowNullRadioButton: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.allowNullRadioButton == "yes") ? "left" : "right"}}>{this.state.allowNullRadioButton}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Other</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({other: "yes"})} else {this.setState({other: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.other == "yes") ? "left" : "right"}}>{this.state.other} </span>                                    
+                                    </label>  
+                                    <label> Add 'other' choice to allow for custom values </label>                                  
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Default Value</b></label><p><i>Appears when creating a new post</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input className="form-control" type="text" id="radiobuttondefaultvalue"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Layout</b></label></td>
+                                <td className="border" colspan="9">
+                                    <input type="radio" id="male" name="gender" value="verical" />
+                                    <label for="male">Vertical</label>
+                                    <input type="radio" id="female" name="gender" value="horizontal" />
+                                    <label for="female">Horizontal</label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Return Value</b></label><p><i>Specify the returned value on front end</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input type="radio" id="male" name="gender" value="male" />
+                                    <label for="male">Value</label>
+                                    <input type="radio" id="female" name="gender" value="female" />
+                                    <label for="female">Label</label>
+                                    <input type="radio" id="other" name="gender" value="other"/>
+                                    <label for="other">Both (Array)</label>
+                                </td>
+                            </tr> 
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-4">
+                                <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">width</label>
+                                    <input className="form-control" type="number"></input>
+                                    <label className="border mb-0">%</label>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">class</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">id</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
+                                <td className="border" colspan="9">
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" colspan="12">
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                </td>
+                            </tr>                          
+                        </>
+                        : (this.state.value.label === "Button Group") ?
+                        <>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Choices</b></label><p><i>Enter each choice on a new line.</i></p><p><i>For more control, you may specify both a value and label like this:</i></p> <p><i>red: Red</i></p></td>
+                                <td className="border" colspan="9">
+                                <textarea class="form-control rounded-0" id="radiobuttonTextarea" rows="3"></textarea>
+                                </td>
+                            </tr> 
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Allow Null?</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({allowNullRadioButton: "yes"})} else {this.setState({allowNullRadioButton: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.allowNullRadioButton == "yes") ? "left" : "right"}}>{this.state.allowNullRadioButton}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Default Value</b></label><p><i>Appears when creating a new post</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input className="form-control" type="text" id="defaultvalue"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Layout</b></label></td>
+                                <td className="border" colspan="9">
+                                    <input type="radio" id="female" name="gender" value="horizontal" />
+                                    <label for="female">Horizontal</label>
+                                    <input type="radio" id="male" name="gender" value="verical" />
+                                    <label for="male">Vertical</label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Return Value</b></label><p><i>Specify the returned value on front end</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input type="radio" id="male" name="gender" value="male" />
+                                    <label for="male">Value</label>
+                                    <input type="radio" id="female" name="gender" value="female" />
+                                    <label for="female">Label</label>
+                                    <input type="radio" id="other" name="gender" value="other"/>
+                                    <label for="other">Both (Array)</label>
+                                </td>
+                            </tr> 
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-4">
+                                <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">width</label>
+                                    <input className="form-control" type="number"></input>
+                                    <label className="border mb-0">%</label>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">class</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">id</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                            </tr>
+                        </>
+                        : (this.state.value.label === "True/False") ?
+                        <>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Message</b></label><p><i>Displays text alongside the checkbox</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input className="form-control" type="text" id="textdefaultvalue"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Default</b></label></td>
+                                <td className="border" colspan="9">
+                                    <input type="checkbox" id="default" name="default" value="default" />
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Stylised UI</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({stylisedUI: "yes"})} else {this.setState({stylisedUI: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.stylisedUI == "yes") ? "left" : "right"}}>{this.state.stylisedUI}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-4">
+                                <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">width</label>
+                                    <input className="form-control" type="number"></input>
+                                    <label className="border mb-0">%</label>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">class</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">id</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                            </tr>
+                        </>
+                        : "" }
                 </table>
             </div>
         )
