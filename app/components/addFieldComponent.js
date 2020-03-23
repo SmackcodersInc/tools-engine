@@ -26,13 +26,25 @@ export default class AddFieldComponent extends Component {
             allowNullPostObject: "no",
             selectMultipleValues: "no",
             allowArchivesUrls: "no",
+            createTermsRelation: "no",
+            saveTermsRelation: "no",
+            loadTermsRelation: "no",
+            userSelectMultipleValues: "no",
             selectedOption: "Text",
+            dateMonthYearFormat: "d/m/y",
+            timeFormat: "g:i a",
+            checkedCustomDateMonthYearFormat: false,
+            checkedCustomTimeFormat: false,
+            timePickerDateMonthYearFormat: "d/m/y g:i a",
             value: {label: "Text", value: "Text"},
             newLinevalue: {label: "Automatically add <br>", value: "Automatically add <br>"},
             imagePreviewSize: { label: "Medium (300 x 300)", value: "Medium (300 x 300)" },
             tabs: { label: "Visual & Text", value:"Visual & Text" },
             toolBar: { label: "Full", value: "Full"},
-            returnFormat:{ label: "Value", value: "Value" }
+            returnFormat:{ label: "Value", value: "Value" },
+            relationTaxonomy: { label: "Category", value: "Category" },
+            relationAppearance: { label: "Checkbox", value: "Checkbox" },
+            datePickerWeek: { label: "Monday", value: "Monday"}
         }
         this.optionsFieldType = [
             {
@@ -177,6 +189,55 @@ export default class AddFieldComponent extends Component {
                 ]
             }
         ];
+        this.optionsRelationTaxonomy = [
+            {
+                options: [
+                    { label: "Category", value: "Category"},
+                    { label: "Tag", value: "Tag"},
+                    { label: "Format", value: "Format"}
+                ]
+            }
+        ];
+        this.optionsRelationAppearance = [
+            {
+                label: "Multiple Values",
+                options: [
+                    { label: "Checkbox", value: "Checkbox"},
+                    { label: "Multi Select", value: "Multi Select"}
+                ]
+            },
+            {
+                label: "Single Value",
+                options: [
+                    { label: "Radio Buttons", value: "Radio Buttons"},
+                    { label: "Select", value: "Select"}
+                ]
+            },
+           
+        ]; 
+        this.optionsUserRoles = [
+            {
+                options: [
+                    { label: "Administrator", value: "Administrator" },
+                    { label: "Author", value: "Author" },
+                    { label: "Contributor", value: "Contributor"},
+                    { label: "Subscriber", value: "Subscriber"},
+                    { label: "Editor", value: "Editor"}
+                ]
+            }
+        ];
+        this.optionsWeeks = [
+            {
+                options: [
+                    { label: "Sunday", value: "Sunday"},
+                    { label: "Monday", value: "Monday"},
+                    { label: "Tuesday", value: "Tuesday"},
+                    { label: "Wednesday", value: "Wednesday"},
+                    { label: "Thursday", value: "Thursday"},
+                    { label: "Friday", value: "Friday"}
+                ]
+            }
+        ];
         this.data = [
             {
                 "field_5e4f661c5c590": [
@@ -264,7 +325,6 @@ export default class AddFieldComponent extends Component {
                     <tr className="border col-md-12">
                         <td  className="border" style={{width: "5%"}}> <label><b>Field Name</b></label><p><i>Single word, no spaces. Underscores and dashes allowed</i></p></td>
                         <td className="border" colspan="9"><input className="form-control" type="text" id="fieldname"></input></td>
-
                     </tr>
                     <tr className="border col-md-12">
                         <td className="border" style={{width: "5%"}}> <label><b>Field Type</b></label></td>
@@ -1675,9 +1735,649 @@ export default class AddFieldComponent extends Component {
                                     <input type="checkbox" id="taxonomy" name="taxonomy" value="Taxonomy" />
                                     <label for="taxonomy"> Taxonomy</label><br></br>
                                 </td>
+                            </tr> 
+                            <tr className="border col-md-12">
+                                <td  className="border" style={{width: "5%"}}> <label><b>Elements</b></label><p><i>Specify the returned value on front end</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input type="checkbox" id="search" name="search" value="Search" />
+                                    <label for="search">Featured Image</label><br></br>
+                                </td>
                             </tr>
-                                
-                         </> : "" }
+                            <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b>Minimum posts</b></label></td>
+                            <td className="border" colspan="9">
+                                <input className="form-control" type="number" id="relationshipminimumposts"></input>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b>Maximum posts</b></label></td>
+                            <td className="border" colspan="9">
+                                <input className="form-control" type="number" id="relationshipmaximumposts"></input>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Return Format</b></label></td>
+                                <td className="border" colspan="9">
+                                    <input type="radio" id="postobjectreturnformat" name="gender" value="male" />
+                                    <label for="male">Post Object</label>
+                                    <input type="radio" id="postobjectretuenformat" name="gender" value="female" />
+                                    <label for="female">Post ID</label>
+                                </td>
+                        </tr> 
+                        <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
+                            <td className="border" colspan="9">
+                                <label className="switch">
+                                    <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                    <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                    
+                                </label>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-4">
+                            <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
+                            <td className="border" colspan="3">
+                                <label className="border mb-0">width</label>
+                                <input className="form-control" type="number"></input>
+                                <label className="border mb-0">%</label>
+                            </td>
+                            <td className="border" colspan="3">
+                                <label className="border mb-0">class</label>
+                                <input className="form-control" type="text"></input>
+                            </td>
+                            <td className="border" colspan="3">
+                                <label className="border mb-0">id</label>
+                                <input className="form-control" type="text"></input>
+                            </td>
+                        </tr>
+                            <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
+                            <td className="border" colspan="9">
+                                <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
+                            <td className="border" colspan="12">
+                                <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                            </td>
+                        </tr>                                     
+                         </> : (this.state.value.label === "Taxonomy") ?
+                         <>
+                            <tr className="border col-md-12">
+                                <td  className="border" style={{width: "5%"}}> <label><b>Taxonomy</b></label><p><i>Select the taxonomy to be displayed</i></p></td>
+                                <td className="border" colspan="9">
+                                    <Select value={this.state.relationTaxonomy} options={this.optionsRelationTaxonomy} onChange={value => this.setState({relationTaxonomy: value})}></Select>
+                                </td>
+                            </tr>
+                                                 
+                            <tr className="border col-md-12">
+                                <td  className="border" style={{width: "5%"}}> <label><b>Appearance</b></label><p><i>Select the appearance of this field</i></p></td>
+                                <td className="border" colspan="9">
+                                    <Select value={this.state.relationAppearance} options={this.optionsRelationAppearance} onChange={value => this.setState({relationAppearance: value})}></Select>   
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Create Terms</b></label><p><i>Allow new terms to be created whilst editing</i></p></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({createTermsRelation: "yes"})} else {this.setState({createTermsRelation: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.createTermsRelation == "yes") ? "left" : "right"}}>{this.state.createTermsRelation}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Save Terms</b></label><p><i>Connect selected terms to the post</i></p></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({saveTermsRelation: "yes"})} else {this.setState({saveTermsRelation: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.saveTermsRelation == "yes") ? "left" : "right"}}>{this.state.saveTermsRelation}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Load Terms</b></label><p><i>Load value from posts terms</i></p></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({loadTermsRelation: "yes"})} else {this.setState({loadTermsRelation: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.loadTermsRelation == "yes") ? "left" : "right"}}>{this.state.loadTermsRelation}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Return Value</b></label></td>
+                                <td className="border" colspan="9">
+                                    <input type="radio" id="male" name="gender" value="male" />
+                                    <label for="male">Term Object</label>
+                                    <input type="radio" id="female" name="gender" value="female" />
+                                    <label for="female">Term ID</label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-4">
+                                <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">width</label>
+                                    <input className="form-control" type="number"></input>
+                                    <label className="border mb-0">%</label>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">class</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">id</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                            </tr>
+                             <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
+                                <td className="border" colspan="9">
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" colspan="12">
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                </td>
+                            </tr>                             
+                         </> : (this.state.value.label === "User") ?
+                         <>
+                            <tr className="border col-md-12">
+                                <td  className="border" style={{width: "5%"}}> <label><b>Filter by role</b></label></td>
+                                <td className="border" colspan="9">
+                                    <Select
+                                        closeMenuOnSelect={false}
+                                        placeholder="All user roles"
+                                        // defaultValue={this.optionsFilterByPostType.options[0]}
+                                        isMulti
+                                        options={this.optionsUserRoles}
+                                        // styles={colourStyles}
+                                    />
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Allow Null?</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({allowNullRelation: "yes"})} else {this.setState({allowNullRelation: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.allowNullRelation == "yes") ? "left" : "right"}}>{this.state.allowNullRelation}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Select multiple values?</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({userSelectMultipleValues: "yes"})} else {this.setState({userSelectMultipleValues: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.userSelectMultipleValues == "yes") ? "left" : "right"}}>{this.state.userSelectMultipleValues}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Return Format</b></label><p><i>Appears within the input</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input type="radio" id="male" name="gender" value="male" />
+                                    <label for="male">User Array</label>
+                                    <input type="radio" id="female" name="gender" value="female" />
+                                    <label for="female">User Object</label>
+                                    <input type="radio" id="other" name="gender" value="other" />
+                                    <label for="other">User ID</label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-4">
+                                <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">width</label>
+                                    <input className="form-control" type="number"></input>
+                                    <label className="border mb-0">%</label>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">class</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">id</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                            </tr>
+                             <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
+                                <td className="border" colspan="9">
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" colspan="12">
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                </td>
+                            </tr>
+                            
+                         </> : (this.state.value.label === "Google Map") ? 
+                         <>  
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Center</b></label><p><i>Center the initial map</i></p></td>
+                                <td className="border" colspan="5">
+                                    <div className="d-flex">
+                                    <label className="border mb-0">lat</label>
+                                    <input className="form-control" type="text" placeholder="-37.81411"></input>
+                                    </div>
+                                </td>
+                                <td className="border" colspan="4">
+                                    <div className="d-flex">
+                                    <label className="border mb-0">lan</label>
+                                    <input className="form-control" type="text" placeholder="-144.96328"></input>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td  className="border" style={{width: "5%"}}> <label><b>Zoom</b></label><p><i>Set the initial zoom level</i></p></td>
+                                <td className="border" colspan="9">
+                                    <input className="form-control" type="text" id="fieldname" placeholder="14" />
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Height</b></label><p><i>Customize the map height</i></p></td>
+                                <td className="border" colspan="9">
+                                    <div className="d-flex">
+                                        <input className="form-control" type="text" placeholder="400"></input>
+                                        <label className="border mb-0">px</label>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-4">
+                                <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">width</label>
+                                    <input className="form-control" type="number"></input>
+                                    <label className="border mb-0">%</label>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">class</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">id</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                            </tr>
+                             <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
+                                <td className="border" colspan="9">
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" colspan="12">
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                </td>
+                            </tr>
+                         </> : (this.state.value.label === "Date Picker") ?
+                         <>
+                            <tr className="border col-md-12">
+                                <td  className="border" style={{width: "5%"}}> <label><b>Display Format</b></label><p><i>The format displayed when editing a post</i></p></td>
+                                <td className="border" colspan="9">
+                                    <div className="d-flex">
+                                        <input type="radio" id="male" name="gender" value="male" onClick={(event)=>{this.setState({dateMonthYearFormat: "d/m/y", checkedCustomDateMonthYearFormat: false})}}/>
+                                        <label for="male">21/03/2020</label>
+                                        <input type="text" id="datemonthyear" value="d/m/y"/>
+                                    </div>
+                                    <div className="d-flex">
+                                        <input type="radio" id="female" name="gender" value="female" onClick={(event)=>{this.setState({dateMonthYearFormat: "m/d/y", checkedCustomDateMonthYearFormat: false})}}/>
+                                        <label for="female">03/21/2020</label>
+                                        <input type="text" id="datemonthyear" value="m/d/y"/>
+                                    </div>
+                                    <div className="d-flex">
+                                        <input type="radio" id="other" name="gender" value="other" onClick={(event)=>{this.setState({dateMonthYearFormat: "F j, Y", checkedCustomDateMonthYearFormat: false})}}/>
+                                        <label for="other">March 21, 2020</label>
+                                        <input type="text" id="datemonthyear" value="F j, Y"/>
+                                    </div>
+                                    <div className="d-flex">
+                                        <input type="radio" id="other" name="gender" value="other" onClick={(event)=>{this.setState({checkedCustomDateMonthYearFormat: event.target.checked})}}/>
+                                        <label for="other">Custom</label>
+                                        <input type="text" id="datemonthyear" placeholder={this.state.dateMonthYearFormat} value={(this.state.checkedCustomDateMonthYearFormat) ? this.state.dateMonthYearFormat: ""} />
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td  className="border" style={{width: "5%"}}> <label><b>Return Format</b></label><p><i>The format returned via template functions</i></p></td>
+                                <td className="border" colspan="9">
+                                    <div className="d-flex">
+                                        <input type="radio" id="male" name="gender" value="male" onClick={(event)=>{this.setState({dateMonthYearFormat: "d/m/y", checkedCustomDateMonthYearFormat: false})}}/>
+                                        <label for="male">21/03/2020</label>
+                                        <input type="text" id="datemonthyear" value="d/m/y"/>
+                                    </div>
+                                    <div className="d-flex">
+                                        <input type="radio" id="female" name="gender" value="female" onClick={(event)=>{this.setState({dateMonthYearFormat: "m/d/y", checkedCustomDateMonthYearFormat: false})}}/>
+                                        <label for="female">03/21/2020</label>
+                                        <input type="text" id="datemonthyear" value="m/d/y"/>
+                                    </div>
+                                    <div className="d-flex">
+                                        <input type="radio" id="other" name="gender" value="other" onClick={(event)=>{this.setState({dateMonthYearFormat: "F j, Y", checkedCustomDateMonthYearFormat: false})}}/>
+                                        <label for="other">March 21, 2020</label>
+                                        <input type="text" id="datemonthyear" value="F j, Y"/>
+                                    </div>
+                                    <div className="d-flex">
+                                        <input type="radio" id="other" name="gender" value="other" onClick={(event)=>{this.setState({dateMonthYearFormat: "Ymd", checkedCustomDateMonthYearFormat: false})}}/>
+                                        <label for="other">20200321</label>
+                                        <input type="text" id="datemonthyear" value="Ymd"/>
+                                    </div>
+                                    <div className="d-flex">
+                                        <input type="radio" id="other" name="gender" value="other" onClick={(event)=>{this.setState({checkedCustomDateMonthYearFormat: event.target.checked})}}/>
+                                        <label for="other">Custom</label>
+                                        <input type="text" id="datemonthyear" placeholder={this.state.dateMonthYearFormat} value={(this.state.checkedCustomDateMonthYearFormat) ? this.state.dateMonthYearFormat: ""} />
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td  className="border" style={{width: "5%"}}> <label><b>Week Starts On</b></label></td>
+                                <td className="border" colspan="9">
+                                    <Select value={this.state.datePickerWeek} options={this.optionsWeeks} onChange={value => this.setState({relationTaxonomy: value})}></Select>   
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-4">
+                                <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">width</label>
+                                    <input className="form-control" type="number"></input>
+                                    <label className="border mb-0">%</label>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">class</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">id</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                            </tr>
+                             <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
+                                <td className="border" colspan="9">
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" colspan="12">
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                </td>
+                            </tr>
+                         </> : (this.state.value.label === "Date Time Picker") ?
+                         <>
+                             <tr className="border" colspan="12">
+                                <td  className="border" style={{width: "5%"}}> <label><b>Display Format</b></label><p><i>The format displayed when editing a post</i></p></td>
+                                    <td className="border" colspan="9">
+                                        <div className="d-flex">
+                                            <input type="radio" id="male" name="gender" value="male" onClick={(event)=>{this.setState({timePickerDateMonthYearFormat: "d/m/y g:i a", checkedCustomDateMonthYearFormat: false})}}/>
+                                            <label for="male">21/03/2020 1:51 pm</label>
+                                            <input type="text" id="datemonthyear" value="d/m/y g:i a"/>
+                                        </div>
+                                        <div className="d-flex">
+                                            <input type="radio" id="female" name="gender" value="female" onClick={(event)=>{this.setState({timePickerDateMonthYearFormat: "m/d/y g:i a", checkedCustomDateMonthYearFormat: false})}}/>
+                                            <label for="female">03/21/2020 1:51pm</label>
+                                            <input type="text" id="datemonthyear" value="m/d/y g:i a"/>
+                                        </div>
+                                        <div className="d-flex">
+                                            <input type="radio" id="other" name="gender" value="other" onClick={(event)=>{this.setState({timePickerDateMonthYearFormat: "F j, Y g:i a", checkedCustomDateMonthYearFormat: false})}}/>
+                                            <label for="other">March 21, 2020 1:51pm</label>
+                                            <input type="text" id="datemonthyear" value="F j, Y g:i a"/>
+                                        </div>
+                                        <div className="d-flex">
+                                            <input type="radio" id="other" name="gender" value="other" onClick={(event)=>{this.setState({timePickerDateMonthYearFormat: "Y-m-d H:i s", checkedCustomDateMonthYearFormat: false})}}/>
+                                            <label for="other">2020-03-21 13:51:48</label>
+                                            <input type="text" id="datemonthyear" value="Y-m-d H:i s"/>
+                                        </div>
+                                        <div className="d-flex">
+                                            <input type="radio" id="other" name="gender" value="other" onClick={(event)=>{this.setState({checkedCustomDateMonthYearFormat: event.target.checked})}}/>
+                                            <label for="other">Custom</label>
+                                            <input type="text" id="datemonthyear" placeholder={this.state.timePickerDateMonthYearFormat} value={(this.state.checkedCustomDateMonthYearFormat) ? this.state.timePickerDateMonthYearFormat: ""} />
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr className="border" colspan="12">
+                                <td  className="border" style={{width: "5%"}}> <label><b>Return Format</b></label><p><i>The format returned via template functions</i></p></td>
+                                    <td className="border" colspan="9">
+                                        <div className="d-flex">
+                                            <input type="radio" id="male" name="gender" value="male" onClick={(event)=>{this.setState({timePickerDateMonthYearFormat: "d/m/y g:i a", checkedCustomDateMonthYearFormat: false})}}/>
+                                            <label for="male">21/03/2020 1:51 pm</label>
+                                            <input type="text" id="datemonthyear" value="d/m/y g:i a"/>
+                                        </div>
+                                        <div className="d-flex">
+                                            <input type="radio" id="female" name="gender" value="female" onClick={(event)=>{this.setState({timePickerDateMonthYearFormat: "m/d/y g:i a", checkedCustomDateMonthYearFormat: false})}}/>
+                                            <label for="female">03/21/2020 1:51pm</label>
+                                            <input type="text" id="datemonthyear" value="m/d/y g:i a"/>
+                                        </div>
+                                        <div className="d-flex">
+                                            <input type="radio" id="other" name="gender" value="other" onClick={(event)=>{this.setState({timePickerDateMonthYearFormat: "F j, Y g:i a", checkedCustomDateMonthYearFormat: false})}}/>
+                                            <label for="other">March 21, 2020 1:51pm</label>
+                                            <input type="text" id="datemonthyear" value="F j, Y g:i a"/>
+                                        </div>
+                                        <div className="d-flex">
+                                            <input type="radio" id="other" name="gender" value="other" onClick={(event)=>{this.setState({timePickerDateMonthYearFormat: "Y-m-d H:i s", checkedCustomDateMonthYearFormat: false})}}/>
+                                            <label for="other">2020-03-21 13:51:48</label>
+                                            <input type="text" id="datemonthyear" value="Y-m-d H:i s"/>
+                                        </div>
+                                        <div className="d-flex">
+                                            <input type="radio" id="other" name="gender" value="other" onClick={(event)=>{this.setState({checkedCustomDateMonthYearFormat: event.target.checked})}}/>
+                                            <label for="other">Custom</label>
+                                            <input type="text" id="datemonthyear" placeholder={this.state.timePickerDateMonthYearFormat} value={(this.state.checkedCustomDateMonthYearFormat) ? this.state.timePickerDateMonthYearFormat: ""} />
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr className="border col-md-12">
+                                    <td  className="border" style={{width: "5%"}}> <label><b>Week Starts On</b></label></td>
+                                    <td className="border" colspan="9">
+                                        <Select value={this.state.datePickerWeek} options={this.optionsWeeks} onChange={value => this.setState({relationTaxonomy: value})}></Select>   
+                                    </td>
+                                </tr>
+                                <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-4">
+                                <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">width</label>
+                                    <input className="form-control" type="number"></input>
+                                    <label className="border mb-0">%</label>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">class</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">id</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                            </tr>
+                             <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
+                                <td className="border" colspan="9">
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" colspan="12">
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                </td>
+                            </tr>  
+                         </> : (this.state.value.label === "Time Picker") ?
+                         <>
+                            <tr className="border col-md-12">
+                                <td  className="border" style={{width: "5%"}}> <label><b>Display Format</b></label><p><i>The format displayed when editing a post</i></p></td>
+                                <td className="border" colspan="9">
+                                    <div className="d-flex">
+                                        <input type="radio" id="male" name="gender" value="male" onClick={(event)=>{this.setState({timeFormat: "g:i a", checkedCustomTimeFormat: false})}}/>
+                                        <label for="male">4:27 pm</label>
+                                        <input type="text" id="datemonthyear" value="g:i a"/>
+                                    </div>
+                                    <div className="d-flex">
+                                        <input type="radio" id="female" name="gender" value="female" onClick={(event)=>{this.setState({timeFormat: "H:i:s", checkedCustomTimeFormat: false})}}/>
+                                        <label for="female">16:27:21</label>
+                                        <input type="text" id="datemonthyear" value="H:i:s"/>
+                                    </div>
+                                    <div className="d-flex">
+                                        <input type="radio" id="other" name="gender" value="other" onClick={(event)=>{this.setState({checkedCustomTimeFormat: event.target.checked})}}/>
+                                        <label for="other">Custom</label>
+                                        <input type="text" id="datemonthyear" placeholder={this.state.timeFormat} value={(this.state.checkedCustomTimeFormat) ? this.state.timeFormat: ""} />
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td  className="border" style={{width: "5%"}}> <label><b>Return Format</b></label><p><i>The format returned via template functions</i></p></td>
+                                <td className="border" colspan="9">
+                                    <div className="d-flex">
+                                        <input type="radio" id="male" name="gender" value="male" onClick={(event)=>{this.setState({timeFormat: "g:i a", checkedCustomTimeFormat: false})}}/>
+                                        <label for="male">4:27 pm</label>
+                                        <input type="text" id="datemonthyear" value="g:i a"/>
+                                    </div>
+                                    <div className="d-flex">
+                                        <input type="radio" id="female" name="gender" value="female" onClick={(event)=>{this.setState({timeFormat: "H:i:s", checkedCustomTimeFormat: false})}}/>
+                                        <label for="female">16:27:21</label>
+                                        <input type="text" id="datemonthyear" value="H:i:s"/>
+                                    </div>
+                                    <div className="d-flex">
+                                        <input type="radio" id="other" name="gender" value="other" onClick={(event)=>{this.setState({checkedCustomTimeFormat: event.target.checked})}}/>
+                                        <label for="other">Custom</label>
+                                        <input type="text" id="datemonthyear" placeholder={this.state.timeFormat} value={(this.state.checkedCustomTimeFormat) ? this.state.timeFormat: ""} />
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-4">
+                                <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">width</label>
+                                    <input className="form-control" type="number"></input>
+                                    <label className="border mb-0">%</label>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">class</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">id</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                            </tr>
+                             <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
+                                <td className="border" colspan="9">
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" colspan="12">
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                </td>
+                            </tr>
+                            </> : (this.state.value.label === "Color Picker") ? 
+                            <>
+                                <tr className="border col-md-12">
+                                    <td className="border" style={{width: "5%"}}> <label><b>Default Value</b></label></td>
+                                    <td className="border" colspan="9">
+                                        <input className="form-control" type="text" id="colorpickersdefaultvalue" placeholder="#FFFFFF" />
+                                    </td>
+                                </tr>
+                                <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-4">
+                                <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">width</label>
+                                    <input className="form-control" type="number"></input>
+                                    <label className="border mb-0">%</label>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">class</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">id</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
+                                <td className="border" colspan="9">
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" colspan="12">
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                </td>
+                            </tr> 
+                        </> 
+                            : ""  }
+                        
+                         
                 </table>
             </div>
         )
