@@ -30,6 +30,11 @@ export default class AddFieldComponent extends Component {
             saveTermsRelation: "no",
             loadTermsRelation: "no",
             userSelectMultipleValues: "no",
+            escapeHtml: "no",
+            openAccordion: "no",
+            multiExpandAccordion: "no",
+            endPointAccordion: "no",
+            endPointTab:"no",
             selectedOption: "Text",
             dateMonthYearFormat: "d/m/y",
             timeFormat: "g:i a",
@@ -44,7 +49,9 @@ export default class AddFieldComponent extends Component {
             returnFormat:{ label: "Value", value: "Value" },
             relationTaxonomy: { label: "Category", value: "Category" },
             relationAppearance: { label: "Checkbox", value: "Checkbox" },
-            datePickerWeek: { label: "Monday", value: "Monday"}
+            datePickerWeek: { label: "Monday", value: "Monday"},
+            selectedLayoutNewLine: { label: "Automatically add paragraphs", value: "Automatically add paragraphs" },
+            selectedPlacement: { label: "Top aligned", value: "Top aligned" },
         }
         this.optionsFieldType = [
             {
@@ -238,6 +245,14 @@ export default class AddFieldComponent extends Component {
                 ]
             }
         ];
+        this.optionsPlacement = [
+            {
+                options: [
+                    { label: "Top aligned", value: "Top aligned"},
+                    { label: "Left aligned", value: "Left aligned"}
+                ]
+            }
+        ]
         this.data = [
             {
                 "field_5e4f661c5c590": [
@@ -338,6 +353,7 @@ export default class AddFieldComponent extends Component {
                             <textarea class="form-control rounded-0" id="exampleFormControlTextarea2" rows="3"></textarea>
                         </td>
                     </tr>
+                    {(this.state.value.label !== "Accordion") ? 
                     <tr className="border col-md-12">
                         <td className="border" style={{width: "5%"}}> <label><b>Required?</b></label></td>
                         <td className="border" colspan="9">
@@ -348,6 +364,7 @@ export default class AddFieldComponent extends Component {
                             </label>
                         </td>
                     </tr>
+                    : "" }
                     { (this.state.value.label === "Text") ?
                         <>
                             <tr className="border col-md-12">
@@ -2375,9 +2392,156 @@ export default class AddFieldComponent extends Component {
                                 </td>
                             </tr> 
                         </> 
-                            : ""  }
-                        
-                         
+                            : (this.state.value.label === "Message") ?
+                        <>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Message</b></label></td>
+                                <td className="border" colspan="9">
+                                    <input className="form-control" type="textarea" id="textareadefaultvalue"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}><label><b>New Lines</b></label><p><i>Controls how new lines are rendered</i></p></td>
+                                <td className="border" colspan="9">
+                                    <Select value={this.state.selectedLayoutNewLine} options={this.optionsNewLine} onChange={value => this.setState({selectedLayoutNewLine: value})}></Select>   
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Escape HTML</b></label><p><i>Allow HTML markup to display as visible text instead of rendering</i></p></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({escapeHtml: "yes"})} else {this.setState({escapeHtml: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.escapeHtml == "yes") ? "left" : "right"}}>{this.state.escapeHtml}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-4">
+                                <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">width</label>
+                                    <input className="form-control" type="number"></input>
+                                    <label className="border mb-0">%</label>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">class</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">id</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
+                                <td className="border" colspan="9">
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" colspan="12">
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                </td>
+                            </tr>                                 
+                        </> : (this.state.value.label === "Accordion") ?
+                        <>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Open</b></label><p><i>Display this accordion as open on page load.</i></p></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({openAccordion: "yes"})} else {this.setState({openAccordion: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.openAccordion == "yes") ? "left" : "right"}}>{this.state.openAccordion}</span>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Multi-expand</b></label><p><i>Allow this accordion to open without closing others.</i></p></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({multiExpandAccordion: "yes"})} else {this.setState({multiExpandAccordion: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.multiExpandAccordion == "yes") ? "left" : "right"}}>{this.state.multiExpandAccordion}</span>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Endpoint</b></label><p><i>Define an endpoint for the previous accordion to stop. This accordion will not be visible.</i></p></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({endPointAccordion: "yes"})} else {this.setState({endPointAccordion: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.endPointAccordion == "yes") ? "left" : "right"}}>{this.state.endPointAccordion}</span>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
+                                <td className="border" colspan="9">
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" colspan="12">
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                </td>
+                            </tr> 
+                        </> : (this.state.value.label === "Tab") ?
+                        <>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Placement</b></label></td>
+                                <td className="border" colspan="9">
+                                    <Select value={this.state.selectedPlacement} options={this.optionsPlacement} onChange={value => this.setState({selectedPlacement: value})}></Select>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Endpoint</b></label><p><i>Define an endpoint for the previous accordion to stop. This accordion will not be visible.</i></p></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({endPointTab: "yes"})} else {this.setState({endPointTab: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.endPointTab == "yes") ? "left" : "right"}}>{this.state.endPointTab}</span>
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr> 
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
+                                <td className="border" colspan="9">
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" colspan="12">
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                </td>
+                            </tr>                                    
+                        </> : "" }                   
                 </table>
             </div>
         )
