@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import { AppContext } from '../context';
 import Select from 'react-select';
+import Index from './index.js'
 
 export default class AddFieldComponent extends Component {
     static contextType = AppContext;
@@ -10,6 +11,7 @@ export default class AddFieldComponent extends Component {
 
         this.state = {
             loading: false,
+            closedFieldComponents: [],
             fieldLabel: "(no label)",
             fieldName: "",
             fieldType: "",
@@ -63,7 +65,6 @@ export default class AddFieldComponent extends Component {
                 { label: "Range", value: "Range" },
                 { label: "Email", value: "Email" },
                 { label: "Url", value: "Url" },
-                { label: "Range", value: "Range" },
                 { label: "Password", value: "Password" },
               ]
             },
@@ -317,17 +318,58 @@ export default class AddFieldComponent extends Component {
     handleNewLines(value) {
         this.setState({newLineValue: value})
     }
+
+    checkClosedField(index) {
+        for(var i=0; i<this.state.closedFieldComponents.length; i++) {
+            if(this.state.closedFieldComponents[i] === index) {
+                return true;
+            }
+        }
+    }
+
+    showClosedFieldComponent(index) {
+        for(var i=0; i<this.state.closedFieldComponents.length; i++) {
+            if(this.state.closedFieldComponents[i] === index) {
+                this.state.closedFieldComponents.splice(i,1);
+                this.setState({closedFieldComponents: this.state.closedFieldComponents});
+            }
+        }
+    }
+
+    deleteClosedFieldComponent(index) {
+        for(var i=0; i<this.context.addedFieldsComponentArray.length; i++) {
+            console.log("added Components", this.context.addedFieldsComponentArray);
+            if(i === index) {
+                 if(i == 0 ) {
+                     this.state.closedFieldComponents = [];
+                 }
+                this.context.addedFieldsComponentArray.splice(i,1);
+                this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
+            }
+        }
+    }
     
     render() {
-        return(
+        
+            
+            return(
+            (this.context.addedFieldsComponentArray.length > 0) ?
             <div className="container">
+                {this.context.addedFieldsComponentArray.map((addedFieldComponent, index) => {
+                return(
+                <>
                 <table className="border">
                     <tr style={{backgroundColor: "#007bff"}} className="border">
-                        <td style={{width: "5%"}} colspan="1"> <div className="numberCircle">1</div></td>
-                        <td className="Order" style={{width: "5%"}} colspan="3">{this.state.fieldLabel} <div className="LabelHover" ><a href="#" style={{color: "white"}} onClick={(event)=>{this.setState({show})}}>Edit</a><a href="#" style={{color: "white"}}>Duplicate</a><a href="#" style={{color: "white"}}>Move</a><a href="#" style={{color: "white"}}>Delete</a> </div></td>
+                        <td style={{width: "5%"}} colspan="1"> <div className="numberCircle">{index+1}</div></td>
+                        <td className="Order" style={{width: "5%"}} colspan="3">{this.state.fieldLabel} <div className="LabelHover" ><a href="#" style={{color: "white"}} onClick={(event)=>{this.showClosedFieldComponent(index);}}>Edit</a><a href="#" style={{color: "white"}}>Duplicate</a><a href="#" style={{color: "white"}}>Move</a><a href="#" style={{color: "white"}} onClick={(event)=>{this.deleteClosedFieldComponent(index);}}>Delete</a> </div></td>
                         <td style={{width: "5%"}} colspan="3">{this.state.fieldName}</td>
                         <td style={{width: "5%"}} colspan="3">{this.state.fieldType}</td>
                     </tr>
+                </table>
+                    
+                    
+                
+                <table className="border" style={{display: (this.checkClosedField(index)) ? "none" : "block"}}>
                     <tr className="border col-md-12">
                         <td className="border" style={{width: "5%"}}> 
                             <label><b>Field Label</b></label> 
@@ -426,12 +468,12 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
                                 <td className="border" colspan="9">
-                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true}); this.state.closedFieldComponents.push(index); this.setState({closedFieldComponents: this.state.closedFieldComponents}) }}>Close Field</button>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.addedFieldsComponentArray.push(index+1); this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray)}}>Add Field</button>
                                 </td>
                             </tr>
                         </>
@@ -651,6 +693,17 @@ export default class AddFieldComponent extends Component {
                                 <input className="form-control" type="text"></input>
                             </td>
                         </tr>
+                        <tr className="border col-md-12">
+                            <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
+                            <td className="border" colspan="9">
+                                <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                            </td>
+                        </tr>
+                        <tr className="border col-md-12">
+                            <td className="border" colspan="12">
+                                <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                            </td>
+                        </tr>
                     </>
 
                     : (this.state.value.label === "Email") ?
@@ -705,6 +758,17 @@ export default class AddFieldComponent extends Component {
                                     <input className="form-control" type="text"></input>
                                 </td>
                             </tr>
+                                <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
+                                <td className="border" colspan="9">
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" colspan="12">
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                </td>
+                            </tr>
                         </> :
                         (this.state.value.label === "Url") ?
                         <>
@@ -744,6 +808,17 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">id</label>
                                     <input className="form-control" type="text"></input>
+                                </td>
+                            </tr>
+                                <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
+                                <td className="border" colspan="9">
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" colspan="12">
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
                                 </td>
                             </tr>
                         </>
@@ -1148,6 +1223,43 @@ export default class AddFieldComponent extends Component {
                                     <Select value={this.state.returnFormat} options={this.optionsReturnFormat} onChange={value => this.setState({returnFormat: value})}></Select>
                                 </td>
                             </tr> 
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
+                                <td className="border" colspan="9">
+                                    <label className="switch">
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        
+                                    </label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-4">
+                                <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">width</label>
+                                    <input className="form-control" type="number"></input>
+                                    <label className="border mb-0">%</label>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">class</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                                <td className="border" colspan="3">
+                                    <label className="border mb-0">id</label>
+                                    <input className="form-control" type="text"></input>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
+                                <td className="border" colspan="9">
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" colspan="12">
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                </td>
+                            </tr>
                         </> : (this.state.value.label === "Checkbox") ?
                         <>
                             <tr className="border col-md-12">
@@ -2540,11 +2652,17 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" colspan="12">
                                     <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
                                 </td>
-                            </tr>                                    
-                        </> : "" }                   
-                </table>
-            </div>
-        )
+                            </tr>
+                                                               
+                        </> : "" } 
+                    </table>
+                                   
+                </>
+                )})}
+            </div> 
+            : <Index/>
+            )   
+        
     }
 
 }

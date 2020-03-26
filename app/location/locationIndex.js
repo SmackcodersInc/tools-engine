@@ -157,95 +157,93 @@ export default class LocationIndex extends Component {
                     ],
                 },
             ],
+            dataFirst: [
+                {
+                    "field_5e4f661c5c590": [
+                        {"ID": 0},
+                        {"key":  "field_5e4f661c5c590"},
+                        {"parent": 18534},
+                        {"menu_order": 0},
+                        {"save": "settings"},
+                        {"label": "new field texts"},
+                        {"name": "new_field_texts"},
+                        {"type": "text"},
+                        {"instructions": "instructions"},
+                        {"required": 1},
+                        {"default_value": "textdefaultvalue"},
+                        {"placeholder": "textPlaceholder"},
+                        {"prepend": "textPrepend"},
+                        {"append": "textAppend"},
+                        {"maxlength": 44},
+                        {"conditional_logic": 0},
+                        {"wrapper": [
+                                        {"width": 90},
+                                        {"class": 10},
+                                        {"id": 10},
+                                    ]
+                        }
+                    ]
+                },
+                {
+                    "field_5e4f661c5c591": [
+                        {"ID": 0},
+                        {"key":  "field_5e4f661c5c591"},
+                        {"parent": 18534},
+                        {"menu_order": 0},
+                        {"save": "settings"},
+                        {"label": "new field texts"},
+                        {"name": "new_field_texts"},
+                        {"type": "text"},
+                        {"instructions": "instructions"},
+                        {"required": 1},
+                        {"default_value": "textdefaultvalue"},
+                        {"placeholder": "textPlaceholder"},
+                        {"prepend": "textPrepend"},
+                        {"append": "textAppend"},
+                        {"maxlength": 44},
+                        {"conditional_logic": 0},
+                        {"wrapper": [
+                                        {"width": 90},
+                                        {"class": 10},
+                                        {"id": 10},
+                                    ]
+                        }
+                    ]
+                },
+            ],    
+            dataSecond: [
+                { "location" : [
+                        {"group_0" : [
+                            {"rule_0" : [
+                                {"param" : "post_type"},
+                                {"operator" : "=="},
+                                {"value": "post"}
+                            ]
+                            }
+                        ]
+                        },
+                    ]
+                },
+    
+                {"active": 1},
+                {"style": "default"},
+                {"position": "acf_after_title"},
+                {"label_placement": "top"},
+                {"instruction_placement": "label"},
+                {"menu_order": 0},
+                {"description": "settingsDescription"},
+                {"hide_on_screen": "yes"},               
+                {"key": "group_5e4f661093610"}
+            ],
             
             
         }  
-        this.selectedOption = "";     
-        
-        this.data = [
-            {
-                "field_5e4f661c5c590": [
-                    {"ID": 0},
-                    {"key":  "field_5e4f661c5c590"},
-                    {"parent": 18534},
-                    {"menu_order": 0},
-                    {"save": "settings"},
-                    {"label": "new field texts"},
-                    {"name": "new_field_texts"},
-                    {"type": "text"},
-                    {"instructions": "instructions"},
-                    {"required": 1},
-                    {"default_value": "textdefaultvalue"},
-                    {"placeholder": "textPlaceholder"},
-                    {"prepend": "textPrepend"},
-                    {"append": "textAppend"},
-                    {"maxlength": 44},
-                    {"conditional_logic": 0},
-                    {"wrapper": [
-                                    {"width": 90},
-                                    {"class": 10},
-                                    {"id": 10},
-                                ]
-                    }
-                ]
-            },
-            {
-                "field_5e4f661c5c591": [
-                    {"ID": 0},
-                    {"key":  "field_5e4f661c5c591"},
-                    {"parent": 18534},
-                    {"menu_order": 0},
-                    {"save": "settings"},
-                    {"label": "new field texts"},
-                    {"name": "new_field_texts"},
-                    {"type": "text"},
-                    {"instructions": "instructions"},
-                    {"required": 1},
-                    {"default_value": "textdefaultvalue"},
-                    {"placeholder": "textPlaceholder"},
-                    {"prepend": "textPrepend"},
-                    {"append": "textAppend"},
-                    {"maxlength": 44},
-                    {"conditional_logic": 0},
-                    {"wrapper": [
-                                    {"width": 90},
-                                    {"class": 10},
-                                    {"id": 10},
-                                ]
-                    }
-                ]
-            },
-        ];    
-
-        this.data1= [
-            { "location" : [
-                    {"group_0" : [
-                        {"rule_0" : [
-                            {"param" : "post_type"},
-                            {"operator" : "=="},
-                            {"value": "post"}
-                        ]
-                        }
-                    ]
-                    },
-                ]
-            },
-
-            {"active": 1},
-            {"style": "default"},
-            {"position": "acf_after_title"},
-            {"label_placement": "top"},
-            {"instruction_placement": "label"},
-            {"menu_order": 0},
-            {"description": "settingsDescription"},
-            {"hide_on_screen": "yes"},               
-            {"key": "group_5e4f661093610"}
-        ];
+        this.selectedOption = "";      
     }
 
     componentDidMount() {
         console.log('test', document.getElementById('publish'));
-        document.getElementById('publish').onclick = this.onPublish;
+        document.getElementById('publish').onclick = this.onPublish();
         this.getLocationTypes();
     }
 
@@ -273,13 +271,14 @@ export default class LocationIndex extends Component {
     
 
     onPublish() {
+        console.log("Data Sent To Bacck End", this.state.dataFirst);
         var myHeaders = new Headers();
         myHeaders.append("Content-Type", "multipart/form-data");
 
         var formdata = new FormData();
         formdata.append("action", "save_post");
-        formdata.append("ultimate_smack_fields", this.data);
-        formdata.append("ultimate_field_group", this.data1);
+        formdata.append("ultimate_smack_fields", this.state.dataFirst);
+        formdata.append("ultimate_field_group", this.state.dataSecond);
         formdata.append("post_name", "jj");
         formdata.append("post_mime_type", "jj");
         formdata.append("ID", 1314);
@@ -292,7 +291,7 @@ export default class LocationIndex extends Component {
         redirect: 'follow'
         };
 
-        fetch("http://192.168.1.30/wordpresstest1/wp-admin/admin-ajax.php", requestOptions)
+        fetch("http://192.168.1.3/wordpresstest1/wp-admin/admin-ajax.php", requestOptions)
         .then(response => response.text())
         .then(result => console.log("Result", result))
         .catch(error => console.log('error', error));

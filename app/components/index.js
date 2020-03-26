@@ -61,7 +61,7 @@ export default class Index extends Component {
                                 <td style={{width:"5%"}}>No fields. Click the + Add Field button to create your first field.</td>
                             </tr>
                             <tr>
-                                <button type="button" className="btn btn-primary btn-sm float-right" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Add Field</button>
+                                <button type="button" className="btn btn-primary btn-sm float-right" onClick={(event)=>{this.setState({showFieldDetails: true}); this.context.addedFieldsComponentArray.push(0); this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray)}}>Add Field</button>
                             </tr>
                         </table>
                     </div>
