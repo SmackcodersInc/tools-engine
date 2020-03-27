@@ -1,12 +1,12 @@
 import React, { Component} from 'react';
-import { AppContext } from '../context';
+import { AppContextSettings } from '../contextSettings.js';
 import Select from 'react-select';
 
 
 
 
 export default class SettingsIndex extends Component {
-    static contextType = AppContext;
+    static contextType = AppContextSettings;
 
     constructor(props) {
         super(props);

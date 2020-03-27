@@ -1,9 +1,9 @@
 import React, { Component} from 'react';
-import { AppContext } from '../context';
+// import { AppContext } from '../context';
 
 
 export default class PublishIndex extends Component {
-    static contextType = AppContext;
+    // static contextType = AppContext;
 
     constructor(props) {
         super(props);

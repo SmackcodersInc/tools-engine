@@ -4,7 +4,9 @@ if (!global._babelPolyfill && !window._babelPolyfill) {
 
 import React from 'react';
 import ReactDOM from 'react-dom';
-import AppProvider from './provider';
+import AppProviderFields from './providerFields';
+import AppProviderLocation from './providerLocation';
+import AppProviderSettings from './providerSettings';
 import Index from './components/index';
 import LocationIndex from './location/locationIndex';
 import SettingsIndex from './settings/settingsIndex';
@@ -26,9 +28,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 pauseOnHover
             />
 
-            <AppProvider>
-                <Index />
-            </AppProvider>
+            <AppProviderFields>
+                <AppProviderLocation>
+                    <AppProviderSettings>
+                        <Index />
+                    </AppProviderSettings>
+                </AppProviderLocation>
+            </AppProviderFields>
 
             
         </div>,
@@ -49,10 +55,15 @@ document.addEventListener('DOMContentLoaded', function() {
                 draggable
                 pauseOnHover
             />
+            
+            <AppProviderFields>
+                <AppProviderLocation>
+                    <AppProviderSettings>
+                        <LocationIndex />
+                    </AppProviderSettings>
+                </AppProviderLocation>
+            </AppProviderFields>
 
-            <AppProvider>
-                <LocationIndex />
-            </AppProvider>
         </div>,
 
         document.getElementById('wp-ultimate-location-display')
@@ -70,11 +81,16 @@ document.addEventListener('DOMContentLoaded', function() {
                 pauseOnVisibilityChange
                 draggable
                 pauseOnHover
-            />
-
-            <AppProvider>
-                <SettingsIndex />
-            </AppProvider>
+            />  
+                      
+            <AppProviderFields>
+                <AppProviderLocation>
+                    <AppProviderSettings>
+                        <SettingsIndex />
+                    </AppProviderSettings>
+                </AppProviderLocation>
+            </AppProviderFields>
+                    
         </div>,
 
         document.getElementById('wp-ultimate-setting-display')

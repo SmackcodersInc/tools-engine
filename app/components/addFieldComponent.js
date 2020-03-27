@@ -1,10 +1,10 @@
 import React, { Component } from 'react';
-import { AppContext } from '../context';
+import { AppContextFields } from '../contextFields';
 import Select from 'react-select';
 import Index from './index.js'
 
 export default class AddFieldComponent extends Component {
-    static contextType = AppContext;
+    static contextType = AppContextFields;
 
     constructor(props) {
         super(props);
@@ -54,6 +54,8 @@ export default class AddFieldComponent extends Component {
             datePickerWeek: { label: "Monday", value: "Monday"},
             selectedLayoutNewLine: { label: "Automatically add paragraphs", value: "Automatically add paragraphs" },
             selectedPlacement: { label: "Top aligned", value: "Top aligned" },
+            fieldLabelArray: [],
+            fieldNameArray: [],
         }
         this.optionsFieldType = [
             {
@@ -311,6 +313,22 @@ export default class AddFieldComponent extends Component {
         ];
     }
 
+    componentDidMount() {
+        console.log('test', document.getElementById('publish'));
+        // console.log("Data Sent To Bacck End", this.context.fieldLabelArray);
+        // console.log("Data Sent To Back End", this.context.fieldNameArray);
+        document.getElementById('publish').onclick = this.onPublish;
+    }
+
+    onPublish() {
+        // window.alert("Clicked Publish");
+        // console.log('publish clicked');
+        console.log()
+        console.log("Data Sent To Bacck End", this.context.fieldLabelArray);
+        console.log("Data Sent To Back End", this.context.fieldNameArray);
+        
+    }
+
     handleChange(value) {
         this.setState({ value: value });
     }
@@ -337,6 +355,8 @@ export default class AddFieldComponent extends Component {
     }
 
     deleteClosedFieldComponent(index) {
+        console.log("Data Sent To Bacck End", this.context.fieldLabelArray);
+        console.log("Data Sent To Back End", this.context.fieldNameArray);
         for(var i=0; i<this.context.addedFieldsComponentArray.length; i++) {
             console.log("added Components", this.context.addedFieldsComponentArray);
             if(i === index) {
@@ -348,7 +368,8 @@ export default class AddFieldComponent extends Component {
             }
         }
     }
-    
+
+
     render() {
         
             
@@ -377,11 +398,11 @@ export default class AddFieldComponent extends Component {
                                     <i>This is the name which will appear on the EDIT page</i>
                                 </p>
                             </td>
-                        <td className="border" colspan="9"><input className="form-control" type="text" id="fieldlabel" onClick={{}}></input></td>
+                        <td className="border" colspan="9"><input className="form-control" type="text" id="fieldlabel" onChange={(event)=>{ this.context.fieldLabelArray[index] = event.target.value; this.context.setFieldLabelArray(this.context.fieldLabelArray);}}></input></td>
                     </tr>
                     <tr className="border col-md-12">
                         <td  className="border" style={{width: "5%"}}> <label><b>Field Name</b></label><p><i>Single word, no spaces. Underscores and dashes allowed</i></p></td>
-                        <td className="border" colspan="9"><input className="form-control" type="text" id="fieldname"></input></td>
+                        <td className="border" colspan="9"><input className="form-control" type="text" id="fieldname" onChange={(event)=>{ this.context.fieldNameArray[index] = event.target.value; this.context.setFieldNameArray(this.context.fieldNameArray);}}></input></td>
                     </tr>
                     <tr className="border col-md-12">
                         <td className="border" style={{width: "5%"}}> <label><b>Field Type</b></label></td>
@@ -392,7 +413,7 @@ export default class AddFieldComponent extends Component {
                     <tr className="border col-md-12">
                         <td className="border" style={{width: "5%"}}> <label><b>Instructions</b></label><p><i>Instructions for authors. Shown when submitting data</i></p> </td>
                         <td className="border" colspan="9">
-                            <textarea class="form-control rounded-0" id="exampleFormControlTextarea2" rows="3"></textarea>
+                            <textarea class="form-control rounded-0" id="exampleFormControlTextarea2" rows="3" onChange={(event)=>{this.setState({instructions: event.target.value});}}></textarea>
                         </td>
                     </tr>
                     {(this.state.value.label !== "Accordion") ? 
@@ -538,12 +559,12 @@ export default class AddFieldComponent extends Component {
                         <tr className="border col-md-12">
                             <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
                             <td className="border" colspan="9">
-                                <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true}); this.state.closedFieldComponents.push(index); this.setState({closedFieldComponents: this.state.closedFieldComponents}); }}>Close Field</button>
                             </td>
                         </tr>
                         <tr className="border col-md-12">
                             <td className="border" colspan="12">
-                                <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.addedFieldsComponentArray.push(index+1); this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray)}}>Add Field</button>
                             </td>
                         </tr>
                     </>

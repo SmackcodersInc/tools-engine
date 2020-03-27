@@ -1,10 +1,10 @@
 import React, { Component} from 'react';
-import { AppContext } from '../context';
+import { AppContextLocation } from '../contextLocation';
 import Select from 'react-select';
 import axios from 'axios';
 
 export default class LocationIndex extends Component {
-    static contextType = AppContext;
+    static contextType = AppContextLocation;
 
     constructor(props) {
         super(props);
@@ -242,8 +242,8 @@ export default class LocationIndex extends Component {
     }
 
     componentDidMount() {
-        console.log('test', document.getElementById('publish'));
-        document.getElementById('publish').onclick = this.onPublish();
+        // console.log('test', document.getElementById('publish'));
+        // document.getElementById('publish').onclick = this.onPublish();
         this.getLocationTypes();
     }
 
