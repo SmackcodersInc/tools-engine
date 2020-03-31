@@ -1,12 +1,15 @@
 import React, { Component} from 'react';
 import { AppContextSettings } from '../contextSettings.js';
+import { AppContextFields } from '../contextFields.js'
 import Select from 'react-select';
+import axios from 'axios';
 
 
 
 
 export default class SettingsIndex extends Component {
     static contextType = AppContextSettings;
+    static contextType = AppContextFields;
 
     constructor(props) {
         super(props);
@@ -54,10 +57,30 @@ export default class SettingsIndex extends Component {
             },
         ];        
     }
+
+    publish() {
+        console.log("Field Label", this.context.fieldLabelArray);
+        console.log("Field Name", this.context.fieldNameArray);
+        console.log("Field Type", this.context.fieldTypeArray);
+        console.log("Instructions", this.context.instructionsArray);
+        console.log("Required", this.context.requiredArray);
+        console.log("Default Value", this.context.defaultValueArray);
+        console.log("Placeholder Text", this.context.placeHolderTextArray);
+        console.log("Prepend", this.context.prependArray);
+        console.log("Append", this.context.appendArray);
+        console.log("Character Limit", this.context.characterLimitArray );
+        console.log("Conditional Logic", this.context.conditionalLogicArray);
+        console.log("Wrapper Attributes", this.context.wrapperAttributesArray);
+        // var formdata = new FormData();
+        // formdata.append("action", "save_post");
+        // formdata.append("ultimate_smack_fields", this.state.dataFirst);
+    }
+
     render() {
         return(
             <>
                 <div className="container">
+                    <h1>Settings</h1>
                     <div className="">
                         <table className="border">
                             <tr className="border col-md-12">
@@ -161,6 +184,7 @@ export default class SettingsIndex extends Component {
                                 </td>
                             </tr>
                         </table>
+                        <button type="button" class="btn btn-primary btn-sm float-right" onClick={(event)=>{this.publish();}}>Publish</button>
                     </div>
                 </div>
             </>

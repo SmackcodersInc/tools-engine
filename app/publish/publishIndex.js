@@ -1,9 +1,9 @@
 import React, { Component} from 'react';
-// import { AppContext } from '../context';
+import { AppContextFields } from '../contextFields';
 
 
 export default class PublishIndex extends Component {
-    // static contextType = AppContext;
+    static contextType = AppContextFields;
 
     constructor(props) {
         super(props);
@@ -18,6 +18,7 @@ export default class PublishIndex extends Component {
         return(
             <div>
                 {console.log("Clicked Publish div")}
+                {console.log("Field Label Array", this.context.fieldLabelArray)}
             </div>
         )
     }

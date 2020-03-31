@@ -144,9 +144,10 @@ class Admin
 	 * Added meta box in field groups
 	 */
 	public static function admin_head() {
-		add_meta_box('ultimate-field-group-fields',"Fields", array(self::$instance, 'fieldDisplay'), 'ultimate-field-group', 'normal', 'high');
+		/*add_meta_box('ultimate-field-group-fields',"Fields", array(self::$instance, 'fieldDisplay'), 'ultimate-field-group', 'normal', 'high');
 		add_meta_box('ultimate-field-group-locations', "Location", array(self::$instance, 'locationDisplay'), 'ultimate-field-group', 'normal', 'high');
-		add_meta_box('ultimate-field-group-options', "Settings", array(self::$instance, 'settingsDisplay'), 'ultimate-field-group', 'normal', 'high');
+		add_meta_box('ultimate-field-group-options', "Settings", array(self::$instance, 'settingsDisplay'), 'ultimate-field-group', 'normal', 'high');*/
+		add_meta_box('ultimate-field-group-options', "Root", array(self::$instance, 'rootDiv'), 'ultimate-field-group', 'normal', 'high');
 		add_meta_box('submitdiv', 'Save Custom Fields', 'post_submit_meta_box', 'ultimate-field-group', 'side', 'core');
 		add_action('post_submitbox_misc_actions',	array(self::$instance, 'postSubmitboxMiscActions'), 10, 0);
 		
@@ -155,7 +156,7 @@ class Admin
 	public static function postSubmitboxMiscActions() {	
 	}
 	
-	public function fieldDisplay() {
+	/*public function fieldDisplay() {
 		?><div id="wp-ultimate-field-display"></div><?php
 	}
 
@@ -166,7 +167,17 @@ class Admin
 	public function settingsDisplay() {
 		?><div id="wp-ultimate-setting-display"></div><?php
 
-	}
+	} */
+
+	public function rootDiv() {
+		?>
+		<div id="root">
+		<div id="wp-ultimate-field-display"></div>
+		<div id="wp-ultimate-location-display"></div>
+		<div id="wp-ultimate-setting-display"></div>
+		</div>
+		<?php
+	} 
 
 	/**
 	 * Admin Scripts

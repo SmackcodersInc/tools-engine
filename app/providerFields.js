@@ -5,18 +5,59 @@ export default class AppProviderFields extends Component {
   state = {    
     fieldLabelArray: [],
     fieldNameArray: [],
+    fieldTypeArray: [],
     addedFieldsComponentArray: [],
+    instructionsArray: [],
+    requiredArray: [],
+    defaultValueArray: [],
+    placeHolderTextArray: [],
+    prependArray: [],
+    appendArray: [],
+    characterLimitArray: [],
+    conditionalLogicArray: [],
+    wrapperAttributesArray: [],
+
 
     setFieldLabelArray: (labelArray) => {
-        console.log("Field Label Array Setting");
         this.setState({fieldLabelArray: labelArray})
     },
     setFieldNameArray: (nameArray) => {
         this.setState({fieldNameArray: nameArray})
     },
+    setFieldTypeArray: (fieldType) => {
+        this.setState({fieldTypeArray: fieldType})
+    },
+    setInstructionsArray: (instructions) => {
+        this.setState({instructionsArray: instructions})
+    },
+    setRequiredArray: (required) => {
+        this.setState({requiredArray: required})
+    },
+    setDefaultValueArray: (defaultValue) => {
+        this.setState({defaultValueArray: defaultValue})
+    },
+    setPlaceHolderTextArray: (placeHolderText) => {
+        this.setState({placeHolderTextArray: placeHolderText})
+    },
+    setPrependArray: (prepend) => {
+        this.setState({prependArray: prepend})
+    },
+    setAppendArray: (append) => {
+        this.setState({appendArray: append})
+    },
+    setCharacterLimitArray: (characterLimit) => {
+      this.setState({characterLimitArray: characterLimit})
+    },
+    setConditionalLogicArray: (conditionalLogic) => {
+      this.setState({conditionalLogicArray: conditionalLogic})
+    },
+    setWrapperAttributesArray: (wrapperAttributes) => {
+      this.setState({wrapperAttributesArray: wrapperAttributes})
+    },
     setAddedFieldsComponentArray: pushedComponent => {
       this.setState({addedFieldsComponentArray: pushedComponent});
-    },    
+    },
+          
   };
 
   render() {

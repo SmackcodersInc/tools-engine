@@ -48,6 +48,7 @@ export default class Index extends Component {
         return(
             <>
             <div className="container">
+                    <h1>Fields</h1>
                     <div className="">
                     <table className="border">
                     <tr style={this.styles.headerWrapper} >

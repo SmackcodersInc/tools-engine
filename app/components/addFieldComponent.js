@@ -54,8 +54,7 @@ export default class AddFieldComponent extends Component {
             datePickerWeek: { label: "Monday", value: "Monday"},
             selectedLayoutNewLine: { label: "Automatically add paragraphs", value: "Automatically add paragraphs" },
             selectedPlacement: { label: "Top aligned", value: "Top aligned" },
-            fieldLabelArray: [],
-            fieldNameArray: [],
+            
         }
         this.optionsFieldType = [
             {
@@ -313,19 +312,15 @@ export default class AddFieldComponent extends Component {
         ];
     }
 
-    componentDidMount() {
+    componentWillMount () {
         console.log('test', document.getElementById('publish'));
-        // console.log("Data Sent To Bacck End", this.context.fieldLabelArray);
-        // console.log("Data Sent To Back End", this.context.fieldNameArray);
         document.getElementById('publish').onclick = this.onPublish;
     }
 
     onPublish() {
-        // window.alert("Clicked Publish");
-        // console.log('publish clicked');
-        console.log()
-        console.log("Data Sent To Bacck End", this.context.fieldLabelArray);
-        console.log("Data Sent To Back End", this.context.fieldNameArray);
+        // this.forceUpdate();
+        console.log("Data Sent To Bacck End", this.state.fieldLabelArray);
+        console.log("Data Sent To Back End", this.state.fieldNameArray);
         
     }
 
@@ -398,22 +393,22 @@ export default class AddFieldComponent extends Component {
                                     <i>This is the name which will appear on the EDIT page</i>
                                 </p>
                             </td>
-                        <td className="border" colspan="9"><input className="form-control" type="text" id="fieldlabel" onChange={(event)=>{ this.context.fieldLabelArray[index] = event.target.value; this.context.setFieldLabelArray(this.context.fieldLabelArray);}}></input></td>
+                        <td className="border" colspan="9"><input className="form-control" type="text" id="fieldlabel" onChange={(event)=>{ this.context.fieldLabelArray[index] = event.target.value; this.context.setFieldLabelArray(this.context.fieldLabelArray); }}></input></td>
                     </tr>
                     <tr className="border col-md-12">
                         <td  className="border" style={{width: "5%"}}> <label><b>Field Name</b></label><p><i>Single word, no spaces. Underscores and dashes allowed</i></p></td>
-                        <td className="border" colspan="9"><input className="form-control" type="text" id="fieldname" onChange={(event)=>{ this.context.fieldNameArray[index] = event.target.value; this.context.setFieldNameArray(this.context.fieldNameArray);}}></input></td>
+                        <td className="border" colspan="9"><input className="form-control" type="text" id="fieldname" onChange={(event)=>{ this.context.fieldNameArray[index] = event.target.value; this.context.setFieldNameArray(this.context.fieldNameArray); }}></input></td>
                     </tr>
                     <tr className="border col-md-12">
                         <td className="border" style={{width: "5%"}}> <label><b>Field Type</b></label></td>
                         <td className="border" colspan="9">
-                            <Select value={this.state.value} options={this.optionsFieldType} onChange={value => this.handleChange(value)}></Select>
+                            <Select value={this.state.value} options={this.optionsFieldType} onChange={value => this.context.setFieldTypeArray(value)}></Select>
                         </td>
                     </tr>
                     <tr className="border col-md-12">
                         <td className="border" style={{width: "5%"}}> <label><b>Instructions</b></label><p><i>Instructions for authors. Shown when submitting data</i></p> </td>
                         <td className="border" colspan="9">
-                            <textarea class="form-control rounded-0" id="exampleFormControlTextarea2" rows="3" onChange={(event)=>{this.setState({instructions: event.target.value});}}></textarea>
+                            <textarea class="form-control rounded-0" id="exampleFormControlTextarea2" rows="3" onChange={(event)=>{this.context.instructionsArray = event.target.value; this.context.setInstructionsArray(this.context.instructionsArray); }}></textarea>
                         </td>
                     </tr>
                     {(this.state.value.label !== "Accordion") ? 
@@ -421,7 +416,7 @@ export default class AddFieldComponent extends Component {
                         <td className="border" style={{width: "5%"}}> <label><b>Required?</b></label></td>
                         <td className="border" colspan="9">
                             <label className="switch">
-                                <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({toggleDisplay: "yes"})} else {this.setState({toggleDisplay: "no"})}}}/>
+                                <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({toggleDisplay: "yes"}); this.context.requiredArray[index]=1; this.context.setRequiredArray(this.context.requiredArray); } else {this.setState({toggleDisplay: "no"}); this.context.requiredArray[index]=0; this.context.setRequiredArray(this.context.requiredArray);}}}/>
                                 <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>
                                 
                             </label>
@@ -433,38 +428,38 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Default Value</b></label><p><i>Appears when creating a new post</i></p></td>
                                 <td className="border" colspan="9">
-                                    <input className="form-control" type="text" id="textdefaultvalue"></input>
+                                    <input className="form-control" type="text" id="textdefaultvalue" onChange={(event)=>{this.context.defaultValueArray[index] = event.target.value; this.context.setDefaultValueArray(this.context.defaultValueArray); }}></input>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Placeholder Text</b></label><p><i>Appears within the input</i></p></td>
                                 <td className="border" colspan="9">
-                                    <input className="form-control" type="text" id="textplaceholdertext"></input>
+                                    <input className="form-control" type="text" id="textplaceholdertext" onChange={(event)=>{this.context.placeHolderTextArray[index] = event.target.value; this.context.setPlaceHolderTextArray(this.context.placeHolderTextArray); }}></input>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Prepend</b></label><p><i>Appears before the input</i></p></td>
                                 <td className="border" colspan="9">
-                                    <input className="form-control" type="text" id="textprepend"></input>
+                                    <input className="form-control" type="text" id="textprepend" onChange={(event)=>{this.context.prependArray[index] = event.target.value; this.context.setPrependArray(this.context.prependArray); }}></input>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Append</b></label><p><i>Appears after the input</i></p></td>
                                 <td className="border" colspan="9">
-                                    <input className="form-control" type="text" id="textappend"></input>
+                                    <input className="form-control" type="text" id="textappend" onChange={(event)=>{this.context.appendArray[index] = event.target.value; this.context.setAppendArray(this.context.appendArray); }}></input>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Character Limit</b></label><p><i>Leave blank for no limit</i></p></td>
                                 <td className="border" colspan="9">
-                                    <input className="form-control" type="number" id="textcharacterlimit"></input>
+                                    <input className="form-control" type="number" id="textcharacterlimit" onChange={(event)=>{this.context.characterLimitArray[index] = event.target.value; this.context.setCharacterLimitArray(this.context.characterLimitArray); }}></input>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicArray[index] = 1;} else {this.setState({conditionalLogic: "no"})}}}/>
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         
                                     </label>
@@ -474,16 +469,16 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">width</label>
-                                    <input className="form-control" type="number"></input>
+                                    <input className="form-control" type="number" onBlur={(event)=>{if(this.context.wrapperAttributesArray[index] == undefined) { this.context.wrapperAttributesArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}] } var width = {"width" : event.target.value}; this.context.wrapperAttributesArray[index][0] = width; this.context.setWrapperAttributesArray(this.context.wrapperAttributesArray); }}></input>
                                     <label className="border mb-0">%</label>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">class</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesArray[index] == undefined) { this.context.wrapperAttributesArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var classWrapper = {"class" : event.target.value}; this.context.wrapperAttributesArray[index][1] = classWrapper; this.context.setWrapperAttributesArray(this.context.wrapperAttributesArray); }}></input>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">id</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesArray[index] == undefined) { this.context.wrapperAttributesArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var id = {"id" : event.target.value}; this.context.wrapperAttributesArray[index][2] = id; this.context.setWrapperAttributesArray(this.context.wrapperAttributesArray); }}></input>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
@@ -1160,7 +1155,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicArray[index] = 1; this.context.setConditionalLogicArray(this.context.conditionalLogicArray); } else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicArray[index] = 0; this.context.setConditionalLogicArray(this.context.conditionalLogicArray);}}}/>
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         
                                     </label>

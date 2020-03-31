@@ -276,14 +276,14 @@ export default class LocationIndex extends Component {
         myHeaders.append("Content-Type", "multipart/form-data");
 
         var formdata = new FormData();
-        formdata.append("action", "save_post");
-        formdata.append("ultimate_smack_fields", this.state.dataFirst);
-        formdata.append("ultimate_field_group", this.state.dataSecond);
-        formdata.append("post_name", "jj");
-        formdata.append("post_mime_type", "jj");
-        formdata.append("ID", 1314);
-        formdata.append("comment_status", "closed");
-        formdata.append("ping_status", "closed");
+        formdata.set("action", "save_post");
+        formdata.set("ultimate_smack_fields", this.state.dataFirst);
+        formdata.set("ultimate_field_group", this.state.dataSecond);
+        formdata.set("post_name", "jj");
+        formdata.set("post_mime_type", "jj");
+        formdata.set("ID", 1314);
+        formdata.set("comment_status", "closed");
+        formdata.set("ping_status", "closed");
         var requestOptions = {
         method: 'POST',
         headers: myHeaders,
@@ -406,6 +406,7 @@ export default class LocationIndex extends Component {
             <>
             {console.log("Data Send", this.data, this.state.locationRuleArray)}
             <div className="container">
+                <h1>Location</h1>
                 <div className="">
                     <table className="border col-md-12">
                         <tr className="border">
