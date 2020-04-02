@@ -364,6 +364,36 @@ export default class AddFieldComponent extends Component {
         }
     }
 
+    addTextFieldComponent(index) {  
+        console.log("Add Field Button Clicked"); 
+        this.context.fieldLabelArray[index+1] = "";
+        this.context.setFieldLabelArray(this.context.fieldLabelArray);
+        this.context.fieldNameArray[index+1] = "";
+        this.context.setFieldNameArray(this.context.fieldNameArray);
+        this.context.fieldTypeArray[index+1]= {label: "Text", value: "Text"}; 
+        this.context.setFieldTypeArray(this.context.fieldTypeArray);
+        this.context.instructionsArray[index+1] = "";
+        this.context.setInstructionsArray(this.context.instructionsArray);
+        this.context.requiredArray[index+1] = 0;
+        this.context.setRequiredArray(this.context.requiredArray);
+        this.context.defaultValueArray[index+1] = "";    
+        this.context.setDefaultValueArray(this.context.defaultValueArray);
+        this.context.placeHolderTextArray[index+1] = "";
+        this.context.setPlaceHolderTextArray(this.context.placeHolderTextArray);
+        this.context.prependArray[index+1] = "";
+        this.context.setPrependArray(this.context.prependArray);
+        this.context.appendArray[index+1]= "";
+        this.context.setAppendArray(this.context.appendArray);
+        this.context.characterLimitArray[index+1] = "";
+        this.context.setCharacterLimitArray(this.context.characterLimitArray);
+        this.context.conditionalLogicArray[index+1] = 0;
+        this.context.setConditionalLogicArray(this.context.conditionalLogicArray);
+        this.context.wrapperAttributesArray[index+1] = "";
+        this.context.setWrapperAttributesArray(this.context.wrapperAttributesArray);
+        this.context.addedFieldsComponentArray.push(index+1); 
+        this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
+    }
+
 
     render() {
         
@@ -402,13 +432,13 @@ export default class AddFieldComponent extends Component {
                     <tr className="border col-md-12">
                         <td className="border" style={{width: "5%"}}> <label><b>Field Type</b></label></td>
                         <td className="border" colspan="9">
-                            <Select value={this.state.value} options={this.optionsFieldType} onChange={value => this.context.setFieldTypeArray(value)}></Select>
+                            <Select value={this.context.fieldTypeArray[index]} options={this.optionsFieldType} onChange={(value) => {this.context.fieldTypeArray[index] = value; this.context.setFieldTypeArray(this.context.fieldTypeArray); }}></Select>
                         </td>
                     </tr>
                     <tr className="border col-md-12">
                         <td className="border" style={{width: "5%"}}> <label><b>Instructions</b></label><p><i>Instructions for authors. Shown when submitting data</i></p> </td>
                         <td className="border" colspan="9">
-                            <textarea class="form-control rounded-0" id="exampleFormControlTextarea2" rows="3" onChange={(event)=>{this.context.instructionsArray = event.target.value; this.context.setInstructionsArray(this.context.instructionsArray); }}></textarea>
+                            <textarea class="form-control rounded-0" id="exampleFormControlTextarea2" rows="3" onChange={(event)=>{this.context.instructionsArray[index] = event.target.value; this.context.setInstructionsArray(this.context.instructionsArray); }}></textarea>
                         </td>
                     </tr>
                     {(this.state.value.label !== "Accordion") ? 
@@ -459,7 +489,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicArray[index] = 1;} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicArray[index] = 1; this.context.setConditionalLogicArray(this.context.conditionalLogicArray); } else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicArray[index] = 0; this.context.setConditionalLogicArray(this.context.conditionalLogicArray);}  }}/>
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         
                                     </label>
@@ -469,16 +499,16 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">width</label>
-                                    <input className="form-control" type="number" onBlur={(event)=>{if(this.context.wrapperAttributesArray[index] == undefined) { this.context.wrapperAttributesArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}] } var width = {"width" : event.target.value}; this.context.wrapperAttributesArray[index][0] = width; this.context.setWrapperAttributesArray(this.context.wrapperAttributesArray); }}></input>
+                                    <input className="form-control" type="number" onBlur={(event)=>{if(this.context.wrapperAttributesArray[index] == "") { this.context.wrapperAttributesArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}] } var width = {"width" : event.target.value}; this.context.wrapperAttributesArray[index][0] = width; this.context.setWrapperAttributesArray(this.context.wrapperAttributesArray); }}></input>
                                     <label className="border mb-0">%</label>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">class</label>
-                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesArray[index] == undefined) { this.context.wrapperAttributesArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var classWrapper = {"class" : event.target.value}; this.context.wrapperAttributesArray[index][1] = classWrapper; this.context.setWrapperAttributesArray(this.context.wrapperAttributesArray); }}></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesArray[index] == "") { this.context.wrapperAttributesArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var classWrapper = {"class" : event.target.value}; this.context.wrapperAttributesArray[index][1] = classWrapper; this.context.setWrapperAttributesArray(this.context.wrapperAttributesArray); }}></input>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">id</label>
-                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesArray[index] == undefined) { this.context.wrapperAttributesArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var id = {"id" : event.target.value}; this.context.wrapperAttributesArray[index][2] = id; this.context.setWrapperAttributesArray(this.context.wrapperAttributesArray); }}></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesArray[index] == "") { this.context.wrapperAttributesArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var id = {"id" : event.target.value}; this.context.wrapperAttributesArray[index][2] = id; this.context.setWrapperAttributesArray(this.context.wrapperAttributesArray); }}></input>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
@@ -489,7 +519,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.addedFieldsComponentArray.push(index+1); this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray)}}>Add Field</button>
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr>
                         </>

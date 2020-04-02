@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <Index />
                         <LocationIndex />
                         <SettingsIndex />
-                        <PublishIndex />
+                        {/* <PublishIndex /> */}
                     </AppProviderSettings>
                 </AppProviderLocation>
             </AppProviderFields>

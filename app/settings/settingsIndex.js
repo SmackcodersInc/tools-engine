@@ -22,6 +22,7 @@ export default class SettingsIndex extends Component {
             positionOptionValue: {label: "Normal (after content)", value: "Normal (after content)"},
             labelPlacementValue: { label: "Top aligned", value: "Top aligned" },
             instructionPlacementValue: { label: "Below labels", value: "Below labels" },
+            firstData: [],
         }
         this.options = [
             {
@@ -58,7 +59,47 @@ export default class SettingsIndex extends Component {
         ];        
     }
 
+    makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+           result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        }
+        return result;
+     }
+     
+     
+
     publish() {
+        var formData = new FormData();
+        formData.set("action", "save_post");
+        console.log(this.makeid(5));
+        
+        for(var i =0; i<this.context.addedFieldsComponentArray.length; i++) {
+            if(this.context.fieldTypeArray[i].value == "Text") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"default_value": this.context.defaultValueArray[i]},
+                    {"placeholder": this.context.placeHolderTextArray[i]},
+                    {"prepend": this.context.prependArray[i]},
+                    {"append": this.context.appendArray[i]},
+                    {"maxlength": this.context.characterLimitArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicArray[i]},
+                    {"wrapper": this.context.wrapperAttributesArray[i]},
+                ]
+
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData.push(obj);
+            }
+
+        }
         console.log("Field Label", this.context.fieldLabelArray);
         console.log("Field Name", this.context.fieldNameArray);
         console.log("Field Type", this.context.fieldTypeArray);
@@ -71,8 +112,8 @@ export default class SettingsIndex extends Component {
         console.log("Character Limit", this.context.characterLimitArray );
         console.log("Conditional Logic", this.context.conditionalLogicArray);
         console.log("Wrapper Attributes", this.context.wrapperAttributesArray);
-        // var formdata = new FormData();
-        // formdata.append("action", "save_post");
+        console.log("First Data", this.state.firstData);
+        
         // formdata.append("ultimate_smack_fields", this.state.dataFirst);
     }
 

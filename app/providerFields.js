@@ -2,20 +2,20 @@ import React, { Component } from 'react';
 import { AppContextFields } from './contextFields';
 
 export default class AppProviderFields extends Component {
-  state = {    
-    fieldLabelArray: [],
-    fieldNameArray: [],
-    fieldTypeArray: [],
+  state = { 
+    fieldLabelArray: [""],
+    fieldNameArray: [""],
+    fieldTypeArray: [{label: "Text", value: "Text"}],
     addedFieldsComponentArray: [],
-    instructionsArray: [],
-    requiredArray: [],
-    defaultValueArray: [],
-    placeHolderTextArray: [],
-    prependArray: [],
-    appendArray: [],
-    characterLimitArray: [],
-    conditionalLogicArray: [],
-    wrapperAttributesArray: [],
+    instructionsArray: [""],
+    requiredArray: [0],
+    defaultValueArray: [""],
+    placeHolderTextArray: [""],
+    prependArray: [""],
+    appendArray: [""],
+    characterLimitArray: [""],
+    conditionalLogicArray: [0],
+    wrapperAttributesArray: [""],
 
 
     setFieldLabelArray: (labelArray) => {

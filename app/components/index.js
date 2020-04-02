@@ -1,6 +1,6 @@
 import React, { Component, useContext, useEffect } from 'react';
 import { AppContextFields } from '../contextFields.js';
-import AddFieidComponent from './addFieldComponent.js'
+import AddFieldComponent from './addFieldComponent.js'
 import axios from 'axios';
 
 
@@ -70,7 +70,7 @@ export default class Index extends Component {
                             </tr>
                         </table>
                     </div>
-                    : <AddFieidComponent/> 
+                    : <AddFieldComponent/> 
                     }             
             </div>
             </>
