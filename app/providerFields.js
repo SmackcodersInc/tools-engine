@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { AppContextFields } from './contextFields';
+import { AppContextFields } from './context';
 
 export default class AppProviderFields extends Component {
   state = { 
@@ -54,7 +54,8 @@ export default class AppProviderFields extends Component {
     setWrapperAttributesArray: (wrapperAttributes) => {
       this.setState({wrapperAttributesArray: wrapperAttributes})
     },
-    setAddedFieldsComponentArray: pushedComponent => {
+    setAddedFieldsComponentArray: (pushedComponent) => {
+      console.log("Pushing Field Components Added");
       this.setState({addedFieldsComponentArray: pushedComponent});
     },
           

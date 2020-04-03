@@ -1,9 +1,13 @@
 import React, { Component } from 'react';
-import { AppContextLocation } from './contextLocation';
+import { AppContextLocation } from './context';
 
 export default class AppProviderLocation extends Component {
   state = {
-    
+    locationRuleArray: [],
+
+    setLocationRuleArray: (locationArray) => {
+      this.setState({locationRuleArray: locationArray});
+    }    
   };
 
   render() {

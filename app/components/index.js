@@ -1,11 +1,11 @@
 import React, { Component, useContext, useEffect } from 'react';
-import { AppContextFields } from '../contextFields.js';
+import { AppContext } from '../context.js';
 import AddFieldComponent from './addFieldComponent.js'
 import axios from 'axios';
 
 
 export default class Index extends Component {
-    static contextType = AppContextFields;
+    static contextType = AppContext;
 
     constructor(props) {
         super(props);
@@ -30,10 +30,10 @@ export default class Index extends Component {
     }
 
     componentDidMount() {
-        console.log('test', document.getElementById('publish'));
-        console.log("Data Sent To Bacck End", this.context.fieldLabelArray);
-        console.log("Data Sent To Back End", this.context.fieldNameArray);
-        document.getElementById('publish').onclick = this.onPublish;
+        // console.log('test', document.getElementById('publish'));
+        // console.log("Data Sent To Bacck End", this.context.fieldLabelArray);
+        // console.log("Data Sent To Back End", this.context.fieldNameArray);
+        // document.getElementById('publish').onclick = this.onPublish;
     }
 
     onPublish() {

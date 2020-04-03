@@ -1,10 +1,10 @@
 import React, { Component } from 'react';
-import { AppContextFields } from '../contextFields';
+import { AppContext } from '../context';
 import Select from 'react-select';
 import Index from './index.js'
 
 export default class AddFieldComponent extends Component {
-    static contextType = AppContextFields;
+    static contextType = AppContext;
 
     constructor(props) {
         super(props);
@@ -313,14 +313,14 @@ export default class AddFieldComponent extends Component {
     }
 
     componentWillMount () {
-        console.log('test', document.getElementById('publish'));
-        document.getElementById('publish').onclick = this.onPublish;
+        // console.log('test', document.getElementById('publish'));
+        // document.getElementById('publish').onclick = this.onPublish;
     }
 
     onPublish() {
         // this.forceUpdate();
-        console.log("Data Sent To Bacck End", this.state.fieldLabelArray);
-        console.log("Data Sent To Back End", this.state.fieldNameArray);
+        // console.log("Data Sent To Bacck End", this.state.fieldLabelArray);
+        // console.log("Data Sent To Back End", this.state.fieldNameArray);
         
     }
 
@@ -350,10 +350,10 @@ export default class AddFieldComponent extends Component {
     }
 
     deleteClosedFieldComponent(index) {
-        console.log("Data Sent To Bacck End", this.context.fieldLabelArray);
-        console.log("Data Sent To Back End", this.context.fieldNameArray);
+        // console.log("Data Sent To Bacck End", this.context.fieldLabelArray);
+        // console.log("Data Sent To Back End", this.context.fieldNameArray);
         for(var i=0; i<this.context.addedFieldsComponentArray.length; i++) {
-            console.log("added Components", this.context.addedFieldsComponentArray);
+            // console.log("added Components", this.context.addedFieldsComponentArray);
             if(i === index) {
                  if(i == 0 ) {
                      this.state.closedFieldComponents = [];
@@ -365,7 +365,7 @@ export default class AddFieldComponent extends Component {
     }
 
     addTextFieldComponent(index) {  
-        console.log("Add Field Button Clicked"); 
+        // console.log("Add Field Button Clicked"); 
         this.context.fieldLabelArray[index+1] = "";
         this.context.setFieldLabelArray(this.context.fieldLabelArray);
         this.context.fieldNameArray[index+1] = "";

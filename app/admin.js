@@ -4,9 +4,10 @@ if (!global._babelPolyfill && !window._babelPolyfill) {
 
 import React from 'react';
 import ReactDOM from 'react-dom';
-import AppProviderFields from './providerFields';
-import AppProviderLocation from './providerLocation';
-import AppProviderSettings from './providerSettings';
+import AppProvider from './provider'
+// import AppProviderFields from './providerFields';
+// import AppProviderLocation from './providerLocation';
+// import AppProviderSettings from './providerSettings';
 import Index from './components/index';
 import LocationIndex from './location/locationIndex';
 import SettingsIndex from './settings/settingsIndex';
@@ -110,16 +111,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 pauseOnHover
             />  
                       
-            <AppProviderFields>
-                <AppProviderLocation>
-                    <AppProviderSettings>
-                        <Index />
-                        <LocationIndex />
-                        <SettingsIndex />
-                        {/* <PublishIndex /> */}
-                    </AppProviderSettings>
-                </AppProviderLocation>
-            </AppProviderFields>
+            <AppProvider>
+                <Index />
+                <LocationIndex />
+                <SettingsIndex />
+                {/* <PublishIndex /> */}
+            </AppProvider>
                     
         </div>,
 

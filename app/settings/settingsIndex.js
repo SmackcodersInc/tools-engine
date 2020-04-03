@@ -1,6 +1,8 @@
 import React, { Component} from 'react';
-import { AppContextSettings } from '../contextSettings.js';
-import { AppContextFields } from '../contextFields.js'
+import { AppContext } from '../context';
+// import { AppContextFields } from '../context.js'
+// import { AppContextLocation } from '../contextLocation';
+// import { AppContextSettings } from '../contextSettings.js';
 import Select from 'react-select';
 import axios from 'axios';
 
@@ -8,8 +10,7 @@ import axios from 'axios';
 
 
 export default class SettingsIndex extends Component {
-    static contextType = AppContextSettings;
-    static contextType = AppContextFields;
+    static contextType = AppContext;     
 
     constructor(props) {
         super(props);
@@ -18,10 +19,10 @@ export default class SettingsIndex extends Component {
             loading: false,
             showFieldDetails: false,
             active: false,
-            styleOptionValue: { label: "Standard (WP metabox)", value: "Standard (WP metabox)"},
-            positionOptionValue: {label: "Normal (after content)", value: "Normal (after content)"},
-            labelPlacementValue: { label: "Top aligned", value: "Top aligned" },
-            instructionPlacementValue: { label: "Below labels", value: "Below labels" },
+            // styleOptionValue: { label: "Standard (WP metabox)", value: "Standard (WP metabox)"},
+            // positionOptionValue: {label: "Normal (after content)", value: "Normal (after content)"},
+            // labelPlacementValue: { label: "Top aligned", value: "Top aligned" },
+            // instructionPlacementValue: { label: "Below labels", value: "Below labels" },
             firstData: [],
         }
         this.options = [
@@ -56,7 +57,34 @@ export default class SettingsIndex extends Component {
                     {label: "Below fields", value: "Below fields"},
                 ]
             },
-        ];        
+        ]; 
+        this.groupKey = "";
+        this.groupObj = {};
+        this.ruleKey = "";
+        this.ruleObj = {};
+        this.locationKey = "location";
+        this.locationObj = {};
+        this.hideOnScreen = [];
+    }
+
+    componentDidMount() {
+        this.hideOnScreen = [
+            {"toggleAll" : this.context.toggleAllField}, 
+            {"permalink": this.context.permalinkField}, 
+            {"contentEditor": this.context.contentEditorField}, 
+            {"excerpt": this.context.excerptField}, 
+            {"discussion": this.context.discussionField}, 
+            {"comments": this.context.commentsField},
+            {"revisions": this.context.revisionsField},
+            {"slug": this.context.slugField},
+            {"author": this.context.authorField},
+            {"format": this.context.formatField},
+            {"pageAttributes": this.context.pageAttributesField},
+            {"featuredImage": this.context.featuredImageField},
+            {"categories": this.context.categoriesField},
+            {"tags": this.context.tagsField},
+            {"sendTrackBacks": this.context.sendTrackbagsField}
+        ];
     }
 
     makeid(length) {
@@ -71,10 +99,32 @@ export default class SettingsIndex extends Component {
      
      
 
-    publish() {
-        var formData = new FormData();
-        formData.set("action", "save_post");
-        console.log(this.makeid(5));
+    async publish() {
+        // console.log(this.context.locationRuleArray);
+        // console.log(this.context.addedFieldsComponentArray);
+        
+        // console.log(this.makeid(5));
+
+        for(var i=0; i<this.context.locationRuleArray.length; i++) {
+            this.groupKey = "group_"+i;
+            for(var j=0; j<this.context.locationRuleArray[i].locationTableArray.length; j++) {
+                var val =[
+                    {"param": this.context.locationRuleArray[i].locationRule[j].value},
+                    {"operator": this.context.locationRuleArray[i].equateRule[j].value},
+                    {"value": this.context.locationRuleArray[i].typeRule[j].value}
+                ];
+                this.ruleKey = "rule_"+j;
+                this.ruleObj[this.ruleKey] = val;
+            }
+            var val = [];
+            val.push(this.ruleObj);            
+            this.groupObj[this.groupKey] = val;
+            this.ruleObj={};
+        }
+        var val=[];
+        val.push(this.groupObj);
+        this.locationObj[this.locationKey] = val;
+        
         
         for(var i =0; i<this.context.addedFieldsComponentArray.length; i++) {
             if(this.context.fieldTypeArray[i].value == "Text") {
@@ -98,23 +148,51 @@ export default class SettingsIndex extends Component {
                 obj[createdID] = val;
                 this.state.firstData.push(obj);
             }
-
         }
-        console.log("Field Label", this.context.fieldLabelArray);
-        console.log("Field Name", this.context.fieldNameArray);
-        console.log("Field Type", this.context.fieldTypeArray);
-        console.log("Instructions", this.context.instructionsArray);
-        console.log("Required", this.context.requiredArray);
-        console.log("Default Value", this.context.defaultValueArray);
-        console.log("Placeholder Text", this.context.placeHolderTextArray);
-        console.log("Prepend", this.context.prependArray);
-        console.log("Append", this.context.appendArray);
-        console.log("Character Limit", this.context.characterLimitArray );
-        console.log("Conditional Logic", this.context.conditionalLogicArray);
-        console.log("Wrapper Attributes", this.context.wrapperAttributesArray);
-        console.log("First Data", this.state.firstData);
         
-        // formdata.append("ultimate_smack_fields", this.state.dataFirst);
+        // console.log("Field Label", this.context.fieldLabelArray);
+        // console.log("Field Name", this.context.fieldNameArray);
+        // console.log("Field Type", this.context.fieldTypeArray);
+        // console.log("Instructions", this.context.instructionsArray);
+        // console.log("Required", this.context.requiredArray);
+        // console.log("Default Value", this.context.defaultValueArray);
+        // console.log("Placeholder Text", this.context.placeHolderTextArray);
+        // console.log("Prepend", this.context.prependArray);
+        // console.log("Append", this.context.appendArray);
+        // console.log("Character Limit", this.context.characterLimitArray );
+        // console.log("Conditional Logic", this.context.conditionalLogicArray);
+        // console.log("Wrapper Attributes", this.context.wrapperAttributesArray);
+        // console.log("First Data", this.state.firstData);
+
+        var formData = new FormData();
+        formData.set("action", "save_post");
+        formData.set("ultimate_smack_fields", this.state.firstData);
+        formData.set("ultimate_field_group", this.locationObj);
+        formData.set("active", this.context.activeField);
+        formData.set("style", this.context.styleField);
+        formData.set("position", this.context.positionField);
+        formData.set("label_placement", this.context.labelPlacementField);
+        formData.set("instruction_placement", this.context.instructionPlacementField);
+        formData.set("menu_order",this.context.orderNumberField);
+        formData.set("description", this.context.descriptionField);
+        formData.set("hide_on_screen", this.hideOnScreen);
+        formData.set("key", this.makeid(5));
+        try {
+            const response = await axios({
+                method: 'post',
+                url: ajaxurl,
+                data: formData,
+                config: { headers: { 'Content-Type': 'multipart/form-data' } }
+            });
+            
+            if(response.status === 200) {
+                console.log("Ajax Response", response.data);
+            }
+        }
+        catch (e) {
+            console.log(e)
+        }              
+        
     }
 
     render() {
@@ -128,7 +206,7 @@ export default class SettingsIndex extends Component {
                                 <td className="border col-md-3" style={{width: "5%"}}> <label><b>Active</b></label></td>
                                 <td className="border col-md-9" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({active: "yes"})} else {this.setState({active: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({active: "yes"}); this.context.activeField = 1; this.context.setActiveField(this.context.activeField);} else {this.setState({active: "no"}); this.context.activeField = 0; this.context.setActiveField(this.context.activeField); }}}/>
                                         <span className="slider" style={{textAlign: (this.state.active == "yes") ? "left" : "right"}}>{this.state.active}</span>
                                         
                                     </label>
@@ -137,25 +215,25 @@ export default class SettingsIndex extends Component {
                             <tr className="border col-md-12">
                                 <td className="border col-md-3" style={{width: "5%"}}> <label><b>Style</b></label></td>
                                 <td className="border col-md-9" colspan="9">
-                                    <Select value={this.state.styleOptionValue} options={this.options} ></Select>                                    
+                                    <Select value={this.context.styleField} options={this.options} onChange={(value)=>{ this.context.styleField = value; this.context.setStyleField(this.context.styleField); }}> </Select>                                    
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border col-md-3" style={{width: "5%"}}> <label><b>Position</b></label></td>
                                 <td className="border col-md-9" colspan="9">
-                                    <Select value={this.state.positionOptionValue} options={this.options1} ></Select>                                    
+                                    <Select value={this.context.positionField} options={this.options1} onChange={(value)=>{this.context.positionField = value; this.context.setPositionField(this.context.positionField);}}></Select>                                    
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border col-md-3" style={{width: "5%"}}> <label><b>Label placement</b></label></td>
                                 <td className="border col-md-9" colspan="9">
-                                    <Select value={this.state.labelPlacementValue} options={this.options2} ></Select>                                    
+                                    <Select value={this.context.labelPlacementField} options={this.options2} onChange={(value)=>{this.context.labelPlacementField = value; this.context.setLabelPlacementField(this.context.labelPlacementField);}}></Select>                                    
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border col-md-3" style={{width: "5%"}}> <label><b>Instruction placement</b></label></td>
                                 <td className="border col-md-9" colspan="9">
-                                    <Select value={this.state.instructionPlacementValue} options={this.options3} ></Select>                                    
+                                    <Select value={this.context.instructionPlacementField} options={this.options3} onChange={(value) => {this.context.instructionPlacementField = value; this.context.setInstructionPlacementField(this.context.instructionPlacementField);}}></Select>                                    
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
@@ -166,7 +244,7 @@ export default class SettingsIndex extends Component {
                                         </p>
                                 </td>
                                 <td className="border" colspan="9">
-                                    <input className="form-control" type="number" id="orderno1"></input>
+                                    <input className="form-control" type="number" id="orderno1" onChange={(event)=>{this.context.orderNumberField = event.target.value; this.context.setOrderNumberField(this.context.orderNumberField);}}></input>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
@@ -177,7 +255,7 @@ export default class SettingsIndex extends Component {
                                         </p>
                                 </td>
                                 <td className="border" colspan="9">
-                                    <input className="form-control" type="text" id="orderno"></input>
+                                    <input className="form-control" type="text" id="orderno" onChange={(event)=>{this.context.descriptionField = event.target.value; this.context.setDescriptionField(this.context.descriptionField);}}></input>
                                 </td>
 
                             </tr>
@@ -192,35 +270,35 @@ export default class SettingsIndex extends Component {
                                         </p>
                                 </td>
                                 <td className="border" colspan="9">
-                                    <input type="checkbox" id="toggleall" name="toggleall" value="" />
+                                    <input type="checkbox" id="toggleall" name="toggleall" value="" onchange={(event)=>{this.context.toggleAllField = event.target.checked; this.context.setToggleAllField(this.context.toggleAllField); }} />
                                     <label for="vehicle1"> Toggle All</label><br></br>
-                                    <input type="checkbox" id="permalink" name="permalink" value="" />
+                                    <input type="checkbox" id="permalink" name="permalink" value="" onChange={(event) =>{this.context.permalinkField = event.target.checked; this.context.setPermalinkField(this.context.permalinkField); }} />
                                     <label for="permalink"> Permalink</label><br></br>
-                                    <input type="checkbox" id="contenteditor" name="contenteditor" value="" />
+                                    <input type="checkbox" id="contenteditor" name="contenteditor" value="" onChange={(event)=>{this.context.contentEditorField = event.target.checked; this.context.setContentEditorField(this.context.contentEditorField); }} />
                                     <label for="contenteditor"> Content Editor</label><br></br> 
-                                    <input type="checkbox" id="excerp" name="excerp" value="" />
+                                    <input type="checkbox" id="excerp" name="excerp" value="" onChange={(event)=>{this.context.excerptField = event.target.checked; this.context.setExcerptField(this.context.excerptField);}} />
                                     <label for="excerp"> Excerpt</label><br></br>
-                                    <input type="checkbox" id="discussion" name="discussion" value="" />
+                                    <input type="checkbox" id="discussion" name="discussion" value="" onChange={(event)=>{this.context.discussionField = event.target.checked; this.context.setDiscussionField(this.context.discussionField);}}/>
                                     <label for="discussion"> Discussion</label><br></br> 
-                                    <input type="checkbox" id="comments" name="comments" value="" /> 
+                                    <input type="checkbox" id="comments" name="comments" value="" onChange={(event)=>{this.context.commentsField = event.target.checked; this.context.setCommentsField(this.context.commentsField);}} /> 
                                     <label for="comments"> Comments</label><br></br> 
-                                    <input type="checkbox" id="revisions" name="revisions" value="" /> 
+                                    <input type="checkbox" id="revisions" name="revisions" value="" onChange={(event)=>{this.context.revisionsField = event.target.checked; this.context.setRevisionsField(this.context.revisionsField);}} /> 
                                     <label for="revisions"> Revisions</label><br></br>
-                                    <input type="checkbox" id="slug" name="slug" value="" /> 
+                                    <input type="checkbox" id="slug" name="slug" value="" onChange={(event)=>{this.context.slugField = event.target.checked; this.context.setSlugField(this.context.slugField); }}/> 
                                     <label for="slug"> Slug</label><br></br> 
-                                    <input type="checkbox" id="author" name="author" value="" /> 
+                                    <input type="checkbox" id="author" name="author" value="" onChange={(event) => {this.context.authorField = event.target.checked; this.context.setAuthorField(this.context.authorField);}} /> 
                                     <label for="author"> Author</label><br></br> 
-                                    <input type="checkbox" id="format" name="format" value="" /> 
+                                    <input type="checkbox" id="format" name="format" value="" onChange={(event) => {this.context.formatField = event.target.checked; this.context.setFormatField(this.context.formatField); }} /> 
                                     <label for="format"> Format</label><br></br>
-                                    <input type="checkbox" id="pageattributes" name="pageattributes" value="" /> 
+                                    <input type="checkbox" id="pageattributes" name="pageattributes" value="" onChange={(event) => {this.context.pageAttributesField = event.target.checked; this.context.setPageAttributesField(this.context.pageAttributesField);}} /> 
                                     <label for="format"> Page Attributes</label><br></br>
-                                    <input type="checkbox" id="featuredimage" name="featturedimage" value="" /> 
+                                    <input type="checkbox" id="featuredimage" name="featturedimage" value="" onChange={(event) => {this.context.featuredImageField = event.target.checked; this.context.setFeaturedImageField(this.context.featuredImageField);}} /> 
                                     <label for="format"> Featured Image</label><br></br>
-                                    <input type="checkbox" id="categories" name="categories" value="" /> 
+                                    <input type="checkbox" id="categories" name="categories" value="" onChange={(event) => {this.context.categoriesField = event.target.checked; this.context.setCategoriesField(this.context.categoriesField); }} /> 
                                     <label for="format"> Categories</label><br></br>
-                                    <input type="checkbox" id="tags" name="tags" value="" /> 
+                                    <input type="checkbox" id="tags" name="tags" value="" onChange={(event) => {this.context.tagsField = event.target.checked; this.context.setTagsField(this.context.tagsField); }} /> 
                                     <label for="format"> Tags</label><br></br>
-                                    <input type="checkbox" id="sendtrackbags" name="sendtrackbags" value="" /> 
+                                    <input type="checkbox" id="sendtrackbags" name="sendtrackbags" value="" onChange={(event) => {this.context.sendTrackbagsField = event.target.checked; this.context.setSendTrackbagsField(this.context.sendTrackbagsField);}} /> 
                                     <label for="format"> Send Trackbacks</label><br></br>
                                 </td>
                             </tr>

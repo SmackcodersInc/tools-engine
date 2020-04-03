@@ -1,10 +1,10 @@
 import React, { Component} from 'react';
-import { AppContextLocation } from '../contextLocation';
+import { AppContext } from '../context';
 import Select from 'react-select';
 import axios from 'axios';
 
 export default class LocationIndex extends Component {
-    static contextType = AppContextLocation;
+    static contextType = AppContext;
 
     constructor(props) {
         super(props);
@@ -257,7 +257,7 @@ export default class LocationIndex extends Component {
                 data: formData,
                 config: { headers: { 'Content-Type': 'multipart/form-data' } }
             });
-            console.log("Response", response);
+            // console.log("Response", response);
             // if(response.status === 200) {
             //     this.setState({typeOptions: response.data});
             // }
@@ -271,7 +271,7 @@ export default class LocationIndex extends Component {
     
 
     onPublish() {
-        console.log("Data Sent To Bacck End", this.state.dataFirst);
+        // console.log("Data Sent To Bacck End", this.state.dataFirst);
         var myHeaders = new Headers();
         myHeaders.append("Content-Type", "multipart/form-data");
 
@@ -355,7 +355,7 @@ export default class LocationIndex extends Component {
     //     }
     // }
     handleLocationRule(selectedValue, indexRuleArray, indexTableArray) {
-        console.log("selected value", selectedValue);
+        // console.log("selected value", selectedValue);
         this.setState({locationRule: selectedValue});
         this.selectedOption = selectedValue;
         this.getOptionsTypeRule(indexRuleArray, indexTableArray);        
@@ -404,7 +404,6 @@ export default class LocationIndex extends Component {
     render() {
         return(
             <>
-            {console.log("Data Send", this.data, this.state.locationRuleArray)}
             <div className="container">
                 <h1>Location</h1>
                 <div className="">
@@ -426,11 +425,11 @@ export default class LocationIndex extends Component {
                                 {locationrulearray.locationTableArray.map((locationTableArray, indexTableArray) => {
                                 return(
                                 <tr className="border">
-                                    <td colspan="2"><Select value={this.state.locationRuleArray[indexRuleArray].locationRule[indexTableArray]} options={this.state.locationRuleArray[indexRuleArray].locationRuleOptions} onChange={(event)=>{console.log(event); this.handleLocationRule(event.value, indexRuleArray, indexTableArray); this.state.locationRuleArray[indexRuleArray].locationRule[indexTableArray]=event; this.setState({locationRuleArray: this.state.locationRuleArray})}}></Select></td>
-                                    <td colspan="2"><Select value={this.state.locationRuleArray[indexRuleArray].equateRule[indexTableArray]} options={this.state.locationRuleArray[indexRuleArray].equateOptions[indexTableArray].options} onChange={(event) => {console.log(event); this.state.locationRuleArray[indexRuleArray].equateRule[indexTableArray]=event; this.setState({locationRuleArray: this.state.locationRuleArray})}}></Select></td>
-                                    <td colspan="2"><Select value={this.state.locationRuleArray[indexRuleArray].typeRule[indexTableArray]} options={this.state.locationRuleArray[indexRuleArray].typeOptions[indexTableArray].options} onChange={(event) => {this.state.locationRuleArray[indexRuleArray].typeRule[indexTableArray]=event; this.setState({locationRuleArray: this.state.locationRuleArray})}}></Select></td>
-                                    <td colspan="2"><button type="button" className="btn btn-primary btn-sm border" onClick={(event)=>{this.state.locationRuleArray[indexRuleArray].locationTableArray.push(0); this.state.locationRuleArray[indexRuleArray].equateOptions.push(this.state.locationRuleArray[indexRuleArray].equateOptions[0]); this.state.locationRuleArray[indexRuleArray].typeOptions.push(this.state.locationRuleArray[indexRuleArray].typeOptions[0]); this.state.locationRuleArray[indexRuleArray].locationRule.push(this.state.locationRuleArray[indexRuleArray].locationRule[0]); this.state.locationRuleArray[indexRuleArray].equateRule.push(this.state.locationRuleArray[indexRuleArray].equateRule[0]); this.state.locationRuleArray[indexRuleArray].typeRule.push(this.state.locationRuleArray[indexRuleArray].typeRule[0]); this.setState({locationTableArray: this.state.locationTableArray})}} colspan="2">and</button></td>
-                                    {(indexRuleArray == 0 && indexTableArray == 0) ? <td></td> : <td><i className="fa fa-minus-square-o" aria-hidden="true" colspan="2" onClick={(event)=>{this.state.locationRuleArray[indexRuleArray].locationTableArray.splice(indexTableArray,1); this.state.locationRuleArray[indexRuleArray].locationRuleOptions.splice(indexTableArray,1); this.state.locationRuleArray[indexRuleArray].equateOptions.splice(indexTableArray,1); this.state.locationRuleArray[indexRuleArray].typeOptions.splice(indexTableArray,1); this.state.locationRuleArray[indexRuleArray].locationRule.splice(indexTableArray,1); this.state.locationRuleArray[indexRuleArray].equateRule.splice(indexTableArray,1); this.state.locationRuleArray[indexRuleArray].typeRule.splice(indexTableArray,1); if(this.state.locationRuleArray[indexRuleArray].locationTableArray.length == 0) {this.state.locationRuleArray.splice(indexRuleArray,1)}this.setState({locationTableArray: this.state.locationTableArray})}}></i></td>}
+                                    <td colspan="2"><Select value={this.state.locationRuleArray[indexRuleArray].locationRule[indexTableArray]} options={this.state.locationRuleArray[indexRuleArray].locationRuleOptions} onChange={(event)=>{console.log(event); this.handleLocationRule(event.value, indexRuleArray, indexTableArray); this.state.locationRuleArray[indexRuleArray].locationRule[indexTableArray]=event; this.setState({locationRuleArray: this.state.locationRuleArray}); this.context.setLocationRuleArray(this.state.locationRuleArray);}}></Select></td>
+                                    <td colspan="2"><Select value={this.state.locationRuleArray[indexRuleArray].equateRule[indexTableArray]} options={this.state.locationRuleArray[indexRuleArray].equateOptions[indexTableArray].options} onChange={(event) => {console.log(event); this.state.locationRuleArray[indexRuleArray].equateRule[indexTableArray]=event; this.setState({locationRuleArray: this.state.locationRuleArray}); this.context.setLocationRuleArray(this.state.locationRuleArray);}}></Select></td>
+                                    <td colspan="2"><Select value={this.state.locationRuleArray[indexRuleArray].typeRule[indexTableArray]} options={this.state.locationRuleArray[indexRuleArray].typeOptions[indexTableArray].options} onChange={(event) => {this.state.locationRuleArray[indexRuleArray].typeRule[indexTableArray]=event; this.setState({locationRuleArray: this.state.locationRuleArray}); this.context.setLocationRuleArray(this.state.locationRuleArray);}}></Select></td>
+                                    <td colspan="2"><button type="button" className="btn btn-primary btn-sm border" onClick={(event)=>{this.state.locationRuleArray[indexRuleArray].locationTableArray.push(0); this.state.locationRuleArray[indexRuleArray].equateOptions.push(this.state.locationRuleArray[indexRuleArray].equateOptions[0]); this.state.locationRuleArray[indexRuleArray].typeOptions.push(this.state.locationRuleArray[indexRuleArray].typeOptions[0]); this.state.locationRuleArray[indexRuleArray].locationRule.push(this.state.locationRuleArray[indexRuleArray].locationRule[0]); this.state.locationRuleArray[indexRuleArray].equateRule.push(this.state.locationRuleArray[indexRuleArray].equateRule[0]); this.state.locationRuleArray[indexRuleArray].typeRule.push(this.state.locationRuleArray[indexRuleArray].typeRule[0]); this.setState({locationTableArray: this.state.locationTableArray}); this.context.setLocationRuleArray(this.state.locationRuleArray);}} colspan="2">and</button></td>
+                                    {(indexRuleArray == 0 && indexTableArray == 0) ? <td></td> : <td><i className="fa fa-minus-square-o" aria-hidden="true" colspan="2" onClick={(event)=>{this.state.locationRuleArray[indexRuleArray].locationTableArray.splice(indexTableArray,1); this.state.locationRuleArray[indexRuleArray].locationRuleOptions.splice(indexTableArray,1); this.state.locationRuleArray[indexRuleArray].equateOptions.splice(indexTableArray,1); this.state.locationRuleArray[indexRuleArray].typeOptions.splice(indexTableArray,1); this.state.locationRuleArray[indexRuleArray].locationRule.splice(indexTableArray,1); this.state.locationRuleArray[indexRuleArray].equateRule.splice(indexTableArray,1); this.state.locationRuleArray[indexRuleArray].typeRule.splice(indexTableArray,1); if(this.state.locationRuleArray[indexRuleArray].locationTableArray.length == 0) {this.state.locationRuleArray.splice(indexRuleArray,1)}this.setState({locationTableArray: this.state.locationTableArray}); this.context.setLocationRuleArray(this.state.locationRuleArray);}}></i></td>}
                                 </tr>                                
                                 )})}                                                          
                             </table>                           
