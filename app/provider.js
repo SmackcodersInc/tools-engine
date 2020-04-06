@@ -17,6 +17,15 @@ export default class AppProviderFields extends Component {
     conditionalLogicArray: [0],
     wrapperAttributesArray: [""],
 
+    defaultValueTextAreaArray: [""],
+    placeHolderTextTextAreaArray: [""],
+    characterLimitTextAreaArray: [""],
+    rowsTextAreaArray: [""],
+    newLinesTextAreaArray: [ { label: "No Formatting", value: "No Formatting" } ],
+    wrapperAttributesTextAreaArray: [""],
+    conditionalLogicTextAreaArray: [0],
+    
+    
 
     locationRuleArray: [],
 
@@ -85,6 +94,31 @@ export default class AppProviderFields extends Component {
     setAddedFieldsComponentArray: (pushedComponent) => {
       this.setState({addedFieldsComponentArray: pushedComponent});
     },
+    
+
+    setDefaultValueTextAreaArray: (defaultValueTextArea) => {
+      this.setState({defaultValueTextAreaArray: defaultValueTextArea});
+    },
+    setPlaceHolderTextTextAreaArray: (placeHolderTextTextArea) => {
+      this.setState({placeHolderTextTextAreaArray: placeHolderTextTextArea});
+    },
+    setCharacterLimitTextAreaArray: (characterLimitTextArea) => {
+      this.setState({characterLimitTextAreaArray: characterLimitTextArea});
+    },
+    setRowsTextAreaArray: (rowsTextArea) => {
+      this.setState({rowsTextAreaArray: rowsTextArea});
+    },
+    setNewLinesTextAreaArray: (newLinesTextArea) => {
+      this.setState({newLinesTextAreaArray: newLinesTextArea});
+    },
+    setConditionalLogicTextAreaArray: (conditionalLogicTextArea) => {
+      this.setState({conditionalLogicTextAreaArray: conditionalLogicTextArea});
+    },
+    setWrapperAttributesTextAreaArray: (wrapperAttributesTextArea) => {
+      this.setState({wrapperAttributesTextAreaArray: wrapperAttributesTextArea});
+    },
+    
+    
 
 
 
@@ -94,7 +128,7 @@ export default class AppProviderFields extends Component {
     
     
 
-    setActiveField: (active) => {
+      setActiveField: (active) => {
         this.setState({activeField: active});
       },
       setStyleField: (style) => {

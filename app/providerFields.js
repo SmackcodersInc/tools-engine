@@ -55,7 +55,7 @@ export default class AppProviderFields extends Component {
       this.setState({wrapperAttributesArray: wrapperAttributes})
     },
     setAddedFieldsComponentArray: (pushedComponent) => {
-      console.log("Pushing Field Components Added");
+      // console.log("Pushing Field Components Added");
       this.setState({addedFieldsComponentArray: pushedComponent});
     },
           

@@ -85,6 +85,7 @@ export default class SettingsIndex extends Component {
             {"tags": this.context.tagsField},
             {"sendTrackBacks": this.context.sendTrackbagsField}
         ];
+        this.state.firstData = this.context.addedFieldsComponentArray;
     }
 
     makeid(length) {
@@ -128,6 +129,7 @@ export default class SettingsIndex extends Component {
         
         for(var i =0; i<this.context.addedFieldsComponentArray.length; i++) {
             if(this.context.fieldTypeArray[i].value == "Text") {
+                // console.log("Text", i);
                 var val = [
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
@@ -146,7 +148,27 @@ export default class SettingsIndex extends Component {
                 var obj = {};
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
-                this.state.firstData.push(obj);
+                this.state.firstData[i] = obj;
+            }
+            if(this.context.fieldTypeArray[i].value == "Text Area") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"default_value": this.context.defaultValueTextAreaArray[i]},
+                    {"placeholder": this.context.placeHolderTextTextAreaArray[i]},
+                    {"character_limit": this.context.characterLimitTextAreaArray[i]},
+                    {"rows": this.context.rowsTextAreaArray[i]},
+                    {"newlines": this.context.newLinesTextAreaArray[i].value},
+                    {"conditional_logic": this.context.conditionalLogicTextAreaArray[i]},
+                    {"wrapper": this.context.wrapperAttributesTextAreaArray[i]},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
             }
         }
         
