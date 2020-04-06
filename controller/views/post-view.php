@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class PostView
 {
-	protected static $instance = null,$plugin,$helperInst,$groupInst;
+	protected static $instance = null,$plugin,$helperInst,$groupInst,$formTaxInst,$formmenuInst;
 
 	/**
 	 * PostView constructor.
@@ -31,17 +31,18 @@ class PostView
 			self::$plugin = Plugin::getInstance();
 			self::$groupInst = FieldGroup::getInstance();
 			self::$helperInst = UltimateHelper::getInstance();
+			self::$formTaxInst=Taxonomy::getInstance();
+			self::$formmenuInst=Taxmenu::getInstance();
 			self::$instance->doHooks();
 		}
 		return self::$instance;
 	}
-
 	public static function doHooks(){
 
 		add_action('load-post.php',		array(self::$instance, 'startView'));
 		add_action('load-post-new.php',	array(self::$instance, 'startView'));
-		add_action('save_post', 						array(self::$instance, 'savePost'), 10, 2);
-
+		add_action('save_post',array(self::$instance, 'savePost'), 10, 2);
+	
 	}
 
 	public static function startView(){
@@ -51,26 +52,32 @@ class PostView
 		if( in_array($typenow, $exceptType) ) {
 			return;
 		}
+		
 		add_action('add_meta_boxes', array(self::$instance, 'add_meta_boxes'), 10, 2);
-
+		
 	}   
 
 	public static function add_meta_boxes( $post_type, $post ) {
-
+		 global $post;
+		 
 		$postboxes = array();
 		$fieldGroups = self::$groupInst->getFieldGroupsView(array(
 			'post_id'	=> $post->ID, 
 			'post_type'	=> $post_type
 		));
-
 		if( $fieldGroups ) {
 			foreach( $fieldGroups as $fieldGroup ) {	
-
+                  
 				$id = "ultimate-{$fieldGroup['key']}";			
 				$title = $fieldGroup['title'];				
 				$context = $fieldGroup['position'];		
-				$priority = 'high';							
-
+				$priority = 'high';	
+				$posttypes=$fieldGroup['location'][0][0]['param'];
+				$operator=$fieldGroup['location'][0][0]['operator'];
+				$posttype=$fieldGroup['location'][0][0]['value']; 
+				$postarray[]=$posttypes;
+				
+				
 				if( $context == 'side' ) {
 					$priority = 'core';
 				}
@@ -82,20 +89,477 @@ class PostView
 					'label'		=> $fieldGroup['label_placement'],
 					'edit'		=> self::$instance->getFieldGroupEditLink( $fieldGroup['ID'] )
 				);
+				if($operator=='=='){
+				 
+					if($posttypes=='page_template')
+				{
+					if($posttype=='default'){
+						
+						$procedures = get_pages(array(
+							'meta_key' => '_wp_page_template'));
+							foreach($procedures as $procedure){
+								$ids=$procedure->ID;
+								
+								if($post->ID ==$ids){
+									add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+								}	
+							}
+							
+						}
+				}
+				if($posttypes=='page_type'){
+					if($posttype=='front_page'){
+						 $frontpage_id = get_option( 'page_on_front' );
+						    if($post->ID==$frontpage_id){
+								
+								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+							}	
+	
+						
+					}
+					else if($posttype=='posts_page'){
+						
+						$posts_page =  get_option('page_for_posts');
+						if($post->ID==$posts_page){
+							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+						}
 
-				add_meta_box( $id, $title, array($this, 'render_meta_box'), $post_type, $context, $priority, array('field_group' => $fieldGroup) );
+					}
+					else if($posttype=='top_page'){
+					   
+						$parent=$post->post_parent;
+						if($parent==0){
+							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
+						}
+						
+						  
+					}
+					else if($posttype=='parent'){
+						$parent=$post->post_parent;
+						
+						if($post->ID==$parent){
+							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
+						}
+							
+					}
+					else if($posttype=='child'){
+						$parent=$post->post_parent;
+						
+							if($parent!=0){
+								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
+							
+							}	
+					}
+				}	
+					
+				if($posttypes=='page_parent'){
+					$ids=$posttype;
+					if($post->ID==$ids){
+						add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+					}
+				}
+				 if($posttypes=='page'){
+					$ids=$posttype;
+					add_meta_box( $id, $title, array($this, 'renderMetaBox'),'attachment', $context, $priority, array('field_group' => $fieldGroup) );
+					
+					if($post->ID==$ids){
+						add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+					}
+				}
+				
+			    if($posttypes=='current_user'){
+					if($posttype=='logged_in'){
+						if(is_user_logged_in()){
+							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+							
+						}
+					}
+					
+					else if($posttype=='viewing_front'){
+						
+						if(!is_admin()){
+							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
+						}
+
+					}
+					else if($posttype=='viewing_back'){
+						
+                       if(is_admin()){
+						
+						add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );	
+					   }
+					}
+				}
+				if($posttypes=='current_user_role'){
+					if($posttype=='administrator'){
+						if(current_user_can('administrator')) {
+							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+						}
+					}
+					else if($posttype=='editor'){	
+						if(current_user_can('editor')){
+							
+                            add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+						}
+					}
+					else if($posttype=='author'){
+						
+						if( current_user_can('author') ) {
+							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+						}
+					}
+					else if($posttype=='contributor'){
+						
+						if( current_user_can('contributor')){
+							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+						}
+					}
+					else if($posttype=='subcriber'){
+						if( current_user_can('subscriber')){
+							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+						}
+					}
+				}
+				if($posttypes=='user_form'){
+					if($posttype=='all'){
+						add_action('edit_user_profile',array(self::$instance,'extra_user_profile_fields'));
+						
+						
+						
+					}
+					else if($posttype=='edit'){
+						
+						add_action('edit_user_profile',array(self::$instance,'extra_user_profile_fields'));
+						
+						$meta_boxes['user_edit']=array('id'=>$id,'title'=> $title,'pages'=>array('user'));
+						
+					}
+					else if($posttype=='register'){
+						
+						add_action('edit_user_profile',array(self::$instance,'extra_user_profile_fields'));
+						
+					}
+
+				}
+				if($posttypes=='user_role'){
+					if($posttype=='all'){ 
+						
+						if( is_user_logged_in() ) {
+							$user = wp_get_current_user();
+							$roles = ( array ) $user->roles;
+							
+							if($roles){
+								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+							}
+						}
+					}
+					else if($posttype=='administrator'){ 
+						if( is_user_logged_in() ) {
+							$user = wp_get_current_user();
+							$roles = ( array ) $user->roles;
+							
+							if(in_array( 'administrator', $roles, true )){
+								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+							}
+						}
+					}
+					else if($posttype=='editor'){ 
+						if( is_user_logged_in() ) {
+							$user = wp_get_current_user();
+							$roles = ( array ) $user->roles;
+							
+							if(in_array( 'editor', $roles, true )){
+								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+						}
+					}
+					}
+					else if($posttype=='author'){
+						if( is_user_logged_in() ) {
+							$user = wp_get_current_user();
+							$roles = ( array ) $user->roles;
+							
+							if(in_array( 'author', $roles, true )){
+								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+					
+						}
+					}
+					}
+					else if($posttype=='contributor'){
+                        if( is_user_logged_in() ) {
+							$user = wp_get_current_user();
+							$roles = ( array ) $user->roles;
+							
+							if(in_array( 'contributor', $roles, true )){
+								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+						}
+					}
+					}
+					else if($posttype=='subscriber'){
+                        if( is_user_logged_in() ) {
+							$user = wp_get_current_user();
+							$roles = ( array ) $user->roles;
+							
+							if(in_array( 'subscriber', $roles, true )){
+								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+						}
+					}
+					}
+				}
+				
+				}
+				else{
+					if($posttypes=='page_template'){
+						if($posttype=='default'){
+							$procedures = get_pages(array(
+								'meta_key' => '_wp_page_template'));
+								foreach($procedures as $procedure){
+									$ids=$procedure->ID;
+									
+									if($post->ID !=$ids){
+								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+							}
+						}
+					}
+				}
+				if($posttypes=='page_type'){
+					if($posttype=='front_page'){
+						 $frontpage_id = get_option( 'page_on_front' );
+						    if($post->ID!=$frontpage_id){
+								
+								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+							}	
+	
+						
+					}
+					else if($posttype=='posts_page'){
+						
+						$posts_page =  get_option('page_for_posts');
+						if($post->ID!=$posts_page){
+							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+						}
+
+					}
+					else if($posttype=='top_page'){
+					   
+						$parent=$post->post_parent;
+						if($parent!=0){
+							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
+						}
+						
+						  
+					}
+					else if($posttype=='parent'){
+						$parent=$post->post_parent;
+						
+						if($post->ID!=$parent){
+							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
+						}
+							
+					}
+					else if($posttype=='child'){
+						$parent=$post->post_parent;
+						
+							if($parent==0){
+								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
+							
+							}	
+					}
+				}
+				
+				if($posttypes=='page_parent'){
+					$ids=$posttype;
+					if($post->ID!=$ids){
+						add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+					}
+				}
+				 if($posttypes=='page'){
+					$ids=$posttype;
+					add_meta_box( $id, $title, array($this, 'renderMetaBox'),'attachment', $context, $priority, array('field_group' => $fieldGroup) );
+					
+					if($post->ID!=$ids){
+						add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+					}
+				}
+
+				if($posttypes=='current_user'){
+					if($posttype=='logged_in'){
+						if(!is_user_logged_in()){
+							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+							
+						}
+					}
+					
+					else if($posttype=='viewing_front'){
+						
+						if(is_admin()){
+							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
+						}
+
+					}
+					else if($posttype=='viewing_back'){
+						
+                       if(!is_admin()){
+						
+						add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );	
+					   }
+					}
+				}
+
+				if($posttypes=='current_user_role'){
+					if($posttype=='administrator'){
+						if(!current_user_can('administrator')) {
+							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+						}
+					}
+					else if($posttype=='editor'){	
+						if(!current_user_can('editor')){
+							
+                            add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+						}
+					}
+					else if($posttype=='author'){
+						
+						if( !current_user_can('author') ) {
+							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+						}
+					}
+					else if($posttype=='contributor'){
+						
+						if( !current_user_can('contributor')){
+							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+						}
+					}
+					else if($posttype=='subcriber'){
+						if( !current_user_can('subscriber')){
+							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+						}
+					}
+				}
+				if($posttypes=='user_form'){
+					if($posttype=='all'){
+						add_action('edit_user_profile',array(self::$instance,'extra_user_profile_fields'));
+						
+						
+						
+					}
+					else if($posttype=='edit'){
+						
+						add_action('edit_user_profile',array(self::$instance,'extra_user_profile_fields'));
+						
+						$meta_boxes['user_edit']=array('id'=>$id,'title'=> $title,'pages'=>array('user'));
+						
+					}
+					else if($posttype=='register'){
+						
+						add_action('edit_user_profile',array(self::$instance,'extra_user_profile_fields'));
+						
+					}
+
+				}
+				if($posttypes=='user_role'){
+					if($posttype=='all'){ 
+						
+						if( is_user_logged_in() ) {
+							$user = wp_get_current_user();
+							$roles = ( array ) $user->roles;
+							
+							if(!$roles){
+								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+							}
+						}
+					}
+					else if($posttype=='administrator'){ 
+						if( is_user_logged_in() ) {
+							$user = wp_get_current_user();
+							$roles = ( array ) $user->roles;
+							
+							if(!in_array( 'administrator', $roles, true )){
+								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+							}
+						}
+					}
+					else if($posttype=='editor'){ 
+						if( is_user_logged_in() ) {
+							$user = wp_get_current_user();
+							$roles = ( array ) $user->roles;
+							
+							if(!in_array( 'editor', $roles, true )){
+								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+						}
+					}
+					}
+					else if($posttype=='author'){
+						if( is_user_logged_in() ) {
+							$user = wp_get_current_user();
+							$roles = ( array ) $user->roles;
+						
+							if(!in_array( 'author', $roles, true )){
+								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+					
+						}
+					}
+					}
+					else if($posttype=='contributor'){
+                        if( is_user_logged_in() ) {
+							$user = wp_get_current_user();
+							$roles = ( array ) $user->roles;
+							
+							if(!in_array( 'contributor', $roles, true )){
+								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+						}
+					}
+					}
+					else if($posttype=='subscriber'){
+                        if( is_user_logged_in() ) {
+							$user = wp_get_current_user();
+							$roles = ( array ) $user->roles;
+							
+							if(!in_array( 'subscriber', $roles, true )){
+								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+						}
+					}
+					}
+				}
 
 			}
-
-		}
-
-		add_action('edit_form_after_title', array($this, 'edit_form_after_title'));
-
+			//if($posttypes!='page_template' && $posttypes!='page_type' && $posttypes!='page_parent' && $posttypes!='page' && $posttypes!='current_user_role' && $posttypes!='current_user' && $posttypes!='user_form' && $posttypes!='user_role' && $posttypes!='taxonomy' && $posttypes!='widget' && $posttypes!='nav_menu' && $posttypes!='nav_menu_item' && $posttypes!='comment'){
+				if(!in_array($posttypes,$postarray)){
+				add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+		
+		   }
+			
+	    }
 	}
-
+}
+    public static function extra_user_profile_fields(){ 
+		global $post;
+		$fieldGroups = self::$groupInst->getFieldGroupsView(array(
+			'post_id'	=> $post->ID, 
+			'post_type'	=> $post_type
+		));
+		if( $fieldGroups ) {
+			foreach( $fieldGroups as $fieldGroup ) {	
+                  
+				$id = "ultimate-{$fieldGroup['key']}";			
+				$title = $fieldGroup['title'];				
+				$context = $fieldGroup['position'];		
+				$priority = 'high';	
+				$posttypes=$fieldGroup['location'][0][0]['param'];
+				$posttype=$fieldGroup['location'][0][0]['value']; 
+				
+				
+				if( $context == 'side' ) {
+					$priority = 'core';
+				}
+		add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+	}
+}
+do_action('edit_user_profile','extra_user_profile_fields');
+	}
+		
 	public static function updateField( $field, $specific = array() ) {
 
-		$field = validateField( $field );
+		$field = self::$instance->validateField( $field );
 		$field = wp_unslash( $field );        
 		$field = self::$groupInst->parseType( $field );
 
@@ -217,7 +681,7 @@ class PostView
 		return $post_id;	
 
 	}
-
+	
 	public static function savePostRevision( $post_id = 0 ) {
 
 		$revision = self::$instance->getPostLatestRevision( $post_id );
@@ -254,8 +718,8 @@ class PostView
 	}
 
 	public static function postSave($post_id = 0){
-
-		if( empty($_POST['ulimate_smack_fields']) ) {
+       
+		if( empty($_POST['ultimate_smack_fields']) ) {
 			return false;
 		}
 
@@ -268,7 +732,7 @@ class PostView
 
 	public static function doSave( $post_id = 0 ) {
 
-		if( $_POST['ulimate_smack_fields'] ) {
+		if( $_POST['ultimate_smack_fields'] ) {
 			self::$instance->postUpdateValues( $_POST['ulimate_smack_fields'], $post_id );
 		}	
 
