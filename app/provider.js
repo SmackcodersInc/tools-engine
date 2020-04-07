@@ -44,7 +44,13 @@ export default class AppProviderFields extends Component {
     conditionalLogicRangeArray: [0],
     wrapperAttributesRangeArray: [""],
 
-    
+    defaultValueEmailArray: [""],
+    placeHolderTextEmailArray: [""],
+    prependEmailArray: [""],
+    appendEmailArray: [""],
+    conditionalLogicEmailArray: [0],
+    wrapperAttributesEmailArray: [""],
+
     
 
     locationRuleArray: [],
@@ -191,6 +197,26 @@ export default class AppProviderFields extends Component {
     },
     setWrapperAttributesRangeArray: (wrapperAttributesRange) => {
       this.setState({wrapperAttributesRangeArray: wrapperAttributesRange});
+    },
+
+
+    setDefaultValueEmailArray: (defaultValueEmail) => {
+      this.setState({defaultValueEmailArray: defaultValueEmail});
+    },
+    setPlaceHolderTextEmailArray: (placeHolderTextEmail) => {
+      this.setState({placeHolderTextEmailArray: placeHolderTextEmail});
+    },
+    setPrependEmailArray: (prependEmail) => {
+      this.setState({prependEmailArray: prependEmail});
+    },
+    setAppendEmailArray: (appendEmail) => {
+      this.setState({appendEmailArray: appendEmail});
+    },
+    setConditionalLogicEmailArray: (conditionalLogicEmail) => {
+      this.setState({conditionalLogicEmailArray: conditionalLogicEmail});
+    },
+    setWrapperAttributesEmailArray: (wrapperAttributesEmail) => {
+      this.setState({wrapperAttributesEmailArray: wrapperAttributesEmail});
     },
 
 
