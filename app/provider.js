@@ -24,6 +24,26 @@ export default class AppProviderFields extends Component {
     newLinesTextAreaArray: [ { label: "No Formatting", value: "No Formatting" } ],
     wrapperAttributesTextAreaArray: [""],
     conditionalLogicTextAreaArray: [0],
+
+    defaultValueNumberArray: [""],
+    placeHolderTextNumberArray: [""],
+    prependNumberArray: [""],
+    appendNumberArray: [""],
+    minimumValueNumberArray: [""],
+    maximumValueNumberArray: [""],
+    stepSizeNumberArray: [""],
+    conditionalLogicNumberArray: [0],
+    wrapperAttributesNumberArray: [""],
+
+    defaultValueRangeArray: [""],
+    minimumValueRangeArray: [""],
+    maximumValueRangeArray: [""],
+    stepSizeRangeArray: [""],
+    prependRangeArray: [""],
+    appendRangeArray: [""],
+    conditionalLogicRangeArray: [0],
+    wrapperAttributesRangeArray: [""],
+
     
     
 
@@ -117,9 +137,61 @@ export default class AppProviderFields extends Component {
     setWrapperAttributesTextAreaArray: (wrapperAttributesTextArea) => {
       this.setState({wrapperAttributesTextAreaArray: wrapperAttributesTextArea});
     },
-    
-    
 
+
+    setDefaultValueNumberArray: (defaultValueNumber) => {
+      this.setState({defaultValueNumberArray: defaultValueNumber});
+    },
+    setPlaceHolderTextNumberArray: (placeHolderTextNumber) => {
+      this.setState({placeHolderTextNumberArray: placeHolderTextNumber});
+    },
+    setPrependNumberArray: (prependNumber) => {
+      this.setState({prependNumberArray: prependNumber});
+    },
+    setAppendNumberArray: (appendNumber) => {
+      this.setState({appendNumberArray: appendNumber});
+    },
+    setMinimumValueNumberArray: (minimumValueNumber) => {
+      this.setState({minimumValueNumberArray: minimumValueNumber});
+    },
+    setMaximumValueNumberArray: (maximumValueNumber) => {
+      this.setState({maximumValueNumberArray: maximumValueNumber});
+    },
+    setStepSizeNumberArray: (stepSizeNumber) => {
+      this.setState({stepSizeNumberArray: stepSizeNumber});
+    },
+    setConditionalLogicNumberArray: (conditionalLogicNumber) => {
+      this.setState({conditionalLogicNumberArray: conditionalLogicNumber});
+    },
+    setWrapperAttributesNumberArray: (wrapperAttributesNumber) => {
+      this.setState({wrapperAttributesNumberArray: wrapperAttributesNumber});
+    },
+
+
+    setDefaultValueRangeArray: (defaultValueRange) => {
+      this.setState({defaultValueRangeArray: defaultValueRange});
+    },
+    setMinimumValueRangeArray: (minimumValueRange) => {
+      this.setState({minimumValueRangeArray: minimumValueRange});
+    },
+    setMaximumValueRangeArray: (maximumValueRange) => {
+      this.setState({maximumValueRangeArray: maximumValueRange});
+    },
+    setStepSizeRangeArray: (stepSizeRange) => {
+      this.setState({stepSizeRangeArray: stepSizeRange});
+    },
+    setPrependRangeArray: (prependRange) => {
+      this.setState({prependRangeArray: prependRange});
+    },
+    setAppendRangeArray: (appendRange) => {
+      this.setState({appendRangeArray: appendRange});
+    },
+    setConditionalLogicRangeArray: (conditionalLogicRange) => {
+      this.setState({conditionalLogicRangeArray: conditionalLogicRange});
+    },
+    setWrapperAttributesRangeArray: (wrapperAttributesRange) => {
+      this.setState({wrapperAttributesRangeArray: wrapperAttributesRange});
+    },
 
 
     setLocationRuleArray: (locationArray) => {
