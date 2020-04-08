@@ -52,6 +52,18 @@ export default class AppProviderFields extends Component {
     wrapperAttributesEmailArray: [""],
 
     
+    defaultValueUrlArray: [""],
+    placeHolderTextUrlArray: [""],
+    conditionalLogicUrlArray: [0],
+    wrapperAttributesUrlArray: [""],
+
+    placeHolderTextPasswordArray: [""],
+    prependPasswordArray: [""],
+    appendPasswordArray: [""],
+    conditionalLogicPasswordArray: [0],
+    wrapperAttributesPasswordArray: [""],   
+
+    
 
     locationRuleArray: [],
 
@@ -220,78 +232,108 @@ export default class AppProviderFields extends Component {
     },
 
 
+    setDefaultValueUrlArray: (defaultValueUrl) => {
+      this.setState({defaultValueUrlArray: defaultValueUrl});
+    },
+    setPlaceHolderTextUrlArray: (placeHolderTextUrl) => {
+      this.setState({placeHolderTextUrlArray: placeHolderTextUrl});
+    },
+    setConditionalLogicUrlArray: (conditionalLogicUrl) => {
+      this.setState({conditionalLogicUrlArray: conditionalLogicUrl});
+    },
+    setWrapperAttributesUrlArray: (wrapperAttributesUrl) => {
+      this.setState({wrapperAttributesUrlArray: wrapperAttributesUrl});
+    },
+
+
+    setPlaceHolderTextPasswordArray: (placeHolderTextPassword) => {
+      this.setState({placeHolderTextPasswordArray: placeHolderTextPassword});
+    },
+    setPrependPasswordArray: (prependPassword) => {
+      this.setState({prependPasswordArray: prependPassword});
+    },
+    setAppendPasswordArray: (appendPassword) => {
+      this.setState({appendPasswordArray: appendPassword});
+    },
+    setConditionalLogicPasswordArray: (conditionalLogicPassword) => {
+      this.setState({conditionalLogicPasswordArray: conditionalLogicPassword});
+    },
+    setWrapperAttributesPasswordArray: (wrapperAttributesPassword) => {
+      this.setState({wrapperAttributesPasswordArray: wrapperAttributesPassword});
+    },
+
+
     setLocationRuleArray: (locationArray) => {
         this.setState({locationRuleArray: locationArray});
-    }, 
-    
+    },    
     
 
-      setActiveField: (active) => {
-        this.setState({activeField: active});
-      },
-      setStyleField: (style) => {
-        this.setState({styleField: style});
-      },
-      setPositionField: (position) => {
-        this.setState({positionField: position});
-      },
-      setLabelPlacementField: (labelPlacement) => {
-        this.setState({labelPlacementField: labelPlacement});
-      },
-      setInstructionPlacementField: (instructionPlacement) => {
-        this.setState({instructionPlacementField: instructionPlacement});
-      },
-      setOrderNumberField: (orderNumber) => {
-        this.setState({orderNumberField: orderNumber});
-      },
-      setDescriptionField: (description) => {
-        this.setState({descriptionField: description});
-      },
-      setToggleAllField: (toggleAll) => {
-        this.setState({toggleAllField: toggleAll});
-      },
-      setPermalinkField: (permalink) => {
-        this.setState({permalinkField: permalink});
-      },
-      setContentEditorField: (contentEditor) => {
-        this.setState({contentEditorField: contentEditor});
-      },
-      setExcerptField: (excerpt) => {
-        this.setState({excerptField: excerpt});
-      },
-      setDiscussionField: (discussion) => {
-        this.setState({discussionField: discussion});
-      },
-      setCommentsField: (comments) => {
-        this.setState({commentsField: comments});
-      },
-      setRevisionsField: (revisions) => {
-        this.setState({revisionsField: revisions});
-      },
-      setSlugField: (slug) => {
-        this.setState({slugField: slug});
-      },
-      setAuthorField: (author) => {
-        this.setState({authorField: author});
-      },
-      setFormatField: (format) => {
-        this.setState({formatField: format});
-      },
-      setPageAttributesField: (pageAttributes) => {
-        this.setState({pageAttributesField: pageAttributes});
-      },
-      setFeaturedImageField: (featuredImage) => {
-        this.setState({featuredImageField: featuredImage});
-      },
-      setCategoriesField: (categories) => {
-        this.setState({categoriesField: categories});
-      },
-      setTagsField: (tags) => {
-        this.setState({tagsField: tags});
-      },
-      setSendTrackbagsField: (sendTrackbags) => {
-        this.setState({sendTrackbacksField: sendTrackbags});
-      }          
+    setActiveField: (active) => {
+      this.setState({activeField: active});
+    },
+    setStyleField: (style) => {
+      this.setState({styleField: style});
+    },
+    setPositionField: (position) => {
+      this.setState({positionField: position});
+    },
+    setLabelPlacementField: (labelPlacement) => {
+      this.setState({labelPlacementField: labelPlacement});
+    },
+    setInstructionPlacementField: (instructionPlacement) => {
+      this.setState({instructionPlacementField: instructionPlacement});
+    },
+    setOrderNumberField: (orderNumber) => {
+      this.setState({orderNumberField: orderNumber});
+    },
+    setDescriptionField: (description) => {
+      this.setState({descriptionField: description});
+    },
+    setToggleAllField: (toggleAll) => {
+      this.setState({toggleAllField: toggleAll});
+    },
+    setPermalinkField: (permalink) => {
+      this.setState({permalinkField: permalink});
+    },
+    setContentEditorField: (contentEditor) => {
+      this.setState({contentEditorField: contentEditor});
+    },
+    setExcerptField: (excerpt) => {
+      this.setState({excerptField: excerpt});
+    },
+    setDiscussionField: (discussion) => {
+      this.setState({discussionField: discussion});
+    },
+    setCommentsField: (comments) => {
+      this.setState({commentsField: comments});
+    },
+    setRevisionsField: (revisions) => {
+      this.setState({revisionsField: revisions});
+    },
+    setSlugField: (slug) => {
+      this.setState({slugField: slug});
+    },
+    setAuthorField: (author) => {
+      this.setState({authorField: author});
+    },
+    setFormatField: (format) => {
+      this.setState({formatField: format});
+    },
+    setPageAttributesField: (pageAttributes) => {
+      this.setState({pageAttributesField: pageAttributes});
+    },
+    setFeaturedImageField: (featuredImage) => {
+      this.setState({featuredImageField: featuredImage});
+    },
+    setCategoriesField: (categories) => {
+      this.setState({categoriesField: categories});
+    },
+    setTagsField: (tags) => {
+      this.setState({tagsField: tags});
+    },
+    setSendTrackbagsField: (sendTrackbags) => {
+      this.setState({sendTrackbacksField: sendTrackbags});
+    }          
   };
 
   render() {

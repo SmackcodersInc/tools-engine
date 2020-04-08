@@ -222,12 +222,49 @@ export default class SettingsIndex extends Component {
                     {"type": this.context.fieldTypeArray[i].value},
                     {"instructions": this.context.instructionsArray[i]},
                     {"required": this.context.requiredArray[i]},
-                    {"default_value": this.context.defaultValueRangeArray[i]},
+                    {"default_value": this.context.defaultValueEmailArray[i]},
                     {"placeholder": this.context.placeHolderTextEmailArray[i]},
                     {"prepend": this.context.prependEmailArray[i]},
                     {"append": this.context.appendEmailArray[i]},
                     {"conditional_logic": this.context.conditionalLogicEmailArray[i]},
                     {"wrapper": this.context.wrapperAttributesEmailArray[i]},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+
+            }
+            if(this.context.fieldTypeArray[i].value == "Url") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"default_value": this.context.defaultValueUrlArray[i]},
+                    {"placeholder": this.context.placeHolderTextUrlArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicUrlArray[i]},
+                    {"wrapper": this.context.wrapperAttributesUrlArray[i]},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+
+            }
+            if(this.context.fieldTypeArray[i].value == "Password") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"placeholder": this.context.placeHolderTextPasswordArray[i]},
+                    {"prepend": this.context.prependPasswordArray[i]},
+                    {"append": this.context.appendPasswordArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicPasswordArray[i]},
+                    {"wrapper": this.context.wrapperAttributesPasswordArray[i]},
                 ]
                 var obj = {};
                 var createdID = this.makeid(5);
