@@ -61,7 +61,22 @@ export default class AppProviderFields extends Component {
     prependPasswordArray: [""],
     appendPasswordArray: [""],
     conditionalLogicPasswordArray: [0],
-    wrapperAttributesPasswordArray: [""],   
+    wrapperAttributesPasswordArray: [""], 
+
+    imageArrayImageArray: [0],
+    imageUrlImageArray: [0],
+    imageIdImageArray: [0],
+    returnFormatImageArray: [""],
+    previewSizeImageArray: [{ label: "Medium (300 x 300)", value: "Medium (300 x 300)" }],
+    allImageArray: [0],
+    uploadedToPostImageArray: [0],
+    libraryImageArray: [""],
+    minimumImageArray: [""],
+    maximumImageArray: [""],
+    allowedFileTypesImageArray: [""],
+    conditionalLogicImageArray: [0],
+    wrapperAttributesImageArray: [""],
+
 
     
 
@@ -260,6 +275,47 @@ export default class AppProviderFields extends Component {
     },
     setWrapperAttributesPasswordArray: (wrapperAttributesPassword) => {
       this.setState({wrapperAttributesPasswordArray: wrapperAttributesPassword});
+    },
+
+
+    setImageArrayImageArray: (imageArrayImage) => {
+      this.setState({imageArrayImageArray: imageArrayImage});
+    },
+    setImageUrlImageArray: (imageUrlImage) => {
+      this.setState({imageUrlImageArray: imageUrlImage});
+    },
+    setImageIdImageArray: (imageIdImage) => {
+      this.setState({imageIdImageArray: imageIdImage});
+    },
+    setReturnFormatImageArray: (returnFormatImage) => {
+      this.setState({returnFormatImageArray: returnFormatImage});
+    },
+    setPreviewSizeImageArray: (previewSizeImage) => {
+      this.setState({previewSizeImageArray: previewSizeImage})
+    },
+    setAllImageArray: (allImage) => {
+      this.setState({allImageArray: allImage});
+    },
+    setUploadedToPostImageArray: (uploadedToPostImage) => {
+      this.setState({uploadedToPostImageArray: uploadedToPostImage});
+    },
+    setLibraryImageArray: (libraryImage) => {
+      this.setState({libraryImageArray: libraryImage});
+    },
+    setMinimumImageArray: (minimumImage) => {
+      this.setState({minimumImageArray: minimumImage});
+    },
+    setMaximumImageArray: (maximumImage) => {
+      this.setState({maximumImageArray: maximumImage});
+    },
+    setAllowedFileTypesImageArray: (allowedFileTypesImage) => {
+      this.setState({allowedFileTypesImageArray: allowedFileTypesImage});
+    },
+    setConditionalLogicImageArray: (conditionalLogicImage) => {
+      this.setState({conditionalLogicImageArray: conditionalLogicImage});
+    },
+    setWrapperAttributesImageArray: (wrapperAttributesImage) => {
+      this.setState({wrapperAttributesImageArray: wrapperAttributesImage});
     },
 
 
