@@ -97,6 +97,10 @@ export default class AppProviderFields extends Component {
     delayInitializationWysiwygArray: [0],
     conditionalLogicWysiwygArray: [0],
     wrapperAttributesWysiwygArray: [""],
+
+    embedSizeOembedArray: [""],
+    conditionalLogicOembedArray: [0],
+    wrapperAttributesOembedArray: [""],
     
 
     locationRuleArray: [],
@@ -395,6 +399,16 @@ export default class AppProviderFields extends Component {
     },
     setWrapperAttributesWysiwygArray: (wrapperAttributesWysiwyg) => {
       this.setState({wrapperAttributesWysiwygArray: wrapperAttributesWysiwyg});
+    },
+
+    setEmbedSizeOembedArray: (embedSizeOembed) => {
+      this.setState({embedSizeOembedArray: embedSizeOembed});
+    },
+    setConditionalLogicOembedArray: (conditionalLogicOembed) => {
+      this.setState({conditionalLogicOembedArray: conditionalLogicOembed});
+    },
+    setWrapperAttributesOembedArray: (wrapperAttributesOembed) => {
+      this.setState({wrapperAttributesOembedArray: wrapperAttributesOembed});
     },
 
     
