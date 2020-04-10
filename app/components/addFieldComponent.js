@@ -638,6 +638,34 @@ export default class AddFieldComponent extends Component {
             this.context.addedFieldsComponentArray.push(index+1); 
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
         }
+        if(this.context.fieldTypeArray[index].label === "Wysiwyg Editor") {
+            this.context.fieldLabelArray[index+1] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index+1] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index+1]= {label: "Wysiwyg Editor", value: "Wysiwyg Editor"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index+1] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index+1] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.defaultValueWysiwygArray[index+1] = "";
+            this.context.setDefaultValueWysiwygArray(this.context.defaultValueWysiwygArray);
+            this.context.tabsWysiwygArray[index+1] = { label: "Visual & Text", value: "Visual & Text" };
+            this.context.setTabsWysiwygArray(this.context.tabsWysiwygArray);
+            this.context.toolBarWysiwygArray[index+1] = { label: "Full", value: "Full" };
+            this.context.setToolBarWysiwygArray(this.context.toolBarWysiwygArray);            
+            this.context.showMediaUploadButtonsWysiwygArray[index+1] = 0;
+            this.context.setShowMediaUploadButtonsWysiwygArray(this.context.showMediaUploadButtonsWysiwygArray);
+            this.context.delayInitializationWysiwygArray[index+1] = 0;
+            this.context.setDelayInitializationWysiwygArray(this.context.delayInitializationWysiwygArray);
+            this.context.conditionalLogicWysiwygArray[index+1] = 0;
+            this.context.setConditionalLogicWysiwygArray(this.context.conditionalLogicWysiwygArray);
+            this.context.wrapperAttributesWysiwygArray[index+1] = "";
+            this.context.setWrapperAttributesWysiwygArray(this.context.wrapperAttributesWysiwygArray); 
+            this.context.addedFieldsComponentArray.push(index+1); 
+            this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray); 
+        }
 
     }
 
@@ -904,7 +932,32 @@ export default class AddFieldComponent extends Component {
             this.context.wrapperAttributesFileArray[index] = "";
             this.context.setWrapperAttributesImageArray(this.context.wrapperAttributesFileArray);
         }
-
+        if(this.context.fieldTypeArray[index].label === "Wysiwyg Editor") {
+            this.context.fieldLabelArray[index] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index]= {label: "Wysiwyg Editor", value: "Wysiwyg Editor"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.defaultValueWysiwygArray[index] = "";
+            this.context.setDefaultValueWysiwygArray(this.context.defaultValueWysiwygArray);
+            this.context.tabsWysiwygArray[index] = { label: "Visual & Text", value:"Visual & Text" };
+            this.context.setTabsWysiwygArray(this.context.tabsWysiwygArray);
+            this.context.toolBarWysiwygArray[index] = { label: "Full", value: "Full"};
+            this.context.setToolBarWysiwygArray(this.context.toolBarWysiwygArray); 
+            this.context.showMediaUploadButtonsWysiwygArray[index] = 0;
+            this.context.setShowMediaUploadButtonsWysiwygArray(this.context.showMediaUploadButtonsWysiwygArray);
+            this.context.delayInitializationWysiwygArray[index] = 0;
+            this.context.setDelayInitializationWysiwygArray(this.context.delayInitializationWysiwygArray);
+            this.context.conditionalLogicWysiwygArray[index] = 0;
+            this.context.setConditionalLogicWysiwygArray(this.context.conditionalLogicWysiwygArray);
+            this.context.wrapperAttributesWysiwygArray[index] = "";
+            this.context.setWrapperAttributesWysiwygArray(this.context.wrapperAttributesWysiwygArray);
+        }
     }
 
     
@@ -1632,26 +1685,26 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Default Value</b></label><p><i>Appears when creating a new post</i></p> </td>
                                 <td className="border" colspan="9">
-                                <textarea class="form-control rounded-0" id="wysiwygeditorTextarea2" rows="3"></textarea>
+                                <textarea class="form-control rounded-0" id="wysiwygeditorTextarea2" rows="3" onChange={(event)=>{this.context.defaultValueWysiwygArray[index] = event.target.value; this.context.setDefaultValueWysiwygArray(this.context.defaultValueWysiwygArray); }}></textarea>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Tabs</b></label></td>
                                 <td className="border" colspan="9">
-                                    <Select value={this.state.tabs} options={this.optionsTabs} onChange={value => this.setState({tabs: value})}></Select>
+                                    <Select value={this.context.tabsWysiwygArray[index]} options={this.optionsTabs} onChange={(value) => {this.context.tabsWysiwygArray[index] = value; this.context.setTabsWysiwygArray(this.context.tabsWysiwygArray); }}></Select>
                                 </td>
                             </tr> 
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Toolbar</b></label></td>
                                 <td className="border" colspan="9">
-                                    <Select value={this.state.toolBar} options={this.optionsToolBar} onChange={value => this.setState({toolBar: value})}></Select>
+                                    <Select value={this.context.toolBarWysiwygArray[index]} options={this.optionsToolBar} onChange={(value) => { this.context.toolBarWysiwygArray[index] = value; this.context.setToolBarWysiwygArray(this.context.toolBarWysiwygArray); }}></Select>
                                 </td>
                             </tr> 
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Show Media Upload Buttons?</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({showMediaUploadButtons: "yes"})} else {this.setState({showMediaUploadButtons: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({showMediaUploadButtons: "yes"}); this.context.showMediaUploadButtonsWysiwygArray[index] = 1; this.context.setShowMediaUploadButtonsWysiwygArray(this.context.showMediaUploadButtonsWysiwygArray); } else {this.setState({showMediaUploadButtons: "no"}); this.context.showMediaUploadButtonsWysiwygArray[index] = 0; this.context.setShowMediaUploadButtonsWysiwygArray(this.context.showMediaUploadButtonsWysiwygArray); }  }}/>
                                         <span className="slider" style={{textAlign: (this.state.showMediaUploadButtons == "yes") ? "left" : "right"}}>{this.state.showMediaUploadButtons}</span>
                                         
                                     </label>
@@ -1661,7 +1714,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Delay initialization?</b></label><p><i>TinyMCE will not be initialized until field is clicked</i></p></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({delayInitialization: "yes"})} else {this.setState({delayInitialization: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({delayInitialization: "yes"}); this.context.delayInitializationWysiwygArray[index] = 1; this.context.setDelayInitializationWysiwygArray(this.context.delayInitializationWysiwygArray); } else {this.setState({delayInitialization: "no"}); this.context.delayInitializationWysiwygArray[index] = 0; this.context.setDelayInitializationWysiwygArray(this.context.delayInitializationWysiwygArray);} }}/>
                                         <span className="slider" style={{textAlign: (this.state.delayInitialization == "yes") ? "left" : "right"}}>{this.state.delayInitialization}</span>
                                         
                                     </label>
@@ -1671,7 +1724,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicWysiwygArray[index] = 1; this.context.setConditionalLogicWysiwygArray(this.context.conditionalLogicWysiwygArray); } else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicWysiwygArray[index] = 0; this.context.setConditionalLogicWysiwygArray(this.context.conditionalLogicWysiwygArray);} }}/>
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         
                                     </label>
@@ -1681,27 +1734,27 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">width</label>
-                                    <input className="form-control" type="number"></input>
+                                    <input className="form-control" type="number" onBlur={(event)=>{if(this.context.wrapperAttributesWysiwygArray[index] == "") { console.log("width"); this.context.wrapperAttributesWysiwygArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var width = {"width" : event.target.value}; this.context.wrapperAttributesWysiwygArray[index][0] = width; this.context.setWrapperAttributesWysiwygArray(this.context.wrapperAttributesWysiwygArray); }}></input>
                                     <label className="border mb-0">%</label>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">class</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesWysiwygArray[index] == "") { console.log("class"); this.context.wrapperAttributesFileArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var classWrapper = {"class" : event.target.value}; this.context.wrapperAttributesWysiwygArray[index][1] = classWrapper; this.context.setWrapperAttributesWysiwygArray(this.context.wrapperAttributesWysiwygArray); }}></input>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">id</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesWysiwygArray[index] == "") { console.log("id"); this.context.wrapperAttributesWysiwygArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var id = {"id" : event.target.value}; this.context.wrapperAttributesWysiwygArray[index][2] = id; this.context.setWrapperAttributesWysiwygArray(this.context.wrapperAttributesWysiwygArray); }}></input>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
                                 <td className="border" colspan="9">
-                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true}); this.state.closedFieldComponents.push(index); this.setState({closedFieldComponents: this.state.closedFieldComponents}); }}>Close Field</button>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
                                 </td>
                             </tr>                                         
                        </>

@@ -89,6 +89,14 @@ export default class AppProviderFields extends Component {
     allowedFileTypesFileArray: [""],
     conditionalLogicFileArray: [0],
     wrapperAttributesFileArray: [""],
+
+    defaultValueWysiwygArray: [""],
+    tabsWysiwygArray: [{ label: "Visual & Text", value:"Visual & Text" }],
+    toolBarWysiwygArray: [{ label: "Full", value: "Full"}],
+    showMediaUploadButtonsWysiwygArray: [0],
+    delayInitializationWysiwygArray: [0],
+    conditionalLogicWysiwygArray: [0],
+    wrapperAttributesWysiwygArray: [""],
     
 
     locationRuleArray: [],
@@ -365,8 +373,31 @@ export default class AppProviderFields extends Component {
     setWrapperAttributesFileArray: (wrapperAttributesFile) => {
       this.setState({wrapperAttributesFileArray: wrapperAttributesFile});
     },
-    
 
+
+    setDefaultValueWysiwygArray: (defaultValueWysiwyg) => {
+      this.setState({defaultValueWysiwygArray: defaultValueWysiwyg});
+    },
+    setTabsWysiwygArray: (tabsWysiwyg) => {
+      this.setState({tabsWysiwygArray: tabsWysiwyg});
+    },
+    setToolBarWysiwygArray: (toolBarWysiwyg) => {
+      this.setState({toolBarWysiwygArray: toolBarWysiwyg});
+    },
+    setShowMediaUploadButtonsWysiwygArray: (showMediaUploadButtonsWysiwyg) => {
+      this.setState({showMediaUploadButtonsWysiwygArray: showMediaUploadButtonsWysiwyg});
+    },
+    setDelayInitializationWysiwygArray: (delayInitializationWysiwyg) => {
+      this.setState({delayInitializationWysiwygArray: delayInitializationWysiwyg});
+    },
+    setConditionalLogicWysiwygArray: (conditionalLogicWysiwyg) => {
+      this.setState({conditionalLogicWysiwygArray: conditionalLogicWysiwyg});
+    },
+    setWrapperAttributesWysiwygArray: (wrapperAttributesWysiwyg) => {
+      this.setState({wrapperAttributesWysiwygArray: wrapperAttributesWysiwyg});
+    },
+
+    
     setLocationRuleArray: (locationArray) => {
         this.setState({locationRuleArray: locationArray});
     },    

@@ -315,6 +315,27 @@ export default class SettingsIndex extends Component {
                 this.state.firstData[i] = obj;
 
             }
+            if(this.context.fieldTypeArray[i].value == "Wysiwyg Editor") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"default_value": this.context.defaultValueWysiwygArray[i]},
+                    {"tabs": this.context.tabsWysiwygArray[i].value},
+                    {"toolbar": this.context.toolBarWysiwygArray[i].value},
+                    {"show_media_upload_buttons": this.context.showMediaUploadButtonsWysiwygArray[i]},
+                    {"delay_intialization": this.context.delayInitializationWysiwygArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicWysiwygArray[i]},
+                    {"wrapper": this.context.wrapperAttributesWysiwygArray[i]},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+
+            }
         }
         
         // console.log("Field Label", this.context.fieldLabelArray);
