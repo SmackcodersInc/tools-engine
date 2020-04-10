@@ -294,6 +294,27 @@ export default class SettingsIndex extends Component {
                 this.state.firstData[i] = obj;
 
             }
+            if(this.context.fieldTypeArray[i].value == "File") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"return_value": this.context.returnValueFileArray[i]},
+                    {"library": this.context.libraryFileArray[i]},
+                    {"minimum": this.context.minimumFileArray[i]},
+                    {"maximum": this.context.maximumFileArray[i]},
+                    {"allowed_file_types": this.context.allowedFileTypesFileArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicFileArray[i]},
+                    {"wrapper": this.context.wrapperAttributesFileArray[i]},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+
+            }
         }
         
         // console.log("Field Label", this.context.fieldLabelArray);

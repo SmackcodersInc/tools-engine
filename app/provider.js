@@ -77,11 +77,21 @@ export default class AppProviderFields extends Component {
     conditionalLogicImageArray: [0],
     wrapperAttributesImageArray: [""],
 
-
+    fileArrayFileArray: [0],
+    fileUrlFileArray: [0],
+    fileIdFileArray: [0],
+    returnValueFileArray: [""],
+    allFileArray: [0],
+    uploadedToPostFileArray: [0],
+    libraryFileArray: [""],
+    minimumFileArray: [""],
+    maximumFileArray: [""],
+    allowedFileTypesFileArray: [""],
+    conditionalLogicFileArray: [0],
+    wrapperAttributesFileArray: [""],
     
 
     locationRuleArray: [],
-
 
 
     activeField: 0,
@@ -308,6 +318,9 @@ export default class AppProviderFields extends Component {
     setMaximumImageArray: (maximumImage) => {
       this.setState({maximumImageArray: maximumImage});
     },
+    setAllowedFileTypesFileArray: (allowedFileTypesFile) => {
+      this.setState({allowedFileTypesFileArray: allowedFileTypesFile});
+    },
     setAllowedFileTypesImageArray: (allowedFileTypesImage) => {
       this.setState({allowedFileTypesImageArray: allowedFileTypesImage});
     },
@@ -318,6 +331,41 @@ export default class AppProviderFields extends Component {
       this.setState({wrapperAttributesImageArray: wrapperAttributesImage});
     },
 
+
+    setFileArrayFileArray: (fileArrayFile) => {
+      this.setState({fileArrayFileArray: fileArrayFile});
+    },
+    setFileUrlFileArray: (fileUrlFile) => {
+      this.setState({fileUrlFileArray: fileUrlFile});
+    },
+    setFileIdFileArray: (fileIdFile) => {
+      this.setState({fileIdFileArray: fileIdFile});
+    },
+    setReturnValueFileArray: (returnValueFile) => {
+      this.setState({returnValueFileArray: returnValueFile});
+    },
+    setAllFileArray: (allFile) => {
+      this.setState({allFileArray: allFile});
+    },
+    setUploadedToPostFileArray: (uploadedToPostFile) => {
+      this.setState({uploadedToPostFileArray: uploadedToPostFile})
+    },
+    setLibraryFileArray: (libraryFile) => {
+      this.setState({libraryFileArray: libraryFile});
+    },
+    setMinimumFileArray: (minimumFile) => {
+      this.setState({minimumFileArray: minimumFile});
+    },
+    setMaximumFileArray: (maximumFile) => {
+      this.setState({maximumFileArray: maximumFile});
+    },
+    setConditionalLogicFileArray: (conditionalLogicFile) => {
+      this.setState({conditionalLogicFileArray: conditionalLogicFile});
+    },
+    setWrapperAttributesFileArray: (wrapperAttributesFile) => {
+      this.setState({wrapperAttributesFileArray: wrapperAttributesFile});
+    },
+    
 
     setLocationRuleArray: (locationArray) => {
         this.setState({locationRuleArray: locationArray});

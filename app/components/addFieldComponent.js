@@ -599,6 +599,45 @@ export default class AddFieldComponent extends Component {
             this.context.addedFieldsComponentArray.push(index+1); 
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
         }
+        
+        if(this.context.fieldTypeArray[index].label === "File") {
+            this.context.fieldLabelArray[index+1] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index+1] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index+1]= {label: "File", value: "File"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index+1] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index+1] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.fileArrayFileArray[index+1] = 0;
+            this.context.setFileArrayFileArray(this.context.fileArrayFileArray);
+            this.context.fileUrlFileArray[index+1] = 0;
+            this.context.setFileUrlFileArray(this.context.fileUrlFileArray);
+            this.context.fileIdFileArray[index+1] = 0;
+            this.context.setFileIdFileArray(this.context.fileIdFileArray);
+            this.context.returnValueFileArray[index+1] = "";
+            this.context.setReturnValueFileArray(this.context.returnValueFileArray);
+            this.context.allFileArray[index+1] = 0;
+            this.context.setAllFileArray(this.context.allFileArray);
+            this.context.uploadedToPostFileArray[index+1] = 0;
+            this.context.setUploadedToPostFileArray(this.context.uploadedToPostFileArray);
+            this.context.libraryFileArray[index+1] = "";
+            this.context.setLibraryFileArray(this.context.libraryFileArray);
+            this.context.minimumFileArray[index+1] = "";
+            this.context.setMinimumFileArray(this.context.minimumFileArray);
+            this.context.maximumFileArray[index+1] = "";
+            this.context.setMaximumFileArray(this.context.maximumFileArray);
+            this.context.allowedFileTypesFileArray[index+1] = "";
+            this.context.setAllowedFileTypesFileArray(this.context.allowedFileTypesFileArray);
+            this.context.conditionalLogicImageArray[index+1] = 0;
+            this.context.setConditionalLogicFileArray(this.context.conditionalLogicFileArray);
+            this.context.wrapperAttributesFileArray[index+1] = "";
+            this.context.setWrapperAttributesImageArray(this.context.wrapperAttributesFileArray);
+            this.context.addedFieldsComponentArray.push(index+1); 
+            this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
+        }
 
     }
 
@@ -829,6 +868,43 @@ export default class AddFieldComponent extends Component {
             this.context.wrapperAttributesImageArray[index] = "";
             this.context.setWrapperAttributesImageArray(this.context.wrapperAttributesImageArray);
         }
+        if(this.context.fieldTypeArray[index].label === "File") {
+            this.context.fieldLabelArray[index] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index]= {label: "File", value: "File"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.fileArrayFileArray[index] = 0;
+            this.context.setFileArrayFileArray(this.context.fileArrayFileArray);
+            this.context.fileUrlFileArray[index] = 0;
+            this.context.setFileUrlFileArray(this.context.fileUrlFileArray);
+            this.context.fileIdFileArray[index] = 0;
+            this.context.setFileIdFileArray(this.context.fileIdFileArray);
+            this.context.returnValueFileArray[index] = "";
+            this.context.setReturnValueFileArray(this.context.returnValueFileArray);
+            this.context.allFileArray[index] = 0;
+            this.context.setAllFileArray(this.context.allFileArray);
+            this.context.uploadedToPostFileArray[index] = 0;
+            this.context.setUploadedToPostFileArray(this.context.uploadedToPostFileArray);
+            this.context.libraryFileArray[index] = "";
+            this.context.setLibraryFileArray(this.context.libraryFileArray);
+            this.context.minimumFileArray[index] = "";
+            this.context.setMinimumFileArray(this.context.minimumFileArray);
+            this.context.maximumFileArray[index] = "";
+            this.context.setMaximumFileArray(this.context.maximumFileArray);
+            this.context.allowedFileTypesFileArray[index] = "";
+            this.context.setAllowedFileTypesFileArray(this.context.allowedFileTypesFileArray);
+            this.context.conditionalLogicImageArray[index] = 0;
+            this.context.setConditionalLogicFileArray(this.context.conditionalLogicFileArray);
+            this.context.wrapperAttributesFileArray[index] = "";
+            this.context.setWrapperAttributesImageArray(this.context.wrapperAttributesFileArray);
+        }
+
     }
 
     
@@ -1372,9 +1448,9 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" colspan="9">
                                     <input type="radio" id="imagearray" name="image" value="imagearray" onClick={(event)=>{ if(event.target.checked) { this.context.imageArrayImageArray[index] = 1; this.context.imageUrlImageArray[index] = 0; this.context.imageIdImageArray[index] = 0; this.context.setImageArrayImageArray(this.context.imageArrayImageArray); this.context.setImageUrlImageArray(this.context.imageUrlImageArray); this.context.setImageIdImageArray(this.context.imageIdImageArray); this.context.returnFormatImageArray[index] = [{"imageArray": this.context.imageArrayImageArray[index]}, {"imageUrl": this.context.imageUrlImageArray[index]}, {"imageId": this.context.imageIdImageArray[index]} ]; this.context.setReturnFormatImageArray(this.context.returnFormatImageArray); }  }}/>
                                     <label for="array">Image Array</label>
-                                    <input type="radio" id="imageurl" name="image" value="imageurl" onClick={(event)=>{ if(event.target.checked) { this.context.imageUrlImageArray[index] = 1; this.context.imageIdImageArray[index] = 0; this.context.imageArrayImageArray[index]=0; this.context.setImageUrlImageArray(this.context.imageUrlImageArray); this.context.setImageIdImageArray(this.context.imageIdImageArray); this.context.returnFormatImageArray[index] = [{"imageArray": this.context.imageArrayImageArray[index]}, {"imageUrl": this.context.imageUrlImageArray[index]}, {"imageId": this.context.imageIdImageArray[index]} ]; this.context.setReturnFormatImageArray(this.context.returnFormatImageArray); }  }}/>
+                                    <input type="radio" id="imageurl" name="image" value="imageurl" onClick={(event)=>{ if(event.target.checked) { this.context.imageUrlImageArray[index] = 1; this.context.imageIdImageArray[index] = 0; this.context.imageArrayImageArray[index] = 0; this.context.setImageUrlImageArray(this.context.imageUrlImageArray); this.context.setImageIdImageArray(this.context.imageIdImageArray); this.context.setImageArrayImageArray(this.context.imageArrayImageArray); this.context.returnFormatImageArray[index] = [{"imageArray": this.context.imageArrayImageArray[index]}, {"imageUrl": this.context.imageUrlImageArray[index]}, {"imageId": this.context.imageIdImageArray[index]} ]; this.context.setReturnFormatImageArray(this.context.returnFormatImageArray); }  }}/>
                                     <label for="url">Image URL</label>
-                                    <input type="radio" id="imageid" name="image" value="imageid" onClick={(event)=>{ if(event.target.checked) { this.context.imageIdImageArray[index] = 1; this.context.imageArrayImageArray[index]=0; this.context.imageUrlImageArray[index] = 0; this.context.setImageIdImageArray(this.context.imageIdImageArray); this.context.setImageArrayImageArray(this.context.imageArrayImageArray); this.context.setImageUrlImageArray(this.context.imageUrlImageArray);  this.context.returnFormatImageArray[index] = [{"imageArray": this.context.imageArrayImageArray[index]}, {"imageUrl": this.context.imageUrlImageArray[index]}, {"imageId": this.context.imageIdImageArray[index]} ]; this.context.setReturnFormatImageArray(this.context.returnFormatImageArray); }  }}/>
+                                    <input type="radio" id="imageid" name="image" value="imageid" onClick={(event)=>{ if(event.target.checked) { this.context.imageIdImageArray[index] = 1; this.context.imageArrayImageArray[index] = 0; this.context.imageUrlImageArray[index] = 0; this.context.setImageIdImageArray(this.context.imageIdImageArray); this.context.setImageArrayImageArray(this.context.imageArrayImageArray); this.context.setImageUrlImageArray(this.context.imageUrlImageArray);  this.context.returnFormatImageArray[index] = [{"imageArray": this.context.imageArrayImageArray[index]}, {"imageUrl": this.context.imageUrlImageArray[index]}, {"imageId": this.context.imageIdImageArray[index]} ]; this.context.setReturnFormatImageArray(this.context.returnFormatImageArray); }  }}/>
                                     <label for="id">Image ID</label>
                                 </td>
                             </tr>
@@ -1431,7 +1507,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td  className="border" style={{width: "5%"}}> <label><b>Allowed file types</b></label><p><i>Comma separated list. Leave blank for all types</i></p></td>
-                                <td className="border" colspan="9"><input className="form-control" type="text" id="fieldname" onChange={(event) => {this.context.allowedFileTypesImageArray[index] = event.target.value; this.context.setAllowedFileTypesImageArray(this.context.allowedFileTypesImageArray);}}></input></td>
+                                <td className="border" colspan="9"><input className="form-control" type="text" id="imageallowedfiletype" onChange={(event) => {this.context.allowedFileTypesImageArray[index] = event.target.value; this.context.setAllowedFileTypesImageArray(this.context.allowedFileTypesImageArray);}}></input></td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
@@ -1474,26 +1550,50 @@ export default class AddFieldComponent extends Component {
                         : (this.context.fieldTypeArray[index].label === "File") ?
                         <>
                             <tr className="border col-md-12">
-                                <td className="border" style={{width: "5%"}}> <label><b>Instructions</b></label><p><i>Instructions for authors. Shown when submitting data</i></p> </td>
+                                <td className="border" style={{width: "5%"}}> <label><b>Return Value</b></label><p><i>Specify the returned value on front end</i></p></td>
                                 <td className="border" colspan="9">
-                                    <textarea class="form-control rounded-0" id="exampleFormControlTextarea2" rows="3"></textarea>
+                                    <input type="radio" id="filearray" name="file" value={this.context.fileArrayFileArray[index]} onClick={(event)=>{ if(event.target.checked) {  this.context.fileArrayFileArray[index] = 1; this.context.fileUrlFileArray[index] = 0; this.context.fileIdFileArray[index] = 0; this.context.setFileArrayFileArray(this.context.fileArrayFileArray); this.context.setFileUrlFileArray(this.context.fileUrlFileArray); this.context.setFileIdFileArray(this.context.fileIdFileArray); this.context.returnValueFileArray[index] = [{"fileArray": this.context.fileArrayFileArray[index]}, {"fileUrl": this.context.fileUrlFileArray[index]}, {"fileId": this.context.fileIdFileArray[index]} ]; this.context.setReturnValueFileArray(this.context.returnValueFileArray); }  }}/>
+                                    <label for="filearray">File Array</label>
+                                    <input type="radio" id="fileurl" name="file" value={this.context.fileUrlFileArray[index]} onClick={(event)=>{ if(event.target.checked) {  this.context.fileUrlFileArray[index] = 1; this.context.fileIdFileArray[index] = 0; this.context.fileArrayFileArray[index] = 0; this.context.setFileUrlFileArray(this.context.fileUrlFileArray); this.context.setFileIdFileArray(this.context.fileIdFileArray); this.context.setFileArrayFileArray(this.context.fileArrayFileArray); this.context.returnValueFileArray[index] = [{"fileArray": this.context.fileArrayFileArray[index]}, {"fileUrl": this.context.fileUrlFileArray[index]}, {"fileId": this.context.fileIdFileArray[index]} ]; this.context.setReturnValueFileArray(this.context.returnValueFileArray); }  }}/>
+                                    <label for="fileurl">File URL</label>
+                                    <input type="radio" id="fileid" name="file" value={this.context.fileIdFileArray[index]} onClick={(event)=>{ if(event.target.checked) { this.context.fileIdFileArray[index] = 1; this.context.fileArrayFileArray[index] = 0; this.context.fileUrlFileArray[index] = 0; this.context.setFileIdFileArray(this.context.fileIdFileArray); this.context.setFileArrayFileArray(this.context.fileArrayFileArray); this.context.setFileUrlFileArray(this.context.fileUrlFileArray);  this.context.returnValueFileArray[index] = [{"fileArray": this.context.fileArrayFileArray[index]}, {"fileUrl": this.context.fileUrlFileArray[index]}, {"fileId": this.context.fileIdFileArray[index]} ]; this.context.setReturnValueFileArray(this.context.returnValueFileArray);  } }}/>
+                                    <label for="fileid">File ID</label>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
-                                <td className="border" style={{width: "5%"}}> <label><b>Required?</b></label></td>
+                                <td className="border" style={{width: "5%"}}> <label><b>Library</b></label><p><i>Limit the media library choice</i></p></td>
                                 <td className="border" colspan="9">
-                                    <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({toggleDisplay: "yes"})} else {this.setState({toggleDisplay: "no"})}}}/>
-                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>
-                                        
-                                    </label>
+                                    <input type="radio" id="fileall" name="file" value="fileall" onClick={(event)=>{ if(event.target.checked) { this.context.allFileArray[index] = 1; this.context.uploadedToPostFileArray[index] = 0; this.context.setAllFileArray(this.context.allFileArray); this.context.setUploadedToPostFileArray(this.context.uploadedToPostFileArray); this.context.libraryFileArray[index]=[{"all": this.context.allFileArray[index]},{"uploadedToPost": this.context.uploadedToPostFileArray[index]}]; this.context.setLibraryFileArray(this.context.libraryFileArray); } }}/>
+                                    <label for="fileall">All</label>
+                                    <input type="radio" id="fileuploadedtopost" name="file" value="fileuploadedtopost" onClick={(event)=>{ if(event.target.checked) { this.context.uploadedToPostFileArray[index] = 1; this.context.allFileArray[index]= 0; this.context.setUploadedToPostFileArray(this.context.uploadedToPostFileArray); this.context.setAllFileArray(this.context.allFileArray); this.context.libraryFileArray[index]=[{"all": this.context.allFileArray[index]},{"uploadedToPost": this.context.uploadedToPostFileArray[index]}]; this.context.setLibraryFileArray(this.context.libraryFileArray); } }}/>
+                                    <label for="fileuploadedtopost">Uploaded to post</label>
                                 </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Minimun</b></label><p><i>Restrict which files can be uploaded</i></p></td>
+                                <td className="border" colspan="9">
+                                    <label className="col-md-2" for="minimumfilesize">File Size</label>
+                                    <input className="col-md-9" type="text" id="minimumfile" name="minimumfile" value={this.context.minimumFileArray[index]} onChange={(event)=>{ this.context.minimumFileArray[index] = event.target.value; this.context.setMinimumFileArray(this.context.minimumFileArray); }}/>
+                                    <label className="col-md-1" for="minimumfilemb">MB</label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td className="border" style={{width: "5%"}}> <label><b>Maximum</b></label><p><i>Restrict which files can be uploaded</i></p></td>
+                                <td className="border" colspan="9">
+                                    <label className="col-md-2" for="maximumfilesize">File Size</label>
+                                    <input className="col-md-9" type="text" id="maximumfile" name="maximumfile" value={this.context.maximumFileArray[index]} onChange={(event)=>{ this.context.maximumFileArray[index] = event.target.value; this.context.setMaximumFileArray(this.context.maximumFileArray); }}/>
+                                    <label className="col-md-1" for="maximumfilemb">MB</label>
+                                </td>
+                            </tr>
+                            <tr className="border col-md-12">
+                                <td  className="border" style={{width: "5%"}}> <label><b>Allowed file types</b></label><p><i>Comma separated list. Leave blank for all types</i></p></td>
+                                <td className="border" colspan="9"><input className="form-control" type="text" id="fileallowedfiletype" onChange={(event) => {this.context.allowedFileTypesFileArray[index] = event.target.value; this.context.setAllowedFileTypesFileArray(this.context.allowedFileTypesFileArray);}}></input></td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){ this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicFileArray[index] = 1; this.context.setConditionalLogicFileArray(this.context.conditionalLogicFileArray); } else { this.setState({conditionalLogic: "no"}); this.context.conditionalLogicFileArray[index] = 0; this.context.setConditionalLogicFileArray(this.context.conditionalLogicFileArray); }  }}/>
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         
                                     </label>
@@ -1503,27 +1603,27 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">width</label>
-                                    <input className="form-control" type="number"></input>
+                                    <input className="form-control" type="number" onBlur={(event)=>{if(this.context.wrapperAttributesFileArray[index] == "") { console.log("width"); this.context.wrapperAttributesFileArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var width = {"width" : event.target.value}; this.context.wrapperAttributesFileArray[index][0] = width; this.context.setWrapperAttributesFileArray(this.context.wrapperAttributesFileArray); }}></input>
                                     <label className="border mb-0">%</label>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">class</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesFileArray[index] == "") { console.log("class"); this.context.wrapperAttributesFileArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var classWrapper = {"class" : event.target.value}; this.context.wrapperAttributesFileArray[index][1] = classWrapper; this.context.setWrapperAttributesFileArray(this.context.wrapperAttributesFileArray); }}></input>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">id</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesFileArray[index] == "") { console.log("id"); this.context.wrapperAttributesFileArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var id = {"id" : event.target.value}; this.context.wrapperAttributesFileArray[index][2] = id; this.context.setWrapperAttributesFileArray(this.context.wrapperAttributesFileArray); }}></input>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
                                 <td className="border" colspan="9">
-                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true}); this.state.closedFieldComponents.push(index); this.setState({closedFieldComponents: this.state.closedFieldComponents}); }}>Close Field</button>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
                                 </td>
                             </tr>
                         </>
@@ -2610,7 +2710,7 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td  className="border" style={{width: "5%"}}> <label><b>Zoom</b></label><p><i>Set the initial zoom level</i></p></td>
                                 <td className="border" colspan="9">
-                                    <input className="form-control" type="text" id="fieldname" placeholder="14" />
+                                    <input className="form-control" type="text" id="zoom" placeholder="14" />
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
