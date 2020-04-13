@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class PostView
 {
-	protected static $instance = null,$plugin,$helperInst,$groupInst,$formTaxInst,$formmenuInst;
+	protected static $instance = null,$plugin,$helperInst,$groupInst,$formTaxInst,$fieldInst,$formmenuInst,$ultimatefield;
 
 	/**
 	 * PostView constructor.
@@ -33,6 +33,8 @@ class PostView
 			self::$helperInst = UltimateHelper::getInstance();
 			self::$formTaxInst=Taxonomy::getInstance();
 			self::$formmenuInst=Taxmenu::getInstance();
+			self::$ultimatefield=UltimateFields::getInstance();
+			self::$fieldInst=UltimateFields::getInstance();
 			self::$instance->doHooks();
 		}
 		return self::$instance;
@@ -65,6 +67,7 @@ class PostView
 			'post_id'	=> $post->ID, 
 			'post_type'	=> $post_type
 		));
+		//print_r($fieldGroups);
 		if( $fieldGroups ) {
 			foreach( $fieldGroups as $fieldGroup ) {	
                   
@@ -101,7 +104,7 @@ class PostView
 								$ids=$procedure->ID;
 								
 								if($post->ID ==$ids){
-									add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 								}	
 							}
 							
@@ -112,7 +115,7 @@ class PostView
 						 $frontpage_id = get_option( 'page_on_front' );
 						    if($post->ID==$frontpage_id){
 								
-								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 							}	
 	
 						
@@ -121,7 +124,7 @@ class PostView
 						
 						$posts_page =  get_option('page_for_posts');
 						if($post->ID==$posts_page){
-							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						}
 
 					}
@@ -129,7 +132,7 @@ class PostView
 					   
 						$parent=$post->post_parent;
 						if($parent==0){
-							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
+							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
 						}
 						
 						  
@@ -138,7 +141,7 @@ class PostView
 						$parent=$post->post_parent;
 						
 						if($post->ID==$parent){
-							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
+							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
 						}
 							
 					}
@@ -146,7 +149,7 @@ class PostView
 						$parent=$post->post_parent;
 						
 							if($parent!=0){
-								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
 							
 							}	
 					}
@@ -155,22 +158,22 @@ class PostView
 				if($posttypes=='page_parent'){
 					$ids=$posttype;
 					if($post->ID==$ids){
-						add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+						add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 					}
 				}
 				 if($posttypes=='page'){
 					$ids=$posttype;
-					add_meta_box( $id, $title, array($this, 'renderMetaBox'),'attachment', $context, $priority, array('field_group' => $fieldGroup) );
+					add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),'attachment', $context, $priority, array('field_group' => $fieldGroup) );
 					
 					if($post->ID==$ids){
-						add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+						add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 					}
 				}
 				
 			    if($posttypes=='current_user'){
 					if($posttype=='logged_in'){
 						if(is_user_logged_in()){
-							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 							
 						}
 					}
@@ -178,7 +181,7 @@ class PostView
 					else if($posttype=='viewing_front'){
 						
 						if(!is_admin()){
-							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
+							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
 						}
 
 					}
@@ -186,37 +189,37 @@ class PostView
 						
                        if(is_admin()){
 						
-						add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );	
+						add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );	
 					   }
 					}
 				}
 				if($posttypes=='current_user_role'){
 					if($posttype=='administrator'){
 						if(current_user_can('administrator')) {
-							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						}
 					}
 					else if($posttype=='editor'){	
 						if(current_user_can('editor')){
 							
-                            add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+                            add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						}
 					}
 					else if($posttype=='author'){
 						
 						if( current_user_can('author') ) {
-							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						}
 					}
 					else if($posttype=='contributor'){
 						
 						if( current_user_can('contributor')){
-							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						}
 					}
 					else if($posttype=='subcriber'){
 						if( current_user_can('subscriber')){
-							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						}
 					}
 				}
@@ -249,7 +252,7 @@ class PostView
 							$roles = ( array ) $user->roles;
 							
 							if($roles){
-								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 							}
 						}
 					}
@@ -259,7 +262,7 @@ class PostView
 							$roles = ( array ) $user->roles;
 							
 							if(in_array( 'administrator', $roles, true )){
-								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 							}
 						}
 					}
@@ -269,7 +272,7 @@ class PostView
 							$roles = ( array ) $user->roles;
 							
 							if(in_array( 'editor', $roles, true )){
-								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						}
 					}
 					}
@@ -279,7 +282,7 @@ class PostView
 							$roles = ( array ) $user->roles;
 							
 							if(in_array( 'author', $roles, true )){
-								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 					
 						}
 					}
@@ -290,7 +293,7 @@ class PostView
 							$roles = ( array ) $user->roles;
 							
 							if(in_array( 'contributor', $roles, true )){
-								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						}
 					}
 					}
@@ -300,7 +303,7 @@ class PostView
 							$roles = ( array ) $user->roles;
 							
 							if(in_array( 'subscriber', $roles, true )){
-								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						}
 					}
 					}
@@ -316,7 +319,7 @@ class PostView
 									$ids=$procedure->ID;
 									
 									if($post->ID !=$ids){
-								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 							}
 						}
 					}
@@ -326,7 +329,7 @@ class PostView
 						 $frontpage_id = get_option( 'page_on_front' );
 						    if($post->ID!=$frontpage_id){
 								
-								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 							}	
 	
 						
@@ -335,7 +338,7 @@ class PostView
 						
 						$posts_page =  get_option('page_for_posts');
 						if($post->ID!=$posts_page){
-							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						}
 
 					}
@@ -343,7 +346,7 @@ class PostView
 					   
 						$parent=$post->post_parent;
 						if($parent!=0){
-							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
+							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
 						}
 						
 						  
@@ -352,7 +355,7 @@ class PostView
 						$parent=$post->post_parent;
 						
 						if($post->ID!=$parent){
-							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
+							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
 						}
 							
 					}
@@ -360,7 +363,7 @@ class PostView
 						$parent=$post->post_parent;
 						
 							if($parent==0){
-								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
 							
 							}	
 					}
@@ -369,22 +372,22 @@ class PostView
 				if($posttypes=='page_parent'){
 					$ids=$posttype;
 					if($post->ID!=$ids){
-						add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+						add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 					}
 				}
 				 if($posttypes=='page'){
 					$ids=$posttype;
-					add_meta_box( $id, $title, array($this, 'renderMetaBox'),'attachment', $context, $priority, array('field_group' => $fieldGroup) );
+					add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),'attachment', $context, $priority, array('field_group' => $fieldGroup) );
 					
 					if($post->ID!=$ids){
-						add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+						add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 					}
 				}
 
 				if($posttypes=='current_user'){
 					if($posttype=='logged_in'){
 						if(!is_user_logged_in()){
-							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 							
 						}
 					}
@@ -392,7 +395,7 @@ class PostView
 					else if($posttype=='viewing_front'){
 						
 						if(is_admin()){
-							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
+							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
 						}
 
 					}
@@ -400,7 +403,7 @@ class PostView
 						
                        if(!is_admin()){
 						
-						add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );	
+						add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );	
 					   }
 					}
 				}
@@ -408,30 +411,30 @@ class PostView
 				if($posttypes=='current_user_role'){
 					if($posttype=='administrator'){
 						if(!current_user_can('administrator')) {
-							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						}
 					}
 					else if($posttype=='editor'){	
 						if(!current_user_can('editor')){
 							
-                            add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+                            add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						}
 					}
 					else if($posttype=='author'){
 						
 						if( !current_user_can('author') ) {
-							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						}
 					}
 					else if($posttype=='contributor'){
 						
 						if( !current_user_can('contributor')){
-							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						}
 					}
 					else if($posttype=='subcriber'){
 						if( !current_user_can('subscriber')){
-							add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						}
 					}
 				}
@@ -464,7 +467,7 @@ class PostView
 							$roles = ( array ) $user->roles;
 							
 							if(!$roles){
-								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 							}
 						}
 					}
@@ -474,7 +477,7 @@ class PostView
 							$roles = ( array ) $user->roles;
 							
 							if(!in_array( 'administrator', $roles, true )){
-								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 							}
 						}
 					}
@@ -484,7 +487,7 @@ class PostView
 							$roles = ( array ) $user->roles;
 							
 							if(!in_array( 'editor', $roles, true )){
-								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						}
 					}
 					}
@@ -494,7 +497,7 @@ class PostView
 							$roles = ( array ) $user->roles;
 						
 							if(!in_array( 'author', $roles, true )){
-								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 					
 						}
 					}
@@ -505,7 +508,7 @@ class PostView
 							$roles = ( array ) $user->roles;
 							
 							if(!in_array( 'contributor', $roles, true )){
-								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						}
 					}
 					}
@@ -515,7 +518,7 @@ class PostView
 							$roles = ( array ) $user->roles;
 							
 							if(!in_array( 'subscriber', $roles, true )){
-								add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						}
 					}
 					}
@@ -524,7 +527,7 @@ class PostView
 			}
 			//if($posttypes!='page_template' && $posttypes!='page_type' && $posttypes!='page_parent' && $posttypes!='page' && $posttypes!='current_user_role' && $posttypes!='current_user' && $posttypes!='user_form' && $posttypes!='user_role' && $posttypes!='taxonomy' && $posttypes!='widget' && $posttypes!='nav_menu' && $posttypes!='nav_menu_item' && $posttypes!='comment'){
 				if(!in_array($posttypes,$postarray)){
-				add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+				add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 		
 		   }
 			
@@ -557,7 +560,7 @@ class PostView
 do_action('edit_user_profile','extra_user_profile_fields');
 	}
 		
-	public static function updateField( $field, $specific = array() ) {
+	/*public static function updateField( $field, $specific = array() ) {
 
 		$field = self::$instance->validateField( $field );
 		$field = wp_unslash( $field );        
@@ -662,7 +665,400 @@ do_action('edit_user_profile','extra_user_profile_fields');
 		}
 
 	}
+*/
+public static function renderMetaBox( $post, $metabox ) {
+	//die('123');
+	// vars
+	$id = $metabox['id'];
+	$field_group = $metabox['args']['field_group'];
+	//error_log(print_r(['field_group' => $field_group],true),3,'/var/log/err.log');
+	// Render fields.
+	$fields = self::$fieldInst->getFields( $field_group );
+	self::$instance->acf_render_fields( $fields, $post->ID, 'div', $field_group['instruction_placement'] );
+}
+public static function acf_render_fields( $fields, $post_id = 0, $el = 'div', $instruction = 'label' ) {
+	
+	// Parameter order changed in ACF 5.6.9.
+	if( is_array($post_id) ) {
+		$args = func_get_args();
+		$fields = $args[1];
+		$post_id = $args[0];
+	}
+	
+	$fields = apply_filters( 'acf/pre_render_fields', $fields, $post_id );
+	
+	// Filter our false results.
+	$fields = array_filter( $fields );
+	
+	// Loop over and render fields.
+	if( $fields ) {
+		foreach( $fields as $field ) {
+			
+			// Load value if not already loaded.
+			if( $field['value'] === null ) {
+				$field['value'] = self::$instance->acf_get_value( $post_id, $field );
+			} 
+			
+			// Render wrap.
+			self::$instance->acf_render_field_wrap( $field, $el, $instruction );
+		}
+	}
+	
+	do_action( 'acf/render_fields', $fields, $post_id );
+}
+public static function acf_render_field_wrap( $field, $element = 'div', $instruction = 'label' ) {
+	
+	// Ensure field is complete (adds all settings).
+	$field = self::$fieldInst->validateField( $field );
+	
+	// Prepare field for input (modifies settings).
+	$field = self::$instance->acf_prepare_field( $field );
 
+	// Allow filters to cancel render.
+	if( !$field ) {
+		return;
+	}
+	
+	// Determine wrapping element.
+	$elements = array(
+		'div'	=> 'div',
+		'tr'	=> 'td',
+		'td'	=> 'div',
+		'ul'	=> 'li',
+		'ol'	=> 'li',
+		'dl'	=> 'dt',
+	);
+	
+	if( isset($elements[$element]) ) {
+		$inner_element = $elements[$element];
+	} else {
+		$element = $inner_element = 'div';
+	}
+		
+	// Generate wrapper attributes.
+	$wrapper = array(
+		'id'		=> '',
+		'class'		=> 'smack-field',
+		'width'		=> '',
+		'style'		=> '',
+		'data-name'	=> $field['_name'],
+		'data-type'	=> $field['type'],
+		'data-key'	=> $field['key'],
+	);
+	//print_r($field['key']);
+	// Add field type attributes.
+	$wrapper['class'] .= " smack-field-{$field['type']}";
+//	print_r($wrapper);
+	// add field key attributes
+	if( $field['key'] ) {
+		$wrapper['class'] .= " smack-field-{$field['key']}";
+	}
+	
+	// Add required attributes.
+	// Todo: Remove data-required
+	if( $field['required'] ) {
+		$wrapper['class'] .= ' is-required';
+		$wrapper['data-required'] = 1;
+	}
+	
+	// Clean up class attribute.
+	$wrapper['class'] = str_replace( '_', '-', $wrapper['class'] );
+	$wrapper['class'] = str_replace( 'field-field-', 'field-', $wrapper['class'] );
+	
+	// Merge in field 'wrapper' setting without destroying class and style.
+	if( $field['wrapper'] ) {
+		$wrapper = self::$instance->acf_merge_attributes( $wrapper, $field['wrapper'] );
+	}
+	
+	// Extract wrapper width and generate style.
+	// Todo: Move from $wrapper out into $field.
+	$width = self::$groupInst->extractVar( $wrapper, 'width' );
+	/*if( $width ) {
+		$width = acf_numval( $width );
+		if( $element !== 'tr' && $element !== 'td' ) {
+			$wrapper['data-width'] = $width;
+			$wrapper['style'] .= " width:{$width}%;";
+		}
+	}*/
+	
+	// Clean up all attributes.
+	$wrapper = array_map( 'trim', $wrapper );
+	$wrapper = array_filter( $wrapper );
+	
+	/**
+	 * Filters the $wrapper array before rendering.
+	 *
+	 * @date	21/1/19
+	 * @since	5.7.10
+	 *
+	 * @param	array $wrapper The wrapper attributes array.
+	 * @param	array $field The field array.
+	 */
+	$wrapper = apply_filters( 'acf/field_wrapper_attributes', $wrapper, $field );
+//	print_r($wrapper);
+	// Append conditional logic attributes.
+	if( !empty($field['conditional_logic']) ) {
+		$wrapper['data-conditions'] = $field['conditional_logic'];
+	}
+	if( !empty($field['conditions']) ) {
+		$wrapper['data-conditions'] = $field['conditions'];
+	}
+	
+	// Vars for render.
+	$attributes_html = self::$instance->acf_esc_attrs( $wrapper );
+	//print_r($inner_element);
+	// Render HTML
+	echo "<$element $attributes_html>" . "\n";
+		if( $element !== 'td' ) {
+			//echo "<$inner_element class=\"acf-label\">" . "\n";
+			self::$instance->acf_render_field_label( $field );
+			
+				/*if( $instruction == 'label' ) {
+					acf_render_field_instructions( $field );
+				}*/
+			//echo "</$inner_element>" . "\n";
+		}
+		echo "<$inner_element class=\"acf-input\">" . "\n";
+			self::$instance->acf_render_field( $field );
+			/*if( $instruction == 'field' ) {
+				acf_render_field_instructions( $field );
+			}*/
+		echo "</$inner_element>" . "\n";
+	echo "</$element>" . "\n";
+}
+public static function acf_esc_attrs( $attrs ) {
+	$html = '';
+	
+	// Loop over attrs and validate data types.
+	foreach( $attrs as $k => $v ) {
+		
+		// String (but don't trim value).
+		if( is_string($v) && ($k !== 'value') ) {
+			$v = trim($v);
+			
+		// Boolean	
+		} elseif( is_bool($v) ) {
+			$v = $v ? 1 : 0;
+			
+		// Object
+		} elseif( is_array($v) || is_object($v) ) {
+			$v = json_encode($v);
+		}
+		
+		// Generate HTML.
+		$html .= sprintf( ' %s="%s"', esc_attr($k), esc_attr($v) );
+	}
+	
+	// Return trimmed.
+	return trim( $html );
+}
+public static function acf_render_field( $field ) {
+	
+	// Ensure field is complete (adds all settings).
+	$field = self::$fieldInst->validateField( $field );
+	
+	// Prepare field for input (modifies settings).
+	$field = self::$instance->acf_prepare_field( $field );
+	
+	// Allow filters to cancel render.
+	if( !$field ) {
+		return;
+	}
+	
+	/**
+	 * Fires when rendering a field.
+	 *
+	 * @date	12/02/2014
+	 * @since	5.0.0
+	 *
+	 * @param	array $field The field array.
+	 */
+	do_action( "acf/render_field", $field );
+}
+public static function acf_render_field_label( $field ) {
+	
+	// Get label.
+	$label = self::$instance->acf_get_field_label( $field );
+	//print_r($label);
+	// Output label.
+	if( $label ) {
+		echo '<label' . ($field['id'] ? ' for="' . esc_attr($field['id']) . '"' : '' ) . '>' . self::$instance->acf_esc_html($label) . '</label>';
+	}
+}
+public static function acf_esc_html( $string = '' ) {
+	$string = strval($string);
+	
+	// Encode "<script" tags to invalidate DOM elements.
+	if( strpos($string, '<script') !== false ) {
+		$string = str_replace('<script', htmlspecialchars('<script'), $string);
+		$string = str_replace('</script', htmlspecialchars('</script'), $string);
+	}
+	return $string;
+}
+public static function acf_get_field_label( $field, $context = '' ) {
+	
+	// Get label.
+	$label = $field['label'];
+	//$label=$_POST['label'];print_r($label);die('12');
+	
+	// Display empty text when editing field.
+	if( $context == 'admin' && $label === '' ) {
+		$label = __('(no label)', 'acf');
+	}
+	
+	// Add required HTML.
+	if( $field['required'] ) {
+		$label .= ' <span class="acf-required">*</span>';
+	}
+	$label = apply_filters( "acf/get_field_label", $label, $field, $context );
+	
+	// Return label.
+	return $label;
+}
+public static function acf_merge_attributes( $array1, $array2 ) {
+	
+	// Merge together attributes.
+	$array3 = array_merge( $array1, $array2 );
+	
+	// Append together special attributes.
+	foreach( array('class', 'style') as $key ) {
+		if( isset($array1[$key]) && isset($array2[$key]) ) {
+			$array3[$key] = trim($array1[$key]) . ' ' . trim($array2[$key]);
+		}
+	}
+	
+	// Return.
+	return $array3;
+}
+
+public static function acf_prepare_field( $field ) {
+	
+	// Bail early if already prepared.
+	if( !empty($field['_prepare']) ) {
+		return $field;
+	}
+	
+	// Use field key to override input name.
+	if( $field['key'] ) {
+		$field['name'] = $field['key'];
+	}
+
+	// Use field prefix to modify input name.
+	if( $field['prefix'] ) {
+		$field['name'] = "{$field['prefix']}[{$field['name']}]";
+	}
+	
+	// Generate id attribute from name.
+	$field['id'] =self::$instance-> acf_idify( $field['name'] );
+	
+	// Add state to field.
+	$field['_prepare'] = true;
+	
+	
+	$field = apply_filters( "acf/prepare_field", $field );
+	
+	// return
+	return $field;
+}
+public static function acf_idify( $str = '' ) {
+	return str_replace(array('][', '[', ']'), array('-', '-', ''), strtolower($str));
+}
+public static function acf_get_value( $post_id = 0, $field ) {
+	
+	// Allow filter to short-circuit load_value logic.
+	$value = apply_filters( "acf/pre_load_value", null, $post_id, $field );
+    if( $value !== null ) {
+	    return $value;
+    }
+    
+    // Get field name.
+    $field_name = $field['name'];
+    
+    // Check store.
+	$store =self::$instance-> acf_get_store( 'values' );
+/*	if( $store->self::$instance->has( "$post_id:$field_name" ) ) {
+		return $store->self::$instance->get( "$post_id:$field_name" );
+	}*/
+	
+	// Load value from database.
+	$value = self::$instance->acf_get_metadata( $post_id, $field_name );
+	
+	// Use field's default_value if no meta was found.
+	if( $value === null && isset($field['default_value']) ) {
+		$value = $field['default_value'];
+	}
+	
+	$value = apply_filters( "acf/load_value", $value, $post_id, $field );
+	
+	// Update store.
+//	$store->set( "$post_id:$field_name", $value );
+
+	// Return value.
+	return $value;
+}
+public static function get( $name = false ) {
+		
+	// Get all.
+	if( $name === false ) {
+		return $this->data;
+	
+	// Get specific.
+	} else {
+		$key = $this->_key($name);
+		return isset($this->data[ $key ]) ? $this->data[ $key ] : null;
+	}
+}
+public static function has( $name = '' ) {
+	$key = isset(self::$instance->aliases[ $name ]) ? self::$instance->aliases[ $name ] : $name;
+	return isset($this->data[ $key ]);
+}
+public static function alias( $name = '' /*, $alias, $alias2, etc */ ) {
+		
+	// Get all aliases.
+	$args = func_get_args();
+	array_shift( $args );
+	
+	// Loop over aliases and add to data.
+	foreach( $args as $alias ) {
+		$this->aliases[ $alias ] = $name;
+	}
+	
+	// Return this for chaining.
+	return $this;
+}
+public static function acf_get_store( $name = '' ) {
+	global $acf_stores;
+	return isset( $acf_stores[ $name ] ) ? $acf_stores[ $name ] : false;
+}
+public static function acf_get_metadata( $post_id = 0, $name = '', $hidden = false ) {
+	
+	// Allow filter to short-circuit logic.
+	$null = apply_filters( "acf/pre_load_metadata", null, $post_id, $name, $hidden );
+    if( $null !== null ) {
+	    return ( $null === '__return_null' ) ? null : $null;
+    }
+    
+	// Decode $post_id for $type and $id.
+//	extract( acf_decode_post_id($post_id) );
+	
+	// Hidden meta uses an underscore prefix.
+	$prefix = $hidden ? '_' : '';
+	
+	// Bail early if no $id (possible during new acf_form).
+	if( !$id ) {
+		return null;
+	}
+	
+	// Check option.
+	if( $type === 'option' ) {
+		return get_option( "{$prefix}{$id}_{$name}", null );
+		
+	// Check meta.
+	} else {
+		$meta = get_metadata( $type, $id, "{$prefix}{$name}", false );
+		return isset($meta[0]) ? $meta[0] : null;
+	}
+}
 	public static function getFieldGroupEditLink( $post_id ) {
 		if( $post_id ) {
 			return admin_url('post.php?post=' . $post_id . '&action=edit');
@@ -671,22 +1067,23 @@ do_action('edit_user_profile','extra_user_profile_fields');
 	}
 
 	public function savePost( $post_id, $post ) {
-
+         //die('5');
 		self::$instance->postSave( $post_id );
 
-		if( post_type_supports($post->post_type, 'revisions') ) {
+		if( post_type_supports($post->post_type, 'revisions') ) { //die('8');
 			self::$instance->savePostRevision( $post_id );
 		}
-
+//		print_r($post_id);
+		//do_action( 'save_post', $post_id );
 		return $post_id;	
-
+        
 	}
 	
 	public static function savePostRevision( $post_id = 0 ) {
 
 		$revision = self::$instance->getPostLatestRevision( $post_id );
 
-		if( $revision ) {
+		if( $revision ) {// die('12');
 
 			self::$instance->copyPostMeta( $post_id, $revision->ID );
 
@@ -719,19 +1116,19 @@ do_action('edit_user_profile','extra_user_profile_fields');
 
 	public static function postSave($post_id = 0){
        
-		if( empty($_POST['ultimate_smack_fields']) ) {
+		if( empty($_POST['ultimate_smack_fields']) ) { // self::$instance->doSave();
 			return false;
 		}
-
-		do_action( 'save_post', $post_id );
+		
+		//do_action( 'save_post', $post_id );
 		add_action( 'save_post', array(self::$instance,'doSave' ));
-
+		//
 		return true;
 
 	}
 
 	public static function doSave( $post_id = 0 ) {
-
+       // die('3');
 		if( $_POST['ultimate_smack_fields'] ) {
 			self::$instance->postUpdateValues( $_POST['ulimate_smack_fields'], $post_id );
 		}	
@@ -739,11 +1136,11 @@ do_action('edit_user_profile','extra_user_profile_fields');
 	}
 
 	public static  function postUpdateValues($values = array(), $postId = 0){
-
+           
 		foreach( $values as $key => $value ) {
 
-			$field = self::$instance->getField( $key );
-
+			$field = self::$ultimatefield->getField( $key );
+           // print_r($field);die('2');
 			if( $field ) {
 				self::$instance->postUpdateValue( $value, $postId, $field );
 			}
@@ -751,40 +1148,8 @@ do_action('edit_user_profile','extra_user_profile_fields');
 		}
 
 	}
-
-	public static function getField( $id = 0 ) {
-
-		if( is_object($id) ) {
-			$id = $id->ID;
-		}
-
-		$store = acf_get_store( 'fields' );
-		if( $store->has( $id ) ) {
-			return $store->get( $id );
-		}
-
-		if( acf_is_local_field($id) ) {
-			$field = acf_get_local_field( $id );
-
-		} else {
-			$field = acf_get_raw_field( $id );
-		}
-
-		if( !$field ) {
-			return false;
-		}
-
-		$field = acf_validate_field( $field );
-
-		$field['prefix'] = 'acf';
-
-		$field = apply_filters( "acf/load_field", $field );
-
-		$store->set( $field['key'], $field );
-		$store->alias( $field['key'], $field['ID'], $field['name'] );
-		
-		return $field;
-	}
+	
+	
 
 	public static function postUpdateValue($value = null, $postId = 0, $field ){
 
