@@ -24,11 +24,86 @@ export default class AppProviderFields extends Component {
     newLinesTextAreaArray: [ { label: "No Formatting", value: "No Formatting" } ],
     wrapperAttributesTextAreaArray: [""],
     conditionalLogicTextAreaArray: [0],
+
+    defaultValueNumberArray: [""],
+    placeHolderTextNumberArray: [""],
+    prependNumberArray: [""],
+    appendNumberArray: [""],
+    minimumValueNumberArray: [""],
+    maximumValueNumberArray: [""],
+    stepSizeNumberArray: [""],
+    conditionalLogicNumberArray: [0],
+    wrapperAttributesNumberArray: [""],
+
+    defaultValueRangeArray: [""],
+    minimumValueRangeArray: [""],
+    maximumValueRangeArray: [""],
+    stepSizeRangeArray: [""],
+    prependRangeArray: [""],
+    appendRangeArray: [""],
+    conditionalLogicRangeArray: [0],
+    wrapperAttributesRangeArray: [""],
+
+    defaultValueEmailArray: [""],
+    placeHolderTextEmailArray: [""],
+    prependEmailArray: [""],
+    appendEmailArray: [""],
+    conditionalLogicEmailArray: [0],
+    wrapperAttributesEmailArray: [""],
+
     
+    defaultValueUrlArray: [""],
+    placeHolderTextUrlArray: [""],
+    conditionalLogicUrlArray: [0],
+    wrapperAttributesUrlArray: [""],
+
+    placeHolderTextPasswordArray: [""],
+    prependPasswordArray: [""],
+    appendPasswordArray: [""],
+    conditionalLogicPasswordArray: [0],
+    wrapperAttributesPasswordArray: [""], 
+
+    imageArrayImageArray: [0],
+    imageUrlImageArray: [0],
+    imageIdImageArray: [0],
+    returnFormatImageArray: [""],
+    previewSizeImageArray: [{ label: "Medium (300 x 300)", value: "Medium (300 x 300)" }],
+    allImageArray: [0],
+    uploadedToPostImageArray: [0],
+    libraryImageArray: [""],
+    minimumImageArray: [""],
+    maximumImageArray: [""],
+    allowedFileTypesImageArray: [""],
+    conditionalLogicImageArray: [0],
+    wrapperAttributesImageArray: [""],
+
+    fileArrayFileArray: [0],
+    fileUrlFileArray: [0],
+    fileIdFileArray: [0],
+    returnValueFileArray: [""],
+    allFileArray: [0],
+    uploadedToPostFileArray: [0],
+    libraryFileArray: [""],
+    minimumFileArray: [""],
+    maximumFileArray: [""],
+    allowedFileTypesFileArray: [""],
+    conditionalLogicFileArray: [0],
+    wrapperAttributesFileArray: [""],
+
+    defaultValueWysiwygArray: [""],
+    tabsWysiwygArray: [{ label: "Visual & Text", value:"Visual & Text" }],
+    toolBarWysiwygArray: [{ label: "Full", value: "Full"}],
+    showMediaUploadButtonsWysiwygArray: [0],
+    delayInitializationWysiwygArray: [0],
+    conditionalLogicWysiwygArray: [0],
+    wrapperAttributesWysiwygArray: [""],
+
+    embedSizeOembedArray: [""],
+    conditionalLogicOembedArray: [0],
+    wrapperAttributesOembedArray: [""],
     
 
     locationRuleArray: [],
-
 
 
     activeField: 0,
@@ -117,83 +192,297 @@ export default class AppProviderFields extends Component {
     setWrapperAttributesTextAreaArray: (wrapperAttributesTextArea) => {
       this.setState({wrapperAttributesTextAreaArray: wrapperAttributesTextArea});
     },
+
+
+    setDefaultValueNumberArray: (defaultValueNumber) => {
+      this.setState({defaultValueNumberArray: defaultValueNumber});
+    },
+    setPlaceHolderTextNumberArray: (placeHolderTextNumber) => {
+      this.setState({placeHolderTextNumberArray: placeHolderTextNumber});
+    },
+    setPrependNumberArray: (prependNumber) => {
+      this.setState({prependNumberArray: prependNumber});
+    },
+    setAppendNumberArray: (appendNumber) => {
+      this.setState({appendNumberArray: appendNumber});
+    },
+    setMinimumValueNumberArray: (minimumValueNumber) => {
+      this.setState({minimumValueNumberArray: minimumValueNumber});
+    },
+    setMaximumValueNumberArray: (maximumValueNumber) => {
+      this.setState({maximumValueNumberArray: maximumValueNumber});
+    },
+    setStepSizeNumberArray: (stepSizeNumber) => {
+      this.setState({stepSizeNumberArray: stepSizeNumber});
+    },
+    setConditionalLogicNumberArray: (conditionalLogicNumber) => {
+      this.setState({conditionalLogicNumberArray: conditionalLogicNumber});
+    },
+    setWrapperAttributesNumberArray: (wrapperAttributesNumber) => {
+      this.setState({wrapperAttributesNumberArray: wrapperAttributesNumber});
+    },
+
+
+    setDefaultValueRangeArray: (defaultValueRange) => {
+      this.setState({defaultValueRangeArray: defaultValueRange});
+    },
+    setMinimumValueRangeArray: (minimumValueRange) => {
+      this.setState({minimumValueRangeArray: minimumValueRange});
+    },
+    setMaximumValueRangeArray: (maximumValueRange) => {
+      this.setState({maximumValueRangeArray: maximumValueRange});
+    },
+    setStepSizeRangeArray: (stepSizeRange) => {
+      this.setState({stepSizeRangeArray: stepSizeRange});
+    },
+    setPrependRangeArray: (prependRange) => {
+      this.setState({prependRangeArray: prependRange});
+    },
+    setAppendRangeArray: (appendRange) => {
+      this.setState({appendRangeArray: appendRange});
+    },
+    setConditionalLogicRangeArray: (conditionalLogicRange) => {
+      this.setState({conditionalLogicRangeArray: conditionalLogicRange});
+    },
+    setWrapperAttributesRangeArray: (wrapperAttributesRange) => {
+      this.setState({wrapperAttributesRangeArray: wrapperAttributesRange});
+    },
+
+
+    setDefaultValueEmailArray: (defaultValueEmail) => {
+      this.setState({defaultValueEmailArray: defaultValueEmail});
+    },
+    setPlaceHolderTextEmailArray: (placeHolderTextEmail) => {
+      this.setState({placeHolderTextEmailArray: placeHolderTextEmail});
+    },
+    setPrependEmailArray: (prependEmail) => {
+      this.setState({prependEmailArray: prependEmail});
+    },
+    setAppendEmailArray: (appendEmail) => {
+      this.setState({appendEmailArray: appendEmail});
+    },
+    setConditionalLogicEmailArray: (conditionalLogicEmail) => {
+      this.setState({conditionalLogicEmailArray: conditionalLogicEmail});
+    },
+    setWrapperAttributesEmailArray: (wrapperAttributesEmail) => {
+      this.setState({wrapperAttributesEmailArray: wrapperAttributesEmail});
+    },
+
+
+    setDefaultValueUrlArray: (defaultValueUrl) => {
+      this.setState({defaultValueUrlArray: defaultValueUrl});
+    },
+    setPlaceHolderTextUrlArray: (placeHolderTextUrl) => {
+      this.setState({placeHolderTextUrlArray: placeHolderTextUrl});
+    },
+    setConditionalLogicUrlArray: (conditionalLogicUrl) => {
+      this.setState({conditionalLogicUrlArray: conditionalLogicUrl});
+    },
+    setWrapperAttributesUrlArray: (wrapperAttributesUrl) => {
+      this.setState({wrapperAttributesUrlArray: wrapperAttributesUrl});
+    },
+
+
+    setPlaceHolderTextPasswordArray: (placeHolderTextPassword) => {
+      this.setState({placeHolderTextPasswordArray: placeHolderTextPassword});
+    },
+    setPrependPasswordArray: (prependPassword) => {
+      this.setState({prependPasswordArray: prependPassword});
+    },
+    setAppendPasswordArray: (appendPassword) => {
+      this.setState({appendPasswordArray: appendPassword});
+    },
+    setConditionalLogicPasswordArray: (conditionalLogicPassword) => {
+      this.setState({conditionalLogicPasswordArray: conditionalLogicPassword});
+    },
+    setWrapperAttributesPasswordArray: (wrapperAttributesPassword) => {
+      this.setState({wrapperAttributesPasswordArray: wrapperAttributesPassword});
+    },
+
+
+    setImageArrayImageArray: (imageArrayImage) => {
+      this.setState({imageArrayImageArray: imageArrayImage});
+    },
+    setImageUrlImageArray: (imageUrlImage) => {
+      this.setState({imageUrlImageArray: imageUrlImage});
+    },
+    setImageIdImageArray: (imageIdImage) => {
+      this.setState({imageIdImageArray: imageIdImage});
+    },
+    setReturnFormatImageArray: (returnFormatImage) => {
+      this.setState({returnFormatImageArray: returnFormatImage});
+    },
+    setPreviewSizeImageArray: (previewSizeImage) => {
+      this.setState({previewSizeImageArray: previewSizeImage})
+    },
+    setAllImageArray: (allImage) => {
+      this.setState({allImageArray: allImage});
+    },
+    setUploadedToPostImageArray: (uploadedToPostImage) => {
+      this.setState({uploadedToPostImageArray: uploadedToPostImage});
+    },
+    setLibraryImageArray: (libraryImage) => {
+      this.setState({libraryImageArray: libraryImage});
+    },
+    setMinimumImageArray: (minimumImage) => {
+      this.setState({minimumImageArray: minimumImage});
+    },
+    setMaximumImageArray: (maximumImage) => {
+      this.setState({maximumImageArray: maximumImage});
+    },
+    setAllowedFileTypesFileArray: (allowedFileTypesFile) => {
+      this.setState({allowedFileTypesFileArray: allowedFileTypesFile});
+    },
+    setAllowedFileTypesImageArray: (allowedFileTypesImage) => {
+      this.setState({allowedFileTypesImageArray: allowedFileTypesImage});
+    },
+    setConditionalLogicImageArray: (conditionalLogicImage) => {
+      this.setState({conditionalLogicImageArray: conditionalLogicImage});
+    },
+    setWrapperAttributesImageArray: (wrapperAttributesImage) => {
+      this.setState({wrapperAttributesImageArray: wrapperAttributesImage});
+    },
+
+
+    setFileArrayFileArray: (fileArrayFile) => {
+      this.setState({fileArrayFileArray: fileArrayFile});
+    },
+    setFileUrlFileArray: (fileUrlFile) => {
+      this.setState({fileUrlFileArray: fileUrlFile});
+    },
+    setFileIdFileArray: (fileIdFile) => {
+      this.setState({fileIdFileArray: fileIdFile});
+    },
+    setReturnValueFileArray: (returnValueFile) => {
+      this.setState({returnValueFileArray: returnValueFile});
+    },
+    setAllFileArray: (allFile) => {
+      this.setState({allFileArray: allFile});
+    },
+    setUploadedToPostFileArray: (uploadedToPostFile) => {
+      this.setState({uploadedToPostFileArray: uploadedToPostFile})
+    },
+    setLibraryFileArray: (libraryFile) => {
+      this.setState({libraryFileArray: libraryFile});
+    },
+    setMinimumFileArray: (minimumFile) => {
+      this.setState({minimumFileArray: minimumFile});
+    },
+    setMaximumFileArray: (maximumFile) => {
+      this.setState({maximumFileArray: maximumFile});
+    },
+    setConditionalLogicFileArray: (conditionalLogicFile) => {
+      this.setState({conditionalLogicFileArray: conditionalLogicFile});
+    },
+    setWrapperAttributesFileArray: (wrapperAttributesFile) => {
+      this.setState({wrapperAttributesFileArray: wrapperAttributesFile});
+    },
+
+
+    setDefaultValueWysiwygArray: (defaultValueWysiwyg) => {
+      this.setState({defaultValueWysiwygArray: defaultValueWysiwyg});
+    },
+    setTabsWysiwygArray: (tabsWysiwyg) => {
+      this.setState({tabsWysiwygArray: tabsWysiwyg});
+    },
+    setToolBarWysiwygArray: (toolBarWysiwyg) => {
+      this.setState({toolBarWysiwygArray: toolBarWysiwyg});
+    },
+    setShowMediaUploadButtonsWysiwygArray: (showMediaUploadButtonsWysiwyg) => {
+      this.setState({showMediaUploadButtonsWysiwygArray: showMediaUploadButtonsWysiwyg});
+    },
+    setDelayInitializationWysiwygArray: (delayInitializationWysiwyg) => {
+      this.setState({delayInitializationWysiwygArray: delayInitializationWysiwyg});
+    },
+    setConditionalLogicWysiwygArray: (conditionalLogicWysiwyg) => {
+      this.setState({conditionalLogicWysiwygArray: conditionalLogicWysiwyg});
+    },
+    setWrapperAttributesWysiwygArray: (wrapperAttributesWysiwyg) => {
+      this.setState({wrapperAttributesWysiwygArray: wrapperAttributesWysiwyg});
+    },
+
+    setEmbedSizeOembedArray: (embedSizeOembed) => {
+      this.setState({embedSizeOembedArray: embedSizeOembed});
+    },
+    setConditionalLogicOembedArray: (conditionalLogicOembed) => {
+      this.setState({conditionalLogicOembedArray: conditionalLogicOembed});
+    },
+    setWrapperAttributesOembedArray: (wrapperAttributesOembed) => {
+      this.setState({wrapperAttributesOembedArray: wrapperAttributesOembed});
+    },
+
     
-    
-
-
-
     setLocationRuleArray: (locationArray) => {
         this.setState({locationRuleArray: locationArray});
-    }, 
-    
+    },    
     
 
-      setActiveField: (active) => {
-        this.setState({activeField: active});
-      },
-      setStyleField: (style) => {
-        this.setState({styleField: style});
-      },
-      setPositionField: (position) => {
-        this.setState({positionField: position});
-      },
-      setLabelPlacementField: (labelPlacement) => {
-        this.setState({labelPlacementField: labelPlacement});
-      },
-      setInstructionPlacementField: (instructionPlacement) => {
-        this.setState({instructionPlacementField: instructionPlacement});
-      },
-      setOrderNumberField: (orderNumber) => {
-        this.setState({orderNumberField: orderNumber});
-      },
-      setDescriptionField: (description) => {
-        this.setState({descriptionField: description});
-      },
-      setToggleAllField: (toggleAll) => {
-        this.setState({toggleAllField: toggleAll});
-      },
-      setPermalinkField: (permalink) => {
-        this.setState({permalinkField: permalink});
-      },
-      setContentEditorField: (contentEditor) => {
-        this.setState({contentEditorField: contentEditor});
-      },
-      setExcerptField: (excerpt) => {
-        this.setState({excerptField: excerpt});
-      },
-      setDiscussionField: (discussion) => {
-        this.setState({discussionField: discussion});
-      },
-      setCommentsField: (comments) => {
-        this.setState({commentsField: comments});
-      },
-      setRevisionsField: (revisions) => {
-        this.setState({revisionsField: revisions});
-      },
-      setSlugField: (slug) => {
-        this.setState({slugField: slug});
-      },
-      setAuthorField: (author) => {
-        this.setState({authorField: author});
-      },
-      setFormatField: (format) => {
-        this.setState({formatField: format});
-      },
-      setPageAttributesField: (pageAttributes) => {
-        this.setState({pageAttributesField: pageAttributes});
-      },
-      setFeaturedImageField: (featuredImage) => {
-        this.setState({featuredImageField: featuredImage});
-      },
-      setCategoriesField: (categories) => {
-        this.setState({categoriesField: categories});
-      },
-      setTagsField: (tags) => {
-        this.setState({tagsField: tags});
-      },
-      setSendTrackbagsField: (sendTrackbags) => {
-        this.setState({sendTrackbacksField: sendTrackbags});
-      }          
+    setActiveField: (active) => {
+      this.setState({activeField: active});
+    },
+    setStyleField: (style) => {
+      this.setState({styleField: style});
+    },
+    setPositionField: (position) => {
+      this.setState({positionField: position});
+    },
+    setLabelPlacementField: (labelPlacement) => {
+      this.setState({labelPlacementField: labelPlacement});
+    },
+    setInstructionPlacementField: (instructionPlacement) => {
+      this.setState({instructionPlacementField: instructionPlacement});
+    },
+    setOrderNumberField: (orderNumber) => {
+      this.setState({orderNumberField: orderNumber});
+    },
+    setDescriptionField: (description) => {
+      this.setState({descriptionField: description});
+    },
+    setToggleAllField: (toggleAll) => {
+      this.setState({toggleAllField: toggleAll});
+    },
+    setPermalinkField: (permalink) => {
+      this.setState({permalinkField: permalink});
+    },
+    setContentEditorField: (contentEditor) => {
+      this.setState({contentEditorField: contentEditor});
+    },
+    setExcerptField: (excerpt) => {
+      this.setState({excerptField: excerpt});
+    },
+    setDiscussionField: (discussion) => {
+      this.setState({discussionField: discussion});
+    },
+    setCommentsField: (comments) => {
+      this.setState({commentsField: comments});
+    },
+    setRevisionsField: (revisions) => {
+      this.setState({revisionsField: revisions});
+    },
+    setSlugField: (slug) => {
+      this.setState({slugField: slug});
+    },
+    setAuthorField: (author) => {
+      this.setState({authorField: author});
+    },
+    setFormatField: (format) => {
+      this.setState({formatField: format});
+    },
+    setPageAttributesField: (pageAttributes) => {
+      this.setState({pageAttributesField: pageAttributes});
+    },
+    setFeaturedImageField: (featuredImage) => {
+      this.setState({featuredImageField: featuredImage});
+    },
+    setCategoriesField: (categories) => {
+      this.setState({categoriesField: categories});
+    },
+    setTagsField: (tags) => {
+      this.setState({tagsField: tags});
+    },
+    setSendTrackbagsField: (sendTrackbags) => {
+      this.setState({sendTrackbacksField: sendTrackbags});
+    }          
   };
 
   render() {

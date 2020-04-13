@@ -170,6 +170,189 @@ export default class SettingsIndex extends Component {
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;
             }
+            if(this.context.fieldTypeArray[i].value == "Number") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"default_value": this.context.defaultValueNumberArray[i]},
+                    {"placeholder": this.context.placeHolderTextNumberArray[i]},
+                    {"prepend": this.context.prependNumberArray[i]},
+                    {"append": this.context.appendNumberArray[i]},
+                    {"minimum_value": this.context.minimumValueNumberArray[i]},
+                    {"maximum_value": this.context.maximumValueNumberArray[i]},
+                    {"step_size": this.context.stepSizeNumberArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicNumberArray[i]},
+                    {"wrapper": this.context.wrapperAttributesNumberArray[i]},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+
+            }
+            if(this.context.fieldTypeArray[i].value == "Range") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"default_value": this.context.defaultValueRangeArray[i]},
+                    {"minimum_value": this.context.minimumValueRangeArray[i]},
+                    {"maximum_value": this.context.maximumValueRangeArray[i]},
+                    {"step_size": this.context.stepSizeRangeArray[i]},
+                    {"prepend": this.context.prependRangeArray[i]},
+                    {"append": this.context.appendRangeArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicRangeArray[i]},
+                    {"wrapper": this.context.wrapperAttributesRangeArray[i]},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+
+            }
+            if(this.context.fieldTypeArray[i].value == "Email") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"default_value": this.context.defaultValueEmailArray[i]},
+                    {"placeholder": this.context.placeHolderTextEmailArray[i]},
+                    {"prepend": this.context.prependEmailArray[i]},
+                    {"append": this.context.appendEmailArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicEmailArray[i]},
+                    {"wrapper": this.context.wrapperAttributesEmailArray[i]},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+
+            }
+            if(this.context.fieldTypeArray[i].value == "Url") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"default_value": this.context.defaultValueUrlArray[i]},
+                    {"placeholder": this.context.placeHolderTextUrlArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicUrlArray[i]},
+                    {"wrapper": this.context.wrapperAttributesUrlArray[i]},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+
+            }
+            if(this.context.fieldTypeArray[i].value == "Password") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"placeholder": this.context.placeHolderTextPasswordArray[i]},
+                    {"prepend": this.context.prependPasswordArray[i]},
+                    {"append": this.context.appendPasswordArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicPasswordArray[i]},
+                    {"wrapper": this.context.wrapperAttributesPasswordArray[i]},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+
+            }
+            if(this.context.fieldTypeArray[i].value == "Image") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"return_format": this.context.returnFormatImageArray[i]},
+                    {"preview_size": this.context.previewSizeImageArray[i]},
+                    {"library": this.context.libraryImageArray[i]},
+                    {"minimum": this.context.minimumImageArray[i]},
+                    {"maximum": this.context.maximumImageArray[i]},
+                    {"allowed_file_types": this.context.allowedFileTypesImageArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicImageArray[i]},
+                    {"wrapper": this.context.wrapperAttributesImageArray[i]},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+
+            }
+            if(this.context.fieldTypeArray[i].value == "File") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"return_value": this.context.returnValueFileArray[i]},
+                    {"library": this.context.libraryFileArray[i]},
+                    {"minimum": this.context.minimumFileArray[i]},
+                    {"maximum": this.context.maximumFileArray[i]},
+                    {"allowed_file_types": this.context.allowedFileTypesFileArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicFileArray[i]},
+                    {"wrapper": this.context.wrapperAttributesFileArray[i]},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+
+            }
+            if(this.context.fieldTypeArray[i].value == "Wysiwyg Editor") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"default_value": this.context.defaultValueWysiwygArray[i]},
+                    {"tabs": this.context.tabsWysiwygArray[i].value},
+                    {"toolbar": this.context.toolBarWysiwygArray[i].value},
+                    {"show_media_upload_buttons": this.context.showMediaUploadButtonsWysiwygArray[i]},
+                    {"delay_intialization": this.context.delayInitializationWysiwygArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicWysiwygArray[i]},
+                    {"wrapper": this.context.wrapperAttributesWysiwygArray[i]},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+
+            }
+            if(this.context.fieldTypeArray[i].value == "oEmbed") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"embed_size": this.context.embedSizeOembedArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicOembedArray[i]},
+                    {"wrapper": this.context.wrapperAttributesOembedArray[i]},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+
+            }
         }
         
         // console.log("Field Label", this.context.fieldLabelArray);
@@ -184,7 +367,7 @@ export default class SettingsIndex extends Component {
         // console.log("Character Limit", this.context.characterLimitArray );
         // console.log("Conditional Logic", this.context.conditionalLogicArray);
         // console.log("Wrapper Attributes", this.context.wrapperAttributesArray);
-        // console.log("First Data", this.state.firstData);
+        console.log("First Data", this.state.firstData);
 
         var formData = new FormData();
         formData.set("action", "save_post");
