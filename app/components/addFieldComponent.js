@@ -686,6 +686,36 @@ export default class AddFieldComponent extends Component {
             this.context.addedFieldsComponentArray.push(index+1); 
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray); 
         }
+        if(this.context.fieldTypeArray[index].label === "Select") {
+            this.context.fieldLabelArray[index+1] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index+1] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index+1]= {label: "Select", value: "Select"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index+1] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index+1] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.choicesSelectArray[index+1] = "";
+            this.context.setChoicesSelectArray(this.context.choicesSelectArray);
+            this.context.defaultValueSelectArray[index+1] = "";
+            this.context.setDefaultValueSelectArray(this.context.defaultValueSelectArray);
+            this.context.allowNullSelectArray[index+1] = 0;
+            this.context.setAllowNullSelectArray(this.context.allowNullSelectArray);
+            this.context.selectMultipleValuesSelectArray[index+1] = 0;
+            this.context.setSelectMultipleValuesSelectArray(this.context.selectMultipleValuesSelectArray);
+            this.context.stylisedUiSelectArray[index+1] = 0;
+            this.context.setStylisedUiSelectArray(this.context.stylisedUiSelectArray);
+            this.context.returnFormatSelectArray[index+1] = { label: "Value", value: "Value" };
+            this.context.setReturnFormatSelectArray(this.context.returnFormatSelectArray);
+            this.context.conditionalLogicSelectArray[index+1] = 0;
+            this.context.setConditionalLogicSelectArray(this.context.conditionalLogicSelectArray);
+            this.context.wrapperAttributesSelectArray[index+1] = "";
+            this.context.setWrapperAttributesSelectArray(this.context.wrapperAttributesSelectArray);
+            this.context.addedFieldsComponentArray.push(index+1); 
+            this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray); 
+        }
 
     }
 
@@ -995,6 +1025,34 @@ export default class AddFieldComponent extends Component {
             this.context.setConditionalLogicOembedArray(this.context.conditionalLogicOembedArray);
             this.context.wrapperAttributesOembedArray[index] = "";
             this.context.setWrapperAttributesOembedArray(this.context.wrapperAttributesOembedArray);
+        }
+        if(this.context.fieldTypeArray[index].label === "Select") {
+            this.context.fieldLabelArray[index] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index]= {label: "Select", value: "Select"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.choicesSelectArray[index] = "";
+            this.context.setChoicesSelectArray(this.context.choicesSelectArray);
+            this.context.defaultValueSelectArray[index] = "";
+            this.context.setDefaultValueSelectArray(this.context.defaultValueSelectArray);
+            this.context.allowNullSelectArray[index] = 0;
+            this.context.setAllowNullSelectArray(this.context.allowNullSelectArray);
+            this.context.selectMultipleValuesSelectArray[index] = 0;
+            this.context.setSelectMultipleValuesSelectArray(this.context.selectMultipleValuesSelectArray);
+            this.context.stylisedUiSelectArray[index] = 0;
+            this.context.setStylisedUiSelectArray(this.context.stylisedUiSelectArray);
+            this.context.returnFormatSelectArray[index] = { label: "Value", value: "Value" };
+            this.context.setReturnFormatSelectArray(this.context.returnFormatSelectArray);
+            this.context.conditionalLogicSelectArray[index] = 0;
+            this.context.setConditionalLogicSelectArray(this.context.conditionalLogicSelectArray);
+            this.context.wrapperAttributesSelectArray[index] = "";
+            this.context.setWrapperAttributesSelectArray(this.context.wrapperAttributesSelectArray);
         }
     }
 
@@ -1851,20 +1909,20 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Choices</b></label><p><i>Enter each choice on a new line. For more control, you may specify both a value and label like this:</i></p> <p><i>red: Red</i></p></td>
                                 <td className="border" colspan="9">
-                                <textarea class="form-control rounded-0" id="wysiwygeditorTextarea2" rows="3"></textarea>
+                                <textarea class="form-control rounded-0" id="selectTextarea2" rows="3" onChange={(event)=>{this.context.choicesSelectArray[index] = event.target.value; this.context.setChoicesSelectArray(this.context.choicesSelectArray);}}></textarea>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Default Value</b></label><p><i>Appears when creating a new post</i></p> </td>
                                 <td className="border" colspan="9">
-                                <textarea class="form-control rounded-0" id="wysiwygeditorTextarea2" rows="3"></textarea>
+                                <textarea class="form-control rounded-0" id="selectTextarea3" rows="3" onChange={(event)=>{this.context.defaultValueSelectArray[index] = event.target.value; this.context.setDefaultValueSelectArray(this.context.defaultValueSelectArray); }}></textarea>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Allow Null?</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({allowNull: "yes"})} else {this.setState({allowNull: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({allowNull: "yes"}); this.context.allowNullSelectArray[index] = 1; this.context.setAllowNullSelectArray(this.context.allowNullSelectArray); } else {this.setState({allowNull: "no"}); this.context.allowNullSelectArray[index] = 0; this.context.setAllowNullSelectArray(this.context.allowNullSelectArray); }  }}/>
                                         <span className="slider" style={{textAlign: (this.state.allowNull == "yes") ? "left" : "right"}}>{this.state.allowNull}</span>
                                         
                                     </label>
@@ -1874,7 +1932,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Select multiple values?</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({selectMultipleValues: "yes"})} else {this.setState({selectMultipleValues: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({selectMultipleValues: "yes"}); this.context.selectMultipleValuesSelectArray[index] = 1; this.context.setSelectMultipleValuesSelectArray(this.context.selectMultipleValuesSelectArray); } else {this.setState({selectMultipleValues: "no"}); this.context.selectMultipleValuesSelectArray[index] = 0; this.context.setSelectMultipleValuesSelectArray(this.context.selectMultipleValuesSelectArray); }  }}/>
                                         <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "yes") ? "left" : "right"}}>{this.state.selectMultipleValues}</span>
                                         
                                     </label>
@@ -1884,7 +1942,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Stylised UI</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({stylisedUI: "yes"})} else {this.setState({stylisedUI: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({stylisedUI: "yes"}); this.context.stylisedUiSelectArray[index] = 1; this.context.setStylisedUiSelectArray(this.context.stylisedUiSelectArray); } else {this.setState({stylisedUI: "no"}); this.context.stylisedUiSelectArray[index] = 0; this.context.setStylisedUiSelectArray(this.context.stylisedUiSelectArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.stylisedUI == "yes") ? "left" : "right"}}>{this.state.stylisedUI}</span>
                                         
                                     </label>
@@ -1893,14 +1951,14 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Return Format</b></label><p><i>Specify the value returned</i></p></td>
                                 <td className="border" colspan="9">
-                                    <Select value={this.state.returnFormat} options={this.optionsReturnFormat} onChange={value => this.setState({returnFormat: value})}></Select>
+                                    <Select value={this.context.returnFormatSelectArray[index]} options={this.optionsReturnFormat} onChange={(value) => {this.context.returnFormatSelectArray[index] = value; this.context.setReturnFormatSelectArray(this.context.returnFormatSelectArray); }}></Select>
                                 </td>
                             </tr> 
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicSelectArray[index] = 1; this.context.setConditionalLogicSelectArray(this.context.conditionalLogicSelectArray); } else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicSelectArray[index] = 0; this.context.setConditionalLogicSelectArray(this.context.conditionalLogicSelectArray); }  }}/>
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         
                                     </label>
@@ -1910,27 +1968,27 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">width</label>
-                                    <input className="form-control" type="number"></input>
+                                    <input className="form-control" type="number" onBlur={(event)=>{if(this.context.wrapperAttributesSelectArray[index] == "") { console.log("width"); this.context.wrapperAttributesSelectArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var width = {"width" : event.target.value}; this.context.wrapperAttributesSelectArray[index][0] = width; this.context.setWrapperAttributesSelectArray(this.context.wrapperAttributesSelectArray); }}></input>
                                     <label className="border mb-0">%</label>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">class</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesSelectArray[index] == "") { console.log("class"); this.context.wrapperAttributesSelectArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var classWrapper = {"class" : event.target.value}; this.context.wrapperAttributesSelectArray[index][1] = classWrapper; this.context.setWrapperAttributesSelectArray(this.context.wrapperAttributesSelectArray); }}></input>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">id</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesSelectArray[index] == "") { console.log("id"); this.context.wrapperAttributesSelectArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var id = {"id" : event.target.value}; this.context.wrapperAttributesSelectArray[index][2] = id; this.context.setWrapperAttributesSelectArray(this.context.wrapperAttributesSelectArray); }}></input>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
                                 <td className="border" colspan="9">
-                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true}); this.state.closedFieldComponents.push(index); this.setState({closedFieldComponents: this.state.closedFieldComponents}); }}>Close Field</button>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
                                 </td>
                             </tr>
                         </> : (this.context.fieldTypeArray[index].label === "Checkbox") ?

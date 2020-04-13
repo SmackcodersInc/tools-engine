@@ -353,6 +353,28 @@ export default class SettingsIndex extends Component {
                 this.state.firstData[i] = obj;
 
             }
+            if(this.context.fieldTypeArray[i].value == "Select") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"choices": this.context.choicesSelectArray[i]},
+                    {"default_value": this.context.defaultValueSelectArray[i]},
+                    {"allow_null": this.context.allowNullSelectArray[i]},
+                    {"select_multiple_values": this.context.selectMultipleValuesSelectArray[i]},
+                    {"stylish_ui": this.context.stylisedUiSelectArray[i]},
+                    {"return_format": this.context.returnFormatSelectArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicSelectArray[i]},
+                    {"wrapper": this.context.wrapperAttributesSelectArray[i]},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+
+            }
         }
         
         // console.log("Field Label", this.context.fieldLabelArray);
