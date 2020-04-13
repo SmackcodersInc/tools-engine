@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class FieldGroup
 {
-	protected static $instance = null,$plugin,$helperInst,$fieldInst;
+	protected static $instance = null,$plugin,$helperInst,$fieldInst,$postinst;
 
 	/**
 	 * FieldGroup constructor.
@@ -31,6 +31,7 @@ class FieldGroup
 			self::$plugin = Plugin::getInstance();
 			self::$helperInst = UltimateHelper::getInstance();
 			self::$fieldInst =  UltimateFields::getInstance();
+			self::$postinst=PostView::getInstance();
 			self::$instance->doHooks();
 		}
 		return self::$instance;
@@ -42,22 +43,22 @@ class FieldGroup
 
 	public static function save_post($post_id,$post){
 //		echo '<pre>';print_r($_POST);
-//		die('d');
+		//die('d');
 		return true;
 		if( defined('DOING_AUTOSAVE') && DOING_AUTOSAVE ) {
+			return $post_id; 
+		}
+
+		if( $post->post_type !== 'ultimate-field-group' ) { 
 			return $post_id;
 		}
 
-		if( $post->post_type !== 'ultimate-field-group' ) {
-			return $post_id;
-		}
-
-		if( wp_is_post_revision($post_id) ) {
+		if( wp_is_post_revision($post_id) ) { 
 			return $post_id;
 		}				
 
-		if( !empty($_POST['ultimate_smack_fields']) ) {
-
+		if( empty($_POST['ultimate_smack_fields']) ) {
+           
 			foreach( $_POST['ultimate_smack_fields'] as $field ) {
 
 				$specific = false;
@@ -92,7 +93,7 @@ class FieldGroup
 			}			
 
 		}
-
+		
 		$_POST['ultimate_field_group']['ID'] = $post_id;
 		$_POST['ultimate_field_group']['title'] = $_POST['post_title'];        
 		self::$instance->updateFieldGroup( $_POST['ultimate_field_group'] );
@@ -100,24 +101,24 @@ class FieldGroup
 	}
 
 	public static function updateFieldGroup( $field_group ) {
-
+      //  die('123');
 		$field_group = self::$instance->validateFieldGroup( $field_group );
 		$field_group = wp_unslash( $field_group );		
 		$field_group = self::$instance->parseType( $field_group );
 
-		if( $field_group['location'] ) {
+		/*if( $field_group['location'] ) { 
 
 			$field_group['location'] = array_filter( $field_group['location'] );
 			$field_group['location'] = array_values( $field_group['location'] );
 
-		}
+		}*/
 
 		$_field_group = $field_group;
 		self::$instance->extractVars( $_field_group, array( 'ID', 'key', 'title', 'menu_order', 'fields', 'active', '_valid' ) );
-
+         
 		$save = array(
 			'ID'			=> $field_group['ID'],
-			'post_status'	=> $field_group['active'] ? 'publish' : 'acf-disabled',
+			'post_status'	=> $field_group['active'] ? 'publish' : 'smack-disabled',
 			'post_type'		=> 'ultimate-field-group',
 			'post_title'	=> $field_group['title'],
 			'post_name'		=> $field_group['key'],
@@ -129,18 +130,21 @@ class FieldGroup
 		);
 
 		$save = wp_slash( $save );
-
-		if( $field_group['ID'] ) {
+       //  print_r($save); 
+		if( $field_group['ID'] ) { 
 			wp_update_post( $save );
+			
 		} else	{
 			$field_group['ID'] = wp_insert_post( $save );
 		}
-
+		//do_action( 'update_field_group', $field_group );
+	//	print_r($field_group);
+		
 		return $field_group;
 	}
 
 	public static function validateFieldGroup( $field_group = array() ) {
-
+		
 		if( is_array($field_group) && !empty($field_group['_valid']) ) {
 			return $field_group;
 		}
@@ -163,12 +167,14 @@ class FieldGroup
 
 		$field_group['ID'] = (int) $field_group['ID'];
 		$field_group['menu_order'] = (int) $field_group['menu_order'];
-		$field_group['_valid'] = 1;		
+		$field_group['_valid'] = 1;
+	//	print_r($field_group);
+			
 		return $field_group;
 	}
 
 	public static function extractVars( &$array, $keys ) {
-
+		
 		$r = array();
 
 		foreach( $keys as $key ) {
@@ -176,7 +182,7 @@ class FieldGroup
 			$r[ $key ] = self::$instance->extractVar( $array, $key );
 
 		}
-
+       // print_r($r);
 		return $r;
 	}
 
@@ -220,7 +226,7 @@ class FieldGroup
 			}
 
 		}
-
+           // print_r($fieldGroups);
 		return $fieldGroups;
 	}
 
@@ -307,7 +313,7 @@ class FieldGroup
 		if( $post_id ) {
 			return get_post( $post_id );
 		}
-		return false;
+		return false;	
 	}
-
 }
+
