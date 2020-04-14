@@ -393,16 +393,16 @@ export default class SettingsIndex extends Component {
          console.log("LOCation",this.locationObj);
         var formData = new FormData();
         formData.set('action', 'saveFields');
-        formData.set('ultimate_smack_fields', this.state.firstData);
-        formData.set('ultimate_field_group', this.locationObj);
+        formData.set('ultimate_smack_fields', JSON.stringify(this.state.firstData));
+        formData.set('ultimate_field_group', JSON.stringify(this.locationObj));
         formData.set('active', this.context.activeField);
-        formData.set('style', this.context.styleField);
-        formData.set('position', this.context.positionField);
-        formData.set('label_placement', this.context.labelPlacementField);
-        formData.set('instruction_placement', this.context.instructionPlacementField);
+        formData.set('style', JSON.stringify(this.context.styleField));
+        formData.set('position', JSON.stringify(this.context.positionField));
+        formData.set('label_placement', JSON.stringify(this.context.labelPlacementField));
+        formData.set('instruction_placement', JSON.stringify(this.context.instructionPlacementField));
         formData.set('menu_order',this.context.orderNumberField);
         formData.set('description', this.context.descriptionField);
-        formData.set('hide_on_screen', this.hideOnScreen);
+        formData.set('hide_on_screen', JSON.stringify(this.hideOnScreen));
         formData.set('key', this.makeid(5));
         try {
             const response = await axios({
