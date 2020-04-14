@@ -110,6 +110,13 @@ export default class AppProviderFields extends Component {
     returnFormatSelectArray: [{ label: "Value", value: "Value" }],
     conditionalLogicSelectArray: [0],
     wrapperAttributesSelectArray: [""],
+
+    choicesCheckBoxArray: [""],
+    allowCustomCheckBoxArray: [0],
+    defaultValueCheckBoxArray: [""],
+    verticalCheckBoxArray: [0],
+    horizontalCheckBoxArray: [0],
+    layoutCheckBoxArray: [""],
     
 
     locationRuleArray: [],
@@ -444,6 +451,26 @@ export default class AppProviderFields extends Component {
     },
     setWrapperAttributesSelectArray: (wrapperAttributesSelect) => {
       this.setState({wrapperAttributesSelectArray:  wrapperAttributesSelect});
+    },
+
+
+    setChoicesCheckBoxArray: (choicesCheckBox) => {
+      this.setState({choicesCheckBoxArray: choicesCheckBox});
+    },
+    setAllowCustomCheckBoxArray: (allowCustomCheckBox) => {
+      this.setState({allowCustomCheckBoxArray: allowCustomCheckBox});
+    },
+    setDefaultValueCheckBoxArray: (defaultValueCheckBox) => {
+      this.setState({defaultValueCheckBoxArray: defaultValueCheckBox});
+    },
+    setVerticalCheckBoxArray: (verticalCheckBox) => {
+      this.setState({verticalCheckBoxArray: verticalCheckBox});
+    },
+    setHorizontalCheckBoxArray: (horizontalCheckBox) => {
+      this.setState({horizontalCheckBoxArray: horizontalCheckBox});
+    },
+    setLayoutCheckBoxArray: (layoutCheckBox) => {
+      this.setState({layoutCheckBoxArray: layoutCheckBox});
     },
 
 

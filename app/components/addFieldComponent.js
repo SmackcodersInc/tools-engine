@@ -1996,14 +1996,14 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Choices</b></label><p><i>Enter each choice on a new line.</i></p><p><i>For more control, you may specify both a value and label like this:</i></p> <p><i>red: Red</i></p></td>
                                 <td className="border" colspan="9">
-                                <textarea class="form-control rounded-0" id="wysiwygeditorTextarea2" rows="3"></textarea>
+                                <textarea class="form-control rounded-0" id="checkoxTextarea2" rows="3" onChange={(event)=>{this.context.choicesCheckBoxArray[index] = event.target.value; this.context.setChoicesCheckBoxArray(this.context.choicesCheckBoxArray)}}></textarea>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Allow Custom</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({allowCustom: "yes"})} else {this.setState({allowCustom: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({allowCustom: "yes"}); this.context.allowCustomCheckBoxArray[index] = 1; this.context.setAllowCustomCheckBoxArray(this.context.allowCustomCheckBoxArray); } else {this.setState({allowCustom: "no"}); this.context.allowCustomCheckBoxArray[index] = 0; this.context.setAllowCustomCheckBoxArray(this.context.allowCustomCheckBoxArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.allowCustom == "yes") ? "left" : "right"}}>{this.state.allowCustom} </span>                                    
                                     </label>  
                                     <label> Allow 'custom' values to be added </label>                                  
@@ -2012,16 +2012,16 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Default Value</b></label><p><i>Enter each default value on a new line</i></p> </td>
                                 <td className="border" colspan="9">
-                                <textarea class="form-control rounded-0" id="wysiwygeditorTextarea2" rows="3"></textarea>
+                                <textarea class="form-control rounded-0" id="checkboxTextarea3" rows="3" onChange={(event) => {this.context.defaultValueCheckBoxArray[index] = event.target.value; this.context.setDefaultValueCheckBoxArray(this.context.defaultValueCheckBoxArray); }}></textarea>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Layout</b></label></td>
                                 <td className="border" colspan="9">
-                                    <input type="radio" id="male" name="gender" value="verical" />
-                                    <label for="male">Vertical</label>
-                                    <input type="radio" id="female" name="gender" value="horizontal" />
-                                    <label for="female">Horizontal</label>
+                                    <input type="radio" id="vertical" name="gender" value="vertical" onClick={(event)=>{if(event.target.checked){this.context.verticalCheckBoxArray[index] = 1; this.context.horizontalCheckBoxArray[index] = 0; this.context.setVerticalCheckBoxArray(this.context.verticalCheckBoxArray); this.context.setHorizontalCheckBoxArray(this.context.horizontalCheckBoxArray); this.context.layoutCheckBoxArray[index] = {"vertical": this.context.verticalCheckBoxArray[index], "horizontal": this.context.horizontalLayoutArray[index]}; this.context.setLayoutCheckBoxArray(this.context.layoutCheckBoxArray); } }}/>
+                                    <label for="vertical">Vertical</label>
+                                    <input type="radio" id="horizontal" name="gender" value="horizontal" onClick={(event)=>{if(event.target.checked){this.context.horizontalCheckBoxArray[index] = 1; this.context.verticalCheckBoxArray[index] = 0; this.context.setHorizontalCheckBoxArray(this.context.horizontalCheckBoxArray); this.context.setVerticalCheckBoxArray(this.context.verticalCheckBoxArray); this.context.layoutCheckBoxArray[index] = {"vertical": this.context.verticalCheckBoxArray[index], "horizontal": this.context.horizontalLayoutArray[index]}; this.context.setLayoutCheckBoxArray(this.context.layoutCheckBoxArray); }}}/>
+                                    <label for="horizontal">Horizontal</label>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
