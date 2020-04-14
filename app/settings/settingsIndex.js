@@ -101,7 +101,7 @@ export default class SettingsIndex extends Component {
      
 
     async publish() {
-        // console.log(this.context.locationRuleArray);
+       // console.log(this.context.locationRuleArray);
         // console.log(this.context.addedFieldsComponentArray);
         
         // console.log(this.makeid(5));
@@ -355,33 +355,33 @@ export default class SettingsIndex extends Component {
             }
         }
         
-        // console.log("Field Label", this.context.fieldLabelArray);
+       // console.log("Field Label", this.context.fieldLabelArray);
         // console.log("Field Name", this.context.fieldNameArray);
         // console.log("Field Type", this.context.fieldTypeArray);
-        // console.log("Instructions", this.context.instructionsArray);
-        // console.log("Required", this.context.requiredArray);
-        // console.log("Default Value", this.context.defaultValueArray);
-        // console.log("Placeholder Text", this.context.placeHolderTextArray);
-        // console.log("Prepend", this.context.prependArray);
+         //console.log("Instructions", this.context.instructionsArray);
+        //console.log("Required", this.context.requiredArray);
+         //console.log("Default Value", this.context.defaultValueArray);
+         //console.log("Placeholder Text", this.context.placeHolderTextArray);
+         //console.log("Prepend", this.context.prependArray);
         // console.log("Append", this.context.appendArray);
-        // console.log("Character Limit", this.context.characterLimitArray );
-        // console.log("Conditional Logic", this.context.conditionalLogicArray);
+         //console.log("Character Limit", this.context.characterLimitArray );
+        //console.log("Conditional Logic", this.context.conditionalLogicArray);
         // console.log("Wrapper Attributes", this.context.wrapperAttributesArray);
-        console.log("First Data", this.state.firstData);
-
+         console.log("First Data", this.state.firstData);
+         console.log("LOCation",this.locationObj);
         var formData = new FormData();
-        formData.set("action", "save_post");
-        formData.set("ultimate_smack_fields", this.state.firstData);
-        formData.set("ultimate_field_group", this.locationObj);
-        formData.set("active", this.context.activeField);
-        formData.set("style", this.context.styleField);
-        formData.set("position", this.context.positionField);
-        formData.set("label_placement", this.context.labelPlacementField);
-        formData.set("instruction_placement", this.context.instructionPlacementField);
-        formData.set("menu_order",this.context.orderNumberField);
-        formData.set("description", this.context.descriptionField);
-        formData.set("hide_on_screen", this.hideOnScreen);
-        formData.set("key", this.makeid(5));
+        formData.set('action', 'saveFields');
+        formData.set('ultimate_smack_fields', this.state.firstData);
+        formData.set('ultimate_field_group', this.locationObj);
+        formData.set('active', this.context.activeField);
+        formData.set('style', this.context.styleField);
+        formData.set('position', this.context.positionField);
+        formData.set('label_placement', this.context.labelPlacementField);
+        formData.set('instruction_placement', this.context.instructionPlacementField);
+        formData.set('menu_order',this.context.orderNumberField);
+        formData.set('description', this.context.descriptionField);
+        formData.set('hide_on_screen', this.hideOnScreen);
+        formData.set('key', this.makeid(5));
         try {
             const response = await axios({
                 method: 'post',
