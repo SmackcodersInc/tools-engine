@@ -102,6 +102,15 @@ export default class AppProviderFields extends Component {
     conditionalLogicOembedArray: [0],
     wrapperAttributesOembedArray: [""],
     
+    choicesSelectArray: [""],
+    defaultValueSelectArray: [""],
+    allowNullSelectArray: [0],
+    selectMultipleValuesSelectArray: [0],
+    stylisedUiSelectArray: [0],
+    returnFormatSelectArray: [{ label: "Value", value: "Value" }],
+    conditionalLogicSelectArray: [0],
+    wrapperAttributesSelectArray: [""],
+    
 
     locationRuleArray: [],
 
@@ -412,6 +421,32 @@ export default class AppProviderFields extends Component {
     },
 
     
+    setChoicesSelectArray: (choicesSelect) => {
+      this.setState({choicesSelectArray: choicesSelect});
+    },
+    setDefaultValueSelectArray: (defaultValueSelect) => {
+      this.setState({defaultValueSelectArray: defaultValueSelect})
+    },    
+    setAllowNullSelectArray: (allowNullSelect) => {
+      this.setState({allowNullSelectArray: allowNullSelect});
+    },   
+    setSelectMultipleValuesSelectArray: (selectMultipleValuesSelect) => {
+      this.setState({ selectMultipleValuesSelectArray: selectMultipleValuesSelect});
+    },
+    setStylisedUiSelectArray: (stylisedUiSelect) => {
+      this.setState({stylisedUiSelectArray: stylisedUiSelect});
+    },
+    setReturnFormatSelectArray: (returnFormatSelect) => {
+      this.setState({returnFormatSelectArray: returnFormatSelect});
+    },
+    setConditionalLogicSelectArray: (conditionalLogicSelect) => {
+      this.setState({conditionalLogicSelectArray: conditionalLogicSelect});
+    },
+    setWrapperAttributesSelectArray: (wrapperAttributesSelect) => {
+      this.setState({wrapperAttributesSelectArray:  wrapperAttributesSelect});
+    },
+
+
     setLocationRuleArray: (locationArray) => {
         this.setState({locationRuleArray: locationArray});
     },    
