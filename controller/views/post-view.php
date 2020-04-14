@@ -43,7 +43,7 @@ class PostView
 
 		add_action('load-post.php',		array(self::$instance, 'startView'));
 		add_action('load-post-new.php',	array(self::$instance, 'startView'));
-		add_action('save_post',array(self::$instance, 'savePost'), 10, 2);
+		add_action('wp_ajax_saveFields',array(self::$instance, 'saveFields'), 10, 2);
 	
 	}
 
@@ -554,118 +554,13 @@ class PostView
 				if( $context == 'side' ) {
 					$priority = 'core';
 				}
-		add_meta_box( $id, $title, array($this, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+		add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 	}
 }
-do_action('edit_user_profile','extra_user_profile_fields');
+do_action('extra_user_profile_fields');
 	}
 		
-	/*public static function updateField( $field, $specific = array() ) {
-
-		$field = self::$instance->validateField( $field );
-		$field = wp_unslash( $field );        
-		$field = self::$groupInst->parseType( $field );
-
-		if( $field['conditional_logic'] ) {
-
-			$field['conditional_logic'] = array_filter( $field['conditional_logic'] );
-			$field['conditional_logic'] = array_values( $field['conditional_logic'] );
-			$field['conditional_logic'] = array_map( 'array_filter', $field['conditional_logic'] );
-			$field['conditional_logic'] = array_map( 'array_values', $field['conditional_logic'] );
-
-		}
-
-		if( $field['parent'] && !is_numeric($field['parent']) ) {
-			$parent = self::$instance->getFieldPost( $field['parent'] );
-			$field['parent'] = $parent ? $parent->ID : 0;
-		}
-
-		$_field = $field;
-		self::$groupInst->extractVars( $_field, array( 'ID', 'key', 'label', 'name', 'prefix', 'value', 'menu_order', 'id', 'class', 'parent', '_name', '_prepare', '_valid' ) );
-
-		$save = array(
-			'ID'			=> $field['ID'],
-			'post_status'	=> 'publish',
-			'post_type'		=> 'ultimate-sm-field',
-			'post_title'	=> $field['label'],
-			'post_name'		=> $field['key'],
-			'post_excerpt'	=> $field['name'],
-			'post_content'	=> maybe_serialize( $_field ),
-			'post_parent'	=> $field['parent'],
-			'menu_order'	=> $field['menu_order'],
-		);
-
-		if( $specific ) {
-			$specific[] = 'ID';
-			$save = self::$helperInst->getSubArray( $save, $specific );
-		}
-
-		$save = wp_slash( $save );
-
-		if( $field['ID'] ) {
-			wp_update_post( $save );
-		} else	{
-			$field['ID'] = wp_insert_post( $save );
-		}        
-
-		return $field;
-	}
-
-	public static function validateField( $field = array() ) {
-
-		if( is_array($field) && !empty($field['_valid']) ) {
-			return $field;
-		}
-
-		$field = wp_parse_args($field, array(
-			'ID'				=> 0,
-			'key'				=> '',
-			'label'				=> '',
-			'name'				=> '',
-			'prefix'			=> '',
-			'type'				=> 'text',
-			'value'				=> null,
-			'menu_order'		=> 0,
-			'instructions'		=> '',
-			'required'			=> false,
-			'id'				=> '',
-			'class'				=> '',
-			'conditional_logic'	=> false,
-			'parent'			=> 0,
-			'wrapper'			=> array()
-		));
-
-		$field['ID'] = (int) $field['ID'];
-		$field['menu_order'] = (int) $field['menu_order'];
-		$field['wrapper'] = wp_parse_args($field['wrapper'], array(
-			'width'				=> '',
-			'class'				=> '',
-			'id'				=> ''
-		));
-
-		$field['_name'] = $field['name'];
-		$field['_valid'] = 1;      
-
-		return $field;
-	}
-
-	public static function getFieldPost( $id = 0 ) {
-
-		if( is_numeric($id) ) {
-			return get_post( $id );
-
-		}
-
-	}
-
-	public static function isFieldKey( $id = '' ) {
-
-		if( is_string($id) && substr($id, 0, 6) === 'field_' ) {
-			return true;
-		}
-
-	}
-*/
+	
 public static function renderMetaBox( $post, $metabox ) {
 	//die('123');
 	// vars
@@ -996,69 +891,7 @@ public static function acf_get_value( $post_id = 0, $field ) {
 	// Return value.
 	return $value;
 }
-public static function get( $name = false ) {
-		
-	// Get all.
-	if( $name === false ) {
-		return $this->data;
-	
-	// Get specific.
-	} else {
-		$key = $this->_key($name);
-		return isset($this->data[ $key ]) ? $this->data[ $key ] : null;
-	}
-}
-public static function has( $name = '' ) {
-	$key = isset(self::$instance->aliases[ $name ]) ? self::$instance->aliases[ $name ] : $name;
-	return isset($this->data[ $key ]);
-}
-public static function alias( $name = '' /*, $alias, $alias2, etc */ ) {
-		
-	// Get all aliases.
-	$args = func_get_args();
-	array_shift( $args );
-	
-	// Loop over aliases and add to data.
-	foreach( $args as $alias ) {
-		$this->aliases[ $alias ] = $name;
-	}
-	
-	// Return this for chaining.
-	return $this;
-}
-public static function acf_get_store( $name = '' ) {
-	global $acf_stores;
-	return isset( $acf_stores[ $name ] ) ? $acf_stores[ $name ] : false;
-}
-public static function acf_get_metadata( $post_id = 0, $name = '', $hidden = false ) {
-	
-	// Allow filter to short-circuit logic.
-	$null = apply_filters( "acf/pre_load_metadata", null, $post_id, $name, $hidden );
-    if( $null !== null ) {
-	    return ( $null === '__return_null' ) ? null : $null;
-    }
-    
-	// Decode $post_id for $type and $id.
-//	extract( acf_decode_post_id($post_id) );
-	
-	// Hidden meta uses an underscore prefix.
-	$prefix = $hidden ? '_' : '';
-	
-	// Bail early if no $id (possible during new acf_form).
-	if( !$id ) {
-		return null;
-	}
-	
-	// Check option.
-	if( $type === 'option' ) {
-		return get_option( "{$prefix}{$id}_{$name}", null );
-		
-	// Check meta.
-	} else {
-		$meta = get_metadata( $type, $id, "{$prefix}{$name}", false );
-		return isset($meta[0]) ? $meta[0] : null;
-	}
-}
+
 	public static function getFieldGroupEditLink( $post_id ) {
 		if( $post_id ) {
 			return admin_url('post.php?post=' . $post_id . '&action=edit');
@@ -1066,24 +899,25 @@ public static function acf_get_metadata( $post_id = 0, $name = '', $hidden = fal
 		return '';
 	}
 
-	public function savePost( $post_id, $post ) {
-         //die('5');
+	public static function saveFields($post_id) {
+		//die('12');
+		global $post;
+	    $_POST['ultimate_smack_fields']['ID'] = $post_id;
+		$_POST['ultimate_smack_fields']['label'] = $_POST['post_title'];
+		
 		self::$instance->postSave( $post_id );
-
 		if( post_type_supports($post->post_type, 'revisions') ) { //die('8');
 			self::$instance->savePostRevision( $post_id );
 		}
-//		print_r($post_id);
-		//do_action( 'save_post', $post_id );
-		return $post_id;	
-        
+			return $post_id;	
+       do_action('wp_ajax_saveFields',$post_id);
 	}
 	
 	public static function savePostRevision( $post_id = 0 ) {
 
 		$revision = self::$instance->getPostLatestRevision( $post_id );
 
-		if( $revision ) {// die('12');
+		if( $revision ) { 
 
 			self::$instance->copyPostMeta( $post_id, $revision->ID );
 
@@ -1115,24 +949,24 @@ public static function acf_get_metadata( $post_id = 0, $name = '', $hidden = fal
 	}
 
 	public static function postSave($post_id = 0){
-       
-		if( empty($_POST['ultimate_smack_fields']) ) { // self::$instance->doSave();
+		//print_r($post_id);
+	    //error_log(print_r(['smackfield' => $_POST['ultimate_smack_fields']],true),3,'/var/log/err.log');
+		//die('5');
+		if( empty($_POST['ultimate_smack_fields']) ) {
 			return false;
-		}
-		
-		//do_action( 'save_post', $post_id );
+		}	
 		add_action( 'save_post', array(self::$instance,'doSave' ));
-		//
+		
 		return true;
 
 	}
 
 	public static function doSave( $post_id = 0 ) {
-       // die('3');
+       //die('3');
 		if( $_POST['ultimate_smack_fields'] ) {
-			self::$instance->postUpdateValues( $_POST['ulimate_smack_fields'], $post_id );
+			self::$instance->postUpdateValues( $_POST['ultimate_smack_fields'], $post_id );
 		}	
-
+     //do_action('doSave',$post_id);
 	}
 
 	public static  function postUpdateValues($values = array(), $postId = 0){
