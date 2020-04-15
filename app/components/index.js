@@ -48,6 +48,10 @@ export default class Index extends Component {
         return(
             <>
             <div className="container">
+                    <h1>Add New Field Group</h1>
+                    <div id="fieldgrouptitle">
+                        <input className="form-control" type="text" id="textnewfieldgroup" placeholder="Add title" onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
+                    </div>
                     <h1>Fields</h1>
                     <div className="">
                     <table className="border">

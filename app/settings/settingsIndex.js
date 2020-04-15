@@ -393,6 +393,7 @@ export default class SettingsIndex extends Component {
          console.log("LOCation",this.locationObj);
         var formData = new FormData();
         formData.set('action', 'saveFields');
+        formData.set('field_group_name', this.context.addNewFieldGroupName);
         formData.set('ultimate_smack_fields', JSON.stringify(this.state.firstData));
         formData.set('ultimate_field_group', JSON.stringify(this.locationObj));
         formData.set('active', this.context.activeField);

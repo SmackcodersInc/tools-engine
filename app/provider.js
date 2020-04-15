@@ -3,6 +3,8 @@ import { AppContext } from './context';
 
 export default class AppProviderFields extends Component {
   state = { 
+    addNewFieldGroupName: "",
+
     fieldLabelArray: [""],
     fieldNameArray: [""],
     fieldTypeArray: [{label: "Text", value: "Text"}],
@@ -117,6 +119,7 @@ export default class AppProviderFields extends Component {
     verticalCheckBoxArray: [0],
     horizontalCheckBoxArray: [0],
     layoutCheckBoxArray: [""],
+    toggleCheckBoxArray: [0],
     
 
     locationRuleArray: [],
@@ -144,6 +147,10 @@ export default class AppProviderFields extends Component {
     categoriesField: false,
     tagsField: false,
     sendTrackbacksField: false,
+
+    setAddNewFieldGroupName: (addNewFieldGroup) => {
+      this.setState({addNewFieldGroupName: addNewFieldGroup})
+    },
 
 
     setFieldLabelArray: (labelArray) => {
@@ -471,6 +478,9 @@ export default class AppProviderFields extends Component {
     },
     setLayoutCheckBoxArray: (layoutCheckBox) => {
       this.setState({layoutCheckBoxArray: layoutCheckBox});
+    },
+    setToggleCheckBoxArray: (toggleCheckBox) => {
+      this.setState({toggleCheckBoxArray: toggleCheckBox});
     },
 
 

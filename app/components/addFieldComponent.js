@@ -2028,7 +2028,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Toggle</b></label><p><i>Prepend an extra checkbox to toggle all choices</i></p></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({toggle: "yes"})} else {this.setState({toggle: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({toggle: "yes"}); this.context.toggleCheckBoxArray[index] = 1; this.context.setToggleCheckBoxArray(this.context.toggleCheckBoxArray);} else {this.setState({toggle: "no"}); this.context.toggleCheckBoxArray[index] = 0; this.context.setToggleCheckBoxArray(this.context.toggleCheckBoxArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.toggle == "yes") ? "left" : "right"}}>{this.state.toggle}</span>
                                         
                                     </label>
