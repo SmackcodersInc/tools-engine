@@ -141,7 +141,9 @@ class LocationRule
 
 	public static function getPostFormatRule() {
 		$formatChoices = get_post_format_strings();	
-		$postFormat = $this->labelNameFormat($formatChoices);		
+		//error_log(print_r(['choice' => $formatChoices],true),3,'/var/log/err.log');
+		$postFormat = $this->labelNameFormat($formatChoices);
+		//error_log(print_r(['choices' => $postFormat],true),3,'/var/log/err.log');		
 		echo wp_json_encode($postFormat);
 		wp_die();
 
@@ -149,7 +151,7 @@ class LocationRule
 
 	public static function getPostCategoryRule(){
 		$postCategory = get_categories('hide_empty=0');
-
+		//error_log(print_r(['choice' => $postCategory],true),3,'/var/log/err.log');
 		$i = 0;
 
 		foreach ($postCategory as $pKey => $pValues){

@@ -43,8 +43,8 @@ class PostView
 
 		add_action('load-post.php',		array(self::$instance, 'startView'));
 		add_action('load-post-new.php',	array(self::$instance, 'startView'));
-		add_action('wp_ajax_saveFields',array(self::$instance, 'saveFields'), 10, 2);
-	
+		add_action('wp_ajax_saveFields',array(self::$instance, 'postSave'), 10, 2);
+	   
 	}
 
 	public static function startView(){
@@ -948,21 +948,53 @@ public static function acf_get_value( $post_id = 0, $field ) {
 
 	}
 
-	public static function postSave($post_id = 0){
-		//print_r($post_id);
-	    //error_log(print_r(['smackfield' => $_POST['ultimate_smack_fields']],true),3,'/var/log/err.log');
-		//die('5');
-		if( empty($_POST['ultimate_smack_fields']) ) {
-			return false;
-		}	
-		add_action( 'save_post', array(self::$instance,'doSave' ));
+	public static function postSave(){ 
 		
-		return true;
-
+	if(!empty($_POST['field_group_name'])){  
+		$field_group=self::$groupInst->updateFieldGroup( $_POST['field_group_name'] );
+	
+	if(!empty($_POST['ultimate_smack_fields'])){
+		$field1=$_POST['ultimate_smack_fields'];
+		$fields=str_replace( "\\", "", $field1 );
+		$fields = json_decode( $fields, true );
+		//error_log(print_r(['field67' => $fields],true),3,'/var/log/err.log');
+		//$fields=wp_json_decode($_POST['ultimate_smack_fields']);
+		foreach( $fields as $field ) { //die('166287');
+				
+			// vars
+			$specific = false;
+			$save = self::$groupInst->extractVar( $field, 'save' );
+			
+			
+			// only saved field if has changed
+			if( $save == 'meta' ) {
+				$specific = array(
+					'menu_order',
+					'post_parent',
+				);
+			}
+			self::$ultimatefield->updateField( $field, $specific );
+			
+		}
+	}
+		
 	}
 
+	}
+	public function labelNameFormat($staticValue){
+
+		if (is_array($staticValue) || is_object($staticValue)){
+			foreach($staticValue as $sKey=>$sValue){
+				$labelName[] = array('label' => $sKey,
+					'value' => $sValue			
+				);
+			}
+		}
+		return $labelName;
+
+	}
 	public static function doSave( $post_id = 0 ) {
-       //die('3');
+      // die('3');
 		if( $_POST['ultimate_smack_fields'] ) {
 			self::$instance->postUpdateValues( $_POST['ultimate_smack_fields'], $post_id );
 		}	
@@ -970,17 +1002,25 @@ public static function acf_get_value( $post_id = 0, $field ) {
 	}
 
 	public static  function postUpdateValues($values = array(), $postId = 0){
-           
-		foreach( $values as $key => $value ) {
-
-			$field = self::$ultimatefield->getField( $key );
-           // print_r($field);die('2');
-			if( $field ) {
-				self::$instance->postUpdateValue( $value, $postId, $field );
+		  // die('12');
+		  $values=$_POST['ultimate_smack_fields'];
+		  $fields=wp_unslash($values);
+		//  $fields = wp_json_encode($values);
+		 // echo $fields;
+		//  error_log(print_r(['value' => $fields],true),3,'/var/log/err.log');
+		if(!empty($fields)){
+			foreach( $fields as $key => $value ) {
+               //die('123');
+				$field = self::$ultimatefield->getField( $key );
+				print_r($field);//die('2');
+				if( $field ) {
+					self::$instance->postUpdateValue( $value, $postId, $field );
+				}
+	
 			}
-
 		}
-
+		echo wp_json_encode($field);
+		//die('122');
 	}
 	
 	
