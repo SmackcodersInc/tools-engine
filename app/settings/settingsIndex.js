@@ -68,23 +68,7 @@ export default class SettingsIndex extends Component {
     }
 
     componentDidMount() {
-        this.hideOnScreen = [
-            {"toggleAll" : this.context.toggleAllField}, 
-            {"permalink": this.context.permalinkField}, 
-            {"contentEditor": this.context.contentEditorField}, 
-            {"excerpt": this.context.excerptField}, 
-            {"discussion": this.context.discussionField}, 
-            {"comments": this.context.commentsField},
-            {"revisions": this.context.revisionsField},
-            {"slug": this.context.slugField},
-            {"author": this.context.authorField},
-            {"format": this.context.formatField},
-            {"pageAttributes": this.context.pageAttributesField},
-            {"featuredImage": this.context.featuredImageField},
-            {"categories": this.context.categoriesField},
-            {"tags": this.context.tagsField},
-            {"sendTrackBacks": this.context.sendTrackbagsField}
-        ];
+        
         this.state.firstData = this.context.addedFieldsComponentArray;
     }
 
@@ -105,6 +89,23 @@ export default class SettingsIndex extends Component {
         // console.log(this.context.addedFieldsComponentArray);
         
         // console.log(this.makeid(5));
+        this.hideOnScreen = [
+            {"toggleAll" : this.context.toggleAllField}, 
+            {"permalink": this.context.permalinkField}, 
+            {"contentEditor": this.context.contentEditorField}, 
+            {"excerpt": this.context.excerptField}, 
+            {"discussion": this.context.discussionField}, 
+            {"comments": this.context.commentsField},
+            {"revisions": this.context.revisionsField},
+            {"slug": this.context.slugField},
+            {"author": this.context.authorField},
+            {"format": this.context.formatField},
+            {"pageAttributes": this.context.pageAttributesField},
+            {"featuredImage": this.context.featuredImageField},
+            {"categories": this.context.categoriesField},
+            {"tags": this.context.tagsField},
+            {"sendTrackBacks": this.context.sendTrackbacksField},
+        ];
 
         for(var i=0; i<this.context.locationRuleArray.length; i++) {
             this.groupKey = "group_"+i;
@@ -375,6 +376,27 @@ export default class SettingsIndex extends Component {
                 this.state.firstData[i] = obj;
 
             }
+            if(this.context.fieldTypeArray[i].label === "Checkbox") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"choices": this.context.choicesCheckBoxArray[i]},
+                    {"allow_custom": this.context.allowCustomCheckBoxArray[i]},
+                    {"default_value": this.context.defaultValueCheckBoxArray[i]},
+                    {"layout": this.context.layoutCheckBoxArray[i]},
+                    {"toggle": this.context.toggleCheckBoxArray[i]},
+                    {"return_value": this.context.returnValueCheckBoxArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicCheckBoxArray[i]},
+                    {"wrapper_attributes": this.context.wrapperAttributesCheckBoxArray[i]},             
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+            }
         }
         
        // console.log("Field Label", this.context.fieldLabelArray);
@@ -391,6 +413,7 @@ export default class SettingsIndex extends Component {
         // console.log("Wrapper Attributes", this.context.wrapperAttributesArray);
          console.log("First Data", this.state.firstData);
          console.log("LOCation",this.locationObj);
+         console.log("Toggle All", this.context.toggleAllField);
         var formData = new FormData();
         formData.set('action', 'saveFields');
         formData.set('field_group_name', this.context.addNewFieldGroupName);
@@ -498,35 +521,35 @@ export default class SettingsIndex extends Component {
                                         </p>
                                 </td>
                                 <td className="border" colspan="9">
-                                    <input type="checkbox" id="toggleall" name="toggleall" value="" onchange={(event)=>{this.context.toggleAllField = event.target.checked; this.context.setToggleAllField(this.context.toggleAllField); }} />
+                                    <input type="checkbox" id="toggleall" name="toggleall" value="" onClick={(event)=>{this.context.toggleAllField = event.target.checked; this.context.setToggleAllField(this.context.toggleAllField); }} />
                                     <label for="vehicle1"> Toggle All</label><br></br>
-                                    <input type="checkbox" id="permalink" name="permalink" value="" onChange={(event) =>{this.context.permalinkField = event.target.checked; this.context.setPermalinkField(this.context.permalinkField); }} />
+                                    <input type="checkbox" id="permalink" name="permalink" value="" onClick={(event) =>{this.context.permalinkField = event.target.checked; this.context.setPermalinkField(this.context.permalinkField); }} />
                                     <label for="permalink"> Permalink</label><br></br>
-                                    <input type="checkbox" id="contenteditor" name="contenteditor" value="" onChange={(event)=>{this.context.contentEditorField = event.target.checked; this.context.setContentEditorField(this.context.contentEditorField); }} />
+                                    <input type="checkbox" id="contenteditor" name="contenteditor" value="" onClick={(event)=>{this.context.contentEditorField = event.target.checked; this.context.setContentEditorField(this.context.contentEditorField); }} />
                                     <label for="contenteditor"> Content Editor</label><br></br> 
-                                    <input type="checkbox" id="excerp" name="excerp" value="" onChange={(event)=>{this.context.excerptField = event.target.checked; this.context.setExcerptField(this.context.excerptField);}} />
+                                    <input type="checkbox" id="excerp" name="excerp" value="" onClick={(event)=>{this.context.excerptField = event.target.checked; this.context.setExcerptField(this.context.excerptField);}} />
                                     <label for="excerp"> Excerpt</label><br></br>
-                                    <input type="checkbox" id="discussion" name="discussion" value="" onChange={(event)=>{this.context.discussionField = event.target.checked; this.context.setDiscussionField(this.context.discussionField);}}/>
+                                    <input type="checkbox" id="discussion" name="discussion" value="" onClick={(event)=>{this.context.discussionField = event.target.checked; this.context.setDiscussionField(this.context.discussionField);}}/>
                                     <label for="discussion"> Discussion</label><br></br> 
-                                    <input type="checkbox" id="comments" name="comments" value="" onChange={(event)=>{this.context.commentsField = event.target.checked; this.context.setCommentsField(this.context.commentsField);}} /> 
+                                    <input type="checkbox" id="comments" name="comments" value="" onClick={(event)=>{this.context.commentsField = event.target.checked; this.context.setCommentsField(this.context.commentsField);}} /> 
                                     <label for="comments"> Comments</label><br></br> 
-                                    <input type="checkbox" id="revisions" name="revisions" value="" onChange={(event)=>{this.context.revisionsField = event.target.checked; this.context.setRevisionsField(this.context.revisionsField);}} /> 
+                                    <input type="checkbox" id="revisions" name="revisions" value="" onClick={(event)=>{this.context.revisionsField = event.target.checked; this.context.setRevisionsField(this.context.revisionsField);}} /> 
                                     <label for="revisions"> Revisions</label><br></br>
-                                    <input type="checkbox" id="slug" name="slug" value="" onChange={(event)=>{this.context.slugField = event.target.checked; this.context.setSlugField(this.context.slugField); }}/> 
+                                    <input type="checkbox" id="slug" name="slug" value="" onClick={(event)=>{this.context.slugField = event.target.checked; this.context.setSlugField(this.context.slugField); }}/> 
                                     <label for="slug"> Slug</label><br></br> 
-                                    <input type="checkbox" id="author" name="author" value="" onChange={(event) => {this.context.authorField = event.target.checked; this.context.setAuthorField(this.context.authorField);}} /> 
+                                    <input type="checkbox" id="author" name="author" value="" onClick={(event) => {this.context.authorField = event.target.checked; this.context.setAuthorField(this.context.authorField);}} /> 
                                     <label for="author"> Author</label><br></br> 
-                                    <input type="checkbox" id="format" name="format" value="" onChange={(event) => {this.context.formatField = event.target.checked; this.context.setFormatField(this.context.formatField); }} /> 
+                                    <input type="checkbox" id="format" name="format" value="" onClick={(event) => {this.context.formatField = event.target.checked; this.context.setFormatField(this.context.formatField); }} /> 
                                     <label for="format"> Format</label><br></br>
-                                    <input type="checkbox" id="pageattributes" name="pageattributes" value="" onChange={(event) => {this.context.pageAttributesField = event.target.checked; this.context.setPageAttributesField(this.context.pageAttributesField);}} /> 
+                                    <input type="checkbox" id="pageattributes" name="pageattributes" value="" onClick={(event) => {this.context.pageAttributesField = event.target.checked; this.context.setPageAttributesField(this.context.pageAttributesField);}} /> 
                                     <label for="format"> Page Attributes</label><br></br>
-                                    <input type="checkbox" id="featuredimage" name="featturedimage" value="" onChange={(event) => {this.context.featuredImageField = event.target.checked; this.context.setFeaturedImageField(this.context.featuredImageField);}} /> 
+                                    <input type="checkbox" id="featuredimage" name="featturedimage" value="" onClick={(event) => {this.context.featuredImageField = event.target.checked; this.context.setFeaturedImageField(this.context.featuredImageField);}} /> 
                                     <label for="format"> Featured Image</label><br></br>
-                                    <input type="checkbox" id="categories" name="categories" value="" onChange={(event) => {this.context.categoriesField = event.target.checked; this.context.setCategoriesField(this.context.categoriesField); }} /> 
+                                    <input type="checkbox" id="categories" name="categories" value="" onClick={(event) => {this.context.categoriesField = event.target.checked; this.context.setCategoriesField(this.context.categoriesField); }} /> 
                                     <label for="format"> Categories</label><br></br>
-                                    <input type="checkbox" id="tags" name="tags" value="" onChange={(event) => {this.context.tagsField = event.target.checked; this.context.setTagsField(this.context.tagsField); }} /> 
+                                    <input type="checkbox" id="tags" name="tags" value="" onClick={(event) => {this.context.tagsField = event.target.checked; this.context.setTagsField(this.context.tagsField); }} /> 
                                     <label for="format"> Tags</label><br></br>
-                                    <input type="checkbox" id="sendtrackbags" name="sendtrackbags" value="" onChange={(event) => {this.context.sendTrackbagsField = event.target.checked; this.context.setSendTrackbagsField(this.context.sendTrackbagsField);}} /> 
+                                    <input type="checkbox" id="sendtrackbacks" name="sendtrackbacks" value="" onClick={(event) => {this.context.sendTrackbacksField = event.target.checked; this.context.setSendTrackbacksField(this.context.sendTrackbacksField);}} /> 
                                     <label for="format"> Send Trackbacks</label><br></br>
                                 </td>
                             </tr>

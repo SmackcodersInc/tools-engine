@@ -716,6 +716,36 @@ export default class AddFieldComponent extends Component {
             this.context.addedFieldsComponentArray.push(index+1); 
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray); 
         }
+        if(this.context.fieldTypeArray[index].label === "Checkbox") {
+            this.context.fieldLabelArray[index+1] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index+1] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index+1]= {label: "Checkbox", value: "Checkbox"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index+1] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index+1] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.choicesCheckBoxArray[index+1] = "";
+            this.context.setChoicesCheckBoxArray(this.context.choicesCheckBoxArray);
+            this.context.allowCustomCheckBoxArray[index+1] = 0;
+            this.context.setAllowCustomCheckBoxArray(this.context.allowCustomCheckBoxArray);
+            this.context.defaultValueCheckBoxArray[index+1] = "";
+            this.context.setDefaultValueCheckBoxArray(this.context.defaultValueCheckBoxArray);
+            this.context.layoutCheckBoxArray[index+1] = "";
+            this.context.setLayoutCheckBoxArray(this.context.layoutCheckBoxArray);
+            this.context.toggleCheckBoxArray[index+1] = 0;
+            this.context.setToggleCheckBoxArray(this.context.toggleCheckBoxArray);
+            this.context.returnValueCheckBoxArray[index+1] = "";
+            this.context.setReturnValueCheckBoxArray(this.context.returnValueCheckBoxArray);
+            this.context.conditionalLogicCheckBoxArray[index+1] = 0;
+            this.context.setConditionalLogicCheckBoxArray(this.context.conditionalLogicCheckBoxArray);
+            this.context.wrapperAttributesCheckBoxArray[index+1] = "";
+            this.context.setWrapperAttributesCheckBoxArray(this.context.wrapperAttributesCheckBoxArray);
+            this.context.addedFieldsComponentArray.push(index+1); 
+            this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray); 
+        }
 
     }
 
@@ -1053,6 +1083,34 @@ export default class AddFieldComponent extends Component {
             this.context.setConditionalLogicSelectArray(this.context.conditionalLogicSelectArray);
             this.context.wrapperAttributesSelectArray[index] = "";
             this.context.setWrapperAttributesSelectArray(this.context.wrapperAttributesSelectArray);
+        }
+        if(this.context.fieldTypeArray[index].label === "Checkbox") {
+            this.context.fieldLabelArray[index] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index]= {label: "Checkbox", value: "Checkbox"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.choicesCheckBoxArray[index] = "";
+            this.context.setChoicesCheckBoxArray(this.context.choicesCheckBoxArray);
+            this.context.allowCustomCheckBoxArray[index] = 0;
+            this.context.setAllowCustomCheckBoxArray(this.context.allowCustomCheckBoxArray);
+            this.context.defaultValueCheckBoxArray[index] = "";
+            this.context.setDefaultValueCheckBoxArray(this.context.defaultValueCheckBoxArray);
+            this.context.layoutCheckBoxArray[index] = "";
+            this.context.setLayoutCheckBoxArray(this.context.layoutCheckBoxArray);
+            this.context.toggleCheckBoxArray[index] = 0;
+            this.context.setToggleCheckBoxArray(this.context.toggleCheckBoxArray);
+            this.context.returnValueCheckBoxArray[index] = "";
+            this.context.setReturnValueCheckBoxArray(this.context.returnValueCheckBoxArray);
+            this.context.conditionalLogicCheckBoxArray[index] = 0;
+            this.context.setConditionalLogicCheckBoxArray(this.context.conditionalLogicCheckBoxArray);
+            this.context.wrapperAttributesCheckBoxArray[index] = "";
+            this.context.setWrapperAttributesCheckBoxArray(this.context.wrapperAttributesCheckBoxArray)
         }
     }
 
@@ -2018,10 +2076,10 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Layout</b></label></td>
                                 <td className="border" colspan="9">
-                                    <input type="radio" id="vertical" name="gender" value="vertical" onClick={(event)=>{if(event.target.checked){this.context.verticalCheckBoxArray[index] = 1; this.context.horizontalCheckBoxArray[index] = 0; this.context.setVerticalCheckBoxArray(this.context.verticalCheckBoxArray); this.context.setHorizontalCheckBoxArray(this.context.horizontalCheckBoxArray); this.context.layoutCheckBoxArray[index] = {"vertical": this.context.verticalCheckBoxArray[index], "horizontal": this.context.horizontalLayoutArray[index]}; this.context.setLayoutCheckBoxArray(this.context.layoutCheckBoxArray); } }}/>
-                                    <label for="vertical">Vertical</label>
-                                    <input type="radio" id="horizontal" name="gender" value="horizontal" onClick={(event)=>{if(event.target.checked){this.context.horizontalCheckBoxArray[index] = 1; this.context.verticalCheckBoxArray[index] = 0; this.context.setHorizontalCheckBoxArray(this.context.horizontalCheckBoxArray); this.context.setVerticalCheckBoxArray(this.context.verticalCheckBoxArray); this.context.layoutCheckBoxArray[index] = {"vertical": this.context.verticalCheckBoxArray[index], "horizontal": this.context.horizontalLayoutArray[index]}; this.context.setLayoutCheckBoxArray(this.context.layoutCheckBoxArray); }}}/>
-                                    <label for="horizontal">Horizontal</label>
+                                    <input type="radio" id="verticalcheckbox" name="layout"  value={this.context.verticalCheckBoxArray[index]} onClick={(event)=>{if(event.target.checked){ this.context.verticalCheckBoxArray[index] = 1; this.context.horizontalCheckBoxArray[index] = 0; this.context.setVerticalCheckBoxArray(this.context.verticalCheckBoxArray); this.context.setHorizontalCheckBoxArray(this.context.horizontalCheckBoxArray); this.context.layoutCheckBoxArray[index] = [ {"vertical": this.context.verticalCheckBoxArray[index]}, {"horizontal": this.context.horizontalCheckBoxArray[index]} ]; this.context.setLayoutCheckBoxArray(this.context.layoutCheckBoxArray); } }}/>
+                                    <label for="verticalcheckbox">Vertical</label>
+                                    <input type="radio" id="horizontalcheckbox" name="layout" value={this.context.horizontalCheckBoxArray[index]} onClick={(event)=>{if(event.target.checked){ this.context.horizontalCheckBoxArray[index] = 1; this.context.verticalCheckBoxArray[index] = 0; this.context.setHorizontalCheckBoxArray(this.context.horizontalCheckBoxArray);  this.context.setVerticalCheckBoxArray(this.context.verticalCheckBoxArray); this.context.layoutCheckBoxArray[index] = [ {"vertical": this.context.verticalCheckBoxArray[index]}, {"horizontal": this.context.horizontalCheckBoxArray[index]} ]; this.context.setLayoutCheckBoxArray(this.context.layoutCheckBoxArray); } }}/>
+                                    <label for="horizontalcheckbox">Horizontal</label>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
@@ -2037,19 +2095,19 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Return Value</b></label><p><i>Specify the returned value on front end</i></p></td>
                                 <td className="border" colspan="9">
-                                    <input type="radio" id="male" name="gender" value="male" />
-                                    <label for="male">Value</label>
-                                    <input type="radio" id="female" name="gender" value="female" />
-                                    <label for="female">Label</label>
-                                    <input type="radio" id="other" name="gender" value="other"/>
-                                    <label for="other">Both (Array)</label>
+                                    <input type="radio" id="valuecheckbox" name="returnvalue" value={this.context.valueCheckBoxArray[index]} onClick={(event) => { if(event.target.checked) { this.context.valueCheckBoxArray[index] = 1; this.context.labelCheckBoxArray[index] = 0; this.context.bothArrayCheckBoxArray[index] = 0; this.context.setValueCheckBoxArray(this.context.valueCheckBoxArray); this.context.setLabelCheckBoxArray(this.context.labelCheckBoxArray); this.context.setBothArrayCheckBoxArray(this.context.bothArrayCheckBoxArray); this.context.returnValueCheckBoxArray[index] = [{"value" : this.context.valueCheckBoxArray[index]}, {"label": this.context.labelCheckBoxArray[index]}, {"bothArray": this.context.bothArrayCheckBoxArray[index]} ]; this.context.setReturnValueCheckBoxArray(this.context.returnValueCheckBoxArray); } }}/>
+                                    <label for="valuecheckbox">Value</label>
+                                    <input type="radio" id="labelcheckbox" name="returnvalue" value={this.context.labelCheckBoxArray[index]} onClick={(event) => { if(event.target.checked) { this.context.labelCheckBoxArray[index] = 1; this.context.bothArrayCheckBoxArray[index] = 0; this.context.valueCheckBoxArray[index] = 0; this.context.setLabelCheckBoxArray(this.context.labelCheckBoxArray); this.context.setBothArrayCheckBoxArray(this.context.bothArrayCheckBoxArray); this.context.setValueCheckBoxArray(this.context.valueCheckBoxArray); this.context.returnValueCheckBoxArray[index] = [{"value" : this.context.valueCheckBoxArray[index]}, {"label": this.context.labelCheckBoxArray[index]}, {"bothArray": this.context.bothArrayCheckBoxArray[index]} ]; this.context.setReturnValueCheckBoxArray(this.context.returnValueCheckBoxArray); } }}/>
+                                    <label for="labelcheckbox">Label</label>
+                                    <input type="radio" id="botharraycheckbox" name="returnvalue" value={this.context.bothArrayCheckBoxArray[index]} onClick={(event) => { if(event.target.checked) { this.context.bothArrayCheckBoxArray[index] = 1; this.context.valueCheckBoxArray[index] = 0; this.context.labelCheckBoxArray[index] = 0; this.context.setBothArrayCheckBoxArray(this.context.bothArrayCheckBoxArray); this.context.setValueCheckBoxArray(this.context.valueCheckBoxArray); this.context.setLabelCheckBoxArray(this.context.labelCheckBoxArray); this.context.returnValueCheckBoxArray[index] = [{"value" : this.context.valueCheckBoxArray[index]}, {"label": this.context.labelCheckBoxArray[index]}, {"bothArray": this.context.bothArrayCheckBoxArray[index]} ]; this.context.setReturnValueCheckBoxArray(this.context.returnValueCheckBoxArray); } }} />
+                                    <label for="botharraycheckbox">Both (Array)</label>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicCheckBoxArray[index] = 1; this.context.setConditionalLogicCheckBoxArray(this.context.conditionalLogicCheckBoxArray);} else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicCheckBoxArray[index] = 0; this.context.setConditionalLogicCheckBoxArray(this.context.conditionalLogicCheckBoxArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         
                                     </label>
@@ -2059,27 +2117,27 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">width</label>
-                                    <input className="form-control" type="number"></input>
+                                    <input className="form-control" type="number" onBlur={(event)=>{if(this.context.wrapperAttributesCheckBoxArray[index] == "") { console.log("width"); this.context.wrapperAttributesCheckBoxArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var width = {"width" : event.target.value}; this.context.wrapperAttributesCheckBoxArray[index][0] = width; this.context.setWrapperAttributesCheckBoxArray(this.context.wrapperAttributesCheckBoxArray); }}></input>
                                     <label className="border mb-0">%</label>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">class</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesCheckBoxArray[index] == "") { console.log("class"); this.context.wrapperAttributesCheckBoxArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var classWrapper = {"class" : event.target.value}; this.context.wrapperAttributesCheckBoxArray[index][1] = classWrapper; this.context.setWrapperAttributesCheckBoxArray(this.context.wrapperAttributesCheckBoxArray); }}></input>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">id</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesCheckBoxArray[index] == "") { console.log("id"); this.context.wrapperAttributesCheckBoxArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var id = {"id" : event.target.value}; this.context.wrapperAttributesCheckBoxArray[index][2] = id; this.context.setWrapperAttributesCheckBoxArray(this.context.wrapperAttributesCheckBoxArray); }}></input>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
                                 <td className="border" colspan="9">
-                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true}); this.state.closedFieldComponents.push(index); this.setState({closedFieldComponents: this.state.closedFieldComponents}); }}>Close Field</button>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}} >Add Field</button>
                                 </td>
                             </tr>
                         </>
