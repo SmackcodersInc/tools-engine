@@ -120,6 +120,12 @@ export default class AppProviderFields extends Component {
     horizontalCheckBoxArray: [0],
     layoutCheckBoxArray: [""],
     toggleCheckBoxArray: [0],
+    valueCheckBoxArray: [0],
+    labelCheckBoxArray: [0],
+    bothArrayCheckBoxArray: [0],
+    returnValueCheckBoxArray: [""],
+    conditionalLogicCheckBoxArray: [0],
+    wrapperAttributesCheckBoxArray: [""],
     
 
     locationRuleArray: [],
@@ -482,6 +488,24 @@ export default class AppProviderFields extends Component {
     setToggleCheckBoxArray: (toggleCheckBox) => {
       this.setState({toggleCheckBoxArray: toggleCheckBox});
     },
+    setValueCheckBoxArray: (valueCheckBox) => {
+      this.setState({valueCheckBoxArray: valueCheckBox})
+    },
+    setLabelCheckBoxArray: (labelCheckBox) => {
+      this.setState({labelCheckBoxArray: labelCheckBox});
+    }, 
+    setBothArrayCheckBoxArray: (bothArrayCheckBox) => {
+      this.setState({bothArrayCheckBoxArray: bothArrayCheckBox});
+    },
+    setReturnValueCheckBoxArray: (returnValueCheckBox) => {
+      this.setState({returnValueCheckBoxArray: returnValueCheckBox});
+    },
+    setConditionalLogicCheckBoxArray: (conditionalLogicCheckBox) => {
+      this.setState({conditionalLogicCheckBoxArray: conditionalLogicCheckBox});
+    },
+    setWrapperAttributesCheckBoxArray: (wrapperAttributesCheckBox) => {
+      this.setState({wrapperAttributesCheckBoxArray: wrapperAttributesCheckBox});
+    },
 
 
     setLocationRuleArray: (locationArray) => {
@@ -552,8 +576,8 @@ export default class AppProviderFields extends Component {
     setTagsField: (tags) => {
       this.setState({tagsField: tags});
     },
-    setSendTrackbagsField: (sendTrackbags) => {
-      this.setState({sendTrackbacksField: sendTrackbags});
+    setSendTrackbacksField: (sendTrackbacks) => {
+      this.setState({sendTrackbacksField: sendTrackbacks});
     }          
   };
 
