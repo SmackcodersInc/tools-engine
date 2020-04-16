@@ -397,6 +397,27 @@ export default class SettingsIndex extends Component {
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;
             }
+            if(this.context.fieldTypeArray[i].label === "Radio Button") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"choices": this.context.choicesRadioButtonArray[i]},
+                    {"allow_null": this.context.allowNullRadioButtonArray[i]},
+                    {"other": this.context.otherRadioButtonArray[i]},
+                    {"default_value": this.context.defaultValueRadioButtonArray[i]},
+                    {"layout": this.context.layoutRadioButtonArray[i]},
+                    {"return_value": this.context.returnValueRadioButtonArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicRadioButtonArray[i]},
+                    {"wrapper_attributes": this.context.wrapperAttributesRadioButtonArray[i]},             
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+            }
         }
         
        // console.log("Field Label", this.context.fieldLabelArray);

@@ -746,6 +746,34 @@ export default class AddFieldComponent extends Component {
             this.context.addedFieldsComponentArray.push(index+1); 
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray); 
         }
+        if(this.context.fieldTypeArray[index].label === "Radio Button") {
+            this.context.fieldLabelArray[index+1] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index+1] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index+1]= {label: "Radio Button", value: "Radio Button"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index+1] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index+1] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.choicesRadioButtonArray[index+1] = "";
+            this.context.setChoicesRadioButtonArray(this.context.choicesRadioButtonArray);
+            this.context.allowNullRadioButtonArray[index+1] = 0;
+            this.context.setAllowNullRadioButtonArray(this.context.allowNullRadioButtonArray);
+            this.context.defaultValueRadioButtonArray[index+1] = "";
+            this.context.setDefaultValueRadioButtonArray(this.context.defaultValueRadioButtonArray);
+            this.context.layoutRadioButtonArray[index+1] = "";
+            this.context.setLayoutRadioButtonArray(this.context.layoutRadioButtonArray);
+            this.context.returnValueRadioButtonArray[index+1] = "";
+            this.context.setReturnValueRadioButtonArray(this.context.returnValueRadioButtonArray);
+            this.context.conditionalLogicRadioButtonArray[index+1] = 0;
+            this.context.setConditionalLogicRadioButtonArray(this.context.conditionalLogicRadioButtonArray);
+            this.context.wrapperAttributesRadioButtonArray[index+1] = "";
+            this.context.setWrapperAttributesRadioButtonArray(this.context.wrapperAttributesRadioButtonArray);
+            this.context.addedFieldsComponentArray.push(index+1); 
+            this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray); 
+        }
 
     }
 
@@ -1111,6 +1139,32 @@ export default class AddFieldComponent extends Component {
             this.context.setConditionalLogicCheckBoxArray(this.context.conditionalLogicCheckBoxArray);
             this.context.wrapperAttributesCheckBoxArray[index] = "";
             this.context.setWrapperAttributesCheckBoxArray(this.context.wrapperAttributesCheckBoxArray)
+        }
+        if(this.context.fieldTypeArray[index].label === "Radio Button") {
+            this.context.fieldLabelArray[index] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index]= {label: "Radio Button", value: "Radio Button"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.choicesRadioButtonArray[index] = "";
+            this.context.setChoicesRadioButtonArray(this.context.choicesRadioButtonArray);
+            this.context.allowNullRadioButtonArray[index] = 0;
+            this.context.setAllowNullRadioButtonArray(this.context.allowNullRadioButtonArray);
+            this.context.defaultValueRadioButtonArray[index] = "";
+            this.context.setDefaultValueRadioButtonArray(this.context.defaultValueRadioButtonArray);
+            this.context.layoutRadioButtonArray[index] = "";
+            this.context.setLayoutRadioButtonArray(this.context.layoutRadioButtonArray);
+            this.context.returnValueRadioButtonArray[index] = "";
+            this.context.setReturnValueRadioButtonArray(this.context.returnValueRadioButtonArray);
+            this.context.conditionalLogicRadioButtonArray[index] = 0;
+            this.context.setConditionalLogicRadioButtonArray(this.context.conditionalLogicRadioButtonArray);
+            this.context.wrapperAttributesRadioButtonArray[index] = "";
+            this.context.setWrapperAttributesRadioButtonArray(this.context.wrapperAttributesRadioButtonArray);
         }
     }
 
@@ -2146,14 +2200,14 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Choices</b></label><p><i>Enter each choice on a new line.</i></p><p><i>For more control, you may specify both a value and label like this:</i></p> <p><i>red: Red</i></p></td>
                                 <td className="border" colspan="9">
-                                <textarea class="form-control rounded-0" id="radiobuttonTextarea" rows="3"></textarea>
+                                <textarea class="form-control rounded-0" id="radiobuttonTextarea" rows="3" onChange={(event)=>{this.context.choicesRadioButtonArray[index] = event.target.value; this.context.setChoicesRadioButtonArray(this.context.choicesRadioButtonArray); }}></textarea>
                                 </td>
                             </tr> 
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Allow Null?</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({allowNullRadioButton: "yes"})} else {this.setState({allowNullRadioButton: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({allowNullRadioButton: "yes"}); this.context.allowNullRadioButtonArray[index] = 1; this.context.setAllowNullRadioButtonArray(this.context.allowNullRadioButtonArray); } else {this.setState({allowNullRadioButton: "no"}); this.context.allowNullRadioButtonArray[index] = 0; this.context.setAllowNullRadioButtonArray(this.context.allowNullRadioButtonArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.allowNullRadioButton == "yes") ? "left" : "right"}}>{this.state.allowNullRadioButton}</span>
                                         
                                     </label>
@@ -2163,7 +2217,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Other</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({other: "yes"})} else {this.setState({other: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({other: "yes"}); this.context.otherRadioButtonArray[index] = 1; this.context.setOtherRadioButtonArray(this.context.otherRadioButtonArray); } else {this.setState({other: "no"}); this.context.otherRadioButtonArray[index] = 0; this.context.setOtherRadioButtonArray(this.context.otherRadioButtonArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.other == "yes") ? "left" : "right"}}>{this.state.other} </span>                                    
                                     </label>  
                                     <label> Add 'other' choice to allow for custom values </label>                                  
@@ -2172,34 +2226,34 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Default Value</b></label><p><i>Appears when creating a new post</i></p></td>
                                 <td className="border" colspan="9">
-                                    <input className="form-control" type="text" id="radiobuttondefaultvalue"></input>
+                                    <input className="form-control" type="text" id="radiobuttondefaultvalue" onChange={(event) => {this.context.defaultValueRadioButtonArray[index] = event.target.value; this.context.setDefaultValueRadioButtonArray(this.context.defaultValueRadioButtonArray)}}></input>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Layout</b></label></td>
                                 <td className="border" colspan="9">
-                                    <input type="radio" id="male" name="gender" value="verical" />
-                                    <label for="male">Vertical</label>
-                                    <input type="radio" id="female" name="gender" value="horizontal" />
-                                    <label for="female">Horizontal</label>
+                                    <input type="radio" id="verticalradiobutton" name="layoutradiobutton" value="vericalradiobutton" value={this.context.verticalRadioButtonArray[index]} onClick={(event)=>{if(event.target.checked){ this.context.verticalRadioButtonArray[index] = 1; this.context.horizontalRadioButtonArray[index] = 0; this.context.setVerticalRadioButtonArray(this.context.verticalRadioButtonArray); this.context.setHorizontalRadioButtonArray(this.context.horizontalRadioButtonArray); this.context.layoutRadioButtonArray[index] = [ {"vertical": this.context.verticalRadioButtonArray[index]}, {"horizontal": this.context.horizontalRadioButtonArray[index]} ]; this.context.setLayoutRadioButtonArray(this.context.layoutRadioButtonArray); } }} />
+                                    <label for="verticalradiobutton">Vertical</label>
+                                    <input type="radio" id="horizontalradiobutton" name="layoutradiobutton" value="horizontalradiobutton" value={this.context.horizontalRadioButtonArray[index]} onClick={(event)=>{if(event.target.checked){ this.context.horizontalRadioButtonArray[index] = 1; this.context.verticalRadioButtonArray[index] = 0; this.context.setHorizontalRadioButtonArray(this.context.horizontalRadioButtonArray);  this.context.setVerticalRadioButtonArray(this.context.verticalRadioButtonArray); this.context.layoutRadioButtonArray[index] = [ {"vertical": this.context.verticalRadioButtonArray[index]}, {"horizontal": this.context.horizontalRadioButtonArray[index]} ]; this.context.setLayoutRadioButtonArray(this.context.layoutRadioButtonArray); } }} />
+                                    <label for="horizontalradiobutton">Horizontal</label>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Return Value</b></label><p><i>Specify the returned value on front end</i></p></td>
                                 <td className="border" colspan="9">
-                                    <input type="radio" id="male" name="gender" value="male" />
-                                    <label for="male">Value</label>
-                                    <input type="radio" id="female" name="gender" value="female" />
-                                    <label for="female">Label</label>
-                                    <input type="radio" id="other" name="gender" value="other"/>
-                                    <label for="other">Both (Array)</label>
+                                    <input type="radio" id="valuereturnvalue" name="returnvalueradiobutton" value="valuereturnvalue" value={this.context.valueRadioButtonArray[index]} onClick={(event) => { if(event.target.checked) { this.context.valueRadioButtonArray[index] = 1; this.context.labelRadioButtonArray[index] = 0; this.context.bothArrayRadioButtonArray[index] = 0; this.context.setValueRadioButtonArray(this.context.valueRadioButtonArray); this.context.setLabelRadioButtonArray(this.context.labelRadioButtonArray); this.context.setBothArrayRadioButtonArray(this.context.bothArrayRadioButtonArray); this.context.returnValueRadioButtonArray[index] = [{"value" : this.context.valueRadioButtonArray[index]}, {"label": this.context.labelRadioButtonArray[index]}, {"bothArray": this.context.bothArrayRadioButtonArray[index]} ]; this.context.setReturnValueRadioButtonArray(this.context.returnValueRadioButtonArray); } }}/>
+                                    <label for="valuereturnvalue">Value</label>
+                                    <input type="radio" id="labelreturnvalue" name="returnvalueradiobutton" value="labelreturnvalue" value={this.context.labelRadioButtonArray[index]} onClick={(event) => { if(event.target.checked) { this.context.labelRadioButtonArray[index] = 1; this.context.bothArrayRadioButtonArray[index] = 0; this.context.valueRadioButtonArray[index] = 0; this.context.setLabelRadioButtonArray(this.context.labelRadioButtonArray); this.context.setBothArrayRadioButtonArray(this.context.bothArrayRadioButtonArray); this.context.setValueRadioButtonArray(this.context.valueRadioButtonArray); this.context.returnValueRadioButtonArray[index] = [{"value" : this.context.valueRadioButtonArray[index]}, {"label": this.context.labelRadioButtonArray[index]}, {"bothArray": this.context.bothArrayRadioButtonArray[index]} ]; this.context.setReturnValueRadioButtonArray(this.context.returnValueRadioButtonArray); } }} />
+                                    <label for="labelreturnvalue">Label</label>
+                                    <input type="radio" id="botharrayreturnvalue" name="returnvalueradiobutton" value="botharrayreturnvalue" value={this.context.bothArrayRadioButtonArray[index]} onClick={(event) => { if(event.target.checked) { this.context.bothArrayRadioButtonArray[index] = 1; this.context.valueRadioButtonArray[index] = 0; this.context.labelRadioButtonArray[index] = 0; this.context.setBothArrayRadioButtonArray(this.context.bothArrayRadioButtonArray); this.context.setValueRadioButtonArray(this.context.valueRadioButtonArray); this.context.setLabelRadioButtonArray(this.context.labelRadioButtonArray); this.context.returnValueRadioButtonArray[index] = [{"value" : this.context.valueRadioButtonArray[index]}, {"label": this.context.labelRadioButtonArray[index]}, {"bothArray": this.context.bothArrayRadioButtonArray[index]} ]; this.context.setReturnValueRadioButtonArray(this.context.returnValueRadioButtonArray); } }} />
+                                    <label for="botharrayreturnvalue">Both (Array)</label>
                                 </td>
                             </tr> 
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicRadioButtonArray[index] = 1; this.context.setConditionalLogicRadioButtonArray(this.context.conditionalLogicRadioButtonArray); } else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicRadioButtonArray[index] = 0; this.context.setConditionalLogicRadioButtonArray(this.context.conditionalLogicRadioButtonArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         
                                     </label>
@@ -2209,27 +2263,27 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">width</label>
-                                    <input className="form-control" type="number"></input>
+                                    <input className="form-control" type="number" onBlur={(event)=>{if(this.context.wrapperAttributesRadioButtonArray[index] == "") { console.log("width"); this.context.wrapperAttributesRadioButtonArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var width = {"width" : event.target.value}; this.context.wrapperAttributesRadioButtonArray[index][0] = width; this.context.setWrapperAttributesRadioButtonArray(this.context.wrapperAttributesRadioButtonArray); }}></input>
                                     <label className="border mb-0">%</label>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">class</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesRadioButtonArray[index] == "") { console.log("class"); this.context.wrapperAttributesRadioButtonArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var classWrapper = {"class" : event.target.value}; this.context.wrapperAttributesRadioButtonArray[index][1] = classWrapper; this.context.setWrapperAttributesRadioButtonArray(this.context.wrapperAttributesRadioButtonArray); }}></input>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">id</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesRadioButtonArray[index] == "") { console.log("id"); this.context.wrapperAttributesRadioButtonArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var id = {"id" : event.target.value}; this.context.wrapperAttributesRadioButtonArray[index][2] = id; this.context.setWrapperAttributesRadioButtonArray(this.context.wrapperAttributesRadioButtonArray); }}></input>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
                                 <td className="border" colspan="9">
-                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true}); this.state.closedFieldComponents.push(index); this.setState({closedFieldComponents: this.state.closedFieldComponents}); }} >Close Field</button>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
                                 </td>
                             </tr>                          
                         </>

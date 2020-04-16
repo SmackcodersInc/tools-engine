@@ -126,6 +126,20 @@ export default class AppProviderFields extends Component {
     returnValueCheckBoxArray: [""],
     conditionalLogicCheckBoxArray: [0],
     wrapperAttributesCheckBoxArray: [""],
+
+    choicesRadioButtonArray: [""],
+    allowNullRadioButtonArray: [0],
+    otherRadioButtonArray: [0],
+    defaultValueRadioButtonArray: [""],
+    verticalRadioButtonArray: [0],
+    horizontalRadioButtonArray: [0],
+    layoutRadioButtonArray: [""],
+    valueRadioButtonArray: [0],
+    labelRadioButtonArray: [0],
+    bothArrayRadioButtonArray: [0],
+    returnValueRadioButtonArray: [""],
+    conditionalLogicRadioButtonArray: [0],
+    wrapperAttributesRadioButtonArray: [""],
     
 
     locationRuleArray: [],
@@ -505,6 +519,47 @@ export default class AppProviderFields extends Component {
     },
     setWrapperAttributesCheckBoxArray: (wrapperAttributesCheckBox) => {
       this.setState({wrapperAttributesCheckBoxArray: wrapperAttributesCheckBox});
+    },
+
+
+    setChoicesRadioButtonArray: (choicesRadioButton) => {
+      this.setState({choicesRadioButtonArray: choicesRadioButton});
+    },
+    setAllowNullRadioButtonArray: (allowNullRadioButton) => {
+      this.setState({allowNullRadioButtonArray: allowNullRadioButton});
+    },
+    setOtherRadioButtonArray: (otherRadioButton) => {
+      this.setState({otherRadioButtonArray: otherRadioButton});
+    },
+    setDefaultValueRadioButtonArray: (defaultValueRadioButton) => {
+      this.setState({defaultValueRadioButtonArray: defaultValueRadioButton});
+    },
+    setVerticalRadioButtonArray: (verticalRadioButton) => {
+      this.setState({verticalRadioButtonArray: verticalRadioButton});
+    },
+    setHorizontalRadioButtonArray: (horizontalRadioButton) => {
+      this.setState({horizontalRadioButtonArray: horizontalRadioButton});
+    },
+    setLayoutRadioButtonArray: (layoutRadioButton) => {
+      this.setState({layoutRadioButtonArray: layoutRadioButton});
+    },
+    setValueRadioButtonArray: (valueRadioButton) => {
+      this.setState({valueRadioButtonArray: valueRadioButton});
+    },
+    setLabelRadioButtonArray: (labelRadioButton) => {
+      this.setState({labelRadioButtonArray: labelRadioButton});
+    },
+    setBothArrayRadioButtonArray: (bothArrayRadioButton) => {
+      this.setState({bothArrayRadioButtonArray: bothArrayRadioButton});
+    },
+    setReturnValueRadioButtonArray: (returnValueRadioButton) => {
+      this.setState({returnValueRadioButtonArray: returnValueRadioButton});
+    },
+    setConditionalLogicRadioButtonArray: (conditionalLogicRadioButton) => {
+      this.setState({conditionalLogicRadioButtonArray: conditionalLogicRadioButton});
+    },
+    setWrapperAttributesRadioButtonArray: (wrapperAttributesRadioButton) => {
+      this.setState({wrapperAttributesRadioButtonArray: wrapperAttributesRadioButton});
     },
 
 
