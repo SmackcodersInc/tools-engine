@@ -140,7 +140,20 @@ export default class AppProviderFields extends Component {
     returnValueRadioButtonArray: [""],
     conditionalLogicRadioButtonArray: [0],
     wrapperAttributesRadioButtonArray: [""],
-    
+
+    choicesButtonGroupArray: [""],
+    allowNullButtonGroupArray: [0],
+    defaultValueButtonGroupArray: [""],
+    verticalButtonGroupArray: [0],
+    horizontalButtonGroupArray: [0],
+    layoutButtonGroupArray: [""],
+    valueButtonGroupArray: [0],
+    labelButtonGroupArray: [0],
+    bothArrayButtonGroupArray: [0],
+    returnValueButtonGroupArray: [""],
+    conditionalLogicButtonGroupArray: [0],
+    wrapperAttributesButtonGroupArray: [""],
+        
 
     locationRuleArray: [],
 
@@ -453,7 +466,7 @@ export default class AppProviderFields extends Component {
     setWrapperAttributesOembedArray: (wrapperAttributesOembed) => {
       this.setState({wrapperAttributesOembedArray: wrapperAttributesOembed});
     },
-
+    
     
     setChoicesSelectArray: (choicesSelect) => {
       this.setState({choicesSelectArray: choicesSelect});
@@ -561,6 +574,45 @@ export default class AppProviderFields extends Component {
     setWrapperAttributesRadioButtonArray: (wrapperAttributesRadioButton) => {
       this.setState({wrapperAttributesRadioButtonArray: wrapperAttributesRadioButton});
     },
+
+
+    setChoicesButtonGroupArray: (choicesButtonGroup) => {
+      this.setState({choicesButtonGroupArray: choicesButtonGroup});
+    },
+    setAllowNullButtonGroupArray: (allowNullButtonGroup) => {
+      this.setState({allowNullButtonGroupArray: allowNullButtonGroup});
+    },
+    setDefaultValueButtonGroupArray: (defaultValueButtonGroup) => {
+      this.setState({defaultValueButtonGroupArray: defaultValueButtonGroup});
+    },
+    setVerticalButtonGroupArray: (verticalButtonGroup) => {
+      this.setState({verticalButtonGroupArray: verticalButtonGroup});
+    },
+    setHorizontalButtonGroupArray: (horizontalButtonGroup) => {
+      this.setState({horizontalButtonGroupArray: horizontalButtonGroup});
+    },
+    setLayoutButtonGroupArray: (layoutButtonGroup) => {
+      this.setState({layoutButtonGroupArray: layoutButtonGroup});
+    },
+    setValueButtonGroupArray: (valueButtonGroup) => {
+      this.setState({valueButtonGroupArray: valueButtonGroup});
+    },
+    setLabelButtonGroupArray: (labelButtonGroup) => {
+      this.setState({labelButtonGroupArray: labelButtonGroup});
+    },
+    setBothArrayButtonGroupArray: (bothArrayButtonGroup) => {
+      this.setState({bothArrayButtonGroupArray: bothArrayButtonGroup});
+    },
+    setReturnValueButtonGroupArray: (returnValueButtonGroup) => {
+      this.setState({returnValueButtonGroupArray: returnValueButtonGroup});
+    },
+    setConditionalLogicButtonGroupArray: (conditionalLogicButtonGroup) => {
+      this.setState({conditionalLogicButtonGroupArray: conditionalLogicButtonGroup});
+    },
+    setWrapperAttributesButtonGroupArray: (wrapperAttributesButtonGroup) => {
+      this.setState({wrapperAttributesButtonGroupArray: wrapperAttributesButtonGroup});
+    },
+
 
 
     setLocationRuleArray: (locationArray) => {

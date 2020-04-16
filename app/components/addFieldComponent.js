@@ -25,6 +25,7 @@ export default class AddFieldComponent extends Component {
             stylisedUI: "no",
             allowCustom: "no",
             allowNullRadioButton: "no",
+            allowNullButtonGroup: "no",
             allowNullPostObject: "no",
             selectMultipleValues: "no",
             allowArchivesUrls: "no",
@@ -763,14 +764,62 @@ export default class AddFieldComponent extends Component {
             this.context.setAllowNullRadioButtonArray(this.context.allowNullRadioButtonArray);
             this.context.defaultValueRadioButtonArray[index+1] = "";
             this.context.setDefaultValueRadioButtonArray(this.context.defaultValueRadioButtonArray);
+            this.context.verticalRadioButtonArray[index+1] = 0;
+            this.context.setVerticalRadioButtonArray(this.context.verticalRadioButtonArray);
+            this.context.horizontalRadioButtonArray[index+1] = 0;
+            this.context.setHorizontalRadioButtonArray(this.context.horizontalRadioButtonArray);
             this.context.layoutRadioButtonArray[index+1] = "";
             this.context.setLayoutRadioButtonArray(this.context.layoutRadioButtonArray);
+            this.context.valueRadioButtonArray[index+1] = 0;
+            this.context.setValueRadioButtonArray(this.context.valueRadioButtonArray);
+            this.context.labelButtonGroupArray[index+1] = 0;
+            this.context.setLabelRadioButtonArray(this.context.labelRadioButtonArray);
+            this.context.bothArrayRadioButtonArray[index+1] = 0;
+            this.context.setBothArrayRadioButtonArray(this.context.bothArrayRadioButtonArray);
             this.context.returnValueRadioButtonArray[index+1] = "";
             this.context.setReturnValueRadioButtonArray(this.context.returnValueRadioButtonArray);
             this.context.conditionalLogicRadioButtonArray[index+1] = 0;
             this.context.setConditionalLogicRadioButtonArray(this.context.conditionalLogicRadioButtonArray);
             this.context.wrapperAttributesRadioButtonArray[index+1] = "";
             this.context.setWrapperAttributesRadioButtonArray(this.context.wrapperAttributesRadioButtonArray);
+            this.context.addedFieldsComponentArray.push(index+1); 
+            this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray); 
+        }
+        if(this.context.fieldTypeArray[index].label === "Button Group") {
+            this.context.fieldLabelArray[index+1] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index+1] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index+1]= {label: "Button Group", value: "Button Group"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index+1] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index+1] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.choicesButtonGroupArray[index+1] = "";
+            this.context.setChoicesButtonGroupArray(this.context.choicesButtonGroupArray);
+            this.context.allowNullButtonGroupArray[index+1] = 0;
+            this.context.setAllowNullButtonGroupArray(this.context.allowNullButtonGroupArray);
+            this.context.defaultValueButtonGroupArray[index+1] = "";
+            this.context.setDefaultValueButtonGroupArray(this.context.defaultValueButtonGroupArray);
+            this.context.verticalButtonGroupArray[index+1] = 0;
+            this.context.setVerticalButtonGroupArray(this.context.verticalButtonGroupArray);
+            this.context.horizontalButtonGroupArray[index+1] = 0;
+            this.context.setHorizontalButtonGroupArray(this.context.horizontalButtonGroupArray);
+            this.context.layoutButtonGroupArray[index+1] = "";
+            this.context.setLayoutButtonGroupArray(this.context.layoutButtonGroupArray);
+            this.context.valueButtonGroupArray[index+1] = 0;
+            this.context.setValueButtonGroupArray(this.context.valueButtonGroupArray);
+            this.context.labelButtonGroupArray[index+1] = 0;
+            this.context.setLabelButtonGroupArray(this.context.labelButtonGroupArray);
+            this.context.bothArrayButtonGroupArray[index+1] = 0;
+            this.context.setBothArrayButtonGroupArray(this.context.bothArrayButtonGroupArray);
+            this.context.returnValueButtonGroupArray[index+1] = "";
+            this.context.setReturnValueButtonGroupArray(this.context.returnValueButtonGroupArray);
+            this.context.conditionalLogicButtonGroupArray[index+1] = 0;
+            this.context.setConditionalLogicButtonGroupArray(this.context.conditionalLogicButtonGroupArray);
+            this.context.wrapperAttributesButtonGroupArray[index+1] = "";
+            this.context.setWrapperAttributesButtonGroupArray(this.context.wrapperAttributesButtonGroupArray);
             this.context.addedFieldsComponentArray.push(index+1); 
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray); 
         }
@@ -1157,14 +1206,60 @@ export default class AddFieldComponent extends Component {
             this.context.setAllowNullRadioButtonArray(this.context.allowNullRadioButtonArray);
             this.context.defaultValueRadioButtonArray[index] = "";
             this.context.setDefaultValueRadioButtonArray(this.context.defaultValueRadioButtonArray);
+            this.context.verticalRadioButtonArray[index] = 0;
+            this.context.setVerticalRadioButtonArray(this.context.verticalRadioButtonArray);
+            this.context.horizontalRadioButtonArray[index] = 0;
+            this.context.setHorizontalRadioButtonArray(this.context.horizontalRadioButtonArray);
             this.context.layoutRadioButtonArray[index] = "";
             this.context.setLayoutRadioButtonArray(this.context.layoutRadioButtonArray);
+            this.context.valueRadioButtonArray[index] = 0;
+            this.context.setValueRadioButtonArray(this.context.valueRadioButtonArray);
+            this.context.labelButtonGroupArray[index] = 0;
+            this.context.setLabelRadioButtonArray(this.context.labelRadioButtonArray);
+            this.context.bothArrayRadioButtonArray[index] = 0;
+            this.context.setBothArrayRadioButtonArray(this.context.bothArrayRadioButtonArray); 
             this.context.returnValueRadioButtonArray[index] = "";
             this.context.setReturnValueRadioButtonArray(this.context.returnValueRadioButtonArray);
             this.context.conditionalLogicRadioButtonArray[index] = 0;
             this.context.setConditionalLogicRadioButtonArray(this.context.conditionalLogicRadioButtonArray);
             this.context.wrapperAttributesRadioButtonArray[index] = "";
             this.context.setWrapperAttributesRadioButtonArray(this.context.wrapperAttributesRadioButtonArray);
+        }
+        if(this.context.fieldTypeArray[index].label === "Button Group") {
+            this.context.fieldLabelArray[index] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index]= {label: "Button Group", value: "Button Group"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.choicesButtonGroupArray[index] = "";
+            this.context.setChoicesButtonGroupArray(this.context.choicesButtonGroupArray);
+            this.context.allowNullButtonGroupArray[index] = 0;
+            this.context.setAllowNullButtonGroupArray(this.context.allowNullButtonGroupArray);
+            this.context.defaultValueButtonGroupArray[index] = "";
+            this.context.setDefaultValueButtonGroupArray(this.context.defaultValueButtonGroupArray);
+            this.context.verticalButtonGroupArray[index] = 0;
+            this.context.setVerticalButtonGroupArray(this.context.verticalButtonGroupArray);
+            this.context.horizontalButtonGroupArray[index] = 0;
+            this.context.setHorizontalButtonGroupArray(this.context.horizontalButtonGroupArray);
+            this.context.layoutButtonGroupArray[index] = "";
+            this.context.setLayoutButtonGroupArray(this.context.layoutButtonGroupArray);
+            this.context.valueButtonGroupArray[index] = 0;
+            this.context.setValueButtonGroupArray(this.context.valueButtonGroupArray);
+            this.context.labelButtonGroupArray[index] = 0;
+            this.context.setLabelButtonGroupArray(this.context.labelButtonGroupArray);
+            this.context.bothArrayButtonGroupArray[index] = 0;
+            this.context.setBothArrayButtonGroupArray(this.context.bothArrayButtonGroupArray);            
+            this.context.returnValueButtonGroupArray[index] = "";
+            this.context.setReturnValueButtonGroupArray(this.context.returnValueButtonGroupArray);
+            this.context.conditionalLogicButtonGroupArray[index] = 0;
+            this.context.setConditionalLogicButtonGroupArray(this.context.conditionalLogicButtonGroupArray);
+            this.context.wrapperAttributesButtonGroupArray[index] = "";
+            this.context.setWrapperAttributesButtonGroupArray(this.context.wrapperAttributesButtonGroupArray);
         }
     }
 
@@ -2292,15 +2387,15 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Choices</b></label><p><i>Enter each choice on a new line.</i></p><p><i>For more control, you may specify both a value and label like this:</i></p> <p><i>red: Red</i></p></td>
                                 <td className="border" colspan="9">
-                                <textarea class="form-control rounded-0" id="radiobuttonTextarea" rows="3"></textarea>
+                                <textarea class="form-control rounded-0" id="buttongroupTextarea" rows="3" onChange={(event)=>{this.context.choicesButtonGroupArray[index] = event.target.value; this.context.setChoicesButtonGroupArray(this.context.choicesButtonGroupArray); }}></textarea>
                                 </td>
                             </tr> 
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Allow Null?</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({allowNullRadioButton: "yes"})} else {this.setState({allowNullRadioButton: "no"})}}}/>
-                                        <span className="slider" style={{textAlign: (this.state.allowNullRadioButton == "yes") ? "left" : "right"}}>{this.state.allowNullRadioButton}</span>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({allowNullButtonGroup: "yes"}); this.context.allowNullButtonGroupArray[index] = 1; this.context.setAllowNullButtonGroupArray(this.context.allowNullButtonGroupArray); } else {this.setState({allowNullButtonGroup: "no"}); this.context.allowNullButtonGroupArray[index] = 0; this.context.setAllowNullButtonGroupArray(this.context.allowNullButtonGroupArray); } }}/>
+                                        <span className="slider" style={{textAlign: (this.state.allowNullButtonGroup == "yes") ? "left" : "right"}}>{this.state.allowNullButtonGroup}</span>
                                         
                                     </label>
                                 </td>
@@ -2308,34 +2403,34 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Default Value</b></label><p><i>Appears when creating a new post</i></p></td>
                                 <td className="border" colspan="9">
-                                    <input className="form-control" type="text" id="defaultvalue"></input>
+                                    <input className="form-control" type="text" id="defaultvalue" onChange={(event) => {this.context.defaultValueButtonGroupArray[index] = event.target.value; this.context.setDefaultValueButtonGroupArray(this.context.defaultValueButtonGroupArray)}}></input>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Layout</b></label></td>
                                 <td className="border" colspan="9">
-                                    <input type="radio" id="female" name="gender" value="horizontal" />
-                                    <label for="female">Horizontal</label>
-                                    <input type="radio" id="male" name="gender" value="verical" />
-                                    <label for="male">Vertical</label>
+                                    <input type="radio" id="horizontalbuttongroup" name="layoutbuttongroup" value="horizontalbuttongroup" value={this.context.verticalButtonGroupArray[index]} onClick={(event)=>{if(event.target.checked){ this.context.verticalButtonGroupArray[index] = 1; this.context.horizontalButtonGroupArray[index] = 0; this.context.setVerticalButtonGroupArray(this.context.verticalButtonGroupArray); this.context.setHorizontalButtonGroupArray(this.context.horizontalButtonGroupArray); this.context.layoutButtonGroupArray[index] = [ {"vertical": this.context.verticalButtonGroupArray[index]}, {"horizontal": this.context.horizontalButtonGroupArray[index]} ]; this.context.setLayoutButtonGroupArray(this.context.layoutButtonGroupArray); } }} />
+                                    <label for="horizontalbuttongroup">Horizontal</label>
+                                    <input type="radio" id="verticalbuttongroup" name="layoutbuttongroup" value="verticalbuttongroup" value={this.context.horizontalButtonGroupArray[index]} onClick={(event)=>{if(event.target.checked){ this.context.horizontalButtonGroupArray[index] = 1; this.context.verticalButtonGroupArray[index] = 0; this.context.setHorizontalButtonGroupArray(this.context.horizontalButtonGroupArray);  this.context.setVerticalButtonGroupArray(this.context.verticalButtonGroupArray); this.context.layoutButtonGroupArray[index] = [ {"vertical": this.context.verticalButtonGroupArray[index]}, {"horizontal": this.context.horizontalButtonGroupArray[index]} ]; this.context.setLayoutButtonGroupArray(this.context.layoutButtonGroupArray); } }} />
+                                    <label for="verticalbuttongroup">Vertical</label>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Return Value</b></label><p><i>Specify the returned value on front end</i></p></td>
                                 <td className="border" colspan="9">
-                                    <input type="radio" id="male" name="gender" value="male" />
-                                    <label for="male">Value</label>
-                                    <input type="radio" id="female" name="gender" value="female" />
-                                    <label for="female">Label</label>
-                                    <input type="radio" id="other" name="gender" value="other"/>
-                                    <label for="other">Both (Array)</label>
+                                    <input type="radio" id="valuebuttongroup" name="returnvaluebuttongroup" value="valuebuttongroup" value={this.context.valueButtonGroupArray[index]} onClick={(event) => { if(event.target.checked) { this.context.valueButtonGroupArray[index] = 1; this.context.labelButtonGroupArray[index] = 0; this.context.bothArrayButtonGroupArray[index] = 0; this.context.setValueButtonGroupArray(this.context.valueButtonGroupArray); this.context.setLabelButtonGroupArray(this.context.labelButtonGroupArray); this.context.setBothArrayButtonGroupArray(this.context.bothArrayButtonGroupArray); this.context.returnValueButtonGroupArray[index] = [{"value" : this.context.valueButtonGroupArray[index]}, {"label": this.context.labelButtonGroupArray[index]}, {"bothArray": this.context.bothArrayButtonGroupArray[index]} ]; this.context.setReturnValueButtonGroupArray(this.context.returnValueButtonGroupArray); } }} />
+                                    <label for="valuebuttongroup">Value</label>
+                                    <input type="radio" id="idbuttongroup" name="returnvaluebuttongroup" value="idbuttongroup" value={this.context.labelButtonGroupArray[index]} onClick={(event) => { if(event.target.checked) { this.context.labelButtonGroupArray[index] = 1; this.context.bothArrayButtonGroupArray[index] = 0; this.context.valueButtonGroupArray[index] = 0; this.context.setLabelButtonGroupArray(this.context.labelButtonGroupArray); this.context.setBothArrayButtonGroupArray(this.context.bothArrayButtonGroupArray); this.context.setValueButtonGroupArray(this.context.valueButtonGroupArray); this.context.returnValueButtonGroupArray[index] = [{"value" : this.context.valueButtonGroupArray[index]}, {"label": this.context.labelButtonGroupArray[index]}, {"bothArray": this.context.bothArrayButtonGroupArray[index]} ]; this.context.setReturnValueButtonGroupArray(this.context.returnValueButtonGroupArray); } }}/>
+                                    <label for="idbuttongroup">Label</label>
+                                    <input type="radio" id="botharraybuttongroup" name="returnvaluebuttongroup" value="botharraybuttongroup"  value={this.context.bothArrayButtonGroupArray[index]} onClick={(event) => { if(event.target.checked) { this.context.bothArrayButtonGroupArray[index] = 1; this.context.valueButtonGroupArray[index] = 0; this.context.labelButtonGroupArray[index] = 0; this.context.setBothArrayButtonGroupArray(this.context.bothArrayButtonGroupArray); this.context.setValueButtonGroupArray(this.context.valueButtonGroupArray); this.context.setLabelButtonGroupArray(this.context.labelButtonGroupArray); this.context.returnValueButtonGroupArray[index] = [{"value" : this.context.valueButtonGroupArray[index]}, {"label": this.context.labelButtonGroupArray[index]}, {"bothArray": this.context.bothArrayButtonGroupArray[index]} ]; this.context.setReturnValueButtonGroupArray(this.context.returnValueButtonGroupArray); } }} />
+                                    <label for="botharraybuttongroup">Both (Array)</label>
                                 </td>
                             </tr> 
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicButtonGroupArray[index] = 1; this.context.setConditionalLogicButtonGroupArray(this.context.conditionalLogicButtonGroupArray); } else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicButtonGroupArray[index] = 0; this.context.setConditionalLogicButtonGroupArray(this.context.conditionalLogicButtonGroupArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         
                                     </label>
@@ -2345,27 +2440,27 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">width</label>
-                                    <input className="form-control" type="number"></input>
+                                    <input className="form-control" type="number" onBlur={(event)=>{if(this.context.wrapperAttributesButtonGroupArray[index] == "") { console.log("width"); this.context.wrapperAttributesButtonGroupArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var width = {"width" : event.target.value}; this.context.wrapperAttributesButtonGroupArray[index][0] = width; this.context.setWrapperAttributesButtonGroupArray(this.context.wrapperAttributesButtonGroupArray); }} ></input>
                                     <label className="border mb-0">%</label>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">class</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesButtonGroupArray[index] == "") { console.log("class"); this.context.wrapperAttributesButtonGroupArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var classWrapper = {"class" : event.target.value}; this.context.wrapperAttributesButtonGroupArray[index][1] = classWrapper; this.context.setWrapperAttributesButtonGroupArray(this.context.wrapperAttributesButtonGroupArray); }} ></input>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">id</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesButtonGroupArray[index] == "") { console.log("id"); this.context.wrapperAttributesButtonGroupArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var id = {"id" : event.target.value}; this.context.wrapperAttributesButtonGroupArray[index][2] = id; this.context.setWrapperAttributesButtonGroupArray(this.context.wrapperAttributesButtonGroupArray); }}></input>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
                                 <td className="border" colspan="9">
-                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true}); this.state.closedFieldComponents.push(index); this.setState({closedFieldComponents: this.state.closedFieldComponents}); }}>Close Field</button>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr>       
                         </>

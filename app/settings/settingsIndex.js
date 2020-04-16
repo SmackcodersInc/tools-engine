@@ -418,6 +418,26 @@ export default class SettingsIndex extends Component {
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;
             }
+            if(this.context.fieldTypeArray[i].label === "Button Group") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"choices": this.context.choicesButtonGroupArray[i]},
+                    {"allow_null": this.context.allowNullButtonGroupArray[i]},
+                    {"default_value": this.context.defaultValueButtonGroupArray[i]},
+                    {"layout": this.context.layoutButtonGroupArray[i]},
+                    {"return_value": this.context.returnValueButtonGroupArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicButtonGroupArray[i]},
+                    {"wrapper_attributes": this.context.wrapperAttributesButtonGroupArray[i]},             
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+            }
         }
         
        // console.log("Field Label", this.context.fieldLabelArray);
