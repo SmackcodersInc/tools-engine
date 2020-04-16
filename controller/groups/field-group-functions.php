@@ -38,13 +38,14 @@ class FieldGroup
 	}
 
 	public static function doHooks(){
-		add_action('save_post', array(self::$instance, 'save_post'), 10, 2);
+	//	add_action('save_post', array(self::$instance, 'save_post'), 10, 2);
+	//add_action('wp_ajax_saveFields',array(self::$instance, 'save_post'), 10, 2);
 	}
 
-	public static function save_post($post_id,$post){
+/*	public static function save_post($post_id,$post){
 //		echo '<pre>';print_r($_POST);
 		//die('d');
-		return true;
+		//return true;
 		if( defined('DOING_AUTOSAVE') && DOING_AUTOSAVE ) {
 			return $post_id; 
 		}
@@ -80,7 +81,7 @@ class FieldGroup
 			}
 		}
 
-		if( $_POST['ultimate_smack_delete_fields'] ) {
+		/*if( $_POST['ultimate_smack_delete_fields'] ) {
 
 			$ids = explode('|', $_POST['ultimate_smack_delete_fields']);
 			$ids = array_map( 'intval', $ids );
@@ -94,24 +95,27 @@ class FieldGroup
 
 		}
 		
-		$_POST['ultimate_field_group']['ID'] = $post_id;
-		$_POST['ultimate_field_group']['title'] = $_POST['post_title'];        
-		self::$instance->updateFieldGroup( $_POST['ultimate_field_group'] );
+		$_POST['field_group_name']['ID'] = $post_id;
+	//	$_POST['field_group_name'] = $_POST['post_title'];        
+		self::$instance->updateFieldGroup( $_POST['field_group_name'] );
 		return $post_id;
-	}
+	}*/
 
 	public static function updateFieldGroup( $field_group ) {
-      //  die('123');
+      // die('123');
 		$field_group = self::$instance->validateFieldGroup( $field_group );
 		$field_group = wp_unslash( $field_group );		
 		$field_group = self::$instance->parseType( $field_group );
 
-		/*if( $field_group['location'] ) { 
+		if( !$field_group['location'] ) { 
+			$fieldgrp1=$_POST['ultimate_field_group'];
+		$field_group['location']=str_replace( "\\", "", $fieldgrp1 );
+		$field_group['location'] = json_decode( $field_group['location'], true );
 
-			$field_group['location'] = array_filter( $field_group['location'] );
-			$field_group['location'] = array_values( $field_group['location'] );
+			//$field_group['location'] = array_filter( $field_group['location'] );
+			//$field_group['location'] = array_values( $field_group['location'] );
 
-		}*/
+		}
 
 		$_field_group = $field_group;
 		self::$instance->extractVars( $_field_group, array( 'ID', 'key', 'title', 'menu_order', 'fields', 'active', '_valid' ) );
@@ -130,29 +134,29 @@ class FieldGroup
 		);
 
 		$save = wp_slash( $save );
+		//error_log(print_r(['save' => $save],true),3,'/var/log/err1.log');
        //  print_r($save); 
-		if( $field_group['ID'] ) { 
+		if( $field_group['ID'] ) { //die("1");
 			wp_update_post( $save );
 			
-		} else	{
+		} else	{ 
 			$field_group['ID'] = wp_insert_post( $save );
 		}
-		//do_action( 'update_field_group', $field_group );
-	//	print_r($field_group);
-		
+	
+	    echo wp_json_encode($field_group);
 		return $field_group;
 	}
 
-	public static function validateFieldGroup( $field_group = array() ) {
+	public static function validateFieldGroup( $field_group = array() ) { //die('01');
 		
-		if( is_array($field_group) && !empty($field_group['_valid']) ) {
+		if( is_array($field_group) && !empty($field_group['_valid']) ) { 
 			return $field_group;
 		}
 
 		$field_group = wp_parse_args($field_group, array(
-			'ID'					=> 0,
+			'ID'					=> $post_id,
 			'key'					=> '',
-			'title'					=> '',
+			'title'					=> $_POST['field_group_name'],
 			'fields'				=> array(),
 			'location'				=> array(),
 			'menu_order'			=> 0,
@@ -166,10 +170,12 @@ class FieldGroup
 		));
 
 		$field_group['ID'] = (int) $field_group['ID'];
+		//error_log(print_r(['id' => $field_group['ID']],true),3,'/var/log/err.log');
 		$field_group['menu_order'] = (int) $field_group['menu_order'];
+		//error_log(print_r(['menu' => $field_group['menu_order']],true),3,'/var/log/err.log');
 		$field_group['_valid'] = 1;
 	//	print_r($field_group);
-			
+	//error_log(print_r(['group' => $field_group],true),3,'/var/log/err1.log');	
 		return $field_group;
 	}
 
@@ -182,21 +188,24 @@ class FieldGroup
 			$r[ $key ] = self::$instance->extractVar( $array, $key );
 
 		}
-       // print_r($r);
+	   // print_r($r);
+	  // error_log(print_r(['r' => $r],true),3,'/var/log/err1.log');
 		return $r;
 	}
 
 	public static function extractVar( &$array, $key, $default = null ) {
 
-		if( is_array($array) && array_key_exists($key, $array) ) {
+		if( is_array($array) && array_key_exists($key, $array) ) { 
 
 			$v = $array[ $key ];
 			unset( $array[ $key ] );	
-
+			//error_log(print_r(['rwp' => $v],true),3,'/var/log/err1.log');
 			return $v;
 
 		}
-
+		
+		 //echo $default;
+		// die('09') ;
 		return $default;
 	}
 	public static function parseType( $v ) {

@@ -52,7 +52,7 @@ class UltimateFields
 			$field['conditional_logic'] = array_map( 'array_values', $field['conditional_logic'] );
 
 		}
-         $field['parent']=5;
+         $field['parent']=$field_group['ID'];
 		if( $field['parent'] && !is_numeric($field['parent']) ) {
 			$parent = self::$instance->getFieldPost( $field['parent'] );
 			$field['parent'] = $parent ? $parent->ID : 0;
@@ -81,13 +81,13 @@ class UltimateFields
 		remove_filter( 'content_save_pre', 'wp_targeted_link_rel' );
 
 		$save = wp_slash( $save );
-        $field['ID']=60;
+       // $field['ID']=60;
 		if( $field['ID'] ) {
 			wp_update_post( $save );
 		} else	{
 			$field['ID'] = wp_insert_post( $save );
 		}        
-
+         echo wp_json_encode($field);
 		return $field;
 	}
 
@@ -131,24 +131,24 @@ class UltimateFields
 
 	public static function getFieldPost( $id = 0 ) {
 		//die('12');
-		if( is_numeric($id) ) {
+		if( is_numeric($id) ) { //die('1');
 			return get_post( $id );
 
 		}
-		elseif( is_string($id) ) {
+		elseif( is_string($id) ) { //die('2');
 		
 			// Determine id type.
 			$type = self::$instance->isFieldKey($id) ? 'key' : 'name';
 			
 			// Try cache.
 			$cache_key = self::$instance->acf_cache_key( "getFieldPost:$type:$id" );
-			$post_id = wp_cache_get( $cache_key, 'acf' );
-			if( $post_id === false ) {
+			$post_id = wp_cache_get( $cache_key, 'smack-field' );
+			if( $post_id === false ) { 
 				
 				// Query posts.
 				$posts = get_posts(array(
 					'posts_per_page'			=> 1,
-					'post_type'					=> 'acf-field',
+					'post_type'					=> 'smack-field',
 					'orderby' 					=> 'menu_order title',
 					'order'						=> 'ASC',
 					'suppress_filters'			=> false,
@@ -157,7 +157,7 @@ class UltimateFields
 					'update_post_term_cache'	=> false,
 					"acf_field_$type"			=> $id
 				));
-				
+				//error_log(print_r(['posts' => $posts],true),3,'/var/log/err1.log');
 				// Update $post_id with a non false value.
 				$post_id = $posts ? $posts[0]->ID : 0;
 				
@@ -170,24 +170,24 @@ class UltimateFields
 				return get_post( $post_id );
 			}
 		}
-		
+		//error_log(print_r(['post' => $post_id],true),3,'/var/log/err1.log');
 		// Return false by default.
 		return false;
 
 	}
-    public static function acf_cache_key($key = ''){
-		return apply_filters( "acf/get_cache_key", $key, $key );
+    public static function acf_cache_key($key = ''){ //die('90');
+		return apply_filters( "get_cache_key", $key, $key );
 	}
 	public static function isFieldKey( $id = '' ) {
-
-		if( is_string($id) && substr($id, 0, 6) === 'field_' ) {
+        //die('4');
+		if( is_string($id) && substr($id, 0, 6) === 'field_' ) { //die('3');
 			return true;
 		}
 
 	}
-	public static function getField( $id = 0 ) {
+	public static function getField( $id = 0 ) { 
 		
-		 if( is_object($id) ) {
+		 if( is_object($id) ) { 
 			 $id = $id->ID;
 		 }
 		/* $store = self::$formTaxInst->getStore( 'fields' );
@@ -327,7 +327,7 @@ class UltimateFields
 		// Get raw field from database.
 		$post =self::$instance-> getFieldPost( $id );
 		//print_r($post);//die('124');
-		if( !$post ) {
+		if( !$post ) { //die('90');
 			return false;
 		}
 		
@@ -347,6 +347,7 @@ class UltimateFields
 		$field['menu_order'] = $post->menu_order;
 		$field['parent'] = $post->post_parent;
 	   // print_r($field);
+	   //error_log(print_r(['field' => $field],true),3,'/var/log/err1.log');
 		// Return field.
 		return $field;
 	}
@@ -391,7 +392,7 @@ class UltimateFields
 		// Return fields
 		return $fields;	
 	}
-	function getRawFields( $id = 0 ) {
+	public static function getRawFields( $id = 0 ) {
 	//	die('12');
 	
 			
