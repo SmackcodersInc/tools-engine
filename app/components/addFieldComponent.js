@@ -823,6 +823,30 @@ export default class AddFieldComponent extends Component {
             this.context.addedFieldsComponentArray.push(index+1); 
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray); 
         }
+        if(this.context.fieldTypeArray[index].label === "True/False") {
+            this.context.fieldLabelArray[index+1] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index+1] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index+1]= {label: "True/False", value: "True/False"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index+1] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index+1] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.messageTrueFalseArray[index+1] = "";
+            this.context.setMessageTrueFalseArray(this.context.messageTrueFalseArray);
+            this.context.defaultTrueFalseArray[index+1] = 0;
+            this.context.setDefaultTrueFalseArray(this.context.defaultTrueFalseArray);
+            this.context.stylisedUiTrueFalseArray[index+1] = 0;
+            this.context.setStylisedUiTrueFalseArray(this.context.stylisedUiTrueFalseArray);
+            this.context.conditionalLogicTrueFalseArray[index+1] = 0;
+            this.context.setConditionalLogicTrueFalseArray(this.context.conditionalLogicTrueFalseArray);
+            this.context.wrapperAttributesTrueFalseArray[index+1] = "";
+            this.context.setWrapperAttributesTrueFalseArray(this.context.wrapperAttributesTrueFalseArray);
+            this.context.addedFieldsComponentArray.push(index+1); 
+            this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray); 
+        }
 
     }
 
@@ -1260,6 +1284,28 @@ export default class AddFieldComponent extends Component {
             this.context.setConditionalLogicButtonGroupArray(this.context.conditionalLogicButtonGroupArray);
             this.context.wrapperAttributesButtonGroupArray[index] = "";
             this.context.setWrapperAttributesButtonGroupArray(this.context.wrapperAttributesButtonGroupArray);
+        }
+        if(this.context.fieldTypeArray[index].label === "True/False") {
+            this.context.fieldLabelArray[index] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index]= {label: "True/False", value: "True/False"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.messageTrueFalseArray[index] = "";
+            this.context.setMessageTrueFalseArray(this.context.messageTrueFalseArray);
+            this.context.defaultTrueFalseArray[index] = 0;
+            this.context.setDefaultTrueFalseArray(this.context.defaultTrueFalseArray);
+            this.context.stylisedUiTrueFalseArray[index] = 0;
+            this.context.setStylisedUiTrueFalseArray(this.context.stylisedUiTrueFalseArray);
+            this.context.conditionalLogicTrueFalseArray[index] = 0;
+            this.context.setConditionalLogicTrueFalseArray(this.context.conditionalLogicTrueFalseArray);
+            this.context.wrapperAttributesTrueFalseArray[index] = "";
+            this.context.setWrapperAttributesTrueFalseArray(this.context.wrapperAttributesTrueFalseArray);
         }
     }
 
@@ -2409,9 +2455,9 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Layout</b></label></td>
                                 <td className="border" colspan="9">
-                                    <input type="radio" id="horizontalbuttongroup" name="layoutbuttongroup" value="horizontalbuttongroup" value={this.context.verticalButtonGroupArray[index]} onClick={(event)=>{if(event.target.checked){ this.context.verticalButtonGroupArray[index] = 1; this.context.horizontalButtonGroupArray[index] = 0; this.context.setVerticalButtonGroupArray(this.context.verticalButtonGroupArray); this.context.setHorizontalButtonGroupArray(this.context.horizontalButtonGroupArray); this.context.layoutButtonGroupArray[index] = [ {"vertical": this.context.verticalButtonGroupArray[index]}, {"horizontal": this.context.horizontalButtonGroupArray[index]} ]; this.context.setLayoutButtonGroupArray(this.context.layoutButtonGroupArray); } }} />
+                                    <input type="radio" id="horizontalbuttongroup" name="layoutbuttongroup" value="horizontalbuttongroup" value={(this.context.horizontalButtonGroupArray[index] == 1) ? true : false} onClick={(event)=>{if(event.target.checked){ this.context.horizontalButtonGroupArray[index] = 1; this.context.verticalButtonGroupArray[index] = 0; this.context.setHorizontalButtonGroupArray(this.context.horizontalButtonGroupArray);  this.context.setVerticalButtonGroupArray(this.context.verticalButtonGroupArray); this.context.layoutButtonGroupArray[index] = [ {"vertical": this.context.verticalButtonGroupArray[index]}, {"horizontal": this.context.horizontalButtonGroupArray[index]} ]; this.context.setLayoutButtonGroupArray(this.context.layoutButtonGroupArray); } }}  />
                                     <label for="horizontalbuttongroup">Horizontal</label>
-                                    <input type="radio" id="verticalbuttongroup" name="layoutbuttongroup" value="verticalbuttongroup" value={this.context.horizontalButtonGroupArray[index]} onClick={(event)=>{if(event.target.checked){ this.context.horizontalButtonGroupArray[index] = 1; this.context.verticalButtonGroupArray[index] = 0; this.context.setHorizontalButtonGroupArray(this.context.horizontalButtonGroupArray);  this.context.setVerticalButtonGroupArray(this.context.verticalButtonGroupArray); this.context.layoutButtonGroupArray[index] = [ {"vertical": this.context.verticalButtonGroupArray[index]}, {"horizontal": this.context.horizontalButtonGroupArray[index]} ]; this.context.setLayoutButtonGroupArray(this.context.layoutButtonGroupArray); } }} />
+                                    <input type="radio" id="verticalbuttongroup" name="layoutbuttongroup" value="verticalbuttongroup" value={(this.context.verticalButtonGroupArray[index] == 1) ? true : false} onClick={(event)=>{if(event.target.checked){ this.context.verticalButtonGroupArray[index] = 1; this.context.horizontalButtonGroupArray[index] = 0; this.context.setVerticalButtonGroupArray(this.context.verticalButtonGroupArray); this.context.setHorizontalButtonGroupArray(this.context.horizontalButtonGroupArray); this.context.layoutButtonGroupArray[index] = [ {"vertical": this.context.verticalButtonGroupArray[index]}, {"horizontal": this.context.horizontalButtonGroupArray[index]} ]; this.context.setLayoutButtonGroupArray(this.context.layoutButtonGroupArray); } }} />
                                     <label for="verticalbuttongroup">Vertical</label>
                                 </td>
                             </tr>
@@ -2469,20 +2515,20 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Message</b></label><p><i>Displays text alongside the checkbox</i></p></td>
                                 <td className="border" colspan="9">
-                                    <input className="form-control" type="text" id="textdefaultvalue"></input>
+                                    <input className="form-control" type="text" id="textdefaultvalue" onChange={(event) => {this.context.messageTrueFalseArray[index] = event.target.value; this.context.setMessageTrueFalseArray(this.context.messageTrueFalseArray); }}></input>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Default</b></label></td>
                                 <td className="border" colspan="9">
-                                    <input type="checkbox" id="default" name="default" value="default" />
+                                    <input type="checkbox" id="default" name="default" value="default" onClick={(event)=>{ if(event.target.checked) { this.context.defaultTrueFalseArray[index] = 1; this.context.setDefaultTrueFalseArray(this.context.defaultTrueFalseArray); } else{ this.context.defaultTrueFalseArray[index] = 0; this.context.setDefaultTrueFalseArray(this.context.defaultTrueFalseArray);}} }/>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Stylised UI</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({stylisedUI: "yes"})} else {this.setState({stylisedUI: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({stylisedUI: "yes"}); this.context.stylisedUiTrueFalseArray[index] = 1; this.context.setStylisedUiTrueFalseArray(this.context.stylisedUiTrueFalseArray); } else { this.setState({stylisedUI: "no"}); this.context.stylisedUiTrueFalseArray[index] = 0; this.context.setStylisedUiTrueFalseArray(this.context.stylisedUiTrueFalseArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.stylisedUI == "yes") ? "left" : "right"}}>{this.state.stylisedUI}</span>
                                         
                                     </label>
@@ -2492,7 +2538,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicTrueFalseArray[index] = 1; this.context.setConditionalLogicTrueFalseArray(this.context.conditionalLogicTrueFalseArray); } else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicTrueFalseArray[index] = 0; this.context.setConditionalLogicTrueFalseArray(this.context.conditionalLogicTrueFalseArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         
                                     </label>
@@ -2502,27 +2548,27 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">width</label>
-                                    <input className="form-control" type="number"></input>
+                                    <input className="form-control" type="number" onBlur={(event)=>{if(this.context.wrapperAttributesTrueFalseArray[index] == "") { console.log("width"); this.context.wrapperAttributesTrueFalseArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var width = {"width" : event.target.value}; this.context.wrapperAttributesTrueFalseArray[index][0] = width; this.context.setWrapperAttributesTrueFalseArray(this.context.wrapperAttributesTrueFalseArray); }}></input>
                                     <label className="border mb-0">%</label>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">class</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesTrueFalseArray[index] == "") { console.log("class"); this.context.wrapperAttributesTrueFalseArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var classWrapper = {"class" : event.target.value}; this.context.wrapperAttributesTrueFalseArray[index][1] = classWrapper; this.context.setWrapperAttributesTrueFalseArray(this.context.wrapperAttributesTrueFalseArray); }}></input>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">id</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesTrueFalseArray[index] == "") { console.log("id"); this.context.wrapperAttributesTrueFalseArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var id = {"id" : event.target.value}; this.context.wrapperAttributesTrueFalseArray[index][2] = id; this.context.setWrapperAttributesTrueFalseArray(this.context.wrapperAttributesTrueFalseArray); }}></input>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
                                 <td className="border" colspan="9">
-                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true}); this.state.closedFieldComponents.push(index); this.setState({closedFieldComponents: this.state.closedFieldComponents}); }}>Close Field</button>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr>       
                         </>

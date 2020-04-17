@@ -153,7 +153,13 @@ export default class AppProviderFields extends Component {
     returnValueButtonGroupArray: [""],
     conditionalLogicButtonGroupArray: [0],
     wrapperAttributesButtonGroupArray: [""],
-        
+
+    messageTrueFalseArray: [""],
+    defaultTrueFalseArray: [0],
+    stylisedUiTrueFalseArray: [0],
+    conditionalLogicTrueFalseArray: [0],
+    wrapperAttributesTrueFalseArray: [""],
+            
 
     locationRuleArray: [],
 
@@ -614,10 +620,25 @@ export default class AppProviderFields extends Component {
     },
 
 
+    setMessageTrueFalseArray: (messageTrueFalse) => {
+      this.setState({messageTrueFalseArray: messageTrueFalse});
+    },
+    setDefaultTrueFalseArray: (defaultTrueFalse) => {
+      this.setState({defaultTrueFalseArray: defaultTrueFalse});
+    },
+    setStylisedUiTrueFalseArray: (stylisedUiTrueFalse) => {
+      this.setState({stylisedUiTrueFalseArray: stylisedUiTrueFalse});
+    },
 
     setLocationRuleArray: (locationArray) => {
         this.setState({locationRuleArray: locationArray});
-    },    
+    }, 
+    setConditionalLogicTrueFalseArray: (conditionalLogicTrueFalse) => {
+      this.setState({conditionalLogicTrueFalseArray: conditionalLogicTrueFalse});
+    },
+    setWrapperAttributesTrueFalseArray: (wrapperAttributesTrueFalse) => {
+      this.setState({wrapperAttributesTrueFalseArray: wrapperAttributesTrueFalse});
+    },
     
 
     setActiveField: (active) => {
