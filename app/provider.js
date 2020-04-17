@@ -159,7 +159,13 @@ export default class AppProviderFields extends Component {
     stylisedUiTrueFalseArray: [0],
     conditionalLogicTrueFalseArray: [0],
     wrapperAttributesTrueFalseArray: [""],
-            
+
+    linkArrayLinkArray: [0],
+    linkUrlLinkArray: [0],
+    returnValueLinkArray: [""],
+    conditionalLogicLinkArray: [0],
+    wrapperAttributesLinkArray: [""],
+                
 
     locationRuleArray: [],
 
@@ -628,19 +634,37 @@ export default class AppProviderFields extends Component {
     },
     setStylisedUiTrueFalseArray: (stylisedUiTrueFalse) => {
       this.setState({stylisedUiTrueFalseArray: stylisedUiTrueFalse});
-    },
-
-    setLocationRuleArray: (locationArray) => {
-        this.setState({locationRuleArray: locationArray});
-    }, 
+    },    
     setConditionalLogicTrueFalseArray: (conditionalLogicTrueFalse) => {
       this.setState({conditionalLogicTrueFalseArray: conditionalLogicTrueFalse});
     },
     setWrapperAttributesTrueFalseArray: (wrapperAttributesTrueFalse) => {
       this.setState({wrapperAttributesTrueFalseArray: wrapperAttributesTrueFalse});
     },
-    
 
+
+    setLinkArrayLinkArray: (linkArrayLink) => {
+      this.setState({linkArrayLinkArray: linkArrayLink});
+    },
+    setLinkUrlLinkArray: (linkUrlLink) => {
+      this.setState({linkUrlLinkArray: linkUrlLink});
+    },
+    setReturnValueLinkArray: (returnValueLink) => {
+      this.setState({returnValueLinkArray: returnValueLink});
+    },
+    setConditionalLogicLinkArray: (conditionalLogicLink) => {
+      this.setState({conditionalLogicLinkArray: conditionalLogicLink});
+    },
+    setWrapperAttributesLinkArray: (wrapperAttributesLink) => {
+      this.setState({wrapperAttributesLinkArray: wrapperAttributesLink});
+    },
+
+
+    setLocationRuleArray: (locationArray) => {
+      this.setState({locationRuleArray: locationArray});
+    },
+    
+    
     setActiveField: (active) => {
       this.setState({activeField: active});
     },
