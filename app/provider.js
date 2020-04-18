@@ -175,6 +175,14 @@ export default class AppProviderFields extends Component {
     returnFormatPostObjectArray: [""],
     conditionalLogicPostObjectArray: [0],
     wrapperAttributesPostObjectArray: [""],
+
+    filterByPostTypePageLinkArray: [""],
+    filterByTaxonomyPageLinkArray: [""],
+    allowNullPageLinkArray: [0],
+    allowArchivesUrlsPageLinkArray: [0],
+    selectMultipleValuesPageLinkArray: [0],
+    conditionalLogicPageLinkArray: [0],
+    wrapperAttributesPageLinkArray: [""],
                 
 
     locationRuleArray: [],
@@ -668,6 +676,9 @@ export default class AppProviderFields extends Component {
     setWrapperAttributesLinkArray: (wrapperAttributesLink) => {
       this.setState({wrapperAttributesLinkArray: wrapperAttributesLink});
     },
+    setSelectMultipleValuesPageLinkArray: (selectMultipleValuesPageLink) => {
+      this.setState({selectMultipleValuesPageLinkArray: selectMultipleValuesPageLink})
+    },
 
 
     setFilterByPostTypePostObjectArray: (filterByPostTypePostObject) => {
@@ -696,6 +707,26 @@ export default class AppProviderFields extends Component {
     },
     setWrapperAttributesPostObjectArray: (wrapperAttributesPostObject) => {
       this.setState({wrapperAttributesPostObjectArray: wrapperAttributesPostObject});
+    },
+
+
+    setFilterByPostTypePageLinkArray: (filterByPostTypePageLink) => {
+      this.setState({filterByPostTypePageLinkArray: filterByPostTypePageLink});
+    },
+    setFilterByTaxonomyPageLinkArray: (filterByTaxonomyPageLink) => {
+      this.setState({filterByTaxonomyPageLinkArray: filterByTaxonomyPageLink});
+    },
+    setAllowNullPageLinkArray: (allowNullPageLink) => {
+      this.setState({allowNullPageLinkArray: allowNullPageLink});
+    },
+    setAllowArchivesUrlsPageLinkArray: (allowArchivesUrlsPageLink) => {
+      this.setState({allowArchivesUrlsPageLinkArray: allowArchivesUrlsPageLink}); 
+    },
+    setConditionalLogicPageLinkArray: (conditionalLogicPageLink) => {
+      this.setState({conditionalLogicPageLinkArray: conditionalLogicPageLink});
+    },
+    setWrapperAttributesPageLinkArray: (wrapperAttributesPageLink) => {
+      this.setState({wrapperAttributesPageLinkArray: wrapperAttributesPageLink});
     },
 
 

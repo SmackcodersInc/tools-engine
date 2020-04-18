@@ -182,7 +182,8 @@ export default class AddFieldComponent extends Component {
                 ]
             }
         ];
-        this.optionsFilterByPostType = [];
+        this.optionsFilterByPostTypePostObject = [];
+        this.optionsFilterByPostTypePageLink = [];
         // this.optionsFilterByPostType = [
         //     {
         //         options: [
@@ -194,7 +195,8 @@ export default class AddFieldComponent extends Component {
         //         ]
         //     }
         // ];
-        this.optionsFilterByTaxonomy = [];
+        this.optionsFilterByTaxonomyPostObject = [];
+        this.optionsFilterByTaxonomyPageLink = [];
         // this.optionsFilterByTaxonomy = [
         //     {
         //         options: [
@@ -358,7 +360,8 @@ export default class AddFieldComponent extends Component {
                 var postTypeArray = [];
                 options[optionsKey] = response.data;
                 postTypeArray.push(options);
-                this.optionsFilterByPostType = postTypeArray;                
+                this.optionsFilterByPostTypePostObject = postTypeArray;
+                this.optionsFilterByPostTypePageLink = postTypeArray;                
             }
         }        
         catch (e) {
@@ -388,7 +391,8 @@ export default class AddFieldComponent extends Component {
                 var optionsKey = "options";                
                 options[optionsKey] = taxonomyArray;
                 postTaxonomyArray.push(options);
-                this.optionsFilterByTaxonomy = postTaxonomyArray;
+                this.optionsFilterByTaxonomyPostObject = postTaxonomyArray;
+                this.optionsFilterByTaxonomyPageLink = postTaxonomyArray;
             }
         }        
         catch (e) {
@@ -966,6 +970,34 @@ export default class AddFieldComponent extends Component {
             this.context.addedFieldsComponentArray.push(index+1); 
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
         }
+        if(this.context.fieldTypeArray[index].label === "Page Link") {
+            this.context.fieldLabelArray[index+1] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index+1] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index+1]= {label: "Page Link", value: "Page Link"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index+1] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index+1] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.filterByPostTypePageLinkArray[index+1] = "";
+            this.context.setFilterByPostTypePageLinkArray(this.context.filterByPostTypePageLinkArray);
+            this.context.filterByTaxonomyPageLinkArray[index+1] = "";
+            this.context.setFilterByTaxonomyPageLinkArray(this.context.filterByTaxonomyPageLinkArray);
+            this.context.allowNullPageLinkArray[index+1] = 0;
+            this.context.setAllowNullPageLinkArray(this.context.allowNullPageLinkArray);
+            this.context.allowArchivesUrlsPageLinkArray[index+1] = 0;
+            this.context.setAllowArchivesUrlsPageLinkArray(this.context.allowArchivesUrlsPageLinkArray);
+            this.context.selectMultipleValuesPageLinkArray[index+1] = 0;
+            this.context.setSelectMultipleValuesPageLinkArray(this.context.selectMultipleValuesPageLinkArray);
+            this.context.conditionalLogicPageLinkArray[index+1] = 0;
+            this.context.setConditionalLogicPageLinkArray(this.context.conditionalLogicPageLinkArray);
+            this.context.wrapperAttributesPageLinkArray[index+1] = "";
+            this.context.setWrapperAttributesPageLinkArray(this.context.wrapperAttributesPageLinkArray);
+            this.context.addedFieldsComponentArray.push(index+1); 
+            this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
+        }
     }
 
     updateFieldComponentFieldTypeChange(index) {
@@ -1476,6 +1508,32 @@ export default class AddFieldComponent extends Component {
             this.context.setConditionalLogicPostObjectArray(this.context.conditionalLogicPostObjectArray);
             this.context.wrapperAttributesPostObjectArray[index] = "";
             this.context.setWrapperAttributesPostObjectArray(this.context.wrapperAttributesPostObjectArray);
+        }
+        if(this.context.fieldTypeArray[index].label === "Page Link") {
+            this.context.fieldLabelArray[index] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index]= {label: "Page Link", value: "Page Link"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.filterByPostTypePageLinkArray[index] = "";
+            this.context.setFilterByPostTypePageLinkArray(this.context.filterByPostTypePageLinkArray);
+            this.context.filterByTaxonomyPageLinkArray[index] = "";
+            this.context.setFilterByTaxonomyPageLinkArray(this.context.filterByTaxonomyPageLinkArray);
+            this.context.allowNullPageLinkArray[index] = 0;
+            this.context.setAllowNullPageLinkArray(this.context.allowNullPageLinkArray);
+            this.context.allowArchivesUrlsPageLinkArray[index] = 0;
+            this.context.setAllowArchivesUrlsPageLinkArray(this.context.allowArchivesUrlsPageLinkArray);
+            this.context.selectMultipleValuesPageLinkArray[index] = 0;
+            this.context.setSelectMultipleValuesPageLinkArray(this.context.selectMultipleValuesPageLinkArray);
+            this.context.conditionalLogicPageLinkArray[index] = 0;
+            this.context.setConditionalLogicPageLinkArray(this.context.conditionalLogicPageLinkArray);
+            this.context.wrapperAttributesPageLinkArray[index] = "";
+            this.context.setWrapperAttributesPageLinkArray(this.context.wrapperAttributesPageLinkArray);
         }
     }
 
@@ -2855,7 +2913,7 @@ export default class AddFieldComponent extends Component {
                                         placeholder="All post types"
                                         // defaultValue={this.optionsFilterByPostType.options[0]}
                                         isMulti
-                                        options={this.optionsFilterByPostType}
+                                        options={this.optionsFilterByPostTypePostObject}
                                         onChange={(options) => { this.context.filterByPostTypePostObjectArray[index] = options; this.context.setFilterByPostTypePostObjectArray(this.context.filterByPostTypePostObjectArray); }}
                                         // styles={colourStyles}
                                 />
@@ -2869,7 +2927,7 @@ export default class AddFieldComponent extends Component {
                                         placeholder="All taxonomies"
                                         // defaultValue={this.optionsFilterByPostType.options[0]}
                                         isMulti
-                                        options={this.optionsFilterByTaxonomy}
+                                        options={this.optionsFilterByTaxonomyPostObject}
                                         onChange={(options) => {this.context.filterByTaxonomyPostObjectArray[index] = options; this.context.setFilterByTaxonomyPostObjectArray(this.context.filterByTaxonomyPostObjectArray); }}
                                         // styles={colourStyles}
                                 />
@@ -2951,7 +3009,8 @@ export default class AddFieldComponent extends Component {
                                         placeholder="All post types"
                                         // defaultValue={this.optionsFilterByPostType.options[0]}
                                         isMulti
-                                        options={this.optionsFilterByPostType}
+                                        options={this.optionsFilterByPostTypePageLink}
+                                        onChange={(options) => { this.context.filterByPostTypePageLinkArray[index] = options; this.context.setFilterByPostTypePageLinkArray(this.context.filterByPostTypePageLinkArray); }}
                                         // styles={colourStyles}
                                 />
                                 </td>
@@ -2964,7 +3023,8 @@ export default class AddFieldComponent extends Component {
                                         placeholder="All taxonomies"
                                         // defaultValue={this.optionsFilterByPostType.options[0]}
                                         isMulti
-                                        options={this.optionsFilterByTaxonomy}
+                                        options={this.optionsFilterByTaxonomyPageLink}
+                                        onChange={(options) => {this.context.filterByTaxonomyPageLinkArray[index] = options; this.context.setFilterByTaxonomyPageLinkArray(this.context.filterByTaxonomyPageLinkArray); }}
                                         // styles={colourStyles}
                                 />
                                 </td>
@@ -2973,7 +3033,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Allow Null?</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({allowNullPostObject: "yes"})} else {this.setState({allowNullPostObject: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({allowNullPostObject: "yes"}); this.context.allowNullPageLinkArray[index] = 1; this.context.setAllowNullPageLinkArray(this.context.allowNullPageLinkArray); } else {this.setState({allowNullPostObject: "no"}); this.context.allowNullPageLinkArray[index] = 0; this.context.setAllowNullPageLinkArray(this.context.allowNullPageLinkArray);} }}/>
                                         <span className="slider" style={{textAlign: (this.state.allowNullPostObject == "yes") ? "left" : "right"}}>{this.state.allowNullPostObject}</span>
                                         
                                     </label>
@@ -2983,7 +3043,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Allow Archives URLs</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({allowArchivesUrls: "yes"})} else {this.setState({allowArchivesUrls: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({allowArchivesUrls: "yes"}); this.context.allowArchivesUrlsPageLinkArray[index] = 1; this.context.setAllowArchivesUrlsPageLinkArray(this.context.allowArchivesUrlsPageLinkArray); } else {this.setState({allowArchivesUrls: "no"}); this.context.allowArchivesUrlsPageLinkArray[index] = 0; this.context.setAllowArchivesUrlsPageLinkArray(this.context.allowArchivesUrlsPageLinkArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.allowArchivesUrls == "yes") ? "left" : "right"}}>{this.state.allowArchivesUrls}</span>
                                         
                                     </label>
@@ -2993,7 +3053,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Select multiple values?</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({selectMultipleValues: "yes"})} else {this.setState({selectMultipleValues: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({selectMultipleValues: "yes"}); this.context.selectMultipleValuesPageLinkArray[index] = 1; this.context.setSelectMultipleValuesPageLinkArray(this.context.selectMultipleValuesPageLinkArray); } else {this.setState({selectMultipleValues: "no"}); this.context.selectMultipleValuesPageLinkArray[index] = 0; this.context.setSelectMultipleValuesPageLinkArray(this.context.selectMultipleValuesPageLinkArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "yes") ? "left" : "right"}}>{this.state.selectMultipleValues}</span>
                                         
                                     </label>
@@ -3003,7 +3063,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicPageLinkArray[index] = 1; this.context.setConditionalLogicPageLinkArray(this.context.conditionalLogicPageLinkArray); } else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicPageLinkArray[index] = 0; this.context.setConditionalLogicPageLinkArray(this.context.conditionalLogicPageLinkArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         
                                     </label>
@@ -3013,27 +3073,27 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">width</label>
-                                    <input className="form-control" type="number"></input>
+                                    <input className="form-control" type="number" onBlur={(event)=>{if(this.context.wrapperAttributesPageLinkArray[index] == "") { console.log("width"); this.context.wrapperAttributesPageLinkArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var width = {"width" : event.target.value}; this.context.wrapperAttributesPageLinkArray[index][0] = width; this.context.setWrapperAttributesPageLinkArray(this.context.wrapperAttributesPageLinkArray); }} ></input>
                                     <label className="border mb-0">%</label>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">class</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesPageLinkArray[index] == "") { console.log("class"); this.context.wrapperAttributesPageLinkArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var classWrapper = {"class" : event.target.value}; this.context.wrapperAttributesPageLinkArray[index][1] = classWrapper; this.context.setWrapperAttributesPageLinkArray(this.context.wrapperAttributesPageLinkArray); }} ></input>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">id</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesPageLinkArray[index] == "") { console.log("id"); this.context.wrapperAttributesPageLinkArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var id = {"id" : event.target.value}; this.context.wrapperAttributesPageLinkArray[index][2] = id; this.context.setWrapperAttributesPageLinkArray(this.context.wrapperAttributesPageLinkArray); }} ></input>
                                 </td>
                             </tr>
                              <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
                                 <td className="border" colspan="9">
-                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true}); this.state.closedFieldComponents.push(index); this.setState({closedFieldComponents: this.state.closedFieldComponents}); }} >Close Field</button>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index); }} >Add Field</button>
                                 </td>
                             </tr>     
                          </> : (this.context.fieldTypeArray[index].label === "Relationship") ? 
