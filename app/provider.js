@@ -165,6 +165,16 @@ export default class AppProviderFields extends Component {
     returnValueLinkArray: [""],
     conditionalLogicLinkArray: [0],
     wrapperAttributesLinkArray: [""],
+
+    filterByPostTypePostObjectArray: [""],
+    filterByTaxonomyPostObjectArray: [""],
+    allowNullPostObjectArray: [0],
+    selectMultipleValuesPostObjectArray: [0],
+    postObjectPostObjectArray: [0],
+    postIdPostObjectArray: [0],
+    returnFormatPostObjectArray: [""],
+    conditionalLogicPostObjectArray: [0],
+    wrapperAttributesPostObjectArray: [""],
                 
 
     locationRuleArray: [],
@@ -657,6 +667,35 @@ export default class AppProviderFields extends Component {
     },
     setWrapperAttributesLinkArray: (wrapperAttributesLink) => {
       this.setState({wrapperAttributesLinkArray: wrapperAttributesLink});
+    },
+
+
+    setFilterByPostTypePostObjectArray: (filterByPostTypePostObject) => {
+      this.setState({filterByPostTypePostObjectArray: filterByPostTypePostObject});
+    },
+    setFilterByTaxonomyPostObjectArray: (filterByTaxonomyPostObject) => {
+      this.setState({filterByTaxonomyPostObjectArray: filterByTaxonomyPostObject});
+    },
+    setAllowNullPostObjectArray: (allowNullPostObject) => {
+      this.setState({allowNullPostObjectArray: allowNullPostObject});
+    },
+    setSelectMultipleValuesPostObjectArray: (selectMultipleValuesPostObject) => {
+      this.setState({selectMultipleValuesPostObjectArray: selectMultipleValuesPostObject});
+    },
+    setPostObjectPostObjectArray: (postObjectPostObject) => {
+      this.setState({postObjectPostObjectArray: postObjectPostObject});
+    },
+    setPostIdPostObjectArray: (postIdPostObject) => {
+      this.setState({postIdPostObjectArray: postIdPostObject});
+    },
+    setReturnFormatPostObjectArray: (returnFormatPostObject) => {
+      this.setState({returnFormatPostObjectArray: returnFormatPostObject});
+    },
+    setConditionalLogicPostObjectArray: (conditionalLogicPostObject) => {
+      this.setState({conditionalLogicPostObjectArray: conditionalLogicPostObject});
+    },
+    setWrapperAttributesPostObjectArray: (wrapperAttributesPostObject) => {
+      this.setState({wrapperAttributesPostObjectArray: wrapperAttributesPostObject});
     },
 
 

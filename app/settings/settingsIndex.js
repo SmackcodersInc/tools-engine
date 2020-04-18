@@ -472,6 +472,26 @@ export default class SettingsIndex extends Component {
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;
             }
+            if(this.context.fieldTypeArray[i].label === "Post Object") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"filter_by_post_type":this.context.filterByPostTypePostObjectArray[i]},
+                    {"filter_by_taxonomy":this.context.filterByTaxonomyPostObjectArray[i]},
+                    {"allow_null": this.context.allowNullPostObjectArray[i]},
+                    {"select_multiple_values": this.context.selectMultipleValuesPostObjectArray[i]},
+                    {"return_format": this.context.returnFormatPostObjectArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicPostObjectArray[i]},
+                    {"wrapper_attributes": this.context.wrapperAttributesPostObjectArray[i]},             
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+            }
         }
         
        // console.log("Field Label", this.context.fieldLabelArray);
