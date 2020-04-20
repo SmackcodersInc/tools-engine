@@ -38,14 +38,18 @@ class FieldGroup
 	}
 
 	public static function doHooks(){
-	//	add_action('save_post', array(self::$instance, 'save_post'), 10, 2);
+		add_action('save_post', array(self::$instance, 'save_post'), 10, 2);
+		add_action('wp_ajax_saveFields',array(self::$instance, 'postSave'), 10, 2);
+	   
 	//add_action('wp_ajax_saveFields',array(self::$instance, 'save_post'), 10, 2);
 	}
 
-/*	public static function save_post($post_id,$post){
+	public static function save_post($post_id,$post){
 //		echo '<pre>';print_r($_POST);
 		//die('d');
-		//return true;
+		error_log(print_r(['idpost' => $post_id],true),3,'/var/log/err1.log');
+		
+		return true;
 		if( defined('DOING_AUTOSAVE') && DOING_AUTOSAVE ) {
 			return $post_id; 
 		}
@@ -81,7 +85,7 @@ class FieldGroup
 			}
 		}
 
-		/*if( $_POST['ultimate_smack_delete_fields'] ) {
+		if( $_POST['ultimate_smack_delete_fields'] ) {
 
 			$ids = explode('|', $_POST['ultimate_smack_delete_fields']);
 			$ids = array_map( 'intval', $ids );
@@ -99,15 +103,102 @@ class FieldGroup
 	//	$_POST['field_group_name'] = $_POST['post_title'];        
 		self::$instance->updateFieldGroup( $_POST['field_group_name'] );
 		return $post_id;
-	}*/
+	}
 
+	public static function postSave($post_id){
+		global $post;
+		$location=str_replace( "\\", "", $_POST['locations']);
+	    $location=json_decode($location,true);
+		$position=wp_unslash($_POST['position']);
+		$position=json_decode($position,true);
+		$style=wp_unslash($_POST['style']);
+		$style=json_decode($style,true);
+		foreach ($location as $keyloc=>$values){
+			if(is_array($values)){
+				error_log(print_r(['locationval' => $values[0]],true),3,'/var/log/err1.log');	
+			}
+		}
+		$labelins= wp_unslash($_POST['label_placement']);
+		$labelins=json_decode($labelins,true);
+		$inst=wp_unslash($_POST['instruction_placement']);
+		$inst=json_decode($inst,true);
+		$hide=wp_unslash( $_POST['hide_on_screen']);
+		$hide=json_decode($hide,true);
+		
+		 $post_id=get_the_ID();
+		 $post_title=get_the_title();
+		if( !empty($_POST['ultimate_smack_fields']) ) {
+			
+			$fields=$_POST['ultimate_smack_fields'];
+			
+			$field = str_replace( "\\", "", $fields );
+            $field = json_decode( $field, true );
+			
+			 
+			$key=str_replace("\\","",$_POST['key']);
+			$key=json_decode($key,true);
+			for($i=0;$i<count($field);$i++){
+				foreach ($field[$i] as $fieldkey1){
+				
+							  $newArray = array();
+							 foreach($fieldkey1 as $key => $value) {
+								foreach($value as $key2 => $value2) {
+								  $newArray[$key2] = $value2;
+								 }
+						
+						$specific = false;
+					$save = self::$helperInst->formattedVar( $newArray, 'save' );							
+	
+					if( $save == 'meta' ) {
+						$specific = array(
+							'menu_order',
+							'post_parent',
+						);
+					}
+	
+					if( !$newArray['parent'] ) {
+						$newArray['parent'] = $post_id;
+					
+					}
+					
+					
+					}
+					$field1=self::$fieldInst->updateField( $newArray, $specific );	
+				
+				}
+			}
+			
+			
+			
+		}
+        $fieldGroup=array(
+			'ID'					=> 0,
+			'key'					=> '',
+			'title'					=> $_POST['field_group_name'],
+			'fields'				=> $field1,
+			'location'				=> $values[0],
+			'menu_order'			=> 0,
+			'position'				=> $position['value'],
+			'style'					=> $style['value'],
+			'label_placement'		=> $labelins['value'],
+			'instruction_placement'	=> $inst['value'],
+			'hide_on_screen'		=> array(),
+			'active'				=> $_POST['active'],
+			'description'			=> $_POST['description'],
+		);
+		
+		self::$instance->updateFieldGroup( $fieldGroup);
+		return $post_id;
+		
+	}
+	
 	public static function updateFieldGroup( $field_group ) {
       // die('123');
 		$field_group = self::$instance->validateFieldGroup( $field_group );
 		$field_group = wp_unslash( $field_group );		
 		$field_group = self::$instance->parseType( $field_group );
 
-		if( !$field_group['location'] ) { 
+		/*if( !$field_group['location'] ) { 
 			$fieldgrp1=$_POST['ultimate_field_group'];
 		$field_group['location']=str_replace( "\\", "", $fieldgrp1 );
 		$field_group['location'] = json_decode( $field_group['location'], true );
@@ -115,7 +206,7 @@ class FieldGroup
 			//$field_group['location'] = array_filter( $field_group['location'] );
 			//$field_group['location'] = array_values( $field_group['location'] );
 
-		}
+		}*/
 
 		$_field_group = $field_group;
 		self::$instance->extractVars( $_field_group, array( 'ID', 'key', 'title', 'menu_order', 'fields', 'active', '_valid' ) );
@@ -142,7 +233,7 @@ class FieldGroup
 		} else	{ 
 			$field_group['ID'] = wp_insert_post( $save );
 		}
-	
+	    error_log(print_r(['grp12' => $field_group],true),3,'/var/log/err1.log');
 	    echo wp_json_encode($field_group);
 		return $field_group;
 	}
@@ -154,19 +245,19 @@ class FieldGroup
 		}
 
 		$field_group = wp_parse_args($field_group, array(
-			'ID'					=> $post_id,
-			'key'					=> '',
-			'title'					=> $_POST['field_group_name'],
-			'fields'				=> array(),
-			'location'				=> array(),
-			'menu_order'			=> 0,
-			'position'				=> 'normal',
-			'style'					=> 'default',
-			'label_placement'		=> 'top',
-			'instruction_placement'	=> 'label',
-			'hide_on_screen'		=> array(),
-			'active'				=> true,
-			'description'			=> '',
+			'ID'					=> 0,
+		'key'					=> '',
+		'title'					=> '',
+		'fields'				=> array(),
+		'location'				=> array(),
+		'menu_order'			=> 0,
+		'position'				=> 'normal',
+		'style'					=> 'default',
+		'label_placement'		=> 'top',
+		'instruction_placement'	=> 'label',
+		'hide_on_screen'		=> array(),
+		'active'				=> true,
+		'description'			=> '',
 		));
 
 		$field_group['ID'] = (int) $field_group['ID'];
@@ -175,7 +266,7 @@ class FieldGroup
 		//error_log(print_r(['menu' => $field_group['menu_order']],true),3,'/var/log/err.log');
 		$field_group['_valid'] = 1;
 	//	print_r($field_group);
-	//error_log(print_r(['group' => $field_group],true),3,'/var/log/err1.log');	
+	error_log(print_r(['group' => $field_group],true),3,'/var/log/err1.log');	
 		return $field_group;
 	}
 
