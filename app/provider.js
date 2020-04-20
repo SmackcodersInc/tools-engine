@@ -183,7 +183,23 @@ export default class AppProviderFields extends Component {
     selectMultipleValuesPageLinkArray: [0],
     conditionalLogicPageLinkArray: [0],
     wrapperAttributesPageLinkArray: [""],
-                
+
+    filterByPostTypeRelationshipArray: [""],
+    filterByTaxonomyRelationshipArray: [""],
+    searchRelationshipArray: [0],
+    postTypeRelationshipArray: [0],
+    taxonomyRelationshipArray: [0],
+    filtersRelationshipArray: [""],
+    featuredImageRelationshipArray: [0],
+    elementsRelationshipArray: [""],
+    minimumPostsRelationshipArray: [""],
+    maximumPostsRelationshipArray: [""],
+    postObjectRelationshipArray: [0],
+    postIdRelationshipArray: [0],
+    returnFormatRelationshipArray: [""],
+    conditionalLogicRelationshipArray: [0],
+    wrapperAttributesRelationshipArray: [""],    
+                   
 
     locationRuleArray: [],
 
@@ -728,6 +744,53 @@ export default class AppProviderFields extends Component {
     setWrapperAttributesPageLinkArray: (wrapperAttributesPageLink) => {
       this.setState({wrapperAttributesPageLinkArray: wrapperAttributesPageLink});
     },
+
+
+    setFilterByPostTypeRelationshipArray: (filterByPostTypeRelationship) => {
+      this.setState({filterByPostTypeRelationshipArray: filterByPostTypeRelationship});
+    },
+    setFilterByTaxonomyRelationshipArray: (filterByTaxonomyRelationship) => {
+      this.setState({filterByTaxonomyRelationshipArray: filterByTaxonomyRelationship});
+    },
+    setSearchRelationshipArray: (searchRelationship) => {
+      this.setState({searchRelationshipArray: searchRelationship});
+    },
+    setPostTypeRelationshipArray: (postTypeRelationship) => {
+      this.setState({postTypeRelationshipArray: postTypeRelationship})
+    },
+    setTaxonomyRelationshipArray: (taxonomyRelationship) => {
+      this.setState({taxonomyRelationshipArray: taxonomyRelationship});
+    },
+    setFiltersRelationshipArray: (filtersRelationship) => {
+      this.setState({filtersRelationshipArray: filtersRelationship});
+    },
+    setFeaturedImageRelationshipArray: (featuredImageRelationship) => {
+      this.setState({featuredImageRelationshipArray: featuredImageRelationship});
+    },
+    setElementsRelationshipArray: (elementsRelationship) => {
+      this.setState({elementsRelationshipArray: elementsRelationship});
+    },
+    setMinimumPostsRelationshipArray: (minimumPostsRelationship) => {
+      this.setState({minimumPostsRelationshipArray: minimumPostsRelationship});
+    },
+    setMaximumPostsRelationshipArray: (maximumPostsRelationship) => {
+      this.setState({maximumPostsRelationshipArray: maximumPostsRelationship});
+    },
+    setPostObjectRelationshipArray: (postObjectRelationship) => {
+      this.setState({postObjectRelationshipArray: postObjectRelationship});
+    },
+    setPostIdRelationshipArray: (postIdRelationship) => {
+      this.setState({postIdRelationshipArray: postIdRelationship});
+    },
+    setReturnFormatRelationshipArray: (returnFormatRelationship) => {
+      this.setState({returnFormatRelationshipArray: returnFormatRelationship});
+    },
+    setConditionalLogicRelationshipArray: (conditionalLogicRelationship) => {
+      this.setState({conditionalLogicRelationshipArray: conditionalLogicRelationship});
+    },
+    setWrapperAttributesRelationshipArray: (wrapperAttributesRelationship) => {
+      this.setState({wrapperAttributesRelationshipArray: wrapperAttributesRelationship});
+    },    
 
 
     setLocationRuleArray: (locationArray) => {

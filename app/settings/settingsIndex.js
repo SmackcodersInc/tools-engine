@@ -512,6 +512,28 @@ export default class SettingsIndex extends Component {
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;
             }
+            if(this.context.fieldTypeArray[i].label === "Relationship") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"filter_by_post_type":this.context.filterByPostTypeRelationshipArray[i]},
+                    {"filter_by_taxonomy":this.context.filterByTaxonomyRelationshipArray[i]},
+                    {"filters": this.context.filtersRelationshipArray[i]},
+                    {"elements": this.context.elementsRelationshipArray[i]},
+                    {"minimum_posts": this.context.minimumPostsRelationshipArray[i]},
+                    {"maximum_posts": this.context.maximumPostsRelationshipArray[i]},
+                    {"return_format": this.context.returnFormatRelationshipArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicRelationshipArray[i]},
+                    {"wrapper_attributes": this.context.wrapperAttributesRelationshipArray[i]},             
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+            }
         }
         
        // console.log("Field Label", this.context.fieldLabelArray);
