@@ -43,7 +43,7 @@ class PostView
 
 		add_action('load-post.php',		array(self::$instance, 'startView'));
 		add_action('load-post-new.php',	array(self::$instance, 'startView'));
-		add_action('wp_ajax_saveFields',array(self::$instance, 'postSave'), 10, 2);
+	//	add_action('wp_ajax_saveFields',array(self::$instance, 'postSave'), 10, 2);
 	   
 	}
 
@@ -947,41 +947,113 @@ public static function acf_get_value( $post_id = 0, $field ) {
 		return $revision;	
 
 	}
-
-	public static function postSave(){ 
-		
-	if(!empty($_POST['field_group_name'])){  
-		$field_group=self::$groupInst->updateFieldGroup( $_POST['field_group_name'] );
-	
-	if(!empty($_POST['ultimate_smack_fields'])){
-		$field1=$_POST['ultimate_smack_fields'];
-		$fields=str_replace( "\\", "", $field1 );
-		$fields = json_decode( $fields, true );
-		//error_log(print_r(['field67' => $fields],true),3,'/var/log/err.log');
-		//$fields=wp_json_decode($_POST['ultimate_smack_fields']);
-		foreach( $fields as $field ) { //die('166287');
-				
-			// vars
-			$specific = false;
-			$save = self::$groupInst->extractVar( $field, 'save' );
-			
-			
-			// only saved field if has changed
-			if( $save == 'meta' ) {
-				$specific = array(
-					'menu_order',
-					'post_parent',
-				);
+    public static function postSave($post_id){
+		global $post;
+		//$location=json_decode(html_entity_decode(stripslashes($_POST['locations'])));
+		$location=str_replace( "\\", "", $_POST['locations']);
+	    $location=json_decode($location,true);
+	// $location=stripslashes(htmlspecialchars($_POST['locations']));
+		$position=wp_unslash($_POST['position']);
+		$position=json_decode($position,true);
+		//error_log(print_r(['pos' => $pos],true),3,'/var/log/err1.log');
+		$style=wp_unslash($_POST['style']);
+		$style=json_decode($style,true);
+		//$style=json_decode($style);
+		foreach ($location as $keyloc=>$values){
+			if(is_array($values)){
+				error_log(print_r(['locationval' => $values[0]],true),3,'/var/log/err1.log');	
 			}
-			self::$ultimatefield->updateField( $field, $specific );
+		}
+		$labelins= wp_unslash($_POST['label_placement']);
+		$labelins=json_decode($labelins,true);
+		$inst=wp_unslash($_POST['instruction_placement']);
+		$inst=json_decode($inst,true);
+		$hide=wp_unslash( $_POST['hide_on_screen']);
+		$hide=json_decode($hide,true);
+		error_log(print_r(['location' => $location],true),3,'/var/log/err1.log');
+		error_log(print_r(['position' =>$position],true),3,'/var/log/err1.log');
+		error_log(print_r(['style' => $style],true),3,'/var/log/err1.log');
+		error_log(print_r(['label' => $labelins],true),3,'/var/log/err1.log');
+		error_log(print_r(['instruction' =>$inst ],true),3,'/var/log/err1.log');
+		error_log(print_r(['hide' =>$hide],true),3,'/var/log/err1.log');
+		error_log(print_r(['descrip' => $_POST['description']],true),3,'/var/log/err1.log');
+			
+		
+		 $post_id=get_the_ID();
+		 $post_title=get_the_title();
+		 error_log(print_r(['title' => $post_title],true),3,'/var/log/err1.log');
+		if( !empty($_POST['ultimate_smack_fields']) ) {
+			//error_log(print_r(['smack' => $_POST['ultimate_smack_fields']],true),3,'/var/log/err1.log');
+			//$fields=json_decode(stripslashes($_POST['ultimate_smack_fields']),true);
+			$fields=$_POST['ultimate_smack_fields'];
+			//$field=wp_unslash($fields);
+			$field = str_replace( "\\", "", $fields );
+            $field = json_decode( $field, true );
+			// error_log(print_r(['fields123' => $field],true),3,'/var/log/err1.log');
+			 
+			$key=str_replace("\\","",$_POST['key']);
+			$key=json_decode($key,true);
+			//error_log(print_r(['key' => $key],true),3,'/var/log/err1.log');
+			//$fieldkey=$field['$key'];
+			for($i=0;$i<count($field);$i++){
+				foreach ($field[$i] as $fieldkey1){
+				
+							  $newArray = array();
+							 foreach($fieldkey1 as $key => $value) {
+								foreach($value as $key2 => $value2) {
+								  $newArray[$key2] = $value2;
+								 }
+						//error_log(print_r(['fieldlabel12' => $file],true),3,'/var/log/err1.log');
+						//$file1[]=$file;
+						
+						//error_log(print_r(['fieldlabel2' => $file1],true),3,'/var/log/err1.log');
+						$specific = false;
+					$save = self::$helperInst->formattedVar( $newArray, 'save' );							
+	
+					if( $save == 'meta' ) {
+						$specific = array(
+							'menu_order',
+							'post_parent',
+						);
+					}
+	
+					if( !$newArray['parent'] ) {
+						$newArray['parent'] = $post_id;
+					//	error_log(print_r(['parent' => $post_id],true),3,'/var/log/err1.log');
+					}
+					//error_log(print_r(['field19i9039' => $field],true),3,'/var/log/err1.log'); 
+					
+					}
+					$field1=self::$fieldInst->updateField( $newArray, $specific );	
+					//error_log(print_r(['fieldlabel' => $newArray],true),3,'/var/log/err1.log');
+				}
+			}
+			
+			
 			
 		}
-	}
+        $fieldGroup=array(
+			'ID'					=> 0,
+			'key'					=> '',
+			'title'					=> '',
+			'fields'				=> $field1,
+			'location'				=> $values[0],
+			'menu_order'			=> 0,
+			'position'				=> $position['value'],
+			'style'					=> $style['value'],
+			'label_placement'		=> $labelins['value'],
+			'instruction_placement'	=> $inst['value'],
+			'hide_on_screen'		=> array(),
+			'active'				=> $_POST['active'],
+			'description'			=> $_POST['description'],
+		);
+		
+		self::$groupInst->updateFieldGroup( $fieldGroup);
+		return $post_id;
 		
 	}
-
-	}
-	public function labelNameFormat($staticValue){
+	
+	public static function labelNameFormat($staticValue){
 
 		if (is_array($staticValue) || is_object($staticValue)){
 			foreach($staticValue as $sKey=>$sValue){
@@ -1012,7 +1084,7 @@ public static function acf_get_value( $post_id = 0, $field ) {
 			foreach( $fields as $key => $value ) {
                //die('123');
 				$field = self::$ultimatefield->getField( $key );
-				print_r($field);//die('2');
+				
 				if( $field ) {
 					self::$instance->postUpdateValue( $value, $postId, $field );
 				}
