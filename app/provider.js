@@ -126,7 +126,64 @@ export default class AppProviderFields extends Component {
     returnValueCheckBoxArray: [""],
     conditionalLogicCheckBoxArray: [0],
     wrapperAttributesCheckBoxArray: [""],
-    
+
+    choicesRadioButtonArray: [""],
+    allowNullRadioButtonArray: [0],
+    otherRadioButtonArray: [0],
+    defaultValueRadioButtonArray: [""],
+    verticalRadioButtonArray: [0],
+    horizontalRadioButtonArray: [0],
+    layoutRadioButtonArray: [""],
+    valueRadioButtonArray: [0],
+    labelRadioButtonArray: [0],
+    bothArrayRadioButtonArray: [0],
+    returnValueRadioButtonArray: [""],
+    conditionalLogicRadioButtonArray: [0],
+    wrapperAttributesRadioButtonArray: [""],
+
+    choicesButtonGroupArray: [""],
+    allowNullButtonGroupArray: [0],
+    defaultValueButtonGroupArray: [""],
+    verticalButtonGroupArray: [0],
+    horizontalButtonGroupArray: [0],
+    layoutButtonGroupArray: [""],
+    valueButtonGroupArray: [0],
+    labelButtonGroupArray: [0],
+    bothArrayButtonGroupArray: [0],
+    returnValueButtonGroupArray: [""],
+    conditionalLogicButtonGroupArray: [0],
+    wrapperAttributesButtonGroupArray: [""],
+
+    messageTrueFalseArray: [""],
+    defaultTrueFalseArray: [0],
+    stylisedUiTrueFalseArray: [0],
+    conditionalLogicTrueFalseArray: [0],
+    wrapperAttributesTrueFalseArray: [""],
+
+    linkArrayLinkArray: [0],
+    linkUrlLinkArray: [0],
+    returnValueLinkArray: [""],
+    conditionalLogicLinkArray: [0],
+    wrapperAttributesLinkArray: [""],
+
+    filterByPostTypePostObjectArray: [""],
+    filterByTaxonomyPostObjectArray: [""],
+    allowNullPostObjectArray: [0],
+    selectMultipleValuesPostObjectArray: [0],
+    postObjectPostObjectArray: [0],
+    postIdPostObjectArray: [0],
+    returnFormatPostObjectArray: [""],
+    conditionalLogicPostObjectArray: [0],
+    wrapperAttributesPostObjectArray: [""],
+
+    filterByPostTypePageLinkArray: [""],
+    filterByTaxonomyPageLinkArray: [""],
+    allowNullPageLinkArray: [0],
+    allowArchivesUrlsPageLinkArray: [0],
+    selectMultipleValuesPageLinkArray: [0],
+    conditionalLogicPageLinkArray: [0],
+    wrapperAttributesPageLinkArray: [""],
+                
 
     locationRuleArray: [],
 
@@ -439,7 +496,7 @@ export default class AppProviderFields extends Component {
     setWrapperAttributesOembedArray: (wrapperAttributesOembed) => {
       this.setState({wrapperAttributesOembedArray: wrapperAttributesOembed});
     },
-
+    
     
     setChoicesSelectArray: (choicesSelect) => {
       this.setState({choicesSelectArray: choicesSelect});
@@ -508,11 +565,176 @@ export default class AppProviderFields extends Component {
     },
 
 
-    setLocationRuleArray: (locationArray) => {
-        this.setState({locationRuleArray: locationArray});
-    },    
-    
+    setChoicesRadioButtonArray: (choicesRadioButton) => {
+      this.setState({choicesRadioButtonArray: choicesRadioButton});
+    },
+    setAllowNullRadioButtonArray: (allowNullRadioButton) => {
+      this.setState({allowNullRadioButtonArray: allowNullRadioButton});
+    },
+    setOtherRadioButtonArray: (otherRadioButton) => {
+      this.setState({otherRadioButtonArray: otherRadioButton});
+    },
+    setDefaultValueRadioButtonArray: (defaultValueRadioButton) => {
+      this.setState({defaultValueRadioButtonArray: defaultValueRadioButton});
+    },
+    setVerticalRadioButtonArray: (verticalRadioButton) => {
+      this.setState({verticalRadioButtonArray: verticalRadioButton});
+    },
+    setHorizontalRadioButtonArray: (horizontalRadioButton) => {
+      this.setState({horizontalRadioButtonArray: horizontalRadioButton});
+    },
+    setLayoutRadioButtonArray: (layoutRadioButton) => {
+      this.setState({layoutRadioButtonArray: layoutRadioButton});
+    },
+    setValueRadioButtonArray: (valueRadioButton) => {
+      this.setState({valueRadioButtonArray: valueRadioButton});
+    },
+    setLabelRadioButtonArray: (labelRadioButton) => {
+      this.setState({labelRadioButtonArray: labelRadioButton});
+    },
+    setBothArrayRadioButtonArray: (bothArrayRadioButton) => {
+      this.setState({bothArrayRadioButtonArray: bothArrayRadioButton});
+    },
+    setReturnValueRadioButtonArray: (returnValueRadioButton) => {
+      this.setState({returnValueRadioButtonArray: returnValueRadioButton});
+    },
+    setConditionalLogicRadioButtonArray: (conditionalLogicRadioButton) => {
+      this.setState({conditionalLogicRadioButtonArray: conditionalLogicRadioButton});
+    },
+    setWrapperAttributesRadioButtonArray: (wrapperAttributesRadioButton) => {
+      this.setState({wrapperAttributesRadioButtonArray: wrapperAttributesRadioButton});
+    },
 
+
+    setChoicesButtonGroupArray: (choicesButtonGroup) => {
+      this.setState({choicesButtonGroupArray: choicesButtonGroup});
+    },
+    setAllowNullButtonGroupArray: (allowNullButtonGroup) => {
+      this.setState({allowNullButtonGroupArray: allowNullButtonGroup});
+    },
+    setDefaultValueButtonGroupArray: (defaultValueButtonGroup) => {
+      this.setState({defaultValueButtonGroupArray: defaultValueButtonGroup});
+    },
+    setVerticalButtonGroupArray: (verticalButtonGroup) => {
+      this.setState({verticalButtonGroupArray: verticalButtonGroup});
+    },
+    setHorizontalButtonGroupArray: (horizontalButtonGroup) => {
+      this.setState({horizontalButtonGroupArray: horizontalButtonGroup});
+    },
+    setLayoutButtonGroupArray: (layoutButtonGroup) => {
+      this.setState({layoutButtonGroupArray: layoutButtonGroup});
+    },
+    setValueButtonGroupArray: (valueButtonGroup) => {
+      this.setState({valueButtonGroupArray: valueButtonGroup});
+    },
+    setLabelButtonGroupArray: (labelButtonGroup) => {
+      this.setState({labelButtonGroupArray: labelButtonGroup});
+    },
+    setBothArrayButtonGroupArray: (bothArrayButtonGroup) => {
+      this.setState({bothArrayButtonGroupArray: bothArrayButtonGroup});
+    },
+    setReturnValueButtonGroupArray: (returnValueButtonGroup) => {
+      this.setState({returnValueButtonGroupArray: returnValueButtonGroup});
+    },
+    setConditionalLogicButtonGroupArray: (conditionalLogicButtonGroup) => {
+      this.setState({conditionalLogicButtonGroupArray: conditionalLogicButtonGroup});
+    },
+    setWrapperAttributesButtonGroupArray: (wrapperAttributesButtonGroup) => {
+      this.setState({wrapperAttributesButtonGroupArray: wrapperAttributesButtonGroup});
+    },
+
+
+    setMessageTrueFalseArray: (messageTrueFalse) => {
+      this.setState({messageTrueFalseArray: messageTrueFalse});
+    },
+    setDefaultTrueFalseArray: (defaultTrueFalse) => {
+      this.setState({defaultTrueFalseArray: defaultTrueFalse});
+    },
+    setStylisedUiTrueFalseArray: (stylisedUiTrueFalse) => {
+      this.setState({stylisedUiTrueFalseArray: stylisedUiTrueFalse});
+    },    
+    setConditionalLogicTrueFalseArray: (conditionalLogicTrueFalse) => {
+      this.setState({conditionalLogicTrueFalseArray: conditionalLogicTrueFalse});
+    },
+    setWrapperAttributesTrueFalseArray: (wrapperAttributesTrueFalse) => {
+      this.setState({wrapperAttributesTrueFalseArray: wrapperAttributesTrueFalse});
+    },
+
+
+    setLinkArrayLinkArray: (linkArrayLink) => {
+      this.setState({linkArrayLinkArray: linkArrayLink});
+    },
+    setLinkUrlLinkArray: (linkUrlLink) => {
+      this.setState({linkUrlLinkArray: linkUrlLink});
+    },
+    setReturnValueLinkArray: (returnValueLink) => {
+      this.setState({returnValueLinkArray: returnValueLink});
+    },
+    setConditionalLogicLinkArray: (conditionalLogicLink) => {
+      this.setState({conditionalLogicLinkArray: conditionalLogicLink});
+    },
+    setWrapperAttributesLinkArray: (wrapperAttributesLink) => {
+      this.setState({wrapperAttributesLinkArray: wrapperAttributesLink});
+    },
+    setSelectMultipleValuesPageLinkArray: (selectMultipleValuesPageLink) => {
+      this.setState({selectMultipleValuesPageLinkArray: selectMultipleValuesPageLink})
+    },
+
+
+    setFilterByPostTypePostObjectArray: (filterByPostTypePostObject) => {
+      this.setState({filterByPostTypePostObjectArray: filterByPostTypePostObject});
+    },
+    setFilterByTaxonomyPostObjectArray: (filterByTaxonomyPostObject) => {
+      this.setState({filterByTaxonomyPostObjectArray: filterByTaxonomyPostObject});
+    },
+    setAllowNullPostObjectArray: (allowNullPostObject) => {
+      this.setState({allowNullPostObjectArray: allowNullPostObject});
+    },
+    setSelectMultipleValuesPostObjectArray: (selectMultipleValuesPostObject) => {
+      this.setState({selectMultipleValuesPostObjectArray: selectMultipleValuesPostObject});
+    },
+    setPostObjectPostObjectArray: (postObjectPostObject) => {
+      this.setState({postObjectPostObjectArray: postObjectPostObject});
+    },
+    setPostIdPostObjectArray: (postIdPostObject) => {
+      this.setState({postIdPostObjectArray: postIdPostObject});
+    },
+    setReturnFormatPostObjectArray: (returnFormatPostObject) => {
+      this.setState({returnFormatPostObjectArray: returnFormatPostObject});
+    },
+    setConditionalLogicPostObjectArray: (conditionalLogicPostObject) => {
+      this.setState({conditionalLogicPostObjectArray: conditionalLogicPostObject});
+    },
+    setWrapperAttributesPostObjectArray: (wrapperAttributesPostObject) => {
+      this.setState({wrapperAttributesPostObjectArray: wrapperAttributesPostObject});
+    },
+
+
+    setFilterByPostTypePageLinkArray: (filterByPostTypePageLink) => {
+      this.setState({filterByPostTypePageLinkArray: filterByPostTypePageLink});
+    },
+    setFilterByTaxonomyPageLinkArray: (filterByTaxonomyPageLink) => {
+      this.setState({filterByTaxonomyPageLinkArray: filterByTaxonomyPageLink});
+    },
+    setAllowNullPageLinkArray: (allowNullPageLink) => {
+      this.setState({allowNullPageLinkArray: allowNullPageLink});
+    },
+    setAllowArchivesUrlsPageLinkArray: (allowArchivesUrlsPageLink) => {
+      this.setState({allowArchivesUrlsPageLinkArray: allowArchivesUrlsPageLink}); 
+    },
+    setConditionalLogicPageLinkArray: (conditionalLogicPageLink) => {
+      this.setState({conditionalLogicPageLinkArray: conditionalLogicPageLink});
+    },
+    setWrapperAttributesPageLinkArray: (wrapperAttributesPageLink) => {
+      this.setState({wrapperAttributesPageLinkArray: wrapperAttributesPageLink});
+    },
+
+
+    setLocationRuleArray: (locationArray) => {
+      this.setState({locationRuleArray: locationArray});
+    },
+    
+    
     setActiveField: (active) => {
       this.setState({activeField: active});
     },

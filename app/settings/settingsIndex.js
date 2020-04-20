@@ -397,6 +397,121 @@ export default class SettingsIndex extends Component {
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;
             }
+            if(this.context.fieldTypeArray[i].label === "Radio Button") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"choices": this.context.choicesRadioButtonArray[i]},
+                    {"allow_null": this.context.allowNullRadioButtonArray[i]},
+                    {"other": this.context.otherRadioButtonArray[i]},
+                    {"default_value": this.context.defaultValueRadioButtonArray[i]},
+                    {"layout": this.context.layoutRadioButtonArray[i]},
+                    {"return_value": this.context.returnValueRadioButtonArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicRadioButtonArray[i]},
+                    {"wrapper_attributes": this.context.wrapperAttributesRadioButtonArray[i]},             
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+            }
+            if(this.context.fieldTypeArray[i].label === "Button Group") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"choices": this.context.choicesButtonGroupArray[i]},
+                    {"allow_null": this.context.allowNullButtonGroupArray[i]},
+                    {"default_value": this.context.defaultValueButtonGroupArray[i]},
+                    {"layout": this.context.layoutButtonGroupArray[i]},
+                    {"return_value": this.context.returnValueButtonGroupArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicButtonGroupArray[i]},
+                    {"wrapper_attributes": this.context.wrapperAttributesButtonGroupArray[i]},             
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+            }
+            if(this.context.fieldTypeArray[i].label === "True/False") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"message": this.context.messageTrueFalseArray[i]},
+                    {"default": this.context.defaultTrueFalseArray[i]},
+                    {"stylised_ui": this.context.stylisedUiTrueFalseArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicTrueFalseArray[i]},
+                    {"wrapper_attributes": this.context.wrapperAttributesTrueFalseArray[i]},             
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+            }
+            if(this.context.fieldTypeArray[i].label === "Link") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"return_value": this.context.returnValueLinkArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicLinkArray[i]},
+                    {"wrapper_attributes": this.context.wrapperAttributesLinkArray[i]},             
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+            }
+            if(this.context.fieldTypeArray[i].label === "Post Object") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"filter_by_post_type":this.context.filterByPostTypePostObjectArray[i]},
+                    {"filter_by_taxonomy":this.context.filterByTaxonomyPostObjectArray[i]},
+                    {"allow_null": this.context.allowNullPostObjectArray[i]},
+                    {"select_multiple_values": this.context.selectMultipleValuesPostObjectArray[i]},
+                    {"return_format": this.context.returnFormatPostObjectArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicPostObjectArray[i]},
+                    {"wrapper_attributes": this.context.wrapperAttributesPostObjectArray[i]},             
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+            }
+            if(this.context.fieldTypeArray[i].label === "Page Link") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"filter_by_post_type":this.context.filterByPostTypePageLinkArray[i]},
+                    {"filter_by_taxonomy":this.context.filterByTaxonomyPageLinkArray[i]},
+                    {"allow_null": this.context.allowNullPageLinkArray[i]},
+                    {"allow_archives_urls": this.context.allowArchivesUrlsPageLinkArray[i]},
+                    {"select_multiple_values": this.context.selectMultipleValuesPageLinkArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicPageLinkArray[i]},
+                    {"wrapper_attributes": this.context.wrapperAttributesPageLinkArray[i]},             
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+            }
         }
         
        // console.log("Field Label", this.context.fieldLabelArray);
