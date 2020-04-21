@@ -211,9 +211,17 @@ export default class AppProviderFields extends Component {
     conditionalLogicTaxonomyArray: [0],
     wrapperAttributesTaxonomyArray: [""],
 
+    filterByRoleUserArray: [""],
+    allowNullUserArray: [0],
+    selectMultipleValuesUserArray: [0],
+    userArrayUserArray: [0],
+    userObjectUserArray: [0],
+    userIdUserArray: [0],
+    returnFormatUserArray: [""],
+    conditionalLogicUserArray: [0],
+    wrapperAttributesUserArray: [""],
 
     locationRuleArray: [],
-
 
     activeField: 0,
     styleField: { label: "Standard (WP metabox)", value: "Standard (WP metabox)" },
@@ -833,6 +841,35 @@ export default class AppProviderFields extends Component {
     },
     setWrapperAttributesTaxonomyArray: (wrapperAttributesTaxonomy) => {
       this.setState({wrapperAttributesTaxonomyArray: wrapperAttributesTaxonomy});
+    },
+
+
+    setFilterByRoleUserArray: (filterByRoleUser) => {
+      this.setState({filterByRoleUserArray: filterByRoleUser});
+    },
+    setAllowNullUserArray: (allowNullUser) => {
+      this.setState({allowNullUserArray: allowNullUser});
+    },
+    setSelectMultipleValuesUserArray: (selectMultipleValuesUser) => {
+      this.setState({selectMultipleValuesUserArray: selectMultipleValuesUser});
+    },
+    setUserArrayUserArray: (userArrayUser) => {
+      this.setState({userArrayUserArray: userArrayUser});
+    },
+    setUserObjectUserArray: (userObjectUser) => {
+      this.setState({userObjectUserArray: userObjectUser});
+    },
+    setUserIdUserArray: (userIdUser) => {
+      this.setState({userIdUserArray: userIdUser});
+    },
+    setReturnFormatUserArray: (returnFormatUser) => {
+      this.setState({returnFormatUserArray: returnFormatUser});
+    },
+    setConditionalLogicUserArray: (conditionalLogicUser) => {
+      this.setState({conditionalLogicUserArray: conditionalLogicUser});
+    },
+    setWrapperAttributesUserArray: (wrapperAttributesUser) => {
+      this.setState({wrapperAttributesUserArray: wrapperAttributesUser});
     },
 
 
