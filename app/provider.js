@@ -198,8 +198,19 @@ export default class AppProviderFields extends Component {
     postIdRelationshipArray: [0],
     returnFormatRelationshipArray: [""],
     conditionalLogicRelationshipArray: [0],
-    wrapperAttributesRelationshipArray: [""],    
-                   
+    wrapperAttributesRelationshipArray: [""], 
+    
+    taxonomyTaxonomyArray: [""],
+    appearanceTaxonomyArray: [""],
+    createTermsTaxonomyArray: [0],
+    saveTermsTaxonomyArray: [0],
+    loadTermsTaxonomyArray: [0],
+    termObjectTaxonomyArray: [0],
+    termIdTaxonomyArray: [0],
+    returnValueTaxonomyArray: [""],
+    conditionalLogicTaxonomyArray: [0],
+    wrapperAttributesTaxonomyArray: [""],
+
 
     locationRuleArray: [],
 
@@ -791,6 +802,38 @@ export default class AppProviderFields extends Component {
     setWrapperAttributesRelationshipArray: (wrapperAttributesRelationship) => {
       this.setState({wrapperAttributesRelationshipArray: wrapperAttributesRelationship});
     },    
+
+
+    setTaxonomyTaxonomyArray: (taxonomyTaxonomy) => {
+      this.setState({taxonomyTaxonomyArray: taxonomyTaxonomy});
+    },
+    setAppearanceTaxonomyArray: (appearanceTaxonomy) => {
+      this.setState({appearanceTaxonomyArray: appearanceTaxonomy});
+    },
+    setCreateTermsTaxonomyArray: (createTermsTaxonomy) => {
+      this.setState({createTermsTaxonomyArray: createTermsTaxonomy})
+    },
+    setSaveTermsTaxonomyArray: (saveTermsTaxonomy) => {
+      this.setState({saveTermsTaxonomyArray: saveTermsTaxonomy});
+    },
+    setLoadTermsTaxonomyArray: (loadTermsTaxonomy) => {
+      this.setState({loadTermsTaxonomyArray: loadTermsTaxonomy});
+    },
+    setTermObjectTaxonomyArray: (termObjectTaxonomy) => {
+      this.setState({termObjectTaxonomyArray: termObjectTaxonomy});
+    },
+    setTermIdTaxonomyArray: (termIdTaxonomy) => {
+      this.setState({termIdTaxonomyArray: termIdTaxonomy});
+    },
+    setReturnValueTaxonomyArray: (returnValueTaxonomy) => {
+      this.setState({returnValueTaxonomyArray: returnValueTaxonomy});
+    },
+    setConditionalLogicTaxonomyArray: (conditionalLogicTaxonomy) => {
+      this.setState({conditionalLogicTaxonomyArray: conditionalLogicTaxonomy});
+    },
+    setWrapperAttributesTaxonomyArray: (wrapperAttributesTaxonomy) => {
+      this.setState({wrapperAttributesTaxonomyArray: wrapperAttributesTaxonomy});
+    },
 
 
     setLocationRuleArray: (locationArray) => {
