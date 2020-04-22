@@ -87,7 +87,7 @@ class UltimateFields
 		} else	{
 			$field['ID'] = wp_insert_post( $save );
 		}        
-         echo wp_json_encode($field);
+       //  echo wp_json_encode($field);
 		return $field;
 	}
 

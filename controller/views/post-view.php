@@ -75,9 +75,11 @@ class PostView
 				$title = $fieldGroup['title'];				
 				$context = $fieldGroup['position'];		
 				$priority = 'high';	
-				$posttypes=$fieldGroup['location'][0][0]['param'];
-				$operator=$fieldGroup['location'][0][0]['operator'];
-				$posttype=$fieldGroup['location'][0][0]['value']; 
+				$posttypes=$fieldGroup['location']['group_0'][0]['rule_0'][0]['param'];
+				//error_log(print_r(['$posttypes'=>$posttypes],true),3,'/var/log/err1.log');
+				$operator=$fieldGroup['location']['group_0'][0]['rule_0'][0]['operator'];
+			//	error_log(print_r(['$operator'=>$operator],true),3,'/var/log/err1.log');
+				$posttype=$fieldGroup['location']['group_0'][0]['rule_0'][0]['value']; 
 				$postarray[]=$posttypes;
 				
 				
@@ -92,7 +94,7 @@ class PostView
 					'label'		=> $fieldGroup['label_placement'],
 					'edit'		=> self::$instance->getFieldGroupEditLink( $fieldGroup['ID'] )
 				);
-				if($operator=='=='){
+				if($operator=='is equal to'){
 				 
 					if($posttypes=='page_template')
 				{
@@ -170,7 +172,7 @@ class PostView
 					}
 				}
 				
-			    if($posttypes=='current_user'){
+			    if($posttypes=='Current User'){
 					if($posttype=='logged_in'){
 						if(is_user_logged_in()){
 							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
@@ -193,37 +195,37 @@ class PostView
 					   }
 					}
 				}
-				if($posttypes=='current_user_role'){
-					if($posttype=='administrator'){
+				if($posttypes=='Current User Role'){
+					if($posttype=='Administrator'){
 						if(current_user_can('administrator')) {
 							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						}
 					}
-					else if($posttype=='editor'){	
+					else if($posttype=='Editor'){	
 						if(current_user_can('editor')){
 							
                             add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						}
 					}
-					else if($posttype=='author'){
+					else if($posttype=='Author'){
 						
 						if( current_user_can('author') ) {
 							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						}
 					}
-					else if($posttype=='contributor'){
+					else if($posttype=='Contributor'){
 						
 						if( current_user_can('contributor')){
 							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						}
 					}
-					else if($posttype=='subcriber'){
+					else if($posttype=='Subcriber'){
 						if( current_user_can('subscriber')){
 							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						}
 					}
 				}
-				if($posttypes=='user_form'){
+				if($posttypes=='User Form'){
 					if($posttype=='all'){
 						add_action('edit_user_profile',array(self::$instance,'extra_user_profile_fields'));
 						
@@ -244,7 +246,7 @@ class PostView
 					}
 
 				}
-				if($posttypes=='user_role'){
+				if($posttypes=='User Role'){
 					if($posttype=='all'){ 
 						
 						if( is_user_logged_in() ) {
@@ -947,111 +949,7 @@ public static function acf_get_value( $post_id = 0, $field ) {
 		return $revision;	
 
 	}
-    public static function postSave($post_id){
-		global $post;
-		//$location=json_decode(html_entity_decode(stripslashes($_POST['locations'])));
-		$location=str_replace( "\\", "", $_POST['locations']);
-	    $location=json_decode($location,true);
-	// $location=stripslashes(htmlspecialchars($_POST['locations']));
-		$position=wp_unslash($_POST['position']);
-		$position=json_decode($position,true);
-		//error_log(print_r(['pos' => $pos],true),3,'/var/log/err1.log');
-		$style=wp_unslash($_POST['style']);
-		$style=json_decode($style,true);
-		//$style=json_decode($style);
-		foreach ($location as $keyloc=>$values){
-			if(is_array($values)){
-				error_log(print_r(['locationval' => $values[0]],true),3,'/var/log/err1.log');	
-			}
-		}
-		$labelins= wp_unslash($_POST['label_placement']);
-		$labelins=json_decode($labelins,true);
-		$inst=wp_unslash($_POST['instruction_placement']);
-		$inst=json_decode($inst,true);
-		$hide=wp_unslash( $_POST['hide_on_screen']);
-		$hide=json_decode($hide,true);
-		error_log(print_r(['location' => $location],true),3,'/var/log/err1.log');
-		error_log(print_r(['position' =>$position],true),3,'/var/log/err1.log');
-		error_log(print_r(['style' => $style],true),3,'/var/log/err1.log');
-		error_log(print_r(['label' => $labelins],true),3,'/var/log/err1.log');
-		error_log(print_r(['instruction' =>$inst ],true),3,'/var/log/err1.log');
-		error_log(print_r(['hide' =>$hide],true),3,'/var/log/err1.log');
-		error_log(print_r(['descrip' => $_POST['description']],true),3,'/var/log/err1.log');
-			
-		
-		 $post_id=get_the_ID();
-		 $post_title=get_the_title();
-		 error_log(print_r(['title' => $post_title],true),3,'/var/log/err1.log');
-		if( !empty($_POST['ultimate_smack_fields']) ) {
-			//error_log(print_r(['smack' => $_POST['ultimate_smack_fields']],true),3,'/var/log/err1.log');
-			//$fields=json_decode(stripslashes($_POST['ultimate_smack_fields']),true);
-			$fields=$_POST['ultimate_smack_fields'];
-			//$field=wp_unslash($fields);
-			$field = str_replace( "\\", "", $fields );
-            $field = json_decode( $field, true );
-			// error_log(print_r(['fields123' => $field],true),3,'/var/log/err1.log');
-			 
-			$key=str_replace("\\","",$_POST['key']);
-			$key=json_decode($key,true);
-			//error_log(print_r(['key' => $key],true),3,'/var/log/err1.log');
-			//$fieldkey=$field['$key'];
-			for($i=0;$i<count($field);$i++){
-				foreach ($field[$i] as $fieldkey1){
-				
-							  $newArray = array();
-							 foreach($fieldkey1 as $key => $value) {
-								foreach($value as $key2 => $value2) {
-								  $newArray[$key2] = $value2;
-								 }
-						//error_log(print_r(['fieldlabel12' => $file],true),3,'/var/log/err1.log');
-						//$file1[]=$file;
-						
-						//error_log(print_r(['fieldlabel2' => $file1],true),3,'/var/log/err1.log');
-						$specific = false;
-					$save = self::$helperInst->formattedVar( $newArray, 'save' );							
-	
-					if( $save == 'meta' ) {
-						$specific = array(
-							'menu_order',
-							'post_parent',
-						);
-					}
-	
-					if( !$newArray['parent'] ) {
-						$newArray['parent'] = $post_id;
-					//	error_log(print_r(['parent' => $post_id],true),3,'/var/log/err1.log');
-					}
-					//error_log(print_r(['field19i9039' => $field],true),3,'/var/log/err1.log'); 
-					
-					}
-					$field1=self::$fieldInst->updateField( $newArray, $specific );	
-					//error_log(print_r(['fieldlabel' => $newArray],true),3,'/var/log/err1.log');
-				}
-			}
-			
-			
-			
-		}
-        $fieldGroup=array(
-			'ID'					=> 0,
-			'key'					=> '',
-			'title'					=> '',
-			'fields'				=> $field1,
-			'location'				=> $values[0],
-			'menu_order'			=> 0,
-			'position'				=> $position['value'],
-			'style'					=> $style['value'],
-			'label_placement'		=> $labelins['value'],
-			'instruction_placement'	=> $inst['value'],
-			'hide_on_screen'		=> array(),
-			'active'				=> $_POST['active'],
-			'description'			=> $_POST['description'],
-		);
-		
-		self::$groupInst->updateFieldGroup( $fieldGroup);
-		return $post_id;
-		
-	}
+   
 	
 	public static function labelNameFormat($staticValue){
 
@@ -1091,7 +989,7 @@ public static function acf_get_value( $post_id = 0, $field ) {
 	
 			}
 		}
-		echo wp_json_encode($field);
+		//echo wp_json_encode($field);
 		//die('122');
 	}
 	
