@@ -252,8 +252,8 @@ class FieldGroup
         $result['success']= false;
       }
       $result['field_group_name'] = $field_group['title'];
-	 echo wp_json_encode($result);
-	 wp_die();
+	   echo wp_json_encode($result);
+	   wp_die();
 		/*if($field_group['title']){
 			$result['success']= true;
 			$result['title']=$field_group['title'];

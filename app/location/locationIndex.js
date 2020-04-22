@@ -370,6 +370,7 @@ export default class LocationIndex extends Component {
         (this.selectedOption === 'Post Format') ? 'getPostFormatRule' :
         (this.selectedOption === 'Post Category') ? 'getPostCategoryRule' :
         (this.selectedOption === 'Post Taxonomy') ? 'getPostTaxonomy' : 
+        (this.selectedOption === 'Page Template') ? 'getPageTemplate' : 
         (this.selectedOption === 'Page Type') ? 'getPageTypeRule' : 
         (this.selectedOption === 'Current User') ? 'getCurrentUsers' :
         (this.selectedOption === 'Current User Role') ? 'getCurrentUserRole' :
