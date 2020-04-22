@@ -52,8 +52,8 @@ class UltimateFields
 			$field['conditional_logic'] = array_map( 'array_values', $field['conditional_logic'] );
 
 		}
-         $field['parent']=$field_group['ID'];
-		if( $field['parent'] && !is_numeric($field['parent']) ) {
+        //s $field['parent']=$field_group['ID'];
+		if( $field['parent'] && !is_numeric($field['parent']) ) { //die('90');
 			$parent = self::$instance->getFieldPost( $field['parent'] );
 			$field['parent'] = $parent ? $parent->ID : 0;
 		}
@@ -87,7 +87,8 @@ class UltimateFields
 		} else	{
 			$field['ID'] = wp_insert_post( $save );
 		}        
-       //  echo wp_json_encode($field);
+	   //  echo wp_json_encode($field);
+	  // error_log(print_r(['field1212' =>$field],true),3,'/var/log/err1.log');
 		return $field;
 	}
 

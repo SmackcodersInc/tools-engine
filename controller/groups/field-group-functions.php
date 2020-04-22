@@ -40,8 +40,7 @@ class FieldGroup
 	public static function doHooks(){
 		add_action('save_post', array(self::$instance, 'save_post'), 10, 2);
 		add_action('wp_ajax_saveFields',array(self::$instance, 'postSave'), 10, 2);
-	//	add_action('admin_notices','id_WPSE_114111');
-	//add_action('wp_ajax_saveFields',array(self::$instance, 'save_post'), 10, 2);
+	
 	}
 
 	public static function save_post($post_id,$post){
@@ -136,10 +135,33 @@ class FieldGroup
 		
 		 if( wp_is_post_revision($post_id) ) { 
 			return $post_id;
-		}				
-
+		}	
+		if(!empty($_POST['field_group_name'])){
+			$fieldGroup=array(
+				'ID'                    =>$post_id,
+				'title'                 =>$_POST['field_group_name'],
+				'location'				=> $locations,
+				'menu_order'			=> 0,
+				'position'				=> $position['value'],
+				'style'					=> $style['value'],
+				'label_placement'		=> $labelins['value'],
+				'instruction_placement'	=> $inst['value'],
+				'hide_on_screen'		=> array(),
+				'active'				=> $_POST['active'],
+				'description'			=> $_POST['description'],
+			);
+			
+			
+			$grp=self::$instance->updateFieldGroup( $fieldGroup);
+			$Id=$grp['ID'];
+		}
+	
+		//$Id=$fieldGroup['ID'];	
+	  //error_log(print_r(['fields' =>$_POST['ultimate_smack_fields']],true),3,'/var/log/err1.log');		
+       
 		if( !empty($_POST['ultimate_smack_fields']) ) {
 			
+			//error_log(print_r(['id' =>$Id],true),3,'/var/log/err1.log');		
 			$fields=$_POST['ultimate_smack_fields'];
 			
 			$field = str_replace( "\\", "", $fields );
@@ -168,7 +190,7 @@ class FieldGroup
 					}
 	
 					if( !$newArray['parent'] ) {
-						$newArray['parent'] = $post_id;
+						$newArray['parent'] = $Id;
 					
 					}
 					
@@ -182,23 +204,25 @@ class FieldGroup
 			
 			
 		}
-        $fieldGroup=array(
-			'ID'                    =>$post_id,
-			'title'                 =>$_POST['field_group_name'],
-			'location'				=> $locations,
-			'menu_order'			=> 0,
-			'position'				=> $position['value'],
-			'style'					=> $style['value'],
-			'label_placement'		=> $labelins['value'],
-			'instruction_placement'	=> $inst['value'],
-			'hide_on_screen'		=> array(),
-			'active'				=> $_POST['active'],
-			'description'			=> $_POST['description'],
-		);
+		$field_grp_array = [];
+		$field_grp_array['title'] = $grp['title'];
 		
-		
-		self::$instance->updateFieldGroup( $fieldGroup);
-	return $post_id;
+		 if($grp['title']){
+			 $result['success']= true;
+		 }
+		else{
+		 $result['success']= false;
+	   }
+	   if($field1['parent']=$grp['ID']){
+		$result['fields']=$field1;
+	}  
+	   $result['field_group_name'] = $grp['title'];
+	
+		echo wp_json_encode($result);
+		wp_die();	
+       
+	//error_log(print_r(['saveid' => $Id],true),3,'/var/log/err1.log');
+	//return $post_id;
 		
 	}
 	
@@ -221,7 +245,7 @@ class FieldGroup
 
 		$_field_group = $field_group;
 		self::$instance->extractVars( $_field_group, array( 'ID', 'key', 'title', 'menu_order', 'fields', 'active', '_valid' ) );
-         
+		//error_log(print_r(['active' => $field_group['active']],true),3,'/var/log/err1.log');
 		$save = array(
 			'ID'			=> $field_group['ID'],
 			'post_status'	=> $field_group['active'] ? 'publish' : 'smack-disabled',
@@ -243,29 +267,11 @@ class FieldGroup
 		} else	{ 
 			$field_group['ID'] = wp_insert_post( $save );
 		}
-		$field_grp_array = [];
-       $field_grp_array['title'] = $field_group['title'];
-        if($field_group['title']){
-            $result['success']= true;
-        }
-       else{
-        $result['success']= false;
-      }
-      $result['field_group_name'] = $field_group['title'];
-	   echo wp_json_encode($result);
-	   wp_die();
-		/*if($field_group['title']){
-			$result['success']= true;
-			$result['title']=$field_group['title'];
-
-		}
-		else{
-			$result['success']= false;
-			$result['title']=$field_group['title'];
-		}
-	   // error_log(print_r(['grp12' => $field_group],true),3,'/var/log/err1.log');
-	    echo wp_json_encode($result);*/
+		//error_log(print_r(['grp12' => $field_group],true),3,'/var/log/err1.log');
 		return $field_group;
+		
+	  
+		
 	}
 
 	public static function validateFieldGroup( $field_group = array() ) { //die('01');
@@ -295,7 +301,7 @@ class FieldGroup
 		$field_group['menu_order'] = (int) $field_group['menu_order'];
 		//error_log(print_r(['menu' => $field_group['menu_order']],true),3,'/var/log/err.log');
 		$field_group['_valid'] = 1;
-	
+		//error_log(print_r(['grpfield' => $field_group],true),3,'/var/log/err1.log');
 		return $field_group;
 	}
 

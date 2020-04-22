@@ -615,6 +615,8 @@ export default class SettingsIndex extends Component {
             
             if(response.status === 200) {
                 console.log("Ajax Response", response.data);
+                this.context.setFieldGroupNameStatus(response.data.success);
+                this.context.setEditFieldGroupName(response.data.field_group_name);
             }
         }
         catch (e) {

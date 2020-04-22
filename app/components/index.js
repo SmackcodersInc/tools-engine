@@ -13,6 +13,7 @@ export default class Index extends Component {
         this.state = {
             loading: false,
             showFieldDetails: false,
+            displayFieldGroupStatus: false
         }
         this.styles = {
             headerWrapper: {
@@ -48,10 +49,22 @@ export default class Index extends Component {
         return(
             <>
             <div className="container">
+                    {(!this.context.fieldGroupNameStatus) ? 
+                    <>
                     <h1>Add New Field Group</h1>
                     <div id="fieldgrouptitle">
                         <input className="form-control" type="text" id="textnewfieldgroup" placeholder="Add title" onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
                     </div>
+                    </> : 
+                    <>
+                    <div>
+                        <p style={{display: (this.state.displayFieldGroupStatus) ? "none" : "block"}}>Field Group Published <i class="fa fa-times-circle-o" aria-hidden="true" onClick={(event)=>{ this.setState({displayFieldGroupStatus: true}); }}></i> </p>
+                    </div>
+                    <h1>Edit Field Group</h1>
+                    <div id="fieldgrouptitle">
+                        <input className="form-control" type="text" id="texteditfieldgroup" value={this.context.editFieldGroupName} onChange={(event)=>{this.context.editFieldGroupName = event.target.value; this.context.setEditFieldGroupName(this.context.editFieldGroupName); }}></input>
+                    </div> 
+                    </> }
                     <h1>Fields</h1>
                     <div className="">
                     <table className="border">

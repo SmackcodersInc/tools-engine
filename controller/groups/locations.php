@@ -120,7 +120,7 @@ class LocationRule
 	}
     public static function getPostTemplateRule(){
 		$posttemplates=get_page_templates();
-		error_log(print_r(['posttype' => $posttemplates],true),3,'/var/log/err1.log');
+		//error_log(print_r(['posttype' => $posttemplates],true),3,'/var/log/err1.log');
 		$postTemplateLabel = self::$instance->getPostLabel($posttemplates);
 		$postTemplateList = $this->labelNameFormat($postTemplateLabel);
 		echo wp_json_encode($postTemplateList);
@@ -283,7 +283,7 @@ class LocationRule
 		}*/
 		$posttaxonomy = self::$instance->getPostLabel($taxonomy);
 		$postTaxonomyList = $this->labelNameFormat($posttaxonomy);
-		error_log(print_r(['choices' => $taxonomy],true),3,'/var/log/err.log');
+		//error_log(print_r(['choices' => $taxonomy],true),3,'/var/log/err.log');
 		echo wp_json_encode($postTaxonomyList);
 		wp_die();
 	}
@@ -351,7 +351,7 @@ class LocationRule
 
 		$post_templates = self::$instance->getPostTemplates();
 		$choices = array_merge($choices, $post_templates);
-        error_log(print_r(['choices' => $choices],true),3,'/var/log/err.log');	
+        //error_log(print_r(['choices' => $choices],true),3,'/var/log/err.log');	
 		return $choices;
 	}
 
@@ -370,7 +370,7 @@ class LocationRule
 				}
 			}
 		}
-		error_log(print_r(['choice' => $postTemplates],true),3,'/var/log/err.log');
+		//error_log(print_r(['choice' => $postTemplates],true),3,'/var/log/err.log');
 		return $postTemplates;
 
 	}
