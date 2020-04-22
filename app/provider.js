@@ -183,10 +183,45 @@ export default class AppProviderFields extends Component {
     selectMultipleValuesPageLinkArray: [0],
     conditionalLogicPageLinkArray: [0],
     wrapperAttributesPageLinkArray: [""],
-                
+
+    filterByPostTypeRelationshipArray: [""],
+    filterByTaxonomyRelationshipArray: [""],
+    searchRelationshipArray: [0],
+    postTypeRelationshipArray: [0],
+    taxonomyRelationshipArray: [0],
+    filtersRelationshipArray: [""],
+    featuredImageRelationshipArray: [0],
+    elementsRelationshipArray: [""],
+    minimumPostsRelationshipArray: [""],
+    maximumPostsRelationshipArray: [""],
+    postObjectRelationshipArray: [0],
+    postIdRelationshipArray: [0],
+    returnFormatRelationshipArray: [""],
+    conditionalLogicRelationshipArray: [0],
+    wrapperAttributesRelationshipArray: [""], 
+    
+    taxonomyTaxonomyArray: [""],
+    appearanceTaxonomyArray: [""],
+    createTermsTaxonomyArray: [0],
+    saveTermsTaxonomyArray: [0],
+    loadTermsTaxonomyArray: [0],
+    termObjectTaxonomyArray: [0],
+    termIdTaxonomyArray: [0],
+    returnValueTaxonomyArray: [""],
+    conditionalLogicTaxonomyArray: [0],
+    wrapperAttributesTaxonomyArray: [""],
+
+    filterByRoleUserArray: [""],
+    allowNullUserArray: [0],
+    selectMultipleValuesUserArray: [0],
+    userArrayUserArray: [0],
+    userObjectUserArray: [0],
+    userIdUserArray: [0],
+    returnFormatUserArray: [""],
+    conditionalLogicUserArray: [0],
+    wrapperAttributesUserArray: [""],
 
     locationRuleArray: [],
-
 
     activeField: 0,
     styleField: { label: "Standard (WP metabox)", value: "Standard (WP metabox)" },
@@ -727,6 +762,114 @@ export default class AppProviderFields extends Component {
     },
     setWrapperAttributesPageLinkArray: (wrapperAttributesPageLink) => {
       this.setState({wrapperAttributesPageLinkArray: wrapperAttributesPageLink});
+    },
+
+
+    setFilterByPostTypeRelationshipArray: (filterByPostTypeRelationship) => {
+      this.setState({filterByPostTypeRelationshipArray: filterByPostTypeRelationship});
+    },
+    setFilterByTaxonomyRelationshipArray: (filterByTaxonomyRelationship) => {
+      this.setState({filterByTaxonomyRelationshipArray: filterByTaxonomyRelationship});
+    },
+    setSearchRelationshipArray: (searchRelationship) => {
+      this.setState({searchRelationshipArray: searchRelationship});
+    },
+    setPostTypeRelationshipArray: (postTypeRelationship) => {
+      this.setState({postTypeRelationshipArray: postTypeRelationship})
+    },
+    setTaxonomyRelationshipArray: (taxonomyRelationship) => {
+      this.setState({taxonomyRelationshipArray: taxonomyRelationship});
+    },
+    setFiltersRelationshipArray: (filtersRelationship) => {
+      this.setState({filtersRelationshipArray: filtersRelationship});
+    },
+    setFeaturedImageRelationshipArray: (featuredImageRelationship) => {
+      this.setState({featuredImageRelationshipArray: featuredImageRelationship});
+    },
+    setElementsRelationshipArray: (elementsRelationship) => {
+      this.setState({elementsRelationshipArray: elementsRelationship});
+    },
+    setMinimumPostsRelationshipArray: (minimumPostsRelationship) => {
+      this.setState({minimumPostsRelationshipArray: minimumPostsRelationship});
+    },
+    setMaximumPostsRelationshipArray: (maximumPostsRelationship) => {
+      this.setState({maximumPostsRelationshipArray: maximumPostsRelationship});
+    },
+    setPostObjectRelationshipArray: (postObjectRelationship) => {
+      this.setState({postObjectRelationshipArray: postObjectRelationship});
+    },
+    setPostIdRelationshipArray: (postIdRelationship) => {
+      this.setState({postIdRelationshipArray: postIdRelationship});
+    },
+    setReturnFormatRelationshipArray: (returnFormatRelationship) => {
+      this.setState({returnFormatRelationshipArray: returnFormatRelationship});
+    },
+    setConditionalLogicRelationshipArray: (conditionalLogicRelationship) => {
+      this.setState({conditionalLogicRelationshipArray: conditionalLogicRelationship});
+    },
+    setWrapperAttributesRelationshipArray: (wrapperAttributesRelationship) => {
+      this.setState({wrapperAttributesRelationshipArray: wrapperAttributesRelationship});
+    },    
+
+
+    setTaxonomyTaxonomyArray: (taxonomyTaxonomy) => {
+      this.setState({taxonomyTaxonomyArray: taxonomyTaxonomy});
+    },
+    setAppearanceTaxonomyArray: (appearanceTaxonomy) => {
+      this.setState({appearanceTaxonomyArray: appearanceTaxonomy});
+    },
+    setCreateTermsTaxonomyArray: (createTermsTaxonomy) => {
+      this.setState({createTermsTaxonomyArray: createTermsTaxonomy})
+    },
+    setSaveTermsTaxonomyArray: (saveTermsTaxonomy) => {
+      this.setState({saveTermsTaxonomyArray: saveTermsTaxonomy});
+    },
+    setLoadTermsTaxonomyArray: (loadTermsTaxonomy) => {
+      this.setState({loadTermsTaxonomyArray: loadTermsTaxonomy});
+    },
+    setTermObjectTaxonomyArray: (termObjectTaxonomy) => {
+      this.setState({termObjectTaxonomyArray: termObjectTaxonomy});
+    },
+    setTermIdTaxonomyArray: (termIdTaxonomy) => {
+      this.setState({termIdTaxonomyArray: termIdTaxonomy});
+    },
+    setReturnValueTaxonomyArray: (returnValueTaxonomy) => {
+      this.setState({returnValueTaxonomyArray: returnValueTaxonomy});
+    },
+    setConditionalLogicTaxonomyArray: (conditionalLogicTaxonomy) => {
+      this.setState({conditionalLogicTaxonomyArray: conditionalLogicTaxonomy});
+    },
+    setWrapperAttributesTaxonomyArray: (wrapperAttributesTaxonomy) => {
+      this.setState({wrapperAttributesTaxonomyArray: wrapperAttributesTaxonomy});
+    },
+
+
+    setFilterByRoleUserArray: (filterByRoleUser) => {
+      this.setState({filterByRoleUserArray: filterByRoleUser});
+    },
+    setAllowNullUserArray: (allowNullUser) => {
+      this.setState({allowNullUserArray: allowNullUser});
+    },
+    setSelectMultipleValuesUserArray: (selectMultipleValuesUser) => {
+      this.setState({selectMultipleValuesUserArray: selectMultipleValuesUser});
+    },
+    setUserArrayUserArray: (userArrayUser) => {
+      this.setState({userArrayUserArray: userArrayUser});
+    },
+    setUserObjectUserArray: (userObjectUser) => {
+      this.setState({userObjectUserArray: userObjectUser});
+    },
+    setUserIdUserArray: (userIdUser) => {
+      this.setState({userIdUserArray: userIdUser});
+    },
+    setReturnFormatUserArray: (returnFormatUser) => {
+      this.setState({returnFormatUserArray: returnFormatUser});
+    },
+    setConditionalLogicUserArray: (conditionalLogicUser) => {
+      this.setState({conditionalLogicUserArray: conditionalLogicUser});
+    },
+    setWrapperAttributesUserArray: (wrapperAttributesUser) => {
+      this.setState({wrapperAttributesUserArray: wrapperAttributesUser});
     },
 
 

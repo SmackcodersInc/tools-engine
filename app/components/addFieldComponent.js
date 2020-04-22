@@ -184,6 +184,7 @@ export default class AddFieldComponent extends Component {
         ];
         this.optionsFilterByPostTypePostObject = [];
         this.optionsFilterByPostTypePageLink = [];
+        this.optionsFilterByPostTypeRelationship = [];
         // this.optionsFilterByPostType = [
         //     {
         //         options: [
@@ -197,6 +198,8 @@ export default class AddFieldComponent extends Component {
         // ];
         this.optionsFilterByTaxonomyPostObject = [];
         this.optionsFilterByTaxonomyPageLink = [];
+        this.optionsFilterByTaxonomyRelationship = [];
+
         // this.optionsFilterByTaxonomy = [
         //     {
         //         options: [
@@ -230,17 +233,18 @@ export default class AddFieldComponent extends Component {
             },
            
         ]; 
-        this.optionsUserRoles = [
-            {
-                options: [
-                    { label: "Administrator", value: "Administrator" },
-                    { label: "Author", value: "Author" },
-                    { label: "Contributor", value: "Contributor"},
-                    { label: "Subscriber", value: "Subscriber"},
-                    { label: "Editor", value: "Editor"}
-                ]
-            }
-        ];
+        this.optionsUserRoles = [];
+        // this.optionsUserRoles = [
+        //     {
+        //         options: [
+        //             { label: "Administrator", value: "Administrator" },
+        //             { label: "Author", value: "Author" },
+        //             { label: "Contributor", value: "Contributor"},
+        //             { label: "Subscriber", value: "Subscriber"},
+        //             { label: "Editor", value: "Editor"}
+        //         ]
+        //     }
+        // ];
         this.optionsWeeks = [
             {
                 options: [
@@ -321,6 +325,7 @@ export default class AddFieldComponent extends Component {
     componentDidMount () {
         this.getPostTypes();
         this.getTaxonomyTypes();
+        this.getCurrentUserRoles();
         // console.log('test', document.getElementById('publish'));
         // document.getElementById('publish').onclick = this.onPublish;
     }
@@ -361,7 +366,8 @@ export default class AddFieldComponent extends Component {
                 options[optionsKey] = response.data;
                 postTypeArray.push(options);
                 this.optionsFilterByPostTypePostObject = postTypeArray;
-                this.optionsFilterByPostTypePageLink = postTypeArray;                
+                this.optionsFilterByPostTypePageLink = postTypeArray;
+                this.optionsFilterByPostTypeRelationship = postTypeArray;                
             }
         }        
         catch (e) {
@@ -393,12 +399,40 @@ export default class AddFieldComponent extends Component {
                 postTaxonomyArray.push(options);
                 this.optionsFilterByTaxonomyPostObject = postTaxonomyArray;
                 this.optionsFilterByTaxonomyPageLink = postTaxonomyArray;
+                this.optionsFilterByTaxonomyRelationship = postTaxonomyArray;
             }
         }        
         catch (e) {
             console.log(e)
         }
     }
+
+    async getCurrentUserRoles() {
+        var formData = new FormData();  
+        formData.set('action', 'getCurrentUserRole');     
+        try {
+            const response = await axios({
+                method: 'post',
+                url: ajaxurl,
+                data: formData,
+                config: { headers: { 'Content-Type': 'multipart/form-data' } }
+            });
+            
+            if(response.status === 200) {
+                console.log("Current User Roles Response", response.data);
+                var options = {};
+                var optionsKey = "options";
+                var currentUserRoleArray = [];
+                options[optionsKey] = response.data;
+                currentUserRoleArray.push(options);
+                this.optionsUserRoles = currentUserRoleArray;
+            }
+        }
+        catch (e) {
+            console.log(e);
+        }
+    }
+
 
     checkClosedField(index) {
         for(var i=0; i<this.state.closedFieldComponents.length; i++) {
@@ -998,6 +1032,116 @@ export default class AddFieldComponent extends Component {
             this.context.addedFieldsComponentArray.push(index+1); 
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
         }
+        if(this.context.fieldTypeArray[index].label === "Relationship") {
+            this.context.fieldLabelArray[index+1] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index+1] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index+1]= {label: "Relationship", value: "Relationship"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index+1] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index+1] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.filterByPostTypeRelationshipArray[index+1] = "";
+            this.context.setFilterByPostTypeRelationshipArray(this.context.filterByPostTypeRelationshipArray);
+            this.context.filterByTaxonomyRelationshipArray[index+1] = "";
+            this.context.setFilterByTaxonomyRelationshipArray(this.context.filterByTaxonomyRelationshipArray);
+            this.context.searchRelationshipArray[index+1] = 0;
+            this.context.setSearchRelationshipArray(this.context.searchRelationshipArray);
+            this.context.postTypeRelationshipArray[index+1] = 0;
+            this.context.setPostTypeRelationshipArray(this.context.postTypeRelationshipArray);
+            this.context.taxonomyRelationshipArray[index+1] = 0;
+            this.context.setTaxonomyRelationshipArray(this.context.taxonomyRelationshipArray);
+            this.context.filtersRelationshipArray[index+1] = "";
+            this.context.setFiltersRelationshipArray(this.context.filtersRelationshipArray);
+            this.context.featuredImageRelationshipArray[index+1] = 0;
+            this.context.setFeaturedImageRelationshipArray(this.context.featuredImageRelationshipArray);
+            this.context.elementsRelationshipArray[index+1] = "";
+            this.context.setElementsRelationshipArray(this.context.elementsRelationshipArray);
+            this.context.minimumPostsRelationshipArray[index+1] = "";
+            this.context.setMinimumPostsRelationshipArray(this.context.minimumPostsRelationshipArray);
+            this.context.maximumPostsRelationshipArray[index+1] = "";
+            this.context.setMaximumPostsRelationshipArray(this.context.maximumPostsRelationshipArray);
+            this.context.postObjectRelationshipArray[index+1] = 0;
+            this.context.setPostObjectRelationshipArray(this.context.postObjectRelationshipArray);
+            this.context.postIdRelationshipArray[index+1] = 0;
+            this.context.setPostIdRelationshipArray(this.context.postIdRelationshipArray);
+            this.context.returnFormatRelationshipArray[index+1] = "";
+            this.context.setReturnFormatRelationshipArray(this.context.returnFormatRelationshipArray);
+            this.context.conditionalLogicRelationshipArray[index+1] = 0;
+            this.context.setConditionalLogicRelationshipArray(this.context.conditionalLogicRelationshipArray);
+            this.context.wrapperAttributesRelationshipArray[index+1] = "";
+            this.context.setWrapperAttributesRelationshipArray(this.context.wrapperAttributesRelationshipArray);
+            this.context.addedFieldsComponentArray.push(index+1); 
+            this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
+        }
+        if(this.context.fieldTypeArray[index].label === "Taxonomy") {
+            this.context.fieldLabelArray[index+1] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index+1] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index+1]= {label: "Taxonomy", value: "Taxonomy"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index+1] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.taxonomyTaxonomyArray[index+1] = "";
+            this.context.setTaxonomyTaxonomyArray(this.context.taxonomyTaxonomyArray);
+            this.context.appearanceTaxonomyArray[index+1] = "";
+            this.context.setAppearanceTaxonomyArray(this.context.appearanceTaxonomyArray);
+            this.context.createTermsTaxonomyArray[index+1] = 0;
+            this.context.setCreateTermsTaxonomyArray(this.context.createTermsTaxonomyArray);
+            this.context.saveTermsTaxonomyArray[index+1] = 0;
+            this.context.setSaveTermsTaxonomyArray(this.context.saveTermsTaxonomyArray);
+            this.context.loadTermsTaxonomyArray[index+1] = 0;
+            this.context.setLoadTermsTaxonomyArray(this.context.loadTermsTaxonomyArray);
+            this.context.termObjectTaxonomyArray[index+1] = 0;
+            this.context.setTermObjectTaxonomyArray(this.context.termObjectTaxonomyArray);
+            this.context.termIdTaxonomyArray[index+1] = 0;
+            this.context.setTermIdTaxonomyArray(this.context.termIdTaxonomyArray);
+            this.context.returnValueTaxonomyArray[index+1] = "";
+            this.context.setReturnValueTaxonomyArray(this.context.returnValueTaxonomyArray);
+            this.context. conditionalLogicTaxonomyArray[index+1] = 0;
+            this.context.setConditionalLogicTaxonomyArray(this.context.conditionalLogicTaxonomyArray);
+            this.context.wrapperAttributesTaxonomyArray[index+1] = "";
+            this.context.setWrapperAttributesTaxonomyArray(this.context.wrapperAttributesTaxonomyArray);
+            this.context.addedFieldsComponentArray.push(index+1); 
+            this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
+        }
+        if(this.context.fieldTypeArray[index].label === "User") {
+            this.context.fieldLabelArray[index+1] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index+1] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index+1]= {label: "User", value: "User"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index+1] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index+1] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.filterByRoleUserArray[index+1] = "";
+            this.context.setFilterByRoleUserArray(this.context.filterByRoleUserArray);
+            this.context.allowNullUserArray[index+1] = 0;
+            this.context.setAllowNullUserArray(this.context.allowNullUserArray);
+            this.context.selectMultipleValuesUserArray[index+1] = 0;
+            this.context.setSelectMultipleValuesUserArray(this.context.selectMultipleValuesUserArray);
+            this.context.userArrayUserArray[index+1] = 0;
+            this.context.setUserArrayUserArray(this.context.userArrayUserArray);
+            this.context.userObjectUserArray[index+1] = 0;
+            this.context.setUserObjectUserArray(this.context.userObjectUserArray);
+            this.context.userIdUserArray[index+1] = 0;
+            this.context.setUserIdUserArray(this.context.userIdUserArray);
+            this.context.returnFormatUserArray[index+1] = "";
+            this.context.setReturnFormatUserArray(this.context.returnFormatUserArray);
+            this.context.conditionalLogicUserArray[index+1] = 0;
+            this.context.setConditionalLogicUserArray(this.context.conditionalLogicUserArray);
+            this.context.wrapperAttributesUserArray[index+1] = "";
+            this.context.setWrapperAttributesUserArray(this.context.wrapperAttributesUserArray);
+            this.context.addedFieldsComponentArray.push(index+1); 
+            this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
+        }
     }
 
     updateFieldComponentFieldTypeChange(index) {
@@ -1534,6 +1678,110 @@ export default class AddFieldComponent extends Component {
             this.context.setConditionalLogicPageLinkArray(this.context.conditionalLogicPageLinkArray);
             this.context.wrapperAttributesPageLinkArray[index] = "";
             this.context.setWrapperAttributesPageLinkArray(this.context.wrapperAttributesPageLinkArray);
+        }
+        if(this.context.fieldTypeArray[index].label === "Relationship") {
+            this.context.fieldLabelArray[index] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index]= {label: "Relationship", value: "Relationship"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.filterByPostTypeRelationshipArray[index] = "";
+            this.context.setFilterByPostTypeRelationshipArray(this.context.filterByPostTypeRelationshipArray);
+            this.context.filterByTaxonomyRelationshipArray[index] = "";
+            this.context.setFilterByTaxonomyRelationshipArray(this.context.filterByTaxonomyRelationshipArray);
+            this.context.searchRelationshipArray[index] = 0;
+            this.context.setSearchRelationshipArray(this.context.searchRelationshipArray);
+            this.context.postTypeRelationshipArray[index] = 0;
+            this.context.setPostTypeRelationshipArray(this.context.postTypeRelationshipArray);
+            this.context.taxonomyRelationshipArray[index] = 0;
+            this.context.setTaxonomyRelationshipArray(this.context.taxonomyRelationshipArray);
+            this.context.filtersRelationshipArray[index] = "";
+            this.context.setFiltersRelationshipArray(this.context.filtersRelationshipArray);
+            this.context.featuredImageRelationshipArray[index] = 0;
+            this.context.setFeaturedImageRelationshipArray(this.context.featuredImageRelationshipArray);
+            this.context.elementsRelationshipArray[index] = "";
+            this.context.setElementsRelationshipArray(this.context.elementsRelationshipArray);
+            this.context.minimumPostsRelationshipArray[index] = "";
+            this.context.setMinimumPostsRelationshipArray(this.context.minimumPostsRelationshipArray);
+            this.context.maximumPostsRelationshipArray[index] = "";
+            this.context.setMaximumPostsRelationshipArray(this.context.maximumPostsRelationshipArray);
+            this.context.postObjectRelationshipArray[index] = 0;
+            this.context.setPostObjectRelationshipArray(this.context.postObjectRelationshipArray);
+            this.context.postIdRelationshipArray[index] = 0;
+            this.context.setPostIdRelationshipArray(this.context.postIdRelationshipArray);
+            this.context.returnFormatRelationshipArray[index] = "";
+            this.context.setReturnFormatRelationshipArray(this.context.returnFormatRelationshipArray);
+            this.context.conditionalLogicRelationshipArray[index] = 0;
+            this.context.setConditionalLogicRelationshipArray(this.context.conditionalLogicRelationshipArray);
+            this.context.wrapperAttributesRelationshipArray[index] = "";
+            this.context.setWrapperAttributesRelationshipArray(this.context.wrapperAttributesRelationshipArray);
+        }
+        if(this.context.fieldTypeArray[index].label === "Taxonomy") {
+            this.context.fieldLabelArray[index] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index]= {label: "Taxonomy", value: "Taxonomy"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.taxonomyTaxonomyArray[index] = "";
+            this.context.setTaxonomyTaxonomyArray(this.context.taxonomyTaxonomyArray);
+            this.context.appearanceTaxonomyArray[index] = "";
+            this.context.setAppearanceTaxonomyArray(this.context.appearanceTaxonomyArray);
+            this.context.createTermsTaxonomyArray[index] = 0;
+            this.context.setCreateTermsTaxonomyArray(this.context.createTermsTaxonomyArray);
+            this.context.saveTermsTaxonomyArray[index] = 0;
+            this.context.setSaveTermsTaxonomyArray(this.context.saveTermsTaxonomyArray);
+            this.context.loadTermsTaxonomyArray[index] = 0;
+            this.context.setLoadTermsTaxonomyArray(this.context.loadTermsTaxonomyArray);
+            this.context.termObjectTaxonomyArray[index] = 0;
+            this.context.setTermObjectTaxonomyArray(this.context.termObjectTaxonomyArray);
+            this.context.termIdTaxonomyArray[index] = 0;
+            this.context.setTermIdTaxonomyArray(this.context.termIdTaxonomyArray);
+            this.context.returnValueTaxonomyArray[index] = "";
+            this.context.setReturnValueTaxonomyArray(this.context.returnValueTaxonomyArray);
+            this.context. conditionalLogicTaxonomyArray[index] = 0;
+            this.context.setConditionalLogicTaxonomyArray(this.context.conditionalLogicTaxonomyArray);
+            this.context.wrapperAttributesTaxonomyArray[index] = "";
+            this.context.setWrapperAttributesTaxonomyArray(this.context.wrapperAttributesTaxonomyArray);
+        }
+        if(this.context.fieldTypeArray[index].label === "User") {
+            this.context.fieldLabelArray[index] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index]= {label: "User", value: "User"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.filterByRoleUserArray[index] = "";
+            this.context.setFilterByRoleUserArray(this.context.filterByRoleUserArray);
+            this.context.allowNullUserArray[index] = 0;
+            this.context.setAllowNullUserArray(this.context.allowNullUserArray);
+            this.context.selectMultipleValuesUserArray[index] = 0;
+            this.context.setSelectMultipleValuesUserArray(this.context.selectMultipleValuesUserArray);
+            this.context.userArrayUserArray[index] = 0;
+            this.context.setUserArrayUserArray(this.context.userArrayUserArray);
+            this.context.userObjectUserArray[index] = 0;
+            this.context.setUserObjectUserArray(this.context.userObjectUserArray);
+            this.context.userIdUserArray[index] = 0;
+            this.context.setUserIdUserArray(this.context.userIdUserArray);
+            this.context.returnFormatUserArray[index] = "";
+            this.context.setReturnFormatUserArray(this.context.returnFormatUserArray);
+            this.context.conditionalLogicUserArray[index] = 0;
+            this.context.setConditionalLogicUserArray(this.context.conditionalLogicUserArray);
+            this.context.wrapperAttributesUserArray[index] = "";
+            this.context.setWrapperAttributesUserArray(this.context.wrapperAttributesUserArray);
         }
     }
 
@@ -3106,7 +3354,8 @@ export default class AddFieldComponent extends Component {
                                         placeholder="All post types"
                                         // defaultValue={this.optionsFilterByPostType.options[0]}
                                         isMulti
-                                        options={this.optionsFilterByPostType}
+                                        options={this.optionsFilterByPostTypeRelationship}
+                                        onChange={(options) => { this.context.filterByPostTypeRelationshipArray[index] = options; this.context.setFilterByPostTypeRelationshipArray(this.context.filterByPostTypeRelationshipArray); }}
                                         // styles={colourStyles}
                                 />
                                 </td>
@@ -3119,7 +3368,8 @@ export default class AddFieldComponent extends Component {
                                         placeholder="All taxonomies"
                                         // defaultValue={this.optionsFilterByPostType.options[0]}
                                         isMulti
-                                        options={this.optionsFilterByTaxonomy}
+                                        options={this.optionsFilterByTaxonomyRelationship}
+                                        onChange={(options) => {this.context.filterByTaxonomyRelationshipArray[index] = options; this.context.setFilterByTaxonomyRelationshipArray(this.context.filterByTaxonomyRelationshipArray); }}
                                         // styles={colourStyles}
                                 />
                                 </td>
@@ -3127,47 +3377,47 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td  className="border" style={{width: "5%"}}> <label><b>Filters</b></label></td>
                                 <td className="border" colspan="9">
-                                    <input type="checkbox" id="search" name="search" value="Search" />
+                                    <input type="checkbox" id="relationshipsearch" name="search" value="relationshipsearch" onClick={(event) => { if(event.target.checked) { this.context.searchRelationshipArray[index] = 1; this.context.setSearchRelationshipArray(this.context.searchRelationshipArray); } else{ this.context.searchRelationshipArray[index] = 0; this.context.setSearchRelationshipArray(this.context.searchRelationshipArray); } this.context.filtersRelationshipArray[index] = [{"search": this.context.searchRelationshipArray[index]}, {"posttype": this.context.postTypeRelationshipArray[index]}, {"taxonomy": this.context.taxonomyRelationshipArray[index]} ]; this.context.setFiltersRelationshipArray(this.context.filtersRelationshipArray); }} />
                                     <label for="search"> Search</label><br></br>
-                                    <input type="checkbox" id="posttype" name="posttype" value="Post Type" />
+                                    <input type="checkbox" id="relationshipposttype" name="posttype" value="relationshipposttype" onClick={(event) => { if(event.target.checked) { this.context.postTypeRelationshipArray[index] = 1; this.context.setPostTypeRelationshipArray(this.context.postTypeRelationshipArray); } else{ this.context.postTypeRelationshipArray[index] = 0; this.context.setPostTypeRelationshipArray(this.context.postTypeRelationshipArray); } this.context.filtersRelationshipArray[index] = [{"search": this.context.searchRelationshipArray[index]}, {"posttype": this.context.postTypeRelationshipArray[index]}, {"taxonomy": this.context.taxonomyRelationshipArray[index]} ]; this.context.setFiltersRelationshipArray(this.context.filtersRelationshipArray); }} />
                                     <label for="posttype"> Post Type</label><br></br>
-                                    <input type="checkbox" id="taxonomy" name="taxonomy" value="Taxonomy" />
+                                    <input type="checkbox" id="relationshiptaxonomy" name="taxonomy" value="relationshiptaxonomy" onClick={(event) => { if(event.target.checked) { this.context.taxonomyRelationshipArray[index] = 1; this.context.setTaxonomyRelationshipArray(this.context.taxonomyRelationshipArray); } else{ this.context.taxonomyRelationshipArray[index] = 0; this.context.setTaxonomyRelationshipArray(this.context.taxonomyRelationshipArray); } this.context.filtersRelationshipArray[index] = [{"search": this.context.searchRelationshipArray[index]}, {"posttype": this.context.postTypeRelationshipArray[index]}, {"taxonomy": this.context.taxonomyRelationshipArray[index]} ]; this.context.setFiltersRelationshipArray(this.context.filtersRelationshipArray); }} />
                                     <label for="taxonomy"> Taxonomy</label><br></br>
                                 </td>
                             </tr> 
                             <tr className="border col-md-12">
                                 <td  className="border" style={{width: "5%"}}> <label><b>Elements</b></label><p><i>Specify the returned value on front end</i></p></td>
                                 <td className="border" colspan="9">
-                                    <input type="checkbox" id="search" name="search" value="Search" />
+                                    <input type="checkbox" id="search" name="search" value="Search" onClick={(event) => { if(event.target.checked) { this.context.featuredImageRelationshipArray[index] = 1; this.context.setFeaturedImageRelationshipArray(this.context.featuredImageRelationshipArray); } this.context.elementsRelationshipArray[index] = [ {"featuredimage": this.context.featuredImageRelationshipArray[index]} ]; this.context.setElementsRelationshipArray(this.context.elementsRelationshipArray); }} />
                                     <label for="search">Featured Image</label><br></br>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                             <td className="border" style={{width: "5%"}}> <label><b>Minimum posts</b></label></td>
                             <td className="border" colspan="9">
-                                <input className="form-control" type="number" id="relationshipminimumposts"></input>
+                                <input className="form-control" type="number" id="relationshipminimumposts" onChange={(event) => { this.context.minimumPostsRelationshipArray[index] = event.target.value; this.context.setMinimumPostsRelationshipArray(this.context.minimumPostsRelationshipArray); }} ></input>
                             </td>
                         </tr>
                         <tr className="border col-md-12">
                             <td className="border" style={{width: "5%"}}> <label><b>Maximum posts</b></label></td>
                             <td className="border" colspan="9">
-                                <input className="form-control" type="number" id="relationshipmaximumposts"></input>
+                                <input className="form-control" type="number" id="relationshipmaximumposts" onChange={(event) => { this.context.maximumPostsRelationshipArray[index] = event.target.value; this.context.setMaximumPostsRelationshipArray(this.context.maximumPostsRelationshipArray); }} ></input>
                             </td>
                         </tr>
                         <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Return Format</b></label></td>
                                 <td className="border" colspan="9">
-                                    <input type="radio" id="postobjectreturnformat" name="gender" value="male" />
-                                    <label for="male">Post Object</label>
-                                    <input type="radio" id="postobjectretuenformat" name="gender" value="female" />
-                                    <label for="female">Post ID</label>
+                                    <input type="radio"  id="relationshippostobject" value="relationshippostobject" checked={(this.context.postObjectRelationshipArray[index] == 1) ? true : false} onClick ={(event) => { if(event.target.checked) { this.context.postObjectRelationshipArray[index] = 1; this.context.postIdRelationshipArray[index] = 0; this.context.setPostObjectRelationshipArray(this.context.postObjectRelationshipArray); this.context.setPostIdRelationshipArray(this.context.postIdRelationshipArray); this.context.returnFormatRelationshipArray[index] = [{"postobject": this.context.postObjectRelationshipArray[index]}, {"postid": this.context.postIdRelationshipArray[index]} ]; this.context.setReturnFormatRelationshipArray(this.context.returnFormatRelationshipArray); }  }} />
+                                    <label for="relationshippostobject">Post Object</label>
+                                    <input type="radio" id="relationsshippostid" value="relationsshippostid" checked={(this.context.postIdRelationshipArray[index] == 1) ? true : false} onClick ={(event) => { if(event.target.checked) { this.context.postIdRelationshipArray[index] = 1; this.context.setPostIdRelationshipArray(this.context.postIdRelationshipArray); this.context.postObjectRelationshipArray[index] = 0;  this.context.setPostObjectRelationshipArray(this.context.postObjectRelationshipArray); this.context.returnFormatRelationshipArray[index] = [{"postobject": this.context.postObjectRelationshipArray[index]}, {"postid": this.context.postIdRelationshipArray[index]} ]; this.context.setReturnFormatRelationshipArray(this.context.returnFormatRelationshipArray); }  }} />
+                                    <label for="relationsshippostid">Post ID</label>
                                 </td>
                         </tr> 
                         <tr className="border col-md-12">
                             <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                             <td className="border" colspan="9">
                                 <label className="switch">
-                                    <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                    <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicRelationshipArray[index] = 1; this.context.setConditionalLogicRelationshipArray(this.context.conditionalLogicRelationshipArray); } else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicRelationshipArray[index] = 0; this.context.setConditionalLogicRelationshipArray(this.context.conditionalLogicRelationshipArray); }}}/>
                                     <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                     
                                 </label>
@@ -3177,27 +3427,27 @@ export default class AddFieldComponent extends Component {
                             <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
                             <td className="border" colspan="3">
                                 <label className="border mb-0">width</label>
-                                <input className="form-control" type="number"></input>
+                                <input className="form-control" type="number" onBlur={(event)=>{if(this.context.wrapperAttributesRelationshipArray[index] == "") { console.log("width"); this.context.wrapperAttributesRelationshipArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var width = {"width" : event.target.value}; this.context.wrapperAttributesRelationshipArray[index][0] = width; this.context.setWrapperAttributesRelationshipArray(this.context.wrapperAttributesRelationshipArray); }}></input>
                                 <label className="border mb-0">%</label>
                             </td>
                             <td className="border" colspan="3">
                                 <label className="border mb-0">class</label>
-                                <input className="form-control" type="text"></input>
+                                <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesRelationshipArray[index] == "") { console.log("class"); this.context.wrapperAttributesRelationshipArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var classWrapper = {"class" : event.target.value}; this.context.wrapperAttributesRelationshipArray[index][1] = classWrapper; this.context.setWrapperAttributesRelationshipArray(this.context.wrapperAttributesRelationshipArray); }}></input>
                             </td>
                             <td className="border" colspan="3">
                                 <label className="border mb-0">id</label>
-                                <input className="form-control" type="text"></input>
+                                <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesRelationshipArray[index] == "") { console.log("id"); this.context.wrapperAttributesRelationshipArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var id = {"id" : event.target.value}; this.context.wrapperAttributesRelationshipArray[index][2] = id; this.context.setWrapperAttributesRelationshipArray(this.context.wrapperAttributesRelationshipArray); }} ></input>
                             </td>
                         </tr>
                             <tr className="border col-md-12">
                             <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
                             <td className="border" colspan="9">
-                                <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true}); this.state.closedFieldComponents.push(index); this.setState({closedFieldComponents: this.state.closedFieldComponents}); }}>Close Field</button>
                             </td>
                         </tr>
                         <tr className="border col-md-12">
                             <td className="border" colspan="12">
-                                <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index); }}>Add Field</button>
                             </td>
                         </tr>                                     
                          </> : (this.context.fieldTypeArray[index].label === "Taxonomy") ?
@@ -3205,21 +3455,21 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td  className="border" style={{width: "5%"}}> <label><b>Taxonomy</b></label><p><i>Select the taxonomy to be displayed</i></p></td>
                                 <td className="border" colspan="9">
-                                    <Select value={this.state.relationTaxonomy} options={this.optionsRelationTaxonomy} onChange={value => this.setState({relationTaxonomy: value})}></Select>
+                                    <Select value={this.context.taxonomyTaxonomyArray[index]} options={this.optionsRelationTaxonomy} onChange={(value) => {this.context.taxonomyTaxonomyArray[index] = value; this.context.setTaxonomyTaxonomyArray(this.context.taxonomyTaxonomyArray); }}></Select>
                                 </td>
                             </tr>
                                                  
                             <tr className="border col-md-12">
                                 <td  className="border" style={{width: "5%"}}> <label><b>Appearance</b></label><p><i>Select the appearance of this field</i></p></td>
                                 <td className="border" colspan="9">
-                                    <Select value={this.state.relationAppearance} options={this.optionsRelationAppearance} onChange={value => this.setState({relationAppearance: value})}></Select>   
+                                    <Select value={this.context.appearanceTaxonomyArray[index]} options={this.optionsRelationAppearance} onChange={(value) => { this.context.appearanceTaxonomyArray[index] = value; this.context.setAppearanceTaxonomyArray(this.context.appearanceTaxonomyArray); }}></Select>   
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Create Terms</b></label><p><i>Allow new terms to be created whilst editing</i></p></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({createTermsRelation: "yes"})} else {this.setState({createTermsRelation: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({createTermsRelation: "yes"}); this.context.createTermsTaxonomyArray[index] = 1; this.context.setCreateTermsTaxonomyArray(this.context.createTermsTaxonomyArray); } else {this.setState({createTermsRelation: "no"}); this.context.createTermsTaxonomyArray[index] = 0; this.context.setCreateTermsTaxonomyArray(this.context.createTermsTaxonomyArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.createTermsRelation == "yes") ? "left" : "right"}}>{this.state.createTermsRelation}</span>
                                         
                                     </label>
@@ -3229,7 +3479,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Save Terms</b></label><p><i>Connect selected terms to the post</i></p></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({saveTermsRelation: "yes"})} else {this.setState({saveTermsRelation: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({saveTermsRelation: "yes"}); this.context.saveTermsTaxonomyArray[index] = 1; this.context.setSaveTermsTaxonomyArray(this.context.saveTermsTaxonomyArray); } else {this.setState({saveTermsRelation: "no"}); this.context.saveTermsTaxonomyArray[index] = 0; this.context.setSaveTermsTaxonomyArray(this.context.saveTermsTaxonomyArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.saveTermsRelation == "yes") ? "left" : "right"}}>{this.state.saveTermsRelation}</span>
                                         
                                     </label>
@@ -3239,7 +3489,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Load Terms</b></label><p><i>Load value from posts terms</i></p></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({loadTermsRelation: "yes"})} else {this.setState({loadTermsRelation: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({loadTermsRelation: "yes"}); this.context.loadTermsTaxonomyArray[index] = 1; this.context.setLoadTermsTaxonomyArray(this.context.loadTermsTaxonomyArray); } else {this.setState({loadTermsRelation: "no"}); this.context.loadTermsTaxonomyArray[index] = 0; this.context.setLoadTermsTaxonomyArray(this.context.loadTermsTaxonomyArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.loadTermsRelation == "yes") ? "left" : "right"}}>{this.state.loadTermsRelation}</span>
                                         
                                     </label>
@@ -3248,17 +3498,17 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Return Value</b></label></td>
                                 <td className="border" colspan="9">
-                                    <input type="radio" id="male" name="gender" value="male" />
-                                    <label for="male">Term Object</label>
-                                    <input type="radio" id="female" name="gender" value="female" />
-                                    <label for="female">Term ID</label>
+                                    <input type="radio" id="taxonomytermobject" value="taxonomytermobject" checked={(this.context.termObjectTaxonomyArray[index] == 1) ? true : false} onClick={(event) => { if(event.target.checked){ this.context.termObjectTaxonomyArray[index] = 1; this.context.termIdTaxonomyArray[index] = 0; this.context.setTermObjectTaxonomyArray(this.context.termObjectTaxonomyArray); this.context.setTermIdTaxonomyArray(this.context.termIdTaxonomyArray); this.context.returnValueTaxonomyArray[index] = [{ "termobject": this.context.termObjectTaxonomyArray[index] }, {"termid": this.context.termIdTaxonomyArray[index]} ]; this.context.setReturnValueTaxonomyArray(this.context.returnValueTaxonomyArray); } }}/>
+                                    <label for="taxonomytermobject">Term Object</label>
+                                    <input type="radio" id="taxonomytermid" value="taxonomytermid" checked={(this.context.termIdTaxonomyArray[index] == 1) ? true : false} onClick={(event) => { if(event.target.checked){ this.context.termIdTaxonomyArray[index] = 1; this.context.termObjectTaxonomyArray[index] = 0; this.context.setTermIdTaxonomyArray(this.context.termIdTaxonomyArray); this.context.setTermObjectTaxonomyArray(this.context.termObjectTaxonomyArray); this.context.returnValueTaxonomyArray[index] = [{ "termobject": this.context.termObjectTaxonomyArray[index] }, {"termid": this.context.termIdTaxonomyArray[index]} ]; this.context.setReturnValueTaxonomyArray(this.context.returnValueTaxonomyArray); } }}/>
+                                    <label for="taxonomytermid">Term ID</label>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicTaxonomyArray[index] = 1; this.context.setConditionalLogicTaxonomyArray(this.context.conditionalLogicTaxonomyArray); } else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicTaxonomyArray[index] = 0; this.context.setConditionalLogicTaxonomyArray(this.context.conditionalLogicTaxonomyArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         
                                     </label>
@@ -3268,27 +3518,27 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">width</label>
-                                    <input className="form-control" type="number"></input>
+                                    <input className="form-control" type="number" onBlur={(event)=>{if(this.context.wrapperAttributesTaxonomyArray[index] == "") { console.log("width"); this.context.wrapperAttributesTaxonomyArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var width = {"width" : event.target.value}; this.context.wrapperAttributesTaxonomyArray[index][0] = width; this.context.setWrapperAttributesTaxonomyArray(this.context.wrapperAttributesTaxonomyArray); }}></input>
                                     <label className="border mb-0">%</label>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">class</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesTaxonomyArray[index] == "") { console.log("class"); this.context.wrapperAttributesTaxonomyArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var classWrapper = {"class" : event.target.value}; this.context.wrapperAttributesTaxonomyArray[index][1] = classWrapper; this.context.setWrapperAttributesTaxonomyArray(this.context.wrapperAttributesTaxonomyArray); }}></input>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">id</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesTaxonomyArray[index] == "") { console.log("id"); this.context.wrapperAttributesTaxonomyArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var id = {"id" : event.target.value}; this.context.wrapperAttributesTaxonomyArray[index][2] = id; this.context.setWrapperAttributesTaxonomyArray(this.context.wrapperAttributesTaxonomyArray); }}></input>
                                 </td>
                             </tr>
                              <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
                                 <td className="border" colspan="9">
-                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{ this.setState({showFieldDetails: true}); this.state.closedFieldComponents.push(index); this.setState({closedFieldComponents: this.state.closedFieldComponents}); }}>Close Field</button>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr>                             
                          </> : (this.context.fieldTypeArray[index].label === "User") ?
@@ -3302,6 +3552,7 @@ export default class AddFieldComponent extends Component {
                                         // defaultValue={this.optionsFilterByPostType.options[0]}
                                         isMulti
                                         options={this.optionsUserRoles}
+                                        onChange={(options) => { this.context.filterByRoleUserArray[index] = options; this.context.setFilterByRoleUserArray(this.context.filterByRoleUserArray); }}
                                         // styles={colourStyles}
                                     />
                                 </td>
@@ -3310,7 +3561,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Allow Null?</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({allowNullRelation: "yes"})} else {this.setState({allowNullRelation: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){ this.setState({allowNullRelation: "yes"}); this.context.allowNullUserArray[index] = 1; this.context.setAllowNullUserArray(this.context.allowNullUserArray); } else { this.setState({allowNullRelation: "no"}); this.context.allowNullUserArray[index] = 0; this.context.setAllowNullUserArray(this.context.allowNullUserArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.allowNullRelation == "yes") ? "left" : "right"}}>{this.state.allowNullRelation}</span>
                                         
                                     </label>
@@ -3320,7 +3571,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Select multiple values?</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({userSelectMultipleValues: "yes"})} else {this.setState({userSelectMultipleValues: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({userSelectMultipleValues: "yes"}); this.context.selectMultipleValuesUserArray[index] = 1; this.context.setSelectMultipleValuesUserArray(this.context.selectMultipleValuesUserArray); } else {this.setState({userSelectMultipleValues: "no"}); this.context.selectMultipleValuesUserArray[index] = 0; this.context.setSelectMultipleValuesUserArray(this.context.selectMultipleValuesUserArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.userSelectMultipleValues == "yes") ? "left" : "right"}}>{this.state.userSelectMultipleValues}</span>
                                         
                                     </label>
@@ -3329,11 +3580,11 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Return Format</b></label><p><i>Appears within the input</i></p></td>
                                 <td className="border" colspan="9">
-                                    <input type="radio" id="male" name="gender" value="male" />
+                                    <input type="radio" id="useruserarray" value="useruserarray" checked={(this.context.userArrayUserArray[index] == 1) ? true : false} onClick={(event) => {if(event.target.checked) { this.context.userArrayUserArray[index] = 1; this.context.userObjectUserArray[index] = 0; this.context.userIdUserArray[index] = 0; this.context.setUserArrayUserArray(this.context.userArrayUserArray); this.context.setUserObjectUserArray(this.context.userObjectUserArray); this.context.setUserIdUserArray(this.context.userIdUserArray); this.context.returnFormatUserArray[index] = [ {"userarray": this.context.userArrayUserArray[index]}, {"userobject": this.context.userObjectUserArray[index]}, {"userid": this.context.userIdUserArray[index]} ]; this.context.setReturnFormatUserArray(this.context.returnFormatUserArray); } }}/>
                                     <label for="male">User Array</label>
-                                    <input type="radio" id="female" name="gender" value="female" />
+                                    <input type="radio" id="useruserobject" value="useruserobject" checked={(this.context.userObjectUserArray[index] == 1) ? true : false} onClick={(event) => { if(event.target.checked) { this.context.userObjectUserArray[index] = 1; this.context.userIdUserArray[index] = 0; this.context.userArrayUserArray[index] = 0; this.context.setUserObjectUserArray(this.context.userObjectUserArray); this.context.setUserIdUserArray(this.context.userIdUserArray); this.context.setUserArrayUserArray(this.context.userArrayUserArray); this.context.returnFormatUserArray[index] = [ {"userarray": this.context.userArrayUserArray[index]}, {"userobject": this.context.userObjectUserArray[index]}, {"userid": this.context.userIdUserArray[index]} ]; this.context.setReturnFormatUserArray(this.context.returnFormatUserArray); } }} />
                                     <label for="female">User Object</label>
-                                    <input type="radio" id="other" name="gender" value="other" />
+                                    <input type="radio" id="useruserid" value="useruserid" checked={(this.context.userIdUserArray[index] == 1) ? true : false} onClick={(event) => { if(event.target.checked) { this.context.userIdUserArray[index] = 1; this.context.userArrayUserArray[index] = 0; this.context.userObjectUserArray[index] = 0; this.context.setUserIdUserArray(this.context.userIdUserArray); this.context.setUserArrayUserArray(this.context.userArrayUserArray); this.context.setUserObjectUserArray(this.context.userObjectUserArray); this.context.returnFormatUserArray[index] = [ {"userarray": this.context.userArrayUserArray[index]}, {"userobject": this.context.userObjectUserArray[index]}, {"userid": this.context.userIdUserArray[index]} ]; this.context.setReturnFormatUserArray(this.context.returnFormatUserArray); } }} />
                                     <label for="other">User ID</label>
                                 </td>
                             </tr>
@@ -3341,7 +3592,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicUserArray[index] = 1; this.context.setConditionalLogicUserArray(this.context.conditionalLogicUserArray); } else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicUserArray[index] = 0; this.context.setConditionalLogicUserArray(this.context.conditionalLogicUserArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         
                                     </label>
@@ -3351,27 +3602,27 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">width</label>
-                                    <input className="form-control" type="number"></input>
+                                    <input className="form-control" type="number" onBlur={(event)=>{if(this.context.wrapperAttributesUserArray[index] == "") { console.log("width"); this.context.wrapperAttributesUserArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var width = {"width" : event.target.value}; this.context.wrapperAttributesUserArray[index][0] = width; this.context.setWrapperAttributesUserArray(this.context.wrapperAttributesUserArray); }}></input>
                                     <label className="border mb-0">%</label>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">class</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesUserArray[index] == "") { console.log("class"); this.context.wrapperAttributesUserArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var classWrapper = {"class" : event.target.value}; this.context.wrapperAttributesUserArray[index][1] = classWrapper; this.context.setWrapperAttributesUserArray(this.context.wrapperAttributesUserArray); }}></input>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">id</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesUserArray[index] == "") { console.log("id"); this.context.wrapperAttributesUserArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var id = {"id" : event.target.value}; this.context.wrapperAttributesUserArray[index][2] = id; this.context.setWrapperAttributesUserArray(this.context.wrapperAttributesUserArray); }} ></input>
                                 </td>
                             </tr>
                              <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
                                 <td className="border" colspan="9">
-                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{ this.setState({showFieldDetails: true}); this.state.closedFieldComponents.push(index); this.setState({closedFieldComponents: this.state.closedFieldComponents}); }}>Close Field</button>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr>
                             
@@ -3441,7 +3692,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr>
                          </> : (this.context.fieldTypeArray[index].label === "Date Picker") ?
