@@ -555,7 +555,7 @@ export default class SettingsIndex extends Component {
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;
             }
-             if(this.context.fieldTypeArray[i].label === "User") {
+            if(this.context.fieldTypeArray[i].label === "User") {
                 var val = [
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
@@ -568,6 +568,24 @@ export default class SettingsIndex extends Component {
                     {"return_format": this.context.returnFormatUserArray[i]},
                     {"conditional_logic": this.context.conditionalLogicUserArray[i]},
                     {"wrapper_attributes": this.context.wrapperAttributesUserArray[i]},             
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+            }
+            if(this.context.fieldTypeArray[i].label === "Google Map") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"center": this.context.centerGoogleMapArray[i]},
+                    {"zoom": this.context.zoomGoogleMapArray[i]},
+                    {"height": this.context.heightGoogleMapArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicGoogleMapArray[i]},
+                    {"wrapper_attributes": this.context.wrapperAttributesGoogleMapArray[i]},             
                 ]
                 var obj = {};
                 var createdID = this.makeid(5);

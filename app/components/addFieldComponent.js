@@ -1142,6 +1142,34 @@ export default class AddFieldComponent extends Component {
             this.context.addedFieldsComponentArray.push(index+1); 
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
         }
+        if(this.context.fieldTypeArray[index].label === "Google Map") {
+            this.context.fieldLabelArray[index+1] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index+1] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index+1]= {label: "Google Map", value: "Google Map"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index+1] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index+1] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.latitudeGoogleMapArray[index+1] = "";
+            this.context.setLatitudeGoogleMapArray(this.context.latitudeGoogleMapArray);
+            this.context.longitudeGoogleMapArray[index+1] = "";
+            this.context.setLongitudeGoogleMapArray(this.context.longitudeGoogleMapArray);
+            this.context.centerGoogleMapArray[index+1] = "";
+            this.context.setCenterGoogleMapArray(this.context.centerGoogleMapArray);
+            this.context.setZoomGoogleMapArray[index+1] = "";
+            this.context.setZoomGoogleMapArray(this.context.zoomGoogleMapArray);
+            this.context.heightGoogleMapArray[index+1] = "";
+            this.context.setHeightGoogleMapArray(this.context.heightGoogleMapArray);
+            this.context.conditionalLogicGoogleMapArray[index+1] = 0;
+            this.context.setConditionalLogicGoogleMapArray(this.context.conditionalLogicGoogleMapArray);
+            this.context.wrapperAttributesGoogleMapArray[index+1] = "";
+            this.context.setWrapperAttributesGoogleMapArray(this.context.wrapperAttributesGoogleMapArray);
+            this.context.addedFieldsComponentArray.push(index+1); 
+            this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
+        }
     }
 
     updateFieldComponentFieldTypeChange(index) {
@@ -1782,6 +1810,32 @@ export default class AddFieldComponent extends Component {
             this.context.setConditionalLogicUserArray(this.context.conditionalLogicUserArray);
             this.context.wrapperAttributesUserArray[index] = "";
             this.context.setWrapperAttributesUserArray(this.context.wrapperAttributesUserArray);
+        }
+        if(this.context.fieldTypeArray[index].label === "Google Map") {
+            this.context.fieldLabelArray[index] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index]= {label: "Google Map", value: "Google Map"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.latitudeGoogleMapArray[index] = "";
+            this.context.setLatitudeGoogleMapArray(this.context.latitudeGoogleMapArray);
+            this.context.longitudeGoogleMapArray[index] = "";
+            this.context.setLongitudeGoogleMapArray(this.context.longitudeGoogleMapArray);
+            this.context.centerGoogleMapArray[index] = "";
+            this.context.setCenterGoogleMapArray(this.context.centerGoogleMapArray);
+            this.context.setZoomGoogleMapArray[index] = "";
+            this.context.setZoomGoogleMapArray(this.context.zoomGoogleMapArray);
+            this.context.heightGoogleMapArray[index] = "";
+            this.context.setHeightGoogleMapArray(this.context.heightGoogleMapArray);
+            this.context.conditionalLogicGoogleMapArray[index] = 0;
+            this.context.setConditionalLogicGoogleMapArray(this.context.conditionalLogicGoogleMapArray);
+            this.context.wrapperAttributesGoogleMapArray[index] = "";
+            this.context.setWrapperAttributesGoogleMapArray(this.context.wrapperAttributesGoogleMapArray);
         }
     }
 
@@ -3633,27 +3687,27 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" colspan="5">
                                     <div className="d-flex">
                                     <label className="border mb-0">lat</label>
-                                    <input className="form-control" type="text" placeholder="-37.81411"></input>
+                                    <input className="form-control" type="text" placeholder="-37.81411" onChange={(event) => { this.context.latitudeGoogleMapArray[index] = event.target.value; this.context.setLatitudeGoogleMapArray(this.context.latitudeGoogleMapArray); this.context.centerGoogleMapArray[index] = [{"latitude": this.context.latitudeGoogleMapArray[index]}, {"longitude": this.context.longitudeGoogleMapArray[index]} ]; this.context.setCenterGoogleMapArray(this.context.centerGoogleMapArray); }}></input>
                                     </div>
                                 </td>
                                 <td className="border" colspan="4">
                                     <div className="d-flex">
                                     <label className="border mb-0">lan</label>
-                                    <input className="form-control" type="text" placeholder="-144.96328"></input>
+                                    <input className="form-control" type="text" placeholder="-144.96328" onChange={(event) => { this.context.longitudeGoogleMapArray[index] = event.target.value; this.context.setLongitudeGoogleMapArray(this.context.longitudeGoogleMapArray); this.context.centerGoogleMapArray[index] = [{"latitude": this.context.latitudeGoogleMapArray[index]}, {"longitude": this.context.longitudeGoogleMapArray[index]} ]; this.context.setCenterGoogleMapArray(this.context.centerGoogleMapArray); }}></input>
                                     </div>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td  className="border" style={{width: "5%"}}> <label><b>Zoom</b></label><p><i>Set the initial zoom level</i></p></td>
                                 <td className="border" colspan="9">
-                                    <input className="form-control" type="text" id="zoom" placeholder="14" />
+                                    <input className="form-control" type="text" id="zoom" placeholder="14" onChange={(event) => { this.context.zoomGoogleMapArray[index] = event.target.value; this.context.setZoomGoogleMapArray(this.context.zoomGoogleMapArray); }} />
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Height</b></label><p><i>Customize the map height</i></p></td>
                                 <td className="border" colspan="9">
                                     <div className="d-flex">
-                                        <input className="form-control" type="text" placeholder="400"></input>
+                                        <input className="form-control" type="text" placeholder="400" onChange={(event) => { this.context.heightGoogleMapArray[index] = event.target.value; this.context.setHeightGoogleMapArray(this.context.heightGoogleMapArray); }}></input>
                                         <label className="border mb-0">px</label>
                                     </div>
                                 </td>
@@ -3662,7 +3716,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicGoogleMapArray[index] = 1; this.context.setConditionalLogicGoogleMapArray(this.context.conditionalLogicGoogleMapArray); } else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicGoogleMapArray[index] = 0; this.context.setConditionalLogicGoogleMapArray(this.context.conditionalLogicGoogleMapArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         
                                     </label>
@@ -3672,22 +3726,22 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">width</label>
-                                    <input className="form-control" type="number"></input>
+                                    <input className="form-control" type="number" onBlur={(event)=>{ if(this.context.wrapperAttributesGoogleMapArray[index] == "") { console.log("width"); this.context.wrapperAttributesGoogleMapArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var width = {"width" : event.target.value}; this.context.wrapperAttributesGoogleMapArray[index][0] = width; this.context.setWrapperAttributesGoogleMapArray(this.context.wrapperAttributesGoogleMapArray); }}></input>
                                     <label className="border mb-0">%</label>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">class</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesGoogleMapArray[index] == "") { console.log("class"); this.context.wrapperAttributesGoogleMapArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var classWrapper = {"class" : event.target.value}; this.context.wrapperAttributesGoogleMapArray[index][1] = classWrapper; this.context.setWrapperAttributesGoogleMapArray(this.context.wrapperAttributesGoogleMapArray); }}></input>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">id</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesGoogleMapArray[index] == "") { console.log("id"); this.context.wrapperAttributesGoogleMapArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var id = {"id" : event.target.value}; this.context.wrapperAttributesGoogleMapArray[index][2] = id; this.context.setWrapperAttributesGoogleMapArray(this.context.wrapperAttributesGoogleMapArray); }}></input>
                                 </td>
                             </tr>
                              <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
                                 <td className="border" colspan="9">
-                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{ this.setState({showFieldDetails: true}); this.state.closedFieldComponents.push(index); this.setState({closedFieldComponents: this.state.closedFieldComponents}); }}>Close Field</button>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">

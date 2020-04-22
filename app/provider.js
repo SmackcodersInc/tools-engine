@@ -223,6 +223,14 @@ export default class AppProviderFields extends Component {
     conditionalLogicUserArray: [0],
     wrapperAttributesUserArray: [""],
 
+    latitudeGoogleMapArray: [""],
+    longitudeGoogleMapArray: [""],
+    centerGoogleMapArray: [""],
+    zoomGoogleMapArray: [""],
+    heightGoogleMapArray: [""],
+    conditionalLogicGoogleMapArray: [0],
+    wrapperAttributesGoogleMapArray: [""],
+
     locationRuleArray: [],
 
     activeField: 0,
@@ -257,7 +265,7 @@ export default class AppProviderFields extends Component {
     setEditFieldGroupName: (editFieldGroup) => {
       this.setState({editFieldGroupName: editFieldGroup});
     },
-    
+
 
     setFieldLabelArray: (labelArray) => {
         this.setState({fieldLabelArray: labelArray})
@@ -880,11 +888,32 @@ export default class AppProviderFields extends Component {
       this.setState({wrapperAttributesUserArray: wrapperAttributesUser});
     },
 
+    setLatitudeGoogleMapArray:(latitudeGoogleMap) => {
+      this.setState({latitudeGoogleMapArray: latitudeGoogleMap});
+    },
+    setLongitudeGoogleMapArray: (longitudeGoogleMap) => {
+      this.setState({longitudeGoogleMapArray: longitudeGoogleMap});
+    },
+    setCenterGoogleMapArray: (centerGoogleMap) => {
+      this.setState({centerGoogleMapArray: centerGoogleMap});
+    },
+    setZoomGoogleMapArray: (zoomGoogleMap) => {
+      this.setState({zoomGoogleMapArray: zoomGoogleMap});
+    },
+    setHeightGoogleMapArray: (heightGoogleMap) => {
+      this.setState({heightGoogleMapArray: heightGoogleMap});
+    },
+    setConditionalLogicGoogleMapArray: (conditionalLogicGoogleMap) => {
+      this.setState({conditionalLogicGoogleMapArray: conditionalLogicGoogleMap});
+    },
+    setWrapperAttributesGoogleMapArray: (wrapperAttributesGoogleMap) => {
+      this.setState({wrapperAttributesGoogleMapArray: wrapperAttributesGoogleMap});
+    },
+
 
     setLocationRuleArray: (locationArray) => {
       this.setState({locationRuleArray: locationArray});
-    },
-    
+    },    
     
     setActiveField: (active) => {
       this.setState({activeField: active});
