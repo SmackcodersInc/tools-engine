@@ -39,7 +39,12 @@ class UltimateFields
    
 	
 	public static function updateField( $field, $specific = array() ) {
-        // die('90');
+		// die('90');
+		global $wpdb;
+		$post_ids = $wpdb->get_results('SELECT MAX(ID) FROM wp_posts');
+		$postid=json_decode(json_encode($post_ids),true);
+		$post_id=$postid[0]['MAX(ID)'];
+		//error_log(print_r(['id1'=>$postid[0]['MAX(ID)']],true),3,'/var/log/err1.log');	
 		$field = self::$instance->validateField( $field );
 		$field = wp_unslash( $field );        
 		$field = self::$groupInst->parseType( $field );
@@ -72,12 +77,12 @@ class UltimateFields
 			'post_parent'	=> $field['parent'],
 			'menu_order'	=> $field['menu_order'],
 		);
-
+       
 		if( $specific ) {
 			$specific[] = 'ID';
 			$save = self::$helperInst->getSubArray( $save, $specific );
 		}
-
+		//error_log(print_r(['save'=>$save],true),3,'/var/log/err1.log');
 		remove_filter( 'content_save_pre', 'wp_targeted_link_rel' );
 
 		$save = wp_slash( $save );
