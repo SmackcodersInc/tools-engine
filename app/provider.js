@@ -4,6 +4,8 @@ import { AppContext } from './context';
 export default class AppProviderFields extends Component {
   state = { 
     addNewFieldGroupName: "",
+    fieldGroupNameStatus: false,
+    editFieldGroupName: "",
 
     fieldLabelArray: [""],
     fieldNameArray: [""],
@@ -249,7 +251,13 @@ export default class AppProviderFields extends Component {
     setAddNewFieldGroupName: (addNewFieldGroup) => {
       this.setState({addNewFieldGroupName: addNewFieldGroup})
     },
-
+    setFieldGroupNameStatus: (fieldGroupStatus) => {
+      this.setState({fieldGroupNameStatus: fieldGroupStatus});
+    },
+    setEditFieldGroupName: (editFieldGroup) => {
+      this.setState({editFieldGroupName: editFieldGroup});
+    },
+    
 
     setFieldLabelArray: (labelArray) => {
         this.setState({fieldLabelArray: labelArray})
