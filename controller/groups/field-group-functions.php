@@ -204,7 +204,7 @@ class FieldGroup
 	
 	public static function updateFieldGroup( $field_group ) {
 	  // die('123');
-	  $result=[];
+	  //$result=[];
 		$field_group = self::$instance->validateFieldGroup( $field_group );
 		$field_group = wp_unslash( $field_group );		
 		$field_group = self::$instance->parseType( $field_group );
@@ -237,13 +237,24 @@ class FieldGroup
 
 		$save = wp_slash( $save );
 		
-		if( $field_group['ID'] ) { //die("1");
+		if( $field_group['ID'] ) { 
 			wp_update_post( $save );
 			
 		} else	{ 
 			$field_group['ID'] = wp_insert_post( $save );
 		}
-		if($field_group['title']){
+		$field_grp_array = [];
+       $field_grp_array['title'] = $field_group['title'];
+        if($field_group['title']){
+            $result['success']= true;
+        }
+       else{
+        $result['success']= false;
+      }
+      $result['field_group_name'] = $field_group['title'];
+	 echo wp_json_encode($result);
+	 wp_die();
+		/*if($field_group['title']){
 			$result['success']= true;
 			$result['title']=$field_group['title'];
 
@@ -253,7 +264,7 @@ class FieldGroup
 			$result['title']=$field_group['title'];
 		}
 	   // error_log(print_r(['grp12' => $field_group],true),3,'/var/log/err1.log');
-	    echo wp_json_encode($result);
+	    echo wp_json_encode($result);*/
 		return $field_group;
 	}
 
