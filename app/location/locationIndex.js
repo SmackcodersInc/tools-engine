@@ -368,16 +368,22 @@ export default class LocationIndex extends Component {
         (this.selectedOption === "Post Template") ? 'getPostTemplateRule' :
         (this.selectedOption === 'Post Status') ? 'getPostStatusRule' :
         (this.selectedOption === 'Post Format') ? 'getPostFormatRule' :
+        (this.selectedOption === 'Post') ? 'getallPosts' :
         (this.selectedOption === 'Post Category') ? 'getPostCategoryRule' :
         (this.selectedOption === 'Post Taxonomy') ? 'getPostTaxonomy' : 
         (this.selectedOption === 'Page Template') ? 'getPageTemplate' : 
         (this.selectedOption === 'Page Type') ? 'getPageTypeRule' : 
+        (this.selectedOption === 'Page Parent') ? 'getparentPages' : 
+        (this.selectedOption === 'Page') ? 'getPages' : 
         (this.selectedOption === 'Current User') ? 'getCurrentUsers' :
         (this.selectedOption === 'Current User Role') ? 'getCurrentUserRole' :
         (this.selectedOption === 'User Form') ? 'getUserForm' :
-        (this.selectedOption === 'Post Taxonomy') ? 'Post Taxonomy' : 
+        (this.selectedOption === 'User Role') ?  'getUserRole' :
+        (this.selectedOption === 'Taxonomy') ?  'getTaxonomy' :
+        (this.selectedOption === 'Attachment') ? 'getAttachments' : 
         (this.selectedOption === 'Widget') ? 'getWidget' :
-        (this.selectedOption === 'Menu') ? 'getMenu' : 
+        (this.selectedOption === 'Menu') ? 'getMenu' :
+        (this.selectedOption === 'Comment') ? 'getComment' : 
         (this.selectedOption === 'Menu Item') ? 'getMenuItem' : "");
              
         try {

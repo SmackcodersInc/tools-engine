@@ -40,16 +40,23 @@ class LocationRule
 		add_action('wp_ajax_getPostTemplateRule',array(self::$instance,'getPostTemplateRule'));
 		add_action('wp_ajax_getPostTypeRule', array(self::$instance,'getPostTypeRule'));
 		add_action('wp_ajax_getPostStatusRule', array(self::$instance,'getPostStatusRule'));
+		add_action('wp_ajax_getallPosts', array(self::$instance,'getallPosts'));
 		add_action('wp_ajax_getPostFormatRule', array(self::$instance,'getPostFormatRule'));
 		add_action('wp_ajax_getPostCategoryRule', array(self::$instance,'getPostCategoryRule'));
 		add_action('wp_ajax_getPageTypeRule', array(self::$instance,'getPageTypeRule'));
+		add_action('wp_ajax_getPages', array(self::$instance,'getPages'));
+		add_action('wp_ajax_getparentPages', array(self::$instance,'getparentPages'));
 		add_action('wp_ajax_getCurrentUserRole', array(self::$instance,'getCurrentUserRole'));	
 		add_action('wp_ajax_getCurrentUsers', array(self::$instance,'getCurrentUsers'));	
 		add_action('wp_ajax_getUserForm', array(self::$instance,'getUserForm'));
+		add_action('wp_ajax_getUserRole', array(self::$instance,'getUserRole'));
 		add_action('wp_ajax_getPostTaxonomy', array(self::$instance,'getPostTaxonomy'));
+		add_action('wp_ajax_getTaxonomy', array(self::$instance,'getTaxonomy'));
 		add_action('wp_ajax_getWidget', array(self::$instance,'getWidget'));
 		add_action('wp_ajax_getMenu', array(self::$instance,'getMenu'));
 		add_action('wp_ajax_getMenuItem', array(self::$instance,'getMenuItem'));
+		add_action('wp_ajax_getComment', array(self::$instance,'getComment'));
+		add_action('wp_ajax_getAttachments', array(self::$instance,'getAttachments'));
 		add_action('wp_ajax_getPageTemplate', array(self::$instance,'getPageTemplate'));	
 
 	}
@@ -113,21 +120,14 @@ class LocationRule
 		$postTypes = get_post_types();
 		
 		$postTypeLabel = self::$instance->getPostLabel($postTypes);
+		
 		$postTypeList = $this->labelNameFormat($postTypeLabel);
+		
 		echo wp_json_encode($postTypeList);
 		wp_die();
 
 	}
-    public static function getPostTemplateRule(){
-		$posttemplates=get_page_templates();
-		//error_log(print_r(['posttype' => $posttemplates],true),3,'/var/log/err1.log');
-		$postTemplateLabel = self::$instance->getPostLabel($posttemplates);
-		$postTemplateList = $this->labelNameFormat($postTemplateLabel);
-		echo wp_json_encode($postTemplateList);
-		wp_die();
-
-		
-	}
+   
 	public static function getPostStatusRule() {
 
 		global $wp_post_statuses;
@@ -175,7 +175,20 @@ class LocationRule
 		echo wp_json_encode($formatChoicess);
 		wp_die();
 	}
+	public static function getPageTemplate(){
+		$choices = array(
+			'Default Template' => apply_filters( 'default_page_template_title',  __('Default Template', 'ultimate-custom-fields') )
+		);
+		$posttemplates=get_page_templates();
+		$posttem=array_merge($choices,$posttemplates);
+	
+		$postTemplateList = $this->labelNameFormat($posttem);
+		//error_log(print_r(['post2' => $postTemplateList],true),3,'/var/log/err1.log');
+		echo wp_json_encode($postTemplateList);
+		wp_die();
 
+		
+	}
 	public function getPostLabel($postTypes){
 
 		$ref = array();
@@ -220,9 +233,40 @@ class LocationRule
 		return $label;
 
 	}
-
-
-	public static function getPageTypeRule( $post_type ) {
+    public static function getPages(){
+		$args=array('post_type'=>'page',
+		'post_status' => 'publish');
+     	$page_titles = wp_list_pluck( get_pages(), 'post_title' );
+		$pageLabel = self::$instance->getPostLabel($page_titles);
+		$pages = $this->labelNameFormat($pageLabel);
+		 echo wp_json_encode($pages);
+		 wp_die();
+		
+	}
+	public static function getparentPages(){
+		$arg=array('post_parent'=>0,'post_type'=>'page');
+		$parentpage=get_posts($arg);
+		error_log(print_r(['post2' => $parentpage],true),3,'/var/log/err1.log');
+		$parent=wp_list_pluck( $parentpage, 'post_title' );
+		$parentLabel = self::$instance->getPostLabel($parent);
+		$parents = $this->labelNameFormat($parentLabel);
+		echo wp_json_encode($parents);
+		 wp_die();
+		
+	}
+    public static function getallPosts(){
+		$args=array('post_type'=>'post');
+		$posts=get_posts($args);
+		$post=wp_list_pluck( $posts, 'post_title' );
+		$pageLabel = self::$instance->getPostLabel($post);
+		$posts1 = $this->labelNameFormat($pageLabel);
+		echo wp_json_encode($posts1);
+		wp_die();
+		
+	}
+	/*public static function getPageTypeRule( $post_type ) {
+		//$page=wp_list_pages();
+		//error_log(print_r(['choices' => $page],true),3,'/var/log/err.log');
 		$pageType = array(
 			'Post Template' => 'post_template',
 			'Post Status' => 'post_status',
@@ -232,10 +276,22 @@ class LocationRule
 			'Post' => 'post'
 		);
 		$pageTypeValues = $this->labelNameFormat($pageType);
-
+        //echo wp_json_encode($page);
 		echo wp_json_encode($pageTypeValues);
 		wp_die();
 
+	}*/
+	public static function getPageTypeRule($post_type){
+		$pageType=array(
+			'Front Page'=>'front_page',
+			'Posts Page'=>'posts_page',
+			'Top Page'=>'top_page',
+			'Parent Page'=>'parent_page',
+			'Child Page'=>'child_page'
+		);
+		$pageTypeValues = $this->labelNameFormat($pageType);
+		echo wp_json_encode($pageTypeValues);
+		wp_die();
 	}
 
 	public static function getCurrentUserRole( ) {
@@ -246,6 +302,20 @@ class LocationRule
 		wp_die();
 
 	}
+
+	public static function getUserRole( ) {
+	    global $wp_roles;
+		$currentUser = $wp_roles->get_names();
+		$array=array("All"=>'all');
+		$currentUsers=array_merge($array,$currentUser);
+		$currentUserRole = $this->labelNameFormat($currentUsers);		
+		echo wp_json_encode($currentUserRole);
+		wp_die();
+		
+		
+
+	}
+	
 
 	public static function getCurrentUsers( $post_type ) {
 
@@ -261,7 +331,7 @@ class LocationRule
 	}
 
 	public static function getUserForm() {
-
+		
 		$userForm = array(
 			'All' => 'all',
 			'Add' => 'add',
@@ -281,14 +351,28 @@ class LocationRule
 			$response['taxonomies'][$i] = $value;
 			$i++;
 		}*/
-		$posttaxonomy = self::$instance->getPostLabel($taxonomy);
+		$categories=get_categories();
+		$tags=get_tags();
+		error_log(print_r(['choices' => $tags],true),3,'/var/log/err.log');
+		error_log(print_r(['choices' => $categories],true),3,'/var/log/err.log');
+		$posttaxonomy = self::$instance->getPostLabel($categories);
 		$postTaxonomyList = $this->labelNameFormat($posttaxonomy);
-		//error_log(print_r(['choices' => $taxonomy],true),3,'/var/log/err.log');
+		error_log(print_r(['choices' => $taxonomy],true),3,'/var/log/err.log');
 		echo wp_json_encode($postTaxonomyList);
 		wp_die();
 	}
 
-
+    public static function getTaxonomy(){
+		$taxonomies=array(
+			'All' => 'all',
+			'Category' => 'category',
+			'Tag' => 'tag',
+			'Format' => 'format'
+		);
+		$taxonomylabel = $this->labelNameFormat($taxonomies);
+		echo wp_json_encode($taxonomylabel);
+		wp_die();
+	}
 	public static function getWidget() {
 		global $wp_widget_factory;
 		$choices = array('all' => 'All');
@@ -296,10 +380,11 @@ class LocationRule
 
 			foreach( $wp_widget_factory->widgets as $widget ) {
 				$choices[ $widget->id_base ] = $widget->name;	
+				$widgets = $this->labelNameFormat($choices);
 			}			
 
 		}				
-		echo wp_json_encode($choices);
+		echo wp_json_encode($widgets);
 		wp_die();		
 	}
 
@@ -318,18 +403,27 @@ class LocationRule
 		}
 
 		$navMenus = wp_get_nav_menus();
-
+		//error_log(print_r(['menus' => $navMenus],true),3,'/var/log/err.log');
 		if( !empty($navMenus) ) {
 			$cat = 'Menus';
 			foreach( $navMenus as $navMenu ) {
 				$choices[ $cat ][ $navMenu->term_id ] = $navMenu->name;
 			}
 		}
-
+		error_log(print_r(['choices' => $choices],true),3,'/var/log/err.log');
 		echo wp_json_encode($choices);
 		wp_die();
 
 	}
+	/*public static function getMenu(){
+		$menu=get_nav_menu_locations();
+		error_log(print_r(['choices' => $menu],true),3,'/var/log/err.log');
+		$menuItem = self::$instance->getPostLabel($menu);
+		$menuItemList = $this->labelNameFormat($menuItem);
+		error_log(print_r(['choices' => $menuItemList],true),3,'/var/log/err.log');
+		echo wp_json_encode($menuItemList);
+		wp_die();
+	}*/
 
 	public function labelNameFormat($staticValue){
 
@@ -344,19 +438,34 @@ class LocationRule
 
 	}
 
-	public static function getPageTemplate(){
+/*	public static function getPageTemplate(){
+	
 		$choices = array(
 			'default' => apply_filters( 'default_page_template_title',  __('Default Template', 'acf') )
 		);
-
+      
 		$post_templates = self::$instance->getPostTemplates();
+		error_log(print_r(['choices1' => $post_templates],true),3,'/var/log/err1.log');	
 		$choices = array_merge($choices, $post_templates);
-        //error_log(print_r(['choices' => $choices],true),3,'/var/log/err.log');	
-		return $choices;
-	}
+		error_log(print_r(['choices' => $choices],true),3,'/var/log/err1.log');	
+		wp_json_encode($choices);
+		wp_die();
+       
+		//return $choices;
+	}*/
+   /* public static function getPageTemplate(){
+		$pagetemplate=array('Default Template'=>'default');
+		$pagetemplates=get_page_templates();
+	    $pagetem=array_merge($pagetemplates,$pagetemplate);
+		$pageTemplateList = $this->labelNameFormat($pagetem);
+		echo wp_json_encode($pageTemplateList);
+		wp_die();
 
-	public static function getPostTemplates(){
-
+	}*/
+	public static function getPostTemplateRule(){
+        $choices = array(
+			'Default Template' => apply_filters( 'default_page_template_title',  __('Default Template', 'ultimate-custom-fields') )
+		);
 		$postTemplates = array(
 			'page'	=> array()
 		);
@@ -370,12 +479,49 @@ class LocationRule
 				}
 			}
 		}
-		//error_log(print_r(['choice' => $postTemplates],true),3,'/var/log/err.log');
-		return $postTemplates;
-
+		$posttemplates=array_merge($choices,$post_templates);
+		
+		$posttemplateLabel = self::$instance->getPostLabel($posttemplates);
+		
+		$postTemplateList = $this->labelNameFormat($posttemplateLabel);
+	
+		echo wp_json_encode($postTemplateList);
+		wp_die();
 	}
 
+    public static function getMenuItem(){
+		$menuItems=wp_get_nav_menu_items();
+		//error_log(print_r(['choices' => $menuItems],true),3,'/var/log/err.log');
+		$menuItem = self::$instance->getPostLabel($menuItems);
+		$menuItemList = $this->labelNameFormat($menuItem);
+		echo wp_json_encode($menuItemList);
+		wp_die();
+	}
 
+	public static function getAttachments(){
+		$attachments=array(
+			'All' => 'all',
+			'All Image Format' => 'all_image_format',
+			'jpge|jpeg|jpe(image/jpeg)' => 'image/jpeg',
+			'gif(image/gif)' => 'image/gif',
+			'png(image/png)' => 'image/png',
+			'bmp(image/bmp)' => 'image/bmp',
+			'tiff|tif(image/tiff)' => 'image/tiff',
+			'ico(image/x-icon)' => 'image/x-icon'
+		);
+		error_log(print_r(['choices' => $attachments],true),3,'/var/log/err.log');
+		$attachmentlist=$this->labelNameFormat($attachments);
+		echo wp_json_encode($attachmentlist);
+		wp_die();
+	}
+    public static function getComment(){
+		$comment=get_post_types();
+		$commentlabel=self::$instance->getPostLabel($comment);
+		$commentlist=$this->labelNameFormat($commentlabel);
+		//error_log(print_r(['choices' => $comment],true),3,'/var/log/err.log');
+		echo wp_json_encode($commentlist);
+		wp_die();
+	}
 	public static function getPostTypes( $args = array() ) {
 
 		$post_types = array();

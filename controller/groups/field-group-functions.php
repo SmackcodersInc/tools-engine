@@ -54,6 +54,7 @@ class FieldGroup
 		//error_log(print_r(['posttitle' => $_POST['post_title']],true),3,'/var/log/err1.log');
 		//self::$instance->postSave($post_id);
 		return true;
+		//return $post_id;
 		if( defined('DOING_AUTOSAVE') && DOING_AUTOSAVE ) {
 			return $post_id; 
 		}
@@ -110,7 +111,8 @@ class FieldGroup
 	}
 	
 	public static function postSave($post_id){
-	
+		//$post_id=self::$instance->save_post();
+		//error_log(print_r(['postid'=>$post_id],true),3,'/var/log/err1.log');
 		$location=str_replace( "\\", "", $_POST['ultimate_field_group']);
 		$location=json_decode($location,true);
 		//error_log(print_r(['location'=>$location],true),3,'/var/log/err1.log');

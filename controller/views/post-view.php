@@ -48,19 +48,19 @@ class PostView
 	}
 
 	public static function startView(){
-
+       
 		global $typenow;
 		$exceptType = array('ultimate-field-group', 'attachment');
-		if( in_array($typenow, $exceptType) ) {
+		if( in_array($typenow, $exceptType) ) { 
 			return;
 		}
-		
 		add_action('add_meta_boxes', array(self::$instance, 'add_meta_boxes'), 10, 2);
 		
 	}   
 
 	public static function add_meta_boxes( $post_type, $post ) {
 		 global $post;
+		
 		 
 		$postboxes = array();
 		$fieldGroups = self::$groupInst->getFieldGroupsView(array(
@@ -75,11 +75,13 @@ class PostView
 				$title = $fieldGroup['title'];				
 				$context = $fieldGroup['position'];		
 				$priority = 'high';	
+				//error_log(print_r(['$locations'=>$fieldGroup['location']],true),3,'/var/log/err1.log');
 				$posttypes=$fieldGroup['location']['group_0'][0]['rule_0'][0]['param'];
 				//error_log(print_r(['$posttypes'=>$posttypes],true),3,'/var/log/err1.log');
-				$operator=$fieldGroup['location']['group_0'][0]['rule_0'][0]['operator'];
-			//	error_log(print_r(['$operator'=>$operator],true),3,'/var/log/err1.log');
-				$posttype=$fieldGroup['location']['group_0'][0]['rule_0'][0]['value']; 
+				$operator=$fieldGroup['location']['group_0'][0]['rule_0'][1]['operator'];
+				//error_log(print_r(['$operator'=>$operator],true),3,'/var/log/err1.log');
+				$posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value']; 
+				//error_log(print_r(['location'=>$posttype],true),3,'/var/log/err1.log');
 				$postarray[]=$posttypes;
 				
 				
@@ -94,7 +96,8 @@ class PostView
 					'label'		=> $fieldGroup['label_placement'],
 					'edit'		=> self::$instance->getFieldGroupEditLink( $fieldGroup['ID'] )
 				);
-				if($operator=='is equal to'){
+				//add_meta_box( $id, $title, array($this, 'box'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+				if($operator=='is equal to'){ 
 				 
 					if($posttypes=='page_template')
 				{
@@ -175,8 +178,8 @@ class PostView
 			    if($posttypes=='Current User'){
 					if($posttype=='logged_in'){
 						if(is_user_logged_in()){
-							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
-							
+							add_meta_box( $id, $title, array($this, 'box'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+								
 						}
 					}
 					
@@ -564,7 +567,7 @@ do_action('extra_user_profile_fields');
 		
 	
 public static function renderMetaBox( $post, $metabox ) {
-	//die('123');
+	die('123');
 	// vars
 	$id = $metabox['id'];
 	$field_group = $metabox['args']['field_group'];
