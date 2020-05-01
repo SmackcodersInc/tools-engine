@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 class Taxonomy{
 	var $view = 'add';
-    protected static $instance = null,$plugin,$helperInst,$groupInst,$postInst;
+    protected static $instance = null,$plugin,$helperInst,$groupInst,$postInst,$fieldInst;
 
 	/**
 	 * PostView constructor.
@@ -24,6 +24,7 @@ class Taxonomy{
 			self::$instance = new self;
 			self::$plugin = Plugin::getInstance();
 			self::$groupInst = FieldGroup::getInstance();
+			self::$fieldInst=UltimateFields::getInstance();
 			self::$helperInst = UltimateHelper::getInstance();
 			self::$postInst=PostView::getInstance();
 			self::$instance->doHooks();
@@ -66,7 +67,7 @@ class Taxonomy{
 		// vars
 		$screen = get_current_screen();
 		$taxonomy = $screen->taxonomy;
-		
+		error_log(print_r(['screen'=>$taxonomy],true),3,'/var/log/err1.log');
 		
 		
 		
@@ -96,22 +97,29 @@ class Taxonomy{
 		
 		// render
 	if( !empty($fieldGroups) ) { 
-		$posttypes=$fieldGroups['location'][0][0]['param'];
-		
+		//$posttypes=$fieldGroups['location'][0][0]['param'];
+		$posttypes=$fieldGroups['location']['group_0'][0]['rule_0'][0]['param'];
 			
 			foreach( $fieldGroups as $fieldGroup ) {
 				
 				// title
 				if( $taxonomy=='post_tag' ) {
-					if($fieldGroup['location'][0][0]['value']=='post_tag'  ){
+					if($posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value']=='tag'  ){
 						echo '<h2>' . $fieldGroup['title'] . '</h2>';
+						echo '<table>';
+						$fields =self::$fieldInst-> acf_get_fields( $fieldGroup );
+						echo self::$postInst->acf_render_fields( $fields, $post_id, 'tr', 'field' );
+					echo '</table>';
 				}
 			}
 			else if ($taxonomy=='category'){
-				if($fieldGroup['location'][0][0]['value']=='category')
-				{
+				if($posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value']=='category'  ){
 					echo '<h2>' . $fieldGroup['title'] . '</h2>';
-				}
+					echo '<table class="form-table">';
+					$fields =self::$fieldInst-> acf_get_fields( $fieldGroup );
+					self::$postInst->acf_render_fields( $fields, $post_id, 'tr', 'field' );
+				echo '</table>';
+			}
 
 			}
 				 

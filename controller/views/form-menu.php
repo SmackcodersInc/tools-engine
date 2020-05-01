@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 class Taxmenu{
    //var $view = 'add';
-    protected static $instance = null,$plugin,$helperInst,$groupInst,$postInst;
+    protected static $instance = null,$plugin,$helperInst,$groupInst,$postInst,$fieldInst;
 
 	/**
 	 * PostView constructor.
@@ -23,6 +23,7 @@ class Taxmenu{
 		if ( null == self::$instance ) { 
 			self::$instance = new self;
 			self::$plugin = Plugin::getInstance();
+            self::$fieldInst=UltimateFields::getInstance();
 			self::$groupInst = FieldGroup::getInstance();
 			self::$helperInst = UltimateHelper::getInstance();
 			self::$postInst=PostView::getInstance();
@@ -247,7 +248,7 @@ class Taxmenu{
             // loop
             foreach( $fieldGroups as $fieldGroup ) {
                 
-               // $fields = acf_get_fields( $field_group );
+                $fields = self::$fieldInst->acf_get_fields( $fieldGroup );
                 
                 echo '<div class="acf-menu-settings -'.$fieldGroup['style'].'">';
                 
@@ -255,7 +256,7 @@ class Taxmenu{
                 
                     echo '<div class="acf-fields -left -clear">';
                 
-                      //  acf_render_fields( $fields, $post_id, 'div', $field_group['instruction_placement'] );
+                     self:: $postInst-> acf_render_fields( $fields, $post_id, 'div', 'label' );
                 
                     echo '</div>';
                 

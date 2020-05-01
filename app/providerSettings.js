@@ -5,7 +5,7 @@ export default class AppProviderSettings extends Component {
   state = {
     activeField: 0,
     styleField: { label: "Standard (WP metabox)", value: "Standard (WP metabox)" },
-    positionField: {label: "Normal (after content)", value: "Normal (after content)"},
+    positionField: {label: "Normal ", value: " normal "},
     labelPlacementField: { label: "Top aligned", value: "Top aligned" },
     instructionPlacementField: { label: "Below labels", value: "Below labels" },
     orderNumberField: "",

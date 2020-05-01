@@ -40,10 +40,10 @@ class UltimateFields
 	
 	public static function updateField( $field, $specific = array() ) {
 		// die('90');
-		global $wpdb;
-		$post_ids = $wpdb->get_results('SELECT MAX(ID) FROM wp_posts');
-		$postid=json_decode(json_encode($post_ids),true);
-		$post_id=$postid[0]['MAX(ID)'];
+		//global $wpdb;
+		//$post_ids = $wpdb->get_results('SELECT MAX(ID) FROM wp_posts');
+		//$postid=json_decode(json_encode($post_ids),true);
+		//$post_id=$postid[0]['MAX(ID)'];
 		//error_log(print_r(['id1'=>$postid[0]['MAX(ID)']],true),3,'/var/log/err1.log');	
 		$field = self::$instance->validateField( $field );
 		$field = wp_unslash( $field );        
@@ -69,7 +69,7 @@ class UltimateFields
 		$save = array(
 			'ID'			=> $field['ID'],
 			'post_status'	=> 'publish',
-			'post_type'		=> 'ultimate-sm-field',
+			'post_type'		=> 'smack-field',
 			'post_title'	=> $field['label'],
 			'post_name'		=> $field['key'],
 			'post_excerpt'	=> $field['name'],
@@ -98,7 +98,7 @@ class UltimateFields
 	}
 
 	public static function validateField( $field = array() ) {
-        
+       // error_log(print_r(['fieldvalidate1' => $field],true),3,'/var/log/err1.log');
 		if( is_array($field) && !empty($field['_valid']) ) {
 			return $field;
 		}
@@ -130,7 +130,8 @@ class UltimateFields
 		));
 
 		$field['_name'] = $field['name'];
-		$field['_valid'] = 1;      
+		$field['_valid'] = 1;  
+		//error_log(print_r(['fieldvalidate' => $field],true),3,'/var/log/err1.log');    
         // print_r($field); //die('12');
 		return $field;
 	}
@@ -176,7 +177,7 @@ class UltimateFields
 				return get_post( $post_id );
 			}
 		}
-		//error_log(print_r(['post' => $post_id],true),3,'/var/log/err1.log');
+		//error_log(print_r(['postid' => $post_id],true),3,'/var/log/err1.log');
 		// Return false by default.
 		return false;
 
@@ -294,7 +295,7 @@ class UltimateFields
 			
 			
 			// bail early if no acf
-			if( !is_array($value) || !isset($value['ultimate-smack-field']) ) continue;
+			if( !is_array($value) || !isset($value['smack-field']) ) continue;
 			
 			
 			// set data	
@@ -332,6 +333,8 @@ class UltimateFields
 		//die('1245');
 		// Get raw field from database.
 		$post =self::$instance-> getFieldPost( $id );
+		//error_log(print_r(['post' => $post],true),3,'/var/log/err1.log');
+
 		//print_r($post);//die('124');
 		if( !$post ) { //die('90');
 			return false;
@@ -353,12 +356,12 @@ class UltimateFields
 		$field['menu_order'] = $post->menu_order;
 		$field['parent'] = $post->post_parent;
 	   // print_r($field);
-	   //error_log(print_r(['field' => $field],true),3,'/var/log/err1.log');
+	  // error_log(print_r(['fields' => $field],true),3,'/var/log/err1.log');
 		// Return field.
 		return $field;
 	}
 	function getFields( $parent ) {
-		//die('90');
+	
 		// Allow field group selector as $parent.
 		if( !is_array($parent) ) { 
 			$parent = self::$groupInst->getFieldGroup( $parent );//print_r($parent);
@@ -368,7 +371,7 @@ class UltimateFields
 		}
 		
 		// Vars.
-		$fields = array();
+	//	$fields = array();
 		
 		// Check local fields first.
 		/*if( acf_have_local_fields($parent['key']) ) {
@@ -380,11 +383,12 @@ class UltimateFields
 		// Then check database.
 		}*/// else {
 			$raw_fields = self::$instance->getRawFields( $parent['ID'] );
+			//error_log(print_r(['fieldsraw' => $raw_fields],true),3,'/var/log/err1.log');
 			foreach( $raw_fields as $raw_field ) {
 				$fields[] = self::$instance->getField( $raw_field['ID'] );
 			}
 		//}
-		
+		//error_log(print_r(['fields123' => $fields],true),3,'/var/log/err1.log');
 		/**
 		 * Filters the $fields array.
 		 *
@@ -412,7 +416,7 @@ class UltimateFields
 				'cache_results'				=> true,
 				'update_post_meta_cache'	=> false,
 				'update_post_term_cache'	=> false,
-				'post_parent'				=> $id,
+				//'post_parent'				=> $id,
 				'post_status'				=> array('publish', 'trash'),
 			));
 			
@@ -422,6 +426,7 @@ class UltimateFields
 				$post_ids[] = $post->ID;
 			}
 			
+		//error_log(print_r(['post' => $posts],true),3,'/var/log/err1.log');
 			
 		
 		// Loop over ids and populate array of fields.
@@ -429,6 +434,7 @@ class UltimateFields
 		foreach( $post_ids as $post_id ) {
 			$fields[] =self::$instance->getRawField( $post_id );
 		}
+		//error_log(print_r(['fieldsraw1' => $fields],true),3,'/var/log/err1.log');
 		//print_r($fields);
 	//die('1');
 		// Return fields.

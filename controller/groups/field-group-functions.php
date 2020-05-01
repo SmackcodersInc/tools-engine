@@ -170,7 +170,7 @@ class FieldGroup
 			
 			$grp=self::$instance->updateFieldGroup( $fieldGroup);
 			//error_log(print_r(['group' => $grp],true),3,'/var/log/err1.log');
-			$Id=$grp['ID'];
+			//$Id=$grp['ID'];
 	//	}
        
 		if( !empty($_POST['ultimate_smack_fields']) ) {
@@ -227,9 +227,9 @@ class FieldGroup
 		else{
 		 $result['success']= false;
 	   }
-	   if($field1['parent']=$grp['ID']){
+	  /* if($field1['parent']=$grp['ID']){
 		$result['fields']=$field1;
-	}  
+	}  */
 	   $result['field_group_name'] = $grp['title'];
 	
 		echo wp_json_encode($result);
