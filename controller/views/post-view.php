@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class PostView
 {
-	protected static $instance = null,$plugin,$helperInst,$groupInst,$formTaxInst,$fieldInst,$formmenuInst,$ultimatefield,$userInst;
+	protected static $instance = null,$widgetInst,$comInst,$plugin,$helperInst,$groupInst,$formTaxInst,$fieldInst,$formmenuInst,$ultimatefield,$userInst;
 
 	/**
 	 * PostView constructor.
@@ -28,8 +28,10 @@ class PostView
 	public static function getInstance() {
 		if ( null == self::$instance ) {
 			self::$instance = new self;
+			self::$widgetInst=Widgets::getInstance();
 			self::$plugin = Plugin::getInstance();
 			self::$groupInst = FieldGroup::getInstance();
+			self::$comInst=Comments::getInstance();
 			self::$helperInst = UltimateHelper::getInstance();
 			self::$formTaxInst=Taxonomy::getInstance();
 			self::$userInst=Users::getInstance();
@@ -297,7 +299,7 @@ class PostView
 				   foreach($ids as $key=>$values){
 					   $postid=$values;
 					   if($post->ID==$postid){ 
-						add_meta_box( $id, $title, array(self::$instance, 'render_meta_box'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+						add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 					}
 				   }		
 				}	
@@ -369,7 +371,7 @@ class PostView
 
                     $ids = $page->ID; 
 					if($post->ID==$ids){ 
-						add_meta_box( $id, $title, array(self::$instance, 'render_meta_box'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+						add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 					}
 				}
 				 if($posttypes=='Page'){
@@ -384,7 +386,7 @@ class PostView
 					if($posttype=='logged_in'){
 						if(is_user_logged_in()){
 							
-					    self::$instance->addBox($id,$title,$context,$post_type,$priority,$fieldGroup);		
+							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						}
 					}
 					
@@ -433,90 +435,7 @@ class PostView
 						}
 					}
 				}
-				if($posttypes=='User Form'){
-					if($posttype=='all'){
-						
-						self::$instance->extra_user_profile_fields($post_type);
-						
-					}
-					else if($posttype=='edit'){
-						
-						add_action('edit_user_profile',array(self::$instance,'extra_user_profile_fields'));
-						
-						$meta_boxes['user_edit']=array('id'=>$id,'title'=> $title,'pages'=>array('user'));
-						
-					}
-					else if($posttype=='register'){
-						
-						add_action('edit_user_profile',array(self::$instance,'extra_user_profile_fields'));
-						
-					}
-
-				}
-				if($posttypes=='User Role'){
-					if($posttype=='all'){ 
-						
-						if( is_user_logged_in() ) {
-							$user = wp_get_current_user();
-							$roles = ( array ) $user->roles;
-							
-							if($roles){
-								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
-							}
-						}
-					}
-					else if($posttype=='administrator'){ 
-						if( is_user_logged_in() ) {
-							$user = wp_get_current_user();
-							$roles = ( array ) $user->roles;
-							
-							if(in_array( 'administrator', $roles, true )){
-								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
-							}
-						}
-					}
-					else if($posttype=='editor'){ 
-						if( is_user_logged_in() ) {
-							$user = wp_get_current_user();
-							$roles = ( array ) $user->roles;
-							
-							if(in_array( 'editor', $roles, true )){
-								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
-						}
-					}
-					}
-					else if($posttype=='author'){
-						if( is_user_logged_in() ) {
-							$user = wp_get_current_user();
-							$roles = ( array ) $user->roles;
-							
-							if(in_array( 'author', $roles, true )){
-								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
-					
-						}
-					}
-					}
-					else if($posttype=='contributor'){
-                        if( is_user_logged_in() ) {
-							$user = wp_get_current_user();
-							$roles = ( array ) $user->roles;
-							
-							if(in_array( 'contributor', $roles, true )){
-								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
-						}
-					}
-					}
-					else if($posttype=='subscriber'){
-                        if( is_user_logged_in() ) {
-							$user = wp_get_current_user();
-							$roles = ( array ) $user->roles;
-							
-							if(in_array( 'subscriber', $roles, true )){
-								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
-						}
-					}
-					}
-				}
+		
 				
 				}
 				else{
@@ -744,10 +663,6 @@ class PostView
 	}
 }
 
-public static function addBox($id,$title,$context,$post_type,$priority,$fieldGroup){ 
-	add_meta_box( $id, $title, array(self::$instance, 'render_metaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
-}
-
     public static function extra_user_profile_fields($post_type){ 
 		global $post;
 		
@@ -937,14 +852,7 @@ public static function acf_render_field( $field ) {
 		return;
 	}
 	
-	/**
-	 * Fires when rendering a field.
-	 *
-	 * @date	12/02/2014
-	 * @since	5.0.0
-	 *
-	 * @param	array $field The field array.
-	 */
+
 	do_action( "acf/render_field", $field );
 }
 
@@ -1114,14 +1022,14 @@ public static function acf_prepare_field( $field ) {
 		if( $_POST['ultimate_smack_fields'] ) {
 			self::$instance->postUpdateValues( $_POST['ultimate_smack_fields'], $post_id );
 		}	
-     //do_action('doSave',$post_id);
+     
 	}
 
 	public static  function postUpdateValues($values = array(), $postId = 0){
 		  // die('12');
 		  $values=$_POST['ultimate_smack_fields'];
 		  $fields=wp_unslash($values);
-		/
+		
 		if(!empty($fields)){
 			foreach( $fields as $key => $value ) {
                //die('123');

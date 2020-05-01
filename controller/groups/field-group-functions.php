@@ -44,15 +44,7 @@ class FieldGroup
 	}
 
 	public static function save_post($post_id,$post){
-//		echo '<pre>';print_r($_POST);
-		//die('d');
-		
-		//$this->$id=$post_id;
-		//self::$instance->postSave($post_id);
-		//return $post_id;
-		//error_log(print_r(['idpost' => $post_id],true),3,'/var/log/err1.log');
-		//error_log(print_r(['posttitle' => $_POST['post_title']],true),3,'/var/log/err1.log');
-		//self::$instance->postSave($post_id);
+
 		return true;
 		//return $post_id;
 		if( defined('DOING_AUTOSAVE') && DOING_AUTOSAVE ) {
@@ -105,17 +97,16 @@ class FieldGroup
 		}
 		
 		$_POST['field_group_name']['ID'] = $post_id;
-	//	$_POST['field_group_name'] = $_POST['post_title'];        
+	       
 		self::$instance->updateFieldGroup( $_POST['field_group_name'] );
 		return $post_id;
 	}
 	
 	public static function postSave($post_id){
-		//$post_id=self::$instance->save_post();
-		//error_log(print_r(['postid'=>$post_id],true),3,'/var/log/err1.log');
+		
 		$location=str_replace( "\\", "", $_POST['ultimate_field_group']);
 		$location=json_decode($location,true);
-		//error_log(print_r(['location'=>$location],true),3,'/var/log/err1.log');
+		
 		$position=wp_unslash($_POST['position']);
 		$position=json_decode($position,true);
 		$style=wp_unslash($_POST['style']);
@@ -138,21 +129,9 @@ class FieldGroup
 		 if( wp_is_post_revision($post_id) ) { 
 			return $post_id;
 		}	
-		//if(!empty($_POST['field_group_name'])){
-			global $wpdb;
-		//	$lastid = $wpdb->query("SELECT MAX(ID) FROM wp_posts");
-			//error_log(print_r(['id123123'=>$lastid],true),3,'/var/log/err1.log');
-			//global $wpdb;
-        // $table_name = $wpdb->prefix . “posts”;
-		 //$post_ids = $wpdb->get_results('SELECT MAX(ID) FROM wp_posts');
-		 //$postid=json_decode(json_encode($post_ids),true);
-		// $post_id=$postid[0]['MAX(ID)'];
-		 //error_log(print_r(['id12345'=>$postid[0]['MAX(ID)']],true),3,'/var/log/err1.log');	
 		
-		 //$postid=$post_ids[0];
-		// $postids=$postid['MAX(ID)'];
-			//error_log(print_r(['id123'=>$post_id+1],true),3,'/var/log/err1.log');		
-	  
+			global $wpdb;
+		
 			$fieldGroup=array(
 				'ID'                    =>$post_id,
 				'title'                 =>$_POST['field_group_name'],
@@ -169,9 +148,7 @@ class FieldGroup
 			
 			
 			$grp=self::$instance->updateFieldGroup( $fieldGroup);
-			//error_log(print_r(['group' => $grp],true),3,'/var/log/err1.log');
-			//$Id=$grp['ID'];
-	//	}
+			$Id=$grp['ID'];
        
 		if( !empty($_POST['ultimate_smack_fields']) ) {
 			
@@ -235,28 +212,17 @@ class FieldGroup
 		echo wp_json_encode($result);
 		wp_die();	
        
-	//error_log(print_r(['saveid' => $Id],true),3,'/var/log/err1.log');
-	//return $post_id;
+
 		
 	}
 	
 	public static function updateFieldGroup( $field_group ) {
-	  // die('123');
-	  //$result=[];
-	  //error_log(print_r(['idfieldgrp'=>$field_group['ID']],true),3,'/var/log/err1.log');
+	 
 		$field_group = self::$instance->validateFieldGroup( $field_group );
 		$field_group = wp_unslash( $field_group );		
 		$field_group = self::$instance->parseType( $field_group );
 
-		/*if( !$field_group['location'] ) { 
-			$fieldgrp1=$_POST['ultimate_field_group'];
-		$field_group['location']=str_replace( "\\", "", $fieldgrp1 );
-		$field_group['location'] = json_decode( $field_group['location'], true );
-
-			//$field_group['location'] = array_filter( $field_group['location'] );
-			//$field_group['location'] = array_values( $field_group['location'] );
-
-		}*/
+		
 
 		$_field_group = $field_group;
 		self::$instance->extractVars( $_field_group, array( 'ID', 'key', 'title', 'menu_order', 'fields', 'active', '_valid' ) );
@@ -275,15 +241,14 @@ class FieldGroup
 		);
 
 		$save = wp_slash( $save );
-		//error_log(print_r(['grp12' => $field_group['ID']],true),3,'/var/log/err1.log');
-		//error_log(print_r(['grp123' => $save],true),3,'/var/log/err1.log');
+		
 		if( $field_group['ID'] ) { 
 			wp_update_post( $save );
 			
 		} else	{ 
 			$field_group['ID'] = wp_insert_post( $save );
 		}
-		//error_log(print_r(['grp12' => $field_group],true),3,'/var/log/err1.log');
+	
 		return $field_group;
 		
 	  
@@ -299,7 +264,7 @@ class FieldGroup
 		$field_group = wp_parse_args($field_group, array(
 		 'ID'		    		=> 0,
 		'key'					=> '',
-		'title'					=> $_POST['field_group_name'],
+		'title'					=> '',
 		'fields'				=> array(),
 		'location'				=> array(),
 		'menu_order'			=> 0,
@@ -330,8 +295,7 @@ class FieldGroup
 			$r[ $key ] = self::$instance->extractVar( $array, $key );
 
 		}
-	   // print_r($r);
-	  // error_log(print_r(['r' => $r],true),3,'/var/log/err1.log');
+	  
 		return $r;
 	}
 
@@ -341,13 +305,11 @@ class FieldGroup
 
 			$v = $array[ $key ];
 			unset( $array[ $key ] );	
-			//error_log(print_r(['rwp' => $v],true),3,'/var/log/err1.log');
-			return $v;
+			
 
 		}
 		
-		 //echo $default;
-		// die('09') ;
+		 
 		return $default;
 	}
 	public static function parseType( $v ) {
@@ -377,7 +339,7 @@ class FieldGroup
 			}
 
 		}
-           // print_r($fieldGroups);
+           
 		return $fieldGroups;
 	}
 

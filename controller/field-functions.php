@@ -329,16 +329,17 @@ class UltimateFields
 	  
 		return $field;
 	}
-	function getFields( $parent ) {
+	function getFields( $parent ) { 
 	
 		if( !is_array($parent) ) { 
-			$parent = self::$groupInst->getFieldGroup( $parent );//print_r($parent);
+			$parent = self::$groupInst->getFieldGroup( $parent );
+				
 			if( !$parent ) {
 				return array();
 			}
 		}
 		
-	
+		
 		$raw_fields = self::$instance->getRawFields( $parent['ID'] );
 			
 		foreach( $raw_fields as $raw_field ) {
@@ -348,7 +349,7 @@ class UltimateFields
 		return $fields;	
 	}
 	public static function getRawFields( $id = 0 ) {
-	
+		//error_log(print_r(['id' =>$id],true),3,'/var/log/err1.log');
 			$posts = get_posts(array(
 				'posts_per_page'			=> -1,
 				'post_type'					=> 'smack-field',
@@ -358,7 +359,7 @@ class UltimateFields
 				'cache_results'				=> true,
 				'update_post_meta_cache'	=> false,
 				'update_post_term_cache'	=> false,
-				
+				'parent'                    =>$id,
 				'post_status'				=> array('publish', 'trash'),
 			));
 			

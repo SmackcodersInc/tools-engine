@@ -32,7 +32,7 @@ class Taxmenu{
 		// actions
         add_action('admin_enqueue_scripts',		array(self::$instance, 'adminEnqueueScripts'));
        add_action('wp_update_nav_menu',		array(self::$instance, 'update_nav_menu'));
-		add_filter('wp_get_nav_menu_items',		array(self::$instance, 'wp_get_nav_menu_items'), 10, 3);
+	//	add_filter('wp_get_nav_menu_items',		array(self::$instance, 'wp_get_nav_menu_items'), 10, 3);
 		
     }
    
@@ -125,17 +125,7 @@ class Taxmenu{
 	}
 	
 
-    public static function acf_verify_nonce( $value) {
-	
-        // vars
-        $nonce =self::$instance-> acf_maybe_get_POST('_acf_nonce');
-        
-        if( !$nonce || !wp_verify_nonce($nonce, $value) ) return false;
-        
-        $_POST['_acf_nonce'] = false;
-        
-        return true;
-    }        
+    
 	public static function getTermPostId( $taxonomy, $term_id ) {
 	
         // WP < 4.4

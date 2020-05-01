@@ -62,7 +62,7 @@ class Taxonomy{
 		// vars
 		$screen = get_current_screen();
 		$taxonomy = $screen->taxonomy;
-		error_log(print_r(['screen'=>$taxonomy],true),3,'/var/log/err1.log');
+		//error_log(print_r(['screen'=>$taxonomy],true),3,'/var/log/err1.log');
 	
 		add_action("{$taxonomy}_edit_form", 		array(self::$instance, 'editTerm'), 10, 2);
 		

@@ -134,7 +134,7 @@ public static function render( $args = array() ) {
     $post_id = 'user_' . $args['user_id'];
     
     // get field groups
-    $field_groups = self::$groupInst->getFieldGroups(array(
+    $field_groups = self::$groupInst->getFieldGroupsView(array(
         'user_id'	=> $args['user_id'] ? $args['user_id'] : 'new',
         'user_form'	=> $args['view']
     ));
@@ -153,22 +153,271 @@ public static function render( $args = array() ) {
     }
     
     // loop
-    foreach( $field_groups as $field_group ) {
+    foreach( $field_groups as $fieldGroup ) {
         
         // vars
-        $fields = self::$fieldInst->getFields( $field_group );
-       if($field_group['style']=='Standard (WP metabox)') {
-           $field_group['style']='default';
+        $fields = self::$fieldInst->getFields( $fieldGroup );
+       if($fieldGroup['style']=='Standard (WP metabox)') {
+           $fieldGroup['style']='default';
        }
-        // title
-        if( $field_group['style'] === 'default' ) {
-            echo '<h2>' . $field_group['title'] . '</h2>';
+       $posttypes=$fieldGroup['location']['group_0'][0]['rule_0'][0]['param'];
+       $posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value']; 
+       if($posttypes=='Current User'){
+        if($posttype=='logged_in'){
+            if(is_user_logged_in()){
+                if( $fieldGroup['style'] === 'default' ) {
+                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                }
+                
+                // render
+                echo $before;
+               self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+                echo $after;	
+            }
         }
         
-        // render
-        echo $before;
-       self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'], $field_group['instruction_placement'] );
-        echo $after;
+        else if($posttype=='viewing_front'){
+            
+            if(!is_admin()){
+                if( $fieldGroup['style'] === 'default' ) {
+                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                }
+                
+                // render
+                echo $before;
+               self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+                echo $after;
+            }
+
+        }
+        else if($posttype=='viewing_back'){
+            
+           if(is_admin()){
+            
+            if( $fieldGroup['style'] === 'default' ) {
+                echo '<h2>' . $fieldGroup['title'] . '</h2>';
+            }
+            
+            // render
+            echo $before;
+           self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+            echo $after;
+           }
+        }
+    }
+       if($posttypes=='Current User Role'){
+        if($posttype=='Administrator'){
+            if(current_user_can('administrator')) {
+                if( $fieldGroup['style'] === 'default' ) {
+                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                }
+                
+                // render
+                echo $before;
+               self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+                echo $after;
+            }
+        }
+        else if($posttype=='Editor'){	
+            if(current_user_can('editor')){
+                
+                if( $fieldGroup['style'] === 'default' ) {
+                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                }
+                
+                // render
+                echo $before;
+               self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+                echo $after;
+            }
+        }
+        else if($posttype=='Author'){
+            
+            if( current_user_can('author') ) {
+                if( $fieldGroup['style'] === 'default' ) {
+                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                }
+                
+                // render
+                echo $before;
+               self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+                echo $after;
+            }
+        }
+        else if($posttype=='Contributor'){
+            
+            if( current_user_can('contributor')){
+                if( $fieldGroup['style'] === 'default' ) {
+                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                }
+                
+                // render
+                echo $before;
+               self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+                echo $after;
+            }
+        }
+        else if($posttype=='Subcriber'){
+            if( current_user_can('subscriber')){
+                if( $fieldGroup['style'] === 'default' ) {
+                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                }
+                
+                // render
+                echo $before;
+               self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+                echo $after;
+            }
+        }
+    }
+    if($posttypes=='User Role'){
+        if($posttype=='all'){ 
+            
+            if( is_user_logged_in() ) {
+                $user = wp_get_current_user();
+                $roles = ( array ) $user->roles;
+                
+                if($roles){
+                    if( $fieldGroup['style'] === 'default' ) {
+                        echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                    }
+                    
+                    // render
+                    echo $before;
+                   self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+                    echo $after;
+                }
+            }
+        }
+        else if($posttype=='Administrator'){ 
+            if( is_user_logged_in() ) {
+                $user = wp_get_current_user();
+                $roles = ( array ) $user->roles;
+                
+                if(in_array( 'administrator', $roles, true )){
+                    if( $fieldGroup['style'] === 'default' ) {
+                        echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                    }
+                    
+                    // render
+                    echo $before;
+                   self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+                    echo $after;
+                }
+            }
+        }
+        else if($posttype=='Editor'){ 
+            if( is_user_logged_in() ) {
+                $user = wp_get_current_user();
+                $roles = ( array ) $user->roles;
+                
+                if(in_array( 'editor', $roles, true )){
+                    if( $fieldGroup['style'] === 'default' ) {
+                        echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                    }
+                    
+                    // render
+                    echo $before;
+                   self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+                    echo $after;
+            }
+        }
+        }
+        else if($posttype=='Author'){
+            if( is_user_logged_in() ) {
+                $user = wp_get_current_user();
+                $roles = ( array ) $user->roles;
+                
+                if(in_array( 'author', $roles, true )){
+                    if( $fieldGroup['style'] === 'default' ) {
+                        echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                    }
+                    
+                    // render
+                    echo $before;
+                   self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+                    echo $after;
+        
+            }
+        }
+        }
+        else if($posttype=='Contributor'){
+            if( is_user_logged_in() ) {
+                $user = wp_get_current_user();
+                $roles = ( array ) $user->roles;
+                
+                if(in_array( 'contributor', $roles, true )){
+                    if( $fieldGroup['style'] === 'default' ) {
+                        echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                    }
+                    
+                    // render
+                    echo $before;
+                   self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+                    echo $after;
+            }
+        }
+        }
+        else if($posttype=='Subscriber'){
+            if( is_user_logged_in() ) {
+                $user = wp_get_current_user();
+                $roles = ( array ) $user->roles;
+                
+                if(in_array( 'subscriber', $roles, true )){
+                    if( $fieldGroup['style'] === 'default' ) {
+                        echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                    }
+                    
+                    // render
+                    echo $before;
+                   self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+                    echo $after;
+            }
+        }
+        }
+    }
+    if($posttypes=='User Form'){
+        if($posttype=='all'){
+            
+            if( $fieldGroup['style'] === 'default' ) {
+                echo '<h2>' . $fieldGroup['title'] . '</h2>';
+            }
+            
+            // render
+            echo $before;
+           self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+            echo $after;
+            
+        }
+        else if($posttype=='edit'){
+            
+          
+            if( $fieldGroup['style'] === 'default' ) {
+                echo '<h2>' . $fieldGroup['title'] . '</h2>';
+            }
+            
+            // render
+            echo $before;
+           self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+            echo $after;
+            
+        }
+        else if($posttype=='register'){
+            
+            
+            if( $fieldGroup['style'] === 'default' ) {
+                echo '<h2>' . $fieldGroup['title'] . '</h2>';
+            }
+            
+            // render
+            echo $before;
+           self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+            echo $after;
+            
+        }
+
+    }
+        
     }
     
 }
