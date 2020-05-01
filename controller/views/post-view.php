@@ -67,7 +67,7 @@ class PostView
 			'post_id'	=> $post->ID, 
 			'post_type'	=> $post_type
 		));
-		//print_r($fieldGroups);
+		
 		if( $fieldGroups ) {
 			foreach( $fieldGroups as $fieldGroup ) {	
                   
@@ -75,13 +75,13 @@ class PostView
 				$title = $fieldGroup['title'];				
 				$context = $fieldGroup['position'];		
 				$priority = 'high';	
-				//error_log(print_r(['$locations'=>$fieldGroup['location']],true),3,'/var/log/err1.log');
+				
 				$posttypes=$fieldGroup['location']['group_0'][0]['rule_0'][0]['param'];
-				//error_log(print_r(['$posttypes'=>$posttypes],true),3,'/var/log/err1.log');
+				
 				$operator=$fieldGroup['location']['group_0'][0]['rule_0'][1]['operator'];
-				//error_log(print_r(['$operator'=>$operator],true),3,'/var/log/err1.log');
+				
 				$posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value']; 
-				//error_log(print_r(['location'=>$posttype],true),3,'/var/log/err1.log');
+				
 				$postarray[]=$posttypes;
 				if($context=='Normal (after content)'){
 					$context='normal';
@@ -90,7 +90,7 @@ class PostView
 				if( $context == 'side' ) {
 					$priority = 'core';
 				}
-               // error_log(print_r(['$location'=>$context],true),3,'/var/log/err1.log');
+              
 				$postboxes[] = array(
 					'id'		=> $id,
 					'key'		=> $fieldGroup['key'],
@@ -99,7 +99,7 @@ class PostView
 					'edit'		=> self::$instance->getFieldGroupEditLink( $fieldGroup['ID'] )
 				);
 				
-				//add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+				
 				if($operator=='is equal to'){
 					if($posttypes=='Post Type'){
 						if($posttype=='Post'){
@@ -133,9 +133,7 @@ class PostView
 						if($posttype=='publish'){
 							
 							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='publish' AND post_type='post' OR post_type='page'");
-							//$array=(array)$postid;
-							//$args=array('post_status'=>'publish');
-							//$array=get_posts($args);
+						
 							$array = json_decode(json_encode($postid), true);
 							foreach($array as $key){
 								$ids=$key['ID'];
@@ -274,7 +272,6 @@ class PostView
 					global $wpdb;
 					$postid=$wpdb->get_results("SELECT term_id FROM wp_terms where name='post-format-$posttype'");
 				$array=json_decode(json_encode($postid),true);
-				//error_log(print_r(['$locationid'=>$postid],true),3,'/var/log/err1.log');
 				foreach($array as $key){
 					$ids=$key['term_id'];
 					$ids=$key['term_id'];
@@ -297,7 +294,6 @@ class PostView
 				if($posttypes=='Post'){ 
 				  $page=get_posts($posttype);
 				   $ids=wp_list_pluck( $page, 'ID' );
-				  // error_log(print_r(['choice id' => $ids],true),3,'/var/log/err1.log');
 				   foreach($ids as $key=>$values){
 					   $postid=$values;
 					   if($post->ID==$postid){ 
@@ -372,7 +368,6 @@ class PostView
 					$page = get_page_by_title($posttype); 
 
                     $ids = $page->ID; 
-					//error_log(print_r(['choice id' => $page],true),3,'/var/log/err1.log');
 					if($post->ID==$ids){ 
 						add_meta_box( $id, $title, array(self::$instance, 'render_meta_box'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 					}
@@ -388,8 +383,7 @@ class PostView
 			    if($posttypes=='Current User'){
 					if($posttype=='logged_in'){
 						if(is_user_logged_in()){
-							//error_log(print_r(['choice id' => $id],true),3,'/var/log/err1.log');
-						//	add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup) );
+							
 					    self::$instance->addBox($id,$title,$context,$post_type,$priority,$fieldGroup);		
 						}
 					}
@@ -441,7 +435,6 @@ class PostView
 				}
 				if($posttypes=='User Form'){
 					if($posttype=='all'){
-						//add_action('edit_user_profile',array(self::$instance,'extra_user_profile_fields'));
 						
 						self::$instance->extra_user_profile_fields($post_type);
 						
@@ -795,10 +788,9 @@ public static function addBox($id,$title,$context,$post_type,$priority,$fieldGro
 	public static function renderMetaBox( $post, $metabox ) {
 		$id = $metabox['id'];
 		$field_group = $metabox['args']['field_group'];
-	//	error_log(print_r(['field_group' => $field_group],true),3,'/var/log/err1.log');
-		// Render fields.
+	
 		$fields = self::$ultimatefield->getFields( $field_group );
-		//error_log(print_r(['fieldsinpost' => $fields],true),3,'/var/log/err1.log');
+		
 		self::$instance->acf_render_fields( $fields, $post->ID, 'div', 'label' );
 	}
 public static function acf_render_fields( $fields, $post_id = 0, $el = 'div', $instruction = 'label' ) {
@@ -812,10 +804,9 @@ public static function acf_render_fields( $fields, $post_id = 0, $el = 'div', $i
 	
 	$fields = apply_filters( 'acf/pre_render_fields', $fields, $post_id );
 	
-	// Filter our false results.
+	
 	$fields = array_filter( $fields );
-//	error_log(print_r(['fields1' => $fields],true),3,'/var/log/err1.log');
-	// Loop over and render fields.
+
 	if( $fields ) {
 		foreach( $fields as $field ) { 
 
@@ -830,13 +821,12 @@ public static function acf_render_field_wrap( $field, $element = 'div', $instruc
 	$field = self::$ultimatefield->validateField( $field );
 
 	$field = self::$instance->acf_prepare_field( $field );
-//	error_log(print_r(['fieldpre' => $field],true),3,'/var/log/err1.log');
-	// Allow filters to cancel render.
+
 	if( !$field ) {
 		return;
 	}
 	
-	// Determine wrapping element.
+	
 	$elements = array(
 		'div'	=> 'div',
 		'tr'	=> 'td',
@@ -862,60 +852,35 @@ public static function acf_render_field_wrap( $field, $element = 'div', $instruc
 		'data-type'	=> $field['type'],
 		'data-key'	=> $field['key'],
 	);
-	//error_log(print_r(['wraper' => $wrapper],true),3,'/var/log/err1.log');
-	//print_r($field['key']);
-	// Add field type attributes.
+	
 	$wrapper['class'] .= " smack-field-{$field['type']}";
-	//error_log(print_r(['wrpcls' => $wrapper['class']],true),3,'/var/log/err1.log');
-//	print_r($wrapper);
-	// add field key attributes
+	
 	if( $field['key'] ) {
 		$wrapper['class'] .= " smack-field-{$field['key']}";
 	}
 	
-	// Add required attributes.
-	// Todo: Remove data-required
+	
 	if( $field['required'] ) {
 		$wrapper['class'] .= ' is-required';
 		$wrapper['data-required'] = 1;
 	}
 	
-	// Clean up class attribute.
+	
 	$wrapper['class'] = str_replace( '_', '-', $wrapper['class'] );
 	$wrapper['class'] = str_replace( 'field-field-', 'field-', $wrapper['class'] );
 	
-	// Merge in field 'wrapper' setting without destroying class and style.
+	
 	if( $field['wrapper'] ) {
 		$wrapper = self::$instance->acf_merge_attributes( $wrapper, $field['wrapper'] );
 	}
 	
-	// Extract wrapper width and generate style.
-	// Todo: Move from $wrapper out into $field.
-	$width = self::$groupInst->extractVar( $wrapper, 'width' );
-	/*if( $width ) {
-		$width = acf_numval( $width );
-		if( $element !== 'tr' && $element !== 'td' ) {
-			$wrapper['data-width'] = $width;
-			$wrapper['style'] .= " width:{$width}%;";
-		}
-	}*/
 	
-	// Clean up all attributes.
+	$width = self::$groupInst->extractVar( $wrapper, 'width' );
+	
 	$wrapper = array_map( 'trim', $wrapper );
 	$wrapper = array_filter( $wrapper );
 	
-	/**
-	 * Filters the $wrapper array before rendering.
-	 *
-	 * @date	21/1/19
-	 * @since	5.7.10
-	 *
-	 * @param	array $wrapper The wrapper attributes array.
-	 * @param	array $field The field array.
-	 */
-	//$wrapper = apply_filters( 'acf/field_wrapper_attributes', $wrapper, $field );
-//	print_r($wrapper);
-	// Append conditional logic attributes.
+	
 	if( !empty($field['conditional_logic']) ) {
 		$wrapper['data-conditions'] = $field['conditional_logic'];
 	}
@@ -923,27 +888,15 @@ public static function acf_render_field_wrap( $field, $element = 'div', $instruc
 		$wrapper['data-conditions'] = $field['conditions'];
 	}
 	
-	// Vars for render.
-	//$attributes_html = self::$instance->acf_esc_attrs( $wrapper );
-	//print_r($inner_element);
-	// Render HTML
-	//echo "<$element $attributes_html>" . "\n";
+	
+	
 		if( $element !== 'td' ) {
 			//echo "<$inner_element class=\"acf-label\">" . "\n";
 		echo	self::$instance->acf_render_field_label( $field );
 			
-				/*if( $instruction == 'label' ) {
-					acf_render_field_instructions( $field );
-				}*/
-			//echo "</$inner_element>" . "\n";
+				
 		}
-		//echo "<$inner_element class=\"acf-input\">" . "\n";
-		//	self::$instance->acf_render_field( $field );
-			/*if( $instruction == 'field' ) {
-				acf_render_field_instructions( $field );
-			}*/
-	//	echo "</$inner_element>" . "\n";
-//	echo "</$element>" . "\n";
+		
 }
 public static function acf_esc_attrs( $attrs ) {
 	$html = '';
@@ -994,40 +947,38 @@ public static function acf_render_field( $field ) {
 	 */
 	do_action( "acf/render_field", $field );
 }
+
 public static function acf_render_field_label( $field ) {
 	
 	// Get label.
 	$label = self::$instance->acf_get_field_label( $field );
-	//error_log(print_r(['label' => $label],true),3,'/var/log/err1.log');
-	//return $label;
-	//print_r($label);
-	// Output label.
+	
+	return $label;
 	if( $label ) {
 		echo '<label' . ($field['id'] ? ' for="' . esc_attr($field['id']) . '"' : '' ) . '>' . self::$instance->acf_esc_html($label) . '</label>';
 	}
 }
+
 public static function acf_esc_html( $string = '' ) {
 	$string = strval($string);
 	
-	// Encode "<script" tags to invalidate DOM elements.
+	
 	if( strpos($string, '<script') !== false ) {
 		$string = str_replace('<script', htmlspecialchars('<script'), $string);
 		$string = str_replace('</script', htmlspecialchars('</script'), $string);
 	}
 	return $string;
 }
+
 public static function acf_get_field_label( $field, $context = '' ) {
 	
 	// Get label.
 	$label = $field['label'];
-	//$label=$_POST['label'];print_r($label);die('12');
 	
-	// Display empty text when editing field.
 	if( $context == 'admin' && $label === '' ) {
 		$label = __('(no label)', 'acf');
 	}
 	
-	// Add required HTML.
 	if( $field['required'] ) {
 		$label .= ' <span class="acf-required">*</span>';
 	}
@@ -1036,6 +987,7 @@ public static function acf_get_field_label( $field, $context = '' ) {
 	// Return label.
 	return $label;
 }
+
 public static function acf_merge_attributes( $array1, $array2 ) {
 	
 	// Merge together attributes.
@@ -1054,25 +1006,25 @@ public static function acf_merge_attributes( $array1, $array2 ) {
 
 public static function acf_prepare_field( $field ) {
 	
-	// Bail early if already prepared.
+	
 	if( !empty($field['_prepare']) ) {
 		return $field;
 	}
 	
-	// Use field key to override input name.
+	
 	if( $field['key'] ) {
 		$field['name'] = $field['key'];
 	}
 
-	// Use field prefix to modify input name.
+
 	if( $field['prefix'] ) {
 		$field['name'] = "{$field['prefix']}[{$field['name']}]";
 	}
 	
-	// Generate id attribute from name.
+	
 	$field['id'] =self::$instance-> acf_idify( $field['name'] );
 	
-	// Add state to field.
+
 	$field['_prepare'] = true;
 	
 	
@@ -1081,42 +1033,12 @@ public static function acf_prepare_field( $field ) {
 	// return
 	return $field;
 }
-public static function acf_idify( $str = '' ) {
-	return str_replace(array('][', '[', ']'), array('-', '-', ''), strtolower($str));
-}
-public static function acf_get_value( $post_id = 0, $field ) {
-	
-	// Allow filter to short-circuit load_value logic.
-	$value = apply_filters( "acf/pre_load_value", null, $post_id, $field );
-    if( $value !== null ) {
-	    return $value;
-    }
-    
-    // Get field name.
-    $field_name = $field['name'];
-   // error_log(print_r(['fieldname' => $field_name],true),3,'/var/log/err1.log');
-    // Check store.
-	$store =self::$instance-> acf_get_store( 'values' );
-/*	if( $store->self::$instance->has( "$post_id:$field_name" ) ) {
-		return $store->self::$instance->get( "$post_id:$field_name" );
-	}*/
-	
-	// Load value from database.
-	$value = self::$instance->acf_get_metadata( $post_id, $field_name );
-	
-	// Use field's default_value if no meta was found.
-	if( $value === null && isset($field['default_value']) ) {
-		$value = $field['default_value'];
-	}
-	
-	$value = apply_filters( "acf/load_value", $value, $post_id, $field );
-	
-	// Update store.
-//	$store->set( "$post_id:$field_name", $value );
 
-	// Return value.
-	return $value;
-}
+    public static function acf_idify( $str = '' ) {
+	return str_replace(array('][', '[', ']'), array('-', '-', ''), strtolower($str));
+    }
+
+
 
 	public static function getFieldGroupEditLink( $post_id ) {
 		if( $post_id ) {
@@ -1126,13 +1048,13 @@ public static function acf_get_value( $post_id = 0, $field ) {
 	}
 
 	public static function saveFields($post_id) {
-		//die('12');
+		
 		global $post;
 	    $_POST['ultimate_smack_fields']['ID'] = $post_id;
 		$_POST['ultimate_smack_fields']['label'] = $_POST['post_title'];
 		
 		self::$instance->postSave( $post_id );
-		if( post_type_supports($post->post_type, 'revisions') ) { //die('8');
+		if( post_type_supports($post->post_type, 'revisions') ) { 
 			self::$instance->savePostRevision( $post_id );
 		}
 			return $post_id;	
@@ -1199,9 +1121,7 @@ public static function acf_get_value( $post_id = 0, $field ) {
 		  // die('12');
 		  $values=$_POST['ultimate_smack_fields'];
 		  $fields=wp_unslash($values);
-		//  $fields = wp_json_encode($values);
-		 // echo $fields;
-		//  error_log(print_r(['value' => $fields],true),3,'/var/log/err.log');
+		/
 		if(!empty($fields)){
 			foreach( $fields as $key => $value ) {
                //die('123');
@@ -1213,8 +1133,7 @@ public static function acf_get_value( $post_id = 0, $field ) {
 	
 			}
 		}
-		//echo wp_json_encode($field);
-		//die('122');
+		
 	}
 	
 	
