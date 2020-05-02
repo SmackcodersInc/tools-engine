@@ -138,8 +138,8 @@ class UltimateFields
 		
 			
 			$type = self::$instance->isFieldKey($id) ? 'key' : 'name';
-			
-			$cache_key = self::$instance->acf_cache_key( "getFieldPost:$type:$id" );
+		
+			$cache_key = self::$instance->cacheKey( "getFieldPost:$type:$id" );
 			$post_id = wp_cache_get( $cache_key, 'smack-field' );
 			if( $post_id === false ) { 
 				
@@ -169,7 +169,7 @@ class UltimateFields
 		return false;
 
 	}
-    public static function acf_cache_key($key = ''){ 
+    public static function cacheKey($key = ''){ 
 		return apply_filters( "get_cache_key", $key, $key );
 	}
 	public static function isFieldKey( $id = '' ) {
@@ -193,37 +193,37 @@ class UltimateFields
 		 return $field;
 	 }
 
-    public static function acf_get_local_field( $key = '' ) {
-		return self::$instance->acf_get_local_store( 'fields' )->get( $key );
+    public static function getLocalField( $key = '' ) {
+		return self::$instance->getLocalStore( 'fields' )->get( $key );
 	}
 
-	public static function acf_is_local_field( $key = '' ) {
-		return self::$instance->acf_get_local_store( 'fields' )->has( $key );
+	public static function isLocalField( $key = '' ) {
+		return self::$instance->getLocalStore( 'fields' )->has( $key );
 	}
 
-	public static function acf_get_local_store( $name = '' ) {
+	public static function getLocalStore( $name = '' ) {
 	
-		if( self::$instance->acf_is_local_enabled() ) {
-			return self::$instance->acf_get_store( "local-$name" );
+		if( self::$instance->isLocalEnabled() ) {
+			return self::$instance->getStore( "local-$name" );
 		
 		// Return dummy store if not enabled.
 		} else {
-			return self::$instance->acf_get_store( "local-empty" );
+			return self::$instance->getStore( "local-empty" );
 		}
 	}
 
-	public static function acf_is_local_enabled() {
-		return ( self::$instance->acf_is_filter_enabled('local') && self::$instance->acf_get_setting('local') );
+	public static function isLocalEnabled() {
+		return ( self::$instance->isFilterEnabled('local') && self::$instance->smackGetSetting('local') );
 	}
 
-	public static function acf_get_setting( $name, $value = null ) {
+	public static function smackGetSetting( $name, $value = null ) {
 	
 		// validate name
-		$name =self::$instance-> acf_validate_setting( $name );
+		$name =self::$instance-> validateSetting( $name );
 		
 		// check settings
-		if( self::$instance->has_setting($name) ) {
-			$value = self::$instance->get_setting( $name );
+		if( self::$instance->hasSetting($name) ) {
+			$value = self::$instance->getSetting( $name );
 		}
 		
 		// filter
@@ -233,7 +233,7 @@ class UltimateFields
 		return $value;
 	}
 
-	public static function has_setting( $name ) {
+	public static function hasSetting( $name ) {
 		return isset(self::$instance->settings[ $name ]);
 	}
 
@@ -289,18 +289,18 @@ class UltimateFields
 		return $data;
 		
 	}
-	public static function get_setting( $name ) {
+	public static function getSetting( $name ) {
 		return isset(self::$instance->settings[ $name ]) ? self::$instance->settings[ $name ] : null;
 	}
-	public static function acf_validate_setting( $name = '' ) {
-		return apply_filters( "acf/validate_setting", $name );
+	public static function validateSetting( $name = '' ) {
+		return apply_filters( "acf/validateSetting", $name );
 	}
-	public static function acf_is_filter_enabled( $name = '' ) {
-		return self::$instance->acf_get_store( 'filters' )->get( $name );
+	public static function isFilterEnabled( $name = '' ) {
+		return self::$instance->getStore( 'filters' )->get( $name );
 	}
-	public static function acf_get_store( $name = '' ) {
-		global $acf_stores;
-		return isset( $acf_stores[ $name ] ) ? $acf_stores[ $name ] : false;
+	public static function getStore( $name = '' ) {
+		global $isStores;
+		return isset( $isStores[ $name ] ) ? $isStores[ $name ] : false;
 	}
 
     public static function getRawField( $id = 0 ) {

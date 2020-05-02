@@ -706,9 +706,9 @@ class PostView
 	
 		$fields = self::$ultimatefield->getFields( $field_group );
 		
-		self::$instance->acf_render_fields( $fields, $post->ID, 'div', 'label' );
+		self::$instance->renderFields( $fields, $post->ID, 'div', 'label' );
 	}
-public static function acf_render_fields( $fields, $post_id = 0, $el = 'div', $instruction = 'label' ) {
+public static function renderFields( $fields, $post_id = 0, $el = 'div', $instruction = 'label' ) {
 	
 	// Parameter order changed in ACF 5.6.9.
 	if( is_array($post_id) ) {
@@ -725,13 +725,13 @@ public static function acf_render_fields( $fields, $post_id = 0, $el = 'div', $i
 	if( $fields ) {
 		foreach( $fields as $field ) { 
 
-			self::$instance->acf_render_field_wrap( $field, $el, $instruction );
+			self::$instance->renderFieldWrap( $field, $el, $instruction );
 		}
 	}
 	
 	do_action( 'acf/render_fields', $fields, $post_id );
 }
-public static function acf_render_field_wrap( $field, $element = 'div', $instruction = 'label' ) {
+public static function renderFieldWrap( $field, $element = 'div', $instruction = 'label' ) {
 	
 	$field = self::$ultimatefield->validateField( $field );
 
@@ -807,7 +807,7 @@ public static function acf_render_field_wrap( $field, $element = 'div', $instruc
 	
 		if( $element !== 'td' ) {
 			//echo "<$inner_element class=\"acf-label\">" . "\n";
-		echo	self::$instance->acf_render_field_label( $field );
+		echo	self::$instance->renderFieldLabel( $field );
 			
 				
 		}
@@ -839,7 +839,7 @@ public static function acf_esc_attrs( $attrs ) {
 	// Return trimmed.
 	return trim( $html );
 }
-public static function acf_render_field( $field ) {
+public static function renderField( $field ) {
 	
 	// Ensure field is complete (adds all settings).
 	$field = self::$fieldInst->validateField( $field );
@@ -856,10 +856,10 @@ public static function acf_render_field( $field ) {
 	do_action( "acf/render_field", $field );
 }
 
-public static function acf_render_field_label( $field ) {
+public static function renderFieldLabel( $field ) {
 	
 	// Get label.
-	$label = self::$instance->acf_get_field_label( $field );
+	$label = self::$instance->getFieldLabel( $field );
 	
 	return $label;
 	if( $label ) {
@@ -878,7 +878,7 @@ public static function acf_esc_html( $string = '' ) {
 	return $string;
 }
 
-public static function acf_get_field_label( $field, $context = '' ) {
+public static function getFieldLabel( $field, $context = '' ) {
 	
 	// Get label.
 	$label = $field['label'];
@@ -1094,7 +1094,7 @@ public static function acf_prepare_field( $field ) {
 		if( $type === 'option' ) {
 
 			$value = wp_unslash( $value );
-			$autoload = (bool) acf_get_setting('autoload');
+			$autoload = (bool) smackGetSetting('autoload');
 			return update_option( "{$id}_{$name}", $value, $autoload );
 
 		}

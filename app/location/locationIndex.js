@@ -380,7 +380,7 @@ export default class LocationIndex extends Component {
         (this.selectedOption === 'User Form') ? 'getUserForm' :
         (this.selectedOption === 'User Role') ?  'getUserRole' :
         (this.selectedOption === 'Taxonomy') ?  'getTaxonomy' :
-        (this.selectedOption === 'Attachment') ? 'getAttachments' : 
+        (this.selectedOption === 'Attachment') ? 'getAttachmentRules' : 
         (this.selectedOption === 'Widget') ? 'getWidget' :
         (this.selectedOption === 'Menu') ? 'getMenu' :
         (this.selectedOption === 'Comment') ? 'getComment' : 

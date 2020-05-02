@@ -38,7 +38,7 @@ class Widgets {
     public static function admin_enqueue_scripts() {
 		
 		// validate screen
-		if( self::$userInst->acf_is_screen('widgets') || self::$userInst->acf_is_screen('customize') ) {
+		if( self::$userInst->isScreen('widgets') || self::$userInst->isScreen('customize') ) {
 		
 			// valid
 			
@@ -99,16 +99,10 @@ class Widgets {
 				$fields = self::$fieldInst->getFields( $field_group );
 				if($posttypes=='Widget'){
 
-                
-				
 			
 				if( empty($fields) ) continue;
-				
-		
-            
-				
 				// render
-                self::$postInst->acf_render_fields( $fields, $post_id, 'div', 'label' );
+                self::$postInst->renderFields( $fields, $post_id, 'div', 'label' );
                
 				
             }

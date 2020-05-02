@@ -354,7 +354,7 @@ class FieldGroup
 			'cache_results'				=> true,
 			'update_post_meta_cache'	=> false,
 			'update_post_term_cache'	=> false,
-			'post_status'				=> array('publish', 'acf-disabled'),
+			'post_status'				=> array('publish', 'smack-disabled'),
 		));
 		$postIds = array();
 		foreach( $posts as $post ) {
@@ -382,8 +382,8 @@ class FieldGroup
 			return false;
 		}
 		$fieldGroup = self::$instance->validateFieldGroup( $fieldGroup );
-		$fieldGroup = apply_filters( 'acf/get_field_group', $fieldGroup );
-		$fieldGroup = apply_filters( 'acf/load_field_group', $fieldGroup );
+	//	$fieldGroup = apply_filters( 'acf/get_field_group', $fieldGroup );
+	//	$fieldGroup = apply_filters( 'acf/load_field_group', $fieldGroup );
 		return $fieldGroup;
 
 	}
@@ -419,7 +419,7 @@ class FieldGroup
 				'cache_results'				=> true,
 				'update_post_meta_cache'	=> false,
 				'update_post_term_cache'	=> false,
-				'acf_group_key'				=> $id
+				'ultimate_smack_group_key'	=> $id
 			));
 			$post_id = $posts ? $posts[0]->ID : 0;
 		}

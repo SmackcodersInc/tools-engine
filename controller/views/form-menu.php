@@ -84,7 +84,7 @@ class Taxmenu{
 				if( empty($fields) ) continue;
 				
 				
-			  self::$postInst->acf_render_fields( $fields, $item_id, 'div', $fieldGroup['instruction_placement'] );
+			  self::$postInst->renderFields( $fields, $item_id, 'div', $fieldGroup['instruction_placement'] );
 			}
 			
 			// close
@@ -101,7 +101,7 @@ class Taxmenu{
 		
 		
 		// verify and remove nonce
-		if( !self::$instance->acf_verify_nonce('nav_menu') ) return $menu_id;
+		//if( !self::$instance->acf_verify_nonce('nav_menu') ) return $menu_id;
 		
 			   
 	  
@@ -208,7 +208,7 @@ class Taxmenu{
                 
                     echo '<div class="acf-fields -left -clear">';
                 
-                     self:: $postInst-> acf_render_fields( $fields, $post_id, 'div', 'label' );
+                     self:: $postInst-> renderFields( $fields, $post_id, 'div', 'label' );
                 
                     echo '</div>';
                 

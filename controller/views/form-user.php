@@ -62,7 +62,7 @@ class Users{
     }
 
 	public static function adminEnqueueScripts() {
-		if( !self::$instance->acf_is_screen(array('profile', 'user', 'user-edit')) ) {
+		if( !self::$instance->isScreen(array('profile', 'user', 'user-edit')) ) {
 			return;
 		}
 		// validate page
@@ -76,7 +76,7 @@ class Users{
         add_action('edit_user_profile',array(self::$instance,'edit_profile'),10,2);
             
     }
-    public static function acf_is_screen( $id = '' ) {
+    public static function isScreen( $id = '' ) {
 	
        
         if( !function_exists('get_current_screen') ) {
@@ -171,7 +171,7 @@ public static function render( $args = array() ) {
                 
                 // render
                 echo $before;
-               self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+               self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
                 echo $after;	
             }
         }
@@ -185,7 +185,7 @@ public static function render( $args = array() ) {
                 
                 // render
                 echo $before;
-               self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+               self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
                 echo $after;
             }
 
@@ -200,7 +200,7 @@ public static function render( $args = array() ) {
             
             // render
             echo $before;
-           self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+           self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
             echo $after;
            }
         }
@@ -214,7 +214,7 @@ public static function render( $args = array() ) {
                 
                 // render
                 echo $before;
-               self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+               self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
                 echo $after;
             }
         }
@@ -227,7 +227,7 @@ public static function render( $args = array() ) {
                 
                 // render
                 echo $before;
-               self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+               self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
                 echo $after;
             }
         }
@@ -240,7 +240,7 @@ public static function render( $args = array() ) {
                 
                 // render
                 echo $before;
-               self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+               self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
                 echo $after;
             }
         }
@@ -253,7 +253,7 @@ public static function render( $args = array() ) {
                 
                 // render
                 echo $before;
-               self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+               self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
                 echo $after;
             }
         }
@@ -265,7 +265,7 @@ public static function render( $args = array() ) {
                 
                 // render
                 echo $before;
-               self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+               self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
                 echo $after;
             }
         }
@@ -284,7 +284,7 @@ public static function render( $args = array() ) {
                     
                     // render
                     echo $before;
-                   self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+                   self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
                     echo $after;
                 }
             }
@@ -301,7 +301,7 @@ public static function render( $args = array() ) {
                     
                     // render
                     echo $before;
-                   self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+                   self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
                     echo $after;
                 }
             }
@@ -318,7 +318,7 @@ public static function render( $args = array() ) {
                     
                     // render
                     echo $before;
-                   self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+                   self::$postInst->renderFields( $fields, $post_id, $args['el'],'label' );
                     echo $after;
             }
         }
@@ -335,7 +335,7 @@ public static function render( $args = array() ) {
                     
                     // render
                     echo $before;
-                   self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+                   self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
                     echo $after;
         
             }
@@ -353,7 +353,7 @@ public static function render( $args = array() ) {
                     
                     // render
                     echo $before;
-                   self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+                   self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
                     echo $after;
             }
         }
@@ -370,7 +370,7 @@ public static function render( $args = array() ) {
                     
                     // render
                     echo $before;
-                   self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+                   self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
                     echo $after;
             }
         }
@@ -385,7 +385,7 @@ public static function render( $args = array() ) {
             
             // render
             echo $before;
-           self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+           self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
             echo $after;
             
         }
@@ -398,7 +398,7 @@ public static function render( $args = array() ) {
             
             // render
             echo $before;
-           self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+           self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
             echo $after;
             
         }
@@ -411,7 +411,7 @@ public static function render( $args = array() ) {
             
             // render
             echo $before;
-           self::$postInst-> acf_render_fields( $fields, $post_id, $args['el'],'label' );
+           self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
             echo $after;
             
         }

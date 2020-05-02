@@ -81,11 +81,7 @@ public static function edit_comment( $comment ) {
     // render
     if( !empty($field_groups) ) {
     
-        // render post data
-       /* acf_form_data(array( 
-            'screen'	=> 'comment',
-            'post_id'	=> $post_id
-        ));*/
+       
         
         
         foreach( $field_groups as $field_group ) {
@@ -100,7 +96,7 @@ public static function edit_comment( $comment ) {
             if($posttypes=='Comment'){
             // vars
             $o = array(
-                'id'			=> 'acf-'.$field_group['ID'],
+                'id'			=> 'smack-'.$field_group['ID'],
                 'key'			=> $field_group['key'],
                 //'style'			=> $field_group['style'],
                 'label'			=> $field_group['label_placement'],
@@ -121,7 +117,7 @@ public static function edit_comment( $comment ) {
             <div id="acf-<?php echo $field_group['ID']; ?>" class="stuffbox">
                 <h3 class="hndle"><?php echo $field_group['title']; ?></h3>
                 <div class="inside">
-                    <?php self::$postInst->acf_render_fields( $fields, $post_id, 'div', 'label' ); ?>
+                    <?php self::$postInst->renderFields( $fields, $post_id, 'div', 'label' ); ?>
                    
                     <script type="text/javascript">
                     if( typeof acf !== 'undefined' ) {

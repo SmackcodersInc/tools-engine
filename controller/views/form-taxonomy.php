@@ -97,8 +97,8 @@ class Taxonomy{
 					if($posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value']=='tag'  ){
 						echo '<h2>' . $fieldGroup['title'] . '</h2>';
 						echo '<table>';
-						$fields =self::$fieldInst-> acf_get_fields( $fieldGroup );
-						echo self::$postInst->acf_render_fields( $fields, $post_id, 'tr', 'field' );
+						$fields =self::$fieldInst-> getFields( $fieldGroup );
+						echo self::$postInst->renderFields( $fields, $post_id, 'tr', 'field' );
 					echo '</table>';
 				}
 			}
@@ -107,7 +107,7 @@ class Taxonomy{
 					echo '<h2>' . $fieldGroup['title'] . '</h2>';
 					echo '<table class="form-table">';
 					$fields =self::$fieldInst-> acf_get_fields( $fieldGroup );
-					self::$postInst->acf_render_fields( $fields, $post_id, 'tr', 'field' );
+					self::$postInst->renderFields( $fields, $post_id, 'tr', 'field' );
 				echo '</table>';
 			}
 
@@ -148,8 +148,8 @@ class Taxonomy{
 			return self::$instance->getStore( 'form' )->set( $name, $data );
 		}
 		public static function getStore( $name = '' ) {
-			global $acf_stores;
-			return isset( $acf_stores[ $name ] ) ? $acf_stores[ $name ] : false; 
+			global $isStores;
+			return isset( $isStores[ $name ] ) ? $isStores[ $name ] : false; 
 			
 		}
 		
