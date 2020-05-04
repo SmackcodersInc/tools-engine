@@ -54,7 +54,7 @@ export default class LocationIndex extends Component {
                         label: "Forms",
                         options: [                
                           { label: "Taxonomy", value: "Taxonomy" },
-                          { label: "Attachment", value: "Post Object" },
+                          { label: "Attachment", value: "Attachment" },
                           { label: "Comment", value: "Comment" },
                           { label: "Widget", value: "Widget" },
                           { label: "Menu", value: "Menu" },
@@ -127,7 +127,7 @@ export default class LocationIndex extends Component {
                             label: "Forms",
                             options: [                
                               { label: "Taxonomy", value: "Taxonomy" },
-                              { label: "Attachment", value: "Post Object" },
+                              { label: "Attachment", value: "Attachment" },
                               { label: "Comment", value: "Comment" },
                               { label: "Widget", value: "Widget" },
                               { label: "Menu", value: "Menu" },

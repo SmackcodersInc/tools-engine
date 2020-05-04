@@ -231,6 +231,19 @@ export default class AppProviderFields extends Component {
     conditionalLogicGoogleMapArray: [0],
     wrapperAttributesGoogleMapArray: [""],
 
+    dateMonthYearDisplayFormatDatePickerArray: ["d/m/y"],    
+    checkedDateMonthYearDisplayFormatDatePickerArray: [false],
+    checkedMonthDateYearDisplayFormatDatePickerArray: [false],
+    checkedFullMonthDayYearDisplayFormatDatePickerArray: [false],
+    checkedCustomDateMonthYearDisplayFormatDatePickerArray: [false],
+    dateMonthYearReturnFormatDatePickerArray: ["d/m/y"],
+    checkedDateMonthYearReturnFormatDatePickerArray: [false],
+    checkedMonthDateYearReturnFormatDatePickerArray: [false],
+    checkedFullMonthDayYearReturnFormatDatePickerArray: [false],
+    checkedYearMonthDateReturnFormatDatePickerArray: [false],
+    checkedCustomDateMonthYearReturnFormatDatePickerArray: [false],
+    weekStartsOnDatePickerArray: { label: "Monday", value: "Monday" },
+
     locationRuleArray: [],
 
     activeField: 0,
@@ -910,6 +923,42 @@ export default class AppProviderFields extends Component {
       this.setState({wrapperAttributesGoogleMapArray: wrapperAttributesGoogleMap});
     },
 
+    setDateMonthYearDisplayFormatDatePickerArray: (dateMonthYearDisplayFormatDatePicker) => {
+      this.setState({dateMonthYearDisplayFormatDatePickerArray: dateMonthYearDisplayFormatDatePicker});
+    },    
+    setCheckedDateMonthYearDisplayFormatDatePickerArray: (checkedDateMonthYearDisplayFormatDatePicker) => {
+      this.setState({checkedDateMonthYearDisplayFormatDatePickerArray: checkedDateMonthYearDisplayFormatDatePicker});
+    },
+    setCheckedMonthDateYearDisplayFormatDatePickerArray: (checkedMonthDateYearDisplayFormatDatePicker) => {
+      this.setState({checkedMonthDateYearDisplayFormatDatePickerArray: checkedMonthDateYearDisplayFormatDatePicker});
+    },
+    setCheckedFullMonthDayYearDisplayFormatDatePickerArray: (checkedFullMonthDayYearDisplayFormatDatePicker) => {
+      this.setState({checkedFullMonthDayYearDisplayFormatDatePickerArray: checkedFullMonthDayYearDisplayFormatDatePicker});
+    },
+    setCheckedCustomDateMonthYearDisplayFormatDatePickerArray: (checkedCustomDateMonthYearDisplayFormatDatePicker) => {
+      this.setState({checkedCustomDateMonthYearDisplayFormatDatePickerArray: checkedCustomDateMonthYearDisplayFormatDatePicker});
+    },
+    setDateMonthYearReturnFormatDatePickerArray: (dateMonthYearReturnFormatDatePicker) => {
+      this.setState({dateMonthYearReturnFormatDatePickerArray: dateMonthYearReturnFormatDatePicker});
+    },
+    setCheckedDateMonthYearReturnFormatDatePickerArray:(checkedDateMonthYearReturnFormatDatePicker) => {
+      this.setState({checkedDateMonthYearReturnFormatDatePickerArray: checkedDateMonthYearReturnFormatDatePicker})
+    },
+    setCheckedMonthDateYearReturnFormatDatePickerArray: (checkedMonthDateYearReturnFormatDatePicker) => {
+      this.setState({checkedMonthDateYearReturnFormatDatePickerArray: checkedMonthDateYearReturnFormatDatePicker});
+    },
+    setCheckedFullMonthDayYearReturnFormatDatePickerArray: (checkedFullMonthDayYearReturnFormatDatePicker) => {
+      this.setState({checkedFullMonthDayYearReturnFormatDatePickerArray: checkedFullMonthDayYearReturnFormatDatePicker});
+    },
+    setCheckedYearMonthDateReturnFormatDatePickerArray: (checkedYearMonthDateReturnFormatDatePicker) => {
+      this.setState({checkedYearMonthDateReturnFormatDatePickerArray: checkedYearMonthDateReturnFormatDatePicker});
+    },
+    setCheckedCustomDateMonthYearReturnFormatDatePickerArray: (checkedCustomDateMonthYearReturnFormatDatePicker) => {
+      this.setState({checkedCustomDateMonthYearReturnFormatDatePickerArray: checkedCustomDateMonthYearReturnFormatDatePicker})
+    },
+    setWeekStartsOnDatePickerArray: ( weekStartsOnDatePicker ) => {
+      this.setState({ weekStartsOnDatePickerArray:  weekStartsOnDatePicker});
+    },
 
     setLocationRuleArray: (locationArray) => {
       this.setState({locationRuleArray: locationArray});
