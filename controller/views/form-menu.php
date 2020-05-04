@@ -33,7 +33,7 @@ class Taxmenu{
         add_action('admin_enqueue_scripts',		array(self::$instance, 'adminEnqueueScripts'));
        add_action('wp_update_nav_menu',		array(self::$instance, 'update_nav_menu'));
 	//	add_filter('wp_get_nav_menu_items',		array(self::$instance, 'wp_get_nav_menu_items'), 10, 3);
-		
+        add_action('wp_nav_menu_item_custom_fields',	array(self::$instance, 'wp_nav_menu_item_custom_fields'), 10, 5);
     }
    
     public static function wp_get_nav_menu_items( $items, $menu, $args ) {
@@ -76,23 +76,70 @@ class Taxmenu{
 			
 			// loop
 			foreach( $fieldGroups as $fieldGroup ) {
+				$posttypes=$fieldGroup['location']['group_0'][0]['rule_0'][0]['param'];
+				
+				$operator=$fieldGroup['location']['group_0'][0]['rule_0'][1]['operator'];
+				
+                $posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value']; 
+                if($posttypes=='Menu Item'){
+                    global $post;
+                    $id=$post->ID;
+                    //error_log(print_r(['id' =>$id],true),3,'/var/log/err1.log');
+                    $fields = self::$fieldInst->getFields( $fieldGroup );
 				
 				
-				$fields = self::$fieldInst->getFields( $fieldGroup );
+                    if( empty($fields) ) continue;
+                    
+                    
+                  self::$postInst->renderFields( $fields, $item_id, 'div', $fieldGroup['instruction_placement']='label' );
+                }
 				
-				
-				if( empty($fields) ) continue;
-				
-				
-			  self::$postInst->renderFields( $fields, $item_id, 'div', $fieldGroup['instruction_placement'] );
+			
 			}
 			
 			// close
 			echo '</div>';
-			
+			if( self::$instance->isAjax('add-menu-item') ): ?>
+                <script type="text/javascript">
+                (function($) {
+                    acf.doAction('append', $('#menu-item-settings-<?php echo $item_id; ?>') );
+                })(jQuery);
+                </script>
+                <?php endif;
             
             
 		}
+    }
+    public static function maybeGet( $array = array(), $key = 0, $default = null ) {
+	
+        return isset( $array[$key] ) ? $array[$key] : $default;
+            
+    }
+    public static function isAjax( $action = '' ) {
+	
+        // vars
+        $is_ajax = false;
+        
+        
+        // check if is doing ajax
+        if( defined('DOING_AJAX') && DOING_AJAX ) {
+            
+            $is_ajax = true;
+            
+        }
+        
+        
+        // check $action
+        if( $action && self::$instance->maybeGet($_POST, 'action') !== $action ) {
+            
+            $is_ajax = false;
+            
+        }
+        
+        
+        // return
+        return $is_ajax;
+            
     }
     public static function update_nav_menu( $menu_id ) {
 		
@@ -189,30 +236,39 @@ class Taxmenu{
 		
 		
 		// get field groups
-		$fieldGroups = self::$postInst->getFieldGroupsView(array(
-			'nav_menu' => $nav_menu_id
+		$fieldGroups = self::$groupInst->getFieldGroupsView(array(
+			//'nav_menu' => $nav_menu_id
         ));
       
-
+        ?>
+        <div id="tmpl-menu-settings" style="display: none;">
+            <?php
     
         if( !empty($fieldGroups) ) {
 		 
             // loop
             foreach( $fieldGroups as $fieldGroup ) {
+                $posttypes=$fieldGroup['location']['group_0'][0]['rule_0'][0]['param'];
+				
+				//$operator=$fieldGroup['location']['group_0'][0]['rule_0'][1]['operator'];
+				
+				//$posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value']; 
+                if($posttypes=='Menu'){
+                    $fields = self::$fieldInst->getFields( $fieldGroup );
                 
-                $fields = self::$fieldInst->acf_get_fields( $fieldGroup );
-                
-                echo '<div class="acf-menu-settings -'.$fieldGroup['style'].'">';
-                
-                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                
-                    echo '<div class="acf-fields -left -clear">';
-                
-                     self:: $postInst-> renderFields( $fields, $post_id, 'div', 'label' );
-                
+                    echo '<div class=" menu-settings -'.$fieldGroup['style'].'">';
+                    
+                        echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                    
+                        echo '<div class="smack-fields -left -clear">';
+                    
+                         self:: $postInst-> renderFields( $fields, $post_id, 'div', 'label' );
+                    
+                        echo '</div>';
+                    
                     echo '</div>';
-                
-                echo '</div>';
+                }
+               
                 
             }
             
@@ -220,9 +276,59 @@ class Taxmenu{
       
     
    
-    }
+    
+    ?>
+</div>
+<script type="text/javascript">
+(function($) {
+	
+	// append html
+	$('#post-body-content').append( $('#tmpl-menu-settings').html() );
+	
+	
+	// avoid WP over-writing $_POST data
+	// - https://core.trac.wordpress.org/ticket/41502#ticket
+	$(document).on('submit', '#update-nav-menu', function() {
+
+		// vars
+		var $form = $(this);
+		var $input = $('input[name="nav-menu-data"]');
+		
+		
+		// decode json
+		var json = $form.serializeArray();
+		var json2 = [];
+		
+		
+		// loop
+		$.each( json, function( i, pair ) {
+			
+			// avoid nesting (unlike WP)
+			if( pair.name === 'nav-menu-data' ) return;
+			
+			
+			// bail early if is 'acf[' input
+			if( pair.name.indexOf('acf[') > -1 ) return;
+						
+			
+			// append
+			json2.push( pair );
+			
+		});
+		
+		
+		// update
+		$input.val( JSON.stringify(json2) );
+		
+	});
+		
+		
+})(jQuery);	
+</script>
+<?php
    
 	
 }
 
+}
 ?>
