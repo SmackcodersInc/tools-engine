@@ -39,7 +39,7 @@ class UltimateFields
    
 	
 	public static function updateField( $field, $specific = array() ) {
-        // die('90');
+			
 		$field = self::$instance->validateField( $field );
 		$field = wp_unslash( $field );        
 		$field = self::$groupInst->parseType( $field );
@@ -52,8 +52,8 @@ class UltimateFields
 			$field['conditional_logic'] = array_map( 'array_values', $field['conditional_logic'] );
 
 		}
-         $field['parent']=$field_group['ID'];
-		if( $field['parent'] && !is_numeric($field['parent']) ) {
+        //s $field['parent']=$field_group['ID'];
+		if( $field['parent'] && !is_numeric($field['parent']) ) { //die('90');
 			$parent = self::$instance->getFieldPost( $field['parent'] );
 			$field['parent'] = $parent ? $parent->ID : 0;
 		}
@@ -64,7 +64,7 @@ class UltimateFields
 		$save = array(
 			'ID'			=> $field['ID'],
 			'post_status'	=> 'publish',
-			'post_type'		=> 'ultimate-sm-field',
+			'post_type'		=> 'smack-field',
 			'post_title'	=> $field['label'],
 			'post_name'		=> $field['key'],
 			'post_excerpt'	=> $field['name'],
@@ -72,12 +72,12 @@ class UltimateFields
 			'post_parent'	=> $field['parent'],
 			'menu_order'	=> $field['menu_order'],
 		);
-
+       
 		if( $specific ) {
 			$specific[] = 'ID';
 			$save = self::$helperInst->getSubArray( $save, $specific );
 		}
-
+		
 		remove_filter( 'content_save_pre', 'wp_targeted_link_rel' );
 
 		$save = wp_slash( $save );
@@ -87,12 +87,12 @@ class UltimateFields
 		} else	{
 			$field['ID'] = wp_insert_post( $save );
 		}        
-       //  echo wp_json_encode($field);
+	   
 		return $field;
 	}
 
 	public static function validateField( $field = array() ) {
-        
+      
 		if( is_array($field) && !empty($field['_valid']) ) {
 			return $field;
 		}
@@ -124,24 +124,22 @@ class UltimateFields
 		));
 
 		$field['_name'] = $field['name'];
-		$field['_valid'] = 1;      
-        // print_r($field); //die('12');
+		$field['_valid'] = 1;  
 		return $field;
 	}
 
 	public static function getFieldPost( $id = 0 ) {
-		//die('12');
-		if( is_numeric($id) ) { //die('1');
+		
+		if( is_numeric($id) ) { 
 			return get_post( $id );
 
 		}
-		elseif( is_string($id) ) { //die('2');
+		elseif( is_string($id) ) { 
 		
-			// Determine id type.
-			$type = self::$instance->isFieldKey($id) ? 'key' : 'name';
 			
-			// Try cache.
-			$cache_key = self::$instance->acf_cache_key( "getFieldPost:$type:$id" );
+			$type = self::$instance->isFieldKey($id) ? 'key' : 'name';
+		
+			$cache_key = self::$instance->cacheKey( "getFieldPost:$type:$id" );
 			$post_id = wp_cache_get( $cache_key, 'smack-field' );
 			if( $post_id === false ) { 
 				
@@ -157,30 +155,26 @@ class UltimateFields
 					'update_post_term_cache'	=> false,
 					"acf_field_$type"			=> $id
 				));
-				//error_log(print_r(['posts' => $posts],true),3,'/var/log/err1.log');
-				// Update $post_id with a non false value.
+				
 				$post_id = $posts ? $posts[0]->ID : 0;
 				
-				// Update cache.
-			//	wp_cache_set( $cache_key, $post_id, 'acf' );
 			}
 			
-			// Check $post_id and return the post when possible.
+			
 			if( $post_id ) {
 				return get_post( $post_id );
 			}
 		}
-		//error_log(print_r(['post' => $post_id],true),3,'/var/log/err1.log');
-		// Return false by default.
+		
 		return false;
 
 	}
-    public static function acf_cache_key($key = ''){ //die('90');
+    public static function cacheKey($key = ''){ 
 		return apply_filters( "get_cache_key", $key, $key );
 	}
 	public static function isFieldKey( $id = '' ) {
-        //die('4');
-		if( is_string($id) && substr($id, 0, 6) === 'field_' ) { //die('3');
+       
+		if( is_string($id) && substr($id, 0, 6) === 'field_' ) { 
 			return true;
 		}
 
@@ -190,62 +184,46 @@ class UltimateFields
 		 if( is_object($id) ) { 
 			 $id = $id->ID;
 		 }
-		/* $store = self::$formTaxInst->getStore( 'fields' );
-		 if( $store->has( $id ) ) {die('0');
-			 return $store->get( $id );
-		 }
-		 
-		 // Check local fields first.
-		 if( self::$instance->acf_is_local_field($id) ) {
-			 $field = self::$instance->acf_get_local_field( $id );
-		 
-		 // Then check database.
-		 } else {
-			 $field =self::$instance->getRawField( $id );
-		 }
-		 
-		 
- 
-		 if( !$field ) {
-			 return false;
-		 }*/
+		
 		 $field =self::$instance->getRawField( $id );
 		 $field = self::$instance->validateField( $field );
  
 		 $field['prefix'] = 'smack-field';
  
-		// $field = apply_filters( "acf/load_field", $field ); 
-		// print_r($field);
 		 return $field;
 	 }
-	 public static function acf_get_local_field( $key = '' ) {
-		return self::$instance->acf_get_local_store( 'fields' )->get( $key );
+
+    public static function getLocalField( $key = '' ) {
+		return self::$instance->getLocalStore( 'fields' )->get( $key );
 	}
-	 public static function acf_is_local_field( $key = '' ) {
-		return self::$instance->acf_get_local_store( 'fields' )->has( $key );
+
+	public static function isLocalField( $key = '' ) {
+		return self::$instance->getLocalStore( 'fields' )->has( $key );
 	}
-	 public static function acf_get_local_store( $name = '' ) {
+
+	public static function getLocalStore( $name = '' ) {
 	
-		// Check if enabled.
-		if( self::$instance->acf_is_local_enabled() ) {
-			return self::$instance->acf_get_store( "local-$name" );
+		if( self::$instance->isLocalEnabled() ) {
+			return self::$instance->getStore( "local-$name" );
 		
 		// Return dummy store if not enabled.
 		} else {
-			return self::$instance->acf_get_store( "local-empty" );
+			return self::$instance->getStore( "local-empty" );
 		}
 	}
-	public static function acf_is_local_enabled() {
-		return ( self::$instance->acf_is_filter_enabled('local') && self::$instance->acf_get_setting('local') );
+
+	public static function isLocalEnabled() {
+		return ( self::$instance->isFilterEnabled('local') && self::$instance->smackGetSetting('local') );
 	}
-	public static function acf_get_setting( $name, $value = null ) {
+
+	public static function smackGetSetting( $name, $value = null ) {
 	
 		// validate name
-		$name =self::$instance-> acf_validate_setting( $name );
+		$name =self::$instance-> validateSetting( $name );
 		
 		// check settings
-		if( self::$instance->has_setting($name) ) {
-			$value = self::$instance->get_setting( $name );
+		if( self::$instance->hasSetting($name) ) {
+			$value = self::$instance->getSetting( $name );
 		}
 		
 		// filter
@@ -254,9 +232,11 @@ class UltimateFields
 		// return
 		return $value;
 	}
-	public static function has_setting( $name ) {
+
+	public static function hasSetting( $name ) {
 		return isset(self::$instance->settings[ $name ]);
 	}
+
 	public static function settings( $customizer ) {
 		
 		// vars
@@ -288,7 +268,7 @@ class UltimateFields
 			
 			
 			// bail early if no acf
-			if( !is_array($value) || !isset($value['ultimate-smack-field']) ) continue;
+			if( !is_array($value) || !isset($value['smack-field']) ) continue;
 			
 			
 			// set data	
@@ -309,34 +289,34 @@ class UltimateFields
 		return $data;
 		
 	}
-	public static function get_setting( $name ) {
+	public static function getSetting( $name ) {
 		return isset(self::$instance->settings[ $name ]) ? self::$instance->settings[ $name ] : null;
 	}
-	public static function acf_validate_setting( $name = '' ) {
-		return apply_filters( "acf/validate_setting", $name );
+	public static function validateSetting( $name = '' ) {
+		return apply_filters( "acf/validateSetting", $name );
 	}
-	public static function acf_is_filter_enabled( $name = '' ) {
-		return self::$instance->acf_get_store( 'filters' )->get( $name );
+	public static function isFilterEnabled( $name = '' ) {
+		return self::$instance->getStore( 'filters' )->get( $name );
 	}
-	public static function acf_get_store( $name = '' ) {
-		global $acf_stores;
-		return isset( $acf_stores[ $name ] ) ? $acf_stores[ $name ] : false;
+	public static function getStore( $name = '' ) {
+		global $isStores;
+		return isset( $isStores[ $name ] ) ? $isStores[ $name ] : false;
 	}
-	 public static function getRawField( $id = 0 ) {
-		//die('1245');
-		// Get raw field from database.
+
+    public static function getRawField( $id = 0 ) {
+		
 		$post =self::$instance-> getFieldPost( $id );
-		//print_r($post);//die('124');
-		if( !$post ) { //die('90');
+		
+		if( !$post ) { 
 			return false;
 		}
 		
-		// Bail early if incorrect post type.
+		
 		if( $post->post_type !== 'smack-field' ) {
 			return false;
 		}
 		
-		// Unserialize post_content.
+		
 		$field = (array) maybe_unserialize( $post->post_content );
 		
 		// update attributes
@@ -346,86 +326,55 @@ class UltimateFields
 		$field['name'] = $post->post_excerpt;
 		$field['menu_order'] = $post->menu_order;
 		$field['parent'] = $post->post_parent;
-	   // print_r($field);
-	   //error_log(print_r(['field' => $field],true),3,'/var/log/err1.log');
-		// Return field.
+	  
 		return $field;
 	}
-	function getFields( $parent ) {
-		//die('90');
-		// Allow field group selector as $parent.
+	function getFields( $parent ) { 
+	
 		if( !is_array($parent) ) { 
-			$parent = self::$groupInst->getFieldGroup( $parent );//print_r($parent);
+			$parent = self::$groupInst->getFieldGroup( $parent );
+				
 			if( !$parent ) {
 				return array();
 			}
 		}
 		
-		// Vars.
-		$fields = array();
 		
-		// Check local fields first.
-		/*if( acf_have_local_fields($parent['key']) ) {
-			$raw_fields = acf_get_local_fields( $parent['key'] );
-			foreach( $raw_fields as $raw_field ) {
-				$fields[] = self::$instance->getField( $raw_field['key'] );
-			}
-		
-		// Then check database.
-		}*/// else {
-			$raw_fields = self::$instance->getRawFields( $parent['ID'] );
-			foreach( $raw_fields as $raw_field ) {
+		$raw_fields = self::$instance->getRawFields( $parent['ID'] );
+			
+		foreach( $raw_fields as $raw_field ) {
 				$fields[] = self::$instance->getField( $raw_field['ID'] );
-			}
-		//}
-		
-		/**
-		 * Filters the $fields array.
-		 *
-		 * @date	12/02/2014
-		 * @since	5.0.0
-		 *
-		 * @param	array $fields The array of fields.
-		 */
-		//$fields = apply_filters( 'acf/load_fields', $fields, $parent );
-		//print_r($fields);
-		// Return fields
+		}
+	
 		return $fields;	
 	}
 	public static function getRawFields( $id = 0 ) {
-	//	die('12');
-	
-			
-			// Query posts.
+		//error_log(print_r(['id' =>$id],true),3,'/var/log/err1.log');
 			$posts = get_posts(array(
 				'posts_per_page'			=> -1,
 				'post_type'					=> 'smack-field',
 				'orderby'					=> 'menu_order',
 				'order'						=> 'ASC',
-				'suppress_filters'			=> true, // DO NOT allow WPML to modify the query
+				'suppress_filters'			=> true, 
 				'cache_results'				=> true,
 				'update_post_meta_cache'	=> false,
 				'update_post_term_cache'	=> false,
-				'post_parent'				=> $id,
+				'parent'                    =>$id,
 				'post_status'				=> array('publish', 'trash'),
 			));
 			
-			// Update $post_ids with a non false value.
+			
 			$post_ids = array();
 			foreach( $posts as $post ) {
 				$post_ids[] = $post->ID;
 			}
 			
-			
 		
-		// Loop over ids and populate array of fields.
 		$fields = array();
 		foreach( $post_ids as $post_id ) {
 			$fields[] =self::$instance->getRawField( $post_id );
 		}
-		//print_r($fields);
-	//die('1');
-		// Return fields.
+		
 		return $fields;
 	}
 	

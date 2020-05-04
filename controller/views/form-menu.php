@@ -6,23 +6,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 class Taxmenu{
    //var $view = 'add';
-    protected static $instance = null,$plugin,$helperInst,$groupInst,$postInst;
+    protected static $instance = null,$plugin,$helperInst,$groupInst,$postInst,$fieldInst;
 
-	/**
-	 * PostView constructor.
-	 */
+
 	public function __construct()
 	{
 
 	}
 
-	/**
-	 * PostView Instances
-	 */
+
 	public static function getInstance() { 
 		if ( null == self::$instance ) { 
 			self::$instance = new self;
 			self::$plugin = Plugin::getInstance();
+            self::$fieldInst=UltimateFields::getInstance();
 			self::$groupInst = FieldGroup::getInstance();
 			self::$helperInst = UltimateHelper::getInstance();
 			self::$postInst=PostView::getInstance();
@@ -35,12 +32,8 @@ class Taxmenu{
 		// actions
         add_action('admin_enqueue_scripts',		array(self::$instance, 'adminEnqueueScripts'));
        add_action('wp_update_nav_menu',		array(self::$instance, 'update_nav_menu'));
-		//add_action('acf/validate_save_post',	array(self::$instance, 'acf_validate_save_post'), 5);
-		//add_action('wp_nav_menu_item_custom_fields',	array(self::$instance, 'wp_nav_menu_item_custom_fields'), 10, 5);
-		//add_action('admin_footer', array(self::$instance, 'admin_footer'), 1);
-		// filters
-		add_filter('wp_get_nav_menu_items',		array(self::$instance, 'wp_get_nav_menu_items'), 10, 3);
-		//add_filter('wp_edit_nav_menu_walker',	array(self::$instance, 'wp_edit_nav_menu_walker'), 10, 2);
+	//	add_filter('wp_get_nav_menu_items',		array(self::$instance, 'wp_get_nav_menu_items'), 10, 3);
+		
     }
    
     public static function wp_get_nav_menu_items( $items, $menu, $args ) {
@@ -84,17 +77,14 @@ class Taxmenu{
 			// loop
 			foreach( $fieldGroups as $fieldGroup ) {
 				
-				// load fields
-				//$fields = acf_get_fields( $field_group );
 				
-				// bail if not fields
-				//if( empty($fields) ) continue;
+				$fields = self::$fieldInst->getFields( $fieldGroup );
 				
-				// change prefix
-				//acf_prefix_fields( $fields, $prefix );
 				
-				// render
-				//acf_render_fields( $fields, $item_id, 'div', $field_group['instruction_placement'] );
+				if( empty($fields) ) continue;
+				
+				
+			  self::$postInst->renderFields( $fields, $item_id, 'div', $fieldGroup['instruction_placement'] );
 			}
 			
 			// close
@@ -111,31 +101,14 @@ class Taxmenu{
 		
 		
 		// verify and remove nonce
-		if( !self::$instance->acf_verify_nonce('nav_menu') ) return $menu_id;
+		//if( !self::$instance->acf_verify_nonce('nav_menu') ) return $menu_id;
 		
 			   
-	    // validate and show errors
-		//self::$instance->acf_validate_save_post( true );
-		
-		
-	    // save
-		//acf_save_post( $post_id );
-		
-		
-		// save nav menu items
+	  
 		self::$instance->update_nav_menu_items( $menu_id );
 		
     }
-   /* public static function acf_validate_save_post() {
-		
-		// bail early if no $_POST
-		if( empty($_POST['acf']) ) return;
-		
-		
-		// validate
-		acf_validate_values( $_POST['acf'], 'acf' );
-				
-	}*/
+    
 	public static function update_nav_menu_items( $menu_id ) {
        
 		// bail ealry if not set
@@ -152,23 +125,7 @@ class Taxmenu{
 	}
 	
 
-    public static function acf_verify_nonce( $value) {
-	
-        // vars
-        $nonce =self::$instance-> acf_maybe_get_POST('_acf_nonce');
-        
-        
-        // bail early nonce does not match (post|user|comment|term)
-        if( !$nonce || !wp_verify_nonce($nonce, $value) ) return false;
-        
-        
-        // reset nonce (only allow 1 save)
-        $_POST['_acf_nonce'] = false;
-        
-        
-        // return
-        return true;
-    }        
+    
 	public static function getTermPostId( $taxonomy, $term_id ) {
 	
         // WP < 4.4
@@ -185,11 +142,7 @@ class Taxmenu{
     }
     public static function issetTermmeta( $taxonomy = '' ) {
 	
-        // bail ealry if no table
-    //	if( get_option('db_version') < 34370 ) return false;
         
-        
-        // check taxonomy
         if( $taxonomy && !taxonomy_exists($taxonomy) ) return false;
         
       
@@ -247,7 +200,7 @@ class Taxmenu{
             // loop
             foreach( $fieldGroups as $fieldGroup ) {
                 
-               // $fields = acf_get_fields( $field_group );
+                $fields = self::$fieldInst->acf_get_fields( $fieldGroup );
                 
                 echo '<div class="acf-menu-settings -'.$fieldGroup['style'].'">';
                 
@@ -255,7 +208,7 @@ class Taxmenu{
                 
                     echo '<div class="acf-fields -left -clear">';
                 
-                      //  acf_render_fields( $fields, $post_id, 'div', $field_group['instruction_placement'] );
+                     self:: $postInst-> renderFields( $fields, $post_id, 'div', 'label' );
                 
                     echo '</div>';
                 
@@ -264,12 +217,12 @@ class Taxmenu{
             }
             
         }
-       //do_action('admin_footer') ;
+      
     
    
     }
    
 	
 }
-//new Taxmenu();
+
 ?>
