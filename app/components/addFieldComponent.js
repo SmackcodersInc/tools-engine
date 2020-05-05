@@ -1170,6 +1170,48 @@ export default class AddFieldComponent extends Component {
             this.context.addedFieldsComponentArray.push(index+1); 
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
         }
+        if(this.context.fieldTypeArray[index].label === "Date Picker") {
+            this.context.fieldLabelArray[index+1] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index+1] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index+1]= {label: "Date Picker", value: "Date Picker"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index+1] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index+1] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.dateMonthYearDisplayFormatDatePickerArray[index+1] = "d/m/y";
+            this.context.setDateMonthYearDisplayFormatDatePickerArray(this.context.dateMonthYearDisplayFormatDatePickerArray);
+            this.context.checkedDateMonthYearDisplayFormatDatePickerArray[index+1] = false;
+            this.context.setCheckedDateMonthYearDisplayFormatDatePickerArray(this.context.checkedDateMonthYearDisplayFormatDatePickerArray);
+            this.context.checkedMonthDateYearDisplayFormatDatePickerArray[index+1] = false;
+            this.context.setCheckedMonthDateYearDisplayFormatDatePickerArray(this.context.checkedMonthDateYearDisplayFormatDatePickerArray);
+            this.context.checkedFullMonthDayYearDisplayFormatDatePickerArray[index+1] = false;
+            this.context.setCheckedFullMonthDayYearDisplayFormatDatePickerArray(this.context.checkedFullMonthDayYearDisplayFormatDatePickerArray);
+            this.context.checkedCustomDateMonthYearDisplayFormatDatePickerArray[index+1] = false;
+            this.context.setCheckedCustomDateMonthYearDisplayFormatDatePickerArray(this.context.checkedCustomDateMonthYearDisplayFormatDatePickerArray);
+            this.context.dateMonthYearReturnFormatDatePickerArray[index+1] = "d/m/y";
+            this.context.setDateMonthYearReturnFormatDatePickerArray(this.context.dateMonthYearReturnFormatDatePickerArray);
+            this.context.checkedDateMonthYearReturnFormatDatePickerArray[index+1] = false;
+            this.context.setCheckedDateMonthYearReturnFormatDatePickerArray(this.context.checkedDateMonthYearReturnFormatDatePickerArray);
+            this.context.checkedMonthDateYearReturnFormatDatePickerArray[index+1] = false;
+            this.context.setCheckedMonthDateYearReturnFormatDatePickerArray(this.context.checkedMonthDateYearReturnFormatDatePickerArray);
+            this.context.checkedFullMonthDayYearReturnFormatDatePickerArray[index+1] = false;
+            this.context.setCheckedFullMonthDayYearReturnFormatDatePickerArray(this.context.checkedFullMonthDayYearReturnFormatDatePickerArray);
+            this.context.checkedYearMonthDateReturnFormatDatePickerArray[index+1] = false;
+            this.context.setCheckedYearMonthDateReturnFormatDatePickerArray(this.context.checkedYearMonthDateReturnFormatDatePickerArray);
+            this.context.checkedCustomDateMonthYearReturnFormatDatePickerArray[index+1] = false;
+            this.context.setCheckedCustomDateMonthYearReturnFormatDatePickerArray(this.context.checkedCustomDateMonthYearReturnFormatDatePickerArray)
+            this.context.weekStartsOnDatePickerArray[index+1] = { label: "Monday", value: "Monday" };
+            this.context.setWeekStartsOnDatePickerArray(this.context.weekStartsOnDatePickerArray);
+            this.context.conditionalLogicDatePickerArray[index+1] = 0;
+            this.context.setConditionalLogicDatePickerArray(this.context.conditionalLogicDatePickerArray);
+            this.context.wrapperAttributesDatePickerArray[index+1] = "";
+            this.context.setWrapperAttributesDatePickerArray(this.context.wrapperAttributesDatePickerArray);
+            this.context.addedFieldsComponentArray.push(index+1); 
+            this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
+        }
     }
 
     updateFieldComponentFieldTypeChange(index) {
@@ -1836,6 +1878,46 @@ export default class AddFieldComponent extends Component {
             this.context.setConditionalLogicGoogleMapArray(this.context.conditionalLogicGoogleMapArray);
             this.context.wrapperAttributesGoogleMapArray[index] = "";
             this.context.setWrapperAttributesGoogleMapArray(this.context.wrapperAttributesGoogleMapArray);
+        }
+        if(this.context.fieldTypeArray[index].label === "Date Picker") {
+            this.context.fieldLabelArray[index] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index]= {label: "Date Picker", value: "Date Picker"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.dateMonthYearDisplayFormatDatePickerArray[index] = "d/m/y";
+            this.context.setDateMonthYearDisplayFormatDatePickerArray(this.context.dateMonthYearDisplayFormatDatePickerArray);
+            this.context.checkedDateMonthYearDisplayFormatDatePickerArray[index] = false;
+            this.context.setCheckedDateMonthYearDisplayFormatDatePickerArray(this.context.checkedDateMonthYearDisplayFormatDatePickerArray);
+            this.context.checkedMonthDateYearDisplayFormatDatePickerArray[index] = false;
+            this.context.setCheckedMonthDateYearDisplayFormatDatePickerArray(this.context.checkedMonthDateYearDisplayFormatDatePickerArray);
+            this.context.checkedFullMonthDayYearDisplayFormatDatePickerArray[index] = false;
+            this.context.setCheckedFullMonthDayYearDisplayFormatDatePickerArray(this.context.checkedFullMonthDayYearDisplayFormatDatePickerArray);
+            this.context.checkedCustomDateMonthYearDisplayFormatDatePickerArray[index] = false;
+            this.context.setCheckedCustomDateMonthYearDisplayFormatDatePickerArray(this.context.checkedCustomDateMonthYearDisplayFormatDatePickerArray);
+            this.context.dateMonthYearReturnFormatDatePickerArray[index] = "d/m/y";
+            this.context.setDateMonthYearReturnFormatDatePickerArray(this.context.dateMonthYearReturnFormatDatePickerArray);
+            this.context.checkedDateMonthYearReturnFormatDatePickerArray[index] = false;
+            this.context.setCheckedDateMonthYearReturnFormatDatePickerArray(this.context.checkedDateMonthYearReturnFormatDatePickerArray);
+            this.context.checkedMonthDateYearReturnFormatDatePickerArray[index] = false;
+            this.context.setCheckedMonthDateYearReturnFormatDatePickerArray(this.context.checkedMonthDateYearReturnFormatDatePickerArray);
+            this.context.checkedFullMonthDayYearReturnFormatDatePickerArray[index] = false;
+            this.context.setCheckedFullMonthDayYearReturnFormatDatePickerArray(this.context.checkedFullMonthDayYearReturnFormatDatePickerArray);
+            this.context.checkedYearMonthDateReturnFormatDatePickerArray[index] = false;
+            this.context.setCheckedYearMonthDateReturnFormatDatePickerArray(this.context.checkedYearMonthDateReturnFormatDatePickerArray);
+            this.context.checkedCustomDateMonthYearReturnFormatDatePickerArray[index] = false;
+            this.context.setCheckedCustomDateMonthYearReturnFormatDatePickerArray(this.context.checkedCustomDateMonthYearReturnFormatDatePickerArray)
+            this.context.weekStartsOnDatePickerArray[index] = { label: "Monday", value: "Monday" };
+            this.context.setWeekStartsOnDatePickerArray(this.context.weekStartsOnDatePickerArray);
+            this.context.conditionalLogicDatePickerArray[index] = 0;
+            this.context.setConditionalLogicDatePickerArray(this.context.conditionalLogicDatePickerArray);
+            this.context.wrapperAttributesDatePickerArray[index] = "";
+            this.context.setWrapperAttributesDatePickerArray(this.context.wrapperAttributesDatePickerArray);
         }
     }
 
@@ -3816,7 +3898,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){ this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicDatePickerArray[index] = 1; this.context.setConditionalLogicDatePickerArray(this.context.conditionalLogicDatePickerArray); } else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicDatePickerArray[index] = 0; this.context.setConditionalLogicDatePickerArray(this.context.conditionalLogicDatePickerArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         
                                     </label>
@@ -3826,27 +3908,27 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">width</label>
-                                    <input className="form-control" type="number"></input>
+                                    <input className="form-control" type="number" onBlur={(event)=>{ if(this.context.wrapperAttributesDatePickerArray[index] == "") { console.log("width"); this.context.wrapperAttributesDatePickerArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var width = {"width" : event.target.value}; this.context.wrapperAttributesDatePickerArray[index][0] = width; this.context.setWrapperAttributesDatePickerArray(this.context.wrapperAttributesDatePickerArray); }}></input>
                                     <label className="border mb-0">%</label>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">class</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesDatePickerArray[index] == "") { console.log("class"); this.context.wrapperAttributesDatePickerArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var classWrapper = {"class" : event.target.value}; this.context.wrapperAttributesDatePickerArray[index][1] = classWrapper; this.context.setWrapperAttributesDatePickerArray(this.context.wrapperAttributesDatePickerArray); }}></input>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">id</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesDatePickerArray[index] == "") { console.log("id"); this.context.wrapperAttributesDatePickerArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var id = {"id" : event.target.value}; this.context.wrapperAttributesDatePickerArray[index][2] = id; this.context.setWrapperAttributesDatePickerArray(this.context.wrapperAttributesDatePickerArray); }}></input>
                                 </td>
                             </tr>
                              <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
                                 <td className="border" colspan="9">
-                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{ this.setState({showFieldDetails: true}); this.state.closedFieldComponents.push(index); this.setState({closedFieldComponents: this.state.closedFieldComponents}); }}>Close Field</button>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr>
                          </> : (this.context.fieldTypeArray[index].label === "Date Time Picker") ?

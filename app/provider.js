@@ -243,6 +243,8 @@ export default class AppProviderFields extends Component {
     checkedYearMonthDateReturnFormatDatePickerArray: [false],
     checkedCustomDateMonthYearReturnFormatDatePickerArray: [false],
     weekStartsOnDatePickerArray: { label: "Monday", value: "Monday" },
+    conditionalLogicDatePickerArray: [0],
+    wrapperAttributesDatePickerArray: [""],
 
     locationRuleArray: [],
 
@@ -958,6 +960,12 @@ export default class AppProviderFields extends Component {
     },
     setWeekStartsOnDatePickerArray: ( weekStartsOnDatePicker ) => {
       this.setState({ weekStartsOnDatePickerArray:  weekStartsOnDatePicker});
+    },
+    setConditionalLogicDatePickerArray: (conditionalLogicDatePicker) => {
+      this.setState({conditionalLogicDatePickerArray: conditionalLogicDatePicker});
+    },
+    setWrapperAttributesDatePickerArray: (wrapperAttributesDatePicker) => {
+      this.setState({wrapperAttributesDatePickerArray: wrapperAttributesDatePicker});
     },
 
     setLocationRuleArray: (locationArray) => {
