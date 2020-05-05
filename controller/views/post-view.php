@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class PostView
 {
-	protected static $instance = null,$widgetInst,$comInst,$plugin,$helperInst,$groupInst,$formTaxInst,$fieldInst,$formmenuInst,$ultimatefield,$userInst;
+	protected static $instance = null,$widgetInst,$attachInst,$comInst,$plugin,$helperInst,$groupInst,$formTaxInst,$fieldInst,$formmenuInst,$ultimatefield,$userInst;
 
 	/**
 	 * PostView constructor.
@@ -36,6 +36,7 @@ class PostView
 			self::$formTaxInst=Taxonomy::getInstance();
 			self::$userInst=Users::getInstance();
 			self::$formmenuInst=Taxmenu::getInstance();
+			//self::$attachInst=Attachments::getInstance();
 			self::$ultimatefield=UltimateFields::getInstance();
 			self::$instance->doHooks();
 		}
@@ -663,41 +664,7 @@ class PostView
 	}
 }
 
-    public static function extra_user_profile_fields($post_type){ 
-		global $post;
-		
-		global $pagenow;
-		$fieldGroups = self::$groupInst->getFieldGroupsView(array(
-			'post_id'	=> $post->ID, 
-			'post_type'	=> $post_type
-		));
-        if( $fieldGroups ) {
-			foreach( $fieldGroups as $fieldGroup ) {	
-                  
-				$id = "ultimate-{$fieldGroup['key']}";			
-				$title = $fieldGroup['title'];				
-				$context = $fieldGroup['position'];		
-				$priority = 'high';	
-				$posttypes=$fieldGroup['location'][0][0]['param'];
-				$posttype=$fieldGroup['location'][0][0]['value']; 
-				
-				
-				if( $context == 'side' ) {
-					$priority = 'core';
-				}
-				if( $pagenow !=='profile.php' && $pagenow !=='user-edit.php' )
-				{ //die('89');
-					if( current_user_can( 'manage_options' ) )
-					{
-						add_meta_box( $id, $title, array(self::$instance, 'render_metaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
-					}
-				
-				}
-	        }
-		
-        }
-	}
-
+    
 		
 	
 	public static function renderMetaBox( $post, $metabox ) {
@@ -735,7 +702,7 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 	
 	$field = self::$ultimatefield->validateField( $field );
 
-	$field = self::$instance->acf_prepare_field( $field );
+	$field = self::$instance->prepareField( $field );
 
 	if( !$field ) {
 		return;
@@ -803,14 +770,14 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 		$wrapper['data-conditions'] = $field['conditions'];
 	}
 	
+	self::$instance->renderFieldLabel( $field );
 	
-	
-		if( $element !== 'td' ) {
+		/*if( $element !== 'td' ) {
 			//echo "<$inner_element class=\"acf-label\">" . "\n";
-		echo	self::$instance->renderFieldLabel( $field );
+			self::$instance->renderFieldLabel( $field );
 			
 				
-		}
+		}*/
 		
 }
 public static function acf_esc_attrs( $attrs ) {
@@ -841,13 +808,13 @@ public static function acf_esc_attrs( $attrs ) {
 }
 public static function renderField( $field ) {
 	
-	// Ensure field is complete (adds all settings).
+
 	$field = self::$fieldInst->validateField( $field );
 	
-	// Prepare field for input (modifies settings).
-	$field = self::$instance->acf_prepare_field( $field );
+
+	$field = self::$instance->prepareField( $field );
 	
-	// Allow filters to cancel render.
+
 	if( !$field ) {
 		return;
 	}
@@ -860,8 +827,8 @@ public static function renderFieldLabel( $field ) {
 	
 	// Get label.
 	$label = self::$instance->getFieldLabel( $field );
-	
-	return $label;
+	//error_log(print_r(['label' => $label],true),3,'/var/log/err1.log');
+	//return $label;
 	if( $label ) {
 		echo '<label' . ($field['id'] ? ' for="' . esc_attr($field['id']) . '"' : '' ) . '>' . self::$instance->acf_esc_html($label) . '</label>';
 	}
@@ -912,7 +879,7 @@ public static function acf_merge_attributes( $array1, $array2 ) {
 	return $array3;
 }
 
-public static function acf_prepare_field( $field ) {
+public static function prepareField( $field ) {
 	
 	
 	if( !empty($field['_prepare']) ) {
