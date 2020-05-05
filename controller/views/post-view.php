@@ -113,18 +113,21 @@ class PostView
 						}
 					
 					}
-					if($posttypes=='Post Template'){
+					if($posttypes=='Post Template'){ 
 						global $pagenow;
-						if($posttype=='default'){
+						if($posttype=='Default Template'){
+							if(is_page_template('default')){
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) ); 
+							}
 						}
-						if($posttype=='Cover Template'){
+						if($posttype=='templates/template-cover.php'){
                             
-							if($pagenow=='templates/template-cover.php'){
+							if(is_page_template('templates/template-cover.php')){
 								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) ); 
 							}
 
 						}
-						if($posttype=='Ful Width Template'){
+						if($posttype=='templates/template-full-width.php'){
                            if($pagenow=='templates/template-full-width.php'){
 							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );  
 						   }
@@ -135,7 +138,7 @@ class PostView
 						global $wpdb;
 						if($posttype=='publish'){
 							
-							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='publish' AND post_type='post' OR post_type='page'");
+							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='publish' AND post_type in('post','page')");
 						
 							$array = json_decode(json_encode($postid), true);
 							foreach($array as $key){
@@ -147,7 +150,7 @@ class PostView
 							
 						}
 						if($posttype=='future'){
-							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='future' AND post_type='post' OR post_type='page'");
+							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='future' AND post_type in('post','page')");
 							$array = json_decode(json_encode($postid), true);
 							foreach($array as $key){
 								$ids=$key['ID'];
@@ -158,7 +161,7 @@ class PostView
 
 						}
 						if($posttype=='draft'){
-							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='draft' AND post_type='post' OR post_type='page'");
+							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='draft' AND post_type in('post','page')");
 							$array = json_decode(json_encode($postid), true);
 							foreach($array as $key){
 								$ids=$key['ID'];
@@ -168,7 +171,7 @@ class PostView
 							}
 						}
 						if($posttype=='pending'){
-							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='pending' AND post_type='post' OR post_type='page'");
+							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='pending' AND post_type in('post','page')");
 							$array = json_decode(json_encode($postid), true);
 							foreach($array as $key){
 								$ids=$key['ID'];
@@ -178,7 +181,7 @@ class PostView
 							}	
 						}
 						if($posttype=='private'){
-							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='private' AND post_type='post' OR post_type='page'");
+							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='private' AND post_type in('post','page')");
 							$array = json_decode(json_encode($postid), true);
 							foreach($array as $key){
 								$ids=$key['ID'];
@@ -188,7 +191,7 @@ class PostView
 							}	
 						}
 						if($posttype=='trash'){
-							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='trash' AND post_type='post' OR post_type='page'");
+							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='trash' AND post_type in('post','page')");
 							$array = json_decode(json_encode($postid), true);
 							foreach($array as $key){
 								$ids=$key['ID'];
@@ -198,7 +201,7 @@ class PostView
 							}		
 						}
                        if($posttype=='auto-draft'){
-						$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='auto-draft' AND post_type='post' OR post_type='page'");
+						$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='auto-draft' AND post_type in('post','page')");
 						$array = json_decode(json_encode($postid), true);
 						foreach($array as $key){
 							$ids=$key['ID'];
@@ -208,7 +211,7 @@ class PostView
 						}		 
 					   }
 					   if($posttype=='inherit'){
-						$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='inherit' AND post_type='post' OR post_type='page'");
+						$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='inherit' AND post_type in('post','page')");
 						$array = json_decode(json_encode($postid), true);
 						foreach($array as $key){
 							$ids=$key['ID'];
@@ -218,7 +221,7 @@ class PostView
 						}		 
 					   }
 					   if($posttype=='request-confirmed'){
-						$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='request-confirmed' AND post_type='post' OR post_type='page'");
+						$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='request-confirmed' AND post_type in('post','page')");
 						$array = json_decode(json_encode($postid), true);
 						foreach($array as $key){
 							$ids=$key['ID'];
@@ -228,7 +231,7 @@ class PostView
 						}		   
 					   }
 					   if($posttype=='request-failed'){
-						$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='request-failed' AND post_type='post' OR post_type='page'");
+						$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='request-failed' AND post_type in('post','page')");
 						$array = json_decode(json_encode($postid), true);
 						foreach($array as $key){
 							$ids=$key['ID'];
@@ -238,7 +241,7 @@ class PostView
 						}		     
 					   }
 					   if($posttype=='request-completed'){
-						$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='request-completed' AND post_type='post' OR post_type='page'");
+						$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='request-completed' AND post_type in('post','page')");
 						$array = json_decode(json_encode($postid), true);
 						foreach($array as $key){
 							$ids=$key['ID'];
@@ -271,6 +274,28 @@ class PostView
 						}
 				    }
 				}
+				if($posttypes=='Post Taxonomy'){
+					global $wpdb;
+					$postid=$wpdb->get_results("SELECT term_id FROM wp_terms where name in('$posttype','post-format-$posttype')");
+					$array = json_decode(json_encode($postid), true);
+					foreach($array as $key){
+						$ids=$key['term_id'];
+						$posttaxid=$wpdb->get_results("SELECT term_taxonomy_id FROM  wp_term_taxonomy where term_id=$ids");
+						 $array1=json_decode(json_encode($posttaxid), true);
+						 foreach($array1 as $key1){
+							$ids1=$key1['term_taxonomy_id'];
+							$postobjid=$wpdb->get_results("SELECT object_id FROM wp_term_relationships WHERE term_taxonomy_id=$ids1");
+							$array2=json_decode(json_encode($postobjid), true);
+							foreach($array2 as $key2){
+								$ids2=$key2['object_id'];
+								if($ids2==$post->ID){
+									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );  	
+								}
+							}
+						}
+				    }
+
+				}
 				if($posttypes=='Post Format'){
 					global $wpdb;
 					$postid=$wpdb->get_results("SELECT term_id FROM wp_terms where name='post-format-$posttype'");
@@ -296,7 +321,9 @@ class PostView
 				}	
 				if($posttypes=='Post'){ 
 				  $page=get_posts($posttype);
+				
 				   $ids=wp_list_pluck( $page, 'ID' );
+				  
 				   foreach($ids as $key=>$values){
 					   $postid=$values;
 					   if($post->ID==$postid){ 
@@ -324,7 +351,8 @@ class PostView
 				if($posttypes=='Page Type'){
 					if($posttype=='front_page'){
 						 $frontpage_id = get_option( 'page_on_front' );
-						    if($post->ID==$frontpage_id){
+						// error_log(print_r(['ids' =>$frontpage_id],true),3,'/var/log/err1.log');
+						    if($frontpage_id==$post->ID){
 								
 								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 							}	
@@ -348,15 +376,15 @@ class PostView
 						
 						  
 					}
-					else if($posttype=='parent'){
+					else if($posttype=='parent_page'){
 						$parent=$post->post_parent;
 						
-						if($post->ID==$parent){
+						if($parent==0){
 							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
 						}
 							
 					}
-					else if($posttype=='child'){
+					else if($posttype=='child_page'){
 						$parent=$post->post_parent;
 						
 							if($parent!=0){
@@ -369,14 +397,16 @@ class PostView
 				if($posttypes=='Page Parent'){ 
 					
 					$page = get_page_by_title($posttype); 
-
-                    $ids = $page->ID; 
+					
+					$ids = $page->ID;
+					
 					if($post->ID==$ids){ 
 						add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 					}
 				}
 				 if($posttypes=='Page'){
 					$page = get_page_by_title($posttype); 
+			
 					$ids=$page->ID;
 				    if($post->ID==$ids){
 						add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
@@ -568,23 +598,27 @@ class PostView
 					}
 				}
 				if($posttypes=='User Form'){
-					if($posttype=='all'){
-						//add_action('edit_user_profile',array(self::$instance,'extra_user_profile_fields'));
-						self::$instance->extra_user_profile_fields($post_type);
+					if($posttype=='all'){ 
+						
+						add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						
 						
 					}
-					else if($posttype=='edit'){
+					else if($posttype=='add'){
 						
-						add_action('edit_user_profile',array(self::$instance,'extra_user_profile_fields'));
+						add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						
-						$meta_boxes['user_edit']=array('id'=>$id,'title'=> $title,'pages'=>array('user'));
+					}
+					else if($posttype=='add/edit'){
+						
+						
+						
+						add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						
 					}
 					else if($posttype=='register'){
 						
-						add_action('edit_user_profile',array(self::$instance,'extra_user_profile_fields'));
-						
+						add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 					}
 
 				}
@@ -827,7 +861,7 @@ public static function renderFieldLabel( $field ) {
 	
 	// Get label.
 	$label = self::$instance->getFieldLabel( $field );
-	//error_log(print_r(['label' => $label],true),3,'/var/log/err1.log');
+	
 	//return $label;
 	if( $label ) {
 		echo '<label' . ($field['id'] ? ' for="' . esc_attr($field['id']) . '"' : '' ) . '>' . self::$instance->acf_esc_html($label) . '</label>';

@@ -88,31 +88,33 @@ class Taxonomy{
 		// render
 	if( !empty($fieldGroups) ) { 
 		
-		$posttypes=$fieldGroups['location']['group_0'][0]['rule_0'][0]['param'];
+		
 			
 			foreach( $fieldGroups as $fieldGroup ) {
-				
-				// title
-				if( $taxonomy=='post_tag' ) {
-					if($posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value']=='tag'  ){
+				$posttypes=$fieldGroup['location']['group_0'][0]['rule_0'][0]['param'];
+				if($posttypes=='Taxonomy'){
+					if( $taxonomy=='post_tag' ) {
+						if($posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value']=='tag'  ){
+							echo '<h2>' . $fieldGroup['title'] . '</h2>';
+							echo '<table>';
+							$fields =self::$fieldInst-> getFields( $fieldGroup );
+							echo self::$postInst->renderFields( $fields, $post_id, 'tr', 'field' );
+						echo '</table>';
+					}
+				}
+				else if ($taxonomy=='category'){
+					if($posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value']=='category'  ){
 						echo '<h2>' . $fieldGroup['title'] . '</h2>';
-						echo '<table>';
+						echo '<table class="form-table">';
 						$fields =self::$fieldInst-> getFields( $fieldGroup );
-						echo self::$postInst->renderFields( $fields, $post_id, 'tr', 'field' );
+						self::$postInst->renderFields( $fields, $post_id, 'tr', 'field' );
 					echo '</table>';
 				}
-			}
-			else if ($taxonomy=='category'){
-				if($posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value']=='category'  ){
-					echo '<h2>' . $fieldGroup['title'] . '</h2>';
-					echo '<table class="form-table">';
-					$fields =self::$fieldInst-> acf_get_fields( $fieldGroup );
-					self::$postInst->renderFields( $fields, $post_id, 'tr', 'field' );
-				echo '</table>';
-			}
-
-			}
-				 
+	
+				}
+					 
+				}
+				
 				
 				
 				

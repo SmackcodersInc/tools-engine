@@ -472,16 +472,17 @@ class LocationRule
 		);
 		
 		
-		// loop
 		foreach( $mimes as $type => $mime ) {
 			
-			$group = current( explode('/', $mime) );
+			//$group = current( explode('/', $mime) );
 			//$choices[ $group ][ $group ] = sprintf( __('All %s formats', 'acf'), $group);
-			$choices[ $group ][ $mime ] = "$type ($mime)";
+			$choices[ $mime ] = "$type ($mime)";
 			
 		}
 		
-		echo wp_json_encode($choices);
+		$attachment=self::$instance->getPostLabel($choices);
+		$attachmentlist=$this->labelNameFormat($attachment);
+		echo wp_json_encode($attachmentlist);
 		wp_die();
 	}
     public static function getComment($args=array()){

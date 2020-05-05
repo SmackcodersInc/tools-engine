@@ -349,7 +349,7 @@ class UltimateFields
 		return $fields;	
 	}
 	public static function getRawFields( $id = 0 ) {
-		//error_log(print_r(['id' =>$id],true),3,'/var/log/err1.log');
+		
 			$posts = get_posts(array(
 				'posts_per_page'			=> -1,
 				'post_type'					=> 'smack-field',
@@ -359,7 +359,7 @@ class UltimateFields
 				'cache_results'				=> true,
 				'update_post_meta_cache'	=> false,
 				'update_post_term_cache'	=> false,
-				'parent'                    =>$id,
+				'post_parent'               => $id,
 				'post_status'				=> array('publish', 'trash'),
 			));
 			

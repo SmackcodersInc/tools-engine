@@ -389,7 +389,19 @@ public static function render( $args = array() ) {
             echo $after;
             
         }
-        else if($posttype=='edit'){
+        else if($posttype=='add'){
+            
+            if( $fieldGroup['style'] === 'default' ) {
+                echo '<h2>' . $fieldGroup['title'] . '</h2>';
+            }
+            
+            // render
+            echo $before;
+           self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+            echo $after;
+            
+        }
+        else if($posttype=='add/edit'){
             
           
             if( $fieldGroup['style'] === 'default' ) {

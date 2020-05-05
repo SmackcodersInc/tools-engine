@@ -104,13 +104,11 @@ public static function edit_comment( $comment ) {
                 'edit_title'	=> __('Edit field group', 'acf'),
                 //'visibility'	=> $visibility
             );
-            
-            
-            // edit_url
+          
             if( $field_group['ID']  ) {
                 
                 $o['edit_url'] = admin_url('post.php?post=' . $field_group['ID'] . '&action=edit');
-                    
+                 
             }
             
             ?>

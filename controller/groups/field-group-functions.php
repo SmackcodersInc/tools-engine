@@ -188,6 +188,7 @@ class FieldGroup
 					
 					}
 					$field1=self::$fieldInst->updateField( $newArray, $specific );	
+					
 				
 				}
 			}
@@ -197,18 +198,21 @@ class FieldGroup
 		}
 		$field_grp_array = [];
 		$field_grp_array['title'] = $grp['title'];
-		
+		$result['field_group_name'] = $grp['title'];
 		 if($grp['title']){
 			 $result['success']= true;
 		 }
 		else{
 		 $result['success']= false;
 	   }
-	  /* if($field1['parent']=$grp['ID']){
+	   if($field1['parent']==$grp['ID']){
+		
 		$result['fields']=$field1;
-	}  */
-	   $result['field_group_name'] = $grp['title'];
-	
+	   }  
+	   
+	   $result['location']=$grp['location'];
+	   
+	  	
 		echo wp_json_encode($result);
 		wp_die();	
        
@@ -247,7 +251,10 @@ class FieldGroup
 			
 		} else	{ 
 			$field_group['ID'] = wp_insert_post( $save );
+			$field_group['edit_url'] = admin_url('post.php?post=' . $field_group['ID'] . '&action=edit');
+			//error_log(print_r(['id' =>$field_group],true),3,'/var/log/err1.log');	
 		}
+
 	
 		return $field_group;
 		
