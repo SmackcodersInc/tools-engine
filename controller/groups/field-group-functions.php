@@ -245,14 +245,21 @@ class FieldGroup
 		);
 
 		$save = wp_slash( $save );
+		$posttype=get_post_types();
+		foreach ($posttype as $posttypes){
+			if($posttypes=='ultimate-field-group'){
+				$edits=$posttypes['edit_item'];
+			
+			}
+		}
 		
 		if( $field_group['ID'] ) { 
 			wp_update_post( $save );
 			
 		} else	{ 
-			$field_group['ID'] = wp_insert_post( $save );
-			$field_group['edit_url'] = admin_url('post.php?post=' . $field_group['ID'] . '&action=edit');
-			//error_log(print_r(['id' =>$field_group],true),3,'/var/log/err1.log');	
+			 wp_insert_post( $save );
+			
+				
 		}
 
 	

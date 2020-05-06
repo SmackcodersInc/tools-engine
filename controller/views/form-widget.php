@@ -87,7 +87,7 @@ class Widgets {
 			echo '<div class="acf-widget-fields acf-fields -clear">';
 			
 			// loop
-			foreach( $field_groups as $field_group ) {
+			foreach( $field_groups as $field_group ) { 
                 
                 $posttypes=$field_group['location']['group_0'][0]['rule_0'][0]['param'];
 				
@@ -96,16 +96,18 @@ class Widgets {
 				$posttype=$field_group['location']['group_0'][0]['rule_0'][2]['value']; 
 				
 				// load fields
-				$fields = self::$fieldInst->getFields( $field_group );
-				if($posttypes=='Widget'){
-
-			
-				if( empty($fields) ) continue;
-				// render
-                self::$postInst->renderFields( $fields, $post_id, 'div', 'label' );
-               
+				if($operator=='is equal to'){
+					if($posttypes=='Widget'){
+						$fields = self::$fieldInst->getFields( $field_group );
+						
+					if( empty($fields) ) continue;
+					// render
+					self::$postInst->renderFields( $fields, $post_id, 'div', 'label' );
+				   
+					
+				}
+				}
 				
-            }
         }
             echo '</div>';
             if( $widget->updated ): ?>

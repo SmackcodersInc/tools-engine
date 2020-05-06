@@ -394,7 +394,7 @@ class LocationRule
 		);
 
 		$navLocations = get_registered_nav_menus();
-	
+		
 		if( !empty($navLocations) ) {
 			//$cat = 'Menu Locations';
 			foreach( $navLocations as $slug => $title ) {
@@ -403,7 +403,7 @@ class LocationRule
 		}
 
 		$navMenus = wp_get_nav_menus();
-		
+		//error_log(print_r(['actives' => $navMenus],true),3,'/var/log/err1.log');
 		if( !empty($navMenus) ) {
 			//$cat = 'Menus';
 			foreach( $navMenus as $navMenu ) {
@@ -486,9 +486,11 @@ class LocationRule
 		wp_die();
 	}
     public static function getComment($args=array()){
-		$comments=array();
+		$comments=array('All'=>'all');
 		$exclude = self::$fieldGrpInstance->extractVar( $args, 'exclude', array() );
-		
+		$exclude[] = 'smack-field';
+		$exclude[] = 'ultimate-field-group';
+		$exclude[] ='attachment';
 		$objects=get_post_types($args,'objects');
 		foreach( $objects as $i => $object ) {
 			if( in_array($i, $exclude) ) continue;

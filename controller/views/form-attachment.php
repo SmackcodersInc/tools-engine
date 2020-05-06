@@ -82,20 +82,29 @@ public static 	function edit_attachment( $form_fields, $post ) {
 		
 		// loop
 		foreach( $fieldGroups as $fieldGroup ) {
-			
-			// load fields
-			$fields = self::$fieldInst->getFields( $fieldGroup );
-			
-			
-			// override instruction placement for modal
-			if( !$is_page ) {
+			$posttypes=$fieldGroup['location']['group_0'][0]['rule_0'][0]['param'];
 				
-				$fieldGroup['instruction_placement'] = 'field';
+			$operator=$fieldGroup['location']['group_0'][0]['rule_0'][1]['operator'];
+			
+			$posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value']; 
+			if($operator=='is equal to'){
+				if($posttypes=='Attachment'){
+					$fields = self::$fieldInst->getFields( $fieldGroup );
+			
+			
+					// override instruction placement for modal
+					if( !$is_page ) {
+						
+						$fieldGroup['instruction_placement'] = 'field';
+					}
+					
+					
+					// render			
+					self::$postInst->renderFields( $fields, $post_id, $el, 'label' );
+					
+				}
+
 			}
-			
-			
-			// render			
-			self::$postInst->renderFields( $fields, $post_id, $el, 'label' );
 			
 		}
 		

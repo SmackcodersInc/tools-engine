@@ -81,18 +81,164 @@ class Taxmenu{
 				$operator=$fieldGroup['location']['group_0'][0]['rule_0'][1]['operator'];
 				
                 $posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value']; 
-                if($posttypes=='Menu Item'){
-                    global $post;
-                    $id=$post->ID;
-                    //error_log(print_r(['id' =>$id],true),3,'/var/log/err1.log');
-                    $fields = self::$fieldInst->getFields( $fieldGroup );
-				
-				
-                    if( empty($fields) ) continue;
+                if($operator=='is equal to'){
+                    if($posttypes=='Menu Item'){
+                        if($posttype=='Mobile Menu'){
+                            $menu=has_nav_menu( 'mobile' );
+    
+                            if($menu==1){
+                                $fields = self::$fieldInst->getFields( $fieldGroup );
+                    
+                                $fields = self::$fieldInst->getFields( $fieldGroup );
                     
                     
-                  self::$postInst->renderFields( $fields, $item_id, 'div', $fieldGroup['instruction_placement']='label' );
+                                if( empty($fields) ) continue;
+                                
+                                
+                              self::$postInst->renderFields( $fields, $item_id, 'div', $fieldGroup['instruction_placement']='label' );
+                            }
+       
+                        }
+                        if($posttype=='Desktop Horizontal Menu'){
+                            $menu=has_nav_menu( 'primary' );
+    
+                            if($menu==1){
+                                $fields = self::$fieldInst->getFields( $fieldGroup );
+                    
+                                $fields = self::$fieldInst->getFields( $fieldGroup );
+                    
+                    
+                                if( empty($fields) ) continue;
+                                
+                                
+                              self::$postInst->renderFields( $fields, $item_id, 'div', $fieldGroup['instruction_placement']='label' );
+                            }
+                        }
+                        if($posttype=='Desktop Expanded Menu'){
+                            $menu=has_nav_menu( 'expanded' );
+    
+                            if($menu==1){
+                               // $fields = self::$fieldInst->getFields( $fieldGroup );
+                    
+                                $fields = self::$fieldInst->getFields( $fieldGroup );
+                    
+                    
+                                if( empty($fields) ) continue;
+                                
+                                
+                              self::$postInst->renderFields( $fields, $item_id, 'div', $fieldGroup['instruction_placement']='label' );
+                            }
+                        }
+                        if($posttype=='Footer Menu'){
+                            $menu=has_nav_menu( 'footer' );
+    
+                            if($menu==1){
+                                $fields = self::$fieldInst->getFields( $fieldGroup );
+                    
+                    
+                                if( empty($fields) ) continue;
+                                
+                                
+                              self::$postInst->renderFields( $fields, $item_id, 'div', $fieldGroup['instruction_placement']='label' );
+                            }
+                        }
+                        if($posttype=='Social Menu'){
+                            $menu=has_nav_menu( 'social' );
+    
+                            if($menu==1){
+                                $fields = self::$fieldInst->getFields( $fieldGroup );
+                    
+                    
+                        if( empty($fields) ) continue;
+                        
+                        
+                      self::$postInst->renderFields( $fields, $item_id, 'div', $fieldGroup['instruction_placement']='label' );
+                            }
+                        }
+                        //error_log(print_r(['id' =>$id],true),3,'/var/log/err1.log');
+                       
+                    }
                 }
+                else{
+                    if($posttypes=='Menu Item'){
+                        if($posttype=='Mobile Menu'){
+                            $menu=has_nav_menu( 'mobile' );
+    
+                            if($menu!=1){
+                                $fields = self::$fieldInst->getFields( $fieldGroup );
+                    
+                                $fields = self::$fieldInst->getFields( $fieldGroup );
+                    
+                    
+                                if( empty($fields) ) continue;
+                                
+                                
+                              self::$postInst->renderFields( $fields, $item_id, 'div', $fieldGroup['instruction_placement']='label' );
+                            }
+       
+                        }
+                        if($posttype=='Desktop Horizontal Menu'){
+                            $menu=has_nav_menu( 'primary' );
+    
+                            if($menu!=1){
+                                $fields = self::$fieldInst->getFields( $fieldGroup );
+                    
+                                $fields = self::$fieldInst->getFields( $fieldGroup );
+                    
+                    
+                                if( empty($fields) ) continue;
+                                
+                                
+                              self::$postInst->renderFields( $fields, $item_id, 'div', $fieldGroup['instruction_placement']='label' );
+                            }
+                        }
+                        if($posttype=='Desktop Expanded Menu'){
+                            $menu=has_nav_menu( 'expanded' );
+    
+                            if($menu!=1){
+                               // $fields = self::$fieldInst->getFields( $fieldGroup );
+                    
+                                $fields = self::$fieldInst->getFields( $fieldGroup );
+                    
+                    
+                                if( empty($fields) ) continue;
+                                
+                                
+                              self::$postInst->renderFields( $fields, $item_id, 'div', $fieldGroup['instruction_placement']='label' );
+                            }
+                        }
+                        if($posttype=='Footer Menu'){
+                            $menu=has_nav_menu( 'footer' );
+    
+                            if($menu!=1){
+                                $fields = self::$fieldInst->getFields( $fieldGroup );
+                    
+                    
+                                if( empty($fields) ) continue;
+                                
+                                
+                              self::$postInst->renderFields( $fields, $item_id, 'div', $fieldGroup['instruction_placement']='label' );
+                            }
+                        }
+                        if($posttype=='Social Menu'){
+                            $menu=has_nav_menu( 'social' );
+    
+                            if($menu!=1){
+                                $fields = self::$fieldInst->getFields( $fieldGroup );
+                    
+                    
+                        if( empty($fields) ) continue;
+                        
+                        
+                      self::$postInst->renderFields( $fields, $item_id, 'div', $fieldGroup['instruction_placement']='label' );
+                            }
+                        }
+                        //error_log(print_r(['id' =>$id],true),3,'/var/log/err1.log');
+                       
+                    }
+
+                }
+               
 				
 			
 			}
@@ -250,24 +396,214 @@ class Taxmenu{
             foreach( $fieldGroups as $fieldGroup ) {
                 $posttypes=$fieldGroup['location']['group_0'][0]['rule_0'][0]['param'];
 				
-				//$operator=$fieldGroup['location']['group_0'][0]['rule_0'][1]['operator'];
+				$operator=$fieldGroup['location']['group_0'][0]['rule_0'][1]['operator'];
 				
-				//$posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value']; 
-                if($posttypes=='Menu'){
-                    $fields = self::$fieldInst->getFields( $fieldGroup );
-                
-                    echo '<div class=" menu-settings -'.$fieldGroup['style'].'">';
+                $posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value']; 
+                if($operator=='is equal to'){
+                    if($posttypes=='Menu'){
+                        if($posttype=='Mobile Menu'){
+                            $menu=has_nav_menu( 'mobile' );
+    
+                            if($menu==1){
+                                $fields = self::$fieldInst->getFields( $fieldGroup );
                     
-                        echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                                echo '<div class=" menu-settings -'.$fieldGroup['style'].'">';
+                                
+                                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                                
+                                    echo '<div class="smack-fields -left -clear">';
+                                
+                                     self:: $postInst-> renderFields( $fields, $post_id, 'div', 'label' );
+                                
+                                    echo '</div>';
+                                
+                                echo '</div>';
+                            }
+       
+                        }
+                        if($posttype=='Desktop Horizontal Menu'){
+                            $menu=has_nav_menu( 'primary' );
+    
+                            if($menu==1){
+                                $fields = self::$fieldInst->getFields( $fieldGroup );
                     
-                        echo '<div class="smack-fields -left -clear">';
+                                echo '<div class=" menu-settings -'.$fieldGroup['style'].'">';
+                                
+                                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                                
+                                    echo '<div class="smack-fields -left -clear">';
+                                
+                                     self:: $postInst-> renderFields( $fields, $post_id, 'div', 'label' );
+                                
+                                    echo '</div>';
+                                
+                                echo '</div>';
+                            }
+                        }
+                        if($posttype=='Desktop Expanded Menu'){
+                            $menu=has_nav_menu( 'expanded' );
+    
+                            if($menu==1){
+                                $fields = self::$fieldInst->getFields( $fieldGroup );
                     
-                         self:: $postInst-> renderFields( $fields, $post_id, 'div', 'label' );
+                                echo '<div class=" menu-settings -'.$fieldGroup['style'].'">';
+                                
+                                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                                
+                                    echo '<div class="smack-fields -left -clear">';
+                                
+                                     self:: $postInst-> renderFields( $fields, $post_id, 'div', 'label' );
+                                
+                                    echo '</div>';
+                                
+                                echo '</div>';
+                            }
+                        }
+                        if($posttype=='Footer Menu'){
+                            $menu=has_nav_menu( 'footer' );
+    
+                            if($menu==1){
+                                $fields = self::$fieldInst->getFields( $fieldGroup );
                     
-                        echo '</div>';
+                                echo '<div class=" menu-settings -'.$fieldGroup['style'].'">';
+                                
+                                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                                
+                                    echo '<div class="smack-fields -left -clear">';
+                                
+                                     self:: $postInst-> renderFields( $fields, $post_id, 'div', 'label' );
+                                
+                                    echo '</div>';
+                                
+                                echo '</div>';
+                            }
+                        }
+                        if($posttype=='Social Menu'){
+                            $menu=has_nav_menu( 'social' );
+    
+                            if($menu==1){
+                                $fields = self::$fieldInst->getFields( $fieldGroup );
                     
-                    echo '</div>';
+                                echo '<div class=" menu-settings -'.$fieldGroup['style'].'">';
+                                
+                                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                                
+                                    echo '<div class="smack-fields -left -clear">';
+                                
+                                     self:: $postInst-> renderFields( $fields, $post_id, 'div', 'label' );
+                                
+                                    echo '</div>';
+                                
+                                echo '</div>';
+                            }
+                        }
+                        
+                        
+                    }
                 }
+                else{
+                    if($posttypes=='Menu'){
+                        if($posttype=='Mobile Menu'){
+                            $menu=has_nav_menu( 'mobile' );
+    
+                            if($menu!=1){
+                                $fields = self::$fieldInst->getFields( $fieldGroup );
+                    
+                                echo '<div class=" menu-settings -'.$fieldGroup['style'].'">';
+                                
+                                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                                
+                                    echo '<div class="smack-fields -left -clear">';
+                                
+                                     self:: $postInst-> renderFields( $fields, $post_id, 'div', 'label' );
+                                
+                                    echo '</div>';
+                                
+                                echo '</div>';
+                            }
+       
+                        }
+                        if($posttype=='Desktop Horizontal Menu'){
+                            $menu=has_nav_menu( 'primary' );
+    
+                            if($menu!=1){
+                                $fields = self::$fieldInst->getFields( $fieldGroup );
+                    
+                                echo '<div class=" menu-settings -'.$fieldGroup['style'].'">';
+                                
+                                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                                
+                                    echo '<div class="smack-fields -left -clear">';
+                                
+                                     self:: $postInst-> renderFields( $fields, $post_id, 'div', 'label' );
+                                
+                                    echo '</div>';
+                                
+                                echo '</div>';
+                            }
+                        }
+                        if($posttype=='Desktop Expanded Menu'){
+                            $menu=has_nav_menu( 'expanded' );
+    
+                            if($menu!=1){
+                                $fields = self::$fieldInst->getFields( $fieldGroup );
+                    
+                                echo '<div class=" menu-settings -'.$fieldGroup['style'].'">';
+                                
+                                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                                
+                                    echo '<div class="smack-fields -left -clear">';
+                                
+                                     self:: $postInst-> renderFields( $fields, $post_id, 'div', 'label' );
+                                
+                                    echo '</div>';
+                                
+                                echo '</div>';
+                            }
+                        }
+                        if($posttype=='Footer Menu'){
+                            $menu=has_nav_menu( 'footer' );
+    
+                            if($menu!=1){
+                                $fields = self::$fieldInst->getFields( $fieldGroup );
+                    
+                                echo '<div class=" menu-settings -'.$fieldGroup['style'].'">';
+                                
+                                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                                
+                                    echo '<div class="smack-fields -left -clear">';
+                                
+                                     self:: $postInst-> renderFields( $fields, $post_id, 'div', 'label' );
+                                
+                                    echo '</div>';
+                                
+                                echo '</div>';
+                            }
+                        }
+                        if($posttype=='Social Menu'){
+                            $menu=has_nav_menu( 'social' );
+    
+                            if($menu!=1){
+                                $fields = self::$fieldInst->getFields( $fieldGroup );
+                    
+                                echo '<div class=" menu-settings -'.$fieldGroup['style'].'">';
+                                
+                                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                                
+                                    echo '<div class="smack-fields -left -clear">';
+                                
+                                     self:: $postInst-> renderFields( $fields, $post_id, 'div', 'label' );
+                                
+                                    echo '</div>';
+                                
+                                echo '</div>';
+                            }
+                        }
+                        
+                        
+                    }
+                }
+            
                
                 
             }

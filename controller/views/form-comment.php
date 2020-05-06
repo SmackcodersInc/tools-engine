@@ -89,46 +89,98 @@ public static function edit_comment( $comment ) {
 				
 				$operator=$field_group['location']['group_0'][0]['rule_0'][1]['operator'];
 				
-				$posttype=$field_group['location']['group_0'][0]['rule_0'][2]['value']; 
-            // load fields
-            $fields = self::$fieldInst->getFields( $field_group );
-            
-            if($posttypes=='Comment'){
-            // vars
-            $o = array(
-                'id'			=> 'smack-'.$field_group['ID'],
-                'key'			=> $field_group['key'],
-                //'style'			=> $field_group['style'],
-                'label'			=> $field_group['label_placement'],
-                'edit_url'		=> '',
-                'edit_title'	=> __('Edit field group', 'acf'),
-                //'visibility'	=> $visibility
-            );
-          
-            if( $field_group['ID']  ) {
+                $posttype=$field_group['location']['group_0'][0]['rule_0'][2]['value']; 
+            if($operator=='is equal to') {
+                if($posttypes=='Comment'){
+                    if($posttype=='all' || $posttype=='Post'){
+                        $fields = self::$fieldInst->getFields( $field_group );
                 
-                $o['edit_url'] = admin_url('post.php?post=' . $field_group['ID'] . '&action=edit');
-                 
-            }
-            
-            ?>
-            <div id="acf-<?php echo $field_group['ID']; ?>" class="stuffbox">
-                <h3 class="hndle"><?php echo $field_group['title']; ?></h3>
-                <div class="inside">
-                    <?php self::$postInst->renderFields( $fields, $post_id, 'div', 'label' ); ?>
-                   
-                    <script type="text/javascript">
-                    if( typeof acf !== 'undefined' ) {
+                        if($posttypes=='Comment'){
+                        // vars
+                        $o = array(
+                            'id'			=> 'smack-'.$field_group['ID'],
+                            'key'			=> $field_group['key'],
+                            //'style'			=> $field_group['style'],
+                            'label'			=> $field_group['label_placement'],
+                            'edit_url'		=> '',
+                            'edit_title'	=> __('Edit field group', 'acf'),
+                            //'visibility'	=> $visibility
+                        );
+                      
+                        if( $field_group['ID']  ) {
                             
-                        acf.newPostbox(<?php echo json_encode($o); ?>);	
-                    
+                            $o['edit_url'] = admin_url('post.php?post=' . $field_group['ID'] . '&action=edit');
+                             
+                        }
+                        
+                        ?>
+                        <div id="acf-<?php echo $field_group['ID']; ?>" class="stuffbox">
+                            <h3 class="hndle"><?php echo $field_group['title']; ?></h3>
+                            <div class="inside">
+                                <?php self::$postInst->renderFields( $fields, $post_id, 'div', 'label' ); ?>
+                               
+                                <script type="text/javascript">
+                                if( typeof acf !== 'undefined' ) {
+                                        
+                                    acf.newPostbox(<?php echo json_encode($o); ?>);	
+                                
+                                }
+                                </script>
+                            </div>
+                        </div>
+                        <?php
+                        
                     }
-                    </script>
-                </div>
-            </div>
-            <?php
+                    }
+                }
+            } 
+            else{
+                if($posttypes=='Comment'){
+                    if($posttype=='Page'){
+                        $fields = self::$fieldInst->getFields( $field_group );
+                
+                        if($posttypes=='Comment'){
+                        // vars
+                        $o = array(
+                            'id'			=> 'smack-'.$field_group['ID'],
+                            'key'			=> $field_group['key'],
+                            //'style'			=> $field_group['style'],
+                            'label'			=> $field_group['label_placement'],
+                            'edit_url'		=> '',
+                            'edit_title'	=> __('Edit field group', 'acf'),
+                            //'visibility'	=> $visibility
+                        );
+                      
+                        if( $field_group['ID']  ) {
+                            
+                            $o['edit_url'] = admin_url('post.php?post=' . $field_group['ID'] . '&action=edit');
+                             
+                        }
+                        
+                        ?>
+                        <div id="acf-<?php echo $field_group['ID']; ?>" class="stuffbox">
+                            <h3 class="hndle"><?php echo $field_group['title']; ?></h3>
+                            <div class="inside">
+                                <?php self::$postInst->renderFields( $fields, $post_id, 'div', 'label' ); ?>
+                               
+                                <script type="text/javascript">
+                                if( typeof acf !== 'undefined' ) {
+                                        
+                                    acf.newPostbox(<?php echo json_encode($o); ?>);	
+                                
+                                }
+                                </script>
+                            </div>
+                        </div>
+                        <?php
+                        
+                    }
+                    }
+                }
+
+            }  
             
-        }
+          
     
     }
     
