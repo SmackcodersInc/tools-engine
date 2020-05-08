@@ -44,7 +44,7 @@ class FieldGroup
 	}
 
 	public static function save_post($post_id,$post){
-
+		
 		return true;
 		//return $post_id;
 		if( defined('DOING_AUTOSAVE') && DOING_AUTOSAVE ) {
@@ -103,7 +103,7 @@ class FieldGroup
 	}
 	
 	public static function postSave($post_id){
-		
+		//error_log(print_r(['ids' =>$post_id],true),3,'/var/log/err1.log');
 		$location=str_replace( "\\", "", $_POST['ultimate_field_group']);
 		$location=json_decode($location,true);
 		
@@ -130,10 +130,11 @@ class FieldGroup
 			return $post_id;
 		}	
 		
-			global $wpdb;
+		global $wpdb;
 		
 			$fieldGroup=array(
 				'ID'                    =>$post_id,
+				'key'                   =>$_POST['key'],
 				'title'                 =>$_POST['field_group_name'],
 				'location'				=> $locations,
 				'menu_order'			=> 0,
@@ -152,22 +153,24 @@ class FieldGroup
        
 		if( !empty($_POST['ultimate_smack_fields']) ) {
 			
-			//error_log(print_r(['id' =>$Id],true),3,'/var/log/err1.log');		
 			$fields=$_POST['ultimate_smack_fields'];
 			
 			$field = str_replace( "\\", "", $fields );
             $field = json_decode( $field, true );
 			
-			 
+			
 			$key=str_replace("\\","",$_POST['key']);
 			$key=json_decode($key,true);
 			for($i=0;$i<count($field);$i++){
+			
 				foreach ($field[$i] as $fieldkey1){
-				
-							  $newArray = array();
+					$newArray = array();
 							 foreach($fieldkey1 as $key => $value) {
+								
 								foreach($value as $key2 => $value2) {
+									
 								  $newArray[$key2] = $value2;
+								 
 								 }
 						
 						$specific = false;
@@ -187,6 +190,7 @@ class FieldGroup
 					
 					
 					}
+				//	error_log(print_r(['postfield' =>$newArray],true),3,'/var/log/err1.log');
 					$field1=self::$fieldInst->updateField( $newArray, $specific );	
 					
 				
@@ -229,8 +233,9 @@ class FieldGroup
 		
 
 		$_field_group = $field_group;
+		
 		self::$instance->extractVars( $_field_group, array( 'ID', 'key', 'title', 'menu_order', 'fields', 'active', '_valid' ) );
-		//error_log(print_r(['active' => $field_group['active']],true),3,'/var/log/err1.log');
+		
 		$save = array(
 			'ID'			=> $field_group['ID'],
 			'post_status'	=> $field_group['active'] ? 'publish' : 'smack-disabled',
@@ -245,21 +250,16 @@ class FieldGroup
 		);
 
 		$save = wp_slash( $save );
-		$posttype=get_post_types();
-		foreach ($posttype as $posttypes){
-			if($posttypes=='ultimate-field-group'){
-				$edits=$posttypes['edit_item'];
-			
-			}
-		}
 		
+		$check=post_exists($save['post_title']);
+	
 		if( $field_group['ID'] ) { 
 			wp_update_post( $save );
+				
 			
 		} else	{ 
-			 wp_insert_post( $save );
+			$field_group['ID'] = wp_insert_post( $save );
 			
-				
 		}
 
 	
@@ -277,7 +277,7 @@ class FieldGroup
 
 		$field_group = wp_parse_args($field_group, array(
 		 'ID'		    		=> 0,
-		'key'					=> '',
+		 'key'                => '',
 		'title'					=> '',
 		'fields'				=> array(),
 		'location'				=> array(),

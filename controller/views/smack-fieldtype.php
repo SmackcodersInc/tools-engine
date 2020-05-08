@@ -1,0 +1,563 @@
+<?php
+namespace Smackcoders\ULTIMATECF;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	die;
+}
+class SmackFieldtype{
+	var $view = 'add';
+    protected static $instance = null,$plugin,$helperInst,$groupInst,$postInst,$fieldInst;
+
+	
+	public function __construct()
+	{
+
+	}
+
+	public static function getInstance() {
+		if ( null == self::$instance ) {
+			self::$instance = new self;
+			self::$plugin = Plugin::getInstance();
+			self::$groupInst = FieldGroup::getInstance();
+            self::$helperInst = UltimateHelper::getInstance();
+            self::$fieldInst=UltimateFields::getInstance();
+			self::$postInst=PostView::getInstance();
+			self::$instance->doHooks();
+		}
+		return self::$instance;
+    }
+    public static function doHooks(){ 
+        add_action('save_post',array(self::$instance, 'savePost'), 10, 2);
+    }
+
+    public static function renderField( $field ) {
+	
+       
+        $field = self::$fieldInst->validateField( $field );
+       
+    
+        $field = self::$postInst->prepareField( $field );
+        
+        if( !$field ) {
+            return;
+        }
+        if($field['type']=='Text'){
+            self::$instance->render_field1($field);
+        }
+        if($field['type']=='Text Area')
+       { 
+        self::$instance->render_field2($field);
+       }
+       
+    }
+    
+
+    public static function render_field1( $field ) {
+        $html = '';
+        
+        // Prepend text.
+        if( $field['prepend'] !== '' ) {
+            $field['class'] .= ' prepended';
+            $html .= '<div class="input-prepend">' .self::$instance-> acf_esc_html($field['prepend']) . '</div>';
+        }
+        
+        // Append text.
+        if( $field['append'] !== '' ) {
+            $field['class'] .= ' appended';
+            $html .= '<div class="input-append">' . self::$instance->acf_esc_html($field['append']) . '</div>';
+        }
+        
+        // Input.
+        $input_attrs = array();
+        foreach( array( 'type', 'id', 'class', 'name', 'value', 'placeholder', 'maxlength', 'pattern', 'readonly', 'disabled', 'required' ) as $k ) {
+            if( isset($field[ $k ]) ) {
+                $input_attrs[ $k ] = $field[ $k ];
+            }
+        }
+        $html .= '<div class="input-wrap">' .self::$instance-> acf_get_text_input( self::$instance->filterAttrs($input_attrs) ) . '</div>';
+        
+        // Display.
+        echo $html;
+    }
+
+    public static function filterAttrs( $attrs ) {
+	
+        // Filter out empty attrs but allow "0" values.
+        $filtered = array_filter( $attrs, 'smack_not_empty' );
+        
+        // Correct specific attributes (required="required").
+        foreach( array('required', 'readonly', 'disabled', 'multiple') as $key ) {
+            unset($filtered[ $key ]);
+            if( !empty($attrs[ $key ]) ) {
+                $filtered[ $key ] = $key;
+            }
+        }
+        return $filtered;
+    }
+    public static function smack_not_empty( $var ) {
+        return ( $var || is_numeric($var) );
+    }
+    public static function acf_get_text_input( $attrs = array() ) {
+        $attrs = wp_parse_args($attrs, array(
+            'type' => 'text'
+        ));
+        return sprintf( '<input %s/>',self::$instance-> escAttrs($attrs) );
+    }
+
+    public static function acf_filter_attrs( $attrs ) {
+	
+        // Filter out empty attrs but allow "0" values.
+        $filtered = array_filter( $attrs, 'acf_not_empty' );
+        
+        // Correct specific attributes (required="required").
+        foreach( array('required', 'readonly', 'disabled', 'multiple') as $key ) {
+            unset($filtered[ $key ]);
+            if( !empty($attrs[ $key ]) ) {
+                $filtered[ $key ] = $key;
+            }
+        }
+        return $filtered;
+    }
+    public static function escAttrs( $attrs ) {
+        $html = '';
+        
+        // Loop over attrs and validate data types.
+        foreach( $attrs as $k => $v ) {
+            
+            // String (but don't trim value).
+            if( is_string($v) && ($k !== 'value') ) {
+                $v = trim($v);
+                
+            // Boolean	
+            } elseif( is_bool($v) ) {
+                $v = $v ? 1 : 0;
+                
+            // Object
+            } elseif( is_array($v) || is_object($v) ) {
+                $v = json_encode($v);
+            }
+            
+            // Generate HTML.
+            $html .= sprintf( ' %s="%s"', esc_attr($k), esc_attr($v) );
+        }
+        
+        // Return trimmed.
+        return trim( $html );
+    }
+    public static function acf_esc_html( $string = '' ) {
+        $string = strval($string);
+        
+        
+        if( strpos($string, '<script') !== false ) {
+            $string = str_replace('<script', htmlspecialchars('<script'), $string);
+            $string = str_replace('</script', htmlspecialchars('</script'), $string);
+        }
+        return $string;
+    }
+
+    public static function render_field2( $field ) {
+		//die('90');
+		// vars
+		$atts = array();
+		$keys = array( 'id', 'class', 'name', 'value', 'placeholder', 'rows', 'maxlength' );
+		$keys2 = array( 'readonly', 'disabled', 'required' );
+		
+		
+		// rows
+		if( !$field['rows'] ) {
+			$field['rows'] = 8;
+		}
+		
+		
+		// atts (value="123")
+		foreach( $keys as $k ) {
+			if( isset($field[ $k ]) ) $atts[ $k ] = $field[ $k ];
+		}
+		
+		
+		// atts2 (disabled="disabled")
+		foreach( $keys2 as $k ) {
+			if( !empty($field[ $k ]) ) $atts[ $k ] = $k;
+		}
+	
+		$atts = self::$instance->filterAttrs( $atts );
+	
+		$arr=self::$instance->acf_get_textarea_input( $atts );
+		
+    }
+    public static function acf_get_textarea_input( $attrs = array() ) {
+        $value = '';
+        if( isset($attrs['value']) ) {
+            $value = $attrs['value'];
+            unset( $attrs['value'] );
+        }
+        return sprintf( '<textarea %s>%s</textarea>', self::$instance->escAttrs($attrs), esc_textarea($value) );
+    }
+
+   public static function smackSavePost( $post_id = 0, $values = null ) {
+    	
+        if( $values !== null ) {
+            $_POST['ultimate_smack_fields'] = $values;
+        }
+        
+        // Bail early if no data to save.
+        if( empty($_POST['ultimate_smack_fields']) ) {
+            return false;
+        }
+        
+        // Set form data (useful in various filters/actions).
+        self::$instance->setFormData( 'post_id', $post_id );
+        
+        // Filter $_POST data for users without the 'unfiltered_html' capability.
+        if( !self::$instance->acf_allow_unfiltered_html() ) {
+            $_POST['ultimate_smack_field'] = wp_kses_post_deep( $_POST['ultimate_smack_field'] );
+        }
+        
+        // Do generic action.
+        do_action( 'acf/save_post', $post_id );
+        
+        // Return true.
+        return true;
+    }
+    public static function acf_allow_unfiltered_html() {
+	
+        // Check capability.
+        $allow_unfiltered_html = current_user_can('unfiltered_html');
+        
+        return apply_filters( 'acf/allow_unfiltered_html', $allow_unfiltered_html );
+    }
+
+    public static function acf_get_store( $name = '' ) {
+        global $acf_stores;
+        return isset( $acf_stores[ $name ] ) ? $acf_stores[ $name ] : false;
+    }
+
+    public static function setFormData( $name = '', $data = false ) {
+        return self::$instance->acf_get_store( 'form' )->set( $name, $data );
+    }
+    public static function validateSavePost() {
+		
+		// bail early if no $_POST
+		if( empty($_POST['ultimate_smack_field']) ) return;
+		
+		
+		// validate
+		self::$instance->acf_validate_values( $_POST['ultimate_smack_field'], 'smack-field' );
+				
+	}
+	
+    public static function acf_validate_values( $values, $input_prefix = '' ) {
+	
+        // bail early if empty
+        if( empty($values) ) return;
+        
+        
+        // loop
+        foreach( $values as $key => $value ) {
+            
+            // vars
+            $field = self::$fieldInst->getField( $key );
+            $input = $input_prefix . '[' . $key . ']';
+            
+            
+            // bail early if not found
+            if( !$field ) continue;
+            
+            
+            // validate
+          self::$instance->  acf_validate_value( $value, $field, $input );
+            
+        }
+        
+    }
+    public static function acf_validate_value( $value, $field, $input ) {
+	
+        // vars
+        $valid = true;
+        $message = sprintf( __( '%s value is required', 'acf' ), $field['label'] );
+        
+        
+        // valid
+        if( $field['required'] ) {
+            
+            // valid is set to false if the value is empty, but allow 0 as a valid value
+            if( empty($value) && !is_numeric($value) ) {
+                
+                $valid = false;
+                
+            }
+            
+        }
+        
+    
+        $valid = apply_filters( "acf/validate_value/type={$field['type']}",		$valid, $value, $field, $input );
+        $valid = apply_filters( "acf/validate_value/name={$field['_name']}", 	$valid, $value, $field, $input );
+        $valid = apply_filters( "acf/validate_value/key={$field['key']}", 		$valid, $value, $field, $input );
+        $valid = apply_filters( "acf/validate_value", 							$valid, $value, $field, $input );
+        
+        
+        // allow $valid to be a custom error message
+        if( !empty($valid) && is_string($valid) ) {
+            
+            $message = $valid;
+            $valid = false;
+            
+        }
+        
+        
+        if( !$valid ) {
+            
+          
+            return false;
+            
+        }
+        
+        
+        // return
+        return true;
+        
+    }
+    public static function savePost( $post_id, $post ) {
+		
+		if( !self::$instance->allowSavePost($post) ) {
+			return $post_id;
+		}
+		
+		if( $post->post_status == 'publish' ) {
+			
+			if( !self::$instance->validateSavePost() ) {
+				return;
+			}
+		}
+		
+		// save
+		self::$instance->smackSavePost( $post_id );
+		
+		// save revision
+		if( post_type_supports($post->post_type, 'revisions') ) {
+			self::$instance->savePostRevision( $post_id );
+		}
+		
+		// return
+		return $post_id;
+    }
+    
+    public static function allowSavePost( $post ) {
+		
+		// vars
+		$allow = true;
+		
+		// restrict post types
+		$restrict = array( 'auto-draft', 'revision', 'smack-field', 'ultimate-field-group' );
+		if( in_array($post->post_type, $restrict) ) {
+			$allow = false;
+		}
+		
+		// disallow if the $_POST ID value does not match the $post->ID
+		$form_post_id = (int) self::$instance->maybeGetPOST('post_ID');
+		if( $form_post_id && $form_post_id !== $post->ID ) {
+			$allow = false;
+		}
+		
+		// revision (preview)
+		if( $post->post_type == 'revision' ) {
+			
+		
+			if( self::$instance->maybeGetPOST('wp-preview') == 'dopreview' && $form_post_id === $post->post_parent) {
+				$allow = true;
+			}
+		}
+		
+		// return
+		return $allow;
+    }
+    public static function maybeGetPOST( $key = '', $default = null ) {
+	
+        return isset( $_POST[$key] ) ? $_POST[$key] : $default;
+        
+    }
+    public static function savePostRevision( $post_id = 0 ) {
+	
+        // get latest revision
+        $revision = self::$instance->getPostLatestRevision( $post_id );
+        
+        
+        // save
+        if( $revision ) {
+            
+           self::$instance-> copyMetadata( $post_id, $revision->ID );
+            
+        }
+        
+    }
+    public static function getPostLatestRevision( $post_id ) {
+	
+        // vars
+        $revisions = wp_get_post_revisions( $post_id );
+        
+        
+        // shift off and return first revision (will return null if no revisions)
+        $revision = array_shift($revisions);
+        
+        
+        // return
+        return $revision;		
+        
+    }
+
+    public static function copyMetadata( $from_post_id = 0, $to_post_id = 0 ) {
+	
+        // Get all postmeta.
+        $meta = self::$instance->acf_get_meta( $from_post_id );
+        
+        // Check meta.
+        if( $meta ) {
+            
+            // Slash data. WP expects all data to be slashed and will unslash it (fixes '\' character issues).
+            $meta = wp_slash( $meta );
+            
+            // Loop over meta.
+            foreach( $meta as $name => $value ) {
+                self::$instance->updateMetadata( $to_post_id, $name, $value );	
+            }
+        }
+    }
+
+    public static function updateMetadata( $post_id = 0, $name = '', $value = '', $hidden = false ) {
+	
+        // Allow filter to short-circuit logic.
+        $pre = apply_filters( "acf/pre_update_metadata", null, $post_id, $name, $value, $hidden );
+        if( $pre !== null ) {
+            return $pre;
+        }
+        
+        extract( self::$instance->decodePostid($post_id) );
+        
+        // Hidden meta uses an underscore prefix.
+        $prefix = $hidden ? '_' : '';
+        if( !$id ) {
+            return false;
+        }
+        
+        // Update option.
+        if( $type === 'option' ) {
+        
+            $value = wp_unslash( $value );
+            $autoload = (bool) self::$fieldInst-> smackGetSetting('autoload');
+            return update_option( "{$prefix}{$id}_{$name}", $value, $autoload );
+            
+        // Update meta.
+        } else {
+            return update_metadata( $type, $id, "{$prefix}{$name}", $value );
+        }
+    }
+    public static function decodePostid( $post_id = 0 ) {
+	
+        // Default data
+        $data = array(
+            'type'	=> 'post',
+            'id'	=> 0
+        );
+        
+        // Check if is numeric.
+        if( is_numeric($post_id) ) {
+            $data['id'] = (int) $post_id;
+        
+        // Check if is string.
+        } elseif( is_string($post_id) ) {
+            
+            $bits = explode( '_', $post_id );
+            $id = array_pop( $bits );
+            $type = implode( '_', $bits );
+            
+            if( function_exists("get_{$type}_meta") && is_numeric($id) ) {
+                $data['type'] = $type;
+                $data['id'] = (int) $id;
+         
+            } elseif( taxonomy_exists($type) && is_numeric($id) ) {
+                $data['type'] = 'term';
+                $data['id'] = (int) $id;
+                
+            // Otherwise, default to option.
+            } else {
+                $data['type'] = 'option';
+                $data['id'] = $post_id;
+            }
+        }
+        
+       
+    }
+    public static function acf_get_meta( $post_id = 0 ) {
+	
+        // Allow filter to short-circuit load_value logic.
+        $null = apply_filters( "acf/pre_load_meta", null, $post_id );
+        if( $null !== null ) {
+            return ( $null === '__return_null' ) ? null : $null;
+        }
+      
+        extract(self::$instance-> decodePostid($post_id) );
+    
+        if( function_exists("get_{$type}_meta") ) {
+            $allmeta = call_user_func("get_{$type}_meta", $id, '');
+       
+        } else {
+            $allmeta =self::$instance-> getOptionmeta( $id );
+        }
+        
+        // Loop over meta and check that a reference exists for each value.
+        $meta = array();
+        if( $allmeta ) {
+            foreach( $allmeta as $key => $value ) {
+                
+                // If a reference exists for this value, add it to the meta array.
+                if( isset($allmeta["_$key"]) ) {
+                    $meta[ $key ] = $allmeta[ $key ][0];
+                    $meta[ "_$key" ] = $allmeta[ "_$key" ][0];
+                }
+            }
+        }
+        
+        // Unserialized results (get_metadata does not unserialize if $key is empty).
+        $meta = array_map('maybe_unserialize', $meta);
+    
+    }
+    public static function getOptionmeta( $prefix = '' ) {
+	
+        // Globals.
+        global $wpdb;
+        
+        // Vars.
+        $meta = array();
+        $search = "{$prefix}_%";
+        $_search = "_{$prefix}_%";
+        
+        // Escape underscores for LIKE.
+        $search = str_replace('_', '\_', $search);
+        $_search = str_replace('_', '\_', $_search);
+        
+        // Query database for results.
+        $rows = $wpdb->get_results($wpdb->prepare(
+            "SELECT * 
+            FROM $wpdb->options 
+            WHERE option_name LIKE %s 
+            OR option_name LIKE %s",
+            $search,
+            $_search 
+        ), ARRAY_A);
+        
+        // Loop over results and append meta (removing the $prefix from the option name).
+        $len = strlen("{$prefix}_");
+        foreach( $rows as $row ) {
+            $meta[ substr($row['option_name'], $len) ][] = $row['option_value'];
+        }
+        
+        // Return results.
+        return $meta;
+    }
+
+}
+
+
+
+
+
