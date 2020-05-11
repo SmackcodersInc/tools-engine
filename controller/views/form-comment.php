@@ -103,7 +103,7 @@ public static function edit_comment( $comment ) {
                             //'style'			=> $field_group['style'],
                             'label'			=> $field_group['label_placement'],
                             'edit_url'		=> '',
-                            'edit_title'	=> __('Edit field group', 'acf'),
+                            'edit_title'	=> __('Edit field group', 'ultimate-field-group'),
                             //'visibility'	=> $visibility
                         );
                       
@@ -147,7 +147,7 @@ public static function edit_comment( $comment ) {
                             //'style'			=> $field_group['style'],
                             'label'			=> $field_group['label_placement'],
                             'edit_url'		=> '',
-                            'edit_title'	=> __('Edit field group', 'acf'),
+                            'edit_title'	=> __('Edit field group', 'ultimate-field-group'),
                             //'visibility'	=> $visibility
                         );
                       

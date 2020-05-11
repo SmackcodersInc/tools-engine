@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class PostView
 {
-	protected static $instance = null,$widgetInst,$attachInst,$comInst,$plugin,$helperInst,$groupInst,$formTaxInst,$fieldInst,$formmenuInst,$ultimatefield,$userInst;
+	protected static $instance = null,$widgetInst,$smacktypeInst,$attachInst,$comInst,$plugin,$helperInst,$groupInst,$formTaxInst,$fieldInst,$formmenuInst,$ultimatefield,$userInst;
 
 	/**
 	 * PostView constructor.
@@ -36,7 +36,8 @@ class PostView
 			self::$formTaxInst=Taxonomy::getInstance();
 			self::$userInst=Users::getInstance();
 			self::$formmenuInst=Taxmenu::getInstance();
-			//self::$attachInst=Attachments::getInstance();
+			self::$attachInst=Attachments::getInstance();
+			self::$smacktypeInst=SmackFieldtype::getInstance();
 			self::$ultimatefield=UltimateFields::getInstance();
 			self::$instance->doHooks();
 		}
@@ -867,7 +868,7 @@ public static function renderFields( $fields, $post_id = 0, $el = 'div', $instru
 	$fields = apply_filters( 'acf/pre_render_fields', $fields, $post_id );
 	
 	
-	$fields = array_filter( $fields );
+//$fields = array_filter( $fields );
 
 	if( $fields ) {
 		foreach( $fields as $field ) { 
@@ -950,17 +951,23 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 		$wrapper['data-conditions'] = $field['conditions'];
 	}
 	
-	self::$instance->renderFieldLabel( $field );
 	
-		/*if( $element !== 'td' ) {
-			//echo "<$inner_element class=\"acf-label\">" . "\n";
+	$attributes_html = self::$instance->escAttrs( $wrapper );
+	echo "<$element $attributes_html>" . "\n";
+		if( $element !== 'td' ) {
+			echo "<$inner_element class=\"acf-label\">" . "\n";
 			self::$instance->renderFieldLabel( $field );
-			
 				
-		}*/
-		
+			echo "</$inner_element>" . "\n";
+		}
+		echo "<$inner_element class=\"acf-input\">" . "\n";
+		self::$smacktypeInst->renderField( $field );
+			
+		echo "</$inner_element>" . "\n";
+	echo "</$element>" . "\n";
+
 }
-public static function acf_esc_attrs( $attrs ) {
+public static function escAttrs( $attrs ) {
 	$html = '';
 	
 	// Loop over attrs and validate data types.
@@ -986,22 +993,9 @@ public static function acf_esc_attrs( $attrs ) {
 	// Return trimmed.
 	return trim( $html );
 }
-public static function renderField( $field ) {
-	
 
-	$field = self::$fieldInst->validateField( $field );
-	
 
-	$field = self::$instance->prepareField( $field );
-	
 
-	if( !$field ) {
-		return;
-	}
-	
-
-	do_action( "acf/render_field", $field );
-}
 
 public static function renderFieldLabel( $field ) {
 	

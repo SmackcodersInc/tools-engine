@@ -44,16 +44,16 @@ class UltimateFields
 		$field = wp_unslash( $field );        
 		$field = self::$groupInst->parseType( $field );
 
-		if( $field['conditional_logic'] ) {
+		/*if( $field['conditional_logic'] ) {
 
 			$field['conditional_logic'] = array_filter( $field['conditional_logic'] );
 			$field['conditional_logic'] = array_values( $field['conditional_logic'] );
 			$field['conditional_logic'] = array_map( 'array_filter', $field['conditional_logic'] );
 			$field['conditional_logic'] = array_map( 'array_values', $field['conditional_logic'] );
 
-		}
+		}*/
         //s $field['parent']=$field_group['ID'];
-		if( $field['parent'] && !is_numeric($field['parent']) ) { //die('90');
+		if( $field['parent'] && !is_numeric($field['parent']) ) { 
 			$parent = self::$instance->getFieldPost( $field['parent'] );
 			$field['parent'] = $parent ? $parent->ID : 0;
 		}
@@ -78,16 +78,16 @@ class UltimateFields
 			$save = self::$helperInst->getSubArray( $save, $specific );
 		}
 		
-		remove_filter( 'content_save_pre', 'wp_targeted_link_rel' );
+		//remove_filter( 'content_save_pre', 'wp_targeted_link_rel' );
 
 		$save = wp_slash( $save );
-       // $field['ID']=60;
+        
 		if( $field['ID'] ) {
 			wp_update_post( $save );
 		} else	{
 			$field['ID'] = wp_insert_post( $save );
-		}        
-	   
+		}       
+		
 		return $field;
 	}
 
@@ -99,17 +99,17 @@ class UltimateFields
        
 		$field = wp_parse_args($field, array(
 			'ID'				=> 0,
-			'key'				=> '',
+			'key'				=> $_POST['key'],
 			'label'				=> '',
 			'name'				=> '',
 			'prefix'			=> '',
 			'type'				=> 'text',
-			'value'				=> null,
+			//'value'				=> null,
 			'menu_order'		=> 0,
 			'instructions'		=> '',
 			'required'			=> false,
-			'id'				=> '',
-			'class'				=> '',
+		//	'id'				=> '',
+		//	'class'				=> '',
 			'conditional_logic'	=> false,
 			'parent'			=> 0,
 			'wrapper'			=> array()
@@ -125,6 +125,7 @@ class UltimateFields
 
 		$field['_name'] = $field['name'];
 		$field['_valid'] = 1;  
+	//error_log(print_r(['postfields12' =>$field],true),3,'/var/log/err1.log');
 		return $field;
 	}
 
@@ -136,9 +137,9 @@ class UltimateFields
 		}
 		elseif( is_string($id) ) { 
 		
-			
+	
 			$type = self::$instance->isFieldKey($id) ? 'key' : 'name';
-		
+			
 			$cache_key = self::$instance->cacheKey( "getFieldPost:$type:$id" );
 			$post_id = wp_cache_get( $cache_key, 'smack-field' );
 			if( $post_id === false ) { 
@@ -344,8 +345,10 @@ class UltimateFields
 			
 		foreach( $raw_fields as $raw_field ) {
 				$fields[] = self::$instance->getField( $raw_field['ID'] );
+				//error_log(print_r(['fields' =>$fields],true),3,'/var/log/err1.log');
 		}
-	
+		
+		//$fields = apply_filters( 'acf/load_fields', $fields, $parent );
 		return $fields;	
 	}
 	public static function getRawFields( $id = 0 ) {
