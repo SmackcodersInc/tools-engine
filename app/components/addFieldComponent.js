@@ -1212,6 +1212,48 @@ export default class AddFieldComponent extends Component {
             this.context.addedFieldsComponentArray.push(index+1); 
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
         }
+        if(this.context.fieldTypeArray[index].label === "Date Time Picker") {
+            this.context.fieldLabelArray[index+1] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index+1] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index+1]= {label: "Date Time Picker", value: "Date Time Picker"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index+1] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index+1] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.dateMonthYearDisplayFormatDateTimePickerArray[index+1] = "d/m/y g:i a";
+            this.context.setDateMonthYearDisplayFormatDateTimePickerArray(this.context.dateMonthYearDisplayFormatDateTimePickerArray);
+            this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray[index+1] = false;
+            this.context.setCheckedDateMonthYearDisplayFormatDateTimePickerArray(this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray);
+            this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray[index+1] = false;
+            this.context.setCheckedMonthDateYearDisplayFormatDateTimePickerArray(this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray);            
+            this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray[index+1] = false;
+            this.context.setCheckedFullMonthDayYearDisplayFormatDateTimePickerArray(this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray);
+            this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray[index+1] = false;
+            this.context.setCheckedCustomDateMonthYearDisplayFormatDateTimePickerArray(this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray);            
+            this.context.dateMonthYearReturnFormatDateTimePickerArray[index+1] = "d/m/y g:i a";
+            this.context.setDateMonthYearReturnFormatDateTimePickerArray(this.context.dateMonthYearReturnFormatDateTimePickerArray);
+            this.context.checkedDateMonthYearReturnFormatDateTimePickerArray[index+1] = false;
+            this.context.setCheckedDateMonthYearReturnFormatDateTimePickerArray(this.context.checkedDateMonthYearReturnFormatDateTimePickerArray);
+            this.context.checkedMonthDateYearReturnFormatDateTimePickerArray[index+1] = false;
+            this.context.setCheckedMonthDateYearReturnFormatDateTimePickerArray(this.context.checkedMonthDateYearReturnFormatDateTimePickerArray);
+            this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray[index+1] = false;
+            this.context.setCheckedFullMonthDayYearReturnFormatDateTimePickerArray(this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray);
+            this.context.checkedYearMonthDateReturnFormatDateTimePickerArray[index+1] = false;
+            this.context.setCheckedYearMonthDateReturnFormatDateTimePickerArray(this.context.checkedYearMonthDateReturnFormatDateTimePickerArray);
+            this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray[index+1] = false;            
+            this.context.setCheckedCustomDateMonthYearReturnFormatDateTimePickerArray(this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray);
+            this.context.weekStartsOnDateTimePickerArray[index+1] = { label: "Monday", value: "Monday" };
+            this.context.setWeekStartsOnDateTimePickerArray(this.context.weekStartsOnDateTimePickerArray);
+            this.context.conditionalLogicDateTimePickerArray[index+1] = 0;
+            this.context.setConditionalLogicDateTimePickerArray(this.context.conditionalLogicDateTimePickerArray);
+            this.context.wrapperAttributesDateTimePickerArray[index+1] = "";
+            this.context.setWrapperAttributesDateTimePickerArray(this.context.wrapperAttributesDateTimePickerArray);
+            this.context.addedFieldsComponentArray.push(index+1); 
+            this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
+        }
     }
 
     updateFieldComponentFieldTypeChange(index) {
@@ -1918,6 +1960,47 @@ export default class AddFieldComponent extends Component {
             this.context.setConditionalLogicDatePickerArray(this.context.conditionalLogicDatePickerArray);
             this.context.wrapperAttributesDatePickerArray[index] = "";
             this.context.setWrapperAttributesDatePickerArray(this.context.wrapperAttributesDatePickerArray);
+        }
+        if(this.context.fieldTypeArray[index].label === "Date Time Picker") {
+            this.context.fieldLabelArray[index] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index]= {label: "Date Time Picker", value: "Date Time Picker"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.dateMonthYearDisplayFormatDateTimePickerArray[index] = "d/m/y g:i a";
+            this.context.setDateMonthYearDisplayFormatDateTimePickerArray(this.context.dateMonthYearDisplayFormatDateTimePickerArray);
+            this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray[index] = false;
+            this.context.setCheckedDateMonthYearDisplayFormatDateTimePickerArray(this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray);
+            this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray[index] = false;
+            this.context.setCheckedMonthDateYearDisplayFormatDateTimePickerArray(this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray);            
+            this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray[index] = false;
+            this.context.setCheckedFullMonthDayYearDisplayFormatDateTimePickerArray(this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray);
+            this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray[index] = false;
+            this.context.setCheckedCustomDateMonthYearDisplayFormatDateTimePickerArray(this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray);            
+            this.context.dateMonthYearReturnFormatDateTimePickerArray[index] = "d/m/y g:i a";
+            this.context.setDateMonthYearReturnFormatDateTimePickerArray(this.context.dateMonthYearReturnFormatDateTimePickerArray);
+            this.context.checkedDateMonthYearReturnFormatDateTimePickerArray[index] = false;
+            this.context.setCheckedDateMonthYearReturnFormatDateTimePickerArray(this.context.checkedDateMonthYearReturnFormatDateTimePickerArray);
+            this.context.checkedMonthDateYearReturnFormatDateTimePickerArray[index] = false;
+            this.context.setCheckedMonthDateYearReturnFormatDateTimePickerArray(this.context.checkedMonthDateYearReturnFormatDateTimePickerArray);
+            this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray[index] = false;
+            this.context.setCheckedFullMonthDayYearReturnFormatDateTimePickerArray(this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray);
+            this.context.checkedYearMonthDateReturnFormatDateTimePickerArray[index] = false;
+            this.context.setCheckedYearMonthDateReturnFormatDateTimePickerArray(this.context.checkedYearMonthDateReturnFormatDateTimePickerArray);
+            this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray[index] = false;            
+            this.context.setCheckedCustomDateMonthYearReturnFormatDateTimePickerArray(this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray);
+            this.context.weekStartsOnDateTimePickerArray[index] = { label: "Monday", value: "Monday" };
+            this.context.setWeekStartsOnDateTimePickerArray(this.context.weekStartsOnDateTimePickerArray);
+            this.context.conditionalLogicDateTimePickerArray[index] = 0;
+            this.context.setConditionalLogicDateTimePickerArray(this.context.conditionalLogicDateTimePickerArray);
+            this.context.wrapperAttributesDateTimePickerArray[index] = "";
+            this.context.setWrapperAttributesDateTimePickerArray(this.context.wrapperAttributesDateTimePickerArray);
+            console.log("Inside Date Time Picker");
         }
     }
 
@@ -3864,22 +3947,22 @@ export default class AddFieldComponent extends Component {
                                     <div className="d-flex">
                                         <input type="radio" id="datepickerdmyreturnformat" value="datepickerdmyreturnformat" checked={this.context.checkedDateMonthYearReturnFormatDatePickerArray[index]} onClick={(event)=>{ this.context.dateMonthYearReturnFormatDatePickerArray[index] = "d/m/y";  this.context.checkedDateMonthYearReturnFormatDatePickerArray[index] = true; this.context.checkedMonthDateYearReturnFormatDatePickerArray[index] = false; this.context.checkedFullMonthDayYearReturnFormatDatePickerArray[index] = false; this.context.checkedYearMonthDateReturnFormatDatePickerArray[index] = false; this.context.checkedCustomDateMonthYearReturnFormatDatePickerArray[index] = false; this.context.setDateMonthYearReturnFormatDatePickerArray(this.context.dateMonthYearReturnFormatDatePickerArray); this.context.setCheckedDateMonthYearReturnFormatDatePickerArray(this.context.checkedDateMonthYearReturnFormatDatePickerArray); this.context.setCheckedMonthDateYearReturnFormatDatePickerArray(this.context.checkedMonthDateYearReturnFormatDatePickerArray); this.context.setCheckedFullMonthDayYearReturnFormatDatePickerArray(this.context.checkedFullMonthDayYearReturnFormatDatePickerArray); this.context.setCheckedYearMonthDateReturnFormatDatePickerArray(this.context.checkedYearMonthDateReturnFormatDatePickerArray); this.context.setCheckedCustomDateMonthYearReturnFormatDatePickerArray(this.context.checkedCustomDateMonthYearReturnFormatDatePickerArray); }}/>
                                         <label for="datepickerdmyreturnformat">21/03/2020</label>
-                                        <input type="text" id="datemonthyearreturnformat" value="d/m/y"/>
+                                        <input type="text" id="datemonthyearreturnformat" value="d/m/y" disabled={true} />
                                     </div>
                                     <div className="d-flex">
                                         <input type="radio" id="datepickermdyreturnformat" value="datepickermdyreturnformat" checked={this.context.checkedMonthDateYearReturnFormatDatePickerArray[index]} onClick={(event)=>{ this.context.dateMonthYearReturnFormatDatePickerArray[index] = "m/d/y";  this.context.checkedMonthDateYearReturnFormatDatePickerArray[index] = true; this.context.checkedFullMonthDayYearReturnFormatDatePickerArray[index] = false; this.context.checkedYearMonthDateReturnFormatDatePickerArray[index] = false; this.context.checkedDateMonthYearReturnFormatDatePickerArray[index] = false; this.context.checkedCustomDateMonthYearReturnFormatDatePickerArray[index] = false; this.context.setDateMonthYearReturnFormatDatePickerArray(this.context.dateMonthYearReturnFormatDatePickerArray); this.context.setCheckedMonthDateYearReturnFormatDatePickerArray(this.context.checkedMonthDateYearReturnFormatDatePickerArray); this.context.setCheckedFullMonthDayYearReturnFormatDatePickerArray(this.context.checkedFullMonthDayYearReturnFormatDatePickerArray); this.context.setCheckedYearMonthDateReturnFormatDatePickerArray(this.context.checkedYearMonthDateReturnFormatDatePickerArray); this.context.setCheckedDateMonthYearReturnFormatDatePickerArray(this.context.checkedDateMonthYearReturnFormatDatePickerArray); this.context.setCheckedCustomDateMonthYearReturnFormatDatePickerArray(this.context.checkedCustomDateMonthYearReturnFormatDatePickerArray); }}/>
                                         <label for="datepickermdyreturnformat">03/21/2020</label>
-                                        <input type="text" id="monthdateyearreturnformat" value="m/d/y"/>
+                                        <input type="text" id="monthdateyearreturnformat" value="m/d/y" disabled={true} />
                                     </div>
                                     <div className="d-flex">
                                         <input type="radio" id="datepickerfjyreturnformat" value="datepickerfjyreturnformat" checked={this.context.checkedFullMonthDayYearReturnFormatDatePickerArray[index]} onClick={(event)=>{ this.context.dateMonthYearReturnFormatDatePickerArray[index] = "F j, Y"; this.context.checkedFullMonthDayYearReturnFormatDatePickerArray[index] = true; this.context.checkedYearMonthDateReturnFormatDatePickerArray[index] = false; this.context.checkedDateMonthYearReturnFormatDatePickerArray[index] = false; this.context.checkedMonthDateYearReturnFormatDatePickerArray[index] = false; this.context.checkedCustomDateMonthYearReturnFormatDatePickerArray[index] = false; this.context.setDateMonthYearReturnFormatDatePickerArray(this.context.dateMonthYearReturnFormatDatePickerArray); this.context.setCheckedFullMonthDayYearReturnFormatDatePickerArray(this.context.checkedFullMonthDayYearReturnFormatDatePickerArray); this.context.setCheckedYearMonthDateReturnFormatDatePickerArray(this.context.checkedYearMonthDateReturnFormatDatePickerArray); this.context.setCheckedDateMonthYearReturnFormatDatePickerArray(this.context.checkedDateMonthYearReturnFormatDatePickerArray); this.context.setCheckedMonthDateYearReturnFormatDatePickerArray(this.context.checkedMonthDateYearReturnFormatDatePickerArray); this.context.setCheckedCustomDateMonthYearReturnFormatDatePickerArray(this.context.checkedCustomDateMonthYearReturnFormatDatePickerArray); }}/>
                                         <label for="datepickerfjyreturnformat">March 21, 2020</label>
-                                        <input type="text" id="fullmonthdayyearreturnformat" value="F j, Y"/>
+                                        <input type="text" id="fullmonthdayyearreturnformat" value="F j, Y" disabled={true} />
                                     </div>
                                     <div className="d-flex">
                                         <input type="radio" id="datepickerymdreturnformat" value="datepickerymdreturnformat" checked={this.context.checkedYearMonthDateReturnFormatDatePickerArray[index]} onClick={(event)=>{ this.context.dateMonthYearReturnFormatDatePickerArray[index] = "Ymd"; this.context.checkedYearMonthDateReturnFormatDatePickerArray[index] = true; this.context.checkedDateMonthYearReturnFormatDatePickerArray[index] = false; this.context.checkedMonthDateYearReturnFormatDatePickerArray[index] = false; this.context.checkedFullMonthDayYearReturnFormatDatePickerArray[index] = false; this.context.checkedCustomDateMonthYearReturnFormatDatePickerArray[index] = false; this.context.setDateMonthYearReturnFormatDatePickerArray(this.context.dateMonthYearReturnFormatDatePickerArray); this.context.setCheckedYearMonthDateReturnFormatDatePickerArray(this.context.checkedYearMonthDateReturnFormatDatePickerArray); this.context.setCheckedDateMonthYearReturnFormatDatePickerArray(this.context.checkedDateMonthYearReturnFormatDatePickerArray); this.context.setCheckedMonthDateYearReturnFormatDatePickerArray(this.context.checkedMonthDateYearReturnFormatDatePickerArray); this.context.setCheckedFullMonthDayYearReturnFormatDatePickerArray(this.context.checkedFullMonthDayYearReturnFormatDatePickerArray); this.context.setCheckedCustomDateMonthYearReturnFormatDatePickerArray(this.context.checkedCustomDateMonthYearReturnFormatDatePickerArray); }}/>
                                         <label for="datepickerymdreturnformat">20200321</label>
-                                        <input type="text" id="yearmonthdatereturnformat" value="Ymd"/>
+                                        <input type="text" id="yearmonthdatereturnformat" value="Ymd" disabled={true} />
                                     </div>
                                     <div className="d-flex">
                                         <input type="radio" id="datepickercustomreturnformat" value="datepickercustomreturnformat" checked={this.context.checkedCustomDateMonthYearReturnFormatDatePickerArray[index]} onClick={(event)=>{ this.context.checkedCustomDateMonthYearReturnFormatDatePickerArray[index] = event.target.checked; this.context.checkedDateMonthYearReturnFormatDatePickerArray[index] = false; this.context.checkedMonthDateYearReturnFormatDatePickerArray[index] = false; this.context.checkedFullMonthDayYearReturnFormatDatePickerArray[index] = false; this.context.checkedYearMonthDateReturnFormatDatePickerArray[index] = false; this.context.setCheckedCustomDateMonthYearReturnFormatDatePickerArray(this.context.checkedCustomDateMonthYearReturnFormatDatePickerArray); this.context.setCheckedDateMonthYearReturnFormatDatePickerArray(this.context.checkedDateMonthYearReturnFormatDatePickerArray); this.context.setCheckedMonthDateYearReturnFormatDatePickerArray(this.context.checkedMonthDateYearReturnFormatDatePickerArray); this.context.setCheckedFullMonthDayYearReturnFormatDatePickerArray(this.context.checkedFullMonthDayYearReturnFormatDatePickerArray); this.context.setCheckedYearMonthDateReturnFormatDatePickerArray(this.context.checkedYearMonthDateReturnFormatDatePickerArray); }}/>
@@ -3937,29 +4020,29 @@ export default class AddFieldComponent extends Component {
                                 <td  className="border" style={{width: "5%"}}> <label><b>Display Format</b></label><p><i>The format displayed when editing a post</i></p></td>
                                     <td className="border" colspan="9">
                                         <div className="d-flex">
-                                            <input type="radio" id="male" name="gender" value="male" onClick={(event)=>{this.setState({timePickerDateMonthYearFormat: "d/m/y g:i a", checkedCustomDateMonthYearFormat: false})}}/>
+                                            <input type="radio" id="datetimepickerdmydisplayformat" value="datetimepickerdmydisplayformat" checked={this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray[index]} onClick={(event)=>{ this.context.dateMonthYearDisplayFormatDateTimePickerArray[index] = "d/m/y g:i a", this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray[index] = true; this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray[index] = false; this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray[index] = false; this.context.checkedYearMonthDateDisplayFormatDateTimePickerArray[index] = false; this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray[index] =  false; this.context.setDateMonthYearDisplayFormatDateTimePickerArray(this.context.dateMonthYearDisplayFormatDateTimePickerArray); this.context.setCheckedDateMonthYearDisplayFormatDateTimePickerArray(this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray); this.context.setCheckedMonthDateYearDisplayFormatDateTimePickerArray(this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray); this.context.setCheckedFullMonthDayYearDisplayFormatDateTimePickerArray(this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray); this.context.setCheckedYearMonthDateDisplayFormatDateTimePickerArray(this.context.checkedYearMonthDateDisplayFormatDateTimePickerArray); this.context.setCheckedCustomDateMonthYearDisplayFormatDateTimePickerArray(this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray); }}/>
                                             <label for="male">21/03/2020 1:51 pm</label>
-                                            <input type="text" id="datemonthyear" value="d/m/y g:i a"/>
+                                            <input type="text" id="datemonthyeardatetimepickerdisplayformat" value="d/m/y g:i a" disabled={true} />
                                         </div>
                                         <div className="d-flex">
-                                            <input type="radio" id="female" name="gender" value="female" onClick={(event)=>{this.setState({timePickerDateMonthYearFormat: "m/d/y g:i a", checkedCustomDateMonthYearFormat: false})}}/>
+                                            <input type="radio" id="datetimepickermdydisplayformat" value="datetimepickermdydisplayformat" checked={this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray[index]} onClick={(event)=>{ this.context.dateMonthYearDisplayFormatDateTimePickerArray[index] = "m/d/y g:i a"; this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray[index] = true; this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray[index] = false; this.context.checkedYearMonthDateDisplayFormatDateTimePickerArray[index] = false; this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray[index] = false; this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray[index] =  false; this.context.setDateMonthYearDisplayFormatDateTimePickerArray(this.context.dateMonthYearDisplayFormatDateTimePickerArray); this.context.setCheckedMonthDateYearDisplayFormatDateTimePickerArray(this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray); this.context.setCheckedFullMonthDayYearDisplayFormatDateTimePickerArray(this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray); this.context.setCheckedYearMonthDateDisplayFormatDateTimePickerArray(this.context.checkedYearMonthDateDisplayFormatDateTimePickerArray); this.context.setCheckedDateMonthYearDisplayFormatDateTimePickerArray(this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray); this.context.setCheckedCustomDateMonthYearDisplayFormatDateTimePickerArray(this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray); }}/>
                                             <label for="female">03/21/2020 1:51pm</label>
-                                            <input type="text" id="datemonthyear" value="m/d/y g:i a"/>
+                                            <input type="text" id="monthdateyeardatetimepickerdisplayformat" value="m/d/y g:i a" disabled={true} />
                                         </div>
                                         <div className="d-flex">
-                                            <input type="radio" id="other" name="gender" value="other" onClick={(event)=>{this.setState({timePickerDateMonthYearFormat: "F j, Y g:i a", checkedCustomDateMonthYearFormat: false})}}/>
+                                            <input type="radio" id="datetimepickerfjydisplayformat" value="datetimepickerfjydisplayformat" checked={this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray[index]} onClick={(event)=>{ this.context.dateMonthYearDisplayFormatDateTimePickerArray[index] = "F j, Y g:i a"; this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray[index] = true; this.context.checkedYearMonthDateDisplayFormatDateTimePickerArray[index] = false; this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray[index] = false; this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray[index] = false; this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray[index] =  false;  this.context.setDateMonthYearDisplayFormatDateTimePickerArray(this.context.dateMonthYearDisplayFormatDateTimePickerArray); this.context.setCheckedFullMonthDayYearDisplayFormatDateTimePickerArray(this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray); this.context.setCheckedYearMonthDateDisplayFormatDateTimePickerArray(this.context.checkedYearMonthDateDisplayFormatDateTimePickerArray); this.context.setCheckedDateMonthYearDisplayFormatDateTimePickerArray(this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray); this.context.setCheckedMonthDateYearDisplayFormatDateTimePickerArray(this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray); this.context.setCheckedCustomDateMonthYearDisplayFormatDateTimePickerArray(this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray); }}/>
                                             <label for="other">March 21, 2020 1:51pm</label>
-                                            <input type="text" id="datemonthyear" value="F j, Y g:i a"/>
+                                            <input type="text" id="fullmonthdayyeardatetimepickerdisplayformat" value="F j, Y g:i a" disabled={true} />
                                         </div>
                                         <div className="d-flex">
-                                            <input type="radio" id="other" name="gender" value="other" onClick={(event)=>{this.setState({timePickerDateMonthYearFormat: "Y-m-d H:i s", checkedCustomDateMonthYearFormat: false})}}/>
+                                            <input type="radio" id="datetimepickerymddisplayformat" value="datetimepickerymddisplayformat" checked={this.context.checkedYearMonthDateDisplayFormatDateTimePickerArray[index]} onClick={(event)=>{ this.context.dateMonthYearDisplayFormatDateTimePickerArray[index] = "Y-m-d H:i s"; this.context.checkedYearMonthDateDisplayFormatDateTimePickerArray[index] = true; this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray[index] = false; this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray[index] = false; this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray[index] = false; this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray[index] =  false; this.context.setDateMonthYearDisplayFormatDateTimePickerArray(this.context.dateMonthYearDisplayFormatDateTimePickerArray); this.context.setCheckedYearMonthDateDisplayFormatDateTimePickerArray(this.context.checkedYearMonthDateDisplayFormatDateTimePickerArray); this.context.setCheckedDateMonthYearDisplayFormatDateTimePickerArray(this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray); this.context.setCheckedMonthDateYearDisplayFormatDateTimePickerArray(this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray); this.context.setCheckedFullMonthDayYearDisplayFormatDateTimePickerArray(this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray); this.context.setCheckedCustomDateMonthYearDisplayFormatDateTimePickerArray(this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray); }}/>
                                             <label for="other">2020-03-21 13:51:48</label>
-                                            <input type="text" id="datemonthyear" value="Y-m-d H:i s"/>
+                                            <input type="text" id="yearmonthdaydatetimepickerdisplayformat" value="Y-m-d H:i s" disabled={true} />
                                         </div>
                                         <div className="d-flex">
-                                            <input type="radio" id="other" name="gender" value="other" onClick={(event)=>{this.setState({checkedCustomDateMonthYearFormat: event.target.checked})}}/>
+                                            <input type="radio" id="datetimepickercustomdisplayformat" value="datetimepickercustomdisplayformat" checked={this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray[index]} onClick={(event)=>{ this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray[index] =  event.target.checked; this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray[index] = false; this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray[index] = false; this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray[index] = false; this.context.checkedYearMonthDateDisplayFormatDateTimePickerArray[index] = false; this.context.setCheckedCustomDateMonthYearDisplayFormatDateTimePickerArray(this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray); this.context.setCheckedDateMonthYearDisplayFormatDateTimePickerArray(this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray); this.context.setCheckedMonthDateYearDisplayFormatDateTimePickerArray(this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray); this.context.setCheckedFullMonthDayYearDisplayFormatDateTimePickerArray(this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray); this.context.setCheckedYearMonthDateDisplayFormatDateTimePickerArray(this.context.checkedYearMonthDateDisplayFormatDateTimePickerArray);}}/>
                                             <label for="other">Custom</label>
-                                            <input type="text" id="datemonthyear" placeholder={this.state.timePickerDateMonthYearFormat} value={(this.state.checkedCustomDateMonthYearFormat) ? this.state.timePickerDateMonthYearFormat: ""} />
+                                            <input type="text" id="customdatemonthyeardatetimepickerdisplayformat" placeholder={this.context.dateMonthYearDisplayFormatDateTimePickerArray[index]} value={(this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray[index]) ? this.context.dateMonthYearDisplayFormatDateTimePickerArray[index] : ""}  onChange={(event) => { if(this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray[index]) { this.context.dateMonthYearDisplayFormatDateTimePickerArray[index] = event.target.value; this.context.setDateMonthYearDisplayFormatDateTimePickerArray(this.context.dateMonthYearDisplayFormatDateTimePickerArray); } }}/>
                                         </div>
                                     </td>
                                 </tr>
@@ -3967,43 +4050,43 @@ export default class AddFieldComponent extends Component {
                                 <td  className="border" style={{width: "5%"}}> <label><b>Return Format</b></label><p><i>The format returned via template functions</i></p></td>
                                     <td className="border" colspan="9">
                                         <div className="d-flex">
-                                            <input type="radio" id="male" name="gender" value="male" onClick={(event)=>{this.setState({timePickerDateMonthYearFormat: "d/m/y g:i a", checkedCustomDateMonthYearFormat: false})}}/>
+                                            <input type="radio" id="datetimepickerdmyreturnformat" value="datetimepickerdmyreturnformat" checked={this.context.checkedDateMonthYearReturnFormatDateTimePickerArray[index]} onClick={(event)=>{ this.context.dateMonthYearReturnFormatDateTimePickerArray[index] = "d/m/y g:i a", this.context.checkedDateMonthYearReturnFormatDateTimePickerArray[index] = true; this.context.checkedMonthDateYearReturnFormatDateTimePickerArray[index] = false; this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray[index] = false; this.context.checkedYearMonthDateReturnFormatDateTimePickerArray[index] = false; this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray[index] =  false; this.context.setDateMonthYearReturnFormatDateTimePickerArray(this.context.dateMonthYearReturnFormatDateTimePickerArray); this.context.setCheckedDateMonthYearReturnFormatDateTimePickerArray(this.context.checkedDateMonthYearReturnFormatDateTimePickerArray); this.context.setCheckedMonthDateYearReturnFormatDateTimePickerArray(this.context.checkedMonthDateYearReturnFormatDateTimePickerArray); this.context.setCheckedFullMonthDayYearReturnFormatDateTimePickerArray(this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray); this.context.setCheckedYearMonthDateReturnFormatDateTimePickerArray(this.context.checkedYearMonthDateReturnFormatDateTimePickerArray); this.context.setCheckedCustomDateMonthYearReturnFormatDateTimePickerArray(this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray); }}/>
                                             <label for="male">21/03/2020 1:51 pm</label>
-                                            <input type="text" id="datemonthyear" value="d/m/y g:i a"/>
+                                            <input type="text" id="datemonthyeardatetimepickerreturnformat" value="d/m/y g:i a" disabled={true} />
                                         </div>
                                         <div className="d-flex">
-                                            <input type="radio" id="female" name="gender" value="female" onClick={(event)=>{this.setState({timePickerDateMonthYearFormat: "m/d/y g:i a", checkedCustomDateMonthYearFormat: false})}}/>
+                                            <input type="radio" id="datetimepickermdyreturnformat" value="datetimepickermdyreturnformat" checked={this.context.checkedMonthDateYearReturnFormatDateTimePickerArray[index]} onClick={(event)=>{ this.context.dateMonthYearReturnFormatDateTimePickerArray[index] = "m/d/y g:i a"; this.context.checkedMonthDateYearReturnFormatDateTimePickerArray[index] = true; this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray[index] = false; this.context.checkedYearMonthDateReturnFormatDateTimePickerArray[index] = false; this.context.checkedDateMonthYearReturnFormatDateTimePickerArray[index] = false; this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray[index] =  false;  this.context.setDateMonthYearReturnFormatDateTimePickerArray(this.context.dateMonthYearReturnFormatDateTimePickerArray); this.context.setCheckedMonthDateYearReturnFormatDateTimePickerArray(this.context.checkedMonthDateYearReturnFormatDateTimePickerArray); this.context.setCheckedFullMonthDayYearReturnFormatDateTimePickerArray(this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray); this.context.setCheckedYearMonthDateReturnFormatDateTimePickerArray(this.context.checkedYearMonthDateReturnFormatDateTimePickerArray); this.context.setCheckedDateMonthYearReturnFormatDateTimePickerArray(this.context.checkedDateMonthYearReturnFormatDateTimePickerArray); this.context.setCheckedCustomDateMonthYearReturnFormatDateTimePickerArray(this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray); }}/>
                                             <label for="female">03/21/2020 1:51pm</label>
-                                            <input type="text" id="datemonthyear" value="m/d/y g:i a"/>
+                                            <input type="text" id="monthdateyeardatetimepickerreturnformat" value="m/d/y g:i a" disabled={true}/>
                                         </div>
                                         <div className="d-flex">
-                                            <input type="radio" id="other" name="gender" value="other" onClick={(event)=>{this.setState({timePickerDateMonthYearFormat: "F j, Y g:i a", checkedCustomDateMonthYearFormat: false})}}/>
+                                            <input type="radio" id="datetimepickerfjyreturnformat" value="datetimepickerfjyreturnformat" checked={this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray[index]} onClick={(event)=>{ this.context.dateMonthYearReturnFormatDateTimePickerArray[index] = "F j, Y g:i a"; this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray[index] = true; this.context.checkedYearMonthDateReturnFormatDateTimePickerArray[index] = false; this.context.checkedDateMonthYearReturnFormatDateTimePickerArray[index] = false; this.context.checkedMonthDateYearReturnFormatDateTimePickerArray[index] = false; this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray[index] =  false;  this.context.setDateMonthYearReturnFormatDateTimePickerArray(this.context.dateMonthYearReturnFormatDateTimePickerArray); this.context.setCheckedFullMonthDayYearReturnFormatDateTimePickerArray(this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray); this.context.setCheckedYearMonthDateReturnFormatDateTimePickerArray(this.context.checkedYearMonthDateReturnFormatDateTimePickerArray); this.context.setCheckedDateMonthYearReturnFormatDateTimePickerArray(this.context.checkedDateMonthYearReturnFormatDateTimePickerArray); this.context.setCheckedMonthDateYearReturnFormatDateTimePickerArray(this.context.checkedMonthDateYearReturnFormatDateTimePickerArray); this.context.setCheckedCustomDateMonthYearReturnFormatDateTimePickerArray(this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray); }}/>
                                             <label for="other">March 21, 2020 1:51pm</label>
-                                            <input type="text" id="datemonthyear" value="F j, Y g:i a"/>
+                                            <input type="text" id="fullmonthdayyeardatetimepickerreturnformat" value="F j, Y g:i a" disabled={true}/>
                                         </div>
                                         <div className="d-flex">
-                                            <input type="radio" id="other" name="gender" value="other" onClick={(event)=>{this.setState({timePickerDateMonthYearFormat: "Y-m-d H:i s", checkedCustomDateMonthYearFormat: false})}}/>
+                                            <input type="radio" id="datetimepickerymdreturnformat" value="datetimepickerymdreturnformat" checked={this.context.checkedYearMonthDateReturnFormatDateTimePickerArray[index]} onClick={(event)=>{ this.context.dateMonthYearReturnFormatDateTimePickerArray[index] = "Y-m-d H:i s"; this.context.checkedYearMonthDateReturnFormatDateTimePickerArray[index] = true; this.context.checkedDateMonthYearReturnFormatDateTimePickerArray[index] = false; this.context.checkedMonthDateYearReturnFormatDateTimePickerArray[index] = false; this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray[index] = false; this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray[index] =  false; this.context.setDateMonthYearReturnFormatDateTimePickerArray(this.context.dateMonthYearReturnFormatDateTimePickerArray); this.context.setCheckedYearMonthDateReturnFormatDateTimePickerArray(this.context.checkedYearMonthDateReturnFormatDateTimePickerArray); this.context.setCheckedDateMonthYearReturnFormatDateTimePickerArray(this.context.checkedDateMonthYearReturnFormatDateTimePickerArray); this.context.setCheckedMonthDateYearReturnFormatDateTimePickerArray(this.context.checkedMonthDateYearReturnFormatDateTimePickerArray); this.context.setCheckedFullMonthDayYearReturnFormatDateTimePickerArray(this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray); this.context.setCheckedCustomDateMonthYearReturnFormatDateTimePickerArray(this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray); }}/>
                                             <label for="other">2020-03-21 13:51:48</label>
-                                            <input type="text" id="datemonthyear" value="Y-m-d H:i s"/>
+                                            <input type="text" id="yearmonthdaydatetimepickerreturnformat" value="Y-m-d H:i s" disabled={true}/>
                                         </div>
                                         <div className="d-flex">
-                                            <input type="radio" id="other" name="gender" value="other" onClick={(event)=>{this.setState({checkedCustomDateMonthYearFormat: event.target.checked})}}/>
+                                            <input type="radio" id="datetimepickercustomreturnformat" value="datetimepickercustomreturnformat" checked={this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray[index]} onClick={(event)=>{ this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray[index] =  event.target.checked; this.context.checkedDateMonthYearReturnFormatDateTimePickerArray[index] = false; this.context.checkedMonthDateYearReturnFormatDateTimePickerArray[index] = false; this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray[index] = false; this.context.checkedYearMonthDateReturnFormatDateTimePickerArray[index] = false; this.context.setCheckedCustomDateMonthYearReturnFormatDateTimePickerArray(this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray); this.context.setCheckedDateMonthYearReturnFormatDateTimePickerArray(this.context.checkedDateMonthYearReturnFormatDateTimePickerArray); this.context.setCheckedMonthDateYearReturnFormatDateTimePickerArray(this.context.checkedMonthDateYearReturnFormatDateTimePickerArray); this.context.setCheckedFullMonthDayYearReturnFormatDateTimePickerArray(this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray); this.context.setCheckedYearMonthDateReturnFormatDateTimePickerArray(this.context.checkedYearMonthDateReturnFormatDateTimePickerArray);}} />
                                             <label for="other">Custom</label>
-                                            <input type="text" id="datemonthyear" placeholder={this.state.timePickerDateMonthYearFormat} value={(this.state.checkedCustomDateMonthYearFormat) ? this.state.timePickerDateMonthYearFormat: ""} />
+                                            <input type="text" id="customdatemonthyeardatetimepickerreturnformat" placeholder={this.context.dateMonthYearReturnFormatDateTimePickerArray[index]} value={(this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray[index]) ? this.context.dateMonthYearReturnFormatDateTimePickerArray[index] : ""} onChange={ (event) => { if(this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray[index]) { this.context.dateMonthYearReturnFormatDateTimePickerArray[index] = event.target.value; this.context.setDateMonthYearReturnFormatDateTimePickerArray(this.context.dateMonthYearReturnFormatDateTimePickerArray); } }}/>
                                         </div>
                                     </td>
                                 </tr>
                                 <tr className="border col-md-12">
                                     <td  className="border" style={{width: "5%"}}> <label><b>Week Starts On</b></label></td>
                                     <td className="border" colspan="9">
-                                        <Select value={this.state.datePickerWeek} options={this.optionsWeeks} onChange={value => this.setState({relationTaxonomy: value})}></Select>   
+                                        <Select value={this.context.weekStartsOnDateTimePickerArray[index]} options={this.optionsWeeks} onChange={ (value) => { this.context.weekStartsOnDateTimePickerArray[index] = value; this.context.setWeekStartsOnDateTimePickerArray(this.context.weekStartsOnDateTimePickerArray); }}></Select>   
                                     </td>
                                 </tr>
                                 <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){ this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicDateTimePickerArray[index] = 1; this.context.setConditionalLogicDateTimePickerArray(this.context.conditionalLogicDateTimePickerArray); } else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicDateTimePickerArray[index] = 0; this.context.setConditionalLogicDateTimePickerArray(this.context.conditionalLogicDateTimePickerArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         
                                     </label>
@@ -4013,27 +4096,27 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">width</label>
-                                    <input className="form-control" type="number"></input>
+                                    <input className="form-control" type="number" onBlur={(event)=>{ if(this.context.wrapperAttributesDateTimePickerArray[index] == "") { console.log("width"); this.context.wrapperAttributesDateTimePickerArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var width = {"width" : event.target.value}; this.context.wrapperAttributesDateTimePickerArray[index][0] = width; this.context.setWrapperAttributesDateTimePickerArray(this.context.wrapperAttributesDateTimePickerArray); }}></input>
                                     <label className="border mb-0">%</label>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">class</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesDateTimePickerArray[index] == "") { console.log("class"); this.context.wrapperAttributesDateTimePickerArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var classWrapper = {"class" : event.target.value}; this.context.wrapperAttributesDateTimePickerArray[index][1] = classWrapper; this.context.setWrapperAttributesDateTimePickerArray(this.context.wrapperAttributesDateTimePickerArray); }}></input>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">id</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesDateTimePickerArray[index] == "") { console.log("id"); this.context.wrapperAttributesDateTimePickerArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var id = {"id" : event.target.value}; this.context.wrapperAttributesDateTimePickerArray[index][2] = id; this.context.setWrapperAttributesDateTimePickerArray(this.context.wrapperAttributesDateTimePickerArray); }}></input>
                                 </td>
                             </tr>
                              <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
                                 <td className="border" colspan="9">
-                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{ this.setState({showFieldDetails: true}); this.state.closedFieldComponents.push(index); this.setState({closedFieldComponents: this.state.closedFieldComponents}); }}>Close Field</button>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr>  
                          </> : (this.context.fieldTypeArray[index].label === "Time Picker") ?

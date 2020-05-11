@@ -60,7 +60,10 @@ export default class Index extends Component {
                     <div>
                         <p style={{display: (this.state.displayFieldGroupStatus) ? "none" : "block"}}>Field Group Published <i class="fa fa-times-circle-o" aria-hidden="true" onClick={(event)=>{ this.setState({displayFieldGroupStatus: true}); }}></i> </p>
                     </div>
+                    <div className="d-flex">
                     <h1>Edit Field Group</h1>
+                    <button type="button" className="btn btn-outline-primary btn-sm" onClick={(event) => {this.context.fieldGroupNameStatus = false; this.context.this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus); }}>Add New</button>
+                    </div>
                     <div id="fieldgrouptitle">
                         <input className="form-control" type="text" id="texteditfieldgroup" value={this.context.editFieldGroupName} onChange={(event)=>{this.context.editFieldGroupName = event.target.value; this.context.setEditFieldGroupName(this.context.editFieldGroupName); }}></input>
                     </div> 
