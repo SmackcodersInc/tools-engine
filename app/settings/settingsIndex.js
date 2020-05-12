@@ -628,6 +628,40 @@ export default class SettingsIndex extends Component {
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;
             }
+            if(this.context.fieldTypeArray[i].label === "Time Picker") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"display_format": this.context.hourMinuteSecondDisplayFormatTimePickerArray[i]},
+                    {"return_format": this.context.hourMinuteSecondReturnFormatTimePickerArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicTimePickerArray[i]},
+                    {"wrapper_attributes": this.context.wrapperAttributesTimePickerArray[i]},             
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+            }
+            if(this.context.fieldTypeArray[i].label === "Color Picker") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"default_value": this.context.defaultValueColorPickerArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicColorPickerArray[i]},
+                    {"wrapper_attributes": this.context.wrapperAttributesColorPickerArray[i]},             
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+            }
+
         }
         
        // console.log("Field Label", this.context.fieldLabelArray);

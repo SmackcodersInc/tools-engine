@@ -1254,6 +1254,60 @@ export default class AddFieldComponent extends Component {
             this.context.addedFieldsComponentArray.push(index+1); 
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
         }
+        if(this.context.fieldTypeArray[index].label === "Time Picker") {
+            this.context.fieldLabelArray[index+1] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index+1] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index+1]= {label: "Time Picker", value: "Time Picker"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index+1] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index+1] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.hourMinuteSecondDisplayFormatTimePickerArray[index+1] = "g:i a";
+            this.context.setHourMinuteSecondDisplayFormatTimePickerArray(this.context.hourMinuteSecondDisplayFormatTimePickerArray);
+            this.context.checkedHourMinuteMeridiemDisplayFormatTimePickerArray[index+1] = false;
+            this.context.setCheckedHourMinuteMeridiemDisplayFormatTimePickerArray(this.context.checkedHourMinuteMeridiemDisplayFormatTimePickerArray);
+            this.context.checkedHourMinuteSecondDisplayFormatTimePickerArray[index+1] = false;
+            this.context.setCheckedHourMinuteSecondDisplayFormatTimePickerArray(this.context.checkedHourMinuteSecondDisplayFormatTimePickerArray);
+            this.context.checkedCustomHourMinuteSecondDisplayFormatTimePickerArray[index+1] = false;
+            this.context.setCheckedCustomHourMinuteSecondDisplayFormatTimePickerArray(this.context.checkedCustomHourMinuteSecondDisplayFormatTimePickerArray);
+            this.context.hourMinuteSecondReturnFormatTimePickerArray[index+1] = "g:i a";
+            this.context.setHourMinuteSecondReturnFormatTimePickerArray(this.context.hourMinuteSecondReturnFormatTimePickerArray);
+            this.context.checkedHourMinuteMeridiemReturnFormatTimePickerArray[index+1] = false;
+            this.context.setCheckedHourMinuteMeridiemReturnFormatTimePickerArray(this.context.checkedHourMinuteMeridiemReturnFormatTimePickerArray);
+            this.context.checkedHourMinuteSecondReturnFormatTimePickerArray[index+1] = false;
+            this.context.setCheckedHourMinuteSecondReturnFormatTimePickerArray(this.context.checkedHourMinuteSecondReturnFormatTimePickerArray);
+            this.context.checkedCustomHourMinuteSecondReturnFormatTimePickerArray[index+1] = false;
+            this.context.setCheckedCustomHourMinuteSecondReturnFormatTimePickerArray(this.context.checkedCustomHourMinuteSecondReturnFormatTimePickerArray);
+            this.context.conditionalLogicTimePickerArray[index+1] = 0;
+            this.context.setConditionalLogicTimePickerArray(this.context.conditionalLogicTimePickerArray);
+            this.context.wrapperAttributesTimePickerArray[index+1] = "";
+            this.context.setWrapperAttributesTimePickerArray(this.context.wrapperAttributesTimePickerArray);
+            this.context.addedFieldsComponentArray.push(index+1); 
+            this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
+        }
+        if(this.context.fieldTypeArray[index].label === "Color Picker") {
+            this.context.fieldLabelArray[index+1] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index+1] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index+1]= {label: "Color Picker", value: "Color Picker"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index+1] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index+1] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.defaultValueColorPickerArray[index+1] = "";
+            this.context.setDefaultValueColorPickerArray(this.context.defaultValueColorPickerArray);
+            this.context.conditionalLogicColorPickerArray[index+1] = 0;
+            this.context.setConditionalLogicColorPickerArray(this.context.conditionalLogicColorPickerArray);
+            this.context.wrapperAttributesColorPickerArray[index+1] = "";
+            this.context.setWrapperAttributesColorPickerArray(this.context.wrapperAttributesColorPickerArray);
+            this.context.addedFieldsComponentArray.push(index+1); 
+            this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
+        }
     }
 
     updateFieldComponentFieldTypeChange(index) {
@@ -2000,7 +2054,56 @@ export default class AddFieldComponent extends Component {
             this.context.setConditionalLogicDateTimePickerArray(this.context.conditionalLogicDateTimePickerArray);
             this.context.wrapperAttributesDateTimePickerArray[index] = "";
             this.context.setWrapperAttributesDateTimePickerArray(this.context.wrapperAttributesDateTimePickerArray);
-            console.log("Inside Date Time Picker");
+        }
+        if(this.context.fieldTypeArray[index].label === "Time Picker") {
+            this.context.fieldLabelArray[index] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index]= {label: "Time Picker", value: "Time Picker"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.hourMinuteSecondDisplayFormatTimePickerArray[index] = "g:i a";
+            this.context.setHourMinuteSecondDisplayFormatTimePickerArray(this.context.hourMinuteSecondDisplayFormatTimePickerArray);
+            this.context.checkedHourMinuteMeridiemDisplayFormatTimePickerArray[index] = false;
+            this.context.setCheckedHourMinuteMeridiemDisplayFormatTimePickerArray(this.context.checkedHourMinuteMeridiemDisplayFormatTimePickerArray);
+            this.context.checkedHourMinuteSecondDisplayFormatTimePickerArray[index] = false;
+            this.context.setCheckedHourMinuteSecondDisplayFormatTimePickerArray(this.context.checkedHourMinuteSecondDisplayFormatTimePickerArray);
+            this.context.checkedCustomHourMinuteSecondDisplayFormatTimePickerArray[index] = false;
+            this.context.setCheckedCustomHourMinuteSecondDisplayFormatTimePickerArray(this.context.checkedCustomHourMinuteSecondDisplayFormatTimePickerArray);
+            this.context.hourMinuteSecondReturnFormatTimePickerArray[index] = "g:i a";
+            this.context.setHourMinuteSecondReturnFormatTimePickerArray(this.context.hourMinuteSecondReturnFormatTimePickerArray);
+            this.context.checkedHourMinuteMeridiemReturnFormatTimePickerArray[index] = false;
+            this.context.setCheckedHourMinuteMeridiemReturnFormatTimePickerArray(this.context.checkedHourMinuteMeridiemReturnFormatTimePickerArray);
+            this.context.checkedHourMinuteSecondReturnFormatTimePickerArray[index] = false;
+            this.context.setCheckedHourMinuteSecondReturnFormatTimePickerArray(this.context.checkedHourMinuteSecondReturnFormatTimePickerArray);
+            this.context.checkedCustomHourMinuteSecondReturnFormatTimePickerArray[index] = false;
+            this.context.setCheckedCustomHourMinuteSecondReturnFormatTimePickerArray(this.context.checkedCustomHourMinuteSecondReturnFormatTimePickerArray);
+            this.context.conditionalLogicTimePickerArray[index] = 0;
+            this.context.setConditionalLogicTimePickerArray(this.context.conditionalLogicTimePickerArray);
+            this.context.wrapperAttributesTimePickerArray[index] = "";
+            this.context.setWrapperAttributesTimePickerArray(this.context.wrapperAttributesTimePickerArray);
+        }
+        if(this.context.fieldTypeArray[index].label === "Color Picker") {
+            this.context.fieldLabelArray[index] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index]= {label: "Color Picker", value: "Color Picker"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.defaultValueColorPickerArray[index] = "";
+            this.context.setDefaultValueColorPickerArray(this.context.defaultValueColorPickerArray);
+            this.context.conditionalLogicColorPickerArray[index] = 0;
+            this.context.setConditionalLogicColorPickerArray(this.context.conditionalLogicColorPickerArray);
+            this.context.wrapperAttributesColorPickerArray[index] = "";
+            this.context.setWrapperAttributesColorPickerArray(this.context.wrapperAttributesColorPickerArray);
         }
     }
 
@@ -4021,27 +4124,27 @@ export default class AddFieldComponent extends Component {
                                     <td className="border" colspan="9">
                                         <div className="d-flex">
                                             <input type="radio" id="datetimepickerdmydisplayformat" value="datetimepickerdmydisplayformat" checked={this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray[index]} onClick={(event)=>{ this.context.dateMonthYearDisplayFormatDateTimePickerArray[index] = "d/m/y g:i a", this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray[index] = true; this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray[index] = false; this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray[index] = false; this.context.checkedYearMonthDateDisplayFormatDateTimePickerArray[index] = false; this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray[index] =  false; this.context.setDateMonthYearDisplayFormatDateTimePickerArray(this.context.dateMonthYearDisplayFormatDateTimePickerArray); this.context.setCheckedDateMonthYearDisplayFormatDateTimePickerArray(this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray); this.context.setCheckedMonthDateYearDisplayFormatDateTimePickerArray(this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray); this.context.setCheckedFullMonthDayYearDisplayFormatDateTimePickerArray(this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray); this.context.setCheckedYearMonthDateDisplayFormatDateTimePickerArray(this.context.checkedYearMonthDateDisplayFormatDateTimePickerArray); this.context.setCheckedCustomDateMonthYearDisplayFormatDateTimePickerArray(this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray); }}/>
-                                            <label for="male">21/03/2020 1:51 pm</label>
+                                            <label for="datetimepickerdmydisplayformat">21/03/2020 1:51 pm</label>
                                             <input type="text" id="datemonthyeardatetimepickerdisplayformat" value="d/m/y g:i a" disabled={true} />
                                         </div>
                                         <div className="d-flex">
                                             <input type="radio" id="datetimepickermdydisplayformat" value="datetimepickermdydisplayformat" checked={this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray[index]} onClick={(event)=>{ this.context.dateMonthYearDisplayFormatDateTimePickerArray[index] = "m/d/y g:i a"; this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray[index] = true; this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray[index] = false; this.context.checkedYearMonthDateDisplayFormatDateTimePickerArray[index] = false; this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray[index] = false; this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray[index] =  false; this.context.setDateMonthYearDisplayFormatDateTimePickerArray(this.context.dateMonthYearDisplayFormatDateTimePickerArray); this.context.setCheckedMonthDateYearDisplayFormatDateTimePickerArray(this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray); this.context.setCheckedFullMonthDayYearDisplayFormatDateTimePickerArray(this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray); this.context.setCheckedYearMonthDateDisplayFormatDateTimePickerArray(this.context.checkedYearMonthDateDisplayFormatDateTimePickerArray); this.context.setCheckedDateMonthYearDisplayFormatDateTimePickerArray(this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray); this.context.setCheckedCustomDateMonthYearDisplayFormatDateTimePickerArray(this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray); }}/>
-                                            <label for="female">03/21/2020 1:51pm</label>
+                                            <label for="datetimepickermdydisplayformat">03/21/2020 1:51pm</label>
                                             <input type="text" id="monthdateyeardatetimepickerdisplayformat" value="m/d/y g:i a" disabled={true} />
                                         </div>
                                         <div className="d-flex">
                                             <input type="radio" id="datetimepickerfjydisplayformat" value="datetimepickerfjydisplayformat" checked={this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray[index]} onClick={(event)=>{ this.context.dateMonthYearDisplayFormatDateTimePickerArray[index] = "F j, Y g:i a"; this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray[index] = true; this.context.checkedYearMonthDateDisplayFormatDateTimePickerArray[index] = false; this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray[index] = false; this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray[index] = false; this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray[index] =  false;  this.context.setDateMonthYearDisplayFormatDateTimePickerArray(this.context.dateMonthYearDisplayFormatDateTimePickerArray); this.context.setCheckedFullMonthDayYearDisplayFormatDateTimePickerArray(this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray); this.context.setCheckedYearMonthDateDisplayFormatDateTimePickerArray(this.context.checkedYearMonthDateDisplayFormatDateTimePickerArray); this.context.setCheckedDateMonthYearDisplayFormatDateTimePickerArray(this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray); this.context.setCheckedMonthDateYearDisplayFormatDateTimePickerArray(this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray); this.context.setCheckedCustomDateMonthYearDisplayFormatDateTimePickerArray(this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray); }}/>
-                                            <label for="other">March 21, 2020 1:51pm</label>
+                                            <label for="datetimepickerfjydisplayformat">March 21, 2020 1:51pm</label>
                                             <input type="text" id="fullmonthdayyeardatetimepickerdisplayformat" value="F j, Y g:i a" disabled={true} />
                                         </div>
                                         <div className="d-flex">
                                             <input type="radio" id="datetimepickerymddisplayformat" value="datetimepickerymddisplayformat" checked={this.context.checkedYearMonthDateDisplayFormatDateTimePickerArray[index]} onClick={(event)=>{ this.context.dateMonthYearDisplayFormatDateTimePickerArray[index] = "Y-m-d H:i s"; this.context.checkedYearMonthDateDisplayFormatDateTimePickerArray[index] = true; this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray[index] = false; this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray[index] = false; this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray[index] = false; this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray[index] =  false; this.context.setDateMonthYearDisplayFormatDateTimePickerArray(this.context.dateMonthYearDisplayFormatDateTimePickerArray); this.context.setCheckedYearMonthDateDisplayFormatDateTimePickerArray(this.context.checkedYearMonthDateDisplayFormatDateTimePickerArray); this.context.setCheckedDateMonthYearDisplayFormatDateTimePickerArray(this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray); this.context.setCheckedMonthDateYearDisplayFormatDateTimePickerArray(this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray); this.context.setCheckedFullMonthDayYearDisplayFormatDateTimePickerArray(this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray); this.context.setCheckedCustomDateMonthYearDisplayFormatDateTimePickerArray(this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray); }}/>
-                                            <label for="other">2020-03-21 13:51:48</label>
+                                            <label for="datetimepickerymddisplayformat">2020-03-21 13:51:48</label>
                                             <input type="text" id="yearmonthdaydatetimepickerdisplayformat" value="Y-m-d H:i s" disabled={true} />
                                         </div>
                                         <div className="d-flex">
                                             <input type="radio" id="datetimepickercustomdisplayformat" value="datetimepickercustomdisplayformat" checked={this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray[index]} onClick={(event)=>{ this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray[index] =  event.target.checked; this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray[index] = false; this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray[index] = false; this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray[index] = false; this.context.checkedYearMonthDateDisplayFormatDateTimePickerArray[index] = false; this.context.setCheckedCustomDateMonthYearDisplayFormatDateTimePickerArray(this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray); this.context.setCheckedDateMonthYearDisplayFormatDateTimePickerArray(this.context.checkedDateMonthYearDisplayFormatDateTimePickerArray); this.context.setCheckedMonthDateYearDisplayFormatDateTimePickerArray(this.context.checkedMonthDateYearDisplayFormatDateTimePickerArray); this.context.setCheckedFullMonthDayYearDisplayFormatDateTimePickerArray(this.context.checkedFullMonthDayYearDisplayFormatDateTimePickerArray); this.context.setCheckedYearMonthDateDisplayFormatDateTimePickerArray(this.context.checkedYearMonthDateDisplayFormatDateTimePickerArray);}}/>
-                                            <label for="other">Custom</label>
+                                            <label for="datetimepickercustomdisplayformat">Custom</label>
                                             <input type="text" id="customdatemonthyeardatetimepickerdisplayformat" placeholder={this.context.dateMonthYearDisplayFormatDateTimePickerArray[index]} value={(this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray[index]) ? this.context.dateMonthYearDisplayFormatDateTimePickerArray[index] : ""}  onChange={(event) => { if(this.context.checkedCustomDateMonthYearDisplayFormatDateTimePickerArray[index]) { this.context.dateMonthYearDisplayFormatDateTimePickerArray[index] = event.target.value; this.context.setDateMonthYearDisplayFormatDateTimePickerArray(this.context.dateMonthYearDisplayFormatDateTimePickerArray); } }}/>
                                         </div>
                                     </td>
@@ -4051,27 +4154,27 @@ export default class AddFieldComponent extends Component {
                                     <td className="border" colspan="9">
                                         <div className="d-flex">
                                             <input type="radio" id="datetimepickerdmyreturnformat" value="datetimepickerdmyreturnformat" checked={this.context.checkedDateMonthYearReturnFormatDateTimePickerArray[index]} onClick={(event)=>{ this.context.dateMonthYearReturnFormatDateTimePickerArray[index] = "d/m/y g:i a", this.context.checkedDateMonthYearReturnFormatDateTimePickerArray[index] = true; this.context.checkedMonthDateYearReturnFormatDateTimePickerArray[index] = false; this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray[index] = false; this.context.checkedYearMonthDateReturnFormatDateTimePickerArray[index] = false; this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray[index] =  false; this.context.setDateMonthYearReturnFormatDateTimePickerArray(this.context.dateMonthYearReturnFormatDateTimePickerArray); this.context.setCheckedDateMonthYearReturnFormatDateTimePickerArray(this.context.checkedDateMonthYearReturnFormatDateTimePickerArray); this.context.setCheckedMonthDateYearReturnFormatDateTimePickerArray(this.context.checkedMonthDateYearReturnFormatDateTimePickerArray); this.context.setCheckedFullMonthDayYearReturnFormatDateTimePickerArray(this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray); this.context.setCheckedYearMonthDateReturnFormatDateTimePickerArray(this.context.checkedYearMonthDateReturnFormatDateTimePickerArray); this.context.setCheckedCustomDateMonthYearReturnFormatDateTimePickerArray(this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray); }}/>
-                                            <label for="male">21/03/2020 1:51 pm</label>
+                                            <label for="datetimepickerdmyreturnformat">21/03/2020 1:51 pm</label>
                                             <input type="text" id="datemonthyeardatetimepickerreturnformat" value="d/m/y g:i a" disabled={true} />
                                         </div>
                                         <div className="d-flex">
                                             <input type="radio" id="datetimepickermdyreturnformat" value="datetimepickermdyreturnformat" checked={this.context.checkedMonthDateYearReturnFormatDateTimePickerArray[index]} onClick={(event)=>{ this.context.dateMonthYearReturnFormatDateTimePickerArray[index] = "m/d/y g:i a"; this.context.checkedMonthDateYearReturnFormatDateTimePickerArray[index] = true; this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray[index] = false; this.context.checkedYearMonthDateReturnFormatDateTimePickerArray[index] = false; this.context.checkedDateMonthYearReturnFormatDateTimePickerArray[index] = false; this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray[index] =  false;  this.context.setDateMonthYearReturnFormatDateTimePickerArray(this.context.dateMonthYearReturnFormatDateTimePickerArray); this.context.setCheckedMonthDateYearReturnFormatDateTimePickerArray(this.context.checkedMonthDateYearReturnFormatDateTimePickerArray); this.context.setCheckedFullMonthDayYearReturnFormatDateTimePickerArray(this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray); this.context.setCheckedYearMonthDateReturnFormatDateTimePickerArray(this.context.checkedYearMonthDateReturnFormatDateTimePickerArray); this.context.setCheckedDateMonthYearReturnFormatDateTimePickerArray(this.context.checkedDateMonthYearReturnFormatDateTimePickerArray); this.context.setCheckedCustomDateMonthYearReturnFormatDateTimePickerArray(this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray); }}/>
-                                            <label for="female">03/21/2020 1:51pm</label>
+                                            <label for="datetimepickermdyreturnformat">03/21/2020 1:51pm</label>
                                             <input type="text" id="monthdateyeardatetimepickerreturnformat" value="m/d/y g:i a" disabled={true}/>
                                         </div>
                                         <div className="d-flex">
                                             <input type="radio" id="datetimepickerfjyreturnformat" value="datetimepickerfjyreturnformat" checked={this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray[index]} onClick={(event)=>{ this.context.dateMonthYearReturnFormatDateTimePickerArray[index] = "F j, Y g:i a"; this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray[index] = true; this.context.checkedYearMonthDateReturnFormatDateTimePickerArray[index] = false; this.context.checkedDateMonthYearReturnFormatDateTimePickerArray[index] = false; this.context.checkedMonthDateYearReturnFormatDateTimePickerArray[index] = false; this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray[index] =  false;  this.context.setDateMonthYearReturnFormatDateTimePickerArray(this.context.dateMonthYearReturnFormatDateTimePickerArray); this.context.setCheckedFullMonthDayYearReturnFormatDateTimePickerArray(this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray); this.context.setCheckedYearMonthDateReturnFormatDateTimePickerArray(this.context.checkedYearMonthDateReturnFormatDateTimePickerArray); this.context.setCheckedDateMonthYearReturnFormatDateTimePickerArray(this.context.checkedDateMonthYearReturnFormatDateTimePickerArray); this.context.setCheckedMonthDateYearReturnFormatDateTimePickerArray(this.context.checkedMonthDateYearReturnFormatDateTimePickerArray); this.context.setCheckedCustomDateMonthYearReturnFormatDateTimePickerArray(this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray); }}/>
-                                            <label for="other">March 21, 2020 1:51pm</label>
+                                            <label for="datetimepickerfjyreturnformat">March 21, 2020 1:51pm</label>
                                             <input type="text" id="fullmonthdayyeardatetimepickerreturnformat" value="F j, Y g:i a" disabled={true}/>
                                         </div>
                                         <div className="d-flex">
                                             <input type="radio" id="datetimepickerymdreturnformat" value="datetimepickerymdreturnformat" checked={this.context.checkedYearMonthDateReturnFormatDateTimePickerArray[index]} onClick={(event)=>{ this.context.dateMonthYearReturnFormatDateTimePickerArray[index] = "Y-m-d H:i s"; this.context.checkedYearMonthDateReturnFormatDateTimePickerArray[index] = true; this.context.checkedDateMonthYearReturnFormatDateTimePickerArray[index] = false; this.context.checkedMonthDateYearReturnFormatDateTimePickerArray[index] = false; this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray[index] = false; this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray[index] =  false; this.context.setDateMonthYearReturnFormatDateTimePickerArray(this.context.dateMonthYearReturnFormatDateTimePickerArray); this.context.setCheckedYearMonthDateReturnFormatDateTimePickerArray(this.context.checkedYearMonthDateReturnFormatDateTimePickerArray); this.context.setCheckedDateMonthYearReturnFormatDateTimePickerArray(this.context.checkedDateMonthYearReturnFormatDateTimePickerArray); this.context.setCheckedMonthDateYearReturnFormatDateTimePickerArray(this.context.checkedMonthDateYearReturnFormatDateTimePickerArray); this.context.setCheckedFullMonthDayYearReturnFormatDateTimePickerArray(this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray); this.context.setCheckedCustomDateMonthYearReturnFormatDateTimePickerArray(this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray); }}/>
-                                            <label for="other">2020-03-21 13:51:48</label>
+                                            <label for="datetimepickerymdreturnformat">2020-03-21 13:51:48</label>
                                             <input type="text" id="yearmonthdaydatetimepickerreturnformat" value="Y-m-d H:i s" disabled={true}/>
                                         </div>
                                         <div className="d-flex">
                                             <input type="radio" id="datetimepickercustomreturnformat" value="datetimepickercustomreturnformat" checked={this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray[index]} onClick={(event)=>{ this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray[index] =  event.target.checked; this.context.checkedDateMonthYearReturnFormatDateTimePickerArray[index] = false; this.context.checkedMonthDateYearReturnFormatDateTimePickerArray[index] = false; this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray[index] = false; this.context.checkedYearMonthDateReturnFormatDateTimePickerArray[index] = false; this.context.setCheckedCustomDateMonthYearReturnFormatDateTimePickerArray(this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray); this.context.setCheckedDateMonthYearReturnFormatDateTimePickerArray(this.context.checkedDateMonthYearReturnFormatDateTimePickerArray); this.context.setCheckedMonthDateYearReturnFormatDateTimePickerArray(this.context.checkedMonthDateYearReturnFormatDateTimePickerArray); this.context.setCheckedFullMonthDayYearReturnFormatDateTimePickerArray(this.context.checkedFullMonthDayYearReturnFormatDateTimePickerArray); this.context.setCheckedYearMonthDateReturnFormatDateTimePickerArray(this.context.checkedYearMonthDateReturnFormatDateTimePickerArray);}} />
-                                            <label for="other">Custom</label>
+                                            <label for="datetimepickercustomreturnformat">Custom</label>
                                             <input type="text" id="customdatemonthyeardatetimepickerreturnformat" placeholder={this.context.dateMonthYearReturnFormatDateTimePickerArray[index]} value={(this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray[index]) ? this.context.dateMonthYearReturnFormatDateTimePickerArray[index] : ""} onChange={ (event) => { if(this.context.checkedCustomDateMonthYearReturnFormatDateTimePickerArray[index]) { this.context.dateMonthYearReturnFormatDateTimePickerArray[index] = event.target.value; this.context.setDateMonthYearReturnFormatDateTimePickerArray(this.context.dateMonthYearReturnFormatDateTimePickerArray); } }}/>
                                         </div>
                                     </td>
@@ -4125,19 +4228,19 @@ export default class AddFieldComponent extends Component {
                                 <td  className="border" style={{width: "5%"}}> <label><b>Display Format</b></label><p><i>The format displayed when editing a post</i></p></td>
                                 <td className="border" colspan="9">
                                     <div className="d-flex">
-                                        <input type="radio" id="male" name="gender" value="male" onClick={(event)=>{this.setState({timeFormat: "g:i a", checkedCustomTimeFormat: false})}}/>
-                                        <label for="male">4:27 pm</label>
-                                        <input type="text" id="datemonthyear" value="g:i a"/>
+                                        <input type="radio" id="timepickergiadisplayformat" value="timepickergiadisplayformat" checked={this.context.checkedHourMinuteMeridiemDisplayFormatTimePickerArray[index]} onClick={(event)=>{ this.context.hourMinuteSecondDisplayFormatTimePickerArray[index] = "g:i a"; this.context.checkedHourMinuteMeridiemDisplayFormatTimePickerArray[index] = true; this.context.checkedHourMinuteSecondDisplayFormatTimePickerArray[index] = false; this.context.checkedCustomHourMinuteSecondDisplayFormatTimePickerArray[index] = false; this.context.setHourMinuteSecondDisplayFormatTimePickerArray(this.context.hourMinuteSecondDisplayFormatTimePickerArray); this.context.setCheckedHourMinuteMeridiemDisplayFormatTimePickerArray(this.context.checkedHourMinuteMeridiemDisplayFormatTimePickerArray); this.context.setCheckedHourMinuteSecondDisplayFormatTimePickerArray(this.context.checkedHourMinuteSecondDisplayFormatTimePickerArray); this.context.setCheckedCustomHourMinuteSecondDisplayFormatTimePickerArray(this.context.checkedCustomHourMinuteSecondDisplayFormatTimePickerArray); }}/>
+                                        <label for="timepickergiadisplayformat">4:27 pm</label>
+                                        <input type="text" id="hourminutemeridiemtimepickerdisplayformat" value="g:i a" disabled={true} />
                                     </div>
                                     <div className="d-flex">
-                                        <input type="radio" id="female" name="gender" value="female" onClick={(event)=>{this.setState({timeFormat: "H:i:s", checkedCustomTimeFormat: false})}}/>
-                                        <label for="female">16:27:21</label>
-                                        <input type="text" id="datemonthyear" value="H:i:s"/>
+                                        <input type="radio" id="timepickerhisdisplayformat" value="timepickerhisdisplayformat" checked={this.context.checkedHourMinuteSecondDisplayFormatTimePickerArray[index]} onClick={(event)=>{ this.context.hourMinuteSecondDisplayFormatTimePickerArray[index] = "H:i:s"; this.context.checkedHourMinuteSecondDisplayFormatTimePickerArray[index] = true; this.context.checkedHourMinuteMeridiemDisplayFormatTimePickerArray[index] = false; this.context.checkedCustomHourMinuteSecondDisplayFormatTimePickerArray[index] = false; this.context.setHourMinuteSecondDisplayFormatTimePickerArray(this.context.hourMinuteSecondDisplayFormatTimePickerArray); this.context.setCheckedHourMinuteSecondDisplayFormatTimePickerArray(this.context.checkedHourMinuteSecondDisplayFormatTimePickerArray); this.context.setCheckedHourMinuteMeridiemDisplayFormatTimePickerArray(this.context.checkedHourMinuteMeridiemDisplayFormatTimePickerArray); this.context.setCheckedCustomHourMinuteSecondDisplayFormatTimePickerArray(this.context.checkedCustomHourMinuteSecondDisplayFormatTimePickerArray); }}/>
+                                        <label for="timepickerhisdisplayformat">16:27:21</label>
+                                        <input type="text" id="hourminutesecondtimepickerdisplayformat" value="H:i:s" disabled={true} />
                                     </div>
                                     <div className="d-flex">
-                                        <input type="radio" id="other" name="gender" value="other" onClick={(event)=>{this.setState({checkedCustomTimeFormat: event.target.checked})}}/>
-                                        <label for="other">Custom</label>
-                                        <input type="text" id="datemonthyear" placeholder={this.state.timeFormat} value={(this.state.checkedCustomTimeFormat) ? this.state.timeFormat: ""} />
+                                        <input type="radio" id="timepickercustomdisplayformat" value="timepickercustomdisplayformat" checked={this.context.checkedCustomHourMinuteSecondDisplayFormatTimePickerArray[index]} onClick={(event)=>{ this.context.checkedCustomHourMinuteSecondDisplayFormatTimePickerArray[index] = event.target.checked; this.context.checkedHourMinuteMeridiemDisplayFormatTimePickerArray[index] = false; this.context.checkedHourMinuteSecondDisplayFormatTimePickerArray[index] = false; this.context.setCheckedCustomHourMinuteSecondDisplayFormatTimePickerArray(this.context.checkedCustomHourMinuteSecondDisplayFormatTimePickerArray); this.context.setCheckedHourMinuteMeridiemDisplayFormatTimePickerArray(this.context.checkedHourMinuteMeridiemDisplayFormatTimePickerArray); this.context.setCheckedHourMinuteSecondDisplayFormatTimePickerArray(this.context.checkedHourMinuteSecondDisplayFormatTimePickerArray); }}/>
+                                        <label for="timepickercustomdisplayformat">Custom</label>
+                                        <input type="text" id="customhourminutesecondtimepickerdisplayformat" placeholder={this.context.hourMinuteSecondDisplayFormatTimePickerArray[index]} value={(this.context.checkedCustomHourMinuteSecondDisplayFormatTimePickerArray[index]) ? this.context.hourMinuteSecondDisplayFormatTimePickerArray[index] : ""} onChange={(event) => { if(this.context.checkedCustomHourMinuteSecondDisplayFormatTimePickerArray[index]) { this.context.hourMinuteSecondDisplayFormatTimePickerArray[index] = event.target.value; this.context.setHourMinuteSecondDisplayFormatTimePickerArray(this.context.hourMinuteSecondDisplayFormatTimePickerArray); } }} />
                                     </div>
                                 </td>
                             </tr>
@@ -4145,19 +4248,19 @@ export default class AddFieldComponent extends Component {
                                 <td  className="border" style={{width: "5%"}}> <label><b>Return Format</b></label><p><i>The format returned via template functions</i></p></td>
                                 <td className="border" colspan="9">
                                     <div className="d-flex">
-                                        <input type="radio" id="male" name="gender" value="male" onClick={(event)=>{this.setState({timeFormat: "g:i a", checkedCustomTimeFormat: false})}}/>
-                                        <label for="male">4:27 pm</label>
-                                        <input type="text" id="datemonthyear" value="g:i a"/>
+                                        <input type="radio" id="timepickergiareturnformat" value="timepickergiareturnformat" checked={this.context.checkedHourMinuteMeridiemReturnFormatTimePickerArray[index]} onClick={(event)=>{ this.context.hourMinuteSecondReturnFormatTimePickerArray[index] = "g:i a"; this.context.checkedHourMinuteMeridiemReturnFormatTimePickerArray[index] = true; this.context.checkedHourMinuteSecondReturnFormatTimePickerArray[index] = false; this.context.checkedCustomHourMinuteSecondReturnFormatTimePickerArray[index] = false; this.context.setHourMinuteSecondReturnFormatTimePickerArray(this.context.hourMinuteSecondReturnFormatTimePickerArray); this.context.setCheckedHourMinuteMeridiemReturnFormatTimePickerArray(this.context.checkedHourMinuteMeridiemReturnFormatTimePickerArray); this.context.setCheckedHourMinuteSecondReturnFormatTimePickerArray(this.context.checkedHourMinuteSecondReturnFormatTimePickerArray); this.context.setCheckedCustomHourMinuteSecondReturnFormatTimePickerArray(this.context.checkedCustomHourMinuteSecondReturnFormatTimePickerArray); }}/>
+                                        <label for="timepickergiareturnformat">4:27 pm</label>
+                                        <input type="text" id="hourminutemeridiemtimepickerreturnformat" value="g:i a" disabled={true} />
                                     </div>
                                     <div className="d-flex">
-                                        <input type="radio" id="female" name="gender" value="female" onClick={(event)=>{this.setState({timeFormat: "H:i:s", checkedCustomTimeFormat: false})}}/>
-                                        <label for="female">16:27:21</label>
-                                        <input type="text" id="datemonthyear" value="H:i:s"/>
+                                        <input type="radio" id="timepickerhisreturnformat" value="timepickerhisreturnformat" checked={this.context.checkedHourMinuteSecondReturnFormatTimePickerArray[index]} onClick={(event)=>{ this.context.hourMinuteSecondReturnFormatTimePickerArray[index] = "H:i:s"; this.context.checkedHourMinuteSecondReturnFormatTimePickerArray[index] = true; this.context.checkedHourMinuteMeridiemReturnFormatTimePickerArray[index] = false; this.context.checkedCustomHourMinuteSecondReturnFormatTimePickerArray[index] = false; this.context.setHourMinuteSecondReturnFormatTimePickerArray(this.context.hourMinuteSecondDisplayFormatTimePickerArray); this.context.setCheckedHourMinuteSecondReturnFormatTimePickerArray(this.context.checkedHourMinuteSecondReturnFormatTimePickerArray); this.context.setCheckedHourMinuteMeridiemReturnFormatTimePickerArray(this.context.checkedHourMinuteMeridiemReturnFormatTimePickerArray); this.context.setCheckedCustomHourMinuteSecondReturnFormatTimePickerArray(this.context.checkedCustomHourMinuteSecondReturnFormatTimePickerArray); }}/>
+                                        <label for="timepickerhisreturnformat">16:27:21</label>
+                                        <input type="text" id="hourminutesecondtimepickerreturnformat" value="H:i:s" disabled={true} />
                                     </div>
                                     <div className="d-flex">
-                                        <input type="radio" id="other" name="gender" value="other" onClick={(event)=>{this.setState({checkedCustomTimeFormat: event.target.checked})}}/>
-                                        <label for="other">Custom</label>
-                                        <input type="text" id="datemonthyear" placeholder={this.state.timeFormat} value={(this.state.checkedCustomTimeFormat) ? this.state.timeFormat: ""} />
+                                        <input type="radio" id="timepickercustomreturnformat" value="timepickercustomreturnformat" checked={this.context.checkedCustomHourMinuteSecondReturnFormatTimePickerArray[index]} onClick={(event)=>{ this.context.checkedCustomHourMinuteSecondReturnFormatTimePickerArray[index] = event.target.checked; this.context.checkedHourMinuteMeridiemReturnFormatTimePickerArray[index] = false; this.context.checkedHourMinuteSecondReturnFormatTimePickerArray[index] = false; this.context.setCheckedCustomHourMinuteSecondReturnFormatTimePickerArray(this.context.checkedCustomHourMinuteSecondReturnFormatTimePickerArray); this.context.setCheckedHourMinuteMeridiemReturnFormatTimePickerArray(this.context.checkedHourMinuteMeridiemReturnFormatTimePickerArray); this.context.setCheckedHourMinuteSecondReturnFormatTimePickerArray(this.context.checkedHourMinuteSecondReturnFormatTimePickerArray); }}/>
+                                        <label for="timepickercustomreturnformat">Custom</label>
+                                        <input type="text" id="customhourminutesecondtimepickerreturnformat" placeholder={this.context.hourMinuteSecondReturnFormatTimePickerArray[index]} value={(this.context.checkedCustomHourMinuteSecondReturnFormatTimePickerArray[index]) ? this.context.hourMinuteSecondReturnFormatTimePickerArray[index] : ""} onChange={(event) => { if(this.context.checkedCustomHourMinuteSecondReturnFormatTimePickerArray[index]) { this.context.hourMinuteSecondReturnFormatTimePickerArray[index] = event.target.value; this.context.setHourMinuteSecondReturnFormatTimePickerArray(this.context.hourMinuteSecondReturnFormatTimePickerArray); } }} />
                                     </div>
                                 </td>
                             </tr>
@@ -4165,9 +4268,8 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
-                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
-                                        
+                                        <input type="checkbox" onClick={(event)=>{ if(event.target.checked) { this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicTimePickerArray[index] = 1; this.context.setConditionalLogicTimePickerArray(this.context.conditionalLogicTimePickerArray); } else { this.setState({conditionalLogic: "no"}); this.context.conditionalLogicTimePickerArray[index] = 0; this.context.setConditionalLogicTimePickerArray(this.context.conditionalLogicTimePickerArray); } }}/>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>                                        
                                     </label>
                                 </td>
                             </tr>
@@ -4175,27 +4277,27 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">width</label>
-                                    <input className="form-control" type="number"></input>
+                                    <input className="form-control" type="number" onBlur={(event)=>{ if(this.context.wrapperAttributesTimePickerArray[index] == "") { console.log("width"); this.context.wrapperAttributesTimePickerArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var width = {"width" : event.target.value}; this.context.wrapperAttributesTimePickerArray[index][0] = width; this.context.setWrapperAttributesTimePickerArray(this.context.wrapperAttributesTimePickerArray); }}></input>
                                     <label className="border mb-0">%</label>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">class</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesTimePickerArray[index] == "") { console.log("class"); this.context.wrapperAttributesTimePickerArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var classWrapper = {"class" : event.target.value}; this.context.wrapperAttributesTimePickerArray[index][1] = classWrapper; this.context.setWrapperAttributesTimePickerArray(this.context.wrapperAttributesTimePickerArray); }}></input>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">id</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesTimePickerArray[index] == "") { console.log("id"); this.context.wrapperAttributesTimePickerArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var id = {"id" : event.target.value}; this.context.wrapperAttributesTimePickerArray[index][2] = id; this.context.setWrapperAttributesTimePickerArray(this.context.wrapperAttributesTimePickerArray); }}></input>
                                 </td>
                             </tr>
                              <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
                                 <td className="border" colspan="9">
-                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{ this.setState({showFieldDetails: true}); this.state.closedFieldComponents.push(index); this.setState({closedFieldComponents: this.state.closedFieldComponents}); }}>Close Field</button>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr>
                             </> : (this.context.fieldTypeArray[index].label === "Color Picker") ? 
@@ -4203,14 +4305,14 @@ export default class AddFieldComponent extends Component {
                                 <tr className="border col-md-12">
                                     <td className="border" style={{width: "5%"}}> <label><b>Default Value</b></label></td>
                                     <td className="border" colspan="9">
-                                        <input className="form-control" type="text" id="colorpickersdefaultvalue" placeholder="#FFFFFF" />
+                                        <input className="form-control" type="text" id="colorpickerdefaultvalue" placeholder="#FFFFFF" value={this.context.defaultValueColorPickerArray[index]} onChange={(event) => { this.context.defaultValueColorPickerArray[index] = event.target.value; this.context.setDefaultValueColorPickerArray(this.context.defaultValueColorPickerArray); }} />
                                     </td>
                                 </tr>
                                 <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicColorPickerArray[index] = 1; this.context.setConditionalLogicColorPickerArray(this.context.conditionalLogicColorPickerArray); } else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicColorPickerArray[index] = 0; this.context.setConditionalLogicColorPickerArray(this.context.conditionalLogicColorPickerArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         
                                     </label>
@@ -4220,31 +4322,30 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">width</label>
-                                    <input className="form-control" type="number"></input>
+                                    <input className="form-control" type="number" onBlur={(event)=>{ if(this.context.wrapperAttributesColorPickerArray[index] == "") { console.log("width"); this.context.wrapperAttributesColorPickerArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var width = {"width" : event.target.value}; this.context.wrapperAttributesColorPickerArray[index][0] = width; this.context.setWrapperAttributesColorPickerArray(this.context.wrapperAttributesColorPickerArray); }}></input>
                                     <label className="border mb-0">%</label>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">class</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesColorPickerArray[index] == "") { console.log("class"); this.context.wrapperAttributesColorPickerArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var classWrapper = {"class" : event.target.value}; this.context.wrapperAttributesColorPickerArray[index][1] = classWrapper; this.context.setWrapperAttributesColorPickerArray(this.context.wrapperAttributesColorPickerArray); }}></input>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">id</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesColorPickerArray[index] == "") { console.log("id"); this.context.wrapperAttributesColorPickerArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var id = {"id" : event.target.value}; this.context.wrapperAttributesColorPickerArray[index][2] = id; this.context.setWrapperAttributesColorPickerArray(this.context.wrapperAttributesColorPickerArray); }}></input>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
                                 <td className="border" colspan="9">
-                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{ this.setState({showFieldDetails: true}); this.state.closedFieldComponents.push(index); this.setState({closedFieldComponents: this.state.closedFieldComponents}); }}>Close Field</button>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr> 
-                        </> 
-                            : (this.context.fieldTypeArray[index].label === "Message") ?
+                        </> : (this.context.fieldTypeArray[index].label === "Message") ?
                         <>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Message</b></label></td>

@@ -262,6 +262,21 @@ export default class AppProviderFields extends Component {
     conditionalLogicDateTimePickerArray: [0],
     wrapperAttributesDateTimePickerArray: [""],
 
+    hourMinuteSecondDisplayFormatTimePickerArray: ["g:i a"],
+    checkedHourMinuteMeridiemDisplayFormatTimePickerArray: [false],
+    checkedHourMinuteSecondDisplayFormatTimePickerArray: [false],
+    checkedCustomHourMinuteSecondDisplayFormatTimePickerArray: [false],
+    hourMinuteSecondReturnFormatTimePickerArray: ["g:i a"],
+    checkedHourMinuteMeridiemReturnFormatTimePickerArray: [false],
+    checkedHourMinuteSecondReturnFormatTimePickerArray: [false],
+    checkedCustomHourMinuteSecondReturnFormatTimePickerArray: [false],
+    conditionalLogicTimePickerArray: [0],
+    wrapperAttributesTimePickerArray: [""],
+
+    defaultValueColorPickerArray: [""],
+    conditionalLogicColorPickerArray: [0],
+    wrapperAttributesColorPickerArray: [""],
+
     locationRuleArray: [],
 
     activeField: 0,
@@ -919,6 +934,7 @@ export default class AppProviderFields extends Component {
       this.setState({wrapperAttributesUserArray: wrapperAttributesUser});
     },
 
+
     setLatitudeGoogleMapArray:(latitudeGoogleMap) => {
       this.setState({latitudeGoogleMapArray: latitudeGoogleMap});
     },
@@ -940,6 +956,7 @@ export default class AppProviderFields extends Component {
     setWrapperAttributesGoogleMapArray: (wrapperAttributesGoogleMap) => {
       this.setState({wrapperAttributesGoogleMapArray: wrapperAttributesGoogleMap});
     },
+
 
     setDateMonthYearDisplayFormatDatePickerArray: (dateMonthYearDisplayFormatDatePicker) => {
       this.setState({dateMonthYearDisplayFormatDatePickerArray: dateMonthYearDisplayFormatDatePicker});
@@ -983,6 +1000,7 @@ export default class AppProviderFields extends Component {
     setWrapperAttributesDatePickerArray: (wrapperAttributesDatePicker) => {
       this.setState({wrapperAttributesDatePickerArray: wrapperAttributesDatePicker});
     },
+
 
     setDateMonthYearDisplayFormatDateTimePickerArray: (dateMonthYearDisplayFormatDateTimePicker) => {
       this.setState({dateMonthYearDisplayFormatDateTimePickerArray: dateMonthYearDisplayFormatDateTimePicker});
@@ -1030,6 +1048,50 @@ export default class AppProviderFields extends Component {
       this.setState({wrapperAttributesDateTimePickerArray: wrapperAttributesDateTimePicker});
     },
 
+
+    setHourMinuteSecondDisplayFormatTimePickerArray: (hourMinuteSecondDisplayFormatTimePicker) => {
+      this.setState({hourMinuteSecondDisplayFormatTimePickerArray: hourMinuteSecondDisplayFormatTimePicker});
+    },
+    setCheckedHourMinuteMeridiemDisplayFormatTimePickerArray: (checkedHourMinuteMeridiemDisplayFormatTimePicker) => {
+      this.setState({checkedHourMinuteMeridiemDisplayFormatTimePickerArray: checkedHourMinuteMeridiemDisplayFormatTimePicker});
+    },
+    setCheckedHourMinuteSecondDisplayFormatTimePickerArray: (checkedHourMinuteSecondDisplayFormatTimePicker) => {
+      this.setState({checkedHourMinuteSecondDisplayFormatTimePickerArray: checkedHourMinuteSecondDisplayFormatTimePicker});
+    },
+    setCheckedCustomHourMinuteSecondDisplayFormatTimePickerArray: (checkedCustomHourMinuteSecondDisplayFormatTimePicker) => {
+      this.setState({checkedCustomHourMinuteSecondDisplayFormatTimePickerArray: checkedCustomHourMinuteSecondDisplayFormatTimePicker});
+    },
+    setHourMinuteSecondReturnFormatTimePickerArray: (hourMinuteSecondReturnFormatTimePicker) => {
+      this.setState({hourMinuteSecondReturnFormatTimePickerArray: hourMinuteSecondReturnFormatTimePicker});
+    },
+    setCheckedHourMinuteMeridiemReturnFormatTimePickerArray: (checkedHourMinuteMeridiemReturnFormatTimePicker) => {
+      this.setState({checkedHourMinuteMeridiemReturnFormatTimePickerArray: checkedHourMinuteMeridiemReturnFormatTimePicker});
+    },
+    setCheckedHourMinuteSecondReturnFormatTimePickerArray: (checkedHourMinuteSecondReturnFormatTimePicker) => {
+      this.setState({checkedHourMinuteSecondReturnFormatTimePickerArray: checkedHourMinuteSecondReturnFormatTimePicker});
+    },
+    setCheckedCustomHourMinuteSecondReturnFormatTimePickerArray: (checkedCustomHourMinuteSecondReturnFormatTimePicker) => {
+      this.setState({checkedCustomHourMinuteSecondReturnFormatTimePickerArray: checkedCustomHourMinuteSecondReturnFormatTimePicker});
+    },
+    setConditionalLogicTimePickerArray: (conditionalLogicTimePicker) => {
+      this.setState({conditionalLogicTimePickerArray: conditionalLogicTimePicker});
+    },
+    setWrapperAttributesTimePickerArray: (wrapperAttributesTimePicker) => {
+      this.setState({wrapperAttributesTimePickerArray: wrapperAttributesTimePicker});
+    },
+
+
+    setDefaultValueColorPickerArray: (defaultValueColorPicker) => {
+      this.setState({defaultValueColorPickerArray: defaultValueColorPicker});
+    },
+    setConditionalLogicColorPickerArray: (conditionalLogicColorPicker) => {
+      this.setState({conditionalLogicColorPickerArray: conditionalLogicColorPicker});
+    },
+    setWrapperAttributesColorPickerArray:(wrapperAttributesColorPicker) => {
+      this.setState({wrapperAttributesColorPickerArray: wrapperAttributesColorPicker});
+    },
+
+    
     setLocationRuleArray: (locationArray) => {
       this.setState({locationRuleArray: locationArray});
     },    
