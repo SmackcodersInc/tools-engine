@@ -1354,6 +1354,26 @@ export default class AddFieldComponent extends Component {
             this.context.addedFieldsComponentArray.push(index+1); 
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);  
         }
+        if(this.context.fieldTypeArray[index].label === "Tab") {
+            this.context.fieldLabelArray[index+1] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index+1] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index+1]= {label: "Tab", value: "Tab"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index+1] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index+1] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.placementTabArray[index+1] = { label: "Top aligned", value: "Top aligned" };
+            this.context.setPlacementTabArray(this.context.placementTabArray);
+            this.context.endPointTabArray[index+1] = 0;
+            this.context.setEndPointTabArray(this.context.endPointTabArray);
+            this.context.conditionalLogicTabArray[index+1] = 0;
+            this.context.setConditionalLogicTabArray(this.context.conditionalLogicTabArray);
+            this.context.addedFieldsComponentArray.push(index+1); 
+            this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray); 
+        }
     }
 
     updateFieldComponentFieldTypeChange(index) {
@@ -2192,6 +2212,24 @@ export default class AddFieldComponent extends Component {
             this.context.setEndPointAccordionArray(this.context.endPointAccordionArray);
             this.context.conditionalLogicAccordionArray[index] = 0;
             this.context.setConditionalLogicAccordionArray(this.context.conditionalLogicAccordionArray);
+        }
+        if(this.context.fieldTypeArray[index].label === "Tab") {
+            this.context.fieldLabelArray[index] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index]= {label: "Tab", value: "Tab"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.placementTabArray[index] = { label: "Top aligned", value: "Top aligned" };
+            this.context.setPlacementTabArray(this.context.placementTabArray);
+            this.context.endPointTabArray[index] = 0;
+            this.context.setEndPointTabArray(this.context.endPointTabArray);
+            this.context.conditionalLogicTabArray[index] = 0;
+            this.context.setConditionalLogicTabArray(this.context.conditionalLogicTabArray);
         }
     }
 
@@ -4549,14 +4587,14 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Placement</b></label></td>
                                 <td className="border" colspan="9">
-                                    <Select value={this.state.selectedPlacement} options={this.optionsPlacement} onChange={value => this.setState({selectedPlacement: value})}></Select>
+                                    <Select value={this.context.placementTabArray[index]} options={this.optionsPlacement} onChange={ (value) => { this.context.placementTabArray[index] = value; this.context.setPlacementTabArray(this.context.placementTabArray); }}></Select>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Endpoint</b></label><p><i>Define an endpoint for the previous accordion to stop. This accordion will not be visible.</i></p></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({endPointTab: "yes"})} else {this.setState({endPointTab: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({endPointTab: "yes"}); this.context.endPointTabArray[index] = 1; this.context.setEndPointTabArray(this.context.endPointTabArray); } else {this.setState({endPointTab: "no"}); this.context.endPointTabArray[index] = 0; this.context.setEndPointTabArray(this.context.endPointTabArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.endPointTab == "yes") ? "left" : "right"}}>{this.state.endPointTab}</span>
                                     </label>
                                 </td>
@@ -4565,7 +4603,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicTabArray[index] = 1; this.context.setConditionalLogicTabArray(this.context.conditionalLogicTabArray); } else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicTabArray[index] = 0; this.context.setConditionalLogicTabArray(this.context.conditionalLogicTabArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         
                                     </label>
@@ -4574,12 +4612,12 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
                                 <td className="border" colspan="9">
-                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{ this.setState({showFieldDetails: true}); this.state.closedFieldComponents.push(index); this.setState({closedFieldComponents: this.state.closedFieldComponents}); }}>Close Field</button>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr>
                                                                

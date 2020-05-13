@@ -288,6 +288,10 @@ export default class AppProviderFields extends Component {
     endPointAccordionArray: [0],
     conditionalLogicAccordionArray: [0],
 
+    placementTabArray: [{ label: "Top aligned", value: "Top aligned"},],
+    endPointTabArray: [0],
+    conditionalLogicTabArray: [0],
+
     locationRuleArray: [],
 
     activeField: 0,
@@ -1130,6 +1134,16 @@ export default class AppProviderFields extends Component {
     },
     setConditionalLogicAccordionArray: (conditionalLogicAccordion) => {
       this.setState({conditionalLogicAccordionArray: conditionalLogicAccordion});
+    },
+
+    setPlacementTabArray: (placementTab) => {
+      this.setState({placementTabArray: placementTab});
+    },
+    setEndPointTabArray: (endPointTab) => {
+      this.setState({endPointTabArray: endPointTab});
+    },
+    setConditionalLogicTabArray: (conditionalLogicTab) => {
+      this.setState({conditionalLogicTabArray: conditionalLogicTab});
     },
     
     setLocationRuleArray: (locationArray) => {
