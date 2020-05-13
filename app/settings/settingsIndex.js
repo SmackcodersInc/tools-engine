@@ -84,7 +84,10 @@ export default class SettingsIndex extends Component {
                 data: formData,
                 config: { headers: { 'Content-Type': 'multipart/form-data' } }
             });
-        }
+            if(response.status === 200) {
+                console.log("Ajax Response for Field Id and GroupID", response.data);
+            }
+        }        
         catch (e) {
             console.log(e)
         } 
