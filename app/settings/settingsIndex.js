@@ -72,6 +72,24 @@ export default class SettingsIndex extends Component {
         this.state.firstData = this.context.addedFieldsComponentArray;
     }
 
+    async sendFieldGroupIds(fieldId, groupId) {
+        var formData = new FormData();       
+        formData.set('action', 'saveFieldGroupIds');
+        formData.set('field_id', fieldId);
+        formData.set('group_id', groupId);
+        try {
+            const response = await axios({
+                method: 'post',
+                url: ajaxurl,
+                data: formData,
+                config: { headers: { 'Content-Type': 'multipart/form-data' } }
+            });
+        }
+        catch (e) {
+            console.log(e)
+        } 
+    }
+
     makeid(length) {
         var result           = '';
         var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -705,6 +723,9 @@ export default class SettingsIndex extends Component {
                 console.log("Ajax Response", response.data);
                 this.context.setFieldGroupNameStatus(response.data.success);
                 this.context.setEditFieldGroupName(response.data.field_group_name);
+                if(response.data.success) {
+                    this.sendFieldGroupIds(response.data.fields.ID, response.data.fields.parent);
+                }
             }
         }
         catch (e) {
