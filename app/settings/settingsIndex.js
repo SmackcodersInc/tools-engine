@@ -682,7 +682,24 @@ export default class SettingsIndex extends Component {
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;
             }
-
+            if(this.context.fieldTypeArray[i].label === "Message") {
+                var val = [
+                    {"label": this.context.fieldLabelArray[i]},
+                    {"name": this.context.fieldNameArray[i]},
+                    {"type": this.context.fieldTypeArray[i].value},
+                    {"instructions": this.context.instructionsArray[i]},
+                    {"required": this.context.requiredArray[i]},
+                    {"message": this.context.messageMessageArray[i]},
+                    {"new_lines": this.context.newLinesMessageArray[i]},
+                    {"escape_html": this.context.escapeHtmlMessageArray[i]},
+                    {"conditional_logic": this.context.conditionalLogicMessageArray[i]},
+                    {"wrapper_attributes": this.context.wrapperAttributesMessageArray[i]},             
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+            }
         }
         
        // console.log("Field Label", this.context.fieldLabelArray);

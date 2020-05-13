@@ -277,6 +277,12 @@ export default class AppProviderFields extends Component {
     conditionalLogicColorPickerArray: [0],
     wrapperAttributesColorPickerArray: [""],
 
+    messageMessageArray: [""],
+    newLinesMessageArray: [{ label: "Automatically add paragraphs", value: "Automatically add paragraphs" }],
+    escapeHtmlMessageArray: [0],
+    conditionalLogicMessageArray: [0],
+    wrapperAttributesMessageArray: [""],
+
     locationRuleArray: [],
 
     activeField: 0,
@@ -1089,8 +1095,24 @@ export default class AppProviderFields extends Component {
     },
     setWrapperAttributesColorPickerArray:(wrapperAttributesColorPicker) => {
       this.setState({wrapperAttributesColorPickerArray: wrapperAttributesColorPicker});
-    },
+    },    
 
+
+    setMessageMessageArray: (messageMessage) => {
+      this.setState({messageMessageArray: messageMessage});
+    },
+    setNewLinesMessageArray: (newLinesMessage) => {
+      this.setState({newLinesMessageArray: newLinesMessage});
+    },
+    setEscapeHtmlMessageArray: (escapeHtmlMessage) => {
+      this.setState({escapeHtmlMessageArray: escapeHtmlMessage});
+    },
+    setConditionalLogicMessageArray: (conditionalLogicMessage) => {
+      this.setState({conditionalLogicMessageArray: conditionalLogicMessage});
+    },
+    setWrapperAttributesMessageArray: (wrapperAttributesMessage) => {
+      this.setState({wrapperAttributesMessageArray: wrapperAttributesMessage});
+    },
     
     setLocationRuleArray: (locationArray) => {
       this.setState({locationRuleArray: locationArray});

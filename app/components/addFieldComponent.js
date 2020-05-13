@@ -1308,6 +1308,30 @@ export default class AddFieldComponent extends Component {
             this.context.addedFieldsComponentArray.push(index+1); 
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
         }
+        if(this.context.fieldTypeArray[index].label === "Message") {
+            this.context.fieldLabelArray[index+1] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index+1] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index+1]= {label: "Message", value: "Message"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index+1] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index+1] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.messageMessageArray[index+1] = "";
+            this.context.setMessageMessageArray(this.context.messageMessageArray);
+            this.context.newLinesMessageArray[index+1] = { label: "Automatically add paragraphs", value: "Automatically add paragraphs" };
+            this.context.setNewLinesMessageArray(this.context.newLinesMessageArray);
+            this.context.escapeHtmlMessageArray[index+1] = 0;
+            this.context.setEscapeHtmlMessageArray(this.context.escapeHtmlMessageArray);
+            this.context.conditionalLogicMessageArray[index+1] = 0;
+            this.context.setConditionalLogicMessageArray(this.context.conditionalLogicMessageArray);
+            this.context.wrapperAttributesMessageArray[index+1] = "";
+            this.context.setWrapperAttributesMessageArray(this.context.wrapperAttributesMessageArray);
+            this.context.addedFieldsComponentArray.push(index+1); 
+            this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);       
+        }
     }
 
     updateFieldComponentFieldTypeChange(index) {
@@ -2104,6 +2128,28 @@ export default class AddFieldComponent extends Component {
             this.context.setConditionalLogicColorPickerArray(this.context.conditionalLogicColorPickerArray);
             this.context.wrapperAttributesColorPickerArray[index] = "";
             this.context.setWrapperAttributesColorPickerArray(this.context.wrapperAttributesColorPickerArray);
+        }
+        if(this.context.fieldTypeArray[index].label === "Message") {
+            this.context.fieldLabelArray[index] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index]= {label: "Message", value: "Message"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.messageMessageArray[index] = "";
+            this.context.setMessageMessageArray(this.context.messageMessageArray);
+            this.context.newLinesMessageArray[index] = { label: "Automatically add paragraphs", value: "Automatically add paragraphs" };
+            this.context.setNewLinesMessageArray(this.context.newLinesMessageArray);
+            this.context.escapeHtmlMessageArray[index] = 0;
+            this.context.setEscapeHtmlMessageArray(this.context.escapeHtmlMessageArray);
+            this.context.conditionalLogicMessageArray[index] = 0;
+            this.context.setConditionalLogicMessageArray(this.context.conditionalLogicMessageArray);
+            this.context.wrapperAttributesMessageArray[index] = "";
+            this.context.setWrapperAttributesMessageArray(this.context.wrapperAttributesMessageArray);       
         }
     }
 
@@ -4350,20 +4396,20 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Message</b></label></td>
                                 <td className="border" colspan="9">
-                                    <input className="form-control" type="textarea" id="textareadefaultvalue"></input>
+                                    <textarea className="form-control rounded-0" id="textareamessage" rows="3" value={this.context.messageMessageArray[index]} onChange={(event) => { this.context.messageMessageArray[index] = event.target.value; this.context.setMessageMessageArray(this.context.messageMessageArray); }}></textarea>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}><label><b>New Lines</b></label><p><i>Controls how new lines are rendered</i></p></td>
                                 <td className="border" colspan="9">
-                                    <Select value={this.state.selectedLayoutNewLine} options={this.optionsNewLine} onChange={value => this.setState({selectedLayoutNewLine: value})}></Select>   
+                                    <Select value={this.context.newLinesMessageArray[index]} options={this.optionsNewLine} onChange={(value) => { this.context.newLinesMessageArray[index] = value; this.context.setNewLinesMessageArray(this.context.newLinesMessageArray); }}></Select>   
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Escape HTML</b></label><p><i>Allow HTML markup to display as visible text instead of rendering</i></p></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({escapeHtml: "yes"})} else {this.setState({escapeHtml: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({escapeHtml: "yes"}); this.context.escapeHtmlMessageArray[index] = 1; this.context.setEscapeHtmlMessageArray(this.context.escapeHtmlMessageArray); } else {this.setState({escapeHtml: "no"}); this.context.escapeHtmlMessageArray[index] = 0; this.context.setEscapeHtmlMessageArray(this.context.escapeHtmlMessageArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.escapeHtml == "yes") ? "left" : "right"}}>{this.state.escapeHtml}</span>
                                         
                                     </label>
@@ -4373,7 +4419,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){ this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicMessageArray[index] = 1; this.context.setConditionalLogicMessageArray(this.context.conditionalLogicMessageArray); } else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicMessageArray[index] = 0; this.context.setConditionalLogicMessageArray(this.context.conditionalLogicMessageArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         
                                     </label>
@@ -4383,27 +4429,27 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Wrapper Attributes</b></label></td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">width</label>
-                                    <input className="form-control" type="number"></input>
+                                    <input className="form-control" type="number" onBlur={(event)=>{ if(this.context.wrapperAttributesMessageArray[index] == "") { console.log("width"); this.context.wrapperAttributesMessageArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var width = {"width" : event.target.value}; this.context.wrapperAttributesMessageArray[index][0] = width; this.context.setWrapperAttributesMessageArray(this.context.wrapperAttributesMessageArray); }}></input>
                                     <label className="border mb-0">%</label>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">class</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesMessageArray[index] == "") { console.log("class"); this.context.wrapperAttributesMessageArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var classWrapper = {"class" : event.target.value}; this.context.wrapperAttributesMessageArray[index][1] = classWrapper; this.context.setWrapperAttributesMessageArray(this.context.wrapperAttributesMessageArray); }}></input>
                                 </td>
                                 <td className="border" colspan="3">
                                     <label className="border mb-0">id</label>
-                                    <input className="form-control" type="text"></input>
+                                    <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.wrapperAttributesMessageArray[index] == "") { console.log("id"); this.context.wrapperAttributesMessageArray[index] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var id = {"id" : event.target.value}; this.context.wrapperAttributesMessageArray[index][2] = id; this.context.setWrapperAttributesMessageArray(this.context.wrapperAttributesMessageArray); }}></input>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
                                 <td className="border" colspan="9">
-                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{ this.setState({showFieldDetails: true}); this.state.closedFieldComponents.push(index); this.setState({closedFieldComponents: this.state.closedFieldComponents}); }}>Close Field</button>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr>                                 
                         </> : (this.context.fieldTypeArray[index].label === "Accordion") ?
