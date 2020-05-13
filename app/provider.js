@@ -283,6 +283,11 @@ export default class AppProviderFields extends Component {
     conditionalLogicMessageArray: [0],
     wrapperAttributesMessageArray: [""],
 
+    openAccordionArray: [0],
+    multiExpandAccordionArray: [0],
+    endPointAccordionArray: [0],
+    conditionalLogicAccordionArray: [0],
+
     locationRuleArray: [],
 
     activeField: 0,
@@ -1112,6 +1117,19 @@ export default class AppProviderFields extends Component {
     },
     setWrapperAttributesMessageArray: (wrapperAttributesMessage) => {
       this.setState({wrapperAttributesMessageArray: wrapperAttributesMessage});
+    },
+
+    setOpenAccordionArray: (openAccordion) => {
+      this.setState({openAccordionArray: openAccordion});
+    },
+    setMultiExpandAccordionArray: (multiExpandAccordion) => {
+      this.setState({multiExpandAccordionArray: multiExpandAccordion});
+    },
+    setEndPointAccordionArray: (endPointAccordion) => {
+      this.setState({endPointAccordionArray: endPointAccordion});
+    },
+    setConditionalLogicAccordionArray: (conditionalLogicAccordion) => {
+      this.setState({conditionalLogicAccordionArray: conditionalLogicAccordion});
     },
     
     setLocationRuleArray: (locationArray) => {

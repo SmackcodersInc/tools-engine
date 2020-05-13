@@ -1332,6 +1332,28 @@ export default class AddFieldComponent extends Component {
             this.context.addedFieldsComponentArray.push(index+1); 
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);       
         }
+        if(this.context.fieldTypeArray[index].label === "Accordion") {
+            this.context.fieldLabelArray[index+1] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index+1] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index+1]= {label: "Accordion", value: "Accordion"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index+1] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index+1] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.openAccordionArray[index+1] = 0;
+            this.context.setOpenAccordionArray(this.context.openAccordionArray);
+            this.context.multiExpandAccordionArray[index+1] = 0;
+            this.context.setMultiExpandAccordionArray(this.context.multiExpandAccordionArray);
+            this.context.endPointAccordionArray[index+1] = 0;
+            this.context.setEndPointAccordionArray(this.context.endPointAccordionArray);
+            this.context.conditionalLogicAccordionArray[index+1] = 0;
+            this.context.setConditionalLogicAccordionArray(this.context.conditionalLogicAccordionArray);
+            this.context.addedFieldsComponentArray.push(index+1); 
+            this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);  
+        }
     }
 
     updateFieldComponentFieldTypeChange(index) {
@@ -2150,6 +2172,26 @@ export default class AddFieldComponent extends Component {
             this.context.setConditionalLogicMessageArray(this.context.conditionalLogicMessageArray);
             this.context.wrapperAttributesMessageArray[index] = "";
             this.context.setWrapperAttributesMessageArray(this.context.wrapperAttributesMessageArray);       
+        }
+        if(this.context.fieldTypeArray[index].label === "Accordion") {
+            this.context.fieldLabelArray[index] = "";
+            this.context.setFieldLabelArray(this.context.fieldLabelArray);
+            this.context.fieldNameArray[index] = "";
+            this.context.setFieldNameArray(this.context.fieldNameArray);
+            this.context.fieldTypeArray[index]= {label: "Accordion", value: "Accordion"}; 
+            this.context.setFieldTypeArray(this.context.fieldTypeArray);
+            this.context.instructionsArray[index] = "";
+            this.context.setInstructionsArray(this.context.instructionsArray);
+            this.context.requiredArray[index] = 0;
+            this.context.setRequiredArray(this.context.requiredArray);
+            this.context.openAccordionArray[index] = 0;
+            this.context.setOpenAccordionArray(this.context.openAccordionArray);
+            this.context.multiExpandAccordionArray[index] = 0;
+            this.context.setMultiExpandAccordionArray(this.context.multiExpandAccordionArray);
+            this.context.endPointAccordionArray[index] = 0;
+            this.context.setEndPointAccordionArray(this.context.endPointAccordionArray);
+            this.context.conditionalLogicAccordionArray[index] = 0;
+            this.context.setConditionalLogicAccordionArray(this.context.conditionalLogicAccordionArray);
         }
     }
 
@@ -4458,7 +4500,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Open</b></label><p><i>Display this accordion as open on page load.</i></p></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({openAccordion: "yes"})} else {this.setState({openAccordion: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({openAccordion: "yes"}); this.context.openAccordionArray[index] = 1; this.context.setOpenAccordionArray(this.context.openAccordionArray);} else {this.setState({openAccordion: "no"}); this.context.openAccordionArray[index] = 0; this.context.setOpenAccordionArray(this.context.openAccordionArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.openAccordion == "yes") ? "left" : "right"}}>{this.state.openAccordion}</span>
                                     </label>
                                 </td>
@@ -4467,7 +4509,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Multi-expand</b></label><p><i>Allow this accordion to open without closing others.</i></p></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({multiExpandAccordion: "yes"})} else {this.setState({multiExpandAccordion: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({multiExpandAccordion: "yes"}); this.context.multiExpandAccordionArray[index] = 1; this.context.setMultiExpandAccordionArray(this.context.multiExpandAccordionArray);} else { this.setState({multiExpandAccordion: "no"}); this.context.multiExpandAccordionArray[index] = 0; this.context.setMultiExpandAccordionArray(this.context.multiExpandAccordionArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.multiExpandAccordion == "yes") ? "left" : "right"}}>{this.state.multiExpandAccordion}</span>
                                     </label>
                                 </td>
@@ -4476,7 +4518,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Endpoint</b></label><p><i>Define an endpoint for the previous accordion to stop. This accordion will not be visible.</i></p></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({endPointAccordion: "yes"})} else {this.setState({endPointAccordion: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({endPointAccordion: "yes"}); this.context.endPointAccordionArray[index] = 1; this.context.setEndPointAccordionArray(this.context.endPointAccordionArray); } else {this.setState({endPointAccordion: "no"}); this.context.endPointAccordionArray[index] = 0; this.context.setEndPointAccordionArray(this.context.endPointAccordionArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.endPointAccordion == "yes") ? "left" : "right"}}>{this.state.endPointAccordion}</span>
                                     </label>
                                 </td>
@@ -4485,7 +4527,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"})} else {this.setState({conditionalLogic: "no"})}}}/>
+                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicAccordionArray[index] = 1; this.context.setConditionalLogicAccordionArray(this.context.conditionalLogicAccordionArray); } else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicAccordionArray[index] = 0; this.context.setConditionalLogicAccordionArray(this.context.conditionalLogicAccordionArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         
                                     </label>
@@ -4494,12 +4536,12 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b></b></label></td>
                                 <td className="border" colspan="9">
-                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{this.setState({showFieldDetails: true})}}>Close Field</button>
+                                    <button type="button" className="btn btn-light btn-sm border float-left" onClick={(event)=>{ this.setState({showFieldDetails: true}); this.state.closedFieldComponents.push(index); this.setState({closedFieldComponents: this.state.closedFieldComponents}); }}>Close Field</button>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.context.setAddedFieldsComponentArray(1)}}>Add Field</button>
+                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr> 
                         </> : (this.context.fieldTypeArray[index].label === "Tab") ?
