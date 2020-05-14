@@ -1311,14 +1311,8 @@ export default class AddFieldComponent extends Component {
         if(this.context.fieldTypeArray[index].label === "Message") {
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
-            this.context.fieldNameArray[index+1] = "";
-            this.context.setFieldNameArray(this.context.fieldNameArray);
             this.context.fieldTypeArray[index+1]= {label: "Message", value: "Message"}; 
             this.context.setFieldTypeArray(this.context.fieldTypeArray);
-            this.context.instructionsArray[index+1] = "";
-            this.context.setInstructionsArray(this.context.instructionsArray);
-            this.context.requiredArray[index+1] = 0;
-            this.context.setRequiredArray(this.context.requiredArray);
             this.context.messageMessageArray[index+1] = "";
             this.context.setMessageMessageArray(this.context.messageMessageArray);
             this.context.newLinesMessageArray[index+1] = { label: "Automatically add paragraphs", value: "Automatically add paragraphs" };
@@ -1335,14 +1329,10 @@ export default class AddFieldComponent extends Component {
         if(this.context.fieldTypeArray[index].label === "Accordion") {
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
-            this.context.fieldNameArray[index+1] = "";
-            this.context.setFieldNameArray(this.context.fieldNameArray);
             this.context.fieldTypeArray[index+1]= {label: "Accordion", value: "Accordion"}; 
             this.context.setFieldTypeArray(this.context.fieldTypeArray);
             this.context.instructionsArray[index+1] = "";
             this.context.setInstructionsArray(this.context.instructionsArray);
-            this.context.requiredArray[index+1] = 0;
-            this.context.setRequiredArray(this.context.requiredArray);
             this.context.openAccordionArray[index+1] = 0;
             this.context.setOpenAccordionArray(this.context.openAccordionArray);
             this.context.multiExpandAccordionArray[index+1] = 0;
@@ -1357,14 +1347,8 @@ export default class AddFieldComponent extends Component {
         if(this.context.fieldTypeArray[index].label === "Tab") {
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
-            this.context.fieldNameArray[index+1] = "";
-            this.context.setFieldNameArray(this.context.fieldNameArray);
             this.context.fieldTypeArray[index+1]= {label: "Tab", value: "Tab"}; 
             this.context.setFieldTypeArray(this.context.fieldTypeArray);
-            this.context.instructionsArray[index+1] = "";
-            this.context.setInstructionsArray(this.context.instructionsArray);
-            this.context.requiredArray[index+1] = 0;
-            this.context.setRequiredArray(this.context.requiredArray);
             this.context.placementTabArray[index+1] = { label: "Top aligned", value: "Top aligned" };
             this.context.setPlacementTabArray(this.context.placementTabArray);
             this.context.endPointTabArray[index+1] = 0;
@@ -2174,14 +2158,8 @@ export default class AddFieldComponent extends Component {
         if(this.context.fieldTypeArray[index].label === "Message") {
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
-            this.context.fieldNameArray[index] = "";
-            this.context.setFieldNameArray(this.context.fieldNameArray);
             this.context.fieldTypeArray[index]= {label: "Message", value: "Message"}; 
             this.context.setFieldTypeArray(this.context.fieldTypeArray);
-            this.context.instructionsArray[index] = "";
-            this.context.setInstructionsArray(this.context.instructionsArray);
-            this.context.requiredArray[index] = 0;
-            this.context.setRequiredArray(this.context.requiredArray);
             this.context.messageMessageArray[index] = "";
             this.context.setMessageMessageArray(this.context.messageMessageArray);
             this.context.newLinesMessageArray[index] = { label: "Automatically add paragraphs", value: "Automatically add paragraphs" };
@@ -2196,14 +2174,10 @@ export default class AddFieldComponent extends Component {
         if(this.context.fieldTypeArray[index].label === "Accordion") {
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
-            this.context.fieldNameArray[index] = "";
-            this.context.setFieldNameArray(this.context.fieldNameArray);
             this.context.fieldTypeArray[index]= {label: "Accordion", value: "Accordion"}; 
             this.context.setFieldTypeArray(this.context.fieldTypeArray);
             this.context.instructionsArray[index] = "";
             this.context.setInstructionsArray(this.context.instructionsArray);
-            this.context.requiredArray[index] = 0;
-            this.context.setRequiredArray(this.context.requiredArray);
             this.context.openAccordionArray[index] = 0;
             this.context.setOpenAccordionArray(this.context.openAccordionArray);
             this.context.multiExpandAccordionArray[index] = 0;
@@ -2216,14 +2190,8 @@ export default class AddFieldComponent extends Component {
         if(this.context.fieldTypeArray[index].label === "Tab") {
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
-            this.context.fieldNameArray[index] = "";
-            this.context.setFieldNameArray(this.context.fieldNameArray);
             this.context.fieldTypeArray[index]= {label: "Tab", value: "Tab"}; 
             this.context.setFieldTypeArray(this.context.fieldTypeArray);
-            this.context.instructionsArray[index] = "";
-            this.context.setInstructionsArray(this.context.instructionsArray);
-            this.context.requiredArray[index] = 0;
-            this.context.setRequiredArray(this.context.requiredArray);
             this.context.placementTabArray[index] = { label: "Top aligned", value: "Top aligned" };
             this.context.setPlacementTabArray(this.context.placementTabArray);
             this.context.endPointTabArray[index] = 0;
@@ -2263,23 +2231,27 @@ export default class AddFieldComponent extends Component {
                             </td>
                         <td className="border" colspan="9"><input className="form-control" type="text" id="fieldlabel" onChange={(event)=>{ this.context.fieldLabelArray[index] = event.target.value; this.context.setFieldLabelArray(this.context.fieldLabelArray); }}></input></td>
                     </tr>
+                    { !((this.context.fieldTypeArray[index].label === "Message") || (this.context.fieldTypeArray[index].label === "Accordion") || (this.context.fieldTypeArray[index].label === "Tab")) ? 
                     <tr className="border col-md-12">
                         <td  className="border" style={{width: "5%"}}> <label><b>Field Name</b></label><p><i>Single word, no spaces. Underscores and dashes allowed</i></p></td>
                         <td className="border" colspan="9"><input className="form-control" type="text" id="fieldname" onChange={(event)=>{ this.context.fieldNameArray[index] = event.target.value; this.context.setFieldNameArray(this.context.fieldNameArray); }}></input></td>
                     </tr>
+                    : "" }
                     <tr className="border col-md-12">
                         <td className="border" style={{width: "5%"}}> <label><b>Field Type</b></label></td>
                         <td className="border" colspan="9">
                             <Select value={this.context.fieldTypeArray[index]} options={this.optionsFieldType} onChange={(value) => {this.context.fieldTypeArray[index] = value; this.context.setFieldTypeArray(this.context.fieldTypeArray); this.updateFieldComponentFieldTypeChange(index);}}></Select>
                         </td>
                     </tr>
+                    { !((this.context.fieldTypeArray[index].label === "Message") || (this.context.fieldTypeArray[index].label === "Tab")) ? 
                     <tr className="border col-md-12">
                         <td className="border" style={{width: "5%"}}> <label><b>Instructions</b></label><p><i>Instructions for authors. Shown when submitting data</i></p> </td>
                         <td className="border" colspan="9">
                             <textarea class="form-control rounded-0" id="exampleFormControlTextarea2" rows="3" onChange={(event)=>{this.context.instructionsArray[index] = event.target.value; this.context.setInstructionsArray(this.context.instructionsArray); }}></textarea>
                         </td>
                     </tr>
-                    {(this.state.value.label !== "Accordion") ? 
+                    : "" }
+                    {!((this.context.fieldTypeArray[index].label === "Message") || (this.context.fieldTypeArray[index].label === "Accordion") || (this.context.fieldTypeArray[index].label === "Tab")) ? 
                     <tr className="border col-md-12">
                         <td className="border" style={{width: "5%"}}> <label><b>Required?</b></label></td>
                         <td className="border" colspan="9">
