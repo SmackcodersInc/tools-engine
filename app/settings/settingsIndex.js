@@ -686,10 +686,7 @@ export default class SettingsIndex extends Component {
             if(this.context.fieldTypeArray[i].label === "Message") {
                 var val = [
                     {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
                     {"message": this.context.messageMessageArray[i]},
                     {"new_lines": this.context.newLinesMessageArray[i]},
                     {"escape_html": this.context.escapeHtmlMessageArray[i]},
@@ -704,10 +701,8 @@ export default class SettingsIndex extends Component {
             if(this.context.fieldTypeArray[i].label === "Accordion") {
                 var val = [
                     {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
                     {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
                     {"open": this.context.openAccordionArray[i]},
                     {"multi_expand": this.context.multiExpandAccordionArray[i]},
                     {"endpoint": this.context.endPointAccordionArray[i]},
@@ -721,10 +716,7 @@ export default class SettingsIndex extends Component {
             if(this.context.fieldTypeArray[i].label === "Tab") {
                 var val = [
                     {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
                     {"placement": this.context.placementTabArray[i]},
                     {"endpoint": this.context.endPointTabArray[i]},
                     {"conditional_logic": this.context.conditionalLogicTabArray[i]},
