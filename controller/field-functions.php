@@ -79,10 +79,8 @@ class UltimateFields
 		}
 		
 		//remove_filter( 'content_save_pre', 'wp_targeted_link_rel' );
-
 		$save = wp_slash( $save );
-        
-		if( $field['ID'] ) {
+		if( $field['ID']!=0 ) {
 			wp_update_post( $save );
 		} else	{
 			$field['ID'] = wp_insert_post( $save );

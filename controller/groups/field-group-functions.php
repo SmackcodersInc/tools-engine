@@ -40,7 +40,7 @@ class FieldGroup
 	public static function doHooks(){
 		add_action('save_post', array(self::$instance, 'save_post'), 10, 2);
 		add_action('wp_ajax_saveFields',array(self::$instance, 'postSave'), 10, 2);
-	
+	    add_action('wp_ajax_saveFieldGroupIds',array(self::$instance,'postSave'),10,2);
 	}
 
 	public static function save_post($post_id,$post){
@@ -133,7 +133,7 @@ class FieldGroup
 		global $wpdb;
 		
 			$fieldGroup=array(
-				'ID'                    =>$post_id,
+				'ID'                    =>$_POST['group_id'],
 				'key'                   =>$_POST['key'],
 				'title'                 =>$_POST['field_group_name'],
 				'location'				=> $locations,
@@ -182,7 +182,9 @@ class FieldGroup
 							'post_parent',
 						);
 					}
-	
+	                if(!$newArray['ID']){
+						$newArray['ID']=$_POST['field_id'];
+					}
 					if( !$newArray['parent'] ) {
 						$newArray['parent'] = $Id;
 					
@@ -252,8 +254,7 @@ class FieldGroup
 		$save = wp_slash( $save );
 		
 		$check=post_exists($save['post_title']);
-	
-		if( $field_group['ID'] ) { 
+		if( $field_group['ID']!=0 ) { 
 			wp_update_post( $save );
 				
 			
@@ -261,15 +262,16 @@ class FieldGroup
 			$field_group['ID'] = wp_insert_post( $save );
 			
 		}
-
-	
-		return $field_group;
-		
-	  
+		return $field_group;	
+	}
+	public static function fieldGroupupdate(){
+		$fieldGroup['title']=$_POST['field_group_name'];
+		$fieldGroup['ID']=$_POST['group_id'];
+		self::$instance->updateFieldGroup($fieldGroup);
 		
 	}
 
-	public static function validateFieldGroup( $field_group = array() ) { //die('01');
+	public static function validateFieldGroup( $field_group = array() ) { 
 		
 		if( is_array($field_group) && !empty($field_group['_valid']) ) { 
 			return $field_group;
@@ -292,11 +294,8 @@ class FieldGroup
 		));
 
 		$field_group['ID'] = (int) $field_group['ID'];
-		//error_log(print_r(['id' => $field_group['ID']],true),3,'/var/log/err.log');
 		$field_group['menu_order'] = (int) $field_group['menu_order'];
-		//error_log(print_r(['menu' => $field_group['menu_order']],true),3,'/var/log/err.log');
 		$field_group['_valid'] = 1;
-		//error_log(print_r(['grpfield' => $field_group],true),3,'/var/log/err1.log');
 		return $field_group;
 	}
 

@@ -318,7 +318,7 @@ class SmackFieldtype{
         
     }
     public static function savePost( $post_id, $post ) {
-		
+		 
 		if( !self::$instance->allowSavePost($post) ) {
 			return $post_id;
 		}
@@ -346,20 +346,19 @@ class SmackFieldtype{
 		
 		// vars
 		$allow = true;
-		
-		// restrict post types
+    
 		$restrict = array( 'auto-draft', 'revision', 'smack-field', 'ultimate-field-group' );
 		if( in_array($post->post_type, $restrict) ) {
 			$allow = false;
 		}
-		
-		// disallow if the $_POST ID value does not match the $post->ID
+
+       
 		$form_post_id = (int) self::$instance->maybeGetPOST('post_ID');
 		if( $form_post_id && $form_post_id !== $post->ID ) {
 			$allow = false;
 		}
-		
-		// revision (preview)
+        
+       
 		if( $post->post_type == 'revision' ) {
 			
 		
@@ -489,7 +488,7 @@ class SmackFieldtype{
     }
     public static function acf_get_meta( $post_id = 0 ) {
 	
-        // Allow filter to short-circuit load_value logic.
+       
         $null = apply_filters( "acf/pre_load_meta", null, $post_id );
         if( $null !== null ) {
             return ( $null === '__return_null' ) ? null : $null;
@@ -509,7 +508,7 @@ class SmackFieldtype{
         if( $allmeta ) {
             foreach( $allmeta as $key => $value ) {
                 
-                // If a reference exists for this value, add it to the meta array.
+               
                 if( isset($allmeta["_$key"]) ) {
                     $meta[ $key ] = $allmeta[ $key ][0];
                     $meta[ "_$key" ] = $allmeta[ "_$key" ][0];
@@ -517,7 +516,6 @@ class SmackFieldtype{
             }
         }
         
-        // Unserialized results (get_metadata does not unserialize if $key is empty).
         $meta = array_map('maybe_unserialize', $meta);
     
     }
