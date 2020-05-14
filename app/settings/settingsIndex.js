@@ -65,6 +65,7 @@ export default class SettingsIndex extends Component {
         this.locationKey = "location";
         this.locationObj = {};
         this.hideOnScreen = [];
+        this.count = 0;
     }
 
     componentDidMount() {
@@ -105,7 +106,7 @@ export default class SettingsIndex extends Component {
      
      
 
-    async publish() {
+    async publish(fieldId, groupId) {
        // console.log(this.context.locationRuleArray);
         // console.log(this.context.addedFieldsComponentArray);
         
@@ -764,6 +765,8 @@ export default class SettingsIndex extends Component {
         formData.set('description', this.context.descriptionField);
         formData.set('hide_on_screen', JSON.stringify(this.hideOnScreen));
         formData.set('key', this.makeid(5));
+        formData.set('field_id', fieldId);
+        formData.set('group_id', groupId);
         try {
             const response = await axios({
                 method: 'post',
@@ -777,7 +780,10 @@ export default class SettingsIndex extends Component {
                 this.context.setFieldGroupNameStatus(response.data.success);
                 this.context.setEditFieldGroupName(response.data.field_group_name);
                 if(response.data.success) {
-                    this.sendFieldGroupIds(response.data.fields.ID, response.data.fields.parent);
+                    this.count = this.count + 1;
+                    if(this.count == 1) {
+                        this.publish(response.data.fields.ID, response.data.fields.parent);
+                    }
                 }
             }
         }
@@ -895,7 +901,7 @@ export default class SettingsIndex extends Component {
                                 </td>
                             </tr>
                         </table>
-                        <button type="button" class="btn btn-primary btn-sm float-right" onClick={(event)=>{this.publish();}}>Publish</button>
+                        <button type="button" class="btn btn-primary btn-sm float-right" onClick={(event)=>{this.publish(0, 0);}}>Publish</button>
                     </div>
                 </div>
             </>
