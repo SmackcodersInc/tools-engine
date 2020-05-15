@@ -72,7 +72,7 @@ export default class Index extends Component {
         var formData = new FormData();
         formData.set('action', 'sendIdAction');
         formData.set('post_id', post);
-        formData.set('action', action);
+        formData.set('action_type', action);
         try {
             const response = await axios({
                 method: 'post',
