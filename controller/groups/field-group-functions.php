@@ -40,7 +40,7 @@ class FieldGroup
 	public static function doHooks(){
 		add_action('save_post', array(self::$instance, 'save_post'), 10, 2);
 		add_action('wp_ajax_saveFields',array(self::$instance, 'postSave'), 10, 2);
-	    add_action('wp_ajax_saveFieldGroupIds',array(self::$instance,'postSave'),10,2);
+	    add_action('wp_ajax_sendIdAction',array(self::$instance,'editAction'),10,2);
 	}
 
 	public static function save_post($post_id,$post){
@@ -204,7 +204,9 @@ class FieldGroup
 		}
 		$field_grp_array = [];
 		$field_grp_array['title'] = $grp['title'];
+		//$fields=self::$fieldInst->getFields($grp['ID']);
 		$result['field_group_name'] = $grp['title'];
+
 		 if($grp['title']){
 			 $result['success']= true;
 		 }
@@ -268,6 +270,24 @@ class FieldGroup
 		$fieldGroup['title']=$_POST['field_group_name'];
 		$fieldGroup['ID']=$_POST['group_id'];
 		self::$instance->updateFieldGroup($fieldGroup);
+		
+	}
+
+    public static function editAction(){
+		$id=$_POST['post_id'];
+		$action=$_POST['action_type'];
+		global $wpdb;
+		if($action=='edit'){
+			$result['success']=true;
+		}
+		$fieldgrp_title=$wpdb->get_results("SELECT post_title from wp_posts where ID=$id");
+		$fieldGroup=self::$instance->getFieldGroup($id);
+		$fields=self::$fieldInst->getFields($fieldGroup);
+		$result['post_title']=$fieldgrp_title;
+		$result['location']=$fieldGroup['location'];
+		$result['fields']=$fields;
+		echo wp_json_encode($result);
+		wp_die();
 		
 	}
 
