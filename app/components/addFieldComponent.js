@@ -2213,9 +2213,9 @@ export default class AddFieldComponent extends Component {
                 <table className="border">
                     <tr style={{backgroundColor: "#007bff"}} className="border">
                         <td style={{width: "5%"}} colspan="1"> <div className="numberCircle">{index+1}</div></td>
-                        <td className="Order" style={{width: "5%"}} colspan="3">{this.state.fieldLabel} <div className="LabelHover" ><a href="#" style={{color: "white"}} onClick={(event)=>{this.showClosedFieldComponent(index);}}>Edit</a><a href="#" style={{color: "white"}}>Duplicate</a><a href="#" style={{color: "white"}}>Move</a><a href="#" style={{color: "white"}} onClick={(event)=>{this.deleteClosedFieldComponent(index);}}>Delete</a> </div></td>
-                        <td style={{width: "5%"}} colspan="3">{this.state.fieldName}</td>
-                        <td style={{width: "5%"}} colspan="3">{this.state.fieldType}</td>
+                        <td className="Order" style={{width: "5%"}} colspan="3">{this.context.fieldLabelArray[index]} <div className="LabelHover" ><a href="#" style={{color: "white"}} onClick={(event)=>{this.showClosedFieldComponent(index);}}>Edit</a><a href="#" style={{color: "white"}}>Duplicate</a><a href="#" style={{color: "white"}}>Move</a><a href="#" style={{color: "white"}} onClick={(event)=>{this.deleteClosedFieldComponent(index);}}>Delete</a> </div></td>
+                        <td style={{width: "5%"}} colspan="3">{this.context.fieldNameArray[index]}</td>
+                        <td style={{width: "5%"}} colspan="3">{this.context.fieldTypeArray[index].label}</td>
                     </tr>
                 </table>
                     

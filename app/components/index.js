@@ -31,10 +31,63 @@ export default class Index extends Component {
     }
 
     componentDidMount() {
+        var ref = window.location.href;        
+        var page = this.parseQueryString("?", ref);
+        console.log("Reference", page);
+        if((page.post !== "") && (page.action === "edit")) {
+            this.sendPostIdAction(page.post, page.action);
+        }
         // console.log('test', document.getElementById('publish'));
         // console.log("Data Sent To Bacck End", this.context.fieldLabelArray);
         // console.log("Data Sent To Back End", this.context.fieldNameArray);
         // document.getElementById('publish').onclick = this.onPublish;
+    }
+
+    parseQueryString(splitOne, query) {
+        var keys = query.split(splitOne);
+        var vars = keys[1].split("&");
+        var query_string = {};
+        for (var i = 0; i < vars.length; i++) {
+          var pair = vars[i].split("=");
+          var key = decodeURIComponent(pair[0]);
+          var value = decodeURIComponent(pair[1]);
+          // If first entry with this name
+          if (typeof query_string[key] === "undefined") {
+            query_string[key] = decodeURIComponent(value);
+            // If second entry with this name
+          } else if (typeof query_string[key] === "string") {
+            var arr = [query_string[key], decodeURIComponent(value)];
+            query_string[key] = arr;
+            // If third or later entry with this name
+          } else {
+            query_string[key].push(decodeURIComponent(value));
+          }
+        }
+        return query_string;
+    }
+
+    async sendPostIdAction(post, action) {
+        console.log("Post ID", post);
+        console.log("Action", action);
+        var formData = new FormData();
+        formData.set('action', 'sendIdAction');
+        formData.set('post_id', post);
+        formData.set('action', action);
+        try {
+            const response = await axios({
+                method: 'post',
+                url: ajaxurl,
+                data: formData,
+                config: { headers: { 'Content-Type': 'multipart/form-data' } }
+            });
+            
+            if(response.status === 200) {
+                console.log("Ajax Response", response.data);
+            }
+        }
+        catch (e) {
+            console.log(e)
+        }           
     }
 
     onPublish() {
