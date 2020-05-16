@@ -83,6 +83,43 @@ export default class Index extends Component {
             
             if(response.status === 200) {
                 console.log("Ajax Response", response.data);
+                for(var i=0; i<response.data.fields.length; i++) {
+                    if(response.data.fields[i].type === "Text") {
+                        this.context.fieldLabelArray[i] = response.data.fields[i].label;
+                        this.context.setFieldLabelArray(this.context.fieldLabelArray);
+                        this.context.fieldNameArray[i] = response.data.fields[i].name;
+                        this.context.setFieldNameArray(this.context.fieldNameArray);
+                        var fieldType = {"label": response.data.fields[i].type, "value": response.data.fields[i].type};
+                        this.context.fieldTypeArray[i] = fieldType;
+                        this.context.setFieldTypeArray(this.context.fieldTypeArray);
+                        this.context.instructionsArray[i] = response.data.fields[i].instructions
+                        this.context.setInstructionsArray(this.context.instructionsArray);
+                        this.context.requiredArray[i] = response.data.fields[i].required;
+                        this.context.setRequiredArray(this.context.requiredArray);
+                        this.context.defaultValueArray[i] = response.data.fields[i].default_value;
+                        this.context.setDefaultValueArray(this.context.defaultValueArray);
+                        this.context.placeHolderTextArray[i] = response.data.fields[i].placeholder;
+                        this.context.setPlaceHolderTextArray(this.context.placeHolderTextArray);
+                        this.context.prependArray[i] = response.data.fields[i].prepend;
+                        this.context.setPrependArray(this.context.prependArray);
+                        this.context.appendArray[i] = response.data.fields[i].append;
+                        this.context.setAppendArray(this.context.appendArray);
+                        this.context.characterLimitArray[i] = response.data.fields[i].maxlength;
+                        this.context.setCharacterLimitArray(this.context.characterLimitArray);
+                        this.context.conditionalLogicArray[i] = response.data.fields[i].conditional_logic;
+                        this.context.setConditionalLogicArray(this.context.conditionalLogicArray);                        
+                        // this.context.wrapperAttributesArray[i] = response.data.fields.wrapper;
+                        // this.context.setWrapperAttributesArray(this.context.wrapperAttributesArray);
+                        this.context.addedFieldsComponentArray.push(i);
+                        this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
+                        this.context.editFieldGroupName = response.data.post_title[i].post_title;
+                        this.context.setEditFieldGroupName(this.context.editFieldGroupName);
+                        this.context.fieldGroupNameStatus = true;
+                        this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
+                        this.setState({displayFieldGroupStatus: true});
+                        this.setState({showFieldDetails: true});
+                    }
+                }
             }
         }
         catch (e) {
