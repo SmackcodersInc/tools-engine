@@ -546,6 +546,16 @@ export default class AddFieldComponent extends Component {
                 return false;
             }
         }
+        if(this.context.fieldTypeArray[index].label === "Url") {
+            if(this.context.conditionalLogicUrlArray[index] == 1) {
+                this.state.conditionalLogic = "yes"
+                return true;
+            }
+            if(this.context.conditionalLogicUrlArray[index] == 0) {
+                this.state.conditionalLogic = "no"
+                return false;
+            }
+        }
     }
 
     addTextFieldComponent(index) {  
@@ -2713,20 +2723,20 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Default Value</b></label><p><i>Appears when creating a new post</i></p></td>
                                 <td className="border" colspan="9">
-                                    <input className="form-control" type="text" id="urldefaultvalue" onChange={(event)=>{this.context.defaultValueUrlArray[index] = event.target.value; this.context.setDefaultValueUrlArray(this.context.defaultValueUrlArray); }}></input>
+                                    <input className="form-control" type="text" id="urldefaultvalue" value={this.context.defaultValueUrlArray[index]} onChange={(event)=>{this.context.defaultValueUrlArray[index] = event.target.value; this.context.setDefaultValueUrlArray(this.context.defaultValueUrlArray); }}></input>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Placeholder Text</b></label><p><i>Appears within the input</i></p></td>
                                 <td className="border" colspan="9">
-                                    <input className="form-control" type="text" id="urlplaceholdertext" onChange={(event) => {this.context.placeHolderTextUrlArray[index] = event.target.value; this.context.setPlaceHolderTextUrlArray(this.context.placeHolderTextUrlArray); }}></input>
+                                    <input className="form-control" type="text" id="urlplaceholdertext" value={this.context.placeHolderTextUrlArray[index]} onChange={(event) => {this.context.placeHolderTextUrlArray[index] = event.target.value; this.context.setPlaceHolderTextUrlArray(this.context.placeHolderTextUrlArray); }}></input>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicUrlArray[index] = 1; this.context.setConditionalLogicUrlArray(this.context.conditionalLogicUrlArray); } else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicUrlArray[index] = 0; this.context.setConditionalLogicUrlArray(this.context.conditionalLogicUrlArray);}}}/>
+                                        <input type="checkbox" checked={this.checkConditionalLogic(index)} onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicUrlArray[index] = 1; this.context.setConditionalLogicUrlArray(this.context.conditionalLogicUrlArray); } else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicUrlArray[index] = 0; this.context.setConditionalLogicUrlArray(this.context.conditionalLogicUrlArray);}}}/>
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         
                                     </label>

@@ -264,6 +264,35 @@ export default class Index extends Component {
                         this.setState({displayFieldGroupStatus: true});
                         this.setState({showFieldDetails: true}); 
                     }
+                    if(response.data.fields[i].type === "Url") {
+                        this.context.fieldLabelArray[i] = response.data.fields[i].label;
+                        this.context.setFieldLabelArray(this.context.fieldLabelArray);
+                        this.context.fieldNameArray[i] = response.data.fields[i].name;
+                        this.context.setFieldNameArray(this.context.fieldNameArray);
+                        var fieldType = {"label": response.data.fields[i].type, "value": response.data.fields[i].type};
+                        this.context.fieldTypeArray[i] = fieldType;
+                        this.context.setFieldTypeArray(this.context.fieldTypeArray);
+                        this.context.instructionsArray[i] = response.data.fields[i].instructions
+                        this.context.setInstructionsArray(this.context.instructionsArray);
+                        this.context.requiredArray[i] = response.data.fields[i].required;
+                        this.context.setRequiredArray(this.context.requiredArray);
+                        this.context.defaultValueUrlArray[i] = response.data.fields[i].default_value;
+                        this.context.setDefaultValueUrlArray(this.context.defaultValueUrlArray);
+                        this.context.placeHolderTextUrlArray[i] = response.data.fields[i].placeholder;
+                        this.context.setPlaceHolderTextUrlArray(this.context.placeHolderTextUrlArray);
+                        this.context.conditionalLogicUrlArray[i] = response.data.fields[i].conditional_logic;
+                        this.context.setConditionalLogicUrlArray(this.context.conditionalLogicUrlArray);
+                        // this.context.wrapperAttributesUrlArray[i] = response.data.fields.wrapper;
+                        // this.context.setWrapperAttributesUrlArray(this.context.wrapperAttributesUrlArray);
+                        this.context.addedFieldsComponentArray.push(i);
+                        this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
+                        this.context.editFieldGroupName = response.data.post_title[i].post_title;
+                        this.context.setEditFieldGroupName(this.context.editFieldGroupName);
+                        this.context.fieldGroupNameStatus = true;
+                        this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
+                        this.setState({displayFieldGroupStatus: true});
+                        this.setState({showFieldDetails: true}); 
+                    }
                 }
             }
         }
