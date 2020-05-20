@@ -194,6 +194,76 @@ export default class Index extends Component {
                         this.setState({displayFieldGroupStatus: true});
                         this.setState({showFieldDetails: true}); 
                     }
+                    if(response.data.fields[i].type === "Range") {
+                        this.context.fieldLabelArray[i] = response.data.fields[i].label;
+                        this.context.setFieldLabelArray(this.context.fieldLabelArray);
+                        this.context.fieldNameArray[i] = response.data.fields[i].name;
+                        this.context.setFieldNameArray(this.context.fieldNameArray);
+                        var fieldType = {"label": response.data.fields[i].type, "value": response.data.fields[i].type};
+                        this.context.fieldTypeArray[i] = fieldType;
+                        this.context.setFieldTypeArray(this.context.fieldTypeArray);
+                        this.context.instructionsArray[i] = response.data.fields[i].instructions
+                        this.context.setInstructionsArray(this.context.instructionsArray);
+                        this.context.requiredArray[i] = response.data.fields[i].required;
+                        this.context.setRequiredArray(this.context.requiredArray);
+                        this.context.defaultValueRangeArray[i] = response.data.fields[i].default_value;
+                        this.context.setDefaultValueRangeArray(this.context.defaultValueRangeArray);
+                        this.context.minimumValueRangeArray[i] = response.data.fields[i].minimum_value;
+                        this.context.setMinimumValueRangeArray(this.context.minimumValueRangeArray);
+                        this.context.maximumValueRangeArray[i] = response.data.fields[i].maximum_value;
+                        this.context.setMaximumValueRangeArray(this.context.maximumValueRangeArray);
+                        this.context.stepSizeRangeArray[i] = response.data.fields[i].step_size;
+                        this.context.setStepSizeRangeArray(this.context.stepSizeRangeArray);
+                        this.context.prependRangeArray[i] = response.data.fields[i].prepend;
+                        this.context.setPrependRangeArray(this.context.prependRangeArray);
+                        this.context.appendRangeArray[i] = response.data.fields[i].append;
+                        this.context.setAppendRangeArray(this.context.appendRangeArray);
+                        this.context.conditionalLogicRangeArray[i] = response.data.fields[i].conditional_logic;
+                        this.context.setConditionalLogicRangeArray(this.context.conditionalLogicRangeArray);
+                        // this.context.wrapperAttributesRangeArray[i] = response.data.fields.wrapper;
+                        // this.context.setWrapperAttributesRangeArray(this.context.wrapperAttributesRangeArray);
+                        this.context.addedFieldsComponentArray.push(i);
+                        this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
+                        this.context.editFieldGroupName = response.data.post_title[i].post_title;
+                        this.context.setEditFieldGroupName(this.context.editFieldGroupName);
+                        this.context.fieldGroupNameStatus = true;
+                        this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
+                        this.setState({displayFieldGroupStatus: true});
+                        this.setState({showFieldDetails: true}); 
+                    }
+                    if(response.data.fields[i].type === "Email") {
+                        this.context.fieldLabelArray[i] = response.data.fields[i].label;
+                        this.context.setFieldLabelArray(this.context.fieldLabelArray);
+                        this.context.fieldNameArray[i] = response.data.fields[i].name;
+                        this.context.setFieldNameArray(this.context.fieldNameArray);
+                        var fieldType = {"label": response.data.fields[i].type, "value": response.data.fields[i].type};
+                        this.context.fieldTypeArray[i] = fieldType;
+                        this.context.setFieldTypeArray(this.context.fieldTypeArray);
+                        this.context.instructionsArray[i] = response.data.fields[i].instructions
+                        this.context.setInstructionsArray(this.context.instructionsArray);
+                        this.context.requiredArray[i] = response.data.fields[i].required;
+                        this.context.setRequiredArray(this.context.requiredArray);
+                        this.context.defaultValueEmailArray[i] = response.data.fields[i].default_value;
+                        this.context.setDefaultValueEmailArray(this.context.defaultValueEmailArray);
+                        this.context.placeHolderTextEmailArray[i] = response.data.fields[i].placeholder;
+                        this.context.setPlaceHolderTextEmailArray(this.context.placeHolderTextEmailArray);
+                        this.context.prependEmailArray[i] = response.data.fields[i].prepend;
+                        this.context.setPrependEmailArray(this.context.prependEmailArray);
+                        this.context.appendEmailArray[i] = response.data.fields[i].append;
+                        this.context.setAppendEmailArray(this.context.appendEmailArray);
+                        this.context.conditionalLogicEmailArray[i] = response.data.fields[i].conditional_logic;
+                        this.context.setConditionalLogicEmailArray(this.context.conditionalLogicEmailArray);
+                        // this.context.wrapperAttributesEmailArray[i] = response.data.fields.wrapper;
+                        // this.context.setWrapperAttributesEmailArray(this.context.wrapperAttributesEmailArray);
+                        this.context.addedFieldsComponentArray.push(i);
+                        this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
+                        this.context.editFieldGroupName = response.data.post_title[i].post_title;
+                        this.context.setEditFieldGroupName(this.context.editFieldGroupName);
+                        this.context.fieldGroupNameStatus = true;
+                        this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
+                        this.setState({displayFieldGroupStatus: true});
+                        this.setState({showFieldDetails: true}); 
+                    }
                 }
             }
         }
