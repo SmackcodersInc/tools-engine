@@ -119,6 +119,81 @@ export default class Index extends Component {
                         this.setState({displayFieldGroupStatus: true});
                         this.setState({showFieldDetails: true});
                     }
+                    if(response.data.fields[i].type === "Text Area") {
+                        this.context.fieldLabelArray[i] = response.data.fields[i].label;
+                        this.context.setFieldLabelArray(this.context.fieldLabelArray);
+                        this.context.fieldNameArray[i] = response.data.fields[i].name;
+                        this.context.setFieldNameArray(this.context.fieldNameArray);
+                        var fieldType = {"label": response.data.fields[i].type, "value": response.data.fields[i].type};
+                        this.context.fieldTypeArray[i] = fieldType;
+                        this.context.setFieldTypeArray(this.context.fieldTypeArray);
+                        this.context.instructionsArray[i] = response.data.fields[i].instructions
+                        this.context.setInstructionsArray(this.context.instructionsArray);
+                        this.context.requiredArray[i] = response.data.fields[i].required;
+                        this.context.setRequiredArray(this.context.requiredArray);
+                        this.context.defaultValueTextAreaArray[i] = response.data.fields[i].default_value;
+                        this.context.setDefaultValueTextAreaArray(this.context.defaultValueTextAreaArray);
+                        this.context.placeHolderTextTextAreaArray[i] = response.data.fields[i].placeholder;
+                        this.context.setPlaceHolderTextTextAreaArray(this.context.placeHolderTextTextAreaArray);
+                        this.context.characterLimitTextAreaArray[i] = response.data.fields[i].character_limit;
+                        this.context.setCharacterLimitTextAreaArray(this.context.characterLimitTextAreaArray);
+                        this.context.rowsTextAreaArray[i] = response.data.fields[i].rows;
+                        this.context.setRowsTextAreaArray(this.context.rowsTextAreaArray); 
+                        var newLines = {"label": response.data.fields[i].newlines, "value": response.data.fields[i].newlines};
+                        this.context.newLinesTextAreaArray[i] = newLines;
+                        this.context.setNewLinesTextAreaArray(this.context.newLinesTextAreaArray);
+                        this.context.conditionalLogicTextAreaArray[i] = response.data.fields[i].conditional_logic;
+                        this.context.setConditionalLogicTextAreaArray(this.context.conditionalLogicTextAreaArray); 
+                        // this.context.wrapperAttributesTextAreaArray[i] = response.data.fields.wrapper;
+                        // this.context.setWrapperAttributesTextAreaArray(this.context.wrapperAttributesTextAreaArray);
+                        this.context.addedFieldsComponentArray.push(i);
+                        this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
+                        this.context.editFieldGroupName = response.data.post_title[i].post_title;
+                        this.context.setEditFieldGroupName(this.context.editFieldGroupName);
+                        this.context.fieldGroupNameStatus = true;
+                        this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
+                        this.setState({displayFieldGroupStatus: true});
+                        this.setState({showFieldDetails: true}); 
+                    }
+                    if(response.data.fields[i].type === "Number") {
+                        this.context.fieldLabelArray[i] = response.data.fields[i].label;
+                        this.context.setFieldLabelArray(this.context.fieldLabelArray);
+                        this.context.fieldNameArray[i] = response.data.fields[i].name;
+                        this.context.setFieldNameArray(this.context.fieldNameArray);
+                        var fieldType = {"label": response.data.fields[i].type, "value": response.data.fields[i].type};
+                        this.context.fieldTypeArray[i] = fieldType;
+                        this.context.setFieldTypeArray(this.context.fieldTypeArray);
+                        this.context.instructionsArray[i] = response.data.fields[i].instructions
+                        this.context.setInstructionsArray(this.context.instructionsArray);
+                        this.context.requiredArray[i] = response.data.fields[i].required;
+                        this.context.setRequiredArray(this.context.requiredArray);
+                        this.context.defaultValueNumberArray[i] = response.data.fields[i].default_value;
+                        this.context.setDefaultValueNumberArray(this.context.defaultValueNumberArray);
+                        this.context.placeHolderTextNumberArray[i] = response.data.fields[i].placeholder;
+                        this.context.setPlaceHolderTextNumberArray(this.context.placeHolderTextNumberArray); 
+                        this.context.prependNumberArray[i] = response.data.fields[i].prepend;
+                        this.context.setPrependNumberArray(this.context.prependNumberArray);
+                        this.context.appendNumberArray[i] = response.data.fields[i].append;
+                        this.context.setAppendNumberArray(this.context.appendNumberArray);
+                        this.context.minimumValueNumberArray[i] = response.data.fields[i].minimum_value;
+                        this.context.setMinimumValueNumberArray(this.context.minimumValueNumberArray);
+                        this.context.maximumValueNumberArray[i] = response.data.fields[i].maximum_value;
+                        this.context.setMaximumValueNumberArray(this.context.maximumValueNumberArray);
+                        this.context.stepSizeNumberArray[i] = response.data.fields[i].step_size;
+                        this.context.setStepSizeNumberArray(this.context.stepSizeNumberArray);
+                        this.context.conditionalLogicNumberArray[i] = response.data.fields[i].conditional_logic;
+                        this.context.setConditionalLogicNumberArray(this.context.conditionalLogicNumberArray);
+                        // this.context.wrapperAttributesNumberArray[i] = response.data.fields.wrapper;
+                        // this.context.setWrapperAttributesNumberArray(this.context.wrapperAttributesNumberArray);
+                        this.context.addedFieldsComponentArray.push(i);
+                        this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
+                        this.context.editFieldGroupName = response.data.post_title[i].post_title;
+                        this.context.setEditFieldGroupName(this.context.editFieldGroupName);
+                        this.context.fieldGroupNameStatus = true;
+                        this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
+                        this.setState({displayFieldGroupStatus: true});
+                        this.setState({showFieldDetails: true}); 
+                    }
                 }
             }
         }
