@@ -556,6 +556,16 @@ export default class AddFieldComponent extends Component {
                 return false;
             }
         }
+        if(this.context.fieldTypeArray[index].label === "Password") {
+            if(this.context.conditionalLogicPasswordArray[index] == 1) {
+                this.state.conditionalLogic = "yes"
+                return true;
+            }
+            if(this.context.conditionalLogicPasswordArray[index] == 0) {
+                this.state.conditionalLogic = "no"
+                return false;
+            }
+        }
     }
 
     addTextFieldComponent(index) {  
@@ -2781,7 +2791,7 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Prepend</b></label><p><i>Appears before the input</i></p></td>
                                 <td className="border" colspan="9">
-                                    <input className="form-control" type="text" id="passwordprepend" onChange={(event)=>{this.context.prependPasswordArray[index] = event.target.value; this.context.setPrependPasswordArray(this.context.prependPasswordArray); }}></input>
+                                    <input className="form-control" type="text" id="passwordprepend" value={this.context.prependPasswordArray[index]} onChange={(event)=>{this.context.prependPasswordArray[index] = event.target.value; this.context.setPrependPasswordArray(this.context.prependPasswordArray); }}></input>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
@@ -2794,7 +2804,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicPasswordArray[index] = 1; this.context.setConditionalLogicPasswordArray(this.context.conditionalLogicPasswordArray); } else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicPasswordArray[index] = 0; this.context.setConditionalLogicPasswordArray(this.context.conditionalLogicPasswordArray); } }}/>
+                                        <input type="checkbox" checked={this.checkConditionalLogic(index)} onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicPasswordArray[index] = 1; this.context.setConditionalLogicPasswordArray(this.context.conditionalLogicPasswordArray); } else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicPasswordArray[index] = 0; this.context.setConditionalLogicPasswordArray(this.context.conditionalLogicPasswordArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         
                                     </label>
