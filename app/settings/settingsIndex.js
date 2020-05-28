@@ -104,7 +104,7 @@ export default class SettingsIndex extends Component {
      
      
 
-    async publish(fieldId, groupId) {
+    async publish() {
         var ref = window.location.href;        
        // var page = this.parseQueryString("?", ref);
        // console.log("Reference1", ref);
@@ -761,8 +761,6 @@ export default class SettingsIndex extends Component {
         formData.set('key', this.makeid(5));
         formData.set('url',ref);
        // formData.set('postaction',page.action);
-        formData.set('field_id', fieldId);
-        formData.set('group_id', groupId);
         try {
             const response = await axios({
                 method: 'post',
@@ -773,21 +771,10 @@ export default class SettingsIndex extends Component {
             
             if(response.status === 200) {
                 console.log("Ajax Response", response.data);
-<<<<<<< HEAD
                 this.context.fieldGroupNameStatus = response.data.success;
                 this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
                 this.context.addNewFieldGroupName = response.data.field_group_name;
                 this.context.setAddFieldGroupName(this.context.addNewFieldGroupName);
-=======
-               this.context.setFieldGroupNameStatus(response.data.success);
-                this.context.setEditFieldGroupName(response.data.field_group_name);
-                if(response.data.success) {
-                    this.count = this.count + 1;
-                    if(this.count == 1) {
-                        this.publish(response.data.fields.ID, response.data.fields.parent);
-                    }
-                }
->>>>>>> 2e7caad94cb526e71f3204bc88b63563bf7bbe3a
             }
         }
         catch (e) {
