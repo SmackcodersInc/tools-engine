@@ -98,7 +98,7 @@ class FieldGroup
 		
 		$_POST['field_group_name']['ID'] = $post_id;
 	       
-		self::$instance->updateFieldGroup( $_POST['field_group_name'] );
+		//self::$instance->updateFieldGroup( $_POST['field_group_name'] );
 		return $post_id;
 	}
 	
@@ -133,7 +133,7 @@ class FieldGroup
 		global $wpdb;
 		
 			$fieldGroup=array(
-				'ID'                    =>$_POST['group_id'],
+				'ID'                    =>0,
 				'key'                   =>$_POST['key'],
 				'title'                 =>$_POST['field_group_name'],
 				'location'				=> $locations,
@@ -147,8 +147,16 @@ class FieldGroup
 				'description'			=> $_POST['description'],
 			);
 			
+			//$posttype=$_POST['posttype'];
+			//$actiontype=$_POST['postaction'];
+			$url=$_POST['url'];
 			
-			$grp=self::$instance->updateFieldGroup( $fieldGroup);
+			$parse=parse_url($url, PHP_URL_QUERY);
+			$par=explode("=",$parse);
+			$par1=explode("&",$par[1]);
+			$id=$par1[0];
+			$action=$par[2];
+			$grp=self::$instance->updateFieldGroup( $fieldGroup,$url,$id);
 			$Id=$grp['ID'];
        
 		if( !empty($_POST['ultimate_smack_fields']) ) {
@@ -182,9 +190,9 @@ class FieldGroup
 							'post_parent',
 						);
 					}
-	                if(!$newArray['ID']){
+	               /* if(!$newArray['ID']){
 						$newArray['ID']=$_POST['field_id'];
-					}
+					}*/
 					if( !$newArray['parent'] ) {
 						$newArray['parent'] = $Id;
 					
@@ -192,8 +200,7 @@ class FieldGroup
 					
 					
 					}
-				//	error_log(print_r(['postfield' =>$newArray],true),3,'/var/log/err1.log');
-					$field1=self::$fieldInst->updateField( $newArray, $specific );	
+					$field1=self::$fieldInst->updateField( $newArray, $specific ,$action);	
 					
 				
 				}
@@ -204,7 +211,7 @@ class FieldGroup
 		}
 		$field_grp_array = [];
 		$field_grp_array['title'] = $grp['title'];
-		//$fields=self::$fieldInst->getFields($grp['ID']);
+		$fields=self::$fieldInst->getFields($grp['ID']);
 		$result['field_group_name'] = $grp['title'];
 
 		 if($grp['title']){
@@ -213,10 +220,10 @@ class FieldGroup
 		else{
 		 $result['success']= false;
 	   }
-	   if($field1['parent']==$grp['ID']){
+	   //if($field1['parent']==$grp['ID']){
 		
-		$result['fields']=$field1;
-	   }  
+		$result['fields']=$fields;
+	  // }  
 	   
 	   $result['location']=$grp['location'];
 	   
@@ -228,7 +235,7 @@ class FieldGroup
 		
 	}
 	
-	public static function updateFieldGroup( $field_group ) {
+	public static function updateFieldGroup( $field_group ,$url,$id) {
 	 
 		$field_group = self::$instance->validateFieldGroup( $field_group );
 		$field_group = wp_unslash( $field_group );		
@@ -239,38 +246,46 @@ class FieldGroup
 		$_field_group = $field_group;
 		
 		self::$instance->extractVars( $_field_group, array( 'ID', 'key', 'title', 'menu_order', 'fields', 'active', '_valid' ) );
-		
-		$save = array(
-			'ID'			=> $field_group['ID'],
-			'post_status'	=> $field_group['active'] ? 'publish' : 'smack-disabled',
-			'post_type'		=> 'ultimate-field-group',
-			'post_title'	=> $field_group['title'],
-			'post_name'		=> $field_group['key'],
-			'post_excerpt'	=> sanitize_title( $field_group['title'] ),
-			'post_content'	=> maybe_serialize( $_field_group ),
-			'menu_order'	=> $field_group['menu_order'],
-			'comment_status' => 'closed',
-			'ping_status'	=> 'closed',
-		);
+		if(is_numeric($id)){
+			$save = array(
+				'ID'			=> $id,
+				'post_status'	=> $field_group['active'] ? 'publish' : 'smack-disabled',
+				'post_type'		=> 'ultimate-field-group',
+				'post_title'	=> $field_group['title'],
+				'post_name'		=> $field_group['key'],
+				'post_excerpt'	=> sanitize_title( $field_group['title'] ),
+				'post_content'	=> maybe_serialize( $_field_group ),
+				'menu_order'	=> $field_group['menu_order'],
+				'comment_status' => 'closed',
+				'ping_status'	=> 'closed',
+			);
+		}
+		else{
+			$save = array(
+				'ID'			=> $field_group['ID'],
+				'post_status'	=> $field_group['active'] ? 'publish' : 'smack-disabled',
+				'post_type'		=> 'ultimate-field-group',
+				'post_title'	=> $field_group['title'],
+				'post_name'		=> $field_group['key'],
+				'post_excerpt'	=> sanitize_title( $field_group['title'] ),
+				'post_content'	=> maybe_serialize( $_field_group ),
+				'menu_order'	=> $field_group['menu_order'],
+				'comment_status' => 'closed',
+				'ping_status'	=> 'closed',
+			);
+		}
 
 		$save = wp_slash( $save );
 		
-		$check=post_exists($save['post_title']);
-		if( $field_group['ID']!=0 ) { 
-			wp_update_post( $save );
-				
-			
-		} else	{ 
+		if ($field_group['ID']!= 0){
+		//	$field_group['ID'] = wp_insert_post( $save );
+		   wp_update_post( $save );
+		}
+		else {
 			$field_group['ID'] = wp_insert_post( $save );
 			
 		}
 		return $field_group;	
-	}
-	public static function fieldGroupupdate(){
-		$fieldGroup['title']=$_POST['field_group_name'];
-		$fieldGroup['ID']=$_POST['group_id'];
-		self::$instance->updateFieldGroup($fieldGroup);
-		
 	}
 
     public static function editAction(){
@@ -283,9 +298,20 @@ class FieldGroup
 		$fieldgrp_title=$wpdb->get_results("SELECT post_title from wp_posts where ID=$id");
 		$fieldGroup=self::$instance->getFieldGroup($id);
 		$fields=self::$fieldInst->getFields($fieldGroup);
+		$url=admin_url('post.php?post=' . $id . '&action=edit');
 		$result['post_title']=$fieldgrp_title;
-		$result['location']=$fieldGroup['location'];
 		$result['fields']=$fields;
+		$result['location']=$fieldGroup['location'];
+		$result['active']=$fieldGroup['active'];
+		$result['style']=$fieldGroup['style'];
+		$result['position']=$fieldGroup['position'];
+		$result['label_placement']=$fieldGroup['label_placement'];
+		$result['instruction_placement']=$fieldGroup['instruction_placement'];
+		$result['menu_order']=$fieldGroup['menu_order'];
+		$result['description']=$fieldGroup['description'];
+		$result['hide_on_screen']=$fieldGroup['hide_on_screen'];
+		$result['key']=$fieldGroup['key'];
+		$result['url']=$url;
 		echo wp_json_encode($result);
 		wp_die();
 		
