@@ -107,6 +107,10 @@ export default class SettingsIndex extends Component {
      
 
     async publish(fieldId, groupId) {
+        var ref = window.location.href;        
+       // var page = this.parseQueryString("?", ref);
+       // console.log("Reference1", ref);
+      //  console.log("Reference1", page.action);
        // console.log(this.context.locationRuleArray);
         // console.log(this.context.addedFieldsComponentArray);
         
@@ -727,7 +731,7 @@ export default class SettingsIndex extends Component {
                 this.state.firstData[i] = obj;
             }
         }
-        
+      
        // console.log("Field Label", this.context.fieldLabelArray);
         // console.log("Field Name", this.context.fieldNameArray);
         // console.log("Field Type", this.context.fieldTypeArray);
@@ -757,6 +761,8 @@ export default class SettingsIndex extends Component {
         formData.set('description', this.context.descriptionField);
         formData.set('hide_on_screen', JSON.stringify(this.hideOnScreen));
         formData.set('key', this.makeid(5));
+        formData.set('url',ref);
+       // formData.set('postaction',page.action);
         formData.set('field_id', fieldId);
         formData.set('group_id', groupId);
         try {
@@ -769,7 +775,7 @@ export default class SettingsIndex extends Component {
             
             if(response.status === 200) {
                 console.log("Ajax Response", response.data);
-                this.context.setFieldGroupNameStatus(response.data.success);
+               this.context.setFieldGroupNameStatus(response.data.success);
                 this.context.setEditFieldGroupName(response.data.field_group_name);
                 if(response.data.success) {
                     this.count = this.count + 1;
