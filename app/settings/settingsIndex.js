@@ -73,11 +73,9 @@ export default class SettingsIndex extends Component {
         this.state.firstData = this.context.addedFieldsComponentArray;
     }
 
-    async sendFieldGroupIds(fieldId, groupId) {
+    async sendFieldGroupIds() {
         var formData = new FormData();       
         formData.set('action', 'saveFieldGroupIds');
-        formData.set('field_id', fieldId);
-        formData.set('group_id', groupId);
         try {
             const response = await axios({
                 method: 'post',
@@ -769,20 +767,15 @@ export default class SettingsIndex extends Component {
             
             if(response.status === 200) {
                 console.log("Ajax Response", response.data);
-                this.context.setFieldGroupNameStatus(response.data.success);
-                this.context.setEditFieldGroupName(response.data.field_group_name);
-                if(response.data.success) {
-                    this.count = this.count + 1;
-                    if(this.count == 1) {
-                        this.publish(response.data.fields.ID, response.data.fields.parent);
-                    }
-                }
+                this.context.fieldGroupNameStatus = response.data.success;
+                this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
+                this.context.addNewFieldGroupName = response.data.field_group_name;
+                this.context.setAddFieldGroupName(this.context.addNewFieldGroupName);
             }
         }
         catch (e) {
             console.log(e)
-        }              
-        
+        }            
     }
 
     render() {
@@ -893,7 +886,7 @@ export default class SettingsIndex extends Component {
                                 </td>
                             </tr>
                         </table>
-                        <button type="button" class="btn btn-primary btn-sm float-right" onClick={(event)=>{this.publish(0, 0);}}>Publish</button>
+                            <button type="button" class="btn btn-primary btn-sm float-right" onClick={(event)=>{this.publish(0, 0);}}>{(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}</button>
                     </div>
                 </div>
             </>

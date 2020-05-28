@@ -517,6 +517,28 @@ export default class AddFieldComponent extends Component {
         } 
     }
 
+    checkAllowNullSelect(index) {
+        if(this.context.allowNullSelectArray[index] == 1) {
+            this.state.allowNull = "yes"
+            return true;
+        }
+        if(this.context.allowNullSelectArray[index] == 0) {
+            this.state.allowNull = "no"
+            return false;
+        } 
+    }
+
+    checkSelectMultipleValuesSelect(index) {
+        if(this.context.selectMultipleValuesSelectArray[index] == 1) {
+            this.state.selectMultipleValues = "yes"
+            return true;
+        }
+        if(this.context.selectMultipleValuesSelectArray[index] == 0) {
+            this.state.selectMultipleValues = "no"
+            return false;
+        } 
+    }
+
     checkConditionalLogic(index) {
         if(this.context.fieldTypeArray[index].label === "Text") {
             if(this.context.conditionalLogicArray[index] == 1) {
@@ -3241,20 +3263,20 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Choices</b></label><p><i>Enter each choice on a new line. For more control, you may specify both a value and label like this:</i></p> <p><i>red: Red</i></p></td>
                                 <td className="border" colspan="9">
-                                <textarea class="form-control rounded-0" id="selectTextarea2" rows="3" onChange={(event)=>{this.context.choicesSelectArray[index] = event.target.value; this.context.setChoicesSelectArray(this.context.choicesSelectArray);}}></textarea>
+                                <textarea class="form-control rounded-0" id="selectTextarea2" rows="3" value={this.context.choicesSelectArray[index]} onChange={(event)=>{this.context.choicesSelectArray[index] = event.target.value; this.context.setChoicesSelectArray(this.context.choicesSelectArray);}}></textarea>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Default Value</b></label><p><i>Appears when creating a new post</i></p> </td>
                                 <td className="border" colspan="9">
-                                <textarea class="form-control rounded-0" id="selectTextarea3" rows="3" onChange={(event)=>{this.context.defaultValueSelectArray[index] = event.target.value; this.context.setDefaultValueSelectArray(this.context.defaultValueSelectArray); }}></textarea>
+                                <textarea class="form-control rounded-0" id="selectTextarea3" rows="3" value={this.context.defaultValueSelectArray[index]} onChange={(event)=>{this.context.defaultValueSelectArray[index] = event.target.value; this.context.setDefaultValueSelectArray(this.context.defaultValueSelectArray); }}></textarea>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Allow Null?</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({allowNull: "yes"}); this.context.allowNullSelectArray[index] = 1; this.context.setAllowNullSelectArray(this.context.allowNullSelectArray); } else {this.setState({allowNull: "no"}); this.context.allowNullSelectArray[index] = 0; this.context.setAllowNullSelectArray(this.context.allowNullSelectArray); }  }}/>
+                                        <input type="checkbox" checked={this.checkAllowNullSelect(index)} onClick={(event)=>{if(event.target.checked){this.setState({allowNull: "yes"}); this.context.allowNullSelectArray[index] = 1; this.context.setAllowNullSelectArray(this.context.allowNullSelectArray); } else {this.setState({allowNull: "no"}); this.context.allowNullSelectArray[index] = 0; this.context.setAllowNullSelectArray(this.context.allowNullSelectArray); }  }}/>
                                         <span className="slider" style={{textAlign: (this.state.allowNull == "yes") ? "left" : "right"}}>{this.state.allowNull}</span>
                                         
                                     </label>
@@ -3264,7 +3286,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Select multiple values?</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({selectMultipleValues: "yes"}); this.context.selectMultipleValuesSelectArray[index] = 1; this.context.setSelectMultipleValuesSelectArray(this.context.selectMultipleValuesSelectArray); } else {this.setState({selectMultipleValues: "no"}); this.context.selectMultipleValuesSelectArray[index] = 0; this.context.setSelectMultipleValuesSelectArray(this.context.selectMultipleValuesSelectArray); }  }}/>
+                                        <input type="checkbox" checked={this.checkSelectMultipleValuesSelect(index)} onClick={(event)=>{if(event.target.checked){this.setState({selectMultipleValues: "yes"}); this.context.selectMultipleValuesSelectArray[index] = 1; this.context.setSelectMultipleValuesSelectArray(this.context.selectMultipleValuesSelectArray); } else {this.setState({selectMultipleValues: "no"}); this.context.selectMultipleValuesSelectArray[index] = 0; this.context.setSelectMultipleValuesSelectArray(this.context.selectMultipleValuesSelectArray); }  }}/>
                                         <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "yes") ? "left" : "right"}}>{this.state.selectMultipleValues}</span>
                                         
                                     </label>

@@ -113,8 +113,8 @@ export default class Index extends Component {
                         this.context.setWrapperAttributesArray(this.context.wrapperAttributesArray);
                         this.context.addedFieldsComponentArray.push(i);
                         this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
-                        this.context.editFieldGroupName = response.data.post_title[i].post_title;
-                        this.context.setEditFieldGroupName(this.context.editFieldGroupName);
+                        this.context.addFieldGroupName = response.data.post_title[i].post_title;
+                        this.context.setAddNewFieldGroupName(this.context.addFieldGroupName);
                         this.context.fieldGroupNameStatus = true;
                         this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
                         this.setState({displayFieldGroupStatus: true});
@@ -150,8 +150,8 @@ export default class Index extends Component {
                         this.context.setWrapperAttributesTextAreaArray(this.context.wrapperAttributesTextAreaArray);
                         this.context.addedFieldsComponentArray.push(i);
                         this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
-                        this.context.editFieldGroupName = response.data.post_title[i].post_title;
-                        this.context.setEditFieldGroupName(this.context.editFieldGroupName);
+                        this.context.addFieldGroupName = response.data.post_title[i].post_title;
+                        this.context.setAddNewFieldGroupName(this.context.addFieldGroupName);
                         this.context.fieldGroupNameStatus = true;
                         this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
                         this.setState({displayFieldGroupStatus: true});
@@ -190,8 +190,8 @@ export default class Index extends Component {
                         this.context.setWrapperAttributesNumberArray(this.context.wrapperAttributesNumberArray);
                         this.context.addedFieldsComponentArray.push(i);
                         this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
-                        this.context.editFieldGroupName = response.data.post_title[i].post_title;
-                        this.context.setEditFieldGroupName(this.context.editFieldGroupName);
+                        this.context.addFieldGroupName = response.data.post_title[i].post_title;
+                        this.context.setAddNewFieldGroupName(this.context.addFieldGroupName);
                         this.context.fieldGroupNameStatus = true;
                         this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
                         this.setState({displayFieldGroupStatus: true});
@@ -228,8 +228,8 @@ export default class Index extends Component {
                         this.context.setWrapperAttributesRangeArray(this.context.wrapperAttributesRangeArray);
                         this.context.addedFieldsComponentArray.push(i);
                         this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
-                        this.context.editFieldGroupName = response.data.post_title[i].post_title;
-                        this.context.setEditFieldGroupName(this.context.editFieldGroupName);
+                        this.context.addFieldGroupName = response.data.post_title[i].post_title;
+                        this.context.setAddNewFieldGroupName(this.context.addFieldGroupName);
                         this.context.fieldGroupNameStatus = true;
                         this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
                         this.setState({displayFieldGroupStatus: true});
@@ -262,8 +262,8 @@ export default class Index extends Component {
                         this.context.setWrapperAttributesEmailArray(this.context.wrapperAttributesEmailArray);
                         this.context.addedFieldsComponentArray.push(i);
                         this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
-                        this.context.editFieldGroupName = response.data.post_title[i].post_title;
-                        this.context.setEditFieldGroupName(this.context.editFieldGroupName);
+                        this.context.addFieldGroupName = response.data.post_title[i].post_title;
+                        this.context.setAddNewFieldGroupName(this.context.addFieldGroupName);
                         this.context.fieldGroupNameStatus = true;
                         this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
                         this.setState({displayFieldGroupStatus: true});
@@ -292,8 +292,8 @@ export default class Index extends Component {
                         this.context.setWrapperAttributesUrlArray(this.context.wrapperAttributesUrlArray);
                         this.context.addedFieldsComponentArray.push(i);
                         this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
-                        this.context.editFieldGroupName = response.data.post_title[i].post_title;
-                        this.context.setEditFieldGroupName(this.context.editFieldGroupName);
+                        this.context.addFieldGroupName = response.data.post_title[i].post_title;
+                        this.context.setAddNewFieldGroupName(this.context.addFieldGroupName);
                         this.context.fieldGroupNameStatus = true;
                         this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
                         this.setState({displayFieldGroupStatus: true});
@@ -324,8 +324,8 @@ export default class Index extends Component {
                         this.context.setWrapperAttributesUrlArray(this.context.wrapperAttributesUrlArray);
                         this.context.addedFieldsComponentArray.push(i);
                         this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
-                        this.context.editFieldGroupName = response.data.post_title[i].post_title;
-                        this.context.setEditFieldGroupName(this.context.editFieldGroupName);
+                        this.context.addFieldGroupName = response.data.post_title[i].post_title;
+                        this.context.setAddNewFieldGroupName(this.context.addFieldGroupName);
                         this.context.fieldGroupNameStatus = true;
                         this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
                         this.setState({displayFieldGroupStatus: true});
@@ -371,8 +371,8 @@ export default class Index extends Component {
                         this.context.setWrapperAttributesUrlArray(this.context.wrapperAttributesUrlArray);
                         this.context.addedFieldsComponentArray.push(i);
                         this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
-                        this.context.editFieldGroupName = response.data.post_title[i].post_title;
-                        this.context.setEditFieldGroupName(this.context.editFieldGroupName);
+                        this.context.addFieldGroupName = response.data.post_title[i].post_title;
+                        this.context.setAddNewFieldGroupName(this.context.addFieldGroupName);
                         this.context.fieldGroupNameStatus = true;
                         this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
                         this.setState({displayFieldGroupStatus: true});
@@ -413,8 +413,8 @@ export default class Index extends Component {
                         this.context.setWrapperAttributesFileArray(this.context.wrapperAttributesFileArray);
                         this.context.addedFieldsComponentArray.push(i);
                         this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
-                        this.context.editFieldGroupName = response.data.post_title[i].post_title;
-                        this.context.setEditFieldGroupName(this.context.editFieldGroupName);
+                        this.context.addFieldGroupName = response.data.post_title[i].post_title;
+                        this.context.setAddNewFieldGroupName(this.context.adddFieldGroupName);
                         this.context.fieldGroupNameStatus = true;
                         this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
                         this.setState({displayFieldGroupStatus: true});
@@ -451,8 +451,8 @@ export default class Index extends Component {
                         this.context.setWrapperAttributesWysiwygArray(this.context.wrapperAttributesWysiwygArray);
                         this.context.addedFieldsComponentArray.push(i);
                         this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
-                        this.context.editFieldGroupName = response.data.post_title[i].post_title;
-                        this.context.setEditFieldGroupName(this.context.editFieldGroupName);
+                        this.context.addFieldGroupName = response.data.post_title[i].post_title;
+                        this.context.setAddNewFieldGroupName(this.context.addFieldGroupName);
                         this.context.fieldGroupNameStatus = true;
                         this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
                         this.setState({displayFieldGroupStatus: true});
@@ -480,8 +480,8 @@ export default class Index extends Component {
                         this.context.setWrapperAttributesOembedArray(this.context.wrapperAttributesOembedArray);
                         this.context.addedFieldsComponentArray.push(i);
                         this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
-                        this.context.editFieldGroupName = response.data.post_title[i].post_title;
-                        this.context.setEditFieldGroupName(this.context.editFieldGroupName);
+                        this.context.addFieldGroupName = response.data.post_title[i].post_title;
+                        this.context.setAddNewFieldGroupName(this.context.addFieldGroupName);
                         this.context.fieldGroupNameStatus = true;
                         this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
                         this.setState({displayFieldGroupStatus: true});
@@ -523,7 +523,7 @@ export default class Index extends Component {
                     <button type="button" className="btn btn-outline-primary btn-sm" onClick={(event) => {this.context.fieldGroupNameStatus = false; this.context.this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus); }}>Add New</button>
                     </div>
                     <div id="fieldgrouptitle">
-                        <input className="form-control" type="text" id="texteditfieldgroup" value={this.context.editFieldGroupName} onChange={(event)=>{this.context.editFieldGroupName = event.target.value; this.context.setEditFieldGroupName(this.context.editFieldGroupName); }}></input>
+                        <input className="form-control" type="text" id="texteditfieldgroup" value={this.context.addNewFieldGroupName} onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
                     </div> 
                     </> }
                     <h1>Fields</h1>
