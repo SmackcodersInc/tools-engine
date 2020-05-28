@@ -890,7 +890,7 @@ export default class SettingsIndex extends Component {
                                 </td>
                             </tr>
                         </table>
-                            <button type="button" class="btn btn-primary btn-sm float-right" onClick={(event)=>{this.publish(0, 0); window.open(this.context.url);}}>{(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}</button>
+                            <button type="button" class="btn btn-primary btn-sm float-right" onClick={(event)=>{this.publish(0, 0); window.open(this.context.url,"_self");}}>{(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}</button>
                     </div>
                 </div>
             </>
