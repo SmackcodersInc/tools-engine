@@ -83,6 +83,7 @@ export default class Index extends Component {
             
             if(response.status === 200) {
                 console.log("Ajax Response", response.data);
+                this.context.setUrl(response.data.url);
                 for(var i=0; i<response.data.fields.length; i++) {
                     if(response.data.fields[i].type === "Text") {
                         this.context.fieldLabelArray[i] = response.data.fields[i].label;
