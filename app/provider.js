@@ -102,9 +102,9 @@ export default class AppProviderFields extends Component {
     conditionalLogicWysiwygArray: [0],
     wrapperAttributesWysiwygArray: [[{width: ""}, {class: ""}, {id: ""}]],
 
-    embedSizeOembedArray: [""],
+    embedSizeOembedArray: [[{width: ""}, {height: ""}]],
     conditionalLogicOembedArray: [0],
-    wrapperAttributesOembedArray: [""],
+    wrapperAttributesOembedArray: [[{width: ""}, {class: ""}, {id: ""}]],
     
     choicesSelectArray: [""],
     defaultValueSelectArray: [""],

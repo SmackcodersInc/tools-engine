@@ -458,6 +458,35 @@ export default class Index extends Component {
                         this.setState({displayFieldGroupStatus: true});
                         this.setState({showFieldDetails: true}); 
                     }
+                    if(response.data.fields[i].type === "oEmbed") {
+                        this.context.fieldLabelArray[i] = response.data.fields[i].label;
+                        this.context.setFieldLabelArray(this.context.fieldLabelArray);
+                        this.context.fieldNameArray[i] = response.data.fields[i].name;
+                        this.context.setFieldNameArray(this.context.fieldNameArray);
+                        var fieldType = {"label": response.data.fields[i].type, "value": response.data.fields[i].type};
+                        this.context.fieldTypeArray[i] = fieldType;
+                        this.context.setFieldTypeArray(this.context.fieldTypeArray);
+                        this.context.instructionsArray[i] = response.data.fields[i].instructions
+                        this.context.setInstructionsArray(this.context.instructionsArray);
+                        this.context.requiredArray[i] = response.data.fields[i].required;
+                        this.context.setRequiredArray(this.context.requiredArray);
+                        var embedSize = [response.data.fields[i].embed_size[0], response.data.fields[i].embed_size[1]];
+                        this.context.embedSizeOembedArray[i] = embedSize;
+                        this.context.setEmbedSizeOembedArray(this.context.embedSizeOembedArray);
+                        this.context.conditionalLogicOembedArray[i] = response.data.fields[i].conditional_logic;
+                        this.context.setConditionalLogicOembedArray(this.context.conditionalLogicOembedArray);
+                        var wrapperAttributes = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                        this.context.wrapperAttributesOembedArray[i] = wrapperAttributes;
+                        this.context.setWrapperAttributesOembedArray(this.context.wrapperAttributesOembedArray);
+                        this.context.addedFieldsComponentArray.push(i);
+                        this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
+                        this.context.editFieldGroupName = response.data.post_title[i].post_title;
+                        this.context.setEditFieldGroupName(this.context.editFieldGroupName);
+                        this.context.fieldGroupNameStatus = true;
+                        this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
+                        this.setState({displayFieldGroupStatus: true});
+                        this.setState({showFieldDetails: true});  
+                    }    
                 }
             }
         }
