@@ -434,10 +434,29 @@ export default class Index extends Component {
                         this.context.setRequiredArray(this.context.requiredArray);
                         this.context.defaultValueWysiwygArray[i] = response.data.fields[i].default_value;
                         this.context.setDefaultValueWysiwygArray(this.context.defaultValueWysiwygArray);
-                        this.context.tabsWysiwygArray[i] = response.data.fields[i].tabs;
+                        var tabs = {"label": response.data.fields[i].tabs, "value": response.data.fields[i].tabs}
+                        this.context.tabsWysiwygArray[i] = tabs;
                         this.context.setTabsWysiwygArray(this.context.tabsWysiwygArray);
-                        this.context.toolBarWysiwygArray[i] = response.data.fields[i].toolbar;
+                        var toolBar = {"label": response.data.fields[i].toolbar, "value": response.data.fields[i].toolbar}
+                        this.context.toolBarWysiwygArray[i] = toolBar;
                         this.context.setToolBarWysiwygArray(this.context.toolBarWysiwygArray);
+                        this.context.showMediaUploadButtonsWysiwygArray[i] = response.data.fields[i].show_media_upload_buttons;
+                        this.context.setShowMediaUploadButtonsWysiwygArray(this.context.showMediaUploadButtonsWysiwygArray);
+                        this.context.delayInitializationWysiwygArray[i] = response.data.fields[i].delay_intialization;
+                        this.context.setDelayInitializationWysiwygArray(this.context.delayInitializationWysiwygArray);
+                        this.context.conditionalLogicWysiwygArray[i] = response.data.fields[i].conditional_logic;
+                        this.context.setConditionalLogicWysiwygArray(this.context.conditionalLogicWysiwygArray);
+                        var wrapperAttributes = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                        this.context.wrapperAttributesWysiwygArray[i] = wrapperAttributes;
+                        this.context.setWrapperAttributesWysiwygArray(this.context.wrapperAttributesWysiwygArray);
+                        this.context.addedFieldsComponentArray.push(i);
+                        this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
+                        this.context.editFieldGroupName = response.data.post_title[i].post_title;
+                        this.context.setEditFieldGroupName(this.context.editFieldGroupName);
+                        this.context.fieldGroupNameStatus = true;
+                        this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
+                        this.setState({displayFieldGroupStatus: true});
+                        this.setState({showFieldDetails: true}); 
                     }
                 }
             }

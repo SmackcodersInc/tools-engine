@@ -100,7 +100,7 @@ export default class AppProviderFields extends Component {
     showMediaUploadButtonsWysiwygArray: [0],
     delayInitializationWysiwygArray: [0],
     conditionalLogicWysiwygArray: [0],
-    wrapperAttributesWysiwygArray: [""],
+    wrapperAttributesWysiwygArray: [[{width: ""}, {class: ""}, {id: ""}]],
 
     embedSizeOembedArray: [""],
     conditionalLogicOembedArray: [0],
