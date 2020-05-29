@@ -771,10 +771,15 @@ export default class SettingsIndex extends Component {
             
             if(response.status === 200) {
                 console.log("Ajax Response", response.data);
+                this.context.url = response.data.url;
+                this.context.setUrl(this.context.url);
                 this.context.fieldGroupNameStatus = response.data.success;
                 this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
                 this.context.addNewFieldGroupName = response.data.field_group_name;
-                this.context.setAddFieldGroupName(this.context.addNewFieldGroupName);
+                this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName);
+                if(response.data.success) {
+                    window.open(this.context.url,"_self");
+                }
             }
         }
         catch (e) {
@@ -890,7 +895,7 @@ export default class SettingsIndex extends Component {
                                 </td>
                             </tr>
                         </table>
-                            <button type="button" class="btn btn-primary btn-sm float-right" onClick={(event)=>{this.publish(0, 0); window.open(this.context.url,"_self");}}>{(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}</button>
+                            <button type="button" class="btn btn-primary btn-sm float-right" onClick={(event)=>{this.publish(); if(!this.context.fieldGroupNameStatus) { window.open(this.context.url,"_self");} }}>{(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}</button>
                     </div>
                 </div>
             </>
