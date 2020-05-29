@@ -295,7 +295,7 @@ export default class AppProviderFields extends Component {
 
     locationRuleArray: [],
 
-    activeField: 0,
+    activeField: 1,
     styleField: { label: "Standard (WP metabox)", value: "Standard (WP metabox)" },
     positionField: {label: "Normal (after content)", value: "Normal (after content)"},
     labelPlacementField: { label: "Top aligned", value: "Top aligned" },

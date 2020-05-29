@@ -18,7 +18,7 @@ export default class SettingsIndex extends Component {
         this.state = {
             loading: false,
             showFieldDetails: false,
-            active: false,
+            active: "yes",
             // styleOptionValue: { label: "Standard (WP metabox)", value: "Standard (WP metabox)"},
             // positionOptionValue: {label: "Normal (after content)", value: "Normal (after content)"},
             // labelPlacementValue: { label: "Top aligned", value: "Top aligned" },
@@ -90,6 +90,17 @@ export default class SettingsIndex extends Component {
         catch (e) {
             console.log(e)
         } 
+    }
+
+    checkActiveSettings(index) {
+        if(this.context.activeField == 1) {
+            this.state.active = "yes";
+            return true;
+        }
+        if(this.context.activeField == 0) {
+            this.state.active = "no";
+            return false;
+        }
     }
 
     makeid(length) {
@@ -773,11 +784,11 @@ export default class SettingsIndex extends Component {
                 console.log("Ajax Response", response.data);
                 this.context.url = response.data.url;
                 this.context.setUrl(this.context.url);
-                this.context.fieldGroupNameStatus = response.data.success;
+                this.context.fieldGroupNameStatus = response.data.success;                
                 this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
                 this.context.addNewFieldGroupName = response.data.field_group_name;
                 this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName);
-                if(response.data.success) {
+                if(!this.context.fieldGroupNameStatus) {
                     window.open(this.context.url,"_self");
                 }
             }
@@ -798,7 +809,7 @@ export default class SettingsIndex extends Component {
                                 <td className="border col-md-3" style={{width: "5%"}}> <label><b>Active</b></label></td>
                                 <td className="border col-md-9" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({active: "yes"}); this.context.activeField = 1; this.context.setActiveField(this.context.activeField);} else {this.setState({active: "no"}); this.context.activeField = 0; this.context.setActiveField(this.context.activeField); }}}/>
+                                        <input type="checkbox" checked={this.checkActiveSettings()} onClick={(event)=>{if(event.target.checked){this.setState({active: "yes"}); this.context.activeField = 1; this.context.setActiveField(this.context.activeField);} else {this.setState({active: "no"}); this.context.activeField = 0; this.context.setActiveField(this.context.activeField); }}}/>
                                         <span className="slider" style={{textAlign: (this.state.active == "yes") ? "left" : "right"}}>{this.state.active}</span>
                                         
                                     </label>
@@ -895,7 +906,7 @@ export default class SettingsIndex extends Component {
                                 </td>
                             </tr>
                         </table>
-                            <button type="button" class="btn btn-primary btn-sm float-right" onClick={(event)=>{this.publish(); if(!this.context.fieldGroupNameStatus) { window.open(this.context.url,"_self");} }}>{(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}</button>
+                            <button type="button" class="btn btn-primary btn-sm float-right" onClick={(event)=>{ this.publish(); }}>{(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}</button>
                     </div>
                 </div>
             </>
