@@ -867,12 +867,15 @@ public static function renderFields( $fields, $post_id = 0, $el = 'div', $instru
 	
 	$fields = apply_filters( 'acf/pre_render_fields', $fields, $post_id );
 	
+			
 	
 //$fields = array_filter( $fields );
 
 	if( $fields ) {
 		foreach( $fields as $field ) { 
-
+			/*if( $field['value'] === null ) {
+				$field['value'] = self::$instance->getValue( $post_id, $field );
+			}*/ 
 			self::$instance->renderFieldWrap( $field, $el, $instruction );
 		}
 	}
@@ -950,7 +953,7 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 	if( !empty($field['conditions']) ) {
 		$wrapper['data-conditions'] = $field['conditions'];
 	}
-	
+	//error_log(print_r(['fields' =>$field],true),3,'/var/log/err1.log');
 	
 	$attributes_html = self::$instance->escAttrs( $wrapper );
 	echo "<$element $attributes_html>" . "\n";
@@ -1095,7 +1098,7 @@ public static function prepareField( $field ) {
 		}
 		return '';
 	}
-
+  
 	public static function saveFields($post_id) {
 		
 		global $post;
