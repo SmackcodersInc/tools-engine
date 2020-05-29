@@ -86,6 +86,8 @@ export default class Index extends Component {
                 this.context.setUrl(response.data.url);
                 for(var i=0; i<response.data.fields.length; i++) {
                     if(response.data.fields[i].type === "Text") {
+                        this.context.fieldIdArray[i] = response.data.fields[i].ID;
+                        this.context.setFieldIdArray(this.context.fieldIdArray);
                         this.context.fieldLabelArray[i] = response.data.fields[i].label;
                         this.context.setFieldLabelArray(this.context.fieldLabelArray);
                         this.context.fieldNameArray[i] = response.data.fields[i].name;
@@ -122,6 +124,8 @@ export default class Index extends Component {
                         this.setState({showFieldDetails: true});
                     }
                     if(response.data.fields[i].type === "Text Area") {
+                        this.context.fieldIdArray[i] = response.data.fields[i].ID;
+                        this.context.setFieldIdArray(this.context.fieldIdArray);
                         this.context.fieldLabelArray[i] = response.data.fields[i].label;
                         this.context.setFieldLabelArray(this.context.fieldLabelArray);
                         this.context.fieldNameArray[i] = response.data.fields[i].name;
@@ -159,6 +163,8 @@ export default class Index extends Component {
                         this.setState({showFieldDetails: true}); 
                     }
                     if(response.data.fields[i].type === "Number") {
+                        this.context.fieldIdArray[i] = response.data.fields[i].ID;
+                        this.context.setFieldIdArray(this.context.fieldIdArray);
                         this.context.fieldLabelArray[i] = response.data.fields[i].label;
                         this.context.setFieldLabelArray(this.context.fieldLabelArray);
                         this.context.fieldNameArray[i] = response.data.fields[i].name;
@@ -199,6 +205,8 @@ export default class Index extends Component {
                         this.setState({showFieldDetails: true}); 
                     }
                     if(response.data.fields[i].type === "Range") {
+                        this.context.fieldIdArray[i] = response.data.fields[i].ID;
+                        this.context.setFieldIdArray(this.context.fieldIdArray);
                         this.context.fieldLabelArray[i] = response.data.fields[i].label;
                         this.context.setFieldLabelArray(this.context.fieldLabelArray);
                         this.context.fieldNameArray[i] = response.data.fields[i].name;
@@ -237,6 +245,8 @@ export default class Index extends Component {
                         this.setState({showFieldDetails: true}); 
                     }
                     if(response.data.fields[i].type === "Email") {
+                        this.context.fieldIdArray[i] = response.data.fields[i].ID;
+                        this.context.setFieldIdArray(this.context.fieldIdArray);
                         this.context.fieldLabelArray[i] = response.data.fields[i].label;
                         this.context.setFieldLabelArray(this.context.fieldLabelArray);
                         this.context.fieldNameArray[i] = response.data.fields[i].name;
@@ -271,6 +281,8 @@ export default class Index extends Component {
                         this.setState({showFieldDetails: true}); 
                     }
                     if(response.data.fields[i].type === "Url") {
+                        this.context.fieldIdArray[i] = response.data.fields[i].ID;
+                        this.context.setFieldIdArray(this.context.fieldIdArray);
                         this.context.fieldLabelArray[i] = response.data.fields[i].label;
                         this.context.setFieldLabelArray(this.context.fieldLabelArray);
                         this.context.fieldNameArray[i] = response.data.fields[i].name;
@@ -301,6 +313,8 @@ export default class Index extends Component {
                         this.setState({showFieldDetails: true}); 
                     }
                     if(response.data.fields[i].type === "Password") {
+                        this.context.fieldIdArray[i] = response.data.fields[i].ID;
+                        this.context.setFieldIdArray(this.context.fieldIdArray);
                         this.context.fieldLabelArray[i] = response.data.fields[i].label;
                         this.context.setFieldLabelArray(this.context.fieldLabelArray);
                         this.context.fieldNameArray[i] = response.data.fields[i].name;
@@ -333,6 +347,8 @@ export default class Index extends Component {
                         this.setState({showFieldDetails: true}); 
                     }
                     if(response.data.fields[i].type === "Image") {
+                        this.context.fieldIdArray[i] = response.data.fields[i].ID;
+                        this.context.setFieldIdArray(this.context.fieldIdArray);
                         this.context.fieldLabelArray[i] = response.data.fields[i].label;
                         this.context.setFieldLabelArray(this.context.fieldLabelArray);
                         this.context.fieldNameArray[i] = response.data.fields[i].name;
@@ -380,6 +396,8 @@ export default class Index extends Component {
                         this.setState({showFieldDetails: true}); 
                     }
                     if(response.data.fields[i].type === "File") {
+                        this.context.fieldIdArray[i] = response.data.fields[i].ID;
+                        this.context.setFieldIdArray(this.context.fieldIdArray);
                         this.context.fieldLabelArray[i] = response.data.fields[i].label;
                         this.context.setFieldLabelArray(this.context.fieldLabelArray);
                         this.context.fieldNameArray[i] = response.data.fields[i].name;
@@ -422,6 +440,8 @@ export default class Index extends Component {
                         this.setState({showFieldDetails: true}); 
                     }
                     if(response.data.fields[i].type === "Wysiwyg Editor") {
+                        this.context.fieldIdArray[i] = response.data.fields[i].ID;
+                        this.context.setFieldIdArray(this.context.fieldIdArray);
                         this.context.fieldLabelArray[i] = response.data.fields[i].label;
                         this.context.setFieldLabelArray(this.context.fieldLabelArray);
                         this.context.fieldNameArray[i] = response.data.fields[i].name;
@@ -460,6 +480,8 @@ export default class Index extends Component {
                         this.setState({showFieldDetails: true}); 
                     }
                     if(response.data.fields[i].type === "oEmbed") {
+                        this.context.fieldIdArray[i] = response.data.fields[i].ID;
+                        this.context.setFieldIdArray(this.context.fieldIdArray);
                         this.context.fieldLabelArray[i] = response.data.fields[i].label;
                         this.context.setFieldLabelArray(this.context.fieldLabelArray);
                         this.context.fieldNameArray[i] = response.data.fields[i].name;

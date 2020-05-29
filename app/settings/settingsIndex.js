@@ -167,6 +167,7 @@ export default class SettingsIndex extends Component {
             if(this.context.fieldTypeArray[i].value == "Text") {
                 // console.log("Text", i);
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -188,6 +189,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].value == "Text Area") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -208,6 +210,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].value == "Number") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -231,6 +234,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].value == "Range") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -253,6 +257,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].value == "Email") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -273,6 +278,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].value == "Url") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -291,6 +297,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].value == "Password") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -310,6 +317,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].value == "Image") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -332,6 +340,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].value == "File") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -353,6 +362,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].value == "Wysiwyg Editor") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -374,6 +384,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].value == "oEmbed") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -391,6 +402,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].value == "Select") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -413,6 +425,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].label === "Checkbox") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -434,6 +447,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].label === "Radio Button") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -455,6 +469,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].label === "Button Group") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -475,6 +490,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].label === "True/False") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -493,6 +509,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].label === "Link") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -509,6 +526,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].label === "Post Object") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -529,6 +547,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].label === "Page Link") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -549,6 +568,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].label === "Relationship") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -571,6 +591,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].label === "Taxonomy") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -592,6 +613,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].label === "User") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -611,6 +633,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].label === "Google Map") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -629,6 +652,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].label === "Date Picker") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -647,6 +671,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].label === "Date Time Picker") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -665,6 +690,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].label === "Time Picker") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -682,6 +708,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].label === "Color Picker") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"name": this.context.fieldNameArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
@@ -698,6 +725,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].label === "Message") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
                     {"message": this.context.messageMessageArray[i]},
@@ -713,6 +741,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].label === "Accordion") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
                     {"instructions": this.context.instructionsArray[i]},
@@ -728,6 +757,7 @@ export default class SettingsIndex extends Component {
             }
             if(this.context.fieldTypeArray[i].label === "Tab") {
                 var val = [
+                    {"ID": this.context.fieldIdArray[i]},
                     {"label": this.context.fieldLabelArray[i]},
                     {"type": this.context.fieldTypeArray[i].value},
                     {"placement": this.context.placementTabArray[i]},
@@ -784,13 +814,15 @@ export default class SettingsIndex extends Component {
                 console.log("Ajax Response", response.data);
                 this.context.url = response.data.url;
                 this.context.setUrl(this.context.url);
+                if(!this.context.fieldGroupNameStatus) {
+                    console.log("Inside Url Opening");
+                    window.open(this.context.url,"_self");
+                }
                 this.context.fieldGroupNameStatus = response.data.success;                
                 this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
                 this.context.addNewFieldGroupName = response.data.field_group_name;
                 this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName);
-                if(!this.context.fieldGroupNameStatus) {
-                    window.open(this.context.url,"_self");
-                }
+                
             }
         }
         catch (e) {

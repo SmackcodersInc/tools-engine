@@ -7,6 +7,7 @@ export default class AppProviderFields extends Component {
     fieldGroupNameStatus: false,
     editFieldGroupName: "",
     url: "",
+    fieldIdArray: [0],
 
     fieldLabelArray: [""],
     fieldNameArray: [""],
@@ -329,6 +330,9 @@ export default class AppProviderFields extends Component {
     },
     setUrl: (urlReceived) => {
       this.setState({url: urlReceived});
+    },
+    setFieldIdArray: (fieldId) => {
+      this.setState({fieldIdArray: fieldId});
     },
 
 
