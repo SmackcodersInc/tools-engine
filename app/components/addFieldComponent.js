@@ -656,6 +656,8 @@ export default class AddFieldComponent extends Component {
         // console.log("Add Field Button Clicked"); 
         if(this.context.fieldTypeArray[index].label === "Text") {
             // console.log("Text Inside", index);
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -686,6 +688,8 @@ export default class AddFieldComponent extends Component {
         
         if(this.context.fieldTypeArray[index].label === "Text Area") {
             // console.log("Text Area Inside", index);
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -714,6 +718,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
         }
         if(this.context.fieldTypeArray[index].label === "Number") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -746,6 +752,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
         }
         if(this.context.fieldTypeArray[index].label === "Range") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -776,6 +784,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
         }
         if(this.context.fieldTypeArray[index].label === "Email") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -802,6 +812,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);                          
         }
         if(this.context.fieldTypeArray[index].label === "Url") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -824,6 +836,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);                          
         }
         if(this.context.fieldTypeArray[index].label === "Password") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -848,6 +862,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);                           
         }
         if(this.context.fieldTypeArray[index].label === "Image") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -889,6 +905,8 @@ export default class AddFieldComponent extends Component {
         }
         
         if(this.context.fieldTypeArray[index].label === "File") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -927,6 +945,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
         }
         if(this.context.fieldTypeArray[index].label === "Wysiwyg Editor") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -955,6 +975,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray); 
         }
         if(this.context.fieldTypeArray[index].label === "oEmbed") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -975,6 +997,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray); 
         }
         if(this.context.fieldTypeArray[index].label === "Select") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -1005,6 +1029,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray); 
         }
         if(this.context.fieldTypeArray[index].label === "Checkbox") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -1035,6 +1061,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray); 
         }
         if(this.context.fieldTypeArray[index].label === "Radio Button") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -1073,6 +1101,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray); 
         }
         if(this.context.fieldTypeArray[index].label === "Button Group") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -1111,6 +1141,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray); 
         }
         if(this.context.fieldTypeArray[index].label === "True/False") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -1135,6 +1167,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray); 
         }
         if(this.context.fieldTypeArray[index].label === "Link") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -1159,6 +1193,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray); 
         }
         if(this.context.fieldTypeArray[index].label === "Post Object") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -1191,6 +1227,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
         }
         if(this.context.fieldTypeArray[index].label === "Page Link") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -1219,6 +1257,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
         }
         if(this.context.fieldTypeArray[index].label === "Relationship") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -1263,6 +1303,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
         }
         if(this.context.fieldTypeArray[index].label === "Taxonomy") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -1297,6 +1339,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
         }
         if(this.context.fieldTypeArray[index].label === "User") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -1329,6 +1373,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
         }
         if(this.context.fieldTypeArray[index].label === "Google Map") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -1357,6 +1403,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
         }
         if(this.context.fieldTypeArray[index].label === "Date Picker") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -1399,6 +1447,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
         }
         if(this.context.fieldTypeArray[index].label === "Date Time Picker") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -1441,6 +1491,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
         }
         if(this.context.fieldTypeArray[index].label === "Time Picker") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -1475,6 +1527,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
         }
         if(this.context.fieldTypeArray[index].label === "Color Picker") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index+1] = "";
@@ -1495,6 +1549,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
         }
         if(this.context.fieldTypeArray[index].label === "Message") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldTypeArray[index+1]= {label: "Message", value: "Message"}; 
@@ -1513,6 +1569,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);       
         }
         if(this.context.fieldTypeArray[index].label === "Accordion") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldTypeArray[index+1]= {label: "Accordion", value: "Accordion"}; 
@@ -1531,6 +1589,8 @@ export default class AddFieldComponent extends Component {
             this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);  
         }
         if(this.context.fieldTypeArray[index].label === "Tab") {
+            this.context.fieldIdArray[index+1] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index+1] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldTypeArray[index+1]= {label: "Tab", value: "Tab"}; 
@@ -1549,6 +1609,8 @@ export default class AddFieldComponent extends Component {
     updateFieldComponentFieldTypeChange(index) {
             if(this.context.fieldTypeArray[index].label === "Text") {
             // console.log("Text Inside", index);
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -1581,6 +1643,8 @@ export default class AddFieldComponent extends Component {
         }
         if(this.context.fieldTypeArray[index].label === "Text Area") {
             // console.log("Text Area Inside", index);
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -1612,6 +1676,8 @@ export default class AddFieldComponent extends Component {
             // }  
         }
         if(this.context.fieldTypeArray[index].label === "Number") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -1642,6 +1708,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesNumberArray(this.context.wrapperAttributesNumberArray);
         }
         if(this.context.fieldTypeArray[index].label === "Range") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -1670,6 +1738,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesRangeArray(this.context.wrapperAttributesRangeArray);           
         }
         if(this.context.fieldTypeArray[index].label === "Email") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -1694,6 +1764,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesEmailArray(this.context.wrapperAttributesEmailArray);                           
         }
         if(this.context.fieldTypeArray[index].label === "Url") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -1714,6 +1786,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesUrlArray(this.context.wrapperAttributesUrlArray);                           
         }
         if(this.context.fieldTypeArray[index].label === "Password") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -1736,6 +1810,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesPasswordArray(this.context.wrapperAttributesPasswordArray);                           
         }
         if(this.context.fieldTypeArray[index].label === "Image") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -1774,6 +1850,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesImageArray(this.context.wrapperAttributesImageArray);
         }
         if(this.context.fieldTypeArray[index].label === "File") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -1810,6 +1888,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesImageArray(this.context.wrapperAttributesFileArray);
         }
         if(this.context.fieldTypeArray[index].label === "Wysiwyg Editor") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -1836,6 +1916,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesWysiwygArray(this.context.wrapperAttributesWysiwygArray);
         }
         if(this.context.fieldTypeArray[index].label === "oEmbed") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -1854,6 +1936,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesOembedArray(this.context.wrapperAttributesOembedArray);
         }
         if(this.context.fieldTypeArray[index].label === "Select") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -1882,6 +1966,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesSelectArray(this.context.wrapperAttributesSelectArray);
         }
         if(this.context.fieldTypeArray[index].label === "Checkbox") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -1910,6 +1996,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesCheckBoxArray(this.context.wrapperAttributesCheckBoxArray)
         }
         if(this.context.fieldTypeArray[index].label === "Radio Button") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -1946,6 +2034,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesRadioButtonArray(this.context.wrapperAttributesRadioButtonArray);
         }
         if(this.context.fieldTypeArray[index].label === "Button Group") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -1982,6 +2072,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesButtonGroupArray(this.context.wrapperAttributesButtonGroupArray);
         }
         if(this.context.fieldTypeArray[index].label === "True/False") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -2004,6 +2096,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesTrueFalseArray(this.context.wrapperAttributesTrueFalseArray);
         }
         if(this.context.fieldTypeArray[index].label === "Link") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -2026,6 +2120,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesLinkArray(this.context.wrapperAttributesLinkArray);
         }
         if(this.context.fieldTypeArray[index].label === "Post Object") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -2056,6 +2152,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesPostObjectArray(this.context.wrapperAttributesPostObjectArray);
         }
         if(this.context.fieldTypeArray[index].label === "Page Link") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -2082,6 +2180,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesPageLinkArray(this.context.wrapperAttributesPageLinkArray);
         }
         if(this.context.fieldTypeArray[index].label === "Relationship") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -2124,6 +2224,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesRelationshipArray(this.context.wrapperAttributesRelationshipArray);
         }
         if(this.context.fieldTypeArray[index].label === "Taxonomy") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -2156,6 +2258,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesTaxonomyArray(this.context.wrapperAttributesTaxonomyArray);
         }
         if(this.context.fieldTypeArray[index].label === "User") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -2186,6 +2290,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesUserArray(this.context.wrapperAttributesUserArray);
         }
         if(this.context.fieldTypeArray[index].label === "Google Map") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -2212,6 +2318,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesGoogleMapArray(this.context.wrapperAttributesGoogleMapArray);
         }
         if(this.context.fieldTypeArray[index].label === "Date Picker") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -2252,6 +2360,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesDatePickerArray(this.context.wrapperAttributesDatePickerArray);
         }
         if(this.context.fieldTypeArray[index].label === "Date Time Picker") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -2292,6 +2402,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesDateTimePickerArray(this.context.wrapperAttributesDateTimePickerArray);
         }
         if(this.context.fieldTypeArray[index].label === "Time Picker") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -2324,6 +2436,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesTimePickerArray(this.context.wrapperAttributesTimePickerArray);
         }
         if(this.context.fieldTypeArray[index].label === "Color Picker") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldNameArray[index] = "";
@@ -2342,6 +2456,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesColorPickerArray(this.context.wrapperAttributesColorPickerArray);
         }
         if(this.context.fieldTypeArray[index].label === "Message") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldTypeArray[index]= {label: "Message", value: "Message"}; 
@@ -2358,6 +2474,8 @@ export default class AddFieldComponent extends Component {
             this.context.setWrapperAttributesMessageArray(this.context.wrapperAttributesMessageArray);       
         }
         if(this.context.fieldTypeArray[index].label === "Accordion") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldTypeArray[index]= {label: "Accordion", value: "Accordion"}; 
@@ -2374,6 +2492,8 @@ export default class AddFieldComponent extends Component {
             this.context.setConditionalLogicAccordionArray(this.context.conditionalLogicAccordionArray);
         }
         if(this.context.fieldTypeArray[index].label === "Tab") {
+            this.context.fieldIdArray[index] = 0;
+            this.context.setFieldIdArray(this.context.fieldIdArray);
             this.context.fieldLabelArray[index] = "";
             this.context.setFieldLabelArray(this.context.fieldLabelArray);
             this.context.fieldTypeArray[index]= {label: "Tab", value: "Tab"}; 
