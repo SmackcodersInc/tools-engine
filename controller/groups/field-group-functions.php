@@ -214,7 +214,7 @@ class FieldGroup
 		$field_grp_array['title'] = $grp['title'];
 		$fields=self::$fieldInst->getFields($grp['ID']);
 		$result['field_group_name'] = $grp['title'];
-		$url=admin_url('post.php?post=' . $grp['$id'] . '&action=edit');
+		$url=admin_url('post.php?post=' . $grp['ID'] . '&action=edit');
 		 if($grp['title']){
 			 $result['success']= true;
 		 }
@@ -228,7 +228,6 @@ class FieldGroup
 	   
 	   $result['location']=$grp['location'];
 	   $result['url']=$url;
-	  	
 		echo wp_json_encode($result);
 		wp_die();	
        

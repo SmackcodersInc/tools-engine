@@ -199,8 +199,7 @@ class SmackFieldtype{
         if( $values !== null ) {
             $_POST['ultimate_smack_fields'] = $values;
         }
-        
-        // Bail early if no data to save.
+                // Bail early if no data to save.
         if( empty($_POST['ultimate_smack_fields']) ) {
             return false;
         }
@@ -318,7 +317,6 @@ class SmackFieldtype{
         
     }
     public static function savePost( $post_id, $post ) {
-		 
 		if( !self::$instance->allowSavePost($post) ) {
 			return $post_id;
 		}
