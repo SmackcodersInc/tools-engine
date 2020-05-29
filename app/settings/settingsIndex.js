@@ -812,6 +812,9 @@ export default class SettingsIndex extends Component {
             
             if(response.status === 200) {
                 console.log("Ajax Response", response.data);
+                for(var i=0; i<response.data.fields.length; i++) {
+                    this.context.fieldIdArray[i] = response.data.fields[i].ID
+                }
                 this.context.url = response.data.url;
                 this.context.setUrl(this.context.url);
                 if(!this.context.fieldGroupNameStatus) {
@@ -821,8 +824,7 @@ export default class SettingsIndex extends Component {
                 this.context.fieldGroupNameStatus = response.data.success;                
                 this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
                 this.context.addNewFieldGroupName = response.data.field_group_name;
-                this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName);
-                
+                this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName);                
             }
         }
         catch (e) {

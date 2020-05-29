@@ -539,6 +539,17 @@ export default class AddFieldComponent extends Component {
         } 
     }
 
+    checkedAllowCustomCheckBox(index) {
+        if(this.context.allowCustomCheckBoxArray[index] == 1) {
+            this.state.allowCustom = "yes"
+            return true;
+        }
+        if(this.context.allowCustomCheckBoxArray[index] == 0) {
+            this.state.allowCustom = "no"
+            return false;
+        } 
+    }
+
     checkConditionalLogic(index) {
         if(this.context.fieldTypeArray[index].label === "Text") {
             if(this.context.conditionalLogicArray[index] == 1) {
@@ -3470,14 +3481,14 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Choices</b></label><p><i>Enter each choice on a new line.</i></p><p><i>For more control, you may specify both a value and label like this:</i></p> <p><i>red: Red</i></p></td>
                                 <td className="border" colspan="9">
-                                <textarea class="form-control rounded-0" id="checkoxTextarea2" rows="3" onChange={(event)=>{this.context.choicesCheckBoxArray[index] = event.target.value; this.context.setChoicesCheckBoxArray(this.context.choicesCheckBoxArray)}}></textarea>
+                                <textarea class="form-control rounded-0" id="checkoxTextarea2" rows="3" value={this.context.choicesCheckBoxArray} onChange={(event)=>{this.context.choicesCheckBoxArray[index] = event.target.value; this.context.setChoicesCheckBoxArray(this.context.choicesCheckBoxArray)}}></textarea>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Allow Custom</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({allowCustom: "yes"}); this.context.allowCustomCheckBoxArray[index] = 1; this.context.setAllowCustomCheckBoxArray(this.context.allowCustomCheckBoxArray); } else {this.setState({allowCustom: "no"}); this.context.allowCustomCheckBoxArray[index] = 0; this.context.setAllowCustomCheckBoxArray(this.context.allowCustomCheckBoxArray); } }}/>
+                                        <input type="checkbox" checked={this.checkedAllowCustomCheckBox(index)} onClick={(event)=>{if(event.target.checked){this.setState({allowCustom: "yes"}); this.context.allowCustomCheckBoxArray[index] = 1; this.context.setAllowCustomCheckBoxArray(this.context.allowCustomCheckBoxArray); } else {this.setState({allowCustom: "no"}); this.context.allowCustomCheckBoxArray[index] = 0; this.context.setAllowCustomCheckBoxArray(this.context.allowCustomCheckBoxArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.allowCustom == "yes") ? "left" : "right"}}>{this.state.allowCustom} </span>                                    
                                     </label>  
                                     <label> Allow 'custom' values to be added </label>                                  
