@@ -44,13 +44,14 @@ class PostView
 		return self::$instance;
 	}
 	public static function doHooks(){
-
+		
 		add_action('load-post.php',		array(self::$instance, 'startView'));
 		add_action('load-post-new.php',	array(self::$instance, 'startView'));
+		add_action( 'save_post', array(self::$instance,'save_field_data'));
 		//add_action('wp_ajax_saveFields',array(self::$instance, 'postSave'), 10, 2);
 	   
 	}
-
+    
 	public static function startView(){
        
 		global $typenow;
@@ -857,7 +858,7 @@ class PostView
 		self::$instance->renderFields( $fields, $post->ID, 'div', 'label' );
 	}
 public static function renderFields( $fields, $post_id = 0, $el = 'div', $instruction = 'label' ) {
-	
+
 	// Parameter order changed in ACF 5.6.9.
 	if( is_array($post_id) ) {
 		$args = func_get_args();
@@ -877,6 +878,8 @@ public static function renderFields( $fields, $post_id = 0, $el = 'div', $instru
 				$field['value'] = self::$instance->getValue( $post_id, $field );
 			}*/ 
 			self::$instance->renderFieldWrap( $field, $el, $instruction );
+		
+			//add_action( 'save_post', array(self::$instance,'save_amenities') );
 		}
 	}
 	
@@ -954,7 +957,7 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 		$wrapper['data-conditions'] = $field['conditions'];
 	}
 	//error_log(print_r(['fields' =>$field],true),3,'/var/log/err1.log');
-	
+	global $post;
 	$attributes_html = self::$instance->escAttrs( $wrapper );
 	echo "<$element $attributes_html>" . "\n";
 		if( $element !== 'td' ) {
@@ -964,12 +967,59 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 			echo "</$inner_element>" . "\n";
 		}
 		echo "<$inner_element class=\"acf-input\">" . "\n";
-		self::$smacktypeInst->renderField( $field );
-			
+	
+		//$field_value = get_post_meta( $post->ID, '', true );
+		$field_value=get_post_meta( get_the_ID(), $field['value'], true );
+		
+		wp_nonce_field( 'save_amenity', 'amenity_nonce' );
+
+		update_post_meta($post->ID,$field['label'],$field['key']);
+		update_post_meta($post->ID,'_'.$field['label'],$field['value']);
+	if($field['type']=='Text'){
+		echo '<input type="text"  id="smack_text_field" name="smack_text_field" value="'.get_post_meta( get_the_ID(), 'smack_text_field', true ).'"/>';
+	}
+    if($field['type']== 'Text Area'){
+		echo '<input type="textarea"  id="smack_textarea_field" name="smack_textarea_field" value="'.get_post_meta( get_the_ID(), 'smack_textarea_field', true ).'"/>';
+	}
+    if($field['type']=='Number'){
+		echo '<input type="number"  id="smack_number_field" name="smack_number_field" value="'.get_post_meta( get_the_ID(), 'smack_number_field', true ).'"/>';
+	}
+	if($field['type']== 'Range'){
+		echo '<input type="range"  id="smack_range_field" name="smack_range_field" value="'.get_post_meta( get_the_ID(), 'smack_range_field', true ).'"/>';
+	}
+	if($field['type']== 'Email'){
+		echo '<input type="email"  id="smack_email_field" name="smack_email_field" value="'.get_post_meta( get_the_ID(), 'smack_email_field', true ).'"/>';
+	}
+	if($field['type']== 'Password'){
+		echo '<input type="password"  id="smack_password_field" name="smack_password_field" value="'.get_post_meta( get_the_ID(), 'smack_password_field', true ).'"/>';
+	}
 		echo "</$inner_element>" . "\n";
 	echo "</$element>" . "\n";
-
+	
 }
+public static function save_field_data( $post_id ) {
+    if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
+    if ( $parent_id = wp_is_post_revision( $post_id ) ) {
+        $post_id = $parent_id;
+	}
+	$fields = [
+	 'smack_text_field',
+	 'smack_textarea_field',
+	 'smack_number_field',
+	 'smack_range_field',
+	 'smack_email_field',
+	 'smack_password+field',
+        
+    ];
+  	
+    foreach ( $fields as $field ) {
+        if ( array_key_exists( $field, $_POST ) ) {
+            update_post_meta( $post_id, $field, sanitize_text_field( $_POST[$field] ) );
+        }
+     }
+}
+
+
 public static function escAttrs( $attrs ) {
 	$html = '';
 	

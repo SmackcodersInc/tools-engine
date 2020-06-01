@@ -109,7 +109,7 @@ class UltimateFields
 			'name'				=> '',
 			'prefix'			=> '',
 			'type'				=> 'text',
-			//'value'				=> null,
+			'value'				=> null,
 			'menu_order'		=> 0,
 			'instructions'		=> '',
 			'required'			=> false,
