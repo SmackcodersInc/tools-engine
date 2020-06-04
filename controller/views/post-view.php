@@ -48,6 +48,8 @@ class PostView
 		add_action('load-post.php',		array(self::$instance, 'startView'));
 		add_action('load-post-new.php',	array(self::$instance, 'startView'));
 		add_action( 'save_post', array(self::$instance,'save_field_data'));
+	//	add_action('save_post', 	array(self::$instance, function() use ( $_POST['ultimate-smack-field'] ) {  save_field_data( $_POST['ultimate-smack-field'] ); }));
+
 		//add_action('wp_ajax_saveFields',array(self::$instance, 'postSave'), 10, 2);
 	   
 	}
@@ -967,14 +969,15 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 			echo "</$inner_element>" . "\n";
 		}
 		echo "<$inner_element class=\"acf-input\">" . "\n";
-	
+	        // self::$smacktypeInst->renderfield($field);
 		//$field_value = get_post_meta( $post->ID, '', true );
-		$field_value=get_post_meta( get_the_ID(), $field['value'], true );
-		
-		wp_nonce_field( 'save_amenity', 'amenity_nonce' );
+	//	$field_value=get_post_meta( get_the_ID(), $field['value'], true );
+		$fieldval=get_post_field($field['label'],$post->ID);
+		//error_log(print_r(['field' => $_POST['fields']],true),3,'/var/log/err2.log');
+	//	wp_nonce_field( 'save_amenity', 'amenity_nonce' );
 
-		update_post_meta($post->ID,$field['label'],$field['key']);
-		update_post_meta($post->ID,'_'.$field['label'],$field['value']);
+	//	update_post_meta($post->ID,$field['label'],$field['key']);
+	//	update_post_meta($post->ID,'_'.$field['label'],$field['value']);
 	if($field['type']=='Text'){
 		echo '<input type="text"  id="smack_text_field" name="smack_text_field" value="'.get_post_meta( get_the_ID(), 'smack_text_field', true ).'"/>';
 	}
@@ -993,11 +996,89 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 	if($field['type']== 'Password'){
 		echo '<input type="password"  id="smack_password_field" name="smack_password_field" value="'.get_post_meta( get_the_ID(), 'smack_password_field', true ).'"/>';
 	}
+	if($field['type']== 'Image'){
+		//echo '<input type="image"  id="smack_image_field" name="smack_image_field" value="'.get_post_meta( get_the_ID(), 'smack_image_field', true ).'"/>';
+	
+	}
+	if($field['type']=='oEmbed'){
+
+	
+	$atts = array(
+		'class' => 'acf-oembed',
+	);
+	
+	?>
+
+	<div <?php self::$instance->escAttrs($atts) ?>>
+	
+	<?php self::$instance->smack_get_hidden_input(array( 'class' => 'input-value', 'name' => $field['name'], 'value' => $field['value'] )); ?>
+	
+	<div class="title">
+		<?php self::$instance->smack_get_text_input(array( 'class' => 'input-search', 'value' => $field['value'], 'placeholder' => __("Enter URL", 'acf'), 'autocomplete' => 'off'  )); ?>
+		<div class="acf-actions -hover">
+			<a data-name="clear-button" href="#" class="acf-icon -cancel grey"></a>
+		</div>
+	</div>
+	
+	<div class="canvas">
+		<div class="canvas-media">
+			<?php if( $field['value'] ) {
+				echo self::$instance->wp_oembed_get($field['value'], $field['width'], $field['height']);
+			} ?>
+		</div>
+		<i class="acf-icon -picture hide-if-value"></i>
+	</div>
+	
+</div>
+<?php
+}
 		echo "</$inner_element>" . "\n";
 	echo "</$element>" . "\n";
 	
 }
+public static function smack_get_hidden_input( $attrs = array() ) {
+	return sprintf( '<input type="hidden" %s/>', self::$instance->escAttrs($attrs) );
+}
+public static function wp_oembed_get( $url = '', $width = 0, $height = 0 ) {
+		
+	// vars
+	$embed = '';
+	$res = array(
+		'width'		=> $width,
+		'height'	=> $height
+	);
+	
+	
+	// get emebed
+	$embed = @wp_oembed_get( $url, $res );
+	
+	
+	// try shortcode
+	if( !$embed ) {
+		
+		 // global
+		global $wp_embed;
+		
+		
+		// get emebed
+		$embed = $wp_embed->shortcode($res, $url);
+	
+	}
+			
+	
+	// return
+	return $embed;
+}
+
+public static function smack_get_text_input( $attrs = array() ) {
+	$attrs = wp_parse_args($attrs, array(
+		'type' => 'text'
+	));
+	//error_log(print_r(['htmlinacf' =>'<input %s/>', acf_esc_attrs($attrs)],true),3,'/var/log/err1.log');
+	return sprintf( '<input %s/>', self::$instance->escAttrs($attrs) );
+}
 public static function save_field_data( $post_id ) {
+	
     if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
     if ( $parent_id = wp_is_post_revision( $post_id ) ) {
         $post_id = $parent_id;
@@ -1008,10 +1089,12 @@ public static function save_field_data( $post_id ) {
 	 'smack_number_field',
 	 'smack_range_field',
 	 'smack_email_field',
-	 'smack_password+field',
+	 'smack_password_field',
+	 'smack_image_field',
         
-    ];
-  	
+	];
+	//error_log(print_r(['smackfieldpost' => $_POST],true),3,'/var/log/err2.log');
+	
     foreach ( $fields as $field ) {
         if ( array_key_exists( $field, $_POST ) ) {
             update_post_meta( $post_id, $field, sanitize_text_field( $_POST[$field] ) );

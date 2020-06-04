@@ -198,7 +198,6 @@ class FieldGroup
 					
 					}
 					
-					
 					}
 					$field1=self::$fieldInst->updateField( $newArray, $specific ,$action);	
 					

@@ -147,7 +147,7 @@ class Admin
 		/*add_meta_box('ultimate-field-group-fields',"Fields", array(self::$instance, 'fieldDisplay'), 'ultimate-field-group', 'normal', 'high');
 		add_meta_box('ultimate-field-group-locations', "Location", array(self::$instance, 'locationDisplay'), 'ultimate-field-group', 'normal', 'high');
 		add_meta_box('ultimate-field-group-options', "Settings", array(self::$instance, 'settingsDisplay'), 'ultimate-field-group', 'normal', 'high');*/
-		add_meta_box('ultimate-field-group-options', "Root", array(self::$instance, 'rootDiv'), 'ultimate-field-group', 'normal', 'high');
+		add_meta_box('ultimate-field-group-options',  "Root", array(self::$instance, 'rootDiv'), 'ultimate-field-group', 'normal', 'high');
 		add_meta_box('submitdiv', 'Save Custom Fields', 'post_submit_meta_box', 'ultimate-field-group', 'side', 'core');
 		add_action('post_submitbox_misc_actions',	array(self::$instance, 'postSubmitboxMiscActions'), 10, 0);
 		
