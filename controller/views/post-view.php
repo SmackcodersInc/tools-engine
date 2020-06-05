@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class PostView
 {
-	protected static $instance = null,$widgetInst,$smacktypeInst,$attachInst,$comInst,$plugin,$helperInst,$groupInst,$formTaxInst,$fieldInst,$formmenuInst,$ultimatefield,$userInst;
+	protected static $instance = null,$widgetInst,$smacktypeInst,$attachInst,$comInst,$plugin,$helperInst,$groupInst,$formTaxInst,$fieldInst,$formmenuInst,$ultimatefield,$userInst,$smacktextInst;
 
 	/**
 	 * PostView constructor.
@@ -39,6 +39,7 @@ class PostView
 			self::$attachInst=Attachments::getInstance();
 			self::$smacktypeInst=SmackFieldtype::getInstance();
 			self::$ultimatefield=UltimateFields::getInstance();
+			//self::$smacktextInst=SmackfieldText::getInstance();
 			self::$instance->doHooks();
 		}
 		return self::$instance;
@@ -48,6 +49,7 @@ class PostView
 		add_action('load-post.php',		array(self::$instance, 'startView'));
 		add_action('load-post-new.php',	array(self::$instance, 'startView'));
 		add_action( 'save_post', array(self::$instance,'save_field_data'));
+	//	add_action('current_screen',array(self::$instance, 'current_screen'));
 	//	add_action('save_post', 	array(self::$instance, function() use ( $_POST['ultimate-smack-field'] ) {  save_field_data( $_POST['ultimate-smack-field'] ); }));
 
 		//add_action('wp_ajax_saveFields',array(self::$instance, 'postSave'), 10, 2);
@@ -110,6 +112,7 @@ class PostView
 				if($operator=='is equal to'){
 					if($posttypes=='Post Type'){
 						if($posttype=='Post'){
+							//self::$instance->groupinpost($id,$title,$post_type,$context,$priority,$fieldGroup);
 							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),'post', $context, $priority, array('field_group' => $fieldGroup) );
 						}
 						else if($posttype=='Page'){
@@ -847,17 +850,24 @@ class PostView
 	    }
 	}
 }
-
-    
-		
-	
+public function current_screen() {
+	self::$instance->add_meta_boxes;
+	global $wp_post_statuses;
+	$wp_post_statuses['publish']->label_count = _n_noop( 'Active <span class="count">(%s)</span>', 'Active <span class="count">(%s)</span>', 'smack-custom-fields' );
+}
+	public static function groupinpost($id,$title,$post_type,$context,$priority,$fieldGroup){
+		add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+	}
 	public static function renderMetaBox( $post, $metabox ) {
-		$id = $metabox['id'];
+	$id = $metabox['id'];
 		$field_group = $metabox['args']['field_group'];
 	
 		$fields = self::$ultimatefield->getFields( $field_group );
 		
 		self::$instance->renderFields( $fields, $post->ID, 'div', 'label' );
+	
+	
+	
 	}
 public static function renderFields( $fields, $post_id = 0, $el = 'div', $instruction = 'label' ) {
 
@@ -969,19 +979,11 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 			echo "</$inner_element>" . "\n";
 		}
 		echo "<$inner_element class=\"acf-input\">" . "\n";
-	        // self::$smacktypeInst->renderfield($field);
-		//$field_value = get_post_meta( $post->ID, '', true );
-	//	$field_value=get_post_meta( get_the_ID(), $field['value'], true );
-		$fieldval=get_post_field($field['label'],$post->ID);
-		//error_log(print_r(['field' => $_POST['fields']],true),3,'/var/log/err2.log');
-	//	wp_nonce_field( 'save_amenity', 'amenity_nonce' );
-
-	//	update_post_meta($post->ID,$field['label'],$field['key']);
-	//	update_post_meta($post->ID,'_'.$field['label'],$field['value']);
-	if($field['type']=='Text'){
+	       
+    if($field['type']=='Text'){
 		echo '<input type="text"  id="smack_text_field" name="smack_text_field" value="'.get_post_meta( get_the_ID(), 'smack_text_field', true ).'"/>';
 	}
-    if($field['type']== 'Text Area'){
+   if($field['type']== 'Text Area'){
 		echo '<input type="textarea"  id="smack_textarea_field" name="smack_textarea_field" value="'.get_post_meta( get_the_ID(), 'smack_textarea_field', true ).'"/>';
 	}
     if($field['type']=='Number'){
@@ -997,44 +999,114 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 		echo '<input type="password"  id="smack_password_field" name="smack_password_field" value="'.get_post_meta( get_the_ID(), 'smack_password_field', true ).'"/>';
 	}
 	if($field['type']== 'Image'){
-		//echo '<input type="image"  id="smack_image_field" name="smack_image_field" value="'.get_post_meta( get_the_ID(), 'smack_image_field', true ).'"/>';
-	
-	}
-	if($field['type']=='oEmbed'){
+		
+	//	self::$instance->media_selector_settings_page_callback();
+		?>
+		<label for="upload_image">
+    <input id="upload_image" type="text" size='40' name="ad_image" value="http://." /> 
+    <input id="upload_image_button" class="button" type="button" value="Upload Image" />
+    <br />
+</label>
 
-	
-	$atts = array(
-		'class' => 'acf-oembed',
-	);
-	
-	?>
-
-	<div <?php self::$instance->escAttrs($atts) ?>>
-	
-	<?php self::$instance->smack_get_hidden_input(array( 'class' => 'input-value', 'name' => $field['name'], 'value' => $field['value'] )); ?>
-	
-	<div class="title">
-		<?php self::$instance->smack_get_text_input(array( 'class' => 'input-search', 'value' => $field['value'], 'placeholder' => __("Enter URL", 'acf'), 'autocomplete' => 'off'  )); ?>
-		<div class="acf-actions -hover">
-			<a data-name="clear-button" href="#" class="acf-icon -cancel grey"></a>
-		</div>
-	</div>
-	
-	<div class="canvas">
-		<div class="canvas-media">
-			<?php if( $field['value'] ) {
-				echo self::$instance->wp_oembed_get($field['value'], $field['width'], $field['height']);
-			} ?>
-		</div>
-		<i class="acf-icon -picture hide-if-value"></i>
-	</div>
-	
-</div>
 <?php
+add_action('admin_enqueue_scripts', 'my_admin_scripts');
+
+function my_admin_scripts() {
+    if (isset($_GET['page']) && $_GET['page'] == 'my_plugin_page') {
+        wp_enqueue_media();
+        wp_register_script('my-admin-js', WP_PLUGIN_URL.'/my-plugin/my-admin.js', array('jquery'));
+        wp_enqueue_script('my-admin-js');
+    }
 }
+
+?>
+
+<script>
+    jQuery(document).ready(function($){
+		var custom_uploader;
+
+
+$('#upload_image_button').click(function(e) {
+
+	e.preventDefault();
+
+	//If the uploader object has already been created, reopen the dialog
+	if (custom_uploader) {
+		custom_uploader.open();
+		return;
+	}
+
+	//Extend the wp.media object
+	custom_uploader = wp.media.frames.file_frame = wp.media({
+		title: 'Choose Image',
+		button: {
+			text: 'Choose Image'
+		},
+		multiple: true
+	});
+	custom_uploader.on('select', function() {
+            console.log(custom_uploader.state().get('selection').toJSON());
+            attachment = custom_uploader.state().get('selection').first().toJSON();
+            $('#upload_image').val(attachment.url);
+        });
+
+        //Open the uploader dialog
+        custom_uploader.open();
+
+    });
+
+
+});
+    </script>
+	
+	<?php	//echo '<input type="image"  id="smack_image_field" name="smack_image_field" value="'.get_post_meta( get_the_ID(), 'smack_image_field', true ).'"/>';
+		add_filter( 'wp_get_attachment_image_src', 'my_get_attachment_image_src', 10, 4);
+	}
+	if($field['type']== 'Wysiwyg Editor'){
+	?>	
+	
+	<textarea name="bodyText" style="width:500px;height:200px;font-size:<?php echo "text" ?>"></textarea>
+	
+<?php	
+
+}
+
+	if($field['type']=='oEmbed'){
+		echo '<input type="url"  id="smack_oembed_field" name="smack_oembed_field" value="'.get_post_meta( get_the_ID(), 'smack_oembed_field', true ).'"/>';
+	}
+
 		echo "</$inner_element>" . "\n";
 	echo "</$element>" . "\n";
 	
+}
+		
+public static function media_selector_settings_page_callback() {
+
+	// Save attachment ID
+	if ( isset( $_POST['submit_image_selector'] ) && isset( $_POST['image_attachment_id'] ) ) :
+		update_option( 'media_selector_attachment_id', absint( $_POST['image_attachment_id'] ) );
+	endif;
+
+	wp_enqueue_media();
+
+	?><form method='post'>
+		<div class='image-preview-wrapper'>
+			<img id='image-preview' src='<?php echo wp_get_attachment_url( get_option( 'media_selector_attachment_id' ) ); ?>' height='100'>
+		</div>
+		<input id="upload_image_button" type="button" class="button" value="<?php _e( 'Upload image' ); ?>" />
+		<input type='hidden' name='image_attachment_id' id='image_attachment_id' value='<?php echo get_option( 'media_selector_attachment_id' ); ?>'>
+		<input type="submit" name="submit_image_selector" value="Save" class="button-primary">
+	</form><?php
+}
+public static function my_get_attachment_image_src($image, $attachment_id, $size, $icon){
+    if (empty($attachment_id)) return $image;
+    if (
+        (string) intval($attachment_id) != (string) $attachment_id && 
+        $attachment_id != ''
+    ) {
+        $image[0]= $attachment_id;
+    }
+    return $image;
 }
 public static function smack_get_hidden_input( $attrs = array() ) {
 	return sprintf( '<input type="hidden" %s/>', self::$instance->escAttrs($attrs) );
@@ -1085,15 +1157,17 @@ public static function save_field_data( $post_id ) {
 	}
 	$fields = [
 	 'smack_text_field',
+	 'editor1',
 	 'smack_textarea_field',
 	 'smack_number_field',
 	 'smack_range_field',
 	 'smack_email_field',
 	 'smack_password_field',
-	 'smack_image_field',
+	 'ad_image',
+	 'smack_oembed_field',
+	 'image',
         
 	];
-	//error_log(print_r(['smackfieldpost' => $_POST],true),3,'/var/log/err2.log');
 	
     foreach ( $fields as $field ) {
         if ( array_key_exists( $field, $_POST ) ) {
