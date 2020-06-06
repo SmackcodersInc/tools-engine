@@ -999,25 +999,28 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 		echo '<input type="password"  id="smack_password_field" name="smack_password_field" value="'.get_post_meta( get_the_ID(), 'smack_password_field', true ).'"/>';
 	}
 	if($field['type']== 'Image'){
-		
-	//	self::$instance->media_selector_settings_page_callback();
-		?>
-		<label for="upload_image">
-    <input id="upload_image" type="text" size='40' name="ad_image" value="http://." /> 
-    <input id="upload_image_button" class="button" type="button" value="Upload Image" />
-    <br />
-</label>
+	
+	$attachment_id=$_POST['ad_image'];
+//
+	echo wp_get_attachment_image( $attachment_id , 'thumbnail' );
 
-<?php
-add_action('admin_enqueue_scripts', 'my_admin_scripts');
+	
+		echo '<label for="upload_image">';
+   echo ' <input id="upload_image" type="text" size="40" name="ad_image" value="http://'.get_post_meta( get_the_ID(), 'ad_image', true ).'" />';
+   echo ' <input id="upload_image_button" class="button" type="button" value="Add Image" />';
+   echo' <br />';
+echo '</label>';
+echo '<p id="image" value="'.wp_get_attachment_image_src($_POST['ad_image']).'">';
 
-function my_admin_scripts() {
+add_action('admin_enqueue_scripts', array(self::$instance,'my_admin_scripts'));
+
+/*function my_admin_scripts() {
     if (isset($_GET['page']) && $_GET['page'] == 'my_plugin_page') {
         wp_enqueue_media();
         wp_register_script('my-admin-js', WP_PLUGIN_URL.'/my-plugin/my-admin.js', array('jquery'));
         wp_enqueue_script('my-admin-js');
     }
-}
+}*/
 
 ?>
 
@@ -1038,16 +1041,17 @@ $('#upload_image_button').click(function(e) {
 
 	//Extend the wp.media object
 	custom_uploader = wp.media.frames.file_frame = wp.media({
-		title: 'Choose Image',
+		title: 'Select',
 		button: {
-			text: 'Choose Image'
+			text: 'Select'
 		},
 		multiple: true
 	});
 	custom_uploader.on('select', function() {
             console.log(custom_uploader.state().get('selection').toJSON());
             attachment = custom_uploader.state().get('selection').first().toJSON();
-            $('#upload_image').val(attachment.url);
+           // $('#upload_image').val(attachment.url);
+		   $('#upload_image').val(attachment.id);
         });
 
         //Open the uploader dialog
@@ -1059,10 +1063,61 @@ $('#upload_image_button').click(function(e) {
 });
     </script>
 	
-	<?php	//echo '<input type="image"  id="smack_image_field" name="smack_image_field" value="'.get_post_meta( get_the_ID(), 'smack_image_field', true ).'"/>';
+	<?php	
 		add_filter( 'wp_get_attachment_image_src', 'my_get_attachment_image_src', 10, 4);
 	}
-	if($field['type']== 'Wysiwyg Editor'){
+	if($field['type'] == 'File'){
+		echo '<label for="upload_image">';
+		echo ' <input id="upload_file" type="text" size="40" name="ad_file" value="http://'.get_post_meta( get_the_ID(), 'ad_file', true ).'" />';
+		echo ' <input id="upload_file_button" class="button" type="button" value="Add File" />';
+		echo' <br />';
+	 echo '</label>';
+	 add_action('admin_enqueue_scripts', array(self::$instance,'my_admin_scripts'));
+
+	 
+	 ?>
+
+<script>
+    jQuery(document).ready(function($){
+		var custom_uploader;
+
+
+$('#upload_file_button').click(function(e) {
+
+	e.preventDefault();
+
+	//If the uploader object has already been created, reopen the dialog
+	if (custom_uploader) {
+		custom_uploader.open();
+		return;
+	}
+
+	//Extend the wp.media object
+	custom_uploader = wp.media.frames.file_frame = wp.media({
+		title: 'Select',
+		button: {
+			text: 'Select'
+		},
+		multiple: true
+	});
+	custom_uploader.on('select', function() {
+            console.log(custom_uploader.state().get('selection').toJSON());
+            attachment = custom_uploader.state().get('selection').first().toJSON();
+            $('#upload_file').val(attachment.url);
+		  // $('#upload_image').val(attachment.id);
+        });
+
+        //Open the uploader dialog
+        custom_uploader.open();
+
+    });
+
+
+});
+    </script>
+<?php
+	}
+	if($field['type'] == 'Wysiwyg Editor'){
 	?>	
 	
 	<textarea name="bodyText" style="width:500px;height:200px;font-size:<?php echo "text" ?>"></textarea>
@@ -1079,7 +1134,13 @@ $('#upload_image_button').click(function(e) {
 	echo "</$element>" . "\n";
 	
 }
-		
+public static function my_admin_scripts() {
+    if (isset($_GET['page']) && $_GET['page'] == 'my_plugin_page') {
+        wp_enqueue_media();
+        wp_register_script('my-admin-js', WP_PLUGIN_URL.'/my-plugin/my-admin.js', array('jquery'));
+        wp_enqueue_script('my-admin-js');
+    }
+}		
 public static function media_selector_settings_page_callback() {
 
 	// Save attachment ID
@@ -1164,6 +1225,7 @@ public static function save_field_data( $post_id ) {
 	 'smack_email_field',
 	 'smack_password_field',
 	 'ad_image',
+	 'ad_file',
 	 'smack_oembed_field',
 	 'image',
         
