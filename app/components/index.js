@@ -31,6 +31,9 @@ export default class Index extends Component {
     }
 
     componentDidMount() {
+        document.getElementById("postbox-container-1").style.display = "none";
+        document.getElementById("postbox-container-2").style.width = "135%";
+        
         var ref = window.location.href;        
         var page = this.parseQueryString("?", ref);
         console.log("Reference", page);
@@ -550,27 +553,27 @@ export default class Index extends Component {
                     </div> 
                     </> }
                     <h1>Fields</h1>
-                    <div className="">
+                    
                     <table className="border">
                     <tr style={this.styles.headerWrapper} >
-                        <th style={{width: "5%"}}>Order</th>
-                        <th style={{width: "5%"}}>Label</th>
-                        <th style={{width: "5%"}}>Name</th>
-                        <th style={{width: "5%"}}>Type</th>
+                        <th style={{width: "34%"}}>Order</th>
+                        <th style={{width: "34%"}}>Label</th>
+                        <th style={{width: "34%"}}>Name</th>
+                        <th style={{width: "34%"}}>Type</th>
                     </tr>
                     </table>
-                    </div>
+                    
                     {(!this.state.showFieldDetails) ?
-                    <div>
+                    
                         <table className="border">                        
                             <tr>
-                                <td style={{width:"5%"}}>No fields. Click the + Add Field button to create your first field.</td>
+                                <td style={{width:"3%"}}>No fields. Click the + Add Field button to create your first field.</td>
                             </tr>
                             <tr>
-                                <button type="button" className="btn btn-primary btn-sm float-right" onClick={(event)=>{this.setState({showFieldDetails: true}); this.context.addedFieldsComponentArray.push(0); this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray)}}>Add Field</button>
+                                <button className="form-control" type="button" className="smack-btn smack-btn-primary btn-sm float-right" onClick={(event)=>{this.setState({showFieldDetails: true}); this.context.addedFieldsComponentArray.push(0); this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray)}}>Add Field</button>
                             </tr>
                         </table>
-                    </div>
+                   
                     : <AddFieldComponent/> 
                     }             
             </div>

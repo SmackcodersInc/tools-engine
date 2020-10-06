@@ -497,18 +497,18 @@ export default class AddFieldComponent extends Component {
 
     checkShowMediaUploadButtons(index) {
         if(this.context.showMediaUploadButtonsWysiwygArray[index] == 1) {
-            this.state.showMediaUploadButtons = "yes"
+            this.state.showMediaUploadButtons = "yes";
             return true;
         }
         if(this.context.showMediaUploadButtonsWysiwygArray[index] == 0) {
-            this.state.showMediaUploadButtons = "no"
+            this.state.showMediaUploadButtons = "no";
             return false;
         }
     }
 
     checkDelayInitialization(index) {
         if(this.context.showMediaUploadButtonsWysiwygArray[index] == 1) {
-            this.state.showMediaUploadButtons = "yes"
+            this.state.showMediaUploadButtons = "yes";
             return true;
         }
         if(this.context.showMediaUploadButtonsWysiwygArray[index] == 0) {
@@ -519,33 +519,44 @@ export default class AddFieldComponent extends Component {
 
     checkAllowNullSelect(index) {
         if(this.context.allowNullSelectArray[index] == 1) {
-            this.state.allowNull = "yes"
+            this.state.allowNull = "yes";
             return true;
         }
         if(this.context.allowNullSelectArray[index] == 0) {
-            this.state.allowNull = "no"
+            this.state.allowNull = "no";
             return false;
         } 
     }
 
     checkSelectMultipleValuesSelect(index) {
         if(this.context.selectMultipleValuesSelectArray[index] == 1) {
-            this.state.selectMultipleValues = "yes"
+            this.state.selectMultipleValues = "yes";
             return true;
         }
         if(this.context.selectMultipleValuesSelectArray[index] == 0) {
-            this.state.selectMultipleValues = "no"
+            this.state.selectMultipleValues = "no";
             return false;
         } 
     }
 
     checkedAllowCustomCheckBox(index) {
         if(this.context.allowCustomCheckBoxArray[index] == 1) {
-            this.state.allowCustom = "yes"
+            this.state.allowCustom = "yes";
             return true;
         }
         if(this.context.allowCustomCheckBoxArray[index] == 0) {
-            this.state.allowCustom = "no"
+            this.state.allowCustom = "no";
+            return false;
+        } 
+    }
+
+    checkedToggleCheckBox(index) {
+        if(this.context.toggleCheckBoxArray[index] == 1) {
+            this.state.toggle = "yes";
+            return true;
+        }
+        if(this.context.toggleCheckBoxArray[index] == 0) {
+            this.state.toggle = "no";
             return false;
         } 
     }
@@ -660,7 +671,27 @@ export default class AddFieldComponent extends Component {
                 this.state.conditionalLogic = "no"
                 return false;
             }
-        }      
+        } 
+        if(this.context.fieldTypeArray[index].label === "Select") {
+            if(this.context.conditionalLogicSelectArray [index] == 1) {
+                this.state.conditionalLogic = "yes"
+                return true;
+            }
+            if(this.context.conditionalLogicSelectArray [index] == 0) {
+                this.state.conditionalLogic = "no"
+                return false;
+            }
+        }
+        if(this.context.fieldTypeArray[index].label === "Checkbox") {
+            if(this.context.conditionalLogicCheckBoxArray[index] == 1) {
+                this.state.conditionalLogic = "yes"
+                return true;
+            }
+            if(this.context.conditionalLogicCheckBoxArray[index] == 0) {
+                this.state.conditionalLogic = "no"
+                return false;
+            }
+        }
     }
 
     addTextFieldComponent(index) {  
@@ -2522,22 +2553,22 @@ export default class AddFieldComponent extends Component {
     render() {      
             return(
             (this.context.addedFieldsComponentArray.length > 0) ?
-            <div className="container">
+            <div >
                 {this.context.addedFieldsComponentArray.map((addedFieldComponent, index) => {
                 return(
                 <>
                 <table className="border">
-                    <tr style={{backgroundColor: "#007bff"}} className="border">
-                        <td style={{width: "5%"}} colspan="1"> <div className="numberCircle">{index+1}</div></td>
-                        <td className="Order" style={{width: "5%"}} colspan="3">{this.context.fieldLabelArray[index]} <div className="LabelHover" ><a href="#" style={{color: "white"}} onClick={(event)=>{this.showClosedFieldComponent(index);}}>Edit</a><a href="#" style={{color: "white"}}>Duplicate</a><a href="#" style={{color: "white"}}>Move</a><a href="#" style={{color: "white"}} onClick={(event)=>{this.deleteClosedFieldComponent(index);}}>Delete</a> </div></td>
-                        <td style={{width: "5%"}} colspan="3">{this.context.fieldNameArray[index]}</td>
-                        <td style={{width: "5%"}} colspan="3">{this.context.fieldTypeArray[index].label}</td>
+                    <tr style={{backgroundColor: "#00a699"}} className="border">
+                        <td style={{width: "34%"}} colspan="1"> <div className="numberCircle">{index+1}</div></td>
+                        <td className="Order" style={{width: "34%"}} colspan="3">{this.context.fieldLabelArray[index]} <div className="LabelHover" ><a href="#" style={{color: "white"}} onClick={(event)=>{this.showClosedFieldComponent(index);}}>Edit</a><a href="#" style={{color: "white"}}>Duplicate</a><a href="#" style={{color: "white"}}>Move</a><a href="#" style={{color: "white"}} onClick={(event)=>{this.deleteClosedFieldComponent(index);}}>Delete</a> </div></td>
+                        <td style={{width: "34%"}} colspan="34">{this.context.fieldNameArray[index]}</td>
+                        <td style={{width: "34%"}} colspan="34">{this.context.fieldTypeArray[index].label}</td>
                     </tr>
                 </table>
                     
                     
                 
-                <table className="border" style={{display: (this.checkClosedField(index)) ? "none" : "block"}}>
+                <table className="border field-table" style={{display: (this.checkClosedField(index)) ? "none" : "block"}}>
                     <tr className="border col-md-12">
                         <td className="border" style={{width: "5%"}}> 
                             <label><b>Field Label</b></label> 
@@ -2573,8 +2604,7 @@ export default class AddFieldComponent extends Component {
                         <td className="border" colspan="9">
                             <label className="switch">
                                 <input type="checkbox" checked={this.checkRequiredArray(index)} onClick={(event)=>{if(event.target.checked){this.setState({toggleDisplay: "yes"}); this.context.requiredArray[index]=1; this.context.setRequiredArray(this.context.requiredArray); } else {this.setState({toggleDisplay: "no"}); this.context.requiredArray[index]=0; this.context.setRequiredArray(this.context.requiredArray);}}}/>
-                                <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>
-                                
+                                <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
                             </label>
                         </td>
                     </tr>
@@ -2645,7 +2675,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index); }}>Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr>
                         </>
@@ -2715,7 +2745,7 @@ export default class AddFieldComponent extends Component {
                         </tr>
                         <tr className="border col-md-12">
                             <td className="border" colspan="12">
-                                <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
+                                <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
                             </td>
                         </tr>
                     </>
@@ -2797,7 +2827,7 @@ export default class AddFieldComponent extends Component {
                         </tr>
                         <tr className="border col-md-12">
                             <td className="border" colspan="12">
-                                <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index); }}>Add Field</button>
+                                <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index); }}>Add Field</button>
                             </td>
                         </tr>
                     </> 
@@ -2873,7 +2903,7 @@ export default class AddFieldComponent extends Component {
                         </tr>
                         <tr className="border col-md-12">
                             <td className="border" colspan="12">
-                                <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
+                                <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
                             </td>
                         </tr>
                     </>
@@ -2938,7 +2968,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
                                 </td>
                             </tr>
                         </> :
@@ -2990,7 +3020,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
                                 </td>
                             </tr>
                         </>
@@ -3048,7 +3078,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
                                 </td>
                             </tr>
                         </>
@@ -3164,7 +3194,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
                                 </td>
                             </tr>
                          </>
@@ -3254,7 +3284,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
                                 </td>
                             </tr>
                         </>
@@ -3332,7 +3362,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
                                 </td>
                             </tr>                                         
                        </>
@@ -3385,7 +3415,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
                                 </td>
                             </tr>
                        </>
@@ -3443,7 +3473,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicSelectArray[index] = 1; this.context.setConditionalLogicSelectArray(this.context.conditionalLogicSelectArray); } else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicSelectArray[index] = 0; this.context.setConditionalLogicSelectArray(this.context.conditionalLogicSelectArray); }  }}/>
+                                        <input type="checkbox" checked={this.checkConditionalLogic(index)} onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicSelectArray[index] = 1; this.context.setConditionalLogicSelectArray(this.context.conditionalLogicSelectArray); } else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicSelectArray[index] = 0; this.context.setConditionalLogicSelectArray(this.context.conditionalLogicSelectArray); }  }}/>
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         
                                     </label>
@@ -3473,7 +3503,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
                                 </td>
                             </tr>
                         </> : (this.context.fieldTypeArray[index].label === "Checkbox") ?
@@ -3497,7 +3527,7 @@ export default class AddFieldComponent extends Component {
                             <tr className="border col-md-12">
                                 <td className="border" style={{width: "5%"}}> <label><b>Default Value</b></label><p><i>Enter each default value on a new line</i></p> </td>
                                 <td className="border" colspan="9">
-                                <textarea class="form-control rounded-0" id="checkboxTextarea3" rows="3" onChange={(event) => {this.context.defaultValueCheckBoxArray[index] = event.target.value; this.context.setDefaultValueCheckBoxArray(this.context.defaultValueCheckBoxArray); }}></textarea>
+                                <textarea class="form-control rounded-0" id="checkboxTextarea3" rows="3" value={this.context.defaultValueCheckBoxArray[index]} onChange={(event) => {this.context.defaultValueCheckBoxArray[index] = event.target.value; this.context.setDefaultValueCheckBoxArray(this.context.defaultValueCheckBoxArray); }}></textarea>
                                 </td>
                             </tr>
                             <tr className="border col-md-12">
@@ -3517,7 +3547,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Toggle</b></label><p><i>Prepend an extra checkbox to toggle all choices</i></p></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({toggle: "yes"}); this.context.toggleCheckBoxArray[index] = 1; this.context.setToggleCheckBoxArray(this.context.toggleCheckBoxArray);} else {this.setState({toggle: "no"}); this.context.toggleCheckBoxArray[index] = 0; this.context.setToggleCheckBoxArray(this.context.toggleCheckBoxArray); } }}/>
+                                        <input type="checkbox" checked={this.checkedToggleCheckBox(index)} onClick={(event)=>{if(event.target.checked){this.setState({toggle: "yes"}); this.context.toggleCheckBoxArray[index] = 1; this.context.setToggleCheckBoxArray(this.context.toggleCheckBoxArray);} else {this.setState({toggle: "no"}); this.context.toggleCheckBoxArray[index] = 0; this.context.setToggleCheckBoxArray(this.context.toggleCheckBoxArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.toggle == "yes") ? "left" : "right"}}>{this.state.toggle}</span>
                                         
                                     </label>
@@ -3544,7 +3574,7 @@ export default class AddFieldComponent extends Component {
                                 <td className="border" style={{width: "5%"}}> <label><b>Conditional Logic</b></label></td>
                                 <td className="border" colspan="9">
                                     <label className="switch">
-                                        <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicCheckBoxArray[index] = 1; this.context.setConditionalLogicCheckBoxArray(this.context.conditionalLogicCheckBoxArray);} else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicCheckBoxArray[index] = 0; this.context.setConditionalLogicCheckBoxArray(this.context.conditionalLogicCheckBoxArray); } }}/>
+                                        <input type="checkbox" checked={this.checkConditionalLogic(index)} onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.conditionalLogicCheckBoxArray[index] = 1; this.context.setConditionalLogicCheckBoxArray(this.context.conditionalLogicCheckBoxArray);} else {this.setState({conditionalLogic: "no"}); this.context.conditionalLogicCheckBoxArray[index] = 0; this.context.setConditionalLogicCheckBoxArray(this.context.conditionalLogicCheckBoxArray); } }}/>
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         
                                     </label>
@@ -3574,7 +3604,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}} >Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}} >Add Field</button>
                                 </td>
                             </tr>
                         </>
@@ -3676,7 +3706,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index);}}>Add Field</button>
                                 </td>
                             </tr>                          
                         </>
@@ -3768,7 +3798,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index); }}>Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr>       
                         </>
@@ -3830,7 +3860,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index); }}>Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr>       
                         </>
@@ -3883,7 +3913,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index); }}>Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr>       
                         </>
@@ -3980,7 +4010,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index); }}>Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr>     
                          </> : (this.context.fieldTypeArray[index].label === "Page Link") ?
@@ -4077,7 +4107,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index); }} >Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index); }} >Add Field</button>
                                 </td>
                             </tr>     
                          </> : (this.context.fieldTypeArray[index].label === "Relationship") ? 
@@ -4183,7 +4213,7 @@ export default class AddFieldComponent extends Component {
                         </tr>
                         <tr className="border col-md-12">
                             <td className="border" colspan="12">
-                                <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index); }}>Add Field</button>
+                                <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{this.addTextFieldComponent(index); }}>Add Field</button>
                             </td>
                         </tr>                                     
                          </> : (this.context.fieldTypeArray[index].label === "Taxonomy") ?
@@ -4274,7 +4304,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr>                             
                          </> : (this.context.fieldTypeArray[index].label === "User") ?
@@ -4358,7 +4388,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr>
                             
@@ -4428,7 +4458,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr>
                          </> : (this.context.fieldTypeArray[index].label === "Date Picker") ?
@@ -4528,7 +4558,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr>
                          </> : (this.context.fieldTypeArray[index].label === "Date Time Picker") ?
@@ -4633,7 +4663,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr>  
                          </> : (this.context.fieldTypeArray[index].label === "Time Picker") ?
@@ -4711,7 +4741,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr>
                             </> : (this.context.fieldTypeArray[index].label === "Color Picker") ? 
@@ -4756,7 +4786,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr> 
                         </> : (this.context.fieldTypeArray[index].label === "Message") ?
@@ -4817,7 +4847,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr>                                 
                         </> : (this.context.fieldTypeArray[index].label === "Accordion") ?
@@ -4867,7 +4897,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr> 
                         </> : (this.context.fieldTypeArray[index].label === "Tab") ?
@@ -4905,7 +4935,7 @@ export default class AddFieldComponent extends Component {
                             </tr>
                             <tr className="border col-md-12">
                                 <td className="border" colspan="12">
-                                    <button type="button" className="btn btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
+                                    <button type="button" className="smack-btn smack-btn-primary btn-sm border float-right" onClick={(event)=>{ this.addTextFieldComponent(index); }}>Add Field</button>
                                 </td>
                             </tr>
                                                                
