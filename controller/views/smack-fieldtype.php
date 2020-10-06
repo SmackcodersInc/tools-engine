@@ -48,13 +48,30 @@ class SmackFieldtype{
        { 
         self::$instance->render_field2($field);
        }
-       
+       /*if($field['type']=='Number'){
+           self::$instance->render_field3($field);
+       }*/
+        do_action( "acf/render_field", $field );
+        self::$instance->acf_add_action_variations( 'acf/render_field', array('type', 'name', 'key'), 0 );
     }
     
+   
+    public static function acf_add_action_variations( $action = '', $variations = array(), $index = 0 ) {
+	
+        // Store replacement data.
+        self::$instance->acf_get_store('hook-variations')->set( $action, array(
+            'type'			=> 'action',
+            'variations' 	=> $variations,
+            'index' 		=> $index,
+        ));
+        
+        // Add generic handler.
+        // Use a priotiry of 10, and accepted args of 10 (ignored by WP).
+        add_action( $action, '_acf_apply_hook_variations', 10, 10 );
+    }
 
     public static function render_field1( $field ) {
         $html = '';
-        
         // Prepend text.
         if( $field['prepend'] !== '' ) {
             $field['class'] .= ' prepended';
@@ -74,33 +91,35 @@ class SmackFieldtype{
                 $input_attrs[ $k ] = $field[ $k ];
             }
         }
+     
         $html .= '<div class="input-wrap">' .self::$instance-> acf_get_text_input( self::$instance->filterAttrs($input_attrs) ) . '</div>';
-        
+     
         // Display.
         echo $html;
     }
-
+   
     public static function filterAttrs( $attrs ) {
-	
-        // Filter out empty attrs but allow "0" values.
-        $filtered = array_filter( $attrs, 'smack_not_empty' );
-        
-        // Correct specific attributes (required="required").
+      
+        $filtered = array_filter( $attrs, self::$instance->smack_not_empty);
+      
         foreach( array('required', 'readonly', 'disabled', 'multiple') as $key ) {
             unset($filtered[ $key ]);
             if( !empty($attrs[ $key ]) ) {
                 $filtered[ $key ] = $key;
             }
         }
+      
         return $filtered;
     }
     public static function smack_not_empty( $var ) {
+    
         return ( $var || is_numeric($var) );
     }
     public static function acf_get_text_input( $attrs = array() ) {
         $attrs = wp_parse_args($attrs, array(
             'type' => 'text'
         ));
+     
         return sprintf( '<input %s/>',self::$instance-> escAttrs($attrs) );
     }
 
@@ -193,7 +212,57 @@ class SmackFieldtype{
         }
         return sprintf( '<textarea %s>%s</textarea>', self::$instance->escAttrs($attrs), esc_textarea($value) );
     }
-
+ public static 	function render_field( $field ) {
+		
+    // vars
+    $atts = array();
+    $keys = array( 'type', 'id', 'class', 'name', 'value', 'placeholder', 'pattern' );
+    $keys2 = array( 'readonly', 'disabled', 'required', 'multiple' );
+    $html = '';
+    
+    
+    // prepend
+    if( $field['prepend'] !== '' ) {
+    
+        $field['class'] .= ' acf-is-prepended';
+        $html .= '<div class="acf-input-prepend">' . acf_esc_html($field['prepend']) . '</div>';
+        
+    }
+    
+    
+    // append
+    if( $field['append'] !== '' ) {
+    
+        $field['class'] .= ' acf-is-appended';
+        $html .= '<div class="acf-input-append">' . acf_esc_html($field['append']) . '</div>';
+        
+    }
+    
+    
+    // atts (value="123")
+    foreach( $keys as $k ) {
+        if( isset($field[ $k ]) ) $atts[ $k ] = $field[ $k ];
+    }
+    
+    
+    // atts2 (disabled="disabled")
+    foreach( $keys2 as $k ) {
+        if( !empty($field[ $k ]) ) $atts[ $k ] = $k;
+    }
+    
+    
+    // remove empty atts
+    $atts = acf_clean_atts( $atts );
+    
+    
+    // render
+    $html .= '<div class="acf-input-wrap">' . acf_get_text_input( $atts ) . '</div>';
+    
+    
+    // return
+    echo $html;
+    
+}
    public static function smackSavePost( $post_id = 0, $values = null ) {
     	
         if( $values !== null ) {
@@ -317,22 +386,24 @@ class SmackFieldtype{
         
     }
     public static function savePost( $post_id, $post ) {
+       
+	
 		if( !self::$instance->allowSavePost($post) ) {
 			return $post_id;
 		}
-		
+     
 		if( $post->post_status == 'publish' ) {
-			
+           
 			if( !self::$instance->validateSavePost() ) {
 				return;
 			}
 		}
+	
 		
-		// save
 		self::$instance->smackSavePost( $post_id );
-		
-		// save revision
+	
 		if( post_type_supports($post->post_type, 'revisions') ) {
+
 			self::$instance->savePostRevision( $post_id );
 		}
 		
@@ -377,7 +448,7 @@ class SmackFieldtype{
 	
         // get latest revision
         $revision = self::$instance->getPostLatestRevision( $post_id );
-        
+     
         
         // save
         if( $revision ) {
@@ -406,7 +477,7 @@ class SmackFieldtype{
 	
         // Get all postmeta.
         $meta = self::$instance->acf_get_meta( $from_post_id );
-        
+
         // Check meta.
         if( $meta ) {
             
@@ -482,7 +553,7 @@ class SmackFieldtype{
             }
         }
         
-       
+        return($data);
     }
     public static function acf_get_meta( $post_id = 0 ) {
 	
@@ -493,9 +564,10 @@ class SmackFieldtype{
         }
       
         extract(self::$instance-> decodePostid($post_id) );
-    
+        
         if( function_exists("get_{$type}_meta") ) {
             $allmeta = call_user_func("get_{$type}_meta", $id, '');
+            
        
         } else {
             $allmeta =self::$instance-> getOptionmeta( $id );

@@ -198,7 +198,6 @@ class FieldGroup
 					
 					}
 					
-					
 					}
 					$field1=self::$fieldInst->updateField( $newArray, $specific ,$action);	
 					
@@ -228,6 +227,7 @@ class FieldGroup
 	   
 	   $result['location']=$grp['location'];
 	   $result['url']=$url;
+	 //  error_log(print_r(['result' =>$result],true),3,'/var/log/err1.log');
 		echo wp_json_encode($result);
 		wp_die();	
        

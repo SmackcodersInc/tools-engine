@@ -77,12 +77,12 @@ class UltimateFields
 			$specific[] = 'ID';
 			$save = self::$helperInst->getSubArray( $save, $specific );
 		}
-		
+	//	error_log(print_r(['postfields12' =>$field],true),3,'/var/log/err1.log');
 		//remove_filter( 'content_save_pre', 'wp_targeted_link_rel' );
 		$save = wp_slash( $save );
 		$url1= admin_url('post.php?post=' . $field['parent'] . '&action=edit');
 		if($action == 'edit'){
-		 if( $field['ID'] ) {
+		 if( $field['ID'] != 0) {
 			wp_update_post( $save );
 		 } 
 		 else{
@@ -109,7 +109,7 @@ class UltimateFields
 			'name'				=> '',
 			'prefix'			=> '',
 			'type'				=> 'text',
-			//'value'				=> null,
+			'value'				=> null,
 			'menu_order'		=> 0,
 			'instructions'		=> '',
 			'required'			=> false,
