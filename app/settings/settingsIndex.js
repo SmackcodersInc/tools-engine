@@ -838,7 +838,7 @@ export default class SettingsIndex extends Component {
                 <div className="container">
                     <h1>Settings</h1>
                     <div className="">
-                        <table className="border">
+                        <table className="border field-table">
                             <tr className="border col-md-12">
                                 <td className="border col-md-3" style={{width: "5%"}}> <label><b>Active</b></label></td>
                                 <td className="border col-md-9" colspan="9">
@@ -940,7 +940,7 @@ export default class SettingsIndex extends Component {
                                 </td>
                             </tr>
                         </table>
-                            <button type="button" class="btn btn-primary btn-sm float-right" onClick={(event)=>{ this.publish(); }}>{(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}</button>
+                            <button type="button" class="smack-btn smack-btn-primary btn-sm float-right" onClick={(event)=>{ this.publish(); }}>{(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}</button>
                     </div>
                 </div>
             </>

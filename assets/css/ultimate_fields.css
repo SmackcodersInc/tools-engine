@@ -64,7 +64,7 @@ Author: Jebakumar Gomer Rajadurai
   }
   
   input:checked + .slider {
-    background-color: #2196F3;
+    background-color: #00a699;
   }
   
   input:focus + .slider {
@@ -83,5 +83,16 @@ Author: Jebakumar Gomer Rajadurai
     
 .Order:hover .LabelHover {
     display: block;
+}
+
+.smack-btn.smack-btn-primary {
+  background-color: #00a699;
+  border: 2px solid #ffffff;
+  color:  #ffffff;
+}
+
+.field-table {
+  border-spacing:10px; 
+  border-collapse: separate;
 }
   
