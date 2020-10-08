@@ -38,6 +38,7 @@ class FieldGroup
 	}
 
 	public static function doHooks(){
+	
 		add_action('save_post', array(self::$instance, 'save_post'), 10, 2);
 		add_action('wp_ajax_saveFields',array(self::$instance, 'postSave'), 10, 2);
 	    add_action('wp_ajax_sendIdAction',array(self::$instance,'editAction'),10,2);
@@ -103,14 +104,13 @@ class FieldGroup
 	}
 	
 	public static function postSave($post_id){
-		//error_log(print_r(['ids' =>$post_id],true),3,'/var/log/err1.log');
 		$location=str_replace( "\\", "", $_POST['ultimate_field_group']);
 		$location=json_decode($location,true);
-		
 		$position=wp_unslash($_POST['position']);
 		$position=json_decode($position,true);
 		$style=wp_unslash($_POST['style']);
 		$style=json_decode($style,true);
+		
 		foreach ($location as $keyloc=>$values){
 			if(is_array($values)){
 				$locations=$values[0];
@@ -165,43 +165,38 @@ class FieldGroup
 			
 			$field = str_replace( "\\", "", $fields );
             $field = json_decode( $field, true );
-			
-			
+		
 			$key=str_replace("\\","",$_POST['key']);
 			$key=json_decode($key,true);
+		
 			for($i=0;$i<count($field);$i++){
 			
 				foreach ($field[$i] as $fieldkey1){
 					$newArray = array();
-							 foreach($fieldkey1 as $key => $value) {
+					foreach($fieldkey1 as $key => $value) {
 								
-								foreach($value as $key2 => $value2) {
-									
-								  $newArray[$key2] = $value2;
-								 
-								 }
+						foreach($value as $key2 => $value2) {	
+							$newArray[$key2] = $value2;		 
+						}
 						
 						$specific = false;
-					$save = self::$helperInst->formattedVar( $newArray, 'save' );							
+						$save = self::$helperInst->formattedVar( $newArray, 'save' );							
 	
-					if( $save == 'meta' ) {
-						$specific = array(
-							'menu_order',
-							'post_parent',
-						);
-					}
-	               /* if(!$newArray['ID']){
-						$newArray['ID']=$_POST['field_id'];
-					}*/
-					if( !$newArray['parent'] ) {
-						$newArray['parent'] = $Id;
-					
-					}
-					
+						if( $save == 'meta' ) {
+							$specific = array(
+								'menu_order',
+								'post_parent',
+							);
+						}
+						/* if(!$newArray['ID']){
+							$newArray['ID']=$_POST['field_id'];
+						}*/
+						if( !$newArray['parent'] ) {
+							$newArray['parent'] = $Id;
+						
+						}
 					}
 					$field1=self::$fieldInst->updateField( $newArray, $specific ,$action);	
-					
-				
 				}
 			}
 			
@@ -227,12 +222,8 @@ class FieldGroup
 	   
 	   $result['location']=$grp['location'];
 	   $result['url']=$url;
-	 //  error_log(print_r(['result' =>$result],true),3,'/var/log/err1.log');
 		echo wp_json_encode($result);
-		wp_die();	
-       
-
-		
+		wp_die();			
 	}
 	
 	public static function updateFieldGroup( $field_group ,$url,$id) {
@@ -282,13 +273,13 @@ class FieldGroup
 		   wp_update_post( $save );
 		}
 		else {
-			$field_group['ID'] = wp_insert_post( $save );
-			
+			$field_group['ID'] = wp_insert_post( $save );	
 		}
 		return $field_group;	
 	}
 
     public static function editAction(){
+		
 		$id=$_POST['post_id'];
 		$action=$_POST['action_type'];
 		global $wpdb;
@@ -296,6 +287,7 @@ class FieldGroup
 			$result['success']=true;
 		}
 		$fieldgrp_title=$wpdb->get_results("SELECT post_title from wp_posts where ID=$id");
+	
 		$fieldGroup=self::$instance->getFieldGroup($id);
 		$fields=self::$fieldInst->getFields($fieldGroup);
 		$result['post_title']=$fieldgrp_title;
