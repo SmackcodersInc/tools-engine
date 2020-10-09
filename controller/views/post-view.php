@@ -1075,9 +1075,90 @@ class PostView
 			self::$instance->smack_post_object($field);
 		}
 
+		if($field['type'] == 'Page Link'){
+			self::$instance->smack_post_object($field);
+		}
+
+		if($field['type'] == 'User'){
+			self::$instance->smack_user_field($field);
+		}
+
 		echo "</$inner_element>" . "\n";
 		echo "</$element>" . "\n";
 
+	}
+
+	public function smack_user_field($field){
+		?>
+		<head>
+			<style>
+				.smack-user{
+					width: 800px;
+					margin: 5px;
+					color: #444;
+					line-height: 28px;
+				}
+			</style>
+		</head>
+
+		<?php
+
+
+		global $wpdb;
+		global $wp_roles;
+        $all_roles = $wp_roles->role_names;
+
+		?>
+
+		<div>
+			<?php $smack_user_field = 'wp-smack-'. $field['_name']; ?>
+			<select class="smack-user" name="<?php echo $smack_user_field ?>"  onfocus='this.size=10;' onblur='this.size=1;' onchange='this.size=1; this.blur();'>
+
+		<?php
+			foreach($all_roles as $each_role){
+				$args = array(
+					'role'    => $each_role,
+					'orderby' => 'ID',
+					'order'   => 'ASC'
+				);
+				$all_users = get_users( $args );
+
+				?>
+				
+					<optgroup label="<?php echo $each_role ?>">
+						<?php
+							foreach($all_users as $per_user){
+
+								$existing_user_id = get_post_meta( get_the_ID(), $smack_user_field, true );
+								$is_selected = '';
+								$existing_user_title = '';
+
+								if($existing_user_id){
+									$existing_user_title = $wpdb->get_var("SELECT user_login FROM {$wpdb->prefix}users WHERE ID = $existing_user_id ");
+								}
+
+								if($per_user->data->user_login == $existing_user_title){
+									$is_selected = 'selected';
+								}
+
+								$user_name = $per_user->data->user_login .'('. $per_user->data->display_name . ')';
+								$user_id = $per_user->data->ID;
+								?>
+
+								<option value="<?php echo $user_id ?>" <?php echo $is_selected?>><?php echo $user_name ?></option>
+								<br>
+
+								<?php
+							}
+						?>
+					</optgroup>
+					
+				<?php
+			}
+
+			?>
+			</select>
+			<?php
 	}
 
 	public function smack_link_field(){
@@ -1216,10 +1297,20 @@ class PostView
 							<select class="select-wrapper" size="15">
 								<?php 
 									$get_titles = $this->get_all_post_titles();
-									foreach($get_titles as $get_post_title){
+									foreach($get_titles as $get_key => $get_post_title){
 										?>
-										<option class="select-wrapper-selection"><?php echo $get_post_title ?></option>
-									 	<br>
+										<optgroup label="<?php echo $get_key ?>">
+
+										<?php 
+											foreach($get_post_title as $each_title){
+												?>
+													<option class="select-wrapper-selection"><?php echo $each_title ?></option>
+									 				<br>
+												<?php
+											}
+										?>
+
+										</optgroup>
 										<?php
 									}	
 								?>
@@ -1265,56 +1356,56 @@ class PostView
 
 	public function smack_post_object($field){
 		?>
-
 		<head>
-
-		<style>
-			.smack-post-obj-select{
-				width: 800px;
-       			margin: 5px;
-				color: #444;
-    			line-height: 28px;
-			}
-		</style>
-
+			<style>
+				.smack-post-obj-select{
+					width: 800px;
+					margin: 5px;
+					color: #444;
+					line-height: 28px;
+				}
+			</style>
 		</head>
 
 		<div>
-
 			<?php $smack_post_object_field = 'wp-smack-'. $field['_name']; ?>
-			<select class="smack-post-obj-select" name="<?php echo $smack_post_object_field ?>">
+			<select class="smack-post-obj-select" name="<?php echo $smack_post_object_field ?>"  onfocus='this.size=10;' onblur='this.size=1;' onchange='this.size=1; this.blur();'>
 				<?php 
 					global $wpdb;	
 					$get_titles = $this->get_all_post_titles();
-					foreach($get_titles as $get_post_title){
-						$existing_value_id = get_post_meta( get_the_ID(), $smack_post_object_field, true );
-						
-						$is_selected = '';
-						$existing_value_title = '';
-						if($existing_value_id){
-							$existing_value_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $existing_value_id ");
-						}
-						
-						if($get_post_title == $existing_value_title){
-							$is_selected = 'selected';
-						}
-
-						$get_title_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = '$get_post_title' ");
+					foreach($get_titles as $get_key => $get_post_title){
 						?>
-
-						<option value="<?php echo $get_title_id ?>" <?php $is_selected?>><?php echo $get_post_title ?></option>
-						<br>
+							<optgroup label="<?php echo $get_key ?>">
+						<?php 
+							foreach($get_post_title as $each_title){
+								$existing_value_id = get_post_meta( get_the_ID(), $smack_post_object_field, true );
+								$is_selected = '';
+								$existing_value_title = '';
+								if($existing_value_id){
+									$existing_value_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $existing_value_id ");
+								}
+							
+								if($each_title == $existing_value_title){
+									$is_selected = 'selected';
+								}
+							
+								$get_title_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = '$each_title' ");
+								?>
+		
+								<option value="<?php echo $get_title_id ?>" <?php echo $is_selected?>><?php echo $each_title ?></option>
+								<br>
+				
+								<?php
+							}
+								?>
+						</optgroup>
 						<?php
-					}	
+					}
+						
 				?>	
 			</select>
 		</div>
-
-		<!-- echo '<input type="url"  id="smack_oembed_field" name="smack_oembed_field" value="'.get_post_meta( get_the_ID(), 'smack_oembed_field', true ).'"/>'; -->
-
 		<?php
-
-		//https://www.positronx.io/how-to-get-selected-values-from-select-option-in-php/#:~:text=PHP%207%20Get%20Single%20Selected%20Values%20of%20Select%20Box&text=php%20if(isset(%24_POST,echo%20'Please%20select%20the%20value.
 	}
 
 	public function acf_get_file_input( $attrs = array() ) {
@@ -1326,23 +1417,20 @@ class PostView
 		global $wpdb;
 		$all_post_titles = [];
 		$other_taxo = array('nav_menu','action-group','product_type','product_visibility','product_shipping_class','wpsc-variation','wpsc_log_type','post_format','link_category', 'revision', 'nav_menu_item', 'custom_css', 'customize_changeset', 'oembed_cache', 'user_request', 'wp_block', 'smack-field', 'ultimate-field-group');
-    
-		$get_all_post_types = get_post_types();
+
+		$get_all_post_types = get_post_types();	
 		foreach($get_all_post_types as $post_types){
 			if(!in_array($post_types, $other_taxo)){
-				$all_post_titles = $wpdb->get_results("SELECT post_title FROM {$wpdb->prefix}posts WHERE post_type = '$post_types' AND post_status = 'publish' ", ARRAY_A);
-				$all_post_title[] = array_column($all_post_titles, 'post_title');
-			
+				if($post_types == 'attachment'){
+					$all_post_titles = $wpdb->get_results("SELECT post_title FROM {$wpdb->prefix}posts WHERE post_type = '$post_types' AND post_status = 'inherit' ", ARRAY_A);
+				}
+				else{
+					$all_post_titles = $wpdb->get_results("SELECT post_title FROM {$wpdb->prefix}posts WHERE post_type = '$post_types' AND post_status = 'publish' ", ARRAY_A);
+				}
+				$all_post_title[$post_types] = array_column($all_post_titles, 'post_title');
 			}
 		}
-
-		$final_title_array = [];
-		foreach($all_post_title as $post_title){
-			foreach($post_title as $post_title_values){
-				array_push($final_title_array,$post_title_values);
-			}
-		}
-		return $final_title_array;
+		return $all_post_title;
 	}
 	
 	public function get_link( $value = '' ) {
