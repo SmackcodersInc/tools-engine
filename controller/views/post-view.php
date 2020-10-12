@@ -1083,9 +1083,61 @@ class PostView
 			self::$instance->smack_user_field($field);
 		}
 
+		if($field['type'] == 'Taxonomy'){
+			self::$instance->smack_taxo_field($field);
+		}
+
 		echo "</$inner_element>" . "\n";
 		echo "</$element>" . "\n";
 
+	}
+
+	public function smack_taxo_field($field){
+		?>
+		<head>
+			<style>
+				.smack-taxo-checkboxes{
+					border:2px solid #ccc; 
+					width:800px; 
+					height: 70px; 
+					overflow-y: scroll;
+					line-height: 20px;
+					margin: 5px;
+				}
+
+				.smack-taxo-checkboxes input{
+      				margin: 5px 5px 3px 5px;
+     			}
+			</style>
+		</head>
+
+		<?php
+			$get_all_terms = get_terms('category');
+			$smack_taxo_field = 'wp-smack-'. $field['_name']; 
+		?>
+		<div class="smack-taxo-checkboxes">
+		<span>
+		<?php
+			foreach($get_all_terms as $each_term){
+				$term_name = $each_term->name;
+				$term_id = $each_term->term_id;
+
+				$existing_taxo_id = get_post_meta( get_the_ID(), $smack_taxo_field, true );
+				$is_selected = '';
+				$existing_taxo_title = '';
+
+				if(in_array($term_id, $existing_taxo_id)){
+					$is_selected = 'checked';
+				}
+				
+				?>
+					<input type="checkbox" name="<?php echo $smack_taxo_field ?>[]" value="<?php echo $term_id ?>" <?php echo $is_selected?> /><label><?php echo $term_name ?></label><br /> 
+				<?php
+			} 
+		?>
+		</span>
+		</div>
+		<?php
 	}
 
 	public function smack_user_field($field){
@@ -1107,11 +1159,11 @@ class PostView
 		global $wpdb;
 		global $wp_roles;
         $all_roles = $wp_roles->role_names;
+		$smack_user_field = 'wp-smack-'. $field['_name']; 
 
 		?>
 
 		<div>
-			<?php $smack_user_field = 'wp-smack-'. $field['_name']; ?>
 			<select class="smack-user" name="<?php echo $smack_user_field ?>"  onfocus='this.size=10;' onblur='this.size=1;' onchange='this.size=1; this.blur();'>
 
 		<?php
@@ -1557,11 +1609,17 @@ class PostView
 		if(empty($post_id)){
 			$post_id = $_POST['ID'];
 		}
-		
+	
 		$get_array_keys = array_keys($_POST);
 		foreach($get_array_keys as $all_post_values){
 			if (strpos($all_post_values, 'wp-smack-') !== false) {
-				update_post_meta( $post_id, $all_post_values, sanitize_text_field( $_POST[$all_post_values] ) );
+
+				if(!is_array($_POST[$all_post_values])){
+					update_post_meta( $post_id, $all_post_values, sanitize_text_field( $_POST[$all_post_values] ) );
+				}
+				else{ 
+					update_post_meta( $post_id, $all_post_values, $_POST[$all_post_values]  );
+				}
 			}
 		}
 	}
