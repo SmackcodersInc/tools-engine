@@ -1068,7 +1068,7 @@ class PostView
 		}
 
 		if($field['type'] == 'Link'){
-			self::$instance->smack_link_field();
+			self::$instance->smack_link_field($field);
 		}
 
 		if($field['type'] == 'Post Object'){
@@ -1213,7 +1213,7 @@ class PostView
 			<?php
 	}
 
-	public function smack_link_field(){
+	public function smack_link_field($field){
 		?>
 		<head>
 		<style>
@@ -1224,7 +1224,7 @@ class PostView
 				display: none; /* Hidden by default */
 				position: fixed; /* Stay in place */
 				z-index: 1; /* Sit on top */
-				padding-top: 200px; /* Location of the box */
+				padding-top: 100px; /* Location of the box */
 				left: 0;
 				top: 0;
 				width: 100%; /* Full width */
@@ -1240,7 +1240,8 @@ class PostView
 				margin: auto;
 				padding: 20px;
 				border: 1px solid #888;
-				width: 50%;
+				width: 40%;
+				height: 70%;
 			}
 
 			/* The Close Button */
@@ -1284,30 +1285,85 @@ class PostView
 				margin-left: 20px;
 			}
 
-			.select-wrapper{
-				border: 1px dashed red;
-				height: 150px;
-				overflow: scroll;
-				width: 150px;
-			}
-			
-			.select-wrapper-selection{
-				width:150px;
-				border:1px solid #ccc
-			}
-
 			.close:hover,
 				.close:focus {
 					color: #000;
 					text-decoration: none;
 					cursor: pointer;
 				}
+
+			.dropbtn {
+				background-color: #4CAF50;
+				color: white;
+				padding: 16px;
+				font-size: 16px;
+				border: none;
+				cursor: pointer;
+			}
+
+			.dropbtn:hover, .dropbtn:focus {
+				background-color: #3e8e41;
+			}
+
+			#myInput {
+				box-sizing: border-box;
+				background-image: url('searchicon.png');
+				background-position: 14px 12px;
+				background-repeat: no-repeat;
+				font-size: 16px;
+				padding: 5px 5px 5px 5px;
+				border: none;
+				border-bottom: 1px solid #ddd;
+				width: 500px;
+			}
+
+			#myInput:focus {outline: 3px solid #ddd;}
+				.dropdown {
+					position: relative;
+					display: inline-block;
+				}
+
+			.dropdown-content {
+				display: none;
+				position: absolute;
+				background-color: #f6f6f6;
+				width: 500px;
+				overflow: auto;
+				border: 1px solid #ddd;
+				z-index: 1;
+				margin: 5px;
+				height: 200px;
+			}
+
+			.dropdown-content a {
+				color: black;
+				padding: 5px 10px;
+				text-decoration: none;
+				display: block;
+			}
+
+			.dropdown a:hover {background-color: #ddd;}
+			.show {display: block;}
+
 		</style>
 		</head>
 		<body>
 
-			<button id="smackLinkBtn">Select Link</button>
+		<?php $smack_link_field = 'wp-smack-'. $field['_name']; 
+			$is_selected = '';
+			$existing_link_values = get_post_meta( get_the_ID(), $smack_link_field, true );
+	
+			$existing_link = isset($existing_link_values['url']) ? $existing_link_values['url'] : '';
+			$existing_title = isset($existing_link_values['title']) ? $existing_link_values['title'] : '';
+			$existing_target = isset($existing_link_values['target']) ? $existing_link_values['target'] : '';
+			
+			if(!empty($existing_target)){
+				$is_selected = 'checked';
+			}
+		?>
 
+			<a href="#" class="button" id="smackLinkBtn" data-name="add" target="">Select Link</a>
+		
 			<div id="myModal" class="modal">
 				<div class="modal-content">
 					<span class="close">&times;</span>
@@ -1320,57 +1376,47 @@ class PostView
 							<div style="margin-left: 24px">
 								<label>
 									<span>URL</span>
-									<input class="wp-link-url" id="wp-link-url" type="text" aria-describedby="wplink-enter-url">
+									<input class="wp-link-url" value="<?php echo $existing_link;?>" name="<?php echo $smack_link_field;?>[url]" id="wp-link-url" type="text" aria-describedby="wplink-enter-url">
 								</label>
 							</div>
 
 							<div>
 								<label>
 									<span>Link Text</span>
-									<input class="wp-link-text-field"  id="wp-link-text" type="text">
+									<input class="wp-link-text-field" value="<?php echo $existing_title;?>" name="<?php echo $smack_link_field;?>[title]" id="wp-link-text" type="text">
 								</label>
 							</div>
 							<br>
 							<div style="margin-left: 50px">
-								<input type="checkbox" id="open-new-tab" name="open-new-tab" value="New-Tab">
+								<input type="checkbox" id="open-new-tab" name="<?php echo $smack_link_field;?>[target]" value="_blank" <?php echo $is_selected?>>
 								<label for="open-new-tab">Open link in a new tab</label>
 							</div>
 						</div>
 
 						<p class="howto" id="wplink-link-existing-content">Or link to existing content</p>
-						<div id="search-panel" style="margin-left: 30px" >
-							<label>
-								<span class="search-label">Search</span>
-									<input type="search" id="wp-link-search" class="link-search-field" autocomplete="off" aria-describedby="wplink-link-existing-content">
-							</label>
-						</div>
-
-						<div>
-							<select class="select-wrapper" size="15">
+						
+						<div id="myDropdown" class="dropdown-content">
+							<input type="text" placeholder="Search.." id="myInput" onkeyup="filterFunction()">
 								<?php 
 									$get_titles = $this->get_all_post_titles();
 									foreach($get_titles as $get_key => $get_post_title){
 										?>
-										<optgroup label="<?php echo $get_key ?>">
-
 										<?php 
+											global $wpdb;
 											foreach($get_post_title as $each_title){
-												?>
-													<option class="select-wrapper-selection"><?php echo $each_title ?></option>
-									 				<br>
+												$get_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = '$each_title' AND post_type = '$get_key' ");
+												$get_permalink = get_permalink($get_id);
+	
+												?>	
+													<a href="#" onclick='set_params("<?php echo $get_permalink;?>" , "<?php echo $each_title;?>")'><?php echo $each_title ?></a>								
 												<?php
 											}
 										?>
-
-										</optgroup>
 										<?php
 									}	
 								?>
-							</select>
 						</div>
-
-						<em class="query-notice-default">No search term specified. Showing recent items.</em>
-
+				
 					</div>
 				</div>
 			</div>
@@ -1387,6 +1433,7 @@ class PostView
 
 			// When the user clicks the button, open the modal 
 			btn.onclick = function() {
+				document.getElementById("myDropdown").classList.toggle("show");
 				modal.style.display = "block";
 			}
 
@@ -1399,6 +1446,30 @@ class PostView
 			window.onclick = function(event) {
 				if (event.target == modal) {
 					modal.style.display = "none";
+				}
+			}
+
+			function set_params(permalink, title){
+				document.getElementById("wp-link-url").value = permalink;
+				document.getElementById("wp-link-text").value = title;
+			}
+
+			/* When the user clicks on the button,
+				toggle between hiding and showing the dropdown content */
+			
+			function filterFunction() {
+				var input, filter, ul, li, a, i;
+				input = document.getElementById("myInput");
+				filter = input.value.toUpperCase();
+				div = document.getElementById("myDropdown");
+				a = div.getElementsByTagName("a");
+				for (i = 0; i < a.length; i++) {
+					txtValue = a[i].textContent || a[i].innerText;
+					if (txtValue.toUpperCase().indexOf(filter) > -1) {
+					a[i].style.display = "";
+					} else {
+					a[i].style.display = "none";
+					}
 				}
 			}
 			</script>
@@ -1609,7 +1680,7 @@ class PostView
 		if(empty($post_id)){
 			$post_id = $_POST['ID'];
 		}
-	
+		
 		$get_array_keys = array_keys($_POST);
 		foreach($get_array_keys as $all_post_values){
 			if (strpos($all_post_values, 'wp-smack-') !== false) {
@@ -1852,16 +1923,12 @@ class PostView
 			}
 		}	
 		if( $type === 'option' ) {
-
 			$value = wp_unslash( $value );
 			$autoload = (bool) smackGetSetting('autoload');
 			return update_option( "{$id}_{$name}", $value, $autoload );
-
 		}
 		else{
-
 			return update_metadata( $type, $id, "{$name}", $value );
-
 		}
 	}
 
