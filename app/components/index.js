@@ -1,7 +1,10 @@
 import React, { Component, useContext, useEffect } from 'react';
 import { AppContext } from '../context.js';
-import AddFieldComponent from './addFieldComponent.js'
+import { Draggable, Droppable } from 'react-drag-and-drop';
+import AddFieldComponent from './addFieldComponent.js';
 import axios from 'axios';
+import TextFieldComponent from './textFieldComponent';
+import TextAreaComponent from './textAreaComponent';
 
 
 export default class Index extends Component {
@@ -13,7 +16,13 @@ export default class Index extends Component {
         this.state = {
             loading: false,
             showFieldDetails: false,
-            displayFieldGroupStatus: false
+            displayFieldGroupStatus: false,
+            showBasicFields: true,
+            showContentFields: false,
+            showChoiceFields: false,
+            showRelationalFields: false,
+            showJqueryFields: false,
+            showLayoutFields: false,
         }
         this.styles = {
             headerWrapper: {
@@ -527,9 +536,34 @@ export default class Index extends Component {
         console.log("Data Sent To Bacck End", this.context.fieldLabelArray);
         console.log("Data Sent To Back End", this.context.fieldNameArray);
     }
+
+    onDrop(data) {
+        console.log(data);
+        if(data.basic === "textfield") {
+            this.context.displayComponents.push({"field_name": "textfield"});
+            this.context.setDisplayComponents(this.context.displayComponents);
+            // var textfield = document.createElement("div");
+            // textfield.style.width = "100px";
+            // textfield.style.height = "100px";
+            // textfield.style.background = "red";
+            // textfield.style.color = "white";
+            // textfield.innerHTML = "Hello";
+            // document.getElementById("droppable_area").appendChild(textfield);
+            // var textfield = createUi(data.basic);
+            // var a = <TextFieldComponent />
+            // console.log("Text Field Component", a);
+            // this.setState({displayTextField: true});
+        }
+        if(data.basic === "textarea") {
+            this.context.displayComponents.push({"field_name": "textarea"});
+            this.context.setDisplayComponents(this.context.displayComponents);
+        }
+        // => banana 
+    }
     
     
     render() {
+        
         return(
             <>
             <div className="container">
@@ -553,14 +587,101 @@ export default class Index extends Component {
                     </div> 
                     </> }
                     <h1>Fields</h1>
-                    
+                    <ul className="nav">
+                        <li className="nav-item">
+                            <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showContentFields: false, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false}); }}>Basic</a>
+                        </li>
+                        <li className="nav-item">
+                            <a className={`nav-link ${(this.state.showContentFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: true, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false}); }}>Content</a>
+                        </li>
+                        <li className="nav-item">
+                            <a className={`nav-link ${(this.state.showChoiceFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: true, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false}); }}>Choice</a>
+                        </li>
+                        <li className="nav-item">
+                            <a className={`nav-link ${(this.state.showRelationalFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: false, showRelationalFields: true, showJqueryFields: false, showLayoutFields: false}); }}>Relational</a>
+                        </li>
+                        <li className="nav-item">
+                            <a className={`nav-link ${(this.state.showJqueryFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: false, showRelationalFields: false, showJqueryFields: true, showLayoutFields: false}); }}>JQUERY</a>
+                        </li>
+                        <li className="nav-item">
+                            <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: true}); }}>Layout</a>
+                        </li>
+                    </ul>
+                    {(this.state.showBasicFields) ?
+                        <div className="border rounded" style={{width: "800px", height: "50px", position: "relative"}}>
+                            
+                            <div style={{ width: "100px", height: "25px", left: "5px", top: "10px", backgroundColor: "red", position: "absolute"}}><Draggable type="basic" data="textfield">Text Field</Draggable></div>
+                            
+                            <div style={{ width: "100px", height: "25px", left: "110px", top: "10px", backgroundColor: "green", position: "absolute"}}><Draggable type="basic" data="textarea">Text Area</Draggable></div>
+                            <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}}>Number</div>
+                            <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}}>Range</div>
+                            <div style={{ width: "100px", height: "25px", left: "425px", top: "10px", backgroundColor: "violet", position: "absolute"}}>Email</div>
+                            <div style={{ width: "100px", height: "25px", left: "530px", top: "10px", backgroundColor: "orange", position: "absolute"}}>Url</div>
+                            <div style={{ width: "100px", height: "25px", left: "635px", top: "10px", backgroundColor: "blue", position: "absolute"}}>Password</div>
+                        </div> :
+                        (this.state.showContentFields) ?
+                        <div className="border rounded" style={{width: "800px", height: "50px", position: "relative"}}>
+                            <div style={{ width: "100px", height: "25px", left: "5px", top: "10px", backgroundColor: "red", position: "absolute"}}>Image</div>
+                            <div style={{ width: "100px", height: "25px", left: "110px", top: "10px", backgroundColor: "green", position: "absolute"}}>File</div>
+                            <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}}>Wysiwyg Editor</div>
+                            <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}}>oEmbed</div>
+                        </div> :
+                        (this.state.showChoiceFields) ?
+                        <div className="border rounded" style={{width: "800px", height: "50px", position: "relative"}}>
+                            <div style={{ width: "100px", height: "25px", left: "5px", top: "10px", backgroundColor: "red", position: "absolute"}}>Select</div>
+                            <div style={{ width: "100px", height: "25px", left: "110px", top: "10px", backgroundColor: "green", position: "absolute"}}>Checkbox</div>
+                            <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}}>Radio Button</div>
+                            <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}}>Button Group</div>
+                            <div style={{ width: "100px", height: "25px", left: "425px", top: "10px", backgroundColor: "violet", position: "absolute"}}>True/False</div>
+                        </div> :
+                        (this.state.showRelationalFields) ?
+                        <div className="border rounded" style={{width: "800px", height: "50px", position: "relative"}}>
+                            <div style={{ width: "100px", height: "25px", left: "5px", top: "10px", backgroundColor: "red", position: "absolute"}}>Link</div>
+                            <div style={{ width: "100px", height: "25px", left: "110px", top: "10px", backgroundColor: "green", position: "absolute"}}>Post Object</div>
+                            <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}}>Page Link</div>
+                            <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}}>Relationship</div>
+                            <div style={{ width: "100px", height: "25px", left: "425px", top: "10px", backgroundColor: "violet", position: "absolute"}}>Taxonomy</div>
+                            <div style={{ width: "100px", height: "25px", left: "530px", top: "10px", backgroundColor: "orange", position: "absolute"}}>User</div>
+                        </div> :
+                        (this.state.showJqueryFields) ?
+                        <div className="border rounded" style={{width: "800px", height: "50px", position: "relative"}}>
+                            <div style={{ width: "100px", height: "25px", left: "5px", top: "10px", backgroundColor: "red", position: "absolute"}}>Google Map</div>
+                            <div style={{ width: "100px", height: "25px", left: "110px", top: "10px", backgroundColor: "green", position: "absolute"}}>Date Picker</div>
+                            <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}}>Date Time Picker</div>
+                            <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}}>Time Picker</div>
+                            <div style={{ width: "100px", height: "25px", left: "425px", top: "10px", backgroundColor: "violet", position: "absolute"}}>Color Picker</div>
+                        </div> :
+                        (this.state.showLayoutFields) ?
+                        <div className="border rounded" style={{width: "800px", height: "50px", position: "relative"}}>
+                            <div style={{ width: "100px", height: "25px", left: "5px", top: "10px", backgroundColor: "red", position: "absolute"}}>Google Map</div>
+                            <div style={{ width: "100px", height: "25px", left: "110px", top: "10px", backgroundColor: "green", position: "absolute"}}>Date Picker</div>
+                            <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}}>Date Time Picker</div>
+                            <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}}>Time Picker</div>
+                        </div> :
+                        ""
+                    }
+                        
+                        <Droppable
+                            types={['basic']} // <= allowed drop types
+                            onDrop={this.onDrop.bind(this)}> 
+                    <div id="droppable_area" className="border rounded text-center" style={{width: "100%", height: "1000px"}}> 
+                                    ***** Drag a field to this area *****
+                            {this.context.displayComponents.map((components, index) => {
+                                return(
+                                   (components.field_name === "textfield") ? <TextFieldComponent a={index}/> : (components.field_name === "textarea") ? <TextAreaComponent b={index}/> : ""
+                                )
+                            }) }                       
+                                           
+                    </div>
+                    </Droppable> 
+
                     <table className="border">
-                    <tr style={this.styles.headerWrapper} >
-                        <th style={{width: "34%"}}>Order</th>
-                        <th style={{width: "34%"}}>Label</th>
-                        <th style={{width: "34%"}}>Name</th>
-                        <th style={{width: "34%"}}>Type</th>
-                    </tr>
+                        <tr style={this.styles.headerWrapper} >
+                            <th style={{width: "34%"}}>Order</th>
+                            <th style={{width: "34%"}}>Label</th>
+                            <th style={{width: "34%"}}>Name</th>
+                            <th style={{width: "34%"}}>Type</th>
+                        </tr>
                     </table>
                     
                     {(!this.state.showFieldDetails) ?
