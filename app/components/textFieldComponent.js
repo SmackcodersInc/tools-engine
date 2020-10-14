@@ -16,6 +16,7 @@ export default class TextFieldComponent extends Component {
                 <label for="textfield">Text Field</label><br></br>
                 <i class="fa fa-times float-right" aria-hidden="true" onClick={(event) => {this.context.displayComponents.splice(this.props.a, 1); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
                 <i className="fa fa-pencil float-right" aria-hidden="true" onClick={(event) => {(this.state.showTextComponentFields) ? this.setState({showTextComponentFields: false}) : this.setState({showTextComponentFields: true})}} ></i>
+                <i class="fa fa-copy float-right" onClick={(event) => {this.context.displayComponents.splice(this.props.a, 0, {"field_name": "textfield"}); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
                 <input type="text" id="textfield" name="textfield" style={{display: (this.state.showTextComponentFields) ? "none" : "block"}} />
                 {(this.state.showTextComponentFields) ?
                 <>

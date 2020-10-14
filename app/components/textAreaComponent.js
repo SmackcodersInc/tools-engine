@@ -14,8 +14,9 @@ export default class TextAreaComponent extends Component {
         return(
             <div className="border rounded" id="textarea">
                 <label for="textarea">Text Area</label><br></br>
-                    <i class="fa fa-times float-right" aria-hidden="true" onClick={(event)=>{this.context.displayComponents.splice(this.props.b, 1); this.context.setDisplayComponents(this.context.displayComponents); }}></i>
+                    <i className="fa fa-times float-right" aria-hidden="true" onClick={(event)=>{this.context.displayComponents.splice(this.props.b, 1); this.context.setDisplayComponents(this.context.displayComponents); }}></i>
                     <i className="fa fa-pencil float-right" aria-hidden="true" onClick={(event) => {(this.state.showTextAreaComponentFields) ? this.setState({showTextAreaComponentFields: false}) : this.setState({showTextAreaComponentFields: true})}}></i>
+                    <i className="fa fa-copy float-right" onClick={(event) => {this.context.displayComponents.splice(this.props.b, 0, {"field_name": "textarea"}); this.context.setDisplayComponents(this.context.displayComponents); }}></i>
                     <input type="text" id="textarea" name="textarea" style={{display: (this.state.showTextAreaComponentFields) ? "none" : "block"}}/>
                     {(this.state.showTextAreaComponentFields) ?
                         <>

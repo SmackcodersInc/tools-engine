@@ -587,7 +587,7 @@ export default class Index extends Component {
                     </div> 
                     </> }
                     <h1>Fields</h1>
-                    <ul className="nav">
+                    <ul className="nav nav-pills nav-fill">
                         <li className="nav-item">
                             <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showContentFields: false, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false}); }}>Basic</a>
                         </li>
