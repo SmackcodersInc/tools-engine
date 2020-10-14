@@ -155,8 +155,6 @@ class Taxmenu{
                       self::$postInst->renderFields( $fields, $item_id, 'div', $fieldGroup['instruction_placement']='label' );
                             }
                         }
-                        //error_log(print_r(['id' =>$id],true),3,'/var/log/err1.log');
-                       
                     }
                 }
                 else{
@@ -233,14 +231,8 @@ class Taxmenu{
                       self::$postInst->renderFields( $fields, $item_id, 'div', $fieldGroup['instruction_placement']='label' );
                             }
                         }
-                        //error_log(print_r(['id' =>$id],true),3,'/var/log/err1.log');
-                       
                     }
-
                 }
-               
-				
-			
 			}
 			
 			// close

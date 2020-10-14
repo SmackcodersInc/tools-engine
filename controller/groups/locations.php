@@ -91,7 +91,7 @@ class LocationRule
 			'Block' => 'block',
 			'Options Page' => 'options_page'
 		)));
-		$locationTypes = $this->getFormattedArray($field_type);
+		$locationTypes = self::$instance->getFormattedArray($field_type);
 
 		$response = $locationTypes ;
 		echo wp_json_encode($response);
@@ -124,7 +124,7 @@ class LocationRule
 				
 		$postTypeLabel = self::$instance->getPostLabel($postTypes);
 		
-		$postTypeList = $this->labelNameFormat($postTypeLabel);
+		$postTypeList = self::$instance->labelNameFormat($postTypeLabel);
 		
 		echo wp_json_encode($postTypeList);
 		wp_die();
@@ -138,8 +138,7 @@ class LocationRule
 		
 		$posttemplates=get_page_templates();
 		$posttem=array_merge($choices,$posttemplates);
-		//error_log(print_r(['id' =>$posttem],true),3,'/var/log/err1.log');
-		$postTemplateList = $this->labelNameFormat($posttem);
+		$postTemplateList = self::$instance->labelNameFormat($posttem);
 	
 		echo wp_json_encode($postTemplateList);
 		wp_die();
@@ -169,7 +168,7 @@ class LocationRule
 
 	public static function getPostFormatRule() {
 		$formatChoices = get_post_format_strings();	
-		$postFormat = $this->labelNameFormat($formatChoices);
+		$postFormat = self::$instance->labelNameFormat($formatChoices);
 		echo wp_json_encode($postFormat);
 		wp_die();
 
@@ -195,10 +194,9 @@ class LocationRule
 			'Default Template' => apply_filters( 'default_page_template_title',  __('Default Template', 'ultimate-custom-fields') )
 		);
 		$posttemplates=get_page_templates();
-		//error_log(print_r(['id' =>$posttemplates],true),3,'/var/log/err1.log');
 		$posttem=array_merge($choices,$posttemplates);
 	
-		$postTemplateList = $this->labelNameFormat($posttem);
+		$postTemplateList = self::$instance->labelNameFormat($posttem);
 	
 		echo wp_json_encode($postTemplateList);
 		wp_die();
@@ -254,7 +252,7 @@ class LocationRule
 		'post_status' => 'publish');
      	$page_titles = wp_list_pluck( get_pages(), 'post_title' );
 		$pageLabel = self::$instance->getPostLabel($page_titles);
-		$pages = $this->labelNameFormat($pageLabel);
+		$pages = self::$instance->labelNameFormat($pageLabel);
 		 echo wp_json_encode($pages);
 		 wp_die();
 		
@@ -265,7 +263,7 @@ class LocationRule
 		
 		$parent=wp_list_pluck( $parentpage, 'post_title' );
 		$parentLabel = self::$instance->getPostLabel($parent);
-		$parents = $this->labelNameFormat($parentLabel);
+		$parents = self::$instance->labelNameFormat($parentLabel);
 		echo wp_json_encode($parents);
 		 wp_die();
 		
@@ -275,7 +273,7 @@ class LocationRule
 		$posts=get_posts($args);
 		$post=wp_list_pluck( $posts, 'post_title' );
 		$pageLabel = self::$instance->getPostLabel($post);
-		$posts1 = $this->labelNameFormat($pageLabel);
+		$posts1 = self::$instance->labelNameFormat($pageLabel);
 		echo wp_json_encode($posts1);
 		wp_die();
 		
@@ -289,7 +287,7 @@ class LocationRule
 			'Parent Page'=>'parent_page',
 			'Child Page'=>'child_page'
 		);
-		$pageTypeValues = $this->labelNameFormat($pageType);
+		$pageTypeValues = self::$instance->labelNameFormat($pageType);
 		echo wp_json_encode($pageTypeValues);
 		wp_die();
 	}
@@ -297,7 +295,7 @@ class LocationRule
 	public static function getCurrentUserRole( ) {
 		global $wp_roles;
 		$currentUser = $wp_roles->get_names();
-		$currentUserRole = $this->labelNameFormat($currentUser);		
+		$currentUserRole = self::$instance->labelNameFormat($currentUser);		
 		echo wp_json_encode($currentUserRole);
 		wp_die();
 
@@ -308,7 +306,7 @@ class LocationRule
 		$currentUser = $wp_roles->get_names();
 		$array=array("All"=>'all');
 		$currentUsers=array_merge($array,$currentUser);
-		$currentUserRole = $this->labelNameFormat($currentUsers);		
+		$currentUserRole = self::$instance->labelNameFormat($currentUsers);		
 		echo wp_json_encode($currentUserRole);
 		wp_die();
 		
@@ -324,7 +322,7 @@ class LocationRule
 			'Viewing front end' => 'viewing_front',
 			'Viewing back end' => 'viewing_back'			
 		);
-		$currentUsers = $this->labelNameFormat($currentUser);
+		$currentUsers = self::$instance->labelNameFormat($currentUser);
 		echo wp_json_encode($currentUsers);
 		wp_die();
 
@@ -338,7 +336,7 @@ class LocationRule
 			'Add/Edit' => 'add/edit',
 			'Register' => 'register'			
 		);
-		$userForms = $this->labelNameFormat($userForm);
+		$userForms = self::$instance->labelNameFormat($userForm);
 		echo wp_json_encode($userForms);
 		wp_die();
 
@@ -348,14 +346,13 @@ class LocationRule
 		$i = 0;
 		$choices = get_terms();
 		$choices2=json_decode(json_encode($choices),true);
-		//error_log(print_r(['id' =>$choices],true),3,'/var/log/err1.log');
-		
+	
 		foreach ($choices2 as $choice => $values){
 		$choice1[$values['term_id']]=$values['name'];
 		
 		}
 		$posttaxonomy = self::$instance->getPostLabel($choice1);
-		$postTaxonomyList = $this->labelNameFormat($posttaxonomy);
+		$postTaxonomyList = self::$instance->labelNameFormat($posttaxonomy);
 		
 		echo wp_json_encode($postTaxonomyList);
 		wp_die();
@@ -368,7 +365,7 @@ class LocationRule
 			'Tag' => 'tag',
 			'Format' => 'format'
 		);
-		$taxonomylabel = $this->labelNameFormat($taxonomies);
+		$taxonomylabel = self::$instance->labelNameFormat($taxonomies);
 		echo wp_json_encode($taxonomylabel);
 		wp_die();
 	}
@@ -379,7 +376,7 @@ class LocationRule
 
 			foreach( $wp_widget_factory->widgets as $widget ) {
 				$choices[ $widget->id_base ] = $widget->name;	
-				$widgets = $this->labelNameFormat($choices);
+				$widgets = self::$instance->labelNameFormat($choices);
 			}			
 
 		}				
@@ -403,7 +400,6 @@ class LocationRule
 		}
 
 		$navMenus = wp_get_nav_menus();
-		//error_log(print_r(['actives' => $navMenus],true),3,'/var/log/err1.log');
 		if( !empty($navMenus) ) {
 			//$cat = 'Menus';
 			foreach( $navMenus as $navMenu ) {
@@ -412,7 +408,7 @@ class LocationRule
 		}
 		
 		$posttemplateLabel = self::$instance->getPostLabel($choices);
-		$postTemplateList = $this->labelNameFormat($posttemplateLabel);
+		$postTemplateList = self::$instance->labelNameFormat($posttemplateLabel);
 		echo wp_json_encode($postTemplateList);
 		wp_die();
 
@@ -458,7 +454,7 @@ class LocationRule
 		}
 		
 		$posttemplateLabel = self::$instance->getPostLabel($choices);
-		$postTemplateList = $this->labelNameFormat($posttemplateLabel);
+		$postTemplateList = self::$instance->labelNameFormat($posttemplateLabel);
 		echo wp_json_encode($postTemplateList);
 		wp_die();
 
@@ -481,7 +477,7 @@ class LocationRule
 		}
 		
 		$attachment=self::$instance->getPostLabel($choices);
-		$attachmentlist=$this->labelNameFormat($attachment);
+		$attachmentlist=self::$instance->labelNameFormat($attachment);
 		echo wp_json_encode($attachmentlist);
 		wp_die();
 	}
@@ -499,7 +495,7 @@ class LocationRule
 		}
 	
 		$commentlabel=self::$instance->getPostLabel($comments);
-		$commentlist=$this->labelNameFormat($commentlabel);
+		$commentlist=self::$instance->labelNameFormat($commentlabel);
 		
 		echo wp_json_encode($commentlist);
 		wp_die();
@@ -521,7 +517,7 @@ class LocationRule
 		
 		$posttypelabel=self::$instance->getPostLabel($post_types);
 		
-		$posttypelist=$this->labelNameFormat($posttypelabel);
+		$posttypelist=self::$instance->labelNameFormat($posttypelabel);
 		echo wp_json_encode($posttypelist);
 		wp_die();
 		

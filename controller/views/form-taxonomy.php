@@ -50,46 +50,33 @@ class Taxonomy{
 		return false;		
 	}
 	public static function adminEnqueueScripts() {
-		
 		// validate page
-		if( !self::$instance->validatePage() ) {
-			
+		if( !self::$instance->validatePage() ) {	
 			return;
 			
 		}
 		
-		
 		// vars
 		$screen = get_current_screen();
 		$taxonomy = $screen->taxonomy;
-		//error_log(print_r(['screen'=>$taxonomy],true),3,'/var/log/err1.log');
-	
-		add_action("{$taxonomy}_edit_form", 		array(self::$instance, 'editTerm'), 10, 2);
 		
+		add_action("{$taxonomy}_edit_form", 		array(self::$instance, 'editTerm'), 10, 2);	
 	}
+
 	public static function editTerm( $term, $taxonomy ) {
-		
 		// vars
 		$post_id = self::$instance->getTermPostId( $term->taxonomy, $term->term_id );
-		
-		
-		
+
 		// update vars
 		self::$instance->view = 'edit';
-		
 		
 		// get field groups
 		$fieldGroups = self::$groupInst->getFieldGroupsView(array(
 			'taxonomy' => $taxonomy
 		));
 		
-		
-		
 		// render
-	if( !empty($fieldGroups) ) { 
-		
-		
-			
+		if( !empty($fieldGroups) ) { 	
 			foreach( $fieldGroups as $fieldGroup ) {
 				$posttypes=$fieldGroup['location']['group_0'][0]['rule_0'][0]['param'];
                 $operator=$fieldGroup['location']['group_0'][0]['rule_0'][1]['operator'];
@@ -102,20 +89,18 @@ class Taxonomy{
 								echo '<table>';
 								$fields =self::$fieldInst-> getFields( $fieldGroup );
 								echo self::$postInst->renderFields( $fields, $post_id, 'tr', 'field' );
-							echo '</table>';
+								echo '</table>';
+							}
 						}
-					}
-					else if ($taxonomy=='category'){
-						if($posttype=='category'  ){
-							echo '<h2>' . $fieldGroup['title'] . '</h2>';
-							echo '<table class="form-table">';
-							$fields =self::$fieldInst-> getFields( $fieldGroup );
-							self::$postInst->renderFields( $fields, $post_id, 'tr', 'field' );
-						echo '</table>';
-					}
-		
-					}
-						 
+						else if ($taxonomy=='category'){
+							if($posttype=='category'  ){
+								echo '<h2>' . $fieldGroup['title'] . '</h2>';
+								echo '<table class="form-table">';
+								$fields =self::$fieldInst-> getFields( $fieldGroup );
+								self::$postInst->renderFields( $fields, $post_id, 'tr', 'field' );
+								echo '</table>';
+							}
+						}	 
 					}
 				}
 				else{
@@ -126,88 +111,65 @@ class Taxonomy{
 								echo '<table>';
 								$fields =self::$fieldInst-> getFields( $fieldGroup );
 								echo self::$postInst->renderFields( $fields, $post_id, 'tr', 'field' );
-							echo '</table>';
+								echo '</table>';
+							}
+						}
+						else if ($taxonomy!='category'){
+							if($posttype=='category'  ){
+								echo '<h2>' . $fieldGroup['title'] . '</h2>';
+								echo '<table class="form-table">';
+								$fields =self::$fieldInst-> getFields( $fieldGroup );
+								self::$postInst->renderFields( $fields, $post_id, 'tr', 'field' );
+								echo '</table>';
+							}	
 						}
 					}
-					else if ($taxonomy!='category'){
-						if($posttype=='category'  ){
-							echo '<h2>' . $fieldGroup['title'] . '</h2>';
-							echo '<table class="form-table">';
-							$fields =self::$fieldInst-> getFields( $fieldGroup );
-							self::$postInst->renderFields( $fields, $post_id, 'tr', 'field' );
-						echo '</table>';
-					}
-		
-					}
-						 
-					}
-				}
-				
-				
-				
-				
+				}	
 			}
-			
 		}
-		
 	}
 	
-	
-		public static function formData( $data = array() ) {
+	public static function formData( $data = array() ) {
 			
-			// Apply defaults.
-			$data = wp_parse_args($data, array(
-				'screen' => 'post',
-				'post_id' => 0,
-				'validation' => true,
-			));
-			
-			
-			$data['nonce'] = wp_create_nonce( $data['screen'] );
-			
-			
-			$data['changed'] = 0;
-			
-			self::$instance->setFormData( $data );
-			
-			// Render HTML
-				
-		}
+		// Apply defaults.
+		$data = wp_parse_args($data, array(
+			'screen' => 'post',
+			'post_id' => 0,
+			'validation' => true,
+		));
 		
-		public static function setFormData( $name = '', $data = false ) {
-			return self::$instance->getStore( 'form' )->set( $name, $data );
-		}
-		public static function getStore( $name = '' ) {
-			global $isStores;
-			return isset( $isStores[ $name ] ) ? $isStores[ $name ] : false; 
-			
-		}
+		$data['nonce'] = wp_create_nonce( $data['screen'] );
+		$data['changed'] = 0;
 		
-		public static function getTermPostId( $taxonomy, $term_id ) {
-	        
-			
-			if( !self::$instance->issetTermmeta() ) {
+		self::$instance->setFormData( $data );
+		
+		// Render HTML
 				
-				return $taxonomy . '_' . $term_id;
-				
-			}
-			
-			
-			// return
-			return 'term_' . $term_id;
-			
+	}
+		
+	public static function setFormData( $name = '', $data = false ) {
+		return self::$instance->getStore( 'form' )->set( $name, $data );
+	}
+
+	public static function getStore( $name = '' ) {
+		global $isStores;
+		return isset( $isStores[ $name ] ) ? $isStores[ $name ] : false; 
+		
+	}
+		
+	public static function getTermPostId( $taxonomy, $term_id ) {   
+		if( !self::$instance->issetTermmeta() ) {
+			return $taxonomy . '_' . $term_id;
 		}
-		public static function issetTermmeta( $taxonomy = '' ) {
-	
-			if( $taxonomy && !taxonomy_exists($taxonomy) ) return false;
-			
-			
+		// return
+		return 'term_' . $term_id;
+	}
+
+	public static function issetTermmeta( $taxonomy = '' ) {
+		if( $taxonomy && !taxonomy_exists($taxonomy) ) return false;
 			// return
-			return true;
-				
+			return true;	
 		}		
-		
-	
 	}
 
 

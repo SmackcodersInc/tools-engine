@@ -88,7 +88,7 @@ class FieldType
 			'Clone' => 'clone'
 		)
 	));
-		$wordpress_value = $this->formattedArray($fieldTypes);
+		$wordpress_value = self::$instance->formattedArray($fieldTypes);
 		$response = $wordpress_value ;
 		echo wp_json_encode($response);
 		wp_die();

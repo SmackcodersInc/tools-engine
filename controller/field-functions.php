@@ -77,7 +77,7 @@ class UltimateFields
 			$specific[] = 'ID';
 			$save = self::$helperInst->getSubArray( $save, $specific );
 		}
-	//	error_log(print_r(['postfields12' =>$field],true),3,'/var/log/err1.log');
+
 		//remove_filter( 'content_save_pre', 'wp_targeted_link_rel' );
 		$save = wp_slash( $save );
 		$url1= admin_url('post.php?post=' . $field['parent'] . '&action=edit');
@@ -130,7 +130,6 @@ class UltimateFields
 
 		$field['_name'] = $field['name'];
 		$field['_valid'] = 1;  
-	//error_log(print_r(['postfields12' =>$field],true),3,'/var/log/err1.log');
 		return $field;
 	}
 
@@ -349,8 +348,7 @@ class UltimateFields
 		$raw_fields = self::$instance->getRawFields( $parent['ID'] );
 			
 		foreach( $raw_fields as $raw_field ) {
-				$fields[] = self::$instance->getField( $raw_field['ID'] );
-				//error_log(print_r(['fields' =>$fields],true),3,'/var/log/err1.log');
+			$fields[] = self::$instance->getField( $raw_field['ID'] );
 		}
 		
 		//$fields = apply_filters( 'acf/load_fields', $fields, $parent );
