@@ -3,8 +3,9 @@ import { AppContext } from '../context.js';
 import { Draggable, Droppable } from 'react-drag-and-drop';
 import AddFieldComponent from './addFieldComponent.js';
 import axios from 'axios';
-import TextFieldComponent from './textFieldComponent';
-import TextAreaComponent from './textAreaComponent';
+import TextFieldComponent from './basicComponents/textFieldComponent.js';
+import TextAreaComponent from './basicComponents/textAreaComponent.js';
+import ImageComponent from './contentComponents/imageComponent.js'
 
 
 export default class Index extends Component {
@@ -541,22 +542,15 @@ export default class Index extends Component {
         console.log(data);
         if(data.basic === "textfield") {
             this.context.displayComponents.push({"field_name": "textfield"});
-            this.context.setDisplayComponents(this.context.displayComponents);
-            // var textfield = document.createElement("div");
-            // textfield.style.width = "100px";
-            // textfield.style.height = "100px";
-            // textfield.style.background = "red";
-            // textfield.style.color = "white";
-            // textfield.innerHTML = "Hello";
-            // document.getElementById("droppable_area").appendChild(textfield);
-            // var textfield = createUi(data.basic);
-            // var a = <TextFieldComponent />
-            // console.log("Text Field Component", a);
-            // this.setState({displayTextField: true});
+            this.context.setDisplayComponents(this.context.displayComponents);            
         }
         if(data.basic === "textarea") {
             this.context.displayComponents.push({"field_name": "textarea"});
             this.context.setDisplayComponents(this.context.displayComponents);
+        }
+        if(data.content === "image") {
+            this.context.displayComponents.push({"field_name": "image"});
+            this.context.setDisplayComponents(this.context.displayComponents);  
         }
         // => banana 
     }
@@ -610,9 +604,9 @@ export default class Index extends Component {
                     {(this.state.showBasicFields) ?
                         <div className="border rounded" style={{width: "800px", height: "50px", position: "relative"}}>
                             
-                            <div style={{ width: "100px", height: "25px", left: "5px", top: "10px", backgroundColor: "red", position: "absolute"}}><Draggable type="basic" data="textfield">Text Field</Draggable></div>
+                            <div style={{ width: "100px", height: "25px", left: "5px", top: "10px", backgroundColor: "red", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "textfield"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="basic" data="textfield">Text Field</Draggable></div>
                             
-                            <div style={{ width: "100px", height: "25px", left: "110px", top: "10px", backgroundColor: "green", position: "absolute"}}><Draggable type="basic" data="textarea">Text Area</Draggable></div>
+                            <div style={{ width: "100px", height: "25px", left: "110px", top: "10px", backgroundColor: "green", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "textarea"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="basic" data="textarea">Text Area</Draggable></div>
                             <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}}>Number</div>
                             <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}}>Range</div>
                             <div style={{ width: "100px", height: "25px", left: "425px", top: "10px", backgroundColor: "violet", position: "absolute"}}>Email</div>
@@ -621,7 +615,7 @@ export default class Index extends Component {
                         </div> :
                         (this.state.showContentFields) ?
                         <div className="border rounded" style={{width: "800px", height: "50px", position: "relative"}}>
-                            <div style={{ width: "100px", height: "25px", left: "5px", top: "10px", backgroundColor: "red", position: "absolute"}}>Image</div>
+                            <div style={{ width: "100px", height: "25px", left: "5px", top: "10px", backgroundColor: "red", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "image"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="content" data="image">Image</Draggable></div>
                             <div style={{ width: "100px", height: "25px", left: "110px", top: "10px", backgroundColor: "green", position: "absolute"}}>File</div>
                             <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}}>Wysiwyg Editor</div>
                             <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}}>oEmbed</div>
@@ -662,13 +656,13 @@ export default class Index extends Component {
                     }
                         
                         <Droppable
-                            types={['basic']} // <= allowed drop types
+                            types={['basic', 'content']} // <= allowed drop types
                             onDrop={this.onDrop.bind(this)}> 
-                    <div id="droppable_area" className="border rounded text-center" style={{width: "100%", height: "1000px"}}> 
+                            <div id="droppable_area" className="border rounded text-center" style={{width: "100%", height: "1000px"}}> 
                                     ***** Drag a field to this area *****
                             {this.context.displayComponents.map((components, index) => {
                                 return(
-                                   (components.field_name === "textfield") ? <TextFieldComponent a={index}/> : (components.field_name === "textarea") ? <TextAreaComponent b={index}/> : ""
+                                   (components.field_name === "textfield") ? <TextFieldComponent textFieldIndex={index}/> : (components.field_name === "textarea") ? <TextAreaComponent textAreaIndex={index}/> : (components.field_name === "image") ? <ImageComponent imageIndex={index}/> : ""
                                 )
                             }) }                       
                                            
