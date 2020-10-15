@@ -5,8 +5,9 @@ import AddFieldComponent from './addFieldComponent.js';
 import axios from 'axios';
 import TextFieldComponent from './basicComponents/textFieldComponent.js';
 import TextAreaComponent from './basicComponents/textAreaComponent.js';
-import ImageComponent from './contentComponents/imageComponent.js'
-
+import NumberComponent from './basicComponents/numberComponent.js';
+import RangeComponent from './basicComponents/rangeComponent.js';
+import ImageComponent from './contentComponents/imageComponent.js';
 
 export default class Index extends Component {
     static contextType = AppContext;
@@ -548,10 +549,19 @@ export default class Index extends Component {
             this.context.displayComponents.push({"field_name": "textarea"});
             this.context.setDisplayComponents(this.context.displayComponents);
         }
+        if(data.basic === "number") {
+            this.context.displayComponents.push({"field_name": "number"});
+            this.context.setDisplayComponents(this.context.displayComponents);  
+        }
+        if(data.basic === "range") {
+            this.context.displayComponents.push({"field_name": "range"});
+            this.context.setDisplayComponents(this.context.displayComponents);  
+        }
         if(data.content === "image") {
             this.context.displayComponents.push({"field_name": "image"});
             this.context.setDisplayComponents(this.context.displayComponents);  
         }
+        
         // => banana 
     }
     
@@ -607,8 +617,8 @@ export default class Index extends Component {
                             <div style={{ width: "100px", height: "25px", left: "5px", top: "10px", backgroundColor: "red", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "textfield"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="basic" data="textfield">Text Field</Draggable></div>
                             
                             <div style={{ width: "100px", height: "25px", left: "110px", top: "10px", backgroundColor: "green", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "textarea"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="basic" data="textarea">Text Area</Draggable></div>
-                            <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}}>Number</div>
-                            <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}}>Range</div>
+                            <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "number"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="basic" data="number">Number</Draggable></div>
+                            <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "range"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="basic" data="range">Range</Draggable></div>
                             <div style={{ width: "100px", height: "25px", left: "425px", top: "10px", backgroundColor: "violet", position: "absolute"}}>Email</div>
                             <div style={{ width: "100px", height: "25px", left: "530px", top: "10px", backgroundColor: "orange", position: "absolute"}}>Url</div>
                             <div style={{ width: "100px", height: "25px", left: "635px", top: "10px", backgroundColor: "blue", position: "absolute"}}>Password</div>
@@ -655,18 +665,22 @@ export default class Index extends Component {
                         ""
                     }
                         
-                        <Droppable
-                            types={['basic', 'content']} // <= allowed drop types
-                            onDrop={this.onDrop.bind(this)}> 
-                            <div id="droppable_area" className="border rounded text-center" style={{width: "100%", height: "1000px"}}> 
-                                    ***** Drag a field to this area *****
+                    <Droppable
+                        types={['basic', 'content']} // <= allowed drop types
+                        onDrop={this.onDrop.bind(this)}> 
+                        <div id="droppable_area" className="border rounded text-center" style={{width: "100%", height: "1000px"}}> 
+                                ***** Drag a field to this area *****
                             {this.context.displayComponents.map((components, index) => {
                                 return(
-                                   (components.field_name === "textfield") ? <TextFieldComponent textFieldIndex={index}/> : (components.field_name === "textarea") ? <TextAreaComponent textAreaIndex={index}/> : (components.field_name === "image") ? <ImageComponent imageIndex={index}/> : ""
+                                    (components.field_name === "textfield") ? <TextFieldComponent textFieldIndex={index}/> : 
+                                    (components.field_name === "textarea") ? <TextAreaComponent textAreaIndex={index}/> : 
+                                    (components.field_name === "number") ? <NumberComponent numberIndex={index} /> : 
+                                    (components.field_name === "range") ? <RangeComponent numberIndex={index} /> :
+                                    (components.field_name === "image") ? <ImageComponent imageIndex={index}/> : ""
                                 )
                             }) }                       
-                                           
-                    </div>
+                                        
+                        </div>
                     </Droppable> 
 
                     <table className="border">
