@@ -7,6 +7,7 @@ import TextFieldComponent from './basicComponents/textFieldComponent.js';
 import TextAreaComponent from './basicComponents/textAreaComponent.js';
 import NumberComponent from './basicComponents/numberComponent.js';
 import RangeComponent from './basicComponents/rangeComponent.js';
+import EmailComponent from './basicComponents/emailComponent.js'
 import ImageComponent from './contentComponents/imageComponent.js';
 
 export default class Index extends Component {
@@ -557,6 +558,10 @@ export default class Index extends Component {
             this.context.displayComponents.push({"field_name": "range"});
             this.context.setDisplayComponents(this.context.displayComponents);  
         }
+        if(data.basic === "email") {
+            this.context.displayComponents.push({"field_name": "email"});
+            this.context.setDisplayComponents(this.context.displayComponents);  
+        }
         if(data.content === "image") {
             this.context.displayComponents.push({"field_name": "image"});
             this.context.setDisplayComponents(this.context.displayComponents);  
@@ -619,7 +624,7 @@ export default class Index extends Component {
                             <div style={{ width: "100px", height: "25px", left: "110px", top: "10px", backgroundColor: "green", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "textarea"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="basic" data="textarea">Text Area</Draggable></div>
                             <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "number"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="basic" data="number">Number</Draggable></div>
                             <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "range"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="basic" data="range">Range</Draggable></div>
-                            <div style={{ width: "100px", height: "25px", left: "425px", top: "10px", backgroundColor: "violet", position: "absolute"}}>Email</div>
+                            <div style={{ width: "100px", height: "25px", left: "425px", top: "10px", backgroundColor: "violet", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "email"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="basic" data="email">Email</Draggable></div>
                             <div style={{ width: "100px", height: "25px", left: "530px", top: "10px", backgroundColor: "orange", position: "absolute"}}>Url</div>
                             <div style={{ width: "100px", height: "25px", left: "635px", top: "10px", backgroundColor: "blue", position: "absolute"}}>Password</div>
                         </div> :
@@ -676,6 +681,7 @@ export default class Index extends Component {
                                     (components.field_name === "textarea") ? <TextAreaComponent textAreaIndex={index}/> : 
                                     (components.field_name === "number") ? <NumberComponent numberIndex={index} /> : 
                                     (components.field_name === "range") ? <RangeComponent numberIndex={index} /> :
+                                    (components.field_name === "email") ? <EmailComponent numberIndex={index} /> :
                                     (components.field_name === "image") ? <ImageComponent imageIndex={index}/> : ""
                                 )
                             }) }                       
