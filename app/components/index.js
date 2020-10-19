@@ -9,8 +9,12 @@ import NumberComponent from './basicComponents/numberComponent.js';
 import RangeComponent from './basicComponents/rangeComponent.js';
 import EmailComponent from './basicComponents/emailComponent.js';
 import UrlComponent from './basicComponents/urlComponent.js';
-import PasswordComponent from './basicComponents/passwordComponent';
+import PasswordComponent from './basicComponents/passwordComponent.js';
 import ImageComponent from './contentComponents/imageComponent.js';
+import FileComponent from './contentComponents/fileComponent.js';
+import WysiwygComponent from './contentComponents/wysiwygEditorComponent.js';
+import OembedComponent from './contentComponents/oEmbedComponent.js';
+import SelectComponent from './choiceComponents/selectComponents.js';
 
 
 export default class Index extends Component {
@@ -577,6 +581,22 @@ export default class Index extends Component {
             this.context.displayComponents.push({"field_name": "image"});
             this.context.setDisplayComponents(this.context.displayComponents);  
         }
+        if(data.content === "file") {
+            this.context.displayComponents.push({"field_name": "file"});
+            this.context.setDisplayComponents(this.context.displayComponents);  
+        }
+        if(data.content === "wysiwyg") {
+            this.context.displayComponents.push({"field_name": "wysiwyg"});
+            this.context.setDisplayComponents(this.context.displayComponents);  
+        }
+        if(data.content === "oEmbed") {
+            this.context.displayComponents.push({"field_name": "oEmbed"});
+            this.context.setDisplayComponents(this.context.displayComponents);  
+        }
+        if(data.choice === "select") {
+            this.context.displayComponents.push({"field_name": "select"});
+            this.context.setDisplayComponents(this.context.displayComponents);  
+        }
         
         // => banana 
     }
@@ -642,13 +662,13 @@ export default class Index extends Component {
                         (this.state.showContentFields) ?
                         <div className="border rounded" style={{width: "800px", height: "50px", position: "relative"}}>
                             <div style={{ width: "100px", height: "25px", left: "5px", top: "10px", backgroundColor: "red", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "image"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="content" data="image">Image</Draggable></div>
-                            <div style={{ width: "100px", height: "25px", left: "110px", top: "10px", backgroundColor: "green", position: "absolute"}}>File</div>
-                            <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}}>Wysiwyg Editor</div>
-                            <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}}>oEmbed</div>
+                            <div style={{ width: "100px", height: "25px", left: "110px", top: "10px", backgroundColor: "green", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "file"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="content" data="file">File</Draggable></div>
+                            <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "wysiwyg"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="content" data="wysiwyg">Wysiwyg Editor</Draggable></div>
+                            <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "oEmbed"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="content" data="oEmbed">oEmbed</Draggable></div>
                         </div> :
                         (this.state.showChoiceFields) ?
                         <div className="border rounded" style={{width: "800px", height: "50px", position: "relative"}}>
-                            <div style={{ width: "100px", height: "25px", left: "5px", top: "10px", backgroundColor: "red", position: "absolute"}}>Select</div>
+                            <div style={{ width: "100px", height: "25px", left: "5px", top: "10px", backgroundColor: "red", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "select"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="choice" data="select">Select</Draggable></div>
                             <div style={{ width: "100px", height: "25px", left: "110px", top: "10px", backgroundColor: "green", position: "absolute"}}>Checkbox</div>
                             <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}}>Radio Button</div>
                             <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}}>Button Group</div>
@@ -682,7 +702,7 @@ export default class Index extends Component {
                     }
                         
                     <Droppable
-                        types={['basic', 'content']} // <= allowed drop types
+                        types={['basic', 'content', 'choice']} // <= allowed drop types
                         onDrop={this.onDrop.bind(this)}> 
                         <div id="droppable_area" className="border rounded text-center" style={{width: "100%", height: "1000px"}}> 
                                 ***** Drag a field to this area *****
@@ -695,7 +715,11 @@ export default class Index extends Component {
                                     (components.field_name === "email") ? <EmailComponent emailIndex={index} /> :
                                     (components.field_name === "url") ? <UrlComponent urlIndex={index} /> :
                                     (components.field_name === "password") ? <PasswordComponent passwordIndex={index} /> :
-                                    (components.field_name === "image") ? <ImageComponent imageIndex={index}/> : ""
+                                    (components.field_name === "image") ? <ImageComponent imageIndex={index}/> : 
+                                    (components.field_name === "file") ? <FileComponent fileIndex={index}/> : 
+                                    (components.field_name === "wysiwyg") ? <WysiwygComponent wysiwygIndex={index}/> : 
+                                    (components.field_name === "oEmbed") ? <OembedComponent oEmbedIndex={index}/> : 
+                                    (components.field_name === "select") ? <SelectComponent selectIndex={index}/> : ""
                                 )
                             }) }                       
                                         
