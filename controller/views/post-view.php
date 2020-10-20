@@ -1091,9 +1091,23 @@ class PostView
 			self::$instance->smack_relationship_field($field);
 		}
 
+		if($field['type'] == 'Date Picker'){
+			self::$instance->smack_date_picker_field($field);
+		}
+
 		echo "</$inner_element>" . "\n";
 		echo "</$element>" . "\n";
 
+	}
+
+	public function smack_date_picker_field($field){
+		$smack_date_pic_field = 'wp-smack-' . $field['_name'];
+		$existing_date_value = '';
+		$existing_date_value = get_post_meta( get_the_ID(), $smack_date_pic_field, true );
+		
+		?>
+			<input type="date" id="smack-date-picker-id" name="<?php echo $smack_date_pic_field ?>" value="<?php echo $existing_date_value ?>"/> 
+		<?php
 	}
 
 	public function smack_taxo_field($field){
@@ -1979,7 +1993,7 @@ class PostView
 		if(empty($post_id)){
 			$post_id = $_POST['ID'];
 		}
-		
+	
 		$get_array_keys = array_keys($_POST);
 		foreach($get_array_keys as $all_post_values){
 			if (strpos($all_post_values, 'wp-smack-') !== false) {
