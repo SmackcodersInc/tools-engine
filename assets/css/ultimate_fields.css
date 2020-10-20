@@ -95,4 +95,15 @@ Author: Jebakumar Gomer Rajadurai
   border-spacing:10px; 
   border-collapse: separate;
 }
+
+.border-rounded {
+  left: 215px;
+    top: 10px;
+    background-color: yellow;
+    position: absolute;
+    /* border-radius: 25%; */
+    padding: 5px 25px;
+    display: block;
+
+}
   

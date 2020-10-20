@@ -1,4 +1,5 @@
 import React, { Component } from 'react';
+import { components } from 'react-select';
 import { AppContext } from './context';
 
 export default class AppProviderFields extends Component {
@@ -8,6 +9,7 @@ export default class AppProviderFields extends Component {
     editFieldGroupName: "",
     url: "",
     fieldIdArray: [0],
+    displayComponents: [],
 
     fieldLabelArray: [""],
     fieldNameArray: [""],
@@ -334,8 +336,11 @@ export default class AppProviderFields extends Component {
     setFieldIdArray: (fieldId) => {
       this.setState({fieldIdArray: fieldId});
     },
+    setDisplayComponents: (componentsDisplay) => {
+      this.setState({displayComponents: componentsDisplay});
+    },
 
-
+    
     setFieldLabelArray: (labelArray) => {
         this.setState({fieldLabelArray: labelArray})
     },
