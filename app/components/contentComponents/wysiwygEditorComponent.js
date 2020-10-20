@@ -17,7 +17,7 @@ export default class FileComponent extends Component {
                 <i class="fa fa-times float-right" aria-hidden="true" onClick={(event) => {this.context.displayComponents.splice(this.props.wysiwygIndex, 1); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
                 <i className="fa fa-pencil float-right" aria-hidden="true" onClick={(event) => {(this.state.showWysiwygComponentFields) ? this.setState({showWysiwygComponentFields: false}) : this.setState({showWysiwygComponentFields: true})}} ></i>
                 <i class="fa fa-copy float-right" onClick={(event) => {this.context.displayComponents.splice(this.props.wysiwygIndex, 0, {"field_name": "wysiwyg"}); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <input type="text" id="file" name="file" style={{display: (this.state.showWysiwygComponentFields) ? "none" : "block"}} />
+                <input type="text" id="wysiwyg" name="wysiwyg" style={{display: (this.state.showWysiwygComponentFields) ? "none" : "block"}} />
                 {(this.state.showWysiwygComponentFields) ?
                 <>
                     <label for="wysiwyglabel">Field Label</label>

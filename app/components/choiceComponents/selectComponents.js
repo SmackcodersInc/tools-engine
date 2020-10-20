@@ -17,7 +17,7 @@ export default class SelectComponent extends Component {
                 <i class="fa fa-times float-right" aria-hidden="true" onClick={(event) => {this.context.displayComponents.splice(this.props.selectIndex, 1); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
                 <i className="fa fa-pencil float-right" aria-hidden="true" onClick={(event) => {(this.state.showSelectComponentFields) ? this.setState({showSelectComponentFields: false}) : this.setState({showSelectComponentFields: true})}} ></i>
                 <i class="fa fa-copy float-right" onClick={(event) => {this.context.displayComponents.splice(this.props.selectIndex, 0, {"field_name": "select"}); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <input type="text" id="file" name="file" style={{display: (this.state.showSelectComponentFields) ? "none" : "block"}} />
+                <input type="text" id="select" name="select" style={{display: (this.state.showSelectComponentFields) ? "none" : "block"}} />
                 {(this.state.showSelectComponentFields) ?
                 <>
                     <label for="selectlabel">Field Label</label>

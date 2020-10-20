@@ -15,6 +15,9 @@ import FileComponent from './contentComponents/fileComponent.js';
 import WysiwygComponent from './contentComponents/wysiwygEditorComponent.js';
 import OembedComponent from './contentComponents/oEmbedComponent.js';
 import SelectComponent from './choiceComponents/selectComponents.js';
+import CheckboxComponent from './choiceComponents/checkboxComponent.js';
+import RadioButtonComponent from './choiceComponents/radioButtonComponent.js';
+import ButtonGroupComponent from './choiceComponents/buttonGroupComponent.js';
 
 
 export default class Index extends Component {
@@ -597,7 +600,18 @@ export default class Index extends Component {
             this.context.displayComponents.push({"field_name": "select"});
             this.context.setDisplayComponents(this.context.displayComponents);  
         }
-        
+        if(data.choice === "checkbox") {
+            this.context.displayComponents.push({"field_name": "checkbox"});
+            this.context.setDisplayComponents(this.context.displayComponents);  
+        } 
+        if(data.choice === "radiobutton") {
+            this.context.displayComponents.push({"field_name": "radiobutton"});
+            this.context.setDisplayComponents(this.context.displayComponents);  
+        } 
+        if(data.choice === "buttongroup") {
+            this.context.displayComponents.push({"field_name": "buttongroup"});
+            this.context.setDisplayComponents(this.context.displayComponents);  
+        }                 
         // => banana 
     }
     
@@ -669,9 +683,9 @@ export default class Index extends Component {
                         (this.state.showChoiceFields) ?
                         <div className="border rounded" style={{width: "800px", height: "50px", position: "relative"}}>
                             <div style={{ width: "100px", height: "25px", left: "5px", top: "10px", backgroundColor: "red", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "select"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="choice" data="select">Select</Draggable></div>
-                            <div style={{ width: "100px", height: "25px", left: "110px", top: "10px", backgroundColor: "green", position: "absolute"}}>Checkbox</div>
-                            <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}}>Radio Button</div>
-                            <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}}>Button Group</div>
+                            <div style={{ width: "100px", height: "25px", left: "110px", top: "10px", backgroundColor: "green", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "checkbox"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="choice" data="checkbox">Checkbox</Draggable></div>
+                            <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "radiobutton"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="choice" data="radiobutton">Radio Button</Draggable></div>
+                            <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "buttongroup"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="choice" data="buttongroup">Button Group</Draggable></div>
                             <div style={{ width: "100px", height: "25px", left: "425px", top: "10px", backgroundColor: "violet", position: "absolute"}}>True/False</div>
                         </div> :
                         (this.state.showRelationalFields) ?
@@ -719,7 +733,10 @@ export default class Index extends Component {
                                     (components.field_name === "file") ? <FileComponent fileIndex={index}/> : 
                                     (components.field_name === "wysiwyg") ? <WysiwygComponent wysiwygIndex={index}/> : 
                                     (components.field_name === "oEmbed") ? <OembedComponent oEmbedIndex={index}/> : 
-                                    (components.field_name === "select") ? <SelectComponent selectIndex={index}/> : ""
+                                    (components.field_name === "select") ? <SelectComponent selectIndex={index}/> : 
+                                    (components.field_name === "checkbox") ? <CheckboxComponent checkboxIndex={index}/> : 
+                                    (components.field_name === "radiobutton") ? <RadioButtonComponent radioButtonIndex={index}/> : 
+                                    (components.field_name === "buttongroup") ? <ButtonGroupComponent buttonGroupIndex={index}/> : ""
                                 )
                             }) }                       
                                         
