@@ -19,7 +19,7 @@ class PostView
 	 */
 	public function __construct()
 	{
-
+		add_action('wp_ajax_smack_get_posttype',array($this,'smack_get_posttype'));
 	}
 
 	/**
@@ -1087,6 +1087,10 @@ class PostView
 			self::$instance->smack_taxo_field($field);
 		}
 
+		if($field['type'] == 'Relationship'){
+			self::$instance->smack_relationship_field($field);
+		}
+
 		echo "</$inner_element>" . "\n";
 		echo "</$element>" . "\n";
 
@@ -1138,6 +1142,277 @@ class PostView
 		</span>
 		</div>
 		<?php
+	}
+
+	public function smack_relationship_field(){
+
+		?>
+		<head>
+			<style>
+
+				.smack-relationship-wrap{
+					border: 1px solid #888;
+					height: 210px;
+					width: 800px;
+					align-content: center;
+				}
+
+				.smack-search-wrap{
+					border: 1px solid #888;
+					width: 800px;
+					align-content: center;
+					margin: 0px;
+					float:	none;
+				}
+			
+				.smack-relation-taxo-select{	
+					color: #444;
+					min-height: 40px;
+					padding: 4px 8px;
+					position:relative;
+					float:right;
+					bottom:38px;
+				}
+
+				.smack-relation-posttype-select{	
+					color: #444;
+					float: right;	
+					min-height: 40px;
+					position:relative;
+					bottom:38px;
+					padding: 4px 8px;
+				}
+
+				.rel-list-content{
+					float: right;
+					bottom: 20px;
+					height: 150px;
+					box-sizing: border-box;
+					border: 1px solid #ddd;
+					width: 350px;
+					margin-left: 420px;
+					position:absolute;
+					overflow:auto;
+					display: none;
+				
+				}
+
+				.rel-list-content a {
+					color: black;
+					padding: 5px 10px;
+					text-decoration: none;
+					display: block;
+				}
+
+				/* .rel-list-content a:hover {background-color: #ddd;}
+				 */
+
+				.rel-dropdown-content {
+					display: none;
+					position: absolute;
+					background-color: #f6f6f6;
+					width: 400px;
+					overflow: scroll;
+					border: 1px solid #ddd;
+					z-index: 1;
+					margin: 5px;
+					height: 150px;
+				}
+
+				.rel-dropdown-content a {
+					color: black;
+					padding: 5px 10px;
+					text-decoration: none;
+					display: block;
+				}
+
+				.rel-dropdown-content a:hover {background-color: #ddd;}
+				.show {display: block;}
+
+
+				
+				#rel-myInput {
+					box-sizing: border-box;
+					background-image: url('searchicon.png');
+					background-position: 14px 12px;
+					background-repeat: no-repeat;
+					font-size: 16px;
+					padding: 5px 5px 5px 5px;
+					border: none;
+					border-bottom: 1px solid #ddd;
+					width: 400px;
+				}
+
+				#rel-myInput:focus {outline: 3px solid #ddd;}
+					.dropdown {
+						position: relative;
+						display: inline-block;
+					}
+
+				/* .dropdown a:hover {background-color: #ddd;} */
+				.show {display: block;}
+
+
+			</style>
+		</head>
+
+		<div class="smack-relationship-wrap">
+
+			<div class="smack-search-wrap">
+				<input type="text" placeholder="Search.." id="rel-myInput" onkeyup="filterFunction()">
+				
+				<div>
+					<select class="smack-relation-taxo-select"   onfocus='this.size=10;' onblur='this.size=1;' onchange='this.size=1; this.blur();'>
+						<?php 
+							global $wpdb;	
+							$get_taxo_types = $this->smack_get_taxonomies();
+							foreach($get_taxo_types as $get_taxo_key => $get_taxo_type){
+								if(!empty($get_taxo_type)){
+									?>
+									<optgroup label="<?php echo $get_taxo_key ?>">
+										<?php
+											foreach($get_taxo_type as $per_taxo){
+												?>
+												<option value="<?php echo $per_taxo ?>"><?php echo $per_taxo ?></option>
+												<br>
+												<?php
+											}
+										?>
+									</optgroup>
+									<?php
+								}
+							}		
+						?>	
+					</select>
+
+					<select id="smack-relation-posttype-select-id" class="smack-relation-posttype-select"  onfocus='this.size=10;' onblur='this.size=1;' onchange='this.size=1; this.blur();'>
+						<?php 
+							global $wpdb;	
+							$get_post_types = get_post_types();
+							foreach($get_post_types as $get_post_title){
+								?>
+									<option value="<?php echo $get_post_title ?>"><?php echo $get_post_title ?></option>
+									<br>
+								<?php
+							}
+								
+						?>	
+					</select>
+				<div>
+			</div>
+
+			<div id="myRelDropdown" class="rel-dropdown-content">
+					<?php 
+						$get_titles = $this->get_all_post_titles();
+						foreach($get_titles as $get_key => $get_post_title){
+							?>
+							<?php 
+								global $wpdb;
+								foreach($get_post_title as $each_title){
+									$get_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = '$each_title' AND post_type = '$get_key' ");
+									$get_permalink = get_permalink($get_id);
+
+									?>	
+										<a href="#" onclick='set_params("<?php echo $get_permalink;?>" , "<?php echo $each_title;?>")'><?php echo $each_title ?></a>								
+									<?php
+								}
+							?>
+							<?php
+						}	
+					?>
+			</div>
+
+			
+			<div id="myRelList" class="rel-list-content">
+				<a href="#">one</a>	
+				<a href="#">two</a>	
+				<a href="#">three</a>	
+				<a href="#">four</a>						
+			</div>
+		
+		</div>
+		<script>
+			var start = document.getElementById("myRelDropdown").classList.toggle("show");
+			var list = document.getElementById("myRelList").classList.toggle("show");
+
+			function filterFunction() {
+				var input, filter, ul, li, a, i;
+				input = document.getElementById("rel-myInput");
+				filter = input.value.toUpperCase();
+				div = document.getElementById("myRelDropdown");
+				a = div.getElementsByTagName("a");
+				for (i = 0; i < a.length; i++) {
+					txtValue = a[i].textContent || a[i].innerText;
+					if (txtValue.toUpperCase().indexOf(filter) > -1) {
+					a[i].style.display = "";
+					} else {
+					a[i].style.display = "none";
+					}
+				}
+			}
+
+			jQuery(document).ready(function(){
+        		jQuery('#smack-relation-posttype-select-id').on('click', function() {
+					var posttype = jQuery(this).val();
+
+					jQuery.ajax({
+						type: "POST",
+						url: ajaxurl,
+
+						data: {"action":"smack_get_posttype",
+							"posttype": posttype
+						},
+						
+						success: function(data){
+							var newdata = JSON.parse(data);
+							var len = newdata.length;
+							jQuery("#myRelDropdown").empty();
+							for( var i = 0; i<len; i++){
+								//var id = newdata[i]['id'];
+								//var name = newdata[i]['name'];
+								var posts = newdata[i];
+								jQuery("#myRelDropdown").append("<a href='#'>"+posts+"</a>");
+							}
+						}
+					});
+				});
+			});
+
+		</script>
+		
+		<?php
+	}
+
+	public function smack_get_posttype(){
+		global $wpdb;
+		$get_posttype = $_POST['posttype'];
+		$get_related_posts = $wpdb->get_results("SELECT post_title FROM {$wpdb->prefix}posts WHERE post_type = '$get_posttype' AND post_status = 'publish' ", ARRAY_A);
+		
+		$related_posts_arr = [];
+		foreach($get_related_posts as $related_posts){
+			$related_posts_arr[] = $related_posts['post_title'];
+		}
+	
+		echo json_encode($related_posts_arr);
+		wp_die();
+	}
+
+	public function smack_get_taxonomies(){
+		$taxo_arr = [];
+        $taxo = get_taxonomies();
+        foreach($taxo as $tax){ 
+            $terms_arg = array('taxonomy' => $tax,
+                                'hide_empty' => false,
+                            );
+            $get_terms_arg = get_terms($terms_arg);
+        
+            $get_related_terms = [];
+            foreach($get_terms_arg as $term_arg){
+                $get_related_terms[] = $term_arg->name;
+            }
+            $taxo_arr[$tax] = $get_related_terms;
+		}
+		return $taxo_arr;
 	}
 
 	public function smack_user_field($field){
@@ -1345,6 +1620,13 @@ class PostView
 			.dropdown a:hover {background-color: #ddd;}
 			.show {display: block;}
 
+			.link-wrap{
+				border: 1px solid #888;
+				height: 30px;
+				width: 500px;
+				align-content: center;
+			}
+
 		</style>
 		</head>
 		<body>
@@ -1360,68 +1642,84 @@ class PostView
 			if(!empty($existing_target)){
 				$is_selected = 'checked';
 			}
-		?>
-
-			<a href="#" class="button" id="smackLinkBtn" data-name="add" target="">Select Link</a>
 		
-			<div id="myModal" class="modal">
-				<div class="modal-content">
-					<span class="close">&times;</span>
+			if(empty($existing_link)){
 
-					<h1 class="link-modal-title" id="link-modal-title">Insert/edit link</h1>
-					<div id="link-selector">
-						
-						<p class="howto" id="wplink-enter-url">Enter the destination URL</p>
-						<div class="link-options">
-							<div style="margin-left: 24px">
-								<label>
-									<span>URL</span>
-									<input class="wp-link-url" value="<?php echo $existing_link;?>" name="<?php echo $smack_link_field;?>[url]" id="wp-link-url" type="text" aria-describedby="wplink-enter-url">
-								</label>
+				?>
+				<a href="#" class="button" id="smackLinkBtn" data-name="add" target="">Select Link</a>
+			
+				<div id="myModal" class="modal">
+					<div class="modal-content">
+						<span class="close">&times;</span>
+
+						<h1 class="link-modal-title" id="link-modal-title">Insert/edit link</h1>
+						<div id="link-selector">
+							
+							<p class="howto" id="wplink-enter-url">Enter the destination URL</p>
+							<div class="link-options">
+								<div style="margin-left: 24px">
+									<label>
+										<span>URL</span>
+										<input class="wp-link-url" value="<?php echo $existing_link;?>" name="<?php echo $smack_link_field;?>[url]" id="wp-link-url" type="text" aria-describedby="wplink-enter-url">
+									</label>
+								</div>
+
+								<div>
+									<label>
+										<span>Link Text</span>
+										<input class="wp-link-text-field" value="<?php echo $existing_title;?>" name="<?php echo $smack_link_field;?>[title]" id="wp-link-text" type="text">
+									</label>
+								</div>
+								<br>
+								<div style="margin-left: 50px">
+									<input type="checkbox" id="open-new-tab" name="<?php echo $smack_link_field;?>[target]" value="_blank" <?php echo $is_selected?>>
+									<label for="open-new-tab">Open link in a new tab</label>
+								</div>
 							</div>
 
-							<div>
-								<label>
-									<span>Link Text</span>
-									<input class="wp-link-text-field" value="<?php echo $existing_title;?>" name="<?php echo $smack_link_field;?>[title]" id="wp-link-text" type="text">
-								</label>
+							<p class="howto" id="wplink-link-existing-content">Or link to existing content</p>
+							
+							<div id="myDropdown" class="dropdown-content">
+								<input type="text" placeholder="Search.." id="myInput" onkeyup="filterFunction()">
+									<?php 
+										$get_titles = $this->get_all_post_titles();
+										foreach($get_titles as $get_key => $get_post_title){
+											?>
+											<?php 
+												global $wpdb;
+												foreach($get_post_title as $each_title){
+													$get_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = '$each_title' AND post_type = '$get_key' ");
+													$get_permalink = get_permalink($get_id);
+		
+													?>	
+														<a href="#" onclick='set_params("<?php echo $get_permalink;?>" , "<?php echo $each_title;?>")'><?php echo $each_title ?></a>								
+													<?php
+												}
+											?>
+											<?php
+										}	
+									?>
 							</div>
-							<br>
-							<div style="margin-left: 50px">
-								<input type="checkbox" id="open-new-tab" name="<?php echo $smack_link_field;?>[target]" value="_blank" <?php echo $is_selected?>>
-								<label for="open-new-tab">Open link in a new tab</label>
-							</div>
+					
 						</div>
-
-						<p class="howto" id="wplink-link-existing-content">Or link to existing content</p>
-						
-						<div id="myDropdown" class="dropdown-content">
-							<input type="text" placeholder="Search.." id="myInput" onkeyup="filterFunction()">
-								<?php 
-									$get_titles = $this->get_all_post_titles();
-									foreach($get_titles as $get_key => $get_post_title){
-										?>
-										<?php 
-											global $wpdb;
-											foreach($get_post_title as $each_title){
-												$get_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = '$each_title' AND post_type = '$get_key' ");
-												$get_permalink = get_permalink($get_id);
-	
-												?>	
-													<a href="#" onclick='set_params("<?php echo $get_permalink;?>" , "<?php echo $each_title;?>")'><?php echo $each_title ?></a>								
-												<?php
-											}
-										?>
-										<?php
-									}	
-								?>
-						</div>
-				
 					</div>
 				</div>
-			</div>
 
+				<?php
+
+				}
+				else{
+					?>
+					<div class="link-wrap">
+					<span class="link-title"><?php echo $existing_title;?></span>
+					<a class="link-url" href="" target="_blank"><?php echo $existing_link;?></a>
+  					<button class="addMore" title="Edit">X</button>
+					</div>
+					<?php
+				}
+			?>
 			<script>
+
 			// Get the modal
 			var modal = document.getElementById("myModal");
 
@@ -1472,6 +1770,7 @@ class PostView
 					}
 				}
 			}
+
 			</script>
 		<?php
 	}
