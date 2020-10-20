@@ -20,6 +20,7 @@ import RadioButtonComponent from './choiceComponents/radioButtonComponent.js';
 import ButtonGroupComponent from './choiceComponents/buttonGroupComponent.js';
 import TrueFalseComponent from './choiceComponents/trueFalseComponent.js';
 import LinkComponent from './relationalComponents/linkComponent.js';
+import PostObjectComponent from './relationalComponents/postObjectComponent.js';
 
 
 export default class Index extends Component {
@@ -621,7 +622,11 @@ export default class Index extends Component {
         if(data.relational === "link") {
             this.context.displayComponents.push({"field_name": "link"});
             this.context.setDisplayComponents(this.context.displayComponents);  
-        }                          
+        }  
+        if(data.relational === "postobject") {
+            this.context.displayComponents.push({"field_name": "postobject"});
+            this.context.setDisplayComponents(this.context.displayComponents);  
+        }                             
         // => banana 
     }
     
@@ -701,7 +706,7 @@ export default class Index extends Component {
                         (this.state.showRelationalFields) ?
                         <div className="border rounded" style={{width: "800px", height: "50px", position: "relative"}}>
                             <div style={{ width: "100px", height: "25px", left: "5px", top: "10px", backgroundColor: "red", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "link"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="relational" data="link">Link</Draggable></div>
-                            <div style={{ width: "100px", height: "25px", left: "110px", top: "10px", backgroundColor: "green", position: "absolute"}}>Post Object</div>
+                            <div style={{ width: "100px", height: "25px", left: "110px", top: "10px", backgroundColor: "green", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "postobject"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="relational" data="postobject">Post Object</Draggable></div>
                             <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}}>Page Link</div>
                             <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}}>Relationship</div>
                             <div style={{ width: "100px", height: "25px", left: "425px", top: "10px", backgroundColor: "violet", position: "absolute"}}>Taxonomy</div>
@@ -748,7 +753,8 @@ export default class Index extends Component {
                                     (components.field_name === "radiobutton") ? <RadioButtonComponent radioButtonIndex={index}/> : 
                                     (components.field_name === "buttongroup") ? <ButtonGroupComponent buttonGroupIndex={index}/> : 
                                     (components.field_name === "truefalse") ? <TrueFalseComponent trueFalseIndex={index}/> :
-                                    (components.field_name === "link") ? <LinkComponent linkIndex={index}/> : ""
+                                    (components.field_name === "link") ? <LinkComponent linkIndex={index}/> : 
+                                    (components.field_name === "postobject") ? <PostObjectComponent postObjectIndex={index}/> : ""
                                 )
                             }) }                       
                                         
