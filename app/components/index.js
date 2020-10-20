@@ -18,6 +18,7 @@ import SelectComponent from './choiceComponents/selectComponents.js';
 import CheckboxComponent from './choiceComponents/checkboxComponent.js';
 import RadioButtonComponent from './choiceComponents/radioButtonComponent.js';
 import ButtonGroupComponent from './choiceComponents/buttonGroupComponent.js';
+import TrueFalseComponent from './choiceComponents/trueFalseComponent.js';
 
 
 export default class Index extends Component {
@@ -611,7 +612,11 @@ export default class Index extends Component {
         if(data.choice === "buttongroup") {
             this.context.displayComponents.push({"field_name": "buttongroup"});
             this.context.setDisplayComponents(this.context.displayComponents);  
-        }                 
+        }  
+        if(data.choice === "truefalse") {
+            this.context.displayComponents.push({"field_name": "truefalse"});
+            this.context.setDisplayComponents(this.context.displayComponents);  
+        }                    
         // => banana 
     }
     
@@ -686,7 +691,7 @@ export default class Index extends Component {
                             <div style={{ width: "100px", height: "25px", left: "110px", top: "10px", backgroundColor: "green", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "checkbox"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="choice" data="checkbox">Checkbox</Draggable></div>
                             <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "radiobutton"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="choice" data="radiobutton">Radio Button</Draggable></div>
                             <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "buttongroup"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="choice" data="buttongroup">Button Group</Draggable></div>
-                            <div style={{ width: "100px", height: "25px", left: "425px", top: "10px", backgroundColor: "violet", position: "absolute"}}>True/False</div>
+                            <div style={{ width: "100px", height: "25px", left: "425px", top: "10px", backgroundColor: "violet", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "truefalse"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="choice" data="truefalse">True/False</Draggable></div>
                         </div> :
                         (this.state.showRelationalFields) ?
                         <div className="border rounded" style={{width: "800px", height: "50px", position: "relative"}}>
@@ -736,7 +741,8 @@ export default class Index extends Component {
                                     (components.field_name === "select") ? <SelectComponent selectIndex={index}/> : 
                                     (components.field_name === "checkbox") ? <CheckboxComponent checkboxIndex={index}/> : 
                                     (components.field_name === "radiobutton") ? <RadioButtonComponent radioButtonIndex={index}/> : 
-                                    (components.field_name === "buttongroup") ? <ButtonGroupComponent buttonGroupIndex={index}/> : ""
+                                    (components.field_name === "buttongroup") ? <ButtonGroupComponent buttonGroupIndex={index}/> : 
+                                    (components.field_name === "truefalse") ? <TrueFalseComponent trueFalseIndex={index}/> : ""
                                 )
                             }) }                       
                                         
