@@ -14,13 +14,17 @@ import ImageComponent from './contentComponents/imageComponent.js';
 import FileComponent from './contentComponents/fileComponent.js';
 import WysiwygComponent from './contentComponents/wysiwygEditorComponent.js';
 import OembedComponent from './contentComponents/oEmbedComponent.js';
-import SelectComponent from './choiceComponents/selectComponents.js';
+import SelectComponent from './choiceComponents/selectComponent.js';
 import CheckboxComponent from './choiceComponents/checkboxComponent.js';
 import RadioButtonComponent from './choiceComponents/radioButtonComponent.js';
 import ButtonGroupComponent from './choiceComponents/buttonGroupComponent.js';
 import TrueFalseComponent from './choiceComponents/trueFalseComponent.js';
 import LinkComponent from './relationalComponents/linkComponent.js';
 import PostObjectComponent from './relationalComponents/postObjectComponent.js';
+import PageLinkComponent from './relationalComponents/pageLinkComponent.js';
+import RelationshipComponent from './relationalComponents/relationshipComponent.js';
+import TaxonomyComponent from './relationalComponents/taxonomyComponent.js';
+import UserComponent from './relationalComponents/userComponent.js';
 
 
 export default class Index extends Component {
@@ -626,7 +630,23 @@ export default class Index extends Component {
         if(data.relational === "postobject") {
             this.context.displayComponents.push({"field_name": "postobject"});
             this.context.setDisplayComponents(this.context.displayComponents);  
-        }                             
+        }  
+        if(data.relational === "pagelink") {
+            this.context.displayComponents.push({"field_name": "pagelink"});
+            this.context.setDisplayComponents(this.context.displayComponents);  
+        }  
+        if(data.relational === "relationship") {
+            this.context.displayComponents.push({"field_name": "relationship"});
+            this.context.setDisplayComponents(this.context.displayComponents);  
+        }     
+        if(data.relational === "taxonomy") {
+            this.context.displayComponents.push({"field_name": "taxonomy"});
+            this.context.setDisplayComponents(this.context.displayComponents);  
+        }   
+        if(data.relational === "user") {
+            this.context.displayComponents.push({"field_name": "user"});
+            this.context.setDisplayComponents(this.context.displayComponents);  
+        }                                    
         // => banana 
     }
     
@@ -707,10 +727,10 @@ export default class Index extends Component {
                         <div className="border rounded" style={{width: "800px", height: "50px", position: "relative"}}>
                             <div style={{ width: "100px", height: "25px", left: "5px", top: "10px", backgroundColor: "red", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "link"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="relational" data="link">Link</Draggable></div>
                             <div style={{ width: "100px", height: "25px", left: "110px", top: "10px", backgroundColor: "green", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "postobject"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="relational" data="postobject">Post Object</Draggable></div>
-                            <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}}>Page Link</div>
-                            <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}}>Relationship</div>
-                            <div style={{ width: "100px", height: "25px", left: "425px", top: "10px", backgroundColor: "violet", position: "absolute"}}>Taxonomy</div>
-                            <div style={{ width: "100px", height: "25px", left: "530px", top: "10px", backgroundColor: "orange", position: "absolute"}}>User</div>
+                            <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "pagelink"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="relational" data="pagelink">Page Link</Draggable></div>
+                            <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "relationship"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="relational" data="relationship">Relationship</Draggable></div>
+                            <div style={{ width: "100px", height: "25px", left: "425px", top: "10px", backgroundColor: "violet", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "taxonomy"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="relational" data="taxonomy">Taxonomy</Draggable></div>
+                            <div style={{ width: "100px", height: "25px", left: "530px", top: "10px", backgroundColor: "orange", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "user"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="relational" data="user">User</Draggable></div>
                         </div> :
                         (this.state.showJqueryFields) ?
                         <div className="border rounded" style={{width: "800px", height: "50px", position: "relative"}}>
@@ -754,7 +774,11 @@ export default class Index extends Component {
                                     (components.field_name === "buttongroup") ? <ButtonGroupComponent buttonGroupIndex={index}/> : 
                                     (components.field_name === "truefalse") ? <TrueFalseComponent trueFalseIndex={index}/> :
                                     (components.field_name === "link") ? <LinkComponent linkIndex={index}/> : 
-                                    (components.field_name === "postobject") ? <PostObjectComponent postObjectIndex={index}/> : ""
+                                    (components.field_name === "postobject") ? <PostObjectComponent postObjectIndex={index}/> : 
+                                    (components.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index}/> : 
+                                    (components.field_name === "relationship") ? <RelationshipComponent relationshipIndex={index}/> : 
+                                    (components.field_name === "taxonomy") ? <TaxonomyComponent taxonomyIndex={index}/> : 
+                                    (components.field_name === "user") ? <UserComponent userIndex={index}/> : ""
                                 )
                             }) }                       
                                         
