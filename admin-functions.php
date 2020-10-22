@@ -185,7 +185,7 @@ class Admin
 
 	public function rootDiv() {
 		?>
-		<div id="root">
+		<div id="root" class="root">
 		<div id="wp-ultimate-field-display"></div>
 		<div id="wp-ultimate-location-display"></div>
 		<div id="wp-ultimate-setting-display"></div>
@@ -201,8 +201,9 @@ class Admin
 			return;
 		}
 		$screen=get_current_screen();
+		// echo $screen->id;
 
-		if($this->pluginScreenHookSuffix == $screen->id || $screen->id == 'ultimate-field-group' || $screen->id == 'edit-ultimate-field-group' ){
+		if($this->pluginScreenHookSuffix == $screen->id || $screen->id == 'ultimate-field-group' || $screen->id == 'edit-ultimate-field-group' || $screen->id == 'post' ){
 			wp_register_script(self::$plugin->getPluginSlug() . 'jquery-ui-js', plugins_url('assets/js/deps/jquery-ui.min.js', __FILE__), array('jquery'));
 			wp_enqueue_script(self::$plugin->getPluginSlug() . 'jquery-ui-js');
 			wp_register_script(self::$plugin->getPluginSlug() . 'smack_react_script', plugins_url('assets/js/admin.js', __FILE__), array('jquery'));
@@ -211,6 +212,7 @@ class Admin
 			wp_enqueue_script(self::$plugin->getPluginSlug().'bootstrap',plugins_url( 'assets/js/deps/bootstrap.min.js', __FILE__), array( 'jquery' ),'',true );
 			wp_enqueue_style(self::$plugin->getPluginSlug() . 'font-awesome-css', plugins_url('assets/css/font-awesome.min.css', __FILE__));
 			wp_enqueue_style(self::$plugin->getPluginSlug() . 'ultimate-fields-css', plugins_url('assets/css/ultimate_fields.css', __FILE__));
+			wp_enqueue_style(self::$plugin->getPluginSlug() . 'react-datepicker-css', plugins_url('assets/css/react-datepicker.css', __FILE__));
 
 		}
 

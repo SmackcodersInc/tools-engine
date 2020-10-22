@@ -13,6 +13,7 @@ import LocationIndex from './location/locationIndex';
 import SettingsIndex from './settings/settingsIndex';
 import PublishIndex from './publish/publishIndex';
 import { ToastContainer } from 'react-toastify';
+import DatePickerComponent  from './postTypeComponents/jqueryComponents/datePickerComponent.js'
 
 document.addEventListener('DOMContentLoaded', function() {
 //     ReactDOM.render(
@@ -96,32 +97,60 @@ document.addEventListener('DOMContentLoaded', function() {
 
 //         document.getElementById('wp-ultimate-setting-display')
 //     )
+    
+    if((document.getElementById('root') !== null) && (document.getElementById('root').getAttribute("id") === "root"))  {
+        ReactDOM.render(
+                <div className='leads-builder-app-container'>
+                    <ToastContainer
+                        position='top-right'
+                        autoClose={4000}
+                        hideProgressBar
+                        newestOnTop
+                        closeOnClick
+                        rtl={false}
+                        pauseOnVisibilityChange
+                        draggable
+                        pauseOnHover
+                    />  
+                            
+                    <AppProvider>
+                        <Index />
+                        <LocationIndex />
+                        <SettingsIndex />
+                        {/* <PublishIndex /> */}
+                    </AppProvider>
+                            
+                </div>,
 
-    ReactDOM.render(
-        <div className='leads-builder-app-container'>
-            <ToastContainer
-                position='top-right'
-                autoClose={4000}
-                hideProgressBar
-                newestOnTop
-                closeOnClick
-                rtl={false}
-                pauseOnVisibilityChange
-                draggable
-                pauseOnHover
-            />  
-                      
-            <AppProvider>
-                <Index />
-                <LocationIndex />
-                <SettingsIndex />
-                {/* <PublishIndex /> */}
-            </AppProvider>
-                    
-        </div>,
+                document.getElementById('root')            
+        );
+    }
 
-        document.getElementById('root') 
-    )
+
+    else if((document.getElementById('wp-ultimate-custom-fields-datepicker') !== null) && document.getElementById('wp-ultimate-custom-fields-datepicker').getAttribute('id') === "wp-ultimate-custom-fields-datepicker") {      
+        ReactDOM.render(
+            <div className='date-picker-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <DatePickerComponent />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-datepicker') 
+        )     
+    }
     
 });
 
