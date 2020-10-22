@@ -33,9 +33,9 @@ include_once(ABSPATH.'wp-admin/includes/plugin.php');
  * When plugin loads 
  */
 add_action( 'plugins_loaded', 'Smackcoders\\ULTIMATECF\\pluginInit' );
+add_action( 'admin_enqueue_scripts', 'Smackcoders\\ULTIMATECF\\specific_enqueue' );
 
 require_once(__DIR__.'/admin-functions.php');
-require_once(__DIR__.'/plugin.php');
 require_once(__DIR__.'/plugin.php');
 
 $ctrlExtensions = glob(__DIR__ . '/controller/*.php');
@@ -68,6 +68,13 @@ function pluginInit() {
 	UltimateHelper::getInstance();
 	UltimateFields::getInstance();
 	PostView::getInstance();
+}
+
+function specific_enqueue($hook_suffix){
+	if( 'post.php' == $hook_suffix || 'post-new.php' == $hook_suffix ) {
+		wp_register_script('ultimate-custom-fields__smack_react_script', plugins_url('assets/js/admin.js', __FILE__), array('jquery'));
+		wp_enqueue_script('ultimate-custom-fields__smack_react_script');
+	}
 }
 
 register_activation_hook( __FILE__, array('Smackcoders\\ULTIMATECF\\Plugin','activate' ));

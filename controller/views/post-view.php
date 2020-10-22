@@ -919,7 +919,6 @@ class PostView
 			
 		if($field['type']=='Text'){
 			$smack_text_field = 'wp-smack-'. $field['_name'];
-			//echo '<input type="text"  id="smack_text_field" name="smack_text_field" value="'.get_post_meta( get_the_ID(), 'smack_text_field', true ).'"/>';
 			echo '<input type="text"  id="'.$smack_text_field.'" name="'.$smack_text_field.'" value="'.get_post_meta( get_the_ID(), $smack_text_field, true ).'"/>';
 		}
 		if($field['type']== 'Text Area'){
@@ -1095,9 +1094,74 @@ class PostView
 			self::$instance->smack_date_picker_field($field);
 		}
 
+		if($field['type'] == 'Date Time Picker'){
+			self::$instance->smack_datetime_picker_field($field);
+		}
+
+		if($field['type'] == 'Select'){
+			self::$instance->smack_select_field($field);
+		}
+
+		if($field['type'] == 'Checkbox'){
+			self::$instance->smack_checkbox_field($field);
+		}
+
 		echo "</$inner_element>" . "\n";
 		echo "</$element>" . "\n";
 
+	}
+
+	public function smack_checkbox_field($field){
+		$smack_checkbox_field = 'wp-smack-'. $field['_name']; 
+		$get_choices = explode('n', $field['choices']);
+		foreach($get_choices as $each_choice){
+			$existing_checkbox_value = get_post_meta( get_the_ID(), $smack_checkbox_field, true );
+			$is_selected = '';
+			
+			if(in_array($each_choice, $existing_checkbox_value)){
+				$is_selected = 'checked';
+			}
+			
+			?>
+				<input type="checkbox" name="<?php echo $smack_checkbox_field ?>[]" value="<?php echo $each_choice ?>" <?php echo $is_selected?> /><label><?php echo $each_choice ?></label><br /> 
+			<?php
+		} 
+	}
+
+	public function smack_select_field($field){
+		
+		$smack_select_field = 'wp-smack-'.$field['_name'];
+		$get_choices = explode('n', $field['choices']);
+
+		$existing_select_value = '';
+		$existing_select_value = get_post_meta( get_the_ID(), $smack_select_field, true );
+		
+		?>
+		<head>
+		<style>
+			.smack-select-field{	
+				color: #444;
+				min-height: 40px;
+				width: 800px; 
+				bottom: 38px;
+			}
+		</style>
+		</head>
+	
+			<select class="smack-select-field" name="<?php echo $smack_select_field ?>">
+				<?php 
+					foreach($get_choices as $get_choice){
+						$is_selected = '';
+						if($get_choice == $existing_select_value){
+							$is_selected = 'selected';
+						}
+						?>
+							<option value="<?php echo $get_choice ?>" <?php echo $is_selected?>><?php echo $get_choice ?></option>
+						<?php
+					}		
+				?>	
+			</select>
+		<?php
 	}
 
 	public function smack_date_picker_field($field){
@@ -1107,6 +1171,30 @@ class PostView
 		
 		?>
 			<input type="date" id="smack-date-picker-id" name="<?php echo $smack_date_pic_field ?>" value="<?php echo $existing_date_value ?>"/> 
+		<?php
+	}
+
+	public function smack_datetime_picker_field($field){
+		$smack_datetime_field = 'wp-smack-' . $field['_name'];
+		$existing_datetime_value = '';
+		$existing_datetime_value = get_post_meta( get_the_ID(), $smack_datetime_field, true );
+		
+		?>
+			<!-- <input type="date" id="smack-datetime-picker-id" name="<?php echo $smack_datetime_field ?>" value="<?php echo $existing_datetime_value ?>"/> 
+		 -->
+			<div class="form_datetime">
+    <input size="16" type="text" value="" readonly>
+    <span class="add-on"><i class="icon-th"></i></span>
+</div>
+ 
+
+<script type="text/javascript">
+jQuery(document).ready(function(){
+    jQuery(".form_datetime").datetimepicker({
+        format: "dd MM yyyy - hh:ii"
+    });
+});
+</script>     
 		<?php
 	}
 
@@ -1964,7 +2052,6 @@ class PostView
 	}
 
 	public static function save_field_data( $post_id ) {
-
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
 		if ( $parent_id = wp_is_post_revision( $post_id ) ) {
 			$post_id = $parent_id;
