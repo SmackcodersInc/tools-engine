@@ -146,7 +146,7 @@ class FieldGroup
 				'active'				=> $_POST['active'],
 				'description'			=> $_POST['description'],
 			);
-			
+		
 			//$posttype=$_POST['posttype'];
 			//$actiontype=$_POST['postaction'];
 			$url=$_POST['url'];
@@ -165,7 +165,6 @@ class FieldGroup
 			
 			$field = str_replace( "\\", "", $fields );
             $field = json_decode( $field, true );
-		
 			$key=str_replace("\\","",$_POST['key']);
 			$key=json_decode($key,true);
 		
@@ -181,7 +180,7 @@ class FieldGroup
 						
 						$specific = false;
 						$save = self::$helperInst->formattedVar( $newArray, 'save' );							
-	
+					
 						if( $save == 'meta' ) {
 							$specific = array(
 								'menu_order',
