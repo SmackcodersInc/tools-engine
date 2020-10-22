@@ -96,14 +96,64 @@ Author: Jebakumar Gomer Rajadurai
   border-collapse: separate;
 }
 
-.border-rounded {
-  left: 215px;
-    top: 10px;
-    background-color: yellow;
-    position: absolute;
-    /* border-radius: 25%; */
-    padding: 5px 25px;
-    display: block;
-
+.wp-ultimate-custom-fields .react-datepicker-wrapper {
+  display: block;
 }
-  
+
+.wp-ultimate-custom-fields .react-datepicker-wrapper .react-datepicker__input-container {
+  display: block;
+}
+
+.wp-ultimate-custom-fields .react-datepicker-popper .react-datepicker {
+  width: 300px;
+  border-color: #e8e8e8;
+  box-shadow: 0px 0px 8px 1px rgba(0, 0, 0, 0.1);
+}
+
+.wp-ultimate-custom-fields .react-datepicker-popper .react-datepicker .react-datepicker__triangle {
+  border-bottom-color: #fff;
+}
+
+.wp-ultimate-custom-fields .react-datepicker-popper .react-datepicker .react-datepicker__triangle:before {
+  border-top-color: #e8e8e8;
+}
+
+.wp-ultimate-custom-fields .react-datepicker-popper .react-datepicker .react-datepicker__navigation--previous {
+  border-right-color: #303030;
+}
+
+.wp-ultimate-custom-fields .react-datepicker-popper .react-datepicker .react-datepicker__navigation--next {
+  border-left-color: #303030;
+}
+
+.wp-ultimate-custom-fields .react-datepicker-popper .react-datepicker__month-container {
+  width: 100%;
+}
+
+.wp-ultimate-custom-fields .react-datepicker-popper .react-datepicker__header {
+  background: #fff;
+  border: none;
+}
+
+.wp-ultimate-custom-fields .react-datepicker-popper .react-datepicker__header .react-datepicker__day-name {
+  font-weight: 600;
+  font-size: 16px;
+  margin: 0px 7px;
+}
+
+.wp-ultimate-custom-fields .react-datepicker-popper .react-datepicker__month .react-datepicker__week {
+  font-size: 16px;
+}
+
+.wp-ultimate-custom-fields .react-datepicker-popper .react-datepicker__month .react-datepicker__day {
+  margin: 0px 7px;
+}
+
+.wp-ultimate-custom-fields .react-datepicker-popper .react-datepicker__month .react-datepicker__day.react-datepicker__day--selected {
+  background-image: linear-gradient(to bottom, #00a699, #00736a) !important;
+}
+
+.wp-ultimate-custom-fields .react-datepicker-popper .react-datepicker__month .react-datepicker__day.react-datepicker__day--outside-month {
+  opacity: 0.5;
+}
+

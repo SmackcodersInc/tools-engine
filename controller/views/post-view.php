@@ -1302,13 +1302,11 @@ class PostView
 	}
 
 	public function smack_date_picker_field($field){
-		$smack_date_pic_field = 'wp-smack-' . $field['_name'];
-		$existing_date_value = '';
-		$existing_date_value = get_post_meta( get_the_ID(), $smack_date_pic_field, true );
+		// $smack_date_pic_field = 'wp-smack-' . $field['_name'];
+		// $existing_date_value = '';
+		// $existing_date_value = get_post_meta( get_the_ID(), $smack_date_pic_field, true );
 		
-		?>
-			<input type="date" id="smack-date-picker-id" name="<?php echo $smack_date_pic_field ?>" value="<?php echo $existing_date_value ?>"/> 
-		<?php
+		?><div id="wp-ultimate-custom-fields-datepicker"></div><?php
 	}
 
 	public function smack_datetime_picker_field($field){
