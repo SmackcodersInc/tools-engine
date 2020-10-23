@@ -1106,9 +1106,146 @@ class PostView
 			self::$instance->smack_checkbox_field($field);
 		}
 
+		if($field['type'] == 'Radio Button'){
+			self::$instance->smack_radio_button_field($field);
+		}
+
+		if($field['type'] == 'Button Group'){
+			self::$instance->smack_button_group_field($field);
+		}
+
+		if($field['type'] == 'True/False'){
+			self::$instance->smack_true_false_field($field);
+		}
+
 		echo "</$inner_element>" . "\n";
 		echo "</$element>" . "\n";
 
+	}
+
+	public function smack_true_false_field($field){
+		$smack_true_false_field = 'wp-smack-'. $field['_name']; 
+		$existing_true_false_value = get_post_meta( get_the_ID(), $smack_true_false_field, true );
+
+		?>
+			<input type="checkbox" onclick="truefalsefunction();" id="smack-true-false-id" name="<?php echo $smack_true_false_field ?>" value="1" <?php echo $is_selected?> />
+			<input type='hidden' id='smack-true-false-hidden' name="<?php echo $smack_true_false_field ?>" value='0'>
+		 
+		 <script>
+		 function truefalsefunction(){
+			if(document.getElementById("smack-true-false-id").checked) {
+				document.getElementById('smack-true-false-hidden').disabled = true;
+			}
+		 }
+		 </script>
+		<?php
+	}
+
+	public function smack_button_group_field($field){
+
+		?>
+		<head>
+		<style>
+			.btn-group button {
+				border: 1px solid black; /* Green border */
+				color: black; /* White text */
+				padding: 10px 24px; /* Some padding */
+				cursor: pointer; /* Pointer/hand icon */
+				float: left; /* Float the buttons side by side */
+			}
+
+			/* Clear floats (clearfix hack) */
+			.btn-group:after {
+				content: "";
+				clear: both;
+				display: table;
+			}
+
+			.btn-group button:not(:last-child) {
+				border-right: none; /* Prevent double borders */
+			}
+
+			/* Add a background color on hover */
+			.btn-group button:hover {
+				background-color: #00BFFF;
+			}
+
+			.active{
+				background-color: #00BFFF;
+			}
+
+			.acf-button-group {
+				padding-left: 1px;
+				display: inline-flex;
+				flex-direction: row;
+				flex-wrap: nowrap;
+			}
+
+			.acf-button-group label {
+				display: inline-block;
+				border: #7e8993 solid 1px;
+				position: relative;
+				z-index: 1;
+				padding: 5px 10px;
+				background: #fff;
+				margin: 0 0 0 -1px;
+    flex: 1;
+    text-align: center;
+    white-space: nowrap;
+			}
+
+			.acf-button-group label:first-child {
+				border-radius: 3px 0 0 3px;
+			}
+
+		</style>
+		</head>
+
+
+		<div class="acf-button-group">
+			<label class="selected"><input type="radio" name="acf[field_5f9119a474bad]" value="hohoo" checked="checked"> hohoo</label>
+			<label><input type="button" name="acf[field_5f9119a474bad]" value="heehaa"> heehaa</label>
+			<label><input type="button" name="acf[field_5f9119a474bad]" value="chaaoii"> chaaoii</label><label><input type="radio" name="acf[field_5f9119a474bad]" value="doiii"> doiii</label>
+			</div>
+
+		
+		
+		<?php
+	}
+
+	public function smack_radio_button_field($field){
+		
+		?>
+		<head>
+		<style>
+			.smack-radio-field{	
+				position: relative;
+				margin: 0;
+				padding: 15px 12px;
+				border-top: #EEEEEE solid 1px;
+			}
+		</style>
+		</head>
+
+		<div class="smack-radio-field">
+			<?php
+			$smack_radio_field = 'wp-smack-'. $field['_name']; 
+			$get_choices = explode('n', $field['choices']);
+			foreach($get_choices as $each_choice){
+				$existing_radio_value = get_post_meta( get_the_ID(), $smack_radio_field, true );
+				$is_selected = '';
+				
+				if($each_choice == $existing_radio_value){
+					$is_selected = 'checked';
+				}
+				
+				?>
+					<input type="radio" name="<?php echo $smack_radio_field ?>" value="<?php echo $each_choice ?>" <?php echo $is_selected?> /><label><?php echo $each_choice ?></label><br /> 	
+				<?php
+			} 
+		?>
+		</div>
+		<?php
 	}
 
 	public function smack_checkbox_field($field){
