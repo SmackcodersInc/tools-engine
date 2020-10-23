@@ -844,7 +844,7 @@ class PostView
 		do_action( 'acf/render_fields', $fields, $post_id );
 	}
 	public static function renderFieldWrap( $field, $element = 'div', $instruction = 'label' ) {
-	
+
 		$field = self::$ultimatefield->validateField( $field );
 		$field = self::$instance->prepareField( $field );
 		if( !$field ) {
@@ -918,13 +918,20 @@ class PostView
 			echo "<$inner_element class=\"acf-input\">" . "\n";
 			
 		if($field['type']=='Text'){
-			$smack_text_field = 'wp-smack-'. $field['_name'];
-			echo '<input type="text"  id="'.$smack_text_field.'" name="'.$smack_text_field.'" value="'.get_post_meta( get_the_ID(), $smack_text_field, true ).'"/>';
+			$smack_text_label = $field['label'];
+			$smack_text_name = 'wp-smack-'. $field['_name'];
+			$smack_text_value = get_post_meta( get_the_ID(), $smack_text_name, true );
+			?><div id="wp-ultimate-custom-fields-text" data-name="<?php echo $smack_text_name ?>" data-label="<?php echo $smack_text_label ?>" data-value="<?php echo $smack_text_value ?>"></div><?php
+			// $smack_text_field = 'wp-smack-'. $field['_name'];
+			// echo '<input type="text"  id="'.$smack_text_field.'" name="'.$smack_text_field.'" value="'.get_post_meta( get_the_ID(), $smack_text_field, true ).'"/>';
 		}
 		if($field['type']== 'Text Area'){
-			$smack_textarea_field = 'wp-smack-'. $field['_name'];
+			$smack_textarea_label = $field['label'];
+			$smack_textarea_name = 'wp-smack-'. $field['_name'];
+			$smack_textarea_value = get_post_meta( get_the_ID(), $smack_textarea_name, true );
+			?><div id="wp-ultimate-custom-fields-textarea" data-name="<?php echo $smack_textarea_name ?>" data-label="<?php echo $smack_textarea_label ?>" data-value="<?php echo $smack_textarea_value ?>"></div><?php
 			// echo '<input type="textarea"  id="smack_textarea_field" name="smack_textarea_field" value="'.get_post_meta( get_the_ID(), 'smack_textarea_field', true ).'"/>';
-			echo '<input type="textarea"  id="'.$smack_textarea_field.'" name="'.$smack_textarea_field.'" value="'.get_post_meta( get_the_ID(), 'smack_textarea_field', true ).'"/>';
+			//echo '<input type="textarea"  id="'.$smack_textarea_field.'" name="'.$smack_textarea_field.'" value="'.get_post_meta( get_the_ID(), 'smack_textarea_field', true ).'"/>';
 		}
 		if($field['type']=='Number'){
 			$smack_number_field = 'wp-smack-'. $field['_name'];
@@ -2215,7 +2222,7 @@ jQuery(document).ready(function(){
 		if(empty($post_id)){
 			$post_id = $_POST['ID'];
 		}
-	
+
 		$get_array_keys = array_keys($_POST);
 		foreach($get_array_keys as $all_post_values){
 			if (strpos($all_post_values, 'wp-smack-') !== false) {
@@ -2264,7 +2271,7 @@ jQuery(document).ready(function(){
 		
 		//return $label;
 		if( $label ) {
-			echo '<label' . ($field['id'] ? ' for="' . esc_attr($field['id']) . '"' : '' ) . '>' . self::$instance->acf_esc_html($label) . '</label>';
+			//echo '<label' . ($field['id'] ? ' for="' . esc_attr($field['id']) . '"' : '' ) . '>' . self::$instance->acf_esc_html($label) . '</label>';
 		}
 	}
 
