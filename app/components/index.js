@@ -25,7 +25,9 @@ import PageLinkComponent from './relationalComponents/pageLinkComponent.js';
 import RelationshipComponent from './relationalComponents/relationshipComponent.js';
 import TaxonomyComponent from './relationalComponents/taxonomyComponent.js';
 import UserComponent from './relationalComponents/userComponent.js';
-
+import GoogleMapComponent from './jqueryComponents/googleMapComponent.js';
+import DatePickerComponent from './jqueryComponents/datePickerComponent.js';
+import DateTimePickerComponent from './jqueryComponents/dateTimePickerComponent.js';
 
 export default class Index extends Component {
     static contextType = AppContext;
@@ -646,7 +648,19 @@ export default class Index extends Component {
         if(data.relational === "user") {
             this.context.displayComponents.push({"field_name": "user"});
             this.context.setDisplayComponents(this.context.displayComponents);  
-        }                                    
+        } 
+        if(data.jquery === "googlemap") {
+            this.context.displayComponents.push({"field_name": "googlemap"});
+            this.context.setDisplayComponents(this.context.displayComponents);  
+        }  
+        if(data.jquery === "datepicker") {
+            this.context.displayComponents.push({"field_name": "datepicker"});
+            this.context.setDisplayComponents(this.context.displayComponents);  
+        }     
+        if(data.jquery === "datetimepicker") {
+            this.context.displayComponents.push({"field_name": "datetimepicker"});
+            this.context.setDisplayComponents(this.context.displayComponents);  
+        }                                           
         // => banana 
     }
     
@@ -734,9 +748,9 @@ export default class Index extends Component {
                         </div> :
                         (this.state.showJqueryFields) ?
                         <div className="border rounded" style={{width: "800px", height: "50px", position: "relative"}}>
-                            <div style={{ width: "100px", height: "25px", left: "5px", top: "10px", backgroundColor: "red", position: "absolute"}}>Google Map</div>
-                            <div style={{ width: "100px", height: "25px", left: "110px", top: "10px", backgroundColor: "green", position: "absolute"}}>Date Picker</div>
-                            <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}}>Date Time Picker</div>
+                            <div style={{ width: "100px", height: "25px", left: "5px", top: "10px", backgroundColor: "red", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "googlemap"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="jquery" data="googlemap">Google Map</Draggable></div>
+                            <div style={{ width: "100px", height: "25px", left: "110px", top: "10px", backgroundColor: "green", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "datepicker"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="jquery" data="datepicker">Date Picker</Draggable></div>
+                            <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "datetimepicker"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="jquery" data="datetimepicker">Date Time Picker</Draggable></div>
                             <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}}>Time Picker</div>
                             <div style={{ width: "100px", height: "25px", left: "425px", top: "10px", backgroundColor: "violet", position: "absolute"}}>Color Picker</div>
                         </div> :
@@ -751,7 +765,7 @@ export default class Index extends Component {
                     }
                         
                     <Droppable
-                        types={['basic', 'content', 'choice', 'relational']} // <= allowed drop types
+                        types={['basic', 'content', 'choice', 'relational', 'jquery']} // <= allowed drop types
                         onDrop={this.onDrop.bind(this)}> 
                         <div id="droppable_area" className="border rounded text-center" style={{width: "100%", height: "1000px"}}> 
                                 ***** Drag a field to this area *****
@@ -778,7 +792,10 @@ export default class Index extends Component {
                                     (components.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index}/> : 
                                     (components.field_name === "relationship") ? <RelationshipComponent relationshipIndex={index}/> : 
                                     (components.field_name === "taxonomy") ? <TaxonomyComponent taxonomyIndex={index}/> : 
-                                    (components.field_name === "user") ? <UserComponent userIndex={index}/> : ""
+                                    (components.field_name === "user") ? <UserComponent userIndex={index}/> : 
+                                    (components.field_name === "googlemap") ? <GoogleMapComponent googleMapIndex={index}/> :
+                                    (components.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index}/> : 
+                                    (components.field_name === "datetimepicker") ? <DateTimePickerComponent dateTimePickerIndex={index}/> : ""
                                 )
                             }) }                       
                                         
