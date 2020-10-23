@@ -922,26 +922,24 @@ class PostView
 			$smack_text_name = 'wp-smack-'. $field['_name'];
 			$smack_text_value = get_post_meta( get_the_ID(), $smack_text_name, true );
 			?><div id="wp-ultimate-custom-fields-text" data-name="<?php echo $smack_text_name ?>" data-label="<?php echo $smack_text_label ?>" data-value="<?php echo $smack_text_value ?>"></div><?php
-			// $smack_text_field = 'wp-smack-'. $field['_name'];
-			// echo '<input type="text"  id="'.$smack_text_field.'" name="'.$smack_text_field.'" value="'.get_post_meta( get_the_ID(), $smack_text_field, true ).'"/>';
 		}
 		if($field['type']== 'Text Area'){
 			$smack_textarea_label = $field['label'];
 			$smack_textarea_name = 'wp-smack-'. $field['_name'];
 			$smack_textarea_value = get_post_meta( get_the_ID(), $smack_textarea_name, true );
 			?><div id="wp-ultimate-custom-fields-textarea" data-name="<?php echo $smack_textarea_name ?>" data-label="<?php echo $smack_textarea_label ?>" data-value="<?php echo $smack_textarea_value ?>"></div><?php
-			// echo '<input type="textarea"  id="smack_textarea_field" name="smack_textarea_field" value="'.get_post_meta( get_the_ID(), 'smack_textarea_field', true ).'"/>';
-			//echo '<input type="textarea"  id="'.$smack_textarea_field.'" name="'.$smack_textarea_field.'" value="'.get_post_meta( get_the_ID(), 'smack_textarea_field', true ).'"/>';
 		}
 		if($field['type']=='Number'){
-			$smack_number_field = 'wp-smack-'. $field['_name'];
-			// echo '<input type="number"  id="smack_number_field" name="smack_number_field" value="'.get_post_meta( get_the_ID(), 'smack_number_field', true ).'"/>';
-			echo '<input type="number"  id="'.$smack_number_field.'" name="'.$smack_number_field.'" value="'.get_post_meta( get_the_ID(), 'smack_number_field', true ).'"/>';
+			$smack_number_label = $field['label'];
+			$smack_number_name = 'wp-smack-'. $field['_name'];
+			$smack_number_value = get_post_meta( get_the_ID(), $smack_number_name, true );
+			?><div id="wp-ultimate-custom-fields-number" data-name="<?php echo $smack_number_name ?>" data-label="<?php echo $smack_number_label ?>" data-value="<?php echo $smack_number_value ?>"></div><?php
 		}
 		if($field['type']== 'Range'){
-			$smack_range_field = 'wp-smack-'. $field['_name'];
-			// echo '<input type="range"  id="smack_range_field" name="smack_range_field" value="'.get_post_meta( get_the_ID(), 'smack_range_field', true ).'"/>';
-			echo '<input type="range"  id="'.$smack_range_field.'" name="'.$smack_range_field.'" value="'.get_post_meta( get_the_ID(), 'smack_range_field', true ).'"/>';
+			$smack_range_label = $field['label'];
+			$smack_range_name = 'wp-smack-'. $field['_name'];
+			$smack_range_value = get_post_meta( get_the_ID(), $smack_range_name, true );
+			?><div id="wp-ultimate-custom-fields-range" data-name="<?php echo $smack_range_name ?>" data-label="<?php echo $smack_range_label ?>" data-value="<?php echo $smack_range_value ?>"></div><?php
 		}
 		if($field['type']== 'Email'){
 			$smack_email_field = 'wp-smack-'. $field['_name'];
@@ -2222,7 +2220,7 @@ jQuery(document).ready(function(){
 		if(empty($post_id)){
 			$post_id = $_POST['ID'];
 		}
-
+	
 		$get_array_keys = array_keys($_POST);
 		foreach($get_array_keys as $all_post_values){
 			if (strpos($all_post_values, 'wp-smack-') !== false) {

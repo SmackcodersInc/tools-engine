@@ -157,3 +157,12 @@ Author: Jebakumar Gomer Rajadurai
   opacity: 0.5;
 }
 
+.range-width {
+  width: 25%
+}
+
+.number-width {
+  width: 10%;
+  margin-left: 10px; 
+}
+

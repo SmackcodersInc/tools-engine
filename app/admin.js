@@ -16,6 +16,8 @@ import { ToastContainer } from 'react-toastify';
 import DatePickerComponent  from './postTypeComponents/jqueryComponents/datePickerComponent.js'
 import TextComponent from './postTypeComponents/basicComponents/textComponent.js';
 import TextAreaComponent from './postTypeComponents/basicComponents/textareaComponent.js';
+import NumberComponent from './postTypeComponents/basicComponents/numberComponent.js';
+import RangeComponent from './postTypeComponents/basicComponents/rangeComponent.js';
 
 document.addEventListener('DOMContentLoaded', function() {
 //     ReactDOM.render(
@@ -185,7 +187,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     if((document.getElementById('wp-ultimate-custom-fields-textarea') !== null) && document.getElementById('wp-ultimate-custom-fields-textarea').getAttribute('id') === "wp-ultimate-custom-fields-textarea") {      
         ReactDOM.render(
-            <div className='text-container'>
+            <div className='textarea-container'>
                 <ToastContainer
                     position='top-right'
                     autoClose={4000}
@@ -209,6 +211,64 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>,
 
             document.getElementById('wp-ultimate-custom-fields-textarea') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-number') !== null) && document.getElementById('wp-ultimate-custom-fields-number').getAttribute('id') === "wp-ultimate-custom-fields-number") {      
+        ReactDOM.render(
+            <div className='number-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <NumberComponent 
+                    numberFieldName={document.getElementById('wp-ultimate-custom-fields-number').getAttribute('data-name')}
+                    numberFieldLabel={document.getElementById('wp-ultimate-custom-fields-number').getAttribute('data-label')}
+                    numberFieldValue={document.getElementById('wp-ultimate-custom-fields-number').getAttribute('data-value')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-number') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-range') !== null) && document.getElementById('wp-ultimate-custom-fields-range').getAttribute('id') === "wp-ultimate-custom-fields-range") {      
+        ReactDOM.render(
+            <div className='range-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <RangeComponent 
+                    rangeFieldName={document.getElementById('wp-ultimate-custom-fields-range').getAttribute('data-name')}
+                    rangeFieldLabel={document.getElementById('wp-ultimate-custom-fields-range').getAttribute('data-label')}
+                    rangeFieldValue={document.getElementById('wp-ultimate-custom-fields-range').getAttribute('data-value')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-range') 
         )     
     }
 });

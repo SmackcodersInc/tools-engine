@@ -1,0 +1,26 @@
+import React, { Component } from 'react';
+import { AppContext } from '../../context.js';
+
+
+export default class NumberComponent extends Component {
+    static contextType = AppContext;
+
+    constructor(props) {
+        super(props);
+        this.state = {
+            numberFieldLabel: this.props.numberFieldLabel,
+            numberFieldName: this.props.numberFieldName,
+            numberFieldValue: this.props.numberFieldValue              
+        }    
+    }
+
+    render() {
+        {console.log("Inside Number Field")}
+        return(
+            <div className="wp-ultimate-custom-fields" id="number">
+                <label style={{fontWeight: "bold"}} for="number">{this.state.numberFieldLabel}</label><br></br>                
+                <input className="form-control" type="number" id="number" name={this.state.numberFieldName} value={this.state.numberFieldValue} onChange={(event)=>{this.setState({numberFieldValue: event.target.value}); }} />                
+            </div>
+        )
+    }
+}
