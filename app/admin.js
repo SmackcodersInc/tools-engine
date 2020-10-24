@@ -18,6 +18,9 @@ import TextComponent from './postTypeComponents/basicComponents/textComponent.js
 import TextAreaComponent from './postTypeComponents/basicComponents/textareaComponent.js';
 import NumberComponent from './postTypeComponents/basicComponents/numberComponent.js';
 import RangeComponent from './postTypeComponents/basicComponents/rangeComponent.js';
+import EmailComponent from './postTypeComponents/basicComponents/emailComponent.js';
+import UrlComponent from './postTypeComponents/basicComponents/urlComponent.js';
+import PasswordComponent from './postTypeComponents/basicComponents/passwordComponent.js';
 
 document.addEventListener('DOMContentLoaded', function() {
 //     ReactDOM.render(
@@ -271,5 +274,91 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('wp-ultimate-custom-fields-range') 
         )     
     }
-});
 
+    if((document.getElementById('wp-ultimate-custom-fields-email') !== null) && document.getElementById('wp-ultimate-custom-fields-email').getAttribute('id') === "wp-ultimate-custom-fields-email") {      
+        ReactDOM.render(
+            <div className='email-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <EmailComponent 
+                    emailFieldName={document.getElementById('wp-ultimate-custom-fields-email').getAttribute('data-name')}
+                    emailFieldLabel={document.getElementById('wp-ultimate-custom-fields-email').getAttribute('data-label')}
+                    emailFieldValue={document.getElementById('wp-ultimate-custom-fields-email').getAttribute('data-value')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-email') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-url') !== null) && document.getElementById('wp-ultimate-custom-fields-url').getAttribute('id') === "wp-ultimate-custom-fields-url") {      
+        ReactDOM.render(
+            <div className='url-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <UrlComponent 
+                    urlFieldName={document.getElementById('wp-ultimate-custom-fields-url').getAttribute('data-name')}
+                    urlFieldLabel={document.getElementById('wp-ultimate-custom-fields-url').getAttribute('data-label')}
+                    urlFieldValue={document.getElementById('wp-ultimate-custom-fields-url').getAttribute('data-value')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-url') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-password') !== null) && document.getElementById('wp-ultimate-custom-fields-password').getAttribute('id') === "wp-ultimate-custom-fields-password") {      
+        ReactDOM.render(
+            <div className='password-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <PasswordComponent 
+                    passwordFieldName={document.getElementById('wp-ultimate-custom-fields-password').getAttribute('data-name')}
+                    passwordFieldLabel={document.getElementById('wp-ultimate-custom-fields-password').getAttribute('data-label')}
+                    passwordFieldValue={document.getElementById('wp-ultimate-custom-fields-password').getAttribute('data-value')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-password') 
+        )     
+    }
+});
