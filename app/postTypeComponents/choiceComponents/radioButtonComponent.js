@@ -1,0 +1,54 @@
+import React, { Component } from 'react';
+import { AppContext } from '../../context.js';
+
+
+export default class RadioButtonComponent extends Component {
+    static contextType = AppContext;
+
+    constructor(props) {
+        super(props);
+        this.state = {
+            radioButtonFieldLabel: this.props.radioButtonFieldLabel,
+            radioButtonFieldName: this.props.radioButtonFieldName,
+            radioButtonFieldValue: this.props.radioButtonFieldValue,
+            radioButtonFieldOptions: JSON.parse(this.props.radioButtonFieldOptions)             
+        }    
+    }
+
+    checkSelectedOptions(field) {
+        if(field === this.state.radioButtonFieldValue) {
+            return true;
+        }else{
+            return false;
+        }
+    }
+
+    render() {
+        {console.log("Inside Radio Field")}
+        return(
+            <div className="wp-ultimate-custom-fields" id="radioButton">
+                <label style={{fontWeight: "bold"}} for="radioButton">{this.state.radioButtonFieldLabel}</label><br></br>                
+                
+                {this.state.radioButtonFieldOptions.map(
+                    (field, index) => {
+                        
+                        return (
+                            <div>
+                                <input
+                                    type='radio'
+                                    id='radioButton'
+                                    name={this.state.radioButtonFieldName}
+                                    value={this.state.radioButtonFieldValue}  
+                                    onClick={(event)=>{this.setState({radioButtonFieldValue: field}); }}                
+                                    checked = {this.checkSelectedOptions(field)} 
+                                />
+                                <label>{field}</label>
+                            </div>
+                        );
+                    })
+                }
+                
+            </div>
+        )
+    }
+}
