@@ -25,7 +25,7 @@ export default class GoogleMapComponent extends Component {
                     <label for="googlemapname">Field Name</label>
                     <input type="text" id="googlemapname" name="googlemapname" onChange={(event) => {this.context.displayComponents[this.props.googleMapIndex]["googlemapname"] = event.target.value; console.log("Display Components", this.context.displayComponents); }}/><br></br>
                     <label for="googlemaprequired">Required</label>
-                    <input type="checkbox" id="googlemaprequired" name="googlemaprequired" onClick={(event)=>{ this.context.displayComponents[this.props.googleMapIndex]["googlemaprequired"] = event.target.checked; console.log("Display Components", this.context.displayComponents);}} /><br></br>
+                    <input type="checkbox" id="googlemaprequired" name="googlemaprequired" onClick={(event)=>{ this.context.displayComponents[this.props.googleMapIndex]["required"] = event.target.checked; console.log("Display Components", this.context.displayComponents);}} /><br></br>
                 </>
                 : "" }
             </div> 

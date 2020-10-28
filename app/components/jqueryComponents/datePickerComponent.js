@@ -25,7 +25,7 @@ export default class DatePickerComponent extends Component {
                     <label for="datepickername">Field Name</label>
                     <input type="text" id="datepickername" name="datepickername" onChange={(event) => {this.context.displayComponents[this.props.datePickerIndex]["datepickername"] = event.target.value; console.log("Display Components", this.context.displayComponents); }}/><br></br>
                     <label for="datepickerrequired">Required</label>
-                    <input type="checkbox" id="datepickerrequired" name="datepickerrequired" onClick={(event)=>{ this.context.displayComponents[this.props.datePickerIndex]["datepickerrequired"] = event.target.checked; console.log("Display Components", this.context.displayComponents);}} /><br></br>
+                    <input type="checkbox" id="datepickerrequired" name="datepickerrequired" onClick={(event)=>{ this.context.displayComponents[this.props.datePickerIndex]["required"] = event.target.checked; console.log("Display Components", this.context.displayComponents);}} /><br></br>
                 </>
                 : "" }
             </div> 
