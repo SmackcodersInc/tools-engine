@@ -154,7 +154,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 />  
                         
                 <AppProvider>
-                    <DatePickerComponent />
+                    <DatePickerComponent 
+                        dateFieldName={document.getElementById('wp-ultimate-custom-fields-datepicker').getAttribute('data-name')}
+                        dateFieldLabel={document.getElementById('wp-ultimate-custom-fields-datepicker').getAttribute('data-label')}
+                        dateFieldValue={document.getElementById('wp-ultimate-custom-fields-datepicker').getAttribute('data-value')}
+                    />
                 </AppProvider>
                         
             </div>,

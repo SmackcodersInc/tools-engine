@@ -1097,7 +1097,13 @@ class PostView
 		}
 
 		if($field['type'] == 'Date Picker'){
-			self::$instance->smack_date_picker_field($field);
+			//self::$instance->smack_date_picker_field($field);
+
+			$smack_field_label = $field['label'];
+			$smack_field_name = 'wp-smack-'. $field['_name'];
+			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
+		
+			?><div id="wp-ultimate-custom-fields-datepicker" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
 		}
 
 		if($field['type'] == 'Date Time Picker'){
