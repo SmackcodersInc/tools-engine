@@ -31,6 +31,8 @@ import DateTimePickerComponent from './jqueryComponents/dateTimePickerComponent.
 import TimePickerComponent from './jqueryComponents/timePickerComponent.js';
 import MessageComponent from './layoutComponents/messageComponent.js';
 import AccordionComponent from './layoutComponents/accordionComponent.js';
+import TabComponent from './layoutComponents/tabComponent.js';
+import GroupComponent from './layoutComponents/groupComponent.js';
 
 export default class Index extends Component {
     static contextType = AppContext;
@@ -675,7 +677,15 @@ export default class Index extends Component {
         if(data.layout === "accordion") {
             this.context.displayComponents.push({"field_name": "accordion"});
             this.context.setDisplayComponents(this.context.displayComponents);
-        }                                                
+        }   
+        if(data.layout === "tab") {
+            this.context.displayComponents.push({"field_name": "tab"});
+            this.context.setDisplayComponents(this.context.displayComponents);
+        } 
+        if(data.layout === "group") {
+            this.context.displayComponents.push({"field_name": "group"});
+            this.context.setDisplayComponents(this.context.displayComponents);
+        }                                                       
         // => banana 
     }
     
@@ -773,8 +783,8 @@ export default class Index extends Component {
                         <div className="border rounded" style={{width: "800px", height: "50px", position: "relative"}}>
                             <div style={{ width: "100px", height: "25px", left: "5px", top: "10px", backgroundColor: "red", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "message"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="layout" data="message">Message</Draggable></div>
                             <div style={{ width: "100px", height: "25px", left: "110px", top: "10px", backgroundColor: "green", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "accordion"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="layout" data="accordion">Accordion</Draggable></div>
-                            <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}}>Tab</div>
-                            <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}}>Group</div>
+                            <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "tab"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="layout" data="tab">Tab</Draggable></div>
+                            <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "group"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="layout" data="group">Group</Draggable></div>
                         </div> :
                         ""
                     }
@@ -813,7 +823,9 @@ export default class Index extends Component {
                                     (components.field_name === "datetimepicker") ? <DateTimePickerComponent dateTimePickerIndex={index}/> :
                                     (components.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index}/> : 
                                     (components.field_name === "message") ? <MessageComponent messageIndex={index}/> : 
-                                    (components.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> : ""
+                                    (components.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
+                                    (components.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
+                                    (components.field_name === "group") ? <GroupComponent groupIndex={index}/> : ""
                                 )
                             }) }                       
                                         
