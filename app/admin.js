@@ -14,6 +14,17 @@ import SettingsIndex from './settings/settingsIndex';
 import PublishIndex from './publish/publishIndex';
 import { ToastContainer } from 'react-toastify';
 import DatePickerComponent  from './postTypeComponents/jqueryComponents/datePickerComponent.js'
+import TextComponent from './postTypeComponents/basicComponents/textComponent.js';
+import TextAreaComponent from './postTypeComponents/basicComponents/textareaComponent.js';
+import NumberComponent from './postTypeComponents/basicComponents/numberComponent.js';
+import RangeComponent from './postTypeComponents/basicComponents/rangeComponent.js';
+import EmailComponent from './postTypeComponents/basicComponents/emailComponent.js';
+import UrlComponent from './postTypeComponents/basicComponents/urlComponent.js';
+import PasswordComponent from './postTypeComponents/basicComponents/passwordComponent.js';
+import PostObjectComponent from './postTypeComponents/relationalComponents/postObjectComponent.js';
+import SelectComponent from './postTypeComponents/choiceComponents/selectComponent.js';
+import CheckboxComponent from './postTypeComponents/choiceComponents/checkboxComponent.js';
+import RadioButtonComponent from './postTypeComponents/choiceComponents/radioButtonComponent.js';
 
 document.addEventListener('DOMContentLoaded', function() {
 //     ReactDOM.render(
@@ -127,7 +138,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
 
-    else if((document.getElementById('wp-ultimate-custom-fields-datepicker') !== null) && document.getElementById('wp-ultimate-custom-fields-datepicker').getAttribute('id') === "wp-ultimate-custom-fields-datepicker") {      
+    if((document.getElementById('wp-ultimate-custom-fields-datepicker') !== null) && document.getElementById('wp-ultimate-custom-fields-datepicker').getAttribute('id') === "wp-ultimate-custom-fields-datepicker") {      
         ReactDOM.render(
             <div className='date-picker-container'>
                 <ToastContainer
@@ -151,6 +162,327 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('wp-ultimate-custom-fields-datepicker') 
         )     
     }
-    
-});
 
+    if((document.getElementById('wp-ultimate-custom-fields-text') !== null) && document.getElementById('wp-ultimate-custom-fields-text').getAttribute('id') === "wp-ultimate-custom-fields-text") {      
+        ReactDOM.render(
+            <div className='text-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <TextComponent 
+                    textFieldName={document.getElementById('wp-ultimate-custom-fields-text').getAttribute('data-name')}
+                    textFieldLabel={document.getElementById('wp-ultimate-custom-fields-text').getAttribute('data-label')}
+                    textFieldValue={document.getElementById('wp-ultimate-custom-fields-text').getAttribute('data-value')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-text') 
+        )     
+    }
+    
+    if((document.getElementById('wp-ultimate-custom-fields-textarea') !== null) && document.getElementById('wp-ultimate-custom-fields-textarea').getAttribute('id') === "wp-ultimate-custom-fields-textarea") {      
+        ReactDOM.render(
+            <div className='textarea-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <TextAreaComponent 
+                    textareaFieldName={document.getElementById('wp-ultimate-custom-fields-textarea').getAttribute('data-name')}
+                    textareaFieldLabel={document.getElementById('wp-ultimate-custom-fields-textarea').getAttribute('data-label')}
+                    textareaFieldValue={document.getElementById('wp-ultimate-custom-fields-textarea').getAttribute('data-value')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-textarea') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-number') !== null) && document.getElementById('wp-ultimate-custom-fields-number').getAttribute('id') === "wp-ultimate-custom-fields-number") {      
+        ReactDOM.render(
+            <div className='number-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <NumberComponent 
+                    numberFieldName={document.getElementById('wp-ultimate-custom-fields-number').getAttribute('data-name')}
+                    numberFieldLabel={document.getElementById('wp-ultimate-custom-fields-number').getAttribute('data-label')}
+                    numberFieldValue={document.getElementById('wp-ultimate-custom-fields-number').getAttribute('data-value')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-number') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-range') !== null) && document.getElementById('wp-ultimate-custom-fields-range').getAttribute('id') === "wp-ultimate-custom-fields-range") {      
+        ReactDOM.render(
+            <div className='range-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <RangeComponent 
+                    rangeFieldName={document.getElementById('wp-ultimate-custom-fields-range').getAttribute('data-name')}
+                    rangeFieldLabel={document.getElementById('wp-ultimate-custom-fields-range').getAttribute('data-label')}
+                    rangeFieldValue={document.getElementById('wp-ultimate-custom-fields-range').getAttribute('data-value')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-range') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-email') !== null) && document.getElementById('wp-ultimate-custom-fields-email').getAttribute('id') === "wp-ultimate-custom-fields-email") {      
+        ReactDOM.render(
+            <div className='email-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <EmailComponent 
+                    emailFieldName={document.getElementById('wp-ultimate-custom-fields-email').getAttribute('data-name')}
+                    emailFieldLabel={document.getElementById('wp-ultimate-custom-fields-email').getAttribute('data-label')}
+                    emailFieldValue={document.getElementById('wp-ultimate-custom-fields-email').getAttribute('data-value')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-email') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-url') !== null) && document.getElementById('wp-ultimate-custom-fields-url').getAttribute('id') === "wp-ultimate-custom-fields-url") {      
+        ReactDOM.render(
+            <div className='url-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <UrlComponent 
+                    urlFieldName={document.getElementById('wp-ultimate-custom-fields-url').getAttribute('data-name')}
+                    urlFieldLabel={document.getElementById('wp-ultimate-custom-fields-url').getAttribute('data-label')}
+                    urlFieldValue={document.getElementById('wp-ultimate-custom-fields-url').getAttribute('data-value')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-url') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-password') !== null) && document.getElementById('wp-ultimate-custom-fields-password').getAttribute('id') === "wp-ultimate-custom-fields-password") {      
+        ReactDOM.render(
+            <div className='password-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <PasswordComponent 
+                    passwordFieldName={document.getElementById('wp-ultimate-custom-fields-password').getAttribute('data-name')}
+                    passwordFieldLabel={document.getElementById('wp-ultimate-custom-fields-password').getAttribute('data-label')}
+                    passwordFieldValue={document.getElementById('wp-ultimate-custom-fields-password').getAttribute('data-value')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-password') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-postobject') !== null) && document.getElementById('wp-ultimate-custom-fields-postobject').getAttribute('id') === "wp-ultimate-custom-fields-postobject") {      
+        ReactDOM.render(
+            <div className='postobject-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <PostObjectComponent 
+                    postobjectFieldName={document.getElementById('wp-ultimate-custom-fields-postobject').getAttribute('data-name')}
+                    postobjectFieldLabel={document.getElementById('wp-ultimate-custom-fields-postobject').getAttribute('data-label')}
+                    postobjectFieldValue={document.getElementById('wp-ultimate-custom-fields-postobject').getAttribute('data-value')}
+                    postobjectFieldOptions={document.getElementById('wp-ultimate-custom-fields-postobject').getAttribute('data-params')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-postobject') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-select') !== null) && document.getElementById('wp-ultimate-custom-fields-select').getAttribute('id') === "wp-ultimate-custom-fields-select") {      
+        ReactDOM.render(
+            <div className='select-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <SelectComponent 
+                    selectFieldName={document.getElementById('wp-ultimate-custom-fields-select').getAttribute('data-name')}
+                    selectFieldLabel={document.getElementById('wp-ultimate-custom-fields-select').getAttribute('data-label')}
+                    selectFieldValue={document.getElementById('wp-ultimate-custom-fields-select').getAttribute('data-value')}
+                    selectFieldOptions={document.getElementById('wp-ultimate-custom-fields-select').getAttribute('data-params')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-select') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-checkbox') !== null) && document.getElementById('wp-ultimate-custom-fields-checkbox').getAttribute('id') === "wp-ultimate-custom-fields-checkbox") {      
+        ReactDOM.render(
+            <div className='checkbox-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <CheckboxComponent 
+                    checkboxFieldName={document.getElementById('wp-ultimate-custom-fields-checkbox').getAttribute('data-name')}
+                    checkboxFieldLabel={document.getElementById('wp-ultimate-custom-fields-checkbox').getAttribute('data-label')}
+                    checkboxFieldValue={document.getElementById('wp-ultimate-custom-fields-checkbox').getAttribute('data-value')}
+                    checkboxFieldOptions={document.getElementById('wp-ultimate-custom-fields-checkbox').getAttribute('data-params')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-checkbox') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-radiobutton') !== null) && document.getElementById('wp-ultimate-custom-fields-radiobutton').getAttribute('id') === "wp-ultimate-custom-fields-radiobutton") {      
+        ReactDOM.render(
+            <div className='checkbox-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <RadioButtonComponent 
+                    radioButtonFieldName={document.getElementById('wp-ultimate-custom-fields-radiobutton').getAttribute('data-name')}
+                    radioButtonFieldLabel={document.getElementById('wp-ultimate-custom-fields-radiobutton').getAttribute('data-label')}
+                    radioButtonFieldValue={document.getElementById('wp-ultimate-custom-fields-radiobutton').getAttribute('data-value')}
+                    radioButtonFieldOptions={document.getElementById('wp-ultimate-custom-fields-radiobutton').getAttribute('data-params')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-radiobutton') 
+        )     
+    }
+});
