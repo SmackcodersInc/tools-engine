@@ -28,6 +28,7 @@ import UserComponent from './relationalComponents/userComponent.js';
 import GoogleMapComponent from './jqueryComponents/googleMapComponent.js';
 import DatePickerComponent from './jqueryComponents/datePickerComponent.js';
 import DateTimePickerComponent from './jqueryComponents/dateTimePickerComponent.js';
+import TimePickerComponent from './jqueryComponents/timePickerComponent.js';
 
 export default class Index extends Component {
     static contextType = AppContext;
@@ -660,7 +661,11 @@ export default class Index extends Component {
         if(data.jquery === "datetimepicker") {
             this.context.displayComponents.push({"field_name": "datetimepicker"});
             this.context.setDisplayComponents(this.context.displayComponents);  
-        }                                           
+        }      
+        if(data.jquery === "timepicker") {
+            this.context.displayComponents.push({"field_name": "timepicker"});
+            this.context.setDisplayComponents(this.context.displayComponents);  
+        }                                         
         // => banana 
     }
     
@@ -751,7 +756,7 @@ export default class Index extends Component {
                             <div style={{ width: "100px", height: "25px", left: "5px", top: "10px", backgroundColor: "red", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "googlemap"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="jquery" data="googlemap">Google Map</Draggable></div>
                             <div style={{ width: "100px", height: "25px", left: "110px", top: "10px", backgroundColor: "green", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "datepicker"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="jquery" data="datepicker">Date Picker</Draggable></div>
                             <div style={{ width: "100px", height: "25px", left: "215px", top: "10px", backgroundColor: "yellow", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "datetimepicker"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="jquery" data="datetimepicker">Date Time Picker</Draggable></div>
-                            <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}}>Time Picker</div>
+                            <div style={{ width: "100px", height: "25px", left: "320px", top: "10px", backgroundColor: "pink", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "timepicker"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="jquery" data="timepicker">Time Picker</Draggable></div>
                             <div style={{ width: "100px", height: "25px", left: "425px", top: "10px", backgroundColor: "violet", position: "absolute"}}>Color Picker</div>
                         </div> :
                         (this.state.showLayoutFields) ?
@@ -795,7 +800,8 @@ export default class Index extends Component {
                                     (components.field_name === "user") ? <UserComponent userIndex={index}/> : 
                                     (components.field_name === "googlemap") ? <GoogleMapComponent googleMapIndex={index}/> :
                                     (components.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index}/> : 
-                                    (components.field_name === "datetimepicker") ? <DateTimePickerComponent dateTimePickerIndex={index}/> : ""
+                                    (components.field_name === "datetimepicker") ? <DateTimePickerComponent dateTimePickerIndex={index}/> :
+                                    (components.field_name === "timepicker") ? <TimePickerComponent dateTimePickerIndex={index}/> : ""
                                 )
                             }) }                       
                                         
