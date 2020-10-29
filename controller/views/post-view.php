@@ -1107,7 +1107,12 @@ class PostView
 		}
 
 		if($field['type'] == 'Date Time Picker'){
-			self::$instance->smack_datetime_picker_field($field);
+			//self::$instance->smack_datetime_picker_field($field);
+			$smack_field_label = $field['label'];
+			$smack_field_name = 'wp-smack-'. $field['_name'];
+			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
+		
+			?><div id="wp-ultimate-custom-fields-datetimepicker" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
 		}
 
 		if($field['type'] == 'Select'){
@@ -2106,9 +2111,42 @@ jQuery(document).ready(function(){
 		return sprintf( '<input type="file" %s/>', self::$instance->escAttrs($attrs) );
 	}
 
+	// public function get_all_post_titles(){
+	// 	global $wpdb;
+	// 	$all_post_titles = [];
+	// 	$other_taxo = array('nav_menu','action-group','product_type','product_visibility','product_shipping_class','wpsc-variation','wpsc_log_type','post_format','link_category', 'revision', 'nav_menu_item', 'custom_css', 'customize_changeset', 'oembed_cache', 'user_request', 'wp_block', 'smack-field', 'ultimate-field-group');
+
+	// 	$get_all_post_types = get_post_types();	
+	// 	foreach($get_all_post_types as $post_types){
+	// 		if(!in_array($post_types, $other_taxo)){
+	// 			if($post_types == 'attachment'){
+	// 				$all_post_titles = $wpdb->get_results("SELECT post_title FROM {$wpdb->prefix}posts WHERE post_type = '$post_types' AND post_status = 'inherit' ", ARRAY_A);
+	// 			}
+	// 			else{
+	// 				$all_post_titles = $wpdb->get_results("SELECT post_title FROM {$wpdb->prefix}posts WHERE post_type = '$post_types' AND post_status = 'publish' ", ARRAY_A);
+	// 			}
+	// 			//$all_post_title[$post_types] = array_column($all_post_titles, 'post_title');
+
+	// 			$allpost_titles = array_column($all_post_titles, 'post_title');
+				
+	// 			$all_post_title_label_value = [];
+	// 			$temp = 0;
+	// 			foreach($allpost_titles as $all_post_title_value){
+	// 				$all_post_title_label_value[$temp]['label'] = $all_post_title_value;
+	// 				$all_post_title_label_value[$temp]['value'] = $all_post_title_value;
+	// 				$temp++;
+	// 			}
+	// 			$all_post_title[$post_types] = $all_post_title_label_value;
+	// 		}
+	// 	}
+	// 	return $all_post_title;
+	// }
+	
 	public function get_all_post_titles(){
 		global $wpdb;
-		$all_post_titles = [];
+        $all_post_titles = [];
+        $final_array = [];
+        $temps = 0;
 		$other_taxo = array('nav_menu','action-group','product_type','product_visibility','product_shipping_class','wpsc-variation','wpsc_log_type','post_format','link_category', 'revision', 'nav_menu_item', 'custom_css', 'customize_changeset', 'oembed_cache', 'user_request', 'wp_block', 'smack-field', 'ultimate-field-group');
 
 		$get_all_post_types = get_post_types();	
@@ -2120,8 +2158,7 @@ jQuery(document).ready(function(){
 				else{
 					$all_post_titles = $wpdb->get_results("SELECT post_title FROM {$wpdb->prefix}posts WHERE post_type = '$post_types' AND post_status = 'publish' ", ARRAY_A);
 				}
-				//$all_post_title[$post_types] = array_column($all_post_titles, 'post_title');
-
+				
 				$allpost_titles = array_column($all_post_titles, 'post_title');
 				
 				$all_post_title_label_value = [];
@@ -2131,12 +2168,15 @@ jQuery(document).ready(function(){
 					$all_post_title_label_value[$temp]['value'] = $all_post_title_value;
 					$temp++;
 				}
-				$all_post_title[$post_types] = $all_post_title_label_value;
-			}
-		}
-		return $all_post_title;
+               
+                $final_array[$temps]['label'] = $post_types;
+                $final_array[$temps]['options'] =  $all_post_title_label_value;
+                $temps++;
+            }
+        }
+        return $final_array;
 	}
-	
+
 	public function get_link( $value = '' ) {
 		$link = array(
 			'title'		=> '',

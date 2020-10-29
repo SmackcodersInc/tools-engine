@@ -13,7 +13,6 @@ import LocationIndex from './location/locationIndex';
 import SettingsIndex from './settings/settingsIndex';
 import PublishIndex from './publish/publishIndex';
 import { ToastContainer } from 'react-toastify';
-import DatePickerComponent  from './postTypeComponents/jqueryComponents/datePickerComponent.js'
 import TextComponent from './postTypeComponents/basicComponents/textComponent.js';
 import TextAreaComponent from './postTypeComponents/basicComponents/textareaComponent.js';
 import NumberComponent from './postTypeComponents/basicComponents/numberComponent.js';
@@ -25,6 +24,8 @@ import PostObjectComponent from './postTypeComponents/relationalComponents/postO
 import SelectComponent from './postTypeComponents/choiceComponents/selectComponent.js';
 import CheckboxComponent from './postTypeComponents/choiceComponents/checkboxComponent.js';
 import RadioButtonComponent from './postTypeComponents/choiceComponents/radioButtonComponent.js';
+import DatePickerComponent  from './postTypeComponents/jqueryComponents/datePickerComponent.js'
+import DateTimePickerComponent  from './postTypeComponents/jqueryComponents/dateTimePickerComponent.js'
 
 document.addEventListener('DOMContentLoaded', function() {
 //     ReactDOM.render(
@@ -135,36 +136,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 document.getElementById('root')            
         );
-    }
-
-
-    if((document.getElementById('wp-ultimate-custom-fields-datepicker') !== null) && document.getElementById('wp-ultimate-custom-fields-datepicker').getAttribute('id') === "wp-ultimate-custom-fields-datepicker") {      
-        ReactDOM.render(
-            <div className='date-picker-container'>
-                <ToastContainer
-                    position='top-right'
-                    autoClose={4000}
-                    hideProgressBar
-                    newestOnTop
-                    closeOnClick
-                    rtl={false}
-                    pauseOnVisibilityChange
-                    draggable
-                    pauseOnHover
-                />  
-                        
-                <AppProvider>
-                    <DatePickerComponent 
-                        dateFieldName={document.getElementById('wp-ultimate-custom-fields-datepicker').getAttribute('data-name')}
-                        dateFieldLabel={document.getElementById('wp-ultimate-custom-fields-datepicker').getAttribute('data-label')}
-                        dateFieldValue={document.getElementById('wp-ultimate-custom-fields-datepicker').getAttribute('data-value')}
-                    />
-                </AppProvider>
-                        
-            </div>,
-
-            document.getElementById('wp-ultimate-custom-fields-datepicker') 
-        )     
     }
 
     if((document.getElementById('wp-ultimate-custom-fields-text') !== null) && document.getElementById('wp-ultimate-custom-fields-text').getAttribute('id') === "wp-ultimate-custom-fields-text") {      
@@ -487,6 +458,64 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>,
 
             document.getElementById('wp-ultimate-custom-fields-radiobutton') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-datepicker') !== null) && document.getElementById('wp-ultimate-custom-fields-datepicker').getAttribute('id') === "wp-ultimate-custom-fields-datepicker") {      
+        ReactDOM.render(
+            <div className='date-picker-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <DatePickerComponent 
+                        dateFieldName={document.getElementById('wp-ultimate-custom-fields-datepicker').getAttribute('data-name')}
+                        dateFieldLabel={document.getElementById('wp-ultimate-custom-fields-datepicker').getAttribute('data-label')}
+                        dateFieldValue={document.getElementById('wp-ultimate-custom-fields-datepicker').getAttribute('data-value')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-datepicker') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-datetimepicker') !== null) && document.getElementById('wp-ultimate-custom-fields-datetimepicker').getAttribute('id') === "wp-ultimate-custom-fields-datetimepicker") {      
+        ReactDOM.render(
+            <div className='datetime-picker-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <DateTimePickerComponent 
+                        dateTimeFieldName={document.getElementById('wp-ultimate-custom-fields-datetimepicker').getAttribute('data-name')}
+                        dateTimeFieldLabel={document.getElementById('wp-ultimate-custom-fields-datetimepicker').getAttribute('data-label')}
+                        dateTimeFieldValue={document.getElementById('wp-ultimate-custom-fields-datetimepicker').getAttribute('data-value')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-datetimepicker') 
         )     
     }
 });
