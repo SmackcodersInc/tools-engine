@@ -1115,6 +1115,22 @@ class PostView
 			?><div id="wp-ultimate-custom-fields-datetimepicker" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
 		}
 
+		if($field['type'] == 'Time Picker'){
+			$smack_field_label = $field['label'];
+			$smack_field_name = 'wp-smack-'. $field['_name'];
+			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
+		
+			?><div id="wp-ultimate-custom-fields-timepicker" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
+		}
+
+		if($field['type'] == 'Color Picker'){
+			$smack_field_label = $field['label'];
+			$smack_field_name = 'wp-smack-'. $field['_name'];
+			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
+		
+			?><div id="wp-ultimate-custom-fields-colorpicker" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
+		}
+
 		if($field['type'] == 'Select'){
 			//self::$instance->smack_select_field($field);
 
@@ -1360,15 +1376,7 @@ class PostView
     <input size="16" type="text" value="" readonly>
     <span class="add-on"><i class="icon-th"></i></span>
 </div>
- 
-
-<script type="text/javascript">
-jQuery(document).ready(function(){
-    jQuery(".form_datetime").datetimepicker({
-        format: "dd MM yyyy - hh:ii"
-    });
-});
-</script>     
+  
 		<?php
 	}
 
@@ -2272,6 +2280,7 @@ jQuery(document).ready(function(){
 	}
 
 	public static function save_field_data( $post_id ) {
+	
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
 		if ( $parent_id = wp_is_post_revision( $post_id ) ) {
 			$post_id = $parent_id;

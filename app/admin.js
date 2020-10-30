@@ -26,6 +26,8 @@ import CheckboxComponent from './postTypeComponents/choiceComponents/checkboxCom
 import RadioButtonComponent from './postTypeComponents/choiceComponents/radioButtonComponent.js';
 import DatePickerComponent  from './postTypeComponents/jqueryComponents/datePickerComponent.js'
 import DateTimePickerComponent  from './postTypeComponents/jqueryComponents/dateTimePickerComponent.js'
+import TimePickerComponent  from './postTypeComponents/jqueryComponents/timePickerComponent.js'
+import ColorPickerComponent  from './postTypeComponents/jqueryComponents/colorPickerComponent.js'
 
 document.addEventListener('DOMContentLoaded', function() {
 //     ReactDOM.render(
@@ -516,6 +518,64 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>,
 
             document.getElementById('wp-ultimate-custom-fields-datetimepicker') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-timepicker') !== null) && document.getElementById('wp-ultimate-custom-fields-timepicker').getAttribute('id') === "wp-ultimate-custom-fields-timepicker") {      
+        ReactDOM.render(
+            <div className='time-picker-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <TimePickerComponent 
+                        timeFieldName={document.getElementById('wp-ultimate-custom-fields-timepicker').getAttribute('data-name')}
+                        timeFieldLabel={document.getElementById('wp-ultimate-custom-fields-timepicker').getAttribute('data-label')}
+                        timeFieldValue={document.getElementById('wp-ultimate-custom-fields-timepicker').getAttribute('data-value')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-timepicker') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-colorpicker') !== null) && document.getElementById('wp-ultimate-custom-fields-colorpicker').getAttribute('id') === "wp-ultimate-custom-fields-colorpicker") {      
+        ReactDOM.render(
+            <div className='color-picker-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <ColorPickerComponent 
+                        colorFieldName={document.getElementById('wp-ultimate-custom-fields-colorpicker').getAttribute('data-name')}
+                        colorFieldLabel={document.getElementById('wp-ultimate-custom-fields-colorpicker').getAttribute('data-label')}
+                        colorFieldValue={document.getElementById('wp-ultimate-custom-fields-colorpicker').getAttribute('data-value')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-colorpicker') 
         )     
     }
 });

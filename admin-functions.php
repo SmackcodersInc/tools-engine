@@ -214,6 +214,7 @@ class Admin
 			wp_enqueue_style(self::$plugin->getPluginSlug() . 'ultimate-fields-css', plugins_url('assets/css/ultimate_fields.css', __FILE__));
 			wp_enqueue_style(self::$plugin->getPluginSlug() . 'react-datepicker-css', plugins_url('assets/css/react-datepicker.css', __FILE__));
 			wp_enqueue_style(self::$plugin->getPluginSlug() . 'react-datetimepicker-css', plugins_url('assets/css/react-datetime.css', __FILE__));
+			wp_enqueue_style(self::$plugin->getPluginSlug() . 'react-timepicker-css', plugins_url('assets/css/react-timepicker.css', __FILE__));
 
 		}
 

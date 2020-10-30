@@ -1,36 +1,39 @@
 import React, { useState, Component } from 'react';
 import { AppContext } from '../../context.js';
-import DateTimePicker from "react-datetime"; 
+import Datetime from "react-datetime"; 
+import 'react-datetime/css/react-datetime.css';
+import moment from 'moment';
 
 export default class DateTimePickerComponent extends Component {
     static contextType = AppContext;
     constructor(props) {
         super(props);
 		this.state = {
-            selectedDate: new Date(),
+            dateTimeFieldValue: new Date(),
             dateTimeFieldLabel: this.props.dateTimeFieldLabel,
-            dateTimeFieldName: this.props.dateTimeFieldName,
-            dateTimeFieldValue: this.props.dateTimeFieldValue             
+            dateTimeFieldName: this.props.dateTimeFieldName,     
+            dateTimeFieldValue: this.props.dateTimeFieldValue          
         }
         this.handleDateChange = this.handleDateChange.bind(this);
     }
 
     handleDateChange(selectedDate) {
-        console.log('selectedDate', selectedDate);
-        this.setState({ selectedDate: selectedDate });
         this.setState({ dateTimeFieldValue: selectedDate });
     }
 
     render() {
         {console.log("Inside datetimepicker Field", this.state.dateTimeFieldValue)}
-    
+       
         return(
             <div className="wp-ultimate-custom-fields" id="datetimepicker">
                 <label style={{fontWeight: "bold"}} for="datetimepicker">{this.state.dateTimeFieldLabel}</label><br></br>
-                <DateTimePicker
+                <input type="hidden" id="datetimepicker-hidden" name={this.state.dateTimeFieldName}  value={moment(this.state.dateTimeFieldValue).format('MM/DD/YYYY h:mm A')}></input>
+                <Datetime
                     id="datetimepicker"
-                    className='form-control'
-                    selected={this.state.selectedDate}
+                    //className='form-control'
+                    // timeFormat={true}
+                    // closeOnSelect={true}
+                    selected={this.state.dateTimeFieldValue}
                     name={this.state.dateTimeFieldName} 
                     value={this.state.dateTimeFieldValue}
                     onChange={this.handleDateChange} //when day is clicked
