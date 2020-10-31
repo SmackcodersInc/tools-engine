@@ -21,6 +21,9 @@ import EmailComponent from './postTypeComponents/basicComponents/emailComponent.
 import UrlComponent from './postTypeComponents/basicComponents/urlComponent.js';
 import PasswordComponent from './postTypeComponents/basicComponents/passwordComponent.js';
 import PostObjectComponent from './postTypeComponents/relationalComponents/postObjectComponent.js';
+import PageLinkComponent from './postTypeComponents/relationalComponents/pageLinkComponent.js';
+import UserComponent from './postTypeComponents/relationalComponents/userComponent.js';
+import TaxonomyComponent from './postTypeComponents/relationalComponents/taxonomyComponent.js';
 import SelectComponent from './postTypeComponents/choiceComponents/selectComponent.js';
 import CheckboxComponent from './postTypeComponents/choiceComponents/checkboxComponent.js';
 import RadioButtonComponent from './postTypeComponents/choiceComponents/radioButtonComponent.js';
@@ -370,6 +373,96 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>,
 
             document.getElementById('wp-ultimate-custom-fields-postobject') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-pagelink') !== null) && document.getElementById('wp-ultimate-custom-fields-pagelink').getAttribute('id') === "wp-ultimate-custom-fields-pagelink") {      
+        ReactDOM.render(
+            <div className='pagelink-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <PageLinkComponent 
+                    pagelinkFieldName={document.getElementById('wp-ultimate-custom-fields-pagelink').getAttribute('data-name')}
+                    pagelinkFieldLabel={document.getElementById('wp-ultimate-custom-fields-pagelink').getAttribute('data-label')}
+                    pagelinkFieldValue={document.getElementById('wp-ultimate-custom-fields-pagelink').getAttribute('data-value')}
+                    pagelinkFieldOptions={document.getElementById('wp-ultimate-custom-fields-pagelink').getAttribute('data-params')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-pagelink') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-user') !== null) && document.getElementById('wp-ultimate-custom-fields-user').getAttribute('id') === "wp-ultimate-custom-fields-user") {      
+        ReactDOM.render(
+            <div className='user-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <UserComponent 
+                    userFieldName={document.getElementById('wp-ultimate-custom-fields-user').getAttribute('data-name')}
+                    userFieldLabel={document.getElementById('wp-ultimate-custom-fields-user').getAttribute('data-label')}
+                    userFieldValue={document.getElementById('wp-ultimate-custom-fields-user').getAttribute('data-value')}
+                    userFieldOptions={document.getElementById('wp-ultimate-custom-fields-user').getAttribute('data-params')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-user') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-taxonomy') !== null) && document.getElementById('wp-ultimate-custom-fields-taxonomy').getAttribute('id') === "wp-ultimate-custom-fields-taxonomy") {      
+        ReactDOM.render(
+            <div className='taxonomy-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <TaxonomyComponent 
+                    taxonomyFieldName={document.getElementById('wp-ultimate-custom-fields-taxonomy').getAttribute('data-name')}
+                    taxonomyFieldLabel={document.getElementById('wp-ultimate-custom-fields-taxonomy').getAttribute('data-label')}
+                    taxonomyFieldValue={document.getElementById('wp-ultimate-custom-fields-taxonomy').getAttribute('data-value')}
+                    taxonomyFieldOptions={document.getElementById('wp-ultimate-custom-fields-taxonomy').getAttribute('data-params')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-taxonomy') 
         )     
     }
 

@@ -909,42 +909,112 @@ class PostView
 		global $post;
 		$attributes_html = self::$instance->escAttrs( $wrapper );
 		echo "<$element $attributes_html>" . "\n";
-			if( $element !== 'td' ) {
-				echo "<$inner_element class=\"acf-label\">" . "\n";
-				self::$instance->renderFieldLabel( $field );
-					
-				echo "</$inner_element>" . "\n";
-			}
-			echo "<$inner_element class=\"acf-input\">" . "\n";
+		if( $element !== 'td' ) {
+			echo "<$inner_element class=\"acf-label\">" . "\n";
+			self::$instance->renderFieldLabel( $field );
+				
+			echo "</$inner_element>" . "\n";
+		}
+		echo "<$inner_element class=\"acf-input\">" . "\n";
 
-		if($field['type'] == 'Text' || $field['type'] == 'Text Area' || $field['type'] == 'Number' || $field['type'] == 'Range' || $field['type'] == 'Email' || $field['type'] == 'Url' || $field['type'] == 'Password' ){
-			$smack_field_label = $field['label'];
-			$smack_field_name = 'wp-smack-'. $field['_name'];
-			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
+		$smack_field_label = $field['label'];
+		$smack_field_name = 'wp-smack-'. $field['_name'];
+		$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
 
-			if($field['type'] =='Text'){
-				?><div id="wp-ultimate-custom-fields-text" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
+		if($field['type'] =='Text'){
+			?><div id="wp-ultimate-custom-fields-text" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
+		}
+		if($field['type'] == 'Text Area'){
+			?><div id="wp-ultimate-custom-fields-textarea" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
+		}
+		if($field['type'] =='Number'){
+			?><div id="wp-ultimate-custom-fields-number" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
+		}
+		if($field['type'] == 'Range'){
+			?><div id="wp-ultimate-custom-fields-range" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
+		}
+		if($field['type'] == 'Email'){
+			?><div id="wp-ultimate-custom-fields-email" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
+		}
+		if($field['type'] == 'Url'){
+			?><div id="wp-ultimate-custom-fields-url" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
+		}
+		if($field['type'] == 'Password'){
+			?><div id="wp-ultimate-custom-fields-password" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
+		}
+		if($field['type'] == 'Date Picker'){
+			?><div id="wp-ultimate-custom-fields-datepicker" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
+		}
+		if($field['type'] == 'Date Time Picker'){
+			?><div id="wp-ultimate-custom-fields-datetimepicker" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
+		}
+		if($field['type'] == 'Time Picker'){
+			?><div id="wp-ultimate-custom-fields-timepicker" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
+		}
+		if($field['type'] == 'Color Picker'){
+			?><div id="wp-ultimate-custom-fields-colorpicker" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
+		}
+
+		if($field['type'] == 'Select'){
+			$get_choices = explode('n', $field['choices']);
+			?><div id="wp-ultimate-custom-fields-select" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>" data-params="<?php echo htmlspecialchars(json_encode($get_choices), ENT_QUOTES, 'UTF-8'); ?>"></div><?php
+		}
+
+		if($field['type'] == 'Checkbox'){
+			if(empty($smack_field_value)){
+				$smack_field_value = [];
 			}
-			if($field['type'] == 'Text Area'){
-				?><div id="wp-ultimate-custom-fields-textarea" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
+			$get_choices = explode('n', $field['choices']);
+			?><div id="wp-ultimate-custom-fields-checkbox" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo htmlspecialchars(json_encode($smack_field_value), ENT_QUOTES, 'UTF-8'); ?>" data-params="<?php echo htmlspecialchars(json_encode($get_choices), ENT_QUOTES, 'UTF-8'); ?>"></div><?php
+		}
+
+
+		if($field['type'] == 'Post Object' || $field['type'] == 'Page Link' || $field['type'] == 'User'){
+			global $wpdb;
+			$field_array = [];
+			if(!empty($smack_field_value)){
+				if($field['type'] == 'Post Object' || $field['type'] == 'Page Link'){
+					$smack_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $smack_field_value ");
+				}
+				if($field['type'] == 'User'){
+					$smack_user_login = $wpdb->get_var("SELECT user_login FROM {$wpdb->prefix}users WHERE ID = $smack_field_value ");
+					$smack_display_name = $wpdb->get_var("SELECT display_name FROM {$wpdb->prefix}users WHERE ID = $smack_field_value ");
+					$smack_field_title = $smack_user_login .'('. $smack_display_name .')';
+				}	
+				$field_array['label'] = $smack_field_title;
+				$field_array['value'] = $smack_field_value;
 			}
-			if($field['type'] =='Number'){
-				?><div id="wp-ultimate-custom-fields-number" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
+
+			if($field['type'] == 'Post Object'){
+				$get_titles = self::$instance->get_all_post_titles();
+				?><div id="wp-ultimate-custom-fields-postobject" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo htmlspecialchars(json_encode($field_array), ENT_QUOTES, 'UTF-8'); ?>" data-params="<?php echo htmlspecialchars(json_encode($get_titles), ENT_QUOTES, 'UTF-8'); ?>"></div><?php
 			}
-			if($field['type'] == 'Range'){
-				?><div id="wp-ultimate-custom-fields-range" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
+			if($field['type'] == 'Page Link'){
+				$get_titles = self::$instance->get_all_post_titles();
+				?><div id="wp-ultimate-custom-fields-pagelink" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo htmlspecialchars(json_encode($field_array), ENT_QUOTES, 'UTF-8'); ?>" data-params="<?php echo htmlspecialchars(json_encode($get_titles), ENT_QUOTES, 'UTF-8'); ?>"></div><?php
 			}
-			if($field['type'] == 'Email'){
-				?><div id="wp-ultimate-custom-fields-email" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
-			}
-			if($field['type'] == 'Url'){
-				?><div id="wp-ultimate-custom-fields-url" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
-			}
-			if($field['type'] == 'Password'){
-				?><div id="wp-ultimate-custom-fields-password" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
+			if($field['type'] == 'User'){
+				$get_users = self::$instance->get_all_users();
+				?><div id="wp-ultimate-custom-fields-user" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo htmlspecialchars(json_encode($field_array), ENT_QUOTES, 'UTF-8'); ?>" data-params="<?php echo htmlspecialchars(json_encode($get_users), ENT_QUOTES, 'UTF-8'); ?>"></div><?php
 			}
 		}
+
+		if($field['type'] == 'Taxonomy'){
+			$smack_field_array = [];
+			if(!empty($smack_field_value)){
+				$temp = 0;
+				foreach($smack_field_value as $smack_ids){
+					$smack_field_array[$temp]['label'] = get_term( $smack_ids )->name;
+					$smack_field_array[$temp]['id'] = $smack_ids;
+					$temp++;
+				}
+			}
 			
+			$get_choices = self::$instance->get_all_terms();
+
+			?><div id="wp-ultimate-custom-fields-taxonomy" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo htmlspecialchars(json_encode($smack_field_array), ENT_QUOTES, 'UTF-8'); ?>" data-params="<?php echo htmlspecialchars(json_encode($get_choices), ENT_QUOTES, 'UTF-8'); ?>"></div><?php
+		}
+		
 		if($field['type']== 'Image'){
 			$smack_image_field = 'wp-smack-'. $field['_name'];
 			$attachment_id=$_POST['ad_image'];
@@ -1069,90 +1139,8 @@ class PostView
 			self::$instance->smack_link_field($field);
 		}
 
-		if($field['type'] == 'Post Object'){
-			//self::$instance->smack_post_object($field);
-
-			$smack_field_label = $field['label'];
-			$smack_field_name = 'wp-smack-'. $field['_name'];
-			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
-			$get_titles = self::$instance->get_all_post_titles();
-
-			?><div id="wp-ultimate-custom-fields-postobject" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>" data-params="<?php echo htmlspecialchars(json_encode($get_titles), ENT_QUOTES, 'UTF-8'); ?>"></div><?php
-		}
-
-		if($field['type'] == 'Page Link'){
-			self::$instance->smack_post_object($field);
-		}
-
-		if($field['type'] == 'User'){
-			self::$instance->smack_user_field($field);
-		}
-
-		if($field['type'] == 'Taxonomy'){
-			self::$instance->smack_taxo_field($field);
-		}
-
 		if($field['type'] == 'Relationship'){
 			self::$instance->smack_relationship_field($field);
-		}
-
-		if($field['type'] == 'Date Picker'){
-			//self::$instance->smack_date_picker_field($field);
-
-			$smack_field_label = $field['label'];
-			$smack_field_name = 'wp-smack-'. $field['_name'];
-			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
-		
-			?><div id="wp-ultimate-custom-fields-datepicker" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
-		}
-
-		if($field['type'] == 'Date Time Picker'){
-			//self::$instance->smack_datetime_picker_field($field);
-			$smack_field_label = $field['label'];
-			$smack_field_name = 'wp-smack-'. $field['_name'];
-			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
-		
-			?><div id="wp-ultimate-custom-fields-datetimepicker" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
-		}
-
-		if($field['type'] == 'Time Picker'){
-			$smack_field_label = $field['label'];
-			$smack_field_name = 'wp-smack-'. $field['_name'];
-			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
-		
-			?><div id="wp-ultimate-custom-fields-timepicker" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
-		}
-
-		if($field['type'] == 'Color Picker'){
-			$smack_field_label = $field['label'];
-			$smack_field_name = 'wp-smack-'. $field['_name'];
-			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
-		
-			?><div id="wp-ultimate-custom-fields-colorpicker" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
-		}
-
-		if($field['type'] == 'Select'){
-			//self::$instance->smack_select_field($field);
-
-			$smack_field_label = $field['label'];
-			$smack_field_name = 'wp-smack-'. $field['_name'];
-			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
-			$get_choices = explode('n', $field['choices']);
-
-			?><div id="wp-ultimate-custom-fields-select" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>" data-params="<?php echo htmlspecialchars(json_encode($get_choices), ENT_QUOTES, 'UTF-8'); ?>"></div><?php
-		}
-
-		if($field['type'] == 'Checkbox'){
-			//self::$instance->smack_checkbox_field($field);
-		
-			$smack_field_label = $field['label'];
-			$smack_field_name = 'wp-smack-'. $field['_name'];
-			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
-			if(empty($smack_field_value)){
-				$smack_field_value = [];
-			}
-			$get_choices = explode('n', $field['choices']);
-			?><div id="wp-ultimate-custom-fields-checkbox" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo htmlspecialchars(json_encode($smack_field_value), ENT_QUOTES, 'UTF-8'); ?>" data-params="<?php echo htmlspecialchars(json_encode($get_choices), ENT_QUOTES, 'UTF-8'); ?>"></div><?php
 		}
 
 		if($field['type'] == 'Radio Button'){
@@ -1303,83 +1291,6 @@ class PostView
 		<?php
 	}
 
-	public function smack_checkbox_field($field){
-		$smack_checkbox_field = 'wp-smack-'. $field['_name']; 
-		$get_choices = explode('n', $field['choices']);
-		foreach($get_choices as $each_choice){
-			$existing_checkbox_value = get_post_meta( get_the_ID(), $smack_checkbox_field, true );
-			$is_selected = '';
-			
-			if(in_array($each_choice, $existing_checkbox_value)){
-				$is_selected = 'checked';
-			}
-			
-			?>
-				<input type="checkbox" name="<?php echo $smack_checkbox_field ?>[]" value="<?php echo $each_choice ?>" <?php echo $is_selected?> /><label><?php echo $each_choice ?></label><br /> 
-			<?php
-		} 
-	}
-
-	public function smack_select_field($field){
-		
-		$smack_select_field = 'wp-smack-'.$field['_name'];
-		$get_choices = explode('n', $field['choices']);
-
-		$existing_select_value = '';
-		$existing_select_value = get_post_meta( get_the_ID(), $smack_select_field, true );
-		
-		?>
-		<head>
-		<style>
-			.smack-select-field{	
-				color: #444;
-				min-height: 40px;
-				width: 800px; 
-				bottom: 38px;
-			}
-		</style>
-		</head>
-	
-			<select class="smack-select-field" name="<?php echo $smack_select_field ?>">
-				<?php 
-					foreach($get_choices as $get_choice){
-						$is_selected = '';
-						if($get_choice == $existing_select_value){
-							$is_selected = 'selected';
-						}
-						?>
-							<option value="<?php echo $get_choice ?>" <?php echo $is_selected?>><?php echo $get_choice ?></option>
-						<?php
-					}		
-				?>	
-			</select>
-		<?php
-	}
-
-	public function smack_date_picker_field($field){
-		// $smack_date_pic_field = 'wp-smack-' . $field['_name'];
-		// $existing_date_value = '';
-		// $existing_date_value = get_post_meta( get_the_ID(), $smack_date_pic_field, true );
-		
-		?><div id="wp-ultimate-custom-fields-datepicker"></div><?php
-	}
-
-	public function smack_datetime_picker_field($field){
-		$smack_datetime_field = 'wp-smack-' . $field['_name'];
-		$existing_datetime_value = '';
-		$existing_datetime_value = get_post_meta( get_the_ID(), $smack_datetime_field, true );
-		
-		?>
-			<!-- <input type="date" id="smack-datetime-picker-id" name="<?php echo $smack_datetime_field ?>" value="<?php echo $existing_datetime_value ?>"/> 
-		 -->
-			<div class="form_datetime">
-    <input size="16" type="text" value="" readonly>
-    <span class="add-on"><i class="icon-th"></i></span>
-</div>
-  
-		<?php
-	}
-
 	public function smack_taxo_field($field){
 		?>
 		<head>
@@ -1426,6 +1337,23 @@ class PostView
 		</span>
 		</div>
 		<?php
+	}
+
+	public function get_all_terms(){
+		global $wpdb;
+		$terms_arg = array('taxonomy' => 'category',
+						'hide_empty' => false,
+		);
+		$get_all_terms = get_terms($terms_arg);
+	
+		$all_terms = [];
+		$temp = 0;
+		foreach($get_all_terms as $each_term){
+			$all_terms[$temp]['label'] = $each_term->name;
+			$all_terms[$temp]['id'] = $each_term->term_id;
+			$temp++;
+		}
+		return $all_terms;
 	}
 
 	public function smack_relationship_field(){
@@ -1697,79 +1625,6 @@ class PostView
             $taxo_arr[$tax] = $get_related_terms;
 		}
 		return $taxo_arr;
-	}
-
-	public function smack_user_field($field){
-		?>
-		<head>
-			<style>
-				.smack-user{
-					width: 800px;
-					margin: 5px;
-					color: #444;
-					line-height: 28px;
-				}
-			</style>
-		</head>
-
-		<?php
-
-
-		global $wpdb;
-		global $wp_roles;
-        $all_roles = $wp_roles->role_names;
-		$smack_user_field = 'wp-smack-'. $field['_name']; 
-
-		?>
-
-		<div>
-			<select class="smack-user" name="<?php echo $smack_user_field ?>"  onfocus='this.size=10;' onblur='this.size=1;' onchange='this.size=1; this.blur();'>
-
-		<?php
-			foreach($all_roles as $each_role){
-				$args = array(
-					'role'    => $each_role,
-					'orderby' => 'ID',
-					'order'   => 'ASC'
-				);
-				$all_users = get_users( $args );
-
-				?>
-				
-					<optgroup label="<?php echo $each_role ?>">
-						<?php
-							foreach($all_users as $per_user){
-
-								$existing_user_id = get_post_meta( get_the_ID(), $smack_user_field, true );
-								$is_selected = '';
-								$existing_user_title = '';
-
-								if($existing_user_id){
-									$existing_user_title = $wpdb->get_var("SELECT user_login FROM {$wpdb->prefix}users WHERE ID = $existing_user_id ");
-								}
-
-								if($per_user->data->user_login == $existing_user_title){
-									$is_selected = 'selected';
-								}
-
-								$user_name = $per_user->data->user_login .'('. $per_user->data->display_name . ')';
-								$user_id = $per_user->data->ID;
-								?>
-
-								<option value="<?php echo $user_id ?>" <?php echo $is_selected?>><?php echo $user_name ?></option>
-								<br>
-
-								<?php
-							}
-						?>
-					</optgroup>
-					
-				<?php
-			}
-
-			?>
-			</select>
-			<?php
 	}
 
 	public function smack_link_field($field){
@@ -2059,96 +1914,43 @@ class PostView
 		<?php
 	}
 
-
-	public function smack_post_object($field){
-		?>
-		<head>
-			<style>
-				.smack-post-obj-select{
-					width: 800px;
-					margin: 5px;
-					color: #444;
-					line-height: 28px;
-				}
-			</style>
-		</head>
-
-		<div>
-			<?php $smack_post_object_field = 'wp-smack-'. $field['_name']; ?>
-			<select class="smack-post-obj-select" name="<?php echo $smack_post_object_field ?>"  onfocus='this.size=10;' onblur='this.size=1;' onchange='this.size=1; this.blur();'>
-				<?php 
-					global $wpdb;	
-					$get_titles = $this->get_all_post_titles();
-					foreach($get_titles as $get_key => $get_post_title){
-						?>
-							<optgroup label="<?php echo $get_key ?>">
-						<?php 
-							foreach($get_post_title as $each_title){
-								$existing_value_id = get_post_meta( get_the_ID(), $smack_post_object_field, true );
-								$is_selected = '';
-								$existing_value_title = '';
-								if($existing_value_id){
-									$existing_value_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $existing_value_id ");
-								}
-							
-								if($each_title == $existing_value_title){
-									$is_selected = 'selected';
-								}
-							
-								$get_title_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = '$each_title' ");
-								?>
-		
-								<option value="<?php echo $get_title_id ?>" <?php echo $is_selected?>><?php echo $each_title ?></option>
-								<br>
-				
-								<?php
-							}
-								?>
-						</optgroup>
-						<?php
-					}
-						
-				?>	
-			</select>
-		</div>
-		<?php
-	}
-
 	public function acf_get_file_input( $attrs = array() ) {
 		
 		return sprintf( '<input type="file" %s/>', self::$instance->escAttrs($attrs) );
 	}
 
-	// public function get_all_post_titles(){
-	// 	global $wpdb;
-	// 	$all_post_titles = [];
-	// 	$other_taxo = array('nav_menu','action-group','product_type','product_visibility','product_shipping_class','wpsc-variation','wpsc_log_type','post_format','link_category', 'revision', 'nav_menu_item', 'custom_css', 'customize_changeset', 'oembed_cache', 'user_request', 'wp_block', 'smack-field', 'ultimate-field-group');
+	public function get_all_users(){
+		global $wpdb;
+		global $wp_roles;
+        $all_roles = $wp_roles->role_names;
+		$all_users_array = [];
+		$temps = 0;
 
-	// 	$get_all_post_types = get_post_types();	
-	// 	foreach($get_all_post_types as $post_types){
-	// 		if(!in_array($post_types, $other_taxo)){
-	// 			if($post_types == 'attachment'){
-	// 				$all_post_titles = $wpdb->get_results("SELECT post_title FROM {$wpdb->prefix}posts WHERE post_type = '$post_types' AND post_status = 'inherit' ", ARRAY_A);
-	// 			}
-	// 			else{
-	// 				$all_post_titles = $wpdb->get_results("SELECT post_title FROM {$wpdb->prefix}posts WHERE post_type = '$post_types' AND post_status = 'publish' ", ARRAY_A);
-	// 			}
-	// 			//$all_post_title[$post_types] = array_column($all_post_titles, 'post_title');
+		foreach($all_roles as $each_role){
+			$args = array(
+				'role'    => $each_role,
+				'orderby' => 'ID',
+				'order'   => 'ASC'
+			);
+			$all_users = get_users( $args );
+	
+			$all_users_label_value = [];
+			$temp = 0;
+			foreach($all_users as $per_user){
+				$user_name = $per_user->data->user_login .'('. $per_user->data->display_name . ')';
+				$user_id = $per_user->data->ID;
 
-	// 			$allpost_titles = array_column($all_post_titles, 'post_title');
-				
-	// 			$all_post_title_label_value = [];
-	// 			$temp = 0;
-	// 			foreach($allpost_titles as $all_post_title_value){
-	// 				$all_post_title_label_value[$temp]['label'] = $all_post_title_value;
-	// 				$all_post_title_label_value[$temp]['value'] = $all_post_title_value;
-	// 				$temp++;
-	// 			}
-	// 			$all_post_title[$post_types] = $all_post_title_label_value;
-	// 		}
-	// 	}
-	// 	return $all_post_title;
-	// }
+				$all_users_label_value[$temp]['label'] = $user_name;
+				$all_users_label_value[$temp]['value'] = $user_id;
+				$temp++;
+			}
+
+			$all_users_array[$temps]['label'] = $each_role;
+			$all_users_array[$temps]['options'] =  $all_users_label_value;
+			$temps++;
+		}
+		return $all_users_array;
+	}
 	
 	public function get_all_post_titles(){
 		global $wpdb;
@@ -2161,19 +1963,20 @@ class PostView
 		foreach($get_all_post_types as $post_types){
 			if(!in_array($post_types, $other_taxo)){
 				if($post_types == 'attachment'){
-					$all_post_titles = $wpdb->get_results("SELECT post_title FROM {$wpdb->prefix}posts WHERE post_type = '$post_types' AND post_status = 'inherit' ", ARRAY_A);
+					$all_post_titles = $wpdb->get_results("SELECT post_title, ID FROM {$wpdb->prefix}posts WHERE post_type = '$post_types' AND post_status = 'inherit' ", ARRAY_A);
 				}
 				else{
-					$all_post_titles = $wpdb->get_results("SELECT post_title FROM {$wpdb->prefix}posts WHERE post_type = '$post_types' AND post_status = 'publish' ", ARRAY_A);
+					$all_post_titles = $wpdb->get_results("SELECT post_title, ID FROM {$wpdb->prefix}posts WHERE post_type = '$post_types' AND post_status = 'publish' ", ARRAY_A);
 				}
 				
 				$allpost_titles = array_column($all_post_titles, 'post_title');
+				$allpost_ids = array_column($all_post_titles, 'ID');
 				
 				$all_post_title_label_value = [];
 				$temp = 0;
 				foreach($allpost_titles as $all_post_title_value){
 					$all_post_title_label_value[$temp]['label'] = $all_post_title_value;
-					$all_post_title_label_value[$temp]['value'] = $all_post_title_value;
+					$all_post_title_label_value[$temp]['value'] = $allpost_ids[$temp];
 					$temp++;
 				}
                
@@ -2280,7 +2083,7 @@ class PostView
 	}
 
 	public static function save_field_data( $post_id ) {
-	
+
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
 		if ( $parent_id = wp_is_post_revision( $post_id ) ) {
 			$post_id = $parent_id;
@@ -2300,6 +2103,13 @@ class PostView
 						$result_array =  str_replace("\\" , '' , $_POST[$all_post_values]);
 						$result_array = json_decode($result_array, True);
 						update_post_meta( $post_id, $all_post_values, $result_array  );
+					}
+					elseif(strpos($_POST[$all_post_values], '[{\"label\":\"') !== false) {
+						$result_array =  str_replace("\\" , '' , $_POST[$all_post_values]);
+						$result_array = json_decode($result_array, True);
+
+						$get_ids = array_column($result_array, 'id');
+						update_post_meta( $post_id, $all_post_values, $get_ids  );
 					}
 					else{
 						update_post_meta( $post_id, $all_post_values, sanitize_text_field( $_POST[$all_post_values] ) );

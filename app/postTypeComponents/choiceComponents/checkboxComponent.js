@@ -43,6 +43,8 @@ export default class CheckboxComponent extends Component {
             <div className="checkbox" id="checkbox">
                 <label style={{fontWeight: "bold"}} for="checkbox">{this.state.checkboxFieldLabel}</label><br></br>                
               
+                <input type="hidden" id="checkbox-hidden" name={this.state.checkboxFieldName}  value={(this.state.checkboxFieldValue.length > 0) ? JSON.stringify(this.state.checkboxFieldValue) : " "} ></input>
+
                 {this.state.checkboxFieldOptions.map(
                     (field, index) => {
                         

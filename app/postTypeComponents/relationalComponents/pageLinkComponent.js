@@ -1,0 +1,35 @@
+import React, { useState, Component } from 'react';
+import { AppContext } from '../../context.js';
+import Select from "react-select";
+
+export default class PageLinkComponent extends Component {
+    static contextType = AppContext;
+    constructor(props) {
+        super(props);
+	    	this.state = {
+                selectedOption: JSON.parse(this.props.pagelinkFieldValue),
+                pagelinkField: JSON.parse(this.props.pagelinkFieldOptions),
+                pagelinkFieldName: this.props.pagelinkFieldName,
+                pagelinkFieldLabel: this.props.pagelinkFieldLabel
+            }
+    }
+
+    render() {
+        {console.log("Inside pagelink Field", this.state.selectedOption)}
+    
+        return(
+          <div className='form-group'>
+            <label style={{fontWeight: "bold"}} for="pagelink">{this.state.pagelinkFieldLabel}</label><br></br>
+            <Select
+                onChange={(value) => {this.setState({selectedOption: value})}}
+                isMulti = {false}
+                name={this.state.pagelinkFieldName}
+                options={this.state.pagelinkField}
+                value = {this.state.selectedOption}
+                className="basic-multi-select"
+                classNamePrefix="select"
+            />
+          </div> 
+        )
+    }
+}
