@@ -1136,7 +1136,20 @@ class PostView
 		}
 
 		if($field['type'] == 'Link'){
-			self::$instance->smack_link_field($field);
+			//self::$instance->smack_link_field($field);
+
+
+			$field_array = [];
+			if(!empty($smack_field_value)){
+				$field_array['label'] = $smack_field_value;
+				$field_array['value'] = $smack_field_value;
+			}
+
+
+			$get_titles = self::$instance->get_all_post_titles('link');
+			?><div id="wp-ultimate-custom-fields-link" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo htmlspecialchars(json_encode($field_array), ENT_QUOTES, 'UTF-8'); ?>" data-params="<?php echo htmlspecialchars(json_encode($get_titles), ENT_QUOTES, 'UTF-8'); ?>"></div><?php
+
+			
 		}
 
 		if($field['type'] == 'Relationship'){
@@ -1952,7 +1965,7 @@ class PostView
 		return $all_users_array;
 	}
 	
-	public function get_all_post_titles(){
+	public function get_all_post_titles($type = null){
 		global $wpdb;
         $all_post_titles = [];
         $final_array = [];
@@ -1975,8 +1988,14 @@ class PostView
 				$all_post_title_label_value = [];
 				$temp = 0;
 				foreach($allpost_titles as $all_post_title_value){
+					$post_title_value = $allpost_ids[$temp];
+					if($type == 'link'){
+						$get_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = '$all_post_title_value' AND post_type = '$post_types' ");
+						$post_title_value = get_permalink($get_id);
+					}
+
 					$all_post_title_label_value[$temp]['label'] = $all_post_title_value;
-					$all_post_title_label_value[$temp]['value'] = $allpost_ids[$temp];
+					$all_post_title_label_value[$temp]['value'] = $post_title_value;
 					$temp++;
 				}
                
@@ -2099,7 +2118,7 @@ class PostView
 
 				if(!is_array($_POST[$all_post_values])){
 
-					if (strpos($_POST[$all_post_values], '[\"') !== false) {
+					if ((strpos($_POST[$all_post_values], '[\"') !== false) || (strpos($_POST[$all_post_values], '[{\"url\":\"') !== false)) {
 						$result_array =  str_replace("\\" , '' , $_POST[$all_post_values]);
 						$result_array = json_decode($result_array, True);
 						update_post_meta( $post_id, $all_post_values, $result_array  );

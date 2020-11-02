@@ -24,6 +24,7 @@ import PostObjectComponent from './postTypeComponents/relationalComponents/postO
 import PageLinkComponent from './postTypeComponents/relationalComponents/pageLinkComponent.js';
 import UserComponent from './postTypeComponents/relationalComponents/userComponent.js';
 import TaxonomyComponent from './postTypeComponents/relationalComponents/taxonomyComponent.js';
+import LinkComponent from './postTypeComponents/relationalComponents/linkComponent.js';
 import SelectComponent from './postTypeComponents/choiceComponents/selectComponent.js';
 import CheckboxComponent from './postTypeComponents/choiceComponents/checkboxComponent.js';
 import RadioButtonComponent from './postTypeComponents/choiceComponents/radioButtonComponent.js';
@@ -463,6 +464,36 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>,
 
             document.getElementById('wp-ultimate-custom-fields-taxonomy') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-link') !== null) && document.getElementById('wp-ultimate-custom-fields-link').getAttribute('id') === "wp-ultimate-custom-fields-link") {      
+        ReactDOM.render(
+            <div className='link-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <LinkComponent 
+                    linkFieldName={document.getElementById('wp-ultimate-custom-fields-link').getAttribute('data-name')}
+                    linkFieldLabel={document.getElementById('wp-ultimate-custom-fields-link').getAttribute('data-label')}
+                    linkFieldValue={document.getElementById('wp-ultimate-custom-fields-link').getAttribute('data-value')}
+                    linkFieldOptions={document.getElementById('wp-ultimate-custom-fields-link').getAttribute('data-params')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-link') 
         )     
     }
 

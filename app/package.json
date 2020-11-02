@@ -46,6 +46,7 @@
         "react-dom": "^16.14.0",
         "react-drag-and-drop": "^3.0.0",
         "react-dropdown-select": "^4.6.0",
+        "react-modal": "^3.11.2",
         "react-moment": "^1.0.0",
         "react-moment-datepicker": "0.0.10",
         "react-paginate": "^6.5.0",

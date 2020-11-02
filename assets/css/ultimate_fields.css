@@ -193,3 +193,23 @@ Author: Jebakumar Gomer Rajadurai
   margin-left: 30px;
   font-size: 18px;
 }
+
+.link-url {
+  margin-left: 20px;
+}
+
+.link-text {
+  margin-left: 20px;
+}
+
+.link-url-element {
+  margin-left: 50px;
+}
+
+.link-text-element {
+  margin-left: 18px;
+}
+
+.link-checkbox-element {
+  margin-left: 100px;
+}
