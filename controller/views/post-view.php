@@ -1138,16 +1138,15 @@ class PostView
 		if($field['type'] == 'Link'){
 			//self::$instance->smack_link_field($field);
 
-
-			$field_array = [];
-			if(!empty($smack_field_value)){
-				$field_array['label'] = $smack_field_value;
-				$field_array['value'] = $smack_field_value;
+			if(empty($smack_field_value)){
+				$smack_field_value = array(array('url' => ''),
+									array('title' => ''),
+									array('target' => '')
+								);
 			}
 
-
 			$get_titles = self::$instance->get_all_post_titles('link');
-			?><div id="wp-ultimate-custom-fields-link" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo htmlspecialchars(json_encode($field_array), ENT_QUOTES, 'UTF-8'); ?>" data-params="<?php echo htmlspecialchars(json_encode($get_titles), ENT_QUOTES, 'UTF-8'); ?>"></div><?php
+			?><div id="wp-ultimate-custom-fields-link" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo htmlspecialchars(json_encode($smack_field_value), ENT_QUOTES, 'UTF-8'); ?>" data-params="<?php echo htmlspecialchars(json_encode($get_titles), ENT_QUOTES, 'UTF-8'); ?>"></div><?php
 
 			
 		}

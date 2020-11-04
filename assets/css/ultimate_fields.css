@@ -213,3 +213,9 @@ Author: Jebakumar Gomer Rajadurai
 .link-checkbox-element {
   margin-left: 100px;
 }
+
+.link-close-wrap{
+  border: 1px solid #888;
+  height: 30px;
+  width: 500px;
+}
