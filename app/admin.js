@@ -29,6 +29,7 @@ import SelectComponent from './postTypeComponents/choiceComponents/selectCompone
 import CheckboxComponent from './postTypeComponents/choiceComponents/checkboxComponent.js';
 import RadioButtonComponent from './postTypeComponents/choiceComponents/radioButtonComponent.js';
 import TrueFalseComponent from './postTypeComponents/choiceComponents/trueFalseComponent.js';
+import ButtonGroupComponent from './postTypeComponents/choiceComponents/buttonGroupComponent.js';
 import DatePickerComponent  from './postTypeComponents/jqueryComponents/datePickerComponent.js'
 import DateTimePickerComponent  from './postTypeComponents/jqueryComponents/dateTimePickerComponent.js'
 import TimePickerComponent  from './postTypeComponents/jqueryComponents/timePickerComponent.js'
@@ -614,6 +615,36 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>,
 
             document.getElementById('wp-ultimate-custom-fields-truefalse') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-buttongroup') !== null) && document.getElementById('wp-ultimate-custom-fields-buttongroup').getAttribute('id') === "wp-ultimate-custom-fields-buttongroup") {      
+        ReactDOM.render(
+            <div className='buttongroup-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <ButtonGroupComponent 
+                    buttonGroupFieldName={document.getElementById('wp-ultimate-custom-fields-buttongroup').getAttribute('data-name')}
+                    buttonGroupFieldLabel={document.getElementById('wp-ultimate-custom-fields-buttongroup').getAttribute('data-label')}
+                    buttonGroupFieldValue={document.getElementById('wp-ultimate-custom-fields-buttongroup').getAttribute('data-value')}
+                    buttonGroupFieldOptions={document.getElementById('wp-ultimate-custom-fields-buttongroup').getAttribute('data-params')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-buttongroup') 
         )     
     }
 

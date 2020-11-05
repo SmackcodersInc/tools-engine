@@ -969,6 +969,37 @@ class PostView
 			?><div id="wp-ultimate-custom-fields-truefalse" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
 		}
 
+		if($field['type'] == 'Button Group'){
+			$get_choices = explode('n', $field['choices']);
+			$get_choice_arr = [];
+			$temp = 0;
+
+			if(empty($smack_field_value)){
+				foreach($get_choices as $get_choice){
+					$get_choice_arr[$temp]['label'] = $get_choice;
+					if($temp == 0){
+						$get_choice_arr[$temp]['selected'] = true;
+					}else{
+						$get_choice_arr[$temp]['selected'] = false;
+					}
+					$temp++;
+				}
+			}
+			else{
+				foreach($get_choices as $get_choice){
+					$get_choice_arr[$temp]['label'] = $get_choice;
+					if($smack_field_value == $get_choice){
+						$get_choice_arr[$temp]['selected'] = true;
+					}else{
+						$get_choice_arr[$temp]['selected'] = false;
+					}
+					$temp++;
+				}
+			}
+
+			?><div id="wp-ultimate-custom-fields-buttongroup" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>" data-params="<?php echo htmlspecialchars(json_encode($get_choice_arr), ENT_QUOTES, 'UTF-8'); ?>"></div><?php
+		}
+
 		if($field['type'] == 'Checkbox'){
 			if(empty($smack_field_value)){
 				$smack_field_value = [];
@@ -1145,7 +1176,6 @@ class PostView
 		}
 
 		if($field['type'] == 'Link'){
-			//self::$instance->smack_link_field($field);
 			if(empty($smack_field_value)){
 				$smack_field_value = array(array('url' => ''),
 									array('title' => ''),
@@ -1159,10 +1189,6 @@ class PostView
 
 		if($field['type'] == 'Relationship'){
 			self::$instance->smack_relationship_field($field);
-		}
-
-		if($field['type'] == 'Button Group'){
-			self::$instance->smack_button_group_field($field);
 		}
 
 		echo "</$inner_element>" . "\n";
@@ -1239,89 +1265,6 @@ class PostView
 
 		
 		
-		<?php
-	}
-
-	public function smack_radio_button_field($field){
-		
-		?>
-		<head>
-		<style>
-			.smack-radio-field{	
-				position: relative;
-				margin: 0;
-				padding: 15px 12px;
-				border-top: #EEEEEE solid 1px;
-			}
-		</style>
-		</head>
-
-		<div class="smack-radio-field">
-			<?php
-			$smack_radio_field = 'wp-smack-'. $field['_name']; 
-			$get_choices = explode('n', $field['choices']);
-			foreach($get_choices as $each_choice){
-				$existing_radio_value = get_post_meta( get_the_ID(), $smack_radio_field, true );
-				$is_selected = '';
-				
-				if($each_choice == $existing_radio_value){
-					$is_selected = 'checked';
-				}
-				
-				?>
-					<input type="radio" name="<?php echo $smack_radio_field ?>" value="<?php echo $each_choice ?>" <?php echo $is_selected?> /><label><?php echo $each_choice ?></label><br /> 	
-				<?php
-			} 
-		?>
-		</div>
-		<?php
-	}
-
-	public function smack_taxo_field($field){
-		?>
-		<head>
-			<style>
-				.smack-taxo-checkboxes{
-					border:2px solid #ccc; 
-					width:800px; 
-					height: 70px; 
-					overflow-y: scroll;
-					line-height: 20px;
-					margin: 5px;
-				}
-
-				.smack-taxo-checkboxes input{
-      				margin: 5px 5px 3px 5px;
-     			}
-			</style>
-		</head>
-
-		<?php
-			$get_all_terms = get_terms('category');
-			$smack_taxo_field = 'wp-smack-'. $field['_name']; 
-		?>
-		<div class="smack-taxo-checkboxes">
-		<span>
-		<?php
-			foreach($get_all_terms as $each_term){
-				$term_name = $each_term->name;
-				$term_id = $each_term->term_id;
-
-				$existing_taxo_id = get_post_meta( get_the_ID(), $smack_taxo_field, true );
-				$is_selected = '';
-				$existing_taxo_title = '';
-
-				if(in_array($term_id, $existing_taxo_id)){
-					$is_selected = 'checked';
-				}
-				
-				?>
-					<input type="checkbox" name="<?php echo $smack_taxo_field ?>[]" value="<?php echo $term_id ?>" <?php echo $is_selected?> /><label><?php echo $term_name ?></label><br /> 
-				<?php
-			} 
-		?>
-		</span>
-		</div>
 		<?php
 	}
 
@@ -1613,295 +1556,7 @@ class PostView
 		return $taxo_arr;
 	}
 
-	public function smack_link_field($field){
-		?>
-		<head>
-		<style>
-			body {font-family: Arial, Helvetica, sans-serif;}
-
-			/* The Modal (background) */
-			.modal {
-				display: none; /* Hidden by default */
-				position: fixed; /* Stay in place */
-				z-index: 1; /* Sit on top */
-				padding-top: 100px; /* Location of the box */
-				left: 0;
-				top: 0;
-				width: 100%; /* Full width */
-				height: 100%; /* Full height */
-				overflow: auto; /* Enable scroll if needed */
-				background-color: rgb(0,0,0); /* Fallback color */
-				background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
-			}
-
-			/* Modal Content */
-			.modal-content {
-				background-color: #fefefe;
-				margin: auto;
-				padding: 20px;
-				border: 1px solid #888;
-				width: 40%;
-				height: 70%;
-			}
-
-			/* The Close Button */
-			.close {
-				color: #aaaaaa;
-				float: right;
-				font-size: 28px;
-				font-weight: bold;
-			}
-
-			.link-modal-title {
-				background: #fcfcfc;
-				border-bottom: 1px solid #ddd;
-				height: 36px;
-				font-size: 18px;
-				font-weight: 600;
-				line-height: 2;
-				margin: 0;
-				padding: 0 36px 0 16px;
-			}
-
-			.wp-link-url{
-				margin-top: 5px;
-				width: 70%;
-				box-sizing: border-box;
-				padding: 3px 10px;
-				font-size: 16px;
-			}
-
-			.wp-link-text-field{
-				margin-top: 5px;
-				width: 70%;
-				box-sizing: border-box;
-				padding: 3px 10px;
-				min-height: 40px;
-				line-height: 2;
-				font-size: 16px;
-			}
-
-			.link-options{
-				margin-left: 20px;
-			}
-
-			.close:hover,
-				.close:focus {
-					color: #000;
-					text-decoration: none;
-					cursor: pointer;
-				}
-
-			.dropbtn {
-				background-color: #4CAF50;
-				color: white;
-				padding: 16px;
-				font-size: 16px;
-				border: none;
-				cursor: pointer;
-			}
-
-			.dropbtn:hover, .dropbtn:focus {
-				background-color: #3e8e41;
-			}
-
-			#myInput {
-				box-sizing: border-box;
-				background-image: url('searchicon.png');
-				background-position: 14px 12px;
-				background-repeat: no-repeat;
-				font-size: 16px;
-				padding: 5px 5px 5px 5px;
-				border: none;
-				border-bottom: 1px solid #ddd;
-				width: 500px;
-			}
-
-			#myInput:focus {outline: 3px solid #ddd;}
-				.dropdown {
-					position: relative;
-					display: inline-block;
-				}
-
-			.dropdown-content {
-				display: none;
-				position: absolute;
-				background-color: #f6f6f6;
-				width: 500px;
-				overflow: auto;
-				border: 1px solid #ddd;
-				z-index: 1;
-				margin: 5px;
-				height: 200px;
-			}
-
-			.dropdown-content a {
-				color: black;
-				padding: 5px 10px;
-				text-decoration: none;
-				display: block;
-			}
-
-			.dropdown a:hover {background-color: #ddd;}
-			.show {display: block;}
-
-			.link-wrap{
-				border: 1px solid #888;
-				height: 30px;
-				width: 500px;
-				align-content: center;
-			}
-
-		</style>
-		</head>
-		<body>
-
-		<?php $smack_link_field = 'wp-smack-'. $field['_name']; 
-			$is_selected = '';
-			$existing_link_values = get_post_meta( get_the_ID(), $smack_link_field, true );
-	
-			$existing_link = isset($existing_link_values['url']) ? $existing_link_values['url'] : '';
-			$existing_title = isset($existing_link_values['title']) ? $existing_link_values['title'] : '';
-			$existing_target = isset($existing_link_values['target']) ? $existing_link_values['target'] : '';
-			
-			if(!empty($existing_target)){
-				$is_selected = 'checked';
-			}
-		
-			if(empty($existing_link)){
-
-				?>
-				<a href="#" class="button" id="smackLinkBtn" data-name="add" target="">Select Link</a>
-			
-				<div id="myModal" class="modal">
-					<div class="modal-content">
-						<span class="close">&times;</span>
-
-						<h1 class="link-modal-title" id="link-modal-title">Insert/edit link</h1>
-						<div id="link-selector">
-							
-							<p class="howto" id="wplink-enter-url">Enter the destination URL</p>
-							<div class="link-options">
-								<div style="margin-left: 24px">
-									<label>
-										<span>URL</span>
-										<input class="wp-link-url" value="<?php echo $existing_link;?>" name="<?php echo $smack_link_field;?>[url]" id="wp-link-url" type="text" aria-describedby="wplink-enter-url">
-									</label>
-								</div>
-
-								<div>
-									<label>
-										<span>Link Text</span>
-										<input class="wp-link-text-field" value="<?php echo $existing_title;?>" name="<?php echo $smack_link_field;?>[title]" id="wp-link-text" type="text">
-									</label>
-								</div>
-								<br>
-								<div style="margin-left: 50px">
-									<input type="checkbox" id="open-new-tab" name="<?php echo $smack_link_field;?>[target]" value="_blank" <?php echo $is_selected?>>
-									<label for="open-new-tab">Open link in a new tab</label>
-								</div>
-							</div>
-
-							<p class="howto" id="wplink-link-existing-content">Or link to existing content</p>
-							
-							<div id="myDropdown" class="dropdown-content">
-								<input type="text" placeholder="Search.." id="myInput" onkeyup="filterFunction()">
-									<?php 
-										$get_titles = $this->get_all_post_titles();
-										foreach($get_titles as $get_key => $get_post_title){
-											?>
-											<?php 
-												global $wpdb;
-												foreach($get_post_title as $each_title){
-													$get_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = '$each_title' AND post_type = '$get_key' ");
-													$get_permalink = get_permalink($get_id);
-		
-													?>	
-														<a href="#" onclick='set_params("<?php echo $get_permalink;?>" , "<?php echo $each_title;?>")'><?php echo $each_title ?></a>								
-													<?php
-												}
-											?>
-											<?php
-										}	
-									?>
-							</div>
-					
-						</div>
-					</div>
-				</div>
-
-				<?php
-
-				}
-				else{
-					?>
-					<div class="link-wrap">
-					<span class="link-title"><?php echo $existing_title;?></span>
-					<a class="link-url" href="" target="_blank"><?php echo $existing_link;?></a>
-  					<button class="addMore" title="Edit">X</button>
-					</div>
-					<?php
-				}
-			?>
-			<script>
-
-			// Get the modal
-			var modal = document.getElementById("myModal");
-
-			// Get the button that opens the modal
-			var btn = document.getElementById("smackLinkBtn");
-
-			// Get the <span> element that closes the modal
-			var span = document.getElementsByClassName("close")[0];
-
-			// When the user clicks the button, open the modal 
-			btn.onclick = function() {
-				document.getElementById("myDropdown").classList.toggle("show");
-				modal.style.display = "block";
-			}
-
-			// When the user clicks on <span> (x), close the modal
-			span.onclick = function() {
-				modal.style.display = "none";
-			}
-
-			// When the user clicks anywhere outside of the modal, close it
-			window.onclick = function(event) {
-				if (event.target == modal) {
-					modal.style.display = "none";
-				}
-			}
-
-			function set_params(permalink, title){
-				document.getElementById("wp-link-url").value = permalink;
-				document.getElementById("wp-link-text").value = title;
-			}
-
-			/* When the user clicks on the button,
-				toggle between hiding and showing the dropdown content */
-			
-			function filterFunction() {
-				var input, filter, ul, li, a, i;
-				input = document.getElementById("myInput");
-				filter = input.value.toUpperCase();
-				div = document.getElementById("myDropdown");
-				a = div.getElementsByTagName("a");
-				for (i = 0; i < a.length; i++) {
-					txtValue = a[i].textContent || a[i].innerText;
-					if (txtValue.toUpperCase().indexOf(filter) > -1) {
-					a[i].style.display = "";
-					} else {
-					a[i].style.display = "none";
-					}
-				}
-			}
-
-			</script>
-		<?php
-	}
-
-	public function acf_get_file_input( $attrs = array() ) {
-		
+	public function acf_get_file_input( $attrs = array() ) {	
 		return sprintf( '<input type="file" %s/>', self::$instance->escAttrs($attrs) );
 	}
 
