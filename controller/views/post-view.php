@@ -960,6 +960,15 @@ class PostView
 			?><div id="wp-ultimate-custom-fields-select" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>" data-params="<?php echo htmlspecialchars(json_encode($get_choices), ENT_QUOTES, 'UTF-8'); ?>"></div><?php
 		}
 
+		if($field['type'] == 'Radio Button'){
+			$get_choices = explode('n', $field['choices']);
+			?><div id="wp-ultimate-custom-fields-radiobutton" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>" data-params="<?php echo htmlspecialchars(json_encode($get_choices), ENT_QUOTES, 'UTF-8'); ?>"></div><?php
+		}
+
+		if($field['type'] == 'True/False'){
+			?><div id="wp-ultimate-custom-fields-truefalse" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
+		}
+
 		if($field['type'] == 'Checkbox'){
 			if(empty($smack_field_value)){
 				$smack_field_value = [];
@@ -1137,7 +1146,6 @@ class PostView
 
 		if($field['type'] == 'Link'){
 			//self::$instance->smack_link_field($field);
-
 			if(empty($smack_field_value)){
 				$smack_field_value = array(array('url' => ''),
 									array('title' => ''),
@@ -1146,54 +1154,20 @@ class PostView
 			}
 
 			$get_titles = self::$instance->get_all_post_titles('link');
-			?><div id="wp-ultimate-custom-fields-link" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo htmlspecialchars(json_encode($smack_field_value), ENT_QUOTES, 'UTF-8'); ?>" data-params="<?php echo htmlspecialchars(json_encode($get_titles), ENT_QUOTES, 'UTF-8'); ?>"></div><?php
-
-			
+			?><div id="wp-ultimate-custom-fields-link" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo htmlspecialchars(json_encode($smack_field_value), ENT_QUOTES, 'UTF-8'); ?>" data-params="<?php echo htmlspecialchars(json_encode($get_titles), ENT_QUOTES, 'UTF-8'); ?>"></div><?php	
 		}
 
 		if($field['type'] == 'Relationship'){
 			self::$instance->smack_relationship_field($field);
 		}
 
-		if($field['type'] == 'Radio Button'){
-			//self::$instance->smack_radio_button_field($field);
-			$smack_field_label = $field['label'];
-			$smack_field_name = 'wp-smack-'. $field['_name'];
-			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
-			$get_choices = explode('n', $field['choices']);
-
-			?><div id="wp-ultimate-custom-fields-radiobutton" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>" data-params="<?php echo htmlspecialchars(json_encode($get_choices), ENT_QUOTES, 'UTF-8'); ?>"></div><?php
-		}
-
 		if($field['type'] == 'Button Group'){
 			self::$instance->smack_button_group_field($field);
-		}
-
-		if($field['type'] == 'True/False'){
-			self::$instance->smack_true_false_field($field);
 		}
 
 		echo "</$inner_element>" . "\n";
 		echo "</$element>" . "\n";
 
-	}
-
-	public function smack_true_false_field($field){
-		$smack_true_false_field = 'wp-smack-'. $field['_name']; 
-		$existing_true_false_value = get_post_meta( get_the_ID(), $smack_true_false_field, true );
-
-		?>
-			<input type="checkbox" onclick="truefalsefunction();" id="smack-true-false-id" name="<?php echo $smack_true_false_field ?>" value="1" <?php echo $is_selected?> />
-			<input type='hidden' id='smack-true-false-hidden' name="<?php echo $smack_true_false_field ?>" value='0'>
-		 
-		 <script>
-		 function truefalsefunction(){
-			if(document.getElementById("smack-true-false-id").checked) {
-				document.getElementById('smack-true-false-hidden').disabled = true;
-			}
-		 }
-		 </script>
-		<?php
 	}
 
 	public function smack_button_group_field($field){
@@ -2106,7 +2080,7 @@ class PostView
 		if ( $parent_id = wp_is_post_revision( $post_id ) ) {
 			$post_id = $parent_id;
 		}
-		
+	
 		if(empty($post_id)){
 			$post_id = $_POST['ID'];
 		}

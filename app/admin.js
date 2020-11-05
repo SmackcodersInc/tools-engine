@@ -28,6 +28,7 @@ import LinkComponent from './postTypeComponents/relationalComponents/linkCompone
 import SelectComponent from './postTypeComponents/choiceComponents/selectComponent.js';
 import CheckboxComponent from './postTypeComponents/choiceComponents/checkboxComponent.js';
 import RadioButtonComponent from './postTypeComponents/choiceComponents/radioButtonComponent.js';
+import TrueFalseComponent from './postTypeComponents/choiceComponents/trueFalseComponent.js';
 import DatePickerComponent  from './postTypeComponents/jqueryComponents/datePickerComponent.js'
 import DateTimePickerComponent  from './postTypeComponents/jqueryComponents/dateTimePickerComponent.js'
 import TimePickerComponent  from './postTypeComponents/jqueryComponents/timePickerComponent.js'
@@ -584,6 +585,35 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>,
 
             document.getElementById('wp-ultimate-custom-fields-radiobutton') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-truefalse') !== null) && document.getElementById('wp-ultimate-custom-fields-truefalse').getAttribute('id') === "wp-ultimate-custom-fields-truefalse") {      
+        ReactDOM.render(
+            <div className='truefalse-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <TrueFalseComponent 
+                    trueFalseFieldName={document.getElementById('wp-ultimate-custom-fields-truefalse').getAttribute('data-name')}
+                    trueFalseFieldLabel={document.getElementById('wp-ultimate-custom-fields-truefalse').getAttribute('data-label')}
+                    trueFalseFieldValue={document.getElementById('wp-ultimate-custom-fields-truefalse').getAttribute('data-value')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-truefalse') 
         )     
     }
 
