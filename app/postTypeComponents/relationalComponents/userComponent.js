@@ -1,0 +1,35 @@
+import React, { useState, Component } from 'react';
+import { AppContext } from '../../context.js';
+import Select from "react-select";
+
+export default class UserComponent extends Component {
+    static contextType = AppContext;
+    constructor(props) {
+        super(props);
+	    	this.state = {
+                selectedOption: JSON.parse(this.props.userFieldValue),
+                userField: JSON.parse(this.props.userFieldOptions),
+                userFieldName: this.props.userFieldName,
+                userFieldLabel: this.props.userFieldLabel
+            }
+    }
+
+    render() {
+        {console.log("Inside User Field", this.state.selectedOption)}
+    
+        return(
+          <div className='form-group'>
+            <label style={{fontWeight: "bold"}} for="user">{this.state.userFieldLabel}</label><br></br>
+            <Select
+                onChange={(value) => {this.setState({selectedOption: value})}}
+                isMulti = {false}
+                name={this.state.userFieldName}
+                options={this.state.userField}
+                value = {this.state.selectedOption}
+                className="basic-multi-select"
+                classNamePrefix="select"
+            />
+          </div> 
+        )
+    }
+}

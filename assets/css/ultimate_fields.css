@@ -166,3 +166,82 @@ Author: Jebakumar Gomer Rajadurai
   margin-left: 10px; 
 }
 
+.time-width {
+  width: 25%
+}
+
+.colorpicker-text {
+  width: 7%;
+  text-align: center;
+  position: absolute;
+  left: 170px; 
+  top: 25px;
+}
+
+.colorpicker-color {
+  width: 3%;
+  position: absolute;
+  left: 10px; 
+  top: 26px;
+}
+
+.colorpicker-wrap {
+  margin-top: 20px;
+}
+
+.colorpicker-select-button {
+  margin-left: 30px;
+  font-size: 18px;
+}
+
+.link-url {
+  margin-left: 20px;
+}
+
+.link-text {
+  margin-left: 20px;
+}
+
+.link-url-element {
+  margin-left: 50px;
+}
+
+.link-text-element {
+  margin-left: 18px;
+}
+
+.link-checkbox-element {
+  margin-left: 100px;
+}
+
+.link-close-wrap{
+  border: 1px solid #888;
+  height: 30px;
+  width: 500px;
+}
+
+.smack-relationship-posttypes {
+  float: right;
+  width: 280px;
+  margin-right: 8px;
+  margin-top: 20px;
+}
+
+.smack-relationship-taxos {
+  float: right;
+  width: 280px;
+  margin-top: 20px;
+  margin-right: 10px;
+}
+
+.smack-relationship-filters {
+  margin-top: 20px;
+  margin-left: 10px;
+  width: 600px;
+}
+
+.smack-relationship-wrap{
+  border: 1px solid #888;
+  height: 310px;
+  align-content: center;
+}

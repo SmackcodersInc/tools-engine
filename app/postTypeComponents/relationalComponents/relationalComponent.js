@@ -1,0 +1,123 @@
+import React, { Component } from 'react';
+import { AppContext } from '../../context.js';
+import Select from "react-select";
+import axios from 'axios';
+
+export default class RelationalComponent extends Component {
+    static contextType = AppContext;
+
+    constructor(props) {
+        super(props);
+        this.state = {
+            relationalFieldLabel: this.props.relationalFieldLabel,
+            relationalFieldName: this.props.relationalFieldName,
+            relationalFieldFilterValue: JSON.parse(this.props.relationalFieldValue),
+            relationalFieldOptions: JSON.parse(this.props.relationalFieldOptions), 
+            relationalFieldTaxos: JSON.parse(this.props.relationalFieldTaxos),
+            relationalFieldFilters: JSON.parse(this.props.relationalFieldFilters),
+            relationalFieldTaxoValue: [],
+            relationalFieldPostValue: [],
+           // relationalFieldFilterValue: [{"label": "jiko", "value": "36860"}]
+        }   
+    }
+
+    async selectedPostType(postType) {
+        console.log("postType", postType.value);
+        console.log("taxoType", this.state.relationalFieldTaxoValue.value);
+        var formData = new FormData();
+        formData.set('action', 'smack_posttype_based_filter');
+        formData.set('post_type', postType.value);
+        formData.set('taxo_type', this.state.relationalFieldTaxoValue.value);
+
+        try {
+            const response = await axios({
+                method: 'post',
+                url: ajaxurl,
+                data: formData,
+                config: { headers: { 'Content-Type': 'multipart/form-data' } }
+            });
+            
+            if(response.status === 200) {
+                console.log("Ajax Response", response.data.post_fields); 
+                this.setState({relationalFieldFilters: response.data.post_fields});             
+            }
+        }
+        catch (e) {
+            console.log(e)
+        }            
+    }
+
+    async selectedTaxoType(taxoType) {
+        console.log("taxoType", taxoType.value);
+        console.log("postType", this.state.relationalFieldPostValue.value);
+        var formData = new FormData();
+        formData.set('action', 'smack_taxo_based_filter');
+        formData.set('post_type',this.state.relationalFieldPostValue.value);
+        formData.set('taxo_type', taxoType.value);
+
+        try {
+            const response = await axios({
+                method: 'post',
+                url: ajaxurl,
+                data: formData,
+                config: { headers: { 'Content-Type': 'multipart/form-data' } }
+            });
+            
+            if(response.status === 200) {
+                console.log("Ajax Response", response.data.taxo_fields); 
+                this.setState({relationalFieldFilters: response.data.taxo_fields});             
+            }
+        }
+        catch (e) {
+            console.log(e)
+        }            
+    }
+
+    render() {
+        {console.log("Inside relational Field", this.state.relationalFieldTaxos)}
+        {console.log("Inside relational Functio", this.state.relationalFieldFilterValue)}
+
+        return(
+            
+            <div className="wp-ultimate-custom-fields" id="relationship">
+                <label style={{fontWeight: "bold"}} for="select">{this.state.relationalFieldLabel}</label><br></br>  
+                    <div className="smack-relationship-wrap">
+                    <input type="hidden" id="relational-hidden" name={this.state.relationalFieldName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input>   
+                        <Select
+                           // name={this.state.relationalFieldName}
+                            value={this.state.relationalFieldTaxoValue}
+                            options={this.state.relationalFieldTaxos}
+                            className="basic-multi-select smack-relationship-taxos"
+                            classNamePrefix="select"
+                            onChange={(value)=>{this.setState({relationalFieldTaxoValue: value}); this.selectedTaxoType(value)}}
+                        />
+                    
+                        <Select
+                            //name={this.state.relationalFieldName}
+                            value={this.state.relationalFieldPostValue}
+                            options={this.state.relationalFieldOptions}
+                            className="basic-multi-select smack-relationship-posttypes" 
+                            classNamePrefix="select"
+                            // onChange={(value)=>{this.setState({relationalFieldPostValue: value}); }}
+                            onChange={(value)=> {this.setState({relationalFieldPostValue: value}); this.selectedPostType(value)}}
+                        />
+                        
+                        <Select
+                            //name={this.state.relationalFieldName}
+                            //value={this.state.relationalFieldFilterValue}
+                            options={this.state.relationalFieldFilters}
+                            className="basic-multi-select smack-relationship-filters" 
+                            classNamePrefix="select"
+                            isMulti = {true}
+                            menuIsOpen={true}
+                            value={this.state.relationalFieldFilterValue}
+                            maxMenuHeight={220}
+                            onChange={(value)=>{console.log('yeahhh', value);this.setState({relationalFieldFilterValue: value});console.log('selected', this.state.relationalFieldFilterValue); }}
+                        />
+                    
+                    </div>
+            </div>                   
+                   
+        )
+    }
+}

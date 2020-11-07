@@ -7,26 +7,25 @@ export default class PostObjectComponent extends Component {
     constructor(props) {
         super(props);
 	    	this.state = {
-                selectedOption: "",
+                // selectedOption: "",
+                selectedOption: JSON.parse(this.props.postobjectFieldValue),
                 postobjectField: JSON.parse(this.props.postobjectFieldOptions),
-             //   postobjectFields: this.props.postobjectFieldOptions.map((field, index) => { return { label:{field}, value: {field} } }  ),
+                postobjectFieldName: this.props.postobjectFieldName,
+                postobjectFieldLabel: this.props.postobjectFieldLabel
             }
-        }
-
-        
-
+    }
 
     render() {
-        {console.log("Inside postobject Field", this.state.postobjectField)}
+        {console.log("Inside postobject Field", this.state.selectedOption)}
     
         return(
           <div className='form-group'>
-            <label style={{fontWeight: "bold"}} for="postobject">postobject</label><br></br>
+            <label style={{fontWeight: "bold"}} for="postobject">{this.state.postobjectFieldLabel}</label><br></br>
             <Select
                 onChange={(value) => {this.setState({selectedOption: value})}}
                 // defaultValue={this.state.postobjectField}
                 isMulti = {false}
-                name="colors"
+                name={this.state.postobjectFieldName}
                 options={this.state.postobjectField}
                 value = {this.state.selectedOption}
                 className="basic-multi-select"
