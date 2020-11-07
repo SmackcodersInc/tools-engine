@@ -20,6 +20,8 @@ class PostView
 	public function __construct()
 	{
 		add_action('wp_ajax_smack_get_posttype',array($this,'smack_get_posttype'));
+		add_action('wp_ajax_smack_posttype_based_filter',array($this,'smack_posttype_based_filter'));
+		add_action('wp_ajax_smack_taxo_based_filter',array($this,'smack_taxo_based_filter'));
 	}
 
 	/**
@@ -1188,84 +1190,50 @@ class PostView
 		}
 
 		if($field['type'] == 'Relationship'){
-			self::$instance->smack_relationship_field($field);
+			//self::$instance->smack_relationship_field($field);
+
+			$get_taxonomies = self::$instance->smack_get_taxonomies();
+			$get_filer_array = self::$instance->get_all_post_titles();
+		
+			$get_post_types = get_post_types();
+			$other_taxo = array('nav_menu','action-group','product_type','product_visibility','product_shipping_class','wpsc-variation','wpsc_log_type','post_format','link_category', 'revision', 'nav_menu_item', 'custom_css', 'customize_changeset', 'oembed_cache', 'user_request', 'wp_block', 'smack-field', 'ultimate-field-group');
+			$post_types = [];
+			$temp = 0;
+			foreach($get_post_types as $get_post_type){
+				if(!in_array($get_post_type, $other_taxo)){
+					$post_types[$temp]['label'] = $get_post_type;
+					$post_types[$temp]['value'] = $get_post_type;
+					$temp++;
+				}
+			}
+	
+			$temps = 0;
+			if(!empty($smack_field_value)){
+				global $wpdb;
+				foreach($smack_field_value as $field_value){
+					$get_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $field_value");
+					$field_arr[$temps]['label'] = $get_field_title;
+					$field_arr[$temps]['value'] = $field_value;
+					$temps++;
+				}
+			}
+			else{
+				$field_arr = [];
+			}
+	
+			?><div id="wp-ultimate-custom-fields-relational" 
+					data-name="<?php echo $smack_field_name ?>" 
+					data-label="<?php echo $smack_field_label ?>" 
+					data-value="<?php echo htmlspecialchars(json_encode($field_arr), ENT_QUOTES, 'UTF-8'); ?>" 
+					data-params="<?php echo htmlspecialchars(json_encode($post_types), ENT_QUOTES, 'UTF-8'); ?>" 
+					data-taxos="<?php echo htmlspecialchars(json_encode($get_taxonomies), ENT_QUOTES, 'UTF-8'); ?>"
+					data-filters="<?php echo htmlspecialchars(json_encode($get_filer_array), ENT_QUOTES, 'UTF-8'); ?>"
+					></div><?php	
 		}
 
 		echo "</$inner_element>" . "\n";
 		echo "</$element>" . "\n";
 
-	}
-
-	public function smack_button_group_field($field){
-
-		?>
-		<head>
-		<style>
-			.btn-group button {
-				border: 1px solid black; /* Green border */
-				color: black; /* White text */
-				padding: 10px 24px; /* Some padding */
-				cursor: pointer; /* Pointer/hand icon */
-				float: left; /* Float the buttons side by side */
-			}
-
-			/* Clear floats (clearfix hack) */
-			.btn-group:after {
-				content: "";
-				clear: both;
-				display: table;
-			}
-
-			.btn-group button:not(:last-child) {
-				border-right: none; /* Prevent double borders */
-			}
-
-			/* Add a background color on hover */
-			.btn-group button:hover {
-				background-color: #00BFFF;
-			}
-
-			.active{
-				background-color: #00BFFF;
-			}
-
-			.acf-button-group {
-				padding-left: 1px;
-				display: inline-flex;
-				flex-direction: row;
-				flex-wrap: nowrap;
-			}
-
-			.acf-button-group label {
-				display: inline-block;
-				border: #7e8993 solid 1px;
-				position: relative;
-				z-index: 1;
-				padding: 5px 10px;
-				background: #fff;
-				margin: 0 0 0 -1px;
-    flex: 1;
-    text-align: center;
-    white-space: nowrap;
-			}
-
-			.acf-button-group label:first-child {
-				border-radius: 3px 0 0 3px;
-			}
-
-		</style>
-		</head>
-
-
-		<div class="acf-button-group">
-			<label class="selected"><input type="radio" name="acf[field_5f9119a474bad]" value="hohoo" checked="checked"> hohoo</label>
-			<label><input type="button" name="acf[field_5f9119a474bad]" value="heehaa"> heehaa</label>
-			<label><input type="button" name="acf[field_5f9119a474bad]" value="chaaoii"> chaaoii</label><label><input type="radio" name="acf[field_5f9119a474bad]" value="doiii"> doiii</label>
-			</div>
-
-		
-		
-		<?php
 	}
 
 	public function get_all_terms(){
@@ -1540,6 +1508,7 @@ class PostView
 
 	public function smack_get_taxonomies(){
 		$taxo_arr = [];
+		$temps = 0;
         $taxo = get_taxonomies();
         foreach($taxo as $tax){ 
             $terms_arg = array('taxonomy' => $tax,
@@ -1547,11 +1516,17 @@ class PostView
                             );
             $get_terms_arg = get_terms($terms_arg);
         
-            $get_related_terms = [];
+			$get_related_terms = [];
+			$temp = 0;
             foreach($get_terms_arg as $term_arg){
-                $get_related_terms[] = $term_arg->name;
+				$get_related_terms[$temp]['label'] = $term_arg->name;
+				$get_related_terms[$temp]['value'] = $term_arg->term_id;
+				$temp++;
             }
-            $taxo_arr[$tax] = $get_related_terms;
+			//$taxo_arr[$tax] = $get_related_terms;
+			$taxo_arr[$temps]['label'] = $tax;
+			$taxo_arr[$temps]['options'] = $get_related_terms;
+			$temps++;
 		}
 		return $taxo_arr;
 	}
@@ -1631,7 +1606,8 @@ class PostView
                 $final_array[$temps]['options'] =  $all_post_title_label_value;
                 $temps++;
             }
-        }
+		}
+	
         return $final_array;
 	}
 
@@ -1735,7 +1711,7 @@ class PostView
 		if ( $parent_id = wp_is_post_revision( $post_id ) ) {
 			$post_id = $parent_id;
 		}
-	
+
 		if(empty($post_id)){
 			$post_id = $_POST['ID'];
 		}
@@ -1754,8 +1730,14 @@ class PostView
 					elseif(strpos($_POST[$all_post_values], '[{\"label\":\"') !== false) {
 						$result_array =  str_replace("\\" , '' , $_POST[$all_post_values]);
 						$result_array = json_decode($result_array, True);
-
-						$get_ids = array_column($result_array, 'id');
+					
+						if($result_array[0]['value']){
+							$get_ids = array_column($result_array, 'value');
+						}
+						elseif($result_array[0]['id']){
+							$get_ids = array_column($result_array, 'id');
+						}
+						
 						update_post_meta( $post_id, $all_post_values, $get_ids  );
 					}
 					else{
@@ -2064,4 +2046,154 @@ class PostView
 		}
 	}
 
+	public function smack_posttype_based_filter(){
+		global $wpdb;
+		$get_post_type = $_POST['post_type'];
+		$get_taxo_type = $_POST['taxo_type'];
+	
+		// $category_query_args = array(
+		// 	'post_type' => 'post',
+		// 	'cat' => 2
+		// );
+		// $category_query = new \WP_Query( $category_query_args );
+
+
+	
+		if($get_post_type == 'attachment'){
+			$all_post_titles = $wpdb->get_results("SELECT post_title, ID FROM {$wpdb->prefix}posts WHERE post_type = '$get_post_type' AND post_status = 'inherit' ", ARRAY_A);
+		}
+		else{
+			$all_post_titles = $wpdb->get_results("SELECT post_title, ID FROM {$wpdb->prefix}posts WHERE post_type = '$get_post_type' AND post_status = 'publish' ", ARRAY_A);
+		}
+
+		$allpost_titles = array_column($all_post_titles, 'post_title');
+		$allpost_ids = array_column($all_post_titles, 'ID');
+
+		$all_post_title_ids = array_combine($allpost_ids, $allpost_titles);
+
+		if(empty($get_taxo_type) || $get_taxo_type == 'undefined'){
+			$all_post_title_label_value = [];
+			$temp = 0;
+			foreach($allpost_titles as $all_post_title_value){
+				$post_title_value = $allpost_ids[$temp];
+				$all_post_title_label_value[$temp]['label'] = $all_post_title_value;
+				$all_post_title_label_value[$temp]['value'] = $post_title_value;
+				$temp++;
+			}
+			$response['post_fields'] = $all_post_title_label_value;
+			
+		}
+		else{
+			$get_taxoid = $wpdb->get_var("SELECT term_taxonomy_id FROM {$wpdb->prefix}term_taxonomy WHERE term_id = $get_taxo_type ");
+			$get_taxo_posts = $wpdb->get_results("SELECT object_id FROM {$wpdb->prefix}term_relationships WHERE term_taxonomy_id = $get_taxoid ", ARRAY_A);
+			if(!empty($get_taxo_posts)){
+				$get_taxo_post_ids = array_column($get_taxo_posts, 'object_id');
+
+				$get_posts_taxos = array_intersect($allpost_ids, $get_taxo_post_ids);
+				
+				$all_post_taxos_label_value = [];
+				$temp = 0;
+				foreach($get_posts_taxos as $get_posts_taxos_ids){
+					$all_post_taxos_label_value[$temp]['label'] = $all_post_title_ids[$get_posts_taxos_ids];
+					$all_post_taxos_label_value[$temp]['value'] = $get_posts_taxos_ids;
+					$temp++;
+				}
+
+				$response['post_fields'] = $all_post_taxos_label_value;
+			}
+			else{
+				$response['post_fields'] = [];
+			}
+		}
+
+		echo wp_json_encode($response);
+		wp_die();
+	}
+
+	public function smack_taxo_based_filter(){
+		global $wpdb;
+		$get_post_type = $_POST['post_type'];
+		$get_taxo_type = $_POST['taxo_type'];
+
+		if(empty($get_post_type) || $get_post_type == 'undefined'){
+			$get_taxoid = $wpdb->get_var("SELECT term_taxonomy_id FROM {$wpdb->prefix}term_taxonomy WHERE term_id = $get_taxo_type ");
+			$get_taxo_posts = $wpdb->get_results("SELECT object_id FROM {$wpdb->prefix}term_relationships WHERE term_taxonomy_id = $get_taxoid ", ARRAY_A);
+		
+			if(!empty($get_taxo_posts)){
+				$get_taxo_post_ids = array_column($get_taxo_posts, 'object_id');
+
+				$all_post_taxos_label_value = [];
+				
+				$post_type_title = [];
+				$post_title_ids = [];
+				foreach($get_taxo_post_ids as $get_taxo_post_id){
+					$get_taxo_posttype = $wpdb->get_var("SELECT post_type FROM {$wpdb->prefix}posts WHERE ID = $get_taxo_post_id");
+					$get_taxo_posttitle = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $get_taxo_post_id");
+
+					$post_type_title[$get_taxo_posttitle] = $get_taxo_posttype;
+					$post_title_ids[$get_taxo_post_id] = $get_taxo_posttitle;
+				}
+
+				$final_array = [];
+				$temp = 0;
+				$get_postType = array_unique($post_type_title);
+				foreach($get_postType as $postType){
+					
+					$get_posts_basedon_types = array_keys($post_type_title, $postType);
+					$posts_basedon_types = [];
+					$temps = 0;
+					foreach($get_posts_basedon_types as $per_posts){
+						$per_posts_ids = array_search($per_posts, $post_title_ids);
+						$posts_basedon_types[$temps]['label'] = $per_posts;
+						$posts_basedon_types[$temps]['value'] = $per_posts_ids;
+						$temps++;
+					}
+
+					$final_array[$temp]['label'] = $postType;
+					$final_array[$temp]['options'] = $posts_basedon_types;
+					$temp++;
+				}
+				
+				$response['taxo_fields'] = $final_array;
+			}
+			else{
+				$response['taxo_fields'] = [];
+			}
+		}
+		else{
+			if($get_post_type == 'attachment'){
+				$all_post_titles = $wpdb->get_results("SELECT post_title, ID FROM {$wpdb->prefix}posts WHERE post_type = '$get_post_type' AND post_status = 'inherit' ", ARRAY_A);
+			}
+			else{
+				$all_post_titles = $wpdb->get_results("SELECT post_title, ID FROM {$wpdb->prefix}posts WHERE post_type = '$get_post_type' AND post_status = 'publish' ", ARRAY_A);
+			}
+			$allpost_titles = array_column($all_post_titles, 'post_title');
+			$allpost_ids = array_column($all_post_titles, 'ID');
+
+			$all_post_title_ids = array_combine($allpost_ids, $allpost_titles);
+
+			$get_taxoid = $wpdb->get_var("SELECT term_taxonomy_id FROM {$wpdb->prefix}term_taxonomy WHERE term_id = $get_taxo_type ");
+			$get_taxo_posts = $wpdb->get_results("SELECT object_id FROM {$wpdb->prefix}term_relationships WHERE term_taxonomy_id = $get_taxoid ", ARRAY_A);
+			if(!empty($get_taxo_posts)){
+				$get_taxo_post_ids = array_column($get_taxo_posts, 'object_id');
+
+				$get_posts_taxos = array_intersect($allpost_ids, $get_taxo_post_ids);
+				
+				$all_post_taxos_label_value = [];
+				$temp = 0;
+				foreach($get_posts_taxos as $get_posts_taxos_ids){
+					$all_post_taxos_label_value[$temp]['label'] = $all_post_title_ids[$get_posts_taxos_ids];
+					$all_post_taxos_label_value[$temp]['value'] = $get_posts_taxos_ids;
+					$temp++;
+				}
+
+				$response['taxo_fields'] = $all_post_taxos_label_value;
+			}
+			else{
+				$response['taxo_fields'] = [];
+			}
+		}
+		echo wp_json_encode($response);
+		wp_die();
+	}
 }

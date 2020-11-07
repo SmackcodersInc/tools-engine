@@ -25,6 +25,7 @@ import PageLinkComponent from './postTypeComponents/relationalComponents/pageLin
 import UserComponent from './postTypeComponents/relationalComponents/userComponent.js';
 import TaxonomyComponent from './postTypeComponents/relationalComponents/taxonomyComponent.js';
 import LinkComponent from './postTypeComponents/relationalComponents/linkComponent.js';
+import RelationalComponent from './postTypeComponents/relationalComponents/relationalComponent.js';
 import SelectComponent from './postTypeComponents/choiceComponents/selectComponent.js';
 import CheckboxComponent from './postTypeComponents/choiceComponents/checkboxComponent.js';
 import RadioButtonComponent from './postTypeComponents/choiceComponents/radioButtonComponent.js';
@@ -526,6 +527,38 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>,
 
             document.getElementById('wp-ultimate-custom-fields-select') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-relational') !== null) && document.getElementById('wp-ultimate-custom-fields-relational').getAttribute('id') === "wp-ultimate-custom-fields-relational") {      
+        ReactDOM.render(
+            <div className='relational-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <RelationalComponent 
+                    relationalFieldName={document.getElementById('wp-ultimate-custom-fields-relational').getAttribute('data-name')}
+                    relationalFieldLabel={document.getElementById('wp-ultimate-custom-fields-relational').getAttribute('data-label')}
+                    relationalFieldValue={document.getElementById('wp-ultimate-custom-fields-relational').getAttribute('data-value')}
+                    relationalFieldOptions={document.getElementById('wp-ultimate-custom-fields-relational').getAttribute('data-params')}
+                    relationalFieldTaxos={document.getElementById('wp-ultimate-custom-fields-relational').getAttribute('data-taxos')}
+                    relationalFieldFilters={document.getElementById('wp-ultimate-custom-fields-relational').getAttribute('data-filters')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-relational') 
         )     
     }
 

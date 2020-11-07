@@ -219,3 +219,29 @@ Author: Jebakumar Gomer Rajadurai
   height: 30px;
   width: 500px;
 }
+
+.smack-relationship-posttypes {
+  float: right;
+  width: 280px;
+  margin-right: 8px;
+  margin-top: 20px;
+}
+
+.smack-relationship-taxos {
+  float: right;
+  width: 280px;
+  margin-top: 20px;
+  margin-right: 10px;
+}
+
+.smack-relationship-filters {
+  margin-top: 20px;
+  margin-left: 10px;
+  width: 600px;
+}
+
+.smack-relationship-wrap{
+  border: 1px solid #888;
+  height: 310px;
+  align-content: center;
+}
