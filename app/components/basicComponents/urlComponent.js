@@ -15,18 +15,68 @@ export default class UrlComponent extends Component {
             <div className="border rounded" id="text">
                 <label for="url">Url</label><br></br>
                 <i class="fa fa-times float-right" aria-hidden="true" onClick={(event) => {this.context.displayComponents.splice(this.props.urlIndex, 1); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <i className="fa fa-pencil float-right" aria-hidden="true" onClick={(event) => {(this.state.showUrlComponentFields) ? this.setState({showUrlComponentFields: false}) : this.setState({showUrlComponentFields: true})}} ></i>
+                <i className="fa fa-pencil float-right" aria-hidden="true" onClick={(event) => { if(this.state.showCloseField) { this.setState({showCloseField: false}); } else { this.setState({showCloseField: true}) } (this.state.showUrlComponentFields) ? this.setState({showUrlComponentFields: false}) : this.setState({showUrlComponentFields: true})}} ></i>
                 <i class="fa fa-copy float-right" onClick={(event) => {this.context.displayComponents.splice(this.props.urlIndex, 0, {"field_name": "url"}); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <input type="text" id="url" name="url" style={{display: (this.state.showUrlComponentFields) ? "none" : "block"}} />
+                <input className="form-control" type="text" id="url" name="url" style={{display: (this.state.showUrlComponentFields) ? "none" : "block"}} />
                 {(this.state.showUrlComponentFields) ?
-                <>
-                    <label for="urllabel">Field Label</label>
-                    <input type="text" id="urllabel" name="urllabel" onChange={(event) => { this.context.displayComponents[this.props.urlIndex]["urllabel"] = event.target.value; console.log("Display Components", this.context.displayComponents); }}/><br></br>
-                    <label for="urlname">Field Name</label>
-                    <input type="text" id="urlname" name="urlname" onChange={(event) => { this.context.displayComponents[this.props.urlIndex]["urlname"] = event.target.value; console.log("Display Components", this.context.displayComponents); }}/><br></br>
-                    <label for="urlrequired">Required</label>
-                    <input type="checkbox" id="urlrequired" name="urlrequired" onClick={(event)=>{ this.context.displayComponents[this.props.urlIndex]["urlrequired"] = event.target.checked; console.log("Display Components", this.context.displayComponents); }} /><br></br>
-                </>
+                    <div className="container">
+                        <div className="row justify-content-md-center">
+                            <div className="col-md-12 text-center">
+                                <div className="form-group">
+                                    <label for="urllabel"><b>Field Label</b></label>
+                                    <input className="form-control" type="text" id="urllabel" name="urllabel" onChange={(event) => { this.context.displayComponents[this.props.urlIndex]["urllabel"] = event.target.value; console.log("Display Components", this.context.displayComponents); }}/><br></br>
+                                </div>
+                                <div className="form-group">
+                                    <label for="urlname"><b>Field Name</b></label>
+                                    <input className="form-control" type="text" id="urlname" name="urlname" onChange={(event) => { this.context.displayComponents[this.props.urlIndex]["urlname"] = event.target.value; console.log("Display Components", this.context.displayComponents); }}/><br></br>
+                                </div>
+                                <div class="form-group">
+                                    <label for="urlinstructions" className="mr-2"><b>Instructions</b></label>
+                                    <textarea className="form-control text-center" id="urlinstructions" name="urlinstructions" rows="4" cols="25" onClick={(event)=>{ this.context.displayComponents[this.props.urlIndex]["urlinstructions"] = event.target.value; console.log("Display Components", this.context.displayComponents); }} /><br></br>
+                                </div>
+                                <div className="form-group">
+                                    <label for="urlrequired"><b>Required</b></label>
+                                    <input className="form-control" type="checkbox" id="urlrequired" name="urlrequired" onClick={(event)=>{ this.context.displayComponents[this.props.urlIndex]["urlrequired"] = event.target.checked; console.log("Display Components", this.context.displayComponents); }} /><br></br>
+                                </div>
+                                <div className="form-group">
+                                    <label><b>Default Value</b></label>
+                                    <input className="form-control" type="text" id="urldefaultvalue" onChange={(event)=>{ this.context.displayComponents[this.props.urlIndex]["urldefaultvalue"] = event.target.value; console.log("Display Components", this.context.displayComponents); }} />
+                                </div>
+                                <div className="form-group">
+                                    <label><b>Placeholder Text</b></label>
+                                    <input className="form-control" type="text" id="urlplaceholdertext" onChange={(event) => { this.context.displayComponents[this.props.urlIndex]["urlplaceholdertext"] = event.target.value; console.log("Display Components", this.context.displayComponents); }} />
+                                </div>
+                                <div className="form-group">
+                                    <label for="urlconditional"><b>Conditional Logic</b></label><br></br>
+                                    <label className="switch" for="urlconditionallogic">
+                                        <input type="checkbox" id="urlconditionallogic" name="urlconditionallogic" onClick={(event)=>{this.context.displayComponents[this.props.urlIndex]["urlconditionallogic"] = event.target.checked;  if(event.target.checked) { this.setState({toggleDisplay: "yes"}); } else {this.setState({toggleDisplay: "no"}); }}}/>
+                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                    </label>
+                                </div>
+                                <div className="form-group">   
+                                    <label><b>Wrapper Attributes</b></label><br></br>
+                                    <div className="d-flex">
+                                        <div className="ml-5">
+                                            <label className="border mb-0">width</label>
+                                                <input className="form-control" type="number" id="urlwrapperattributeswidth" name="urlwrapperattributeswidth" onChange={(event)=>{ this.context.displayComponents[this.props.urlIndex]["urlwrapperattributeswidth"] =event.target.value; console.log("Display Components", this.context.displayComponents);}}></input>
+                                            <label className="border mb-0 ">%</label><br></br>
+                                        </div>
+                                        <div className="ml-5">
+                                            <label className="border mb-0">class</label>
+                                            <input className="form-control" type="text" id="urlwrapperattributesclass" name="urlwrapperattributesclass" onChange={(event)=>{ this.context.displayComponents[this.props.urlIndex]["urlwrapperattributesclass"] = event.target.value; console.log("Display Components", this.context.displayComponents);}}></input><br></br>
+                                        </div>
+                                        <div className="ml-5">
+                                            <label className="border mb-0">id</label>
+                                            <input className="form-control" type="text" id="urlwrapperattributesid" name="urlwrapperattributesid" onChange={(event)=>{ this.context.displayComponents[this.props.urlIndex]["urlwrapperattributesid"] = event.target.value; console.log("Display Components", this.context.displayComponents);}}></input>
+                                        </div>
+                                    </div>
+                                </div>                            
+                            </div>
+                        </div>
+                    </div>        
+                : "" }
+                {(this.state.showCloseField) ?
+                    <button type="button" className="btn btn-light btn-sm border float-bottom text-center" onClick={(event)=>{ this.setState({ showCloseField: false}); (this.state.showUrlComponentFields) ? this.setState({showUrlComponentFields: false}) : this.setState({showUrlComponentFields: true}); }} >Close Field</button>
                 : "" }
             </div> 
         );
