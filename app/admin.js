@@ -35,6 +35,7 @@ import DatePickerComponent  from './postTypeComponents/jqueryComponents/datePick
 import DateTimePickerComponent  from './postTypeComponents/jqueryComponents/dateTimePickerComponent.js'
 import TimePickerComponent  from './postTypeComponents/jqueryComponents/timePickerComponent.js'
 import ColorPickerComponent  from './postTypeComponents/jqueryComponents/colorPickerComponent.js'
+import WysiwygComponent  from './postTypeComponents/contentComponents/wysiwygComponent.js'
 
 document.addEventListener('DOMContentLoaded', function() {
 //     ReactDOM.render(
@@ -794,6 +795,35 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>,
 
             document.getElementById('wp-ultimate-custom-fields-colorpicker') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-wysiwyg') !== null) && document.getElementById('wp-ultimate-custom-fields-wysiwyg').getAttribute('id') === "wp-ultimate-custom-fields-wysiwyg") {      
+        ReactDOM.render(
+            <div className='wysiwyg-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <WysiwygComponent 
+                        wysiwygFieldName={document.getElementById('wp-ultimate-custom-fields-wysiwyg').getAttribute('data-name')}
+                        wysiwygFieldLabel={document.getElementById('wp-ultimate-custom-fields-wysiwyg').getAttribute('data-label')}
+                        wysiwygFieldValue={document.getElementById('wp-ultimate-custom-fields-wysiwyg').getAttribute('data-value')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-wysiwyg') 
         )     
     }
 });

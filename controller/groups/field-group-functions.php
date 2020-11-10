@@ -278,7 +278,7 @@ class FieldGroup
 	}
 
     public static function editAction(){
-		
+		error_log(print_r(['editAction' => 'editAction'],true),3,'/var/log/leads.log');
 		$id=$_POST['post_id'];
 		$action=$_POST['action_type'];
 		global $wpdb;
