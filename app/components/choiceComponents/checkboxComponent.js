@@ -34,8 +34,8 @@ export default class CheckboxComponent extends Component {
                                     <input className="form-control" type="text" id="checkboxname" name="checkboxname" onChange={(event) => {this.context.displayComponents[this.props.checkboxIndex]["checkboxname"] = event.target.value; console.log("Display Components", this.context.displayComponents); }}/><br></br>
                                 </div>
                                 <div class="form-group">
-                                    <label for="numberinstructions" className="mr-2"><b>Instructions</b></label>
-                                    <textarea className="form-control text-center" id="numberinstructions" name="numberinstructions" rows="4" cols="25" onClick={(event)=>{ this.context.displayComponents[this.props.checkboxIndex]["checkboxinstructions"] = event.target.value; console.log("Display Components", this.context.displayComponents); }} /><br></br>
+                                    <label for="checkboxinstructions" className="mr-2"><b>Instructions</b></label>
+                                    <textarea className="form-control text-center" id="checkboxinstructions" name="checkboxinstructions" rows="4" cols="25" onClick={(event)=>{ this.context.displayComponents[this.props.checkboxIndex]["checkboxinstructions"] = event.target.value; console.log("Display Components", this.context.displayComponents); }} /><br></br>
                                 </div>
                                 <div class="form-group">
                                     <label for="checkboxrequired"><b>Required</b></label>

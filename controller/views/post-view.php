@@ -108,7 +108,6 @@ class PostView
 				if($operator=='is equal to'){
 					if($posttypes=='Post Type'){
 						if($posttype=='Post'){
-							error_log(print_r('1',true),3,'/var/log/leads.log');
 							//self::$instance->groupinpost($id,$title,$post_type,$context,$priority,$fieldGroup);
 							add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),'post', $context, $priority, array('field_group' => $fieldGroup) );
 						}
@@ -148,7 +147,6 @@ class PostView
 							foreach($array as $key){
 								$ids=$key['ID'];
 								if($ids==$post->ID){
-									error_log(print_r('2',true),3,'/var/log/leads.log');
 									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );  	
 								}
 							}
@@ -330,7 +328,6 @@ class PostView
 						foreach($ids as $key=>$values){
 							$postid=$values;
 							if($post->ID==$postid){ 
-								error_log(print_r('3',true),3,'/var/log/leads.log');
 								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 							}
 						}		
@@ -667,8 +664,7 @@ class PostView
 						foreach($ids as $key=>$values){
 							$postid=$values;
 							if($post->ID!=$postid){ 
-								error_log(print_r('4',true),3,'/var/log/leads.log');
-							  add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+							  	add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 						  	}
 						}		
 					}	
@@ -817,12 +813,10 @@ class PostView
 	}
 
 	public static function groupinpost($id,$title,$post_type,$context,$priority,$fieldGroup){
-		error_log(print_r('5',true),3,'/var/log/leads.log');
 		add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 	}
 
 	public static function renderMetaBox( $post, $metabox ) {
-		error_log(print_r('inside falsee',true),3,'/var/log/leads.log');
 		$id = $metabox['id'];
 		$field_group = $metabox['args']['field_group'];
 		$fields = self::$ultimatefield->getFields( $field_group );	
