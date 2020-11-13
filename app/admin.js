@@ -36,6 +36,7 @@ import DateTimePickerComponent  from './postTypeComponents/jqueryComponents/date
 import TimePickerComponent  from './postTypeComponents/jqueryComponents/timePickerComponent.js'
 import ColorPickerComponent  from './postTypeComponents/jqueryComponents/colorPickerComponent.js'
 import WysiwygComponent  from './postTypeComponents/contentComponents/wysiwygComponent.js'
+import ImageComponent  from './postTypeComponents/contentComponents/imageComponent.js'
 
 document.addEventListener('DOMContentLoaded', function() {
 //     ReactDOM.render(
@@ -824,6 +825,35 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>,
 
             document.getElementById('wp-ultimate-custom-fields-wysiwyg') 
+        )     
+    }
+
+    if((document.getElementById('wp-ultimate-custom-fields-image') !== null) && document.getElementById('wp-ultimate-custom-fields-image').getAttribute('id') === "wp-ultimate-custom-fields-image") {      
+        ReactDOM.render(
+            <div className='image-container'>
+                <ToastContainer
+                    position='top-right'
+                    autoClose={4000}
+                    hideProgressBar
+                    newestOnTop
+                    closeOnClick
+                    rtl={false}
+                    pauseOnVisibilityChange
+                    draggable
+                    pauseOnHover
+                />  
+                        
+                <AppProvider>
+                    <ImageComponent 
+                        imageFieldName={document.getElementById('wp-ultimate-custom-fields-image').getAttribute('data-name')}
+                        imageFieldLabel={document.getElementById('wp-ultimate-custom-fields-image').getAttribute('data-label')}
+                        imageFieldValue={document.getElementById('wp-ultimate-custom-fields-image').getAttribute('data-value')}
+                    />
+                </AppProvider>
+                        
+            </div>,
+
+            document.getElementById('wp-ultimate-custom-fields-image') 
         )     
     }
 });

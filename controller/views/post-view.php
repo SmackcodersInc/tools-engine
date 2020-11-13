@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class PostView
 {
 	protected static $instance = null,$widgetInst,$smacktypeInst,$attachInst,$comInst,$plugin,$helperInst,$groupInst,$formTaxInst,$fieldInst,$formmenuInst,$ultimatefield,$userInst,$smacktextInst;
-
+	public $selected_image = '';
 	/**
 	 * PostView constructor.
 	 */
@@ -22,8 +22,12 @@ class PostView
 		add_action('wp_ajax_smack_get_posttype',array($this,'smack_get_posttype'));
 		add_action('wp_ajax_smack_posttype_based_filter',array($this,'smack_posttype_based_filter'));
 		add_action('wp_ajax_smack_taxo_based_filter',array($this,'smack_taxo_based_filter'));
+		add_action('wp_ajax_smack_display_media',array($this,'smack_display_media'));
 	}
 
+	public function smack_display_media(){
+		add_action('admin_enqueue_scripts', array(self::$instance,'my_admin_scripts'));
+	}
 	/**
 	 * PostView Instances
 	 */
@@ -1058,34 +1062,30 @@ class PostView
 		}
 		
 		if($field['type']== 'Image'){
-			$smack_image_field = 'wp-smack-'. $field['_name'];
-			$attachment_id=$_POST['ad_image'];
-			echo wp_get_attachment_image( $attachment_id , 'thumbnail' );
-			echo '<label for="upload_image">';
-			echo ' <input id="upload_image" type="text" size="40" name="ad_image" value="http://'.get_post_meta( get_the_ID(), 'ad_image', true ).'" />';
+		
+			global $wpdb;
+			$get_image_url = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $smack_field_value");
+			
+			?>
+				<label for="upload_image"><b><?php echo $smack_field_label ?></b></label><br></br>
+			<?php
+
+			echo ' <img type="image" id="upload_image" name="ad_image" src= "'.$get_image_url.'"/>';
 			echo ' <input id="upload_image_button" class="button" type="button" value="Add Image" />';
 			echo' <br />';
 			echo '</label>';
 			echo '<p id="image" value="'.wp_get_attachment_image_src($_POST['ad_image']).'">';
 
 			add_action('admin_enqueue_scripts', array(self::$instance,'my_admin_scripts'));
-
-			/*function my_admin_scripts() {
-				if (isset($_GET['page']) && $_GET['page'] == 'my_plugin_page') {
-					wp_enqueue_media();
-					wp_register_script('my-admin-js', WP_PLUGIN_URL.'/my-plugin/my-admin.js', array('jquery'));
-					wp_enqueue_script('my-admin-js');
-				}
-			}*/
-
+			
 			?>
 
 			<script>
+			
 				jQuery(document).ready(function($){
 					var custom_uploader;
 
 					$('#upload_image_button').click(function(e) {
-
 						e.preventDefault();
 
 						//If the uploader object has already been created, reopen the dialog
@@ -1103,37 +1103,111 @@ class PostView
 							multiple: true
 						});
 						custom_uploader.on('select', function() {
-								console.log(custom_uploader.state().get('selection').toJSON());
-								attachment = custom_uploader.state().get('selection').first().toJSON();
-							// $('#upload_image').val(attachment.url);
-							$('#upload_image').val(attachment.id);
+							console.log(custom_uploader.state().get('selection').toJSON());
+							attachment = custom_uploader.state().get('selection').first().toJSON();
+							$("#upload_image").attr("src", attachment.url).val(attachment.url);
+							$("#upload_image_hidden").val(attachment.id);
 						});
-
 						//Open the uploader dialog
 						custom_uploader.open();
-
 					});
 				});
+	
 			</script>
 		
-			<?php	
-			add_filter( 'wp_get_attachment_image_src', 'my_get_attachment_image_src', 10, 4);
+			<input type="hidden" id="upload_image_hidden" name=<?php echo $smack_field_name?> />
+			<?php
+			add_filter( 'wp_get_attachment_image_src', array(self::$instance,'my_get_attachment_image_src'), 10, 4);
 		}
 
 		if($field['type'] == 'File'){
-			echo '<label for="upload_image">';
-			echo ' <input id="upload_file" type="text" size="40" name="ad_file" value="http://'.get_post_meta( get_the_ID(), 'ad_file', true ).'" />';
+			?>
+
+			<head>
+				<style>
+					.file-info {
+						padding: 10px;
+						margin-left: 69px;
+					}
+					.file-icon {
+						position: absolute;
+						top: 0;
+						left: 0;
+						bottom: 0;
+						padding: 10px;
+						background: #F1F1F1;
+						border-right: #d5d9dd solid 1px;
+					}
+					.file-info p {
+						margin: 0 0 2px;
+						font-size: 13px;
+						line-height: 1.4em;
+						word-break: break-all;
+					}
+					.file-wrap {
+						position: relative;
+						margin: 0;
+						padding: 15px 12px;
+						border-top: #EEEEEE solid 1px;
+					}
+					.file-close {
+						float: right;
+					}
+				</style>
+			</head>
+
+			<label for="upload_file"><b><?php echo $smack_field_label ?></b></label><br></br>
+			<?php
+
 			echo ' <input id="upload_file_button" class="button" type="button" value="Add File" />';
 			echo' <br />';
 			echo '</label>';
+			
 			add_action('admin_enqueue_scripts', array(self::$instance,'my_admin_scripts'));
+			
+			$file_dummy_image = WP_PLUGIN_URL . '/wp-ultimate-custom-fields/assets/images/text.png';	
+			
+			if(!empty($smack_field_value)){
+				global $wpdb;
+				$get_file_guid = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $smack_field_value");
+				$get_file_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $smack_field_value");
+				$get_file_name = basename($get_file_guid);
+				$get_file_path = wp_get_original_image_path($smack_field_value);
+				$get_file_size = filesize($get_file_path);
+				$get_filesize_kb = round($get_file_size / 1024) . ' KB';
+			
+				?>
+				<script>
+					jQuery(document).ready(function($){
+						var filePath = "<?php echo $get_file_path; ?>";
+						var fileTitle = "<?php echo $get_file_title; ?>";
+						var fileName = "<?php echo $get_file_name;?>";
+						var fileSize = "<?php echo $get_filesize_kb; ?>";
+						var fileId = "<?php echo $smack_field_value; ?>";
+						$("#file_title").text(fileTitle);
+						$("#file_link").attr("href", filePath).text(fileName);
+						$("#file_size").text(fileSize);
+						$('#upload_file_hidden').val(fileId);
+						$(".file-wrap").show();
+					});	
+				</script>
+				<?php
+			}
+			else{
+				?>
+				<script>
+					jQuery(document).ready(function($){
+						$(".file-wrap").hide();
+					});					
+				</script>
+				<?php
+			}
 
 			?>
-
 			<script>
 				jQuery(document).ready(function($){
 					var custom_uploader;
-
+					
 					$('#upload_file_button').click(function(e) {
 
 						e.preventDefault();
@@ -1155,15 +1229,52 @@ class PostView
 						custom_uploader.on('select', function() {
 							console.log(custom_uploader.state().get('selection').toJSON());
 							attachment = custom_uploader.state().get('selection').first().toJSON();
-							$('#upload_file').val(attachment.url);
-							// $('#upload_image').val(attachment.id);
+							
+							$("#file_title").text(attachment.title);
+							$("#file_link").attr("href", attachment.url).text(attachment.filename);
+							$("#file_size").text(attachment.filesizeHumanReadable);
+							$('#upload_file_hidden').val(attachment.id);
+
+							$(".file-wrap").show();
+						
 						});
 
 						//Open the uploader dialog
 						custom_uploader.open();
 					});
-				});
+
+					$('#file-close-button').click(function(e) {
+						$(".file-wrap").hide();
+						$('#upload_file_hidden').val('');
+					});
+
+				});		
+		
 			</script>
+
+			<div class="file-wrap">
+				<button type="button" class="file-close" aria-label="Close" id="file-close-button" >
+					<span aria-hidden="true">&times;</span>
+				</button>
+				<div class="file-icon">
+					<img data-name="icon" src="<?php echo $file_dummy_image; ?>" alt="" title="acfsupwork1">
+				</div>
+				<div class="file-info">
+					<p>
+						<strong id="file_title">woocommerce-placeholder</strong>
+					</p>
+					<p>
+						<strong>File name:</strong>
+						<a id="file_link" href="" target="_blank">woocommerce-placeholder.png</a>
+					</p>
+					<p>
+						<strong>File size:</strong>
+						<span id="file_size">553 B</span>
+					</p>
+				</div>	
+			</div>
+
+			<input type="hidden" id="upload_file_hidden" name=<?php echo $smack_field_name?> />
 			<?php
 		}
 
@@ -1188,8 +1299,7 @@ class PostView
 		}
 
 		if($field['type'] == 'Relationship'){
-			//self::$instance->smack_relationship_field($field);
-
+		
 			$get_taxonomies = self::$instance->smack_get_taxonomies();
 			$get_filer_array = self::$instance->get_all_post_titles();
 		
@@ -1249,245 +1359,6 @@ class PostView
 			$temp++;
 		}
 		return $all_terms;
-	}
-
-	public function smack_relationship_field(){
-
-		?>
-		<head>
-			<style>
-
-				.smack-relationship-wrap{
-					border: 1px solid #888;
-					height: 210px;
-					width: 800px;
-					align-content: center;
-				}
-
-				.smack-search-wrap{
-					border: 1px solid #888;
-					width: 800px;
-					align-content: center;
-					margin: 0px;
-					float:	none;
-				}
-			
-				.smack-relation-taxo-select{	
-					color: #444;
-					min-height: 40px;
-					padding: 4px 8px;
-					position:relative;
-					float:right;
-					bottom:38px;
-				}
-
-				.smack-relation-posttype-select{	
-					color: #444;
-					float: right;	
-					min-height: 40px;
-					position:relative;
-					bottom:38px;
-					padding: 4px 8px;
-				}
-
-				.rel-list-content{
-					float: right;
-					bottom: 20px;
-					height: 150px;
-					box-sizing: border-box;
-					border: 1px solid #ddd;
-					width: 350px;
-					margin-left: 420px;
-					position:absolute;
-					overflow:auto;
-					display: none;
-				
-				}
-
-				.rel-list-content a {
-					color: black;
-					padding: 5px 10px;
-					text-decoration: none;
-					display: block;
-				}
-
-				/* .rel-list-content a:hover {background-color: #ddd;}
-				 */
-
-				.rel-dropdown-content {
-					display: none;
-					position: absolute;
-					background-color: #f6f6f6;
-					width: 400px;
-					overflow: scroll;
-					border: 1px solid #ddd;
-					z-index: 1;
-					margin: 5px;
-					height: 150px;
-				}
-
-				.rel-dropdown-content a {
-					color: black;
-					padding: 5px 10px;
-					text-decoration: none;
-					display: block;
-				}
-
-				.rel-dropdown-content a:hover {background-color: #ddd;}
-				.show {display: block;}
-
-
-				
-				#rel-myInput {
-					box-sizing: border-box;
-					background-image: url('searchicon.png');
-					background-position: 14px 12px;
-					background-repeat: no-repeat;
-					font-size: 16px;
-					padding: 5px 5px 5px 5px;
-					border: none;
-					border-bottom: 1px solid #ddd;
-					width: 400px;
-				}
-
-				#rel-myInput:focus {outline: 3px solid #ddd;}
-					.dropdown {
-						position: relative;
-						display: inline-block;
-					}
-
-				/* .dropdown a:hover {background-color: #ddd;} */
-				.show {display: block;}
-
-
-			</style>
-		</head>
-
-		<div class="smack-relationship-wrap">
-
-			<div class="smack-search-wrap">
-				<input type="text" placeholder="Search.." id="rel-myInput" onkeyup="filterFunction()">
-				
-				<div>
-					<select class="smack-relation-taxo-select"   onfocus='this.size=10;' onblur='this.size=1;' onchange='this.size=1; this.blur();'>
-						<?php 
-							global $wpdb;	
-							$get_taxo_types = $this->smack_get_taxonomies();
-							foreach($get_taxo_types as $get_taxo_key => $get_taxo_type){
-								if(!empty($get_taxo_type)){
-									?>
-									<optgroup label="<?php echo $get_taxo_key ?>">
-										<?php
-											foreach($get_taxo_type as $per_taxo){
-												?>
-												<option value="<?php echo $per_taxo ?>"><?php echo $per_taxo ?></option>
-												<br>
-												<?php
-											}
-										?>
-									</optgroup>
-									<?php
-								}
-							}		
-						?>	
-					</select>
-
-					<select id="smack-relation-posttype-select-id" class="smack-relation-posttype-select"  onfocus='this.size=10;' onblur='this.size=1;' onchange='this.size=1; this.blur();'>
-						<?php 
-							global $wpdb;	
-							$get_post_types = get_post_types();
-							foreach($get_post_types as $get_post_title){
-								?>
-									<option value="<?php echo $get_post_title ?>"><?php echo $get_post_title ?></option>
-									<br>
-								<?php
-							}
-								
-						?>	
-					</select>
-				<div>
-			</div>
-
-			<div id="myRelDropdown" class="rel-dropdown-content">
-					<?php 
-						$get_titles = $this->get_all_post_titles();
-						foreach($get_titles as $get_key => $get_post_title){
-							?>
-							<?php 
-								global $wpdb;
-								foreach($get_post_title as $each_title){
-									$get_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = '$each_title' AND post_type = '$get_key' ");
-									$get_permalink = get_permalink($get_id);
-
-									?>	
-										<a href="#" onclick='set_params("<?php echo $get_permalink;?>" , "<?php echo $each_title;?>")'><?php echo $each_title ?></a>								
-									<?php
-								}
-							?>
-							<?php
-						}	
-					?>
-			</div>
-
-			
-			<div id="myRelList" class="rel-list-content">
-				<a href="#">one</a>	
-				<a href="#">two</a>	
-				<a href="#">three</a>	
-				<a href="#">four</a>						
-			</div>
-		
-		</div>
-		<script>
-			var start = document.getElementById("myRelDropdown").classList.toggle("show");
-			var list = document.getElementById("myRelList").classList.toggle("show");
-
-			function filterFunction() {
-				var input, filter, ul, li, a, i;
-				input = document.getElementById("rel-myInput");
-				filter = input.value.toUpperCase();
-				div = document.getElementById("myRelDropdown");
-				a = div.getElementsByTagName("a");
-				for (i = 0; i < a.length; i++) {
-					txtValue = a[i].textContent || a[i].innerText;
-					if (txtValue.toUpperCase().indexOf(filter) > -1) {
-					a[i].style.display = "";
-					} else {
-					a[i].style.display = "none";
-					}
-				}
-			}
-
-			jQuery(document).ready(function(){
-        		jQuery('#smack-relation-posttype-select-id').on('click', function() {
-					var posttype = jQuery(this).val();
-
-					jQuery.ajax({
-						type: "POST",
-						url: ajaxurl,
-
-						data: {"action":"smack_get_posttype",
-							"posttype": posttype
-						},
-						
-						success: function(data){
-							var newdata = JSON.parse(data);
-							var len = newdata.length;
-							jQuery("#myRelDropdown").empty();
-							for( var i = 0; i<len; i++){
-								//var id = newdata[i]['id'];
-								//var name = newdata[i]['name'];
-								var posts = newdata[i];
-								jQuery("#myRelDropdown").append("<a href='#'>"+posts+"</a>");
-							}
-						}
-					});
-				});
-			});
-
-		</script>
-		
-		<?php
 	}
 
 	public function smack_get_posttype(){
@@ -1709,7 +1580,7 @@ class PostView
 		if ( $parent_id = wp_is_post_revision( $post_id ) ) {
 			$post_id = $parent_id;
 		}
-
+	
 		if(empty($post_id)){
 			$post_id = $_POST['ID'];
 		}
