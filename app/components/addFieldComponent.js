@@ -21,7 +21,6 @@ export default class AddFieldComponent extends Component {
             delayInitialization: "no",
             conditionalLogic: "no",
             allowNull: "no",
-            selectMultipleValues: "no",
             toggle: "no",
             stylisedUI: "no",
             allowCustom: "no",
@@ -3419,6 +3418,7 @@ export default class AddFieldComponent extends Component {
                                 </td>
                             </tr>
                        </>
+
                        : (this.context.fieldTypeArray[index].label === "Select") ?
                         <>
                             <tr className="border col-md-12">
