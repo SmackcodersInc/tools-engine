@@ -202,8 +202,8 @@ class Admin
 		}
 		$screen=get_current_screen();
 		// echo $screen->id;
-
-		if($this->pluginScreenHookSuffix == $screen->id || $screen->id == 'ultimate-field-group' || $screen->id == 'edit-ultimate-field-group' || $screen->id == 'post' ){
+	
+		if($this->pluginScreenHookSuffix == $screen->id || $screen->id == 'ultimate-field-group' || $screen->id == 'edit-ultimate-field-group' || $screen->id == 'post' || $screen->id == 'user' || $screen->id == 'user-edit' || $screen->id == 'profile'  ){
 			wp_register_script(self::$plugin->getPluginSlug() . 'jquery-ui-js', plugins_url('assets/js/deps/jquery-ui.min.js', __FILE__), array('jquery'));
 			wp_enqueue_script(self::$plugin->getPluginSlug() . 'jquery-ui-js');
 			wp_register_script(self::$plugin->getPluginSlug() . 'smack_react_script', plugins_url('assets/js/admin.js', __FILE__), array('jquery'));
@@ -215,8 +215,6 @@ class Admin
 			wp_enqueue_style(self::$plugin->getPluginSlug() . 'react-datepicker-css', plugins_url('assets/css/react-datepicker.css', __FILE__));
 			wp_enqueue_style(self::$plugin->getPluginSlug() . 'react-datetimepicker-css', plugins_url('assets/css/react-datetime.css', __FILE__));
 			wp_enqueue_style(self::$plugin->getPluginSlug() . 'react-timepicker-css', plugins_url('assets/css/react-timepicker.css', __FILE__));
-
 		}
-
 	}
 }

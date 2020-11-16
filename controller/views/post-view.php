@@ -925,10 +925,18 @@ class PostView
 		}
 		echo "<$inner_element class=\"acf-input\">" . "\n";
 
+		$current_screen = get_current_screen();
+
 		$smack_field_label = $field['label'];
 		$smack_field_name = 'wp-smack-'. $field['_name'];
-		$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
-	
+
+		if($current_screen->id == 'user-edit'){
+			global $user_id;
+			$smack_field_value = get_user_meta( $user_id, $smack_field_name, true );
+		}else{
+			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
+		}
+		
 		if($field['type'] =='Text'){
 			$text_id = "wp-ultimate-custom-fields-text-" . $field['key'];
 			?><div id="<?php echo $text_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
@@ -1084,10 +1092,13 @@ class PostView
 		}
 		
 		if($field['type']== 'Image'){
-		
+
 			global $wpdb;
-			$get_image_url = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $smack_field_value");
-			
+			if(!empty($smack_field_value)){
+				$get_image_url = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $smack_field_value");
+			}else{
+				$get_image_url = '';
+			}
 			?>
 				<label for="upload_image"><b><?php echo $smack_field_label ?></b></label><br></br>
 			<?php
@@ -1096,7 +1107,7 @@ class PostView
 			echo ' <input id="upload_image_button" class="button" type="button" value="Add Image" />';
 			echo' <br />';
 			echo '</label>';
-			echo '<p id="image" value="'.wp_get_attachment_image_src($_POST['ad_image']).'">';
+			// echo '<p id="image" value="'.wp_get_attachment_image_src($_POST['ad_image']).'">';
 
 			add_action('admin_enqueue_scripts', array(self::$instance,'my_admin_scripts'));
 			
@@ -1686,7 +1697,6 @@ class PostView
 	public static function acf_esc_html( $string = '' ) {
 		$string = strval($string);
 		
-		
 		if( strpos($string, '<script') !== false ) {
 			$string = str_replace('<script', htmlspecialchars('<script'), $string);
 			$string = str_replace('</script', htmlspecialchars('</script'), $string);
@@ -1949,8 +1959,6 @@ class PostView
 		// 	'cat' => 2
 		// );
 		// $category_query = new \WP_Query( $category_query_args );
-
-
 	
 		if($get_post_type == 'attachment'){
 			$all_post_titles = $wpdb->get_results("SELECT post_title, ID FROM {$wpdb->prefix}posts WHERE post_type = '$get_post_type' AND post_status = 'inherit' ", ARRAY_A);
