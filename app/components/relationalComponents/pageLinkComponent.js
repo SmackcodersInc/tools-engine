@@ -41,7 +41,6 @@ export default class PageLinkComponent extends Component {
                 var postTypeArray = [];
                 options[optionsKey] = response.data;
                 postTypeArray.push(options);
-                this.optionsFilterByPostTypePostObject = postTypeArray;
                 this.optionsFilterByPostTypePageLink = postTypeArray;             
             }
         }        
@@ -63,14 +62,11 @@ export default class PageLinkComponent extends Component {
             });
             
             if(response.status === 200) {
-               
                 var postTaxonomyArray = [];
-               
                 var options = {};
                 var optionsKey = "options";                
                 options[optionsKey] = response.data;
                 postTaxonomyArray.push(options);
-                this.optionsFilterByTaxonomyPostObject = postTaxonomyArray;
                 this.optionsFilterByTaxonomyPageLink = postTaxonomyArray;
             }
         }        
