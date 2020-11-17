@@ -8,6 +8,7 @@ export default class TrueFalseComponent extends Component {
 		this.state = {
             showTrueFalseComponentFields: false,
             showCloseField: false,
+            conditionalLogic: "no",
         }
     }
 
