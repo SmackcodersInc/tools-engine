@@ -29,6 +29,7 @@ import GoogleMapComponent from './jqueryComponents/googleMapComponent.js';
 import DatePickerComponent from './jqueryComponents/datePickerComponent.js';
 import DateTimePickerComponent from './jqueryComponents/dateTimePickerComponent.js';
 import TimePickerComponent from './jqueryComponents/timePickerComponent.js';
+import ColorPickerComponent from './jqueryComponents/colorPickerComponent.js';
 import MessageComponent from './layoutComponents/messageComponent.js';
 import AccordionComponent from './layoutComponents/accordionComponent.js';
 import TabComponent from './layoutComponents/tabComponent.js';
@@ -670,6 +671,10 @@ export default class Index extends Component {
             this.context.displayComponents.push({"field_name": "timepicker"});
             this.context.setDisplayComponents(this.context.displayComponents);  
         }
+        if(data.jquery === "colorpicker") {
+            this.context.displayComponents.push({"field_name": "colorpicker"});
+            this.context.setDisplayComponents(this.context.displayComponents);  
+        }
         if(data.layout === "message") {
             this.context.displayComponents.push({"field_name": "message"});
             this.context.setDisplayComponents(this.context.displayComponents);
@@ -769,7 +774,8 @@ export default class Index extends Component {
                                     (components.field_name === "googlemap") ? <GoogleMapComponent googleMapIndex={index}/> :
                                     (components.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index}/> : 
                                     (components.field_name === "datetimepicker") ? <DateTimePickerComponent dateTimePickerIndex={index}/> :
-                                    (components.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index}/> : 
+                                    (components.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index}/> :
+                                    (components.field_name === "colorpicker") ? <ColorPickerComponent colorPickerIndex={index}/> : 
                                     (components.field_name === "message") ? <MessageComponent messageIndex={index}/> : 
                                     (components.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
                                     (components.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
@@ -821,7 +827,7 @@ export default class Index extends Component {
                             <div className="text-center" style={{ width: "200px", height: "50px", left:"25px", right: "25px", top: "70px", fontSize: "20px", padding: "8px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "datepicker"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="jquery" data="datepicker">Date Picker</Draggable></div>
                             <div className="text-center" style={{ width: "200px", height: "50px", left:"25px", right: "25px", top: "130px", fontSize: "20px", padding: "8px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "datetimepicker"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="jquery" data="datetimepicker">Date Time Picker</Draggable></div>
                             <div className="text-center" style={{ width: "200px", height: "50px", left:"25px", right: "25px", top: "190px", fontSize: "20px", padding: "8px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "timepicker"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="jquery" data="timepicker">Time Picker</Draggable></div>
-                            <div className="text-center" style={{ width: "200px", height: "50px", left: "25px", right: "25px", top: "250px", fontSize: "20px", padding: "8px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}}>Color Picker</div>
+                            <div className="text-center" style={{ width: "200px", height: "50px", left: "25px", right: "25px", top: "250px", fontSize: "20px", padding: "8px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "colorpicker"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="jquery" data="colorpicker">Color Picker</Draggable></div>
                         </div> :
                         (this.state.showLayoutFields) ?
                         <div className="border rounded" style={{width: "27%", height: "auto", minHeight: "1000px", position: "relative"}}>
