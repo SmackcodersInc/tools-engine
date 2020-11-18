@@ -200,10 +200,15 @@ class Admin
 		if(!isset($this->pluginScreenHookSuffix)){
 			return;
 		}
-		$screen=get_current_screen();
+		$screen = get_current_screen();
+
+		$acceptable_screens = array('ultimate-field-group', 'edit-ultimate-field-group', 
+									'post', 'user', 'user-edit', 'profile', 'edit-category', 'edit-post_tag'	
+								);
 		// echo $screen->id;
 	
-		if($this->pluginScreenHookSuffix == $screen->id || $screen->id == 'ultimate-field-group' || $screen->id == 'edit-ultimate-field-group' || $screen->id == 'post' || $screen->id == 'user' || $screen->id == 'user-edit' || $screen->id == 'profile'  ){
+		// if($this->pluginScreenHookSuffix == $screen->id || $screen->id == 'ultimate-field-group' || $screen->id == 'edit-ultimate-field-group' || $screen->id == 'post' || $screen->id == 'user' || $screen->id == 'user-edit' || $screen->id == 'profile' || $screen->id == 'edit-category' ){
+		if($this->pluginScreenHookSuffix == $screen->id || in_array($screen->id, $acceptable_screens) ){
 			wp_register_script(self::$plugin->getPluginSlug() . 'jquery-ui-js', plugins_url('assets/js/deps/jquery-ui.min.js', __FILE__), array('jquery'));
 			wp_enqueue_script(self::$plugin->getPluginSlug() . 'jquery-ui-js');
 			wp_register_script(self::$plugin->getPluginSlug() . 'smack_react_script', plugins_url('assets/js/admin.js', __FILE__), array('jquery'));

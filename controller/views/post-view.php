@@ -72,7 +72,6 @@ class PostView
 
 	public static function add_meta_boxes( $post_type, $post ) {
 		global $post;
-	
 		$postboxes = array();
 		$fieldGroups = self::$groupInst->getFieldGroupsView(array(
 			'post_id'	=> $post->ID, 
@@ -262,6 +261,7 @@ class PostView
 					}
 					
 					if($posttypes=='Post Category'){
+				
 						global $wpdb;
 						$postid=$wpdb->get_results("SELECT term_id FROM wp_terms where slug='$posttype'");
 						$array = json_decode(json_encode($postid), true);
