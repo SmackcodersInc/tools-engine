@@ -7,6 +7,8 @@ export default class ColorPickerComponent extends Component {
             super(props);
             this.state = {
                 showColorPickerComponentFields: false,
+                toggleDisplay: "no",
+                showCloseField: false
             }
         }
 
@@ -15,7 +17,7 @@ export default class ColorPickerComponent extends Component {
             <div className="border rounded" id="text">
             <label for="colorpicker">Color Picker</label><br></br>
             <i class="fa fa-times float-right" aria-hidden="true" onClick={(event) => {this.context.displayComponents.splice(this.props.colorPickerIndex, 1); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-            <i className="fa fa-pencil float-right" aria-hidden="true" onClick={(event) => {(this.state.showColorPickerComponentFields) ? this.setState({showColorPickerComponentFields: false}) : this.setState({showColorPickerComponentFields: true})}} ></i>
+            <i className="fa fa-pencil float-right" aria-hidden="true" onClick={(event) => { if(this.state.showCloseField) { this.setState({showCloseField: false}); } else { this.setState({showCloseField: true}); } (this.state.showColorPickerComponentFields) ? this.setState({showColorPickerComponentFields: false}) : this.setState({showColorPickerComponentFields: true})}} ></i>
             <i class="fa fa-copy float-right" onClick={(event) => {this.context.displayComponents.splice(this.props.colorPickerIndex, 0, {"field_name": "colorpicker"}); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
             <input className="form-control" type="text" id="link" name="link" style={{display: (this.state.showColorPickerComponentFields) ? "none" : "block"}} />
             {(this.state.showColorPickerComponentFields) ?
@@ -68,7 +70,11 @@ export default class ColorPickerComponent extends Component {
                     </div>
                 </div>
             </div>
-            : "" }
+            : "" 
+        }
+        {(this.state.showCloseField) ?
+            <button type="button" className="btn btn-light btn-sm border float-bottom text-center" onClick={(event)=>{ this.setState({ showCloseField: false}); (this.state.showColorPickerComponentFields) ? this.setState({showColorPickerComponentFields: false}) : this.setState({showColorPickerComponentFields: true}); }} >Close Field</button>
+        : "" }
         </div> 
         );
     }
