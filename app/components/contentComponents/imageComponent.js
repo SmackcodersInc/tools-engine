@@ -135,7 +135,7 @@ export default class ImageComponent extends Component {
                                 </Select>
                             </div>
                             <div className="form-group">
-                                <label><b>Library</b></label>
+                                <label><b>Library</b></label><br></br>
                                 <input type="radio" id="libraryall" value="libraryall" 
                                     checked={(this.context.displayComponents[this.props.imageIndex]["libraryall"] == 1) ? true : false} 
                                     onClick={(event)=>{ if(event.target.checked) { 
@@ -162,67 +162,67 @@ export default class ImageComponent extends Component {
                                         {"uploadedToPost": this.context.displayComponents[this.props.imageIndex]["libraryall"]}]; 
                                     console.log("Display Components", this.context.displayComponents); } }}
                                 />
-                                <label for="libraryall">Upload to post</label>
+                                <label for="libraryall">Uploaded to post</label>
                             </div>
                             
                             <div className="form-group">   
                                 <label><b>Minimum</b></label><br></br>
-                                    <div className="d-flex">
-                                        <div className="ml-5">
-                                            <label className="border mb-0">width</label>
-                                            <input className="form-control" type="number" id="imageminimumwidth" name="imageminimumwidth" 
-                                                onChange={(event)=>{ this.context.displayComponents[this.props.imageIndex]["imageminimumwidth"] =event.target.value; 
-                                                console.log("Display Components", this.context.displayComponents);}}>
-                                            </input>
-                                            <label className="border mb-0 ">px</label><br></br>
-                                        </div>
-                                        <div className="ml-5">
-                                            <label className="border mb-0">Height</label>
-                                            <input className="form-control" type="number" id="imageminimumheight" name="imageminimumheight" 
-                                                onChange={(event)=>{ this.context.displayComponents[this.props.imageIndex]["imageminimumheight"] = event.target.value; 
-                                                console.log("Display Components", this.context.displayComponents);}}>
-                                            </input>
-                                            <label className="border mb-0 ">px</label><br></br>
-                                        </div>
-                                        <div className="ml-5">
-                                            <label className="border mb-0">File Size</label>
-                                            <input className="form-control" type="number" id="imageminimumfilesize" name="imageminimumfilesize" 
-                                                onChange={(event)=>{ this.context.displayComponents[this.props.imageIndex]["imageminimumfilesize"] =event.target.value; 
-                                                console.log("Display Components", this.context.displayComponents);}}>
-                                            </input>
-                                            <label className="border mb-0 ">MB</label><br></br>
-                                        </div>
+                                <div className="d-flex">
+                                    <div className="ml-5">
+                                        <label className="border mb-0">width</label>
+                                        <input className="form-control" type="number" id="imageminimumwidth" name="imageminimumwidth" 
+                                            onChange={(event)=>{ this.context.displayComponents[this.props.imageIndex]["imageminimumwidth"] =event.target.value; 
+                                            console.log("Display Components", this.context.displayComponents);}}>
+                                        </input>
+                                        <label className="border mb-0 ">px</label><br></br>
                                     </div>
+                                    <div className="ml-5">
+                                        <label className="border mb-0">Height</label>
+                                        <input className="form-control" type="number" id="imageminimumheight" name="imageminimumheight" 
+                                            onChange={(event)=>{ this.context.displayComponents[this.props.imageIndex]["imageminimumheight"] = event.target.value; 
+                                            console.log("Display Components", this.context.displayComponents);}}>
+                                        </input>
+                                        <label className="border mb-0 ">px</label><br></br>
+                                    </div>
+                                    <div className="ml-5">
+                                        <label className="border mb-0">File Size</label>
+                                        <input className="form-control" type="number" id="imageminimumfilesize" name="imageminimumfilesize" 
+                                            onChange={(event)=>{ this.context.displayComponents[this.props.imageIndex]["imageminimumfilesize"] =event.target.value; 
+                                            console.log("Display Components", this.context.displayComponents);}}>
+                                        </input>
+                                        <label className="border mb-0 ">MB</label><br></br>
+                                    </div>
+                                </div>
                             </div>
 
                             <div className="form-group">   
                                 <label><b>Maximum</b></label><br></br>
-                                    <div className="d-flex">
-                                        <div className="ml-5">
-                                            <label className="border mb-0">width</label>
-                                            <input className="form-control" type="number" id="imagemaximumwidth" name="imagemaximumwidth" 
-                                                onChange={(event)=>{ this.context.displayComponents[this.props.imageIndex]["imagemaximumwidth"] =event.target.value; 
-                                                console.log("Display Components", this.context.displayComponents);}}>
-                                            </input>
-                                            <label className="border mb-0 ">px</label><br></br>
-                                        </div>
-                                        <div className="ml-5">
-                                            <label className="border mb-0">Height</label>
-                                            <input className="form-control" type="number" id="imagemaximumheight" name="imagemaximumheight" 
-                                                onChange={(event)=>{ this.context.displayComponents[this.props.imageIndex]["imagemaximumheight"] = event.target.value; 
-                                                console.log("Display Components", this.context.displayComponents);}}>
-                                            </input>
-                                            <label className="border mb-0 ">px</label><br></br>
-                                        </div>
-                                        <div className="ml-5">
-                                            <label className="border mb-0">File Size</label>
-                                            <input className="form-control" type="number" id="imagemaximumfilesize" name="imagemaximumfilesize" 
-                                                onChange={(event)=>{ this.context.displayComponents[this.props.imageIndex]["imagemaximumfilesize"] =event.target.value; 
-                                                console.log("Display Components", this.context.displayComponents);}}>
-                                            </input>
-                                            <label className="border mb-0 ">MB</label><br></br>
-                                        </div>
+                                <div className="d-flex">
+                                    <div className="ml-5">
+                                        <label className="border mb-0">width</label>
+                                        <input className="form-control" type="number" id="imagemaximumwidth" name="imagemaximumwidth" 
+                                            onChange={(event)=>{ this.context.displayComponents[this.props.imageIndex]["imagemaximumwidth"] =event.target.value; 
+                                            console.log("Display Components", this.context.displayComponents);}}>
+                                        </input>
+                                        <label className="border mb-0 ">px</label><br></br>
                                     </div>
+                                    <div className="ml-5">
+                                        <label className="border mb-0">Height</label>
+                                        <input className="form-control" type="number" id="imagemaximumheight" name="imagemaximumheight" 
+                                            onChange={(event)=>{ this.context.displayComponents[this.props.imageIndex]["imagemaximumheight"] = event.target.value; 
+                                            console.log("Display Components", this.context.displayComponents);}}>
+                                        </input>
+                                        <label className="border mb-0 ">px</label><br></br>
+                                    </div>
+                                    <div className="ml-5">
+                                        <label className="border mb-0">File Size</label>
+                                        <input className="form-control" type="number" id="imagemaximumfilesize" name="imagemaximumfilesize" 
+                                            onChange={(event)=>{ this.context.displayComponents[this.props.imageIndex]["imagemaximumfilesize"] =event.target.value; 
+                                            console.log("Display Components", this.context.displayComponents);}}>
+                                        </input>
+                                        <label className="border mb-0 ">MB</label><br></br>
+                                    </div>
+                                </div>
                             </div>
      
                             <div className="form-group">
@@ -233,42 +233,42 @@ export default class ImageComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group">
-                                        <label for="imageconditional"><b>Conditional Logic</b></label><br></br>
-                                        <label className="switch" for="imageconditionallogic">
-                                        <input type="checkbox" id="imageconditionallogic" name="imageconditionallogic" 
-                                            onClick={(event)=>{this.context.displayComponents[this.props.imageIndex]["imageconditionallogic"] = event.target.checked;  
-                                            if(event.target.checked) { this.setState({toggleDisplay: "yes"}); } 
-                                            else {this.setState({toggleDisplay: "no"}); }}}
-                                        />
-                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                        </label>
+                                <label for="imageconditional"><b>Conditional Logic</b></label><br></br>
+                                <label className="switch" for="imageconditionallogic">
+                                <input type="checkbox" id="imageconditionallogic" name="imageconditionallogic" 
+                                    onClick={(event)=>{this.context.displayComponents[this.props.imageIndex]["imageconditionallogic"] = event.target.checked;  
+                                    if(event.target.checked) { this.setState({toggleDisplay: "yes"}); } 
+                                    else {this.setState({toggleDisplay: "no"}); }}}
+                                />
+                                <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                </label>
                             </div>
                             <div className="form-group">   
                                 <label><b>Wrapper Attributes</b></label><br></br>
-                                    <div className="d-flex">
-                                        <div className="ml-5">
-                                            <label className="border mb-0">width</label>
-                                            <input className="form-control" type="number" id="imagewrapperattributeswidth" name="imagewrapperattributeswidth" 
-                                                onChange={(event)=>{ this.context.displayComponents[this.props.imageIndex]["imagewrapperattributeswidth"] =event.target.value; 
-                                                console.log("Display Components", this.context.displayComponents);}}>
-                                            </input>
-                                            <label className="border mb-0 ">%</label><br></br>
-                                        </div>
-                                        <div className="ml-5">
-                                            <label className="border mb-0">class</label>
-                                            <input className="form-control" type="text" id="imagewrapperattributesclass" name="imagewrapperattributesclass" 
-                                                onChange={(event)=>{ this.context.displayComponents[this.props.imageIndex]["imagewrapperattributesclass"] = event.target.value; 
-                                                console.log("Display Components", this.context.displayComponents);}}>
-                                            </input><br></br>
-                                        </div>
-                                        <div className="ml-5">
-                                            <label className="border mb-0">id</label>
-                                            <input className="form-control" type="text" id="imagewrapperattributesid" name="imagewrapperattributesid" 
-                                                onChange={(event)=>{ this.context.displayComponents[this.props.imageIndex]["imagewrapperattributesid"] =event.target.value; 
-                                                console.log("Display Components", this.context.displayComponents);}}>
-                                            </input>
-                                        </div>
+                                <div className="d-flex">
+                                    <div className="ml-5">
+                                        <label className="border mb-0">width</label>
+                                        <input className="form-control" type="number" id="imagewrapperattributeswidth" name="imagewrapperattributeswidth" 
+                                            onChange={(event)=>{ this.context.displayComponents[this.props.imageIndex]["imagewrapperattributeswidth"] =event.target.value; 
+                                            console.log("Display Components", this.context.displayComponents);}}>
+                                        </input>
+                                        <label className="border mb-0 ">%</label><br></br>
                                     </div>
+                                    <div className="ml-5">
+                                        <label className="border mb-0">class</label>
+                                        <input className="form-control" type="text" id="imagewrapperattributesclass" name="imagewrapperattributesclass" 
+                                            onChange={(event)=>{ this.context.displayComponents[this.props.imageIndex]["imagewrapperattributesclass"] = event.target.value; 
+                                            console.log("Display Components", this.context.displayComponents);}}>
+                                        </input><br></br>
+                                    </div>
+                                    <div className="ml-5">
+                                        <label className="border mb-0">id</label>
+                                        <input className="form-control" type="text" id="imagewrapperattributesid" name="imagewrapperattributesid" 
+                                            onChange={(event)=>{ this.context.displayComponents[this.props.imageIndex]["imagewrapperattributesid"] =event.target.value; 
+                                            console.log("Display Components", this.context.displayComponents);}}>
+                                        </input>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
