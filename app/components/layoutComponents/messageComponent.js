@@ -37,52 +37,59 @@ export default class MessageComponent extends Component {
                             <div className="form-group">
                                 <label for="messagelabel">Field Label</label>
                                 <input className="form-control" type="text" id="messagelabel" name="messagelabel" 
-                                onChange={(event) => { this.context.displayComponents[this.props.messageIndex]["messagelabel"] = event.target.value; 
-                                console.log("Display Components", this.context.displayComponents); }}/><br></br>
+                                    onChange={(event) => { this.context.displayComponents[this.props.messageIndex]["messagelabel"] = event.target.value; 
+                                    console.log("Display Components", this.context.displayComponents); }}
+                                /><br></br>
                             </div>
                             <div className="form-group">
                                 <label for="messagename">Field Name</label>
                                 <input className="form-control" type="text" id="messagename" name="messagename" 
-                                onChange={(event) => { this.context.displayComponents[this.props.messageIndex]["messagename"] = event.target.value; 
-                                console.log("Display Components", this.context.displayComponents); }}/><br></br>
+                                    onChange={(event) => { this.context.displayComponents[this.props.messageIndex]["messagename"] = event.target.value; 
+                                    console.log("Display Components", this.context.displayComponents); }}
+                                /><br></br>
                             </div>
                             <div className="form-group">
                                 <label for="messagerequired">Required</label>
                                 <input className="form-control" type="checkbox" id="messagerequired" name="messagerequired" 
-                                onClick={(event)=>{ this.context.displayComponents[this.props.messageIndex]["messagerequired"] = event.target.checked; 
-                                console.log("Display Components", this.context.displayComponents); }} /><br></br>
+                                    onClick={(event)=>{ this.context.displayComponents[this.props.messageIndex]["messagerequired"] = event.target.checked; 
+                                    console.log("Display Components", this.context.displayComponents); }} 
+                                /><br></br>
                             </div>
                             <div className="form-group">
-                                <label><b>Message</b></label>
-                                <input className="form-control" type="textarea" id="messagearea" 
-                                onChange={(event)=>{ this.context.displayComponents[this.props.messageIndex]["messagearea"] = event.target.value; 
-                                console.log("Display Components", this.context.displayComponents); }} /><br></br>
+                                <label for="messagearea" className="mr-2"><b>Message</b></label>
+                                <textarea className="form-control text-center" id="messagearea" name="messagearea" rows="4" cols="25"
+                                    onChange={(event)=>{ this.context.displayComponents[this.props.messageIndex]["messagearea"] = event.target.value; 
+                                    console.log("Display Components", this.context.displayComponents); }} 
+                                /><br></br>
                             </div> 
                             <div className="form-group">
                                 <label><b>New Lines</b></label>
                                 <Select options={this.optionsNewLine} 
-                                onChange={(value) => { this.context.displayComponents[this.props.messageIndex]["messagenewlines"] = value; 
-                                console.log("Display Components", this.context.displayComponents); }}></Select>
+                                    onChange={(value) => { this.context.displayComponents[this.props.messageIndex]["messagenewlines"] = value; 
+                                    console.log("Display Components", this.context.displayComponents); }}>
+                                </Select>
                             </div>
                             <div className="form-group">
-                                        <label for="messageescapehtml"><b>Escape HTML</b></label><br></br>
-                                        <label className="switch" for="messageareaescapehtml">
-                                        <input type="checkbox" id="messageareaescapehtml" name="messageareaescapehtml" 
-                                        onClick={(event)=>{this.context.displayComponents[this.props.messageIndex]["messageareaescapehtml"] = event.target.checked;  
-                                        if(event.target.checked) { this.setState({toggleDisplay: "yes"}); } 
-                                        else {this.setState({toggleDisplay: "no"}); }}}/>
-                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                        </label>
+                                <label for="messageescapehtml"><b>Escape HTML</b></label><br></br>
+                                <label className="switch" for="messageareaescapehtml">
+                                <input type="checkbox" id="messageareaescapehtml" name="messageareaescapehtml" 
+                                    onClick={(event)=>{this.context.displayComponents[this.props.messageIndex]["messageareaescapehtml"] = event.target.checked;  
+                                    if(event.target.checked) { this.setState({toggleDisplay: "yes"}); } 
+                                    else {this.setState({toggleDisplay: "no"}); }}}
+                                />
+                                <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                </label>
                             </div>
                             <div className="form-group">
-                                        <label for="messageareaconditional"><b>Conditional Logic</b></label><br></br>
-                                        <label className="switch" for="messageareaconditionallogic">
-                                        <input type="checkbox" id="messageareaconditionallogic" name="messageareaconditionallogic" 
-                                        onClick={(event)=>{this.context.displayComponents[this.props.messageIndex]["messageareaconditionallogic"] = event.target.checked;  
-                                        if(event.target.checked) { this.setState({toggleDisplay: "yes"}); } 
-                                        else {this.setState({toggleDisplay: "no"}); }}}/>
-                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                        </label>
+                                <label for="messageareaconditional"><b>Conditional Logic</b></label><br></br>
+                                <label className="switch" for="messageareaconditionallogic">
+                                <input type="checkbox" id="messageareaconditionallogic" name="messageareaconditionallogic" 
+                                    onClick={(event)=>{this.context.displayComponents[this.props.messageIndex]["messageareaconditionallogic"] = event.target.checked;  
+                                    if(event.target.checked) { this.setState({toggleDisplay: "yes"}); } 
+                                    else {this.setState({toggleDisplay: "no"}); }}}
+                                />
+                                <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                </label>
                             </div>
                             <div className="form-group">   
                                 <label><b>Wrapper Attributes</b></label><br></br>
@@ -90,21 +97,24 @@ export default class MessageComponent extends Component {
                                         <div className="ml-5">
                                             <label className="border mb-0">width</label>
                                             <input className="form-control" type="number" id="messageareawrapperattributeswidth" name="messageareawrapperattributeswidth" 
-                                            onChange={(event)=>{ this.context.displayComponents[this.props.messageIndex]["messageareawrapperattributeswidth"] =event.target.value; 
-                                            console.log("Display Components", this.context.displayComponents);}}></input>
+                                                onChange={(event)=>{ this.context.displayComponents[this.props.messageIndex]["messageareawrapperattributeswidth"] =event.target.value; 
+                                                console.log("Display Components", this.context.displayComponents);}}>                
+                                            </input>
                                             <label className="border mb-0 ">%</label><br></br>
                                         </div>
                                         <div className="ml-5">
                                             <label className="border mb-0">class</label>
                                             <input className="form-control" type="text" id="messageareawrapperattributesclass" name="messageareawrapperattributesclass" 
-                                            onChange={(event)=>{ this.context.displayComponents[this.props.messageIndex]["messageareawrapperattributesclass"] = event.target.value; 
-                                            console.log("Display Components", this.context.displayComponents);}}></input><br></br>
+                                                onChange={(event)=>{ this.context.displayComponents[this.props.messageIndex]["messageareawrapperattributesclass"] = event.target.value; 
+                                                console.log("Display Components", this.context.displayComponents);}}>
+                                            </input><br></br>
                                         </div>
                                         <div className="ml-5">
                                             <label className="border mb-0">id</label>
                                             <input className="form-control" type="text" id="messageareawrapperattributesid" name="messageareawrapperattributesid" 
-                                            onChange={(event)=>{ this.context.displayComponents[this.props.messageIndex]["messageareawrapperattributesid"] =event.target.value; 
-                                            console.log("Display Components", this.context.displayComponents);}}></input>
+                                                onChange={(event)=>{ this.context.displayComponents[this.props.messageIndex]["messageareawrapperattributesid"] =event.target.value; 
+                                                console.log("Display Components", this.context.displayComponents);}}>
+                                            </input>
                                         </div>
                                     </div>
                             </div>
