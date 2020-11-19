@@ -36,34 +36,39 @@ export default class MessageComponent extends Component {
                             <div className="form-group">
                                 <label for="tablabel">Field Label</label>
                                 <input className="form-control" type="text" id="tablabel" name="tablabel" 
-                                onChange={(event) => { this.context.displayComponents[this.props.tabIndex]["tablabel"] = event.target.value; 
-                                console.log("Display Components", this.context.displayComponents); }}/><br></br>
+                                    onChange={(event) => { this.context.displayComponents[this.props.tabIndex]["tablabel"] = event.target.value; 
+                                    console.log("Display Components", this.context.displayComponents); }}
+                                /><br></br>
                             </div>  
                             <div className="form-group"> 
                                 <label for="tabname">Field Name</label>
                                 <input className="form-control" type="text" id="tabname" name="tabname" 
-                                onChange={(event) => { this.context.displayComponents[this.props.tabIndex]["tabname"] = event.target.value; 
-                                console.log("Display Components", this.context.displayComponents); }}/><br></br>
+                                    onChange={(event) => { this.context.displayComponents[this.props.tabIndex]["tabname"] = event.target.value; 
+                                    console.log("Display Components", this.context.displayComponents); }}
+                                /><br></br>
                             </div> 
                             <div className="form-group">
                                 <label for="tabrequired">Required</label>
                                 <input className="form-control" type="checkbox" id="tabrequired" name="tabrequired" 
-                                onClick={(event)=>{ this.context.displayComponents[this.props.tabIndex]["tabrequired"] = event.target.checked; 
-                                console.log("Display Components", this.context.displayComponents); }} /><br></br>
+                                    onClick={(event)=>{ this.context.displayComponents[this.props.tabIndex]["tabrequired"] = event.target.checked; 
+                                    console.log("Display Components", this.context.displayComponents); }} 
+                                /><br></br>
                             </div>
                             <div className="form-group"> 
                                 <label><b>Placement</b></label>
                                 <Select options={this.optionsPlacement} 
-                                onChange={(value) => { this.context.displayComponents[this.props.tabIndex]["tabplacement"] = value; 
-                                console.log("Display Components", this.context.displayComponents); }}></Select>
+                                    onChange={(value) => { this.context.displayComponents[this.props.tabIndex]["tabplacement"] = value; 
+                                    console.log("Display Components", this.context.displayComponents); }}>
+                                </Select>
                             </div>
                             <div className="form-group">
                                     <label for="tabendpoint"><b>Endpoint</b></label><br></br>
                                     <label className="switch" for="tabendpoint">
                                     <input type="checkbox" id="tabendpoint" name="tabendpoint" 
-                                    onClick={(event)=>{this.context.displayComponents[this.props.tabIndex]["tabendpoint"] = event.target.checked;  
-                                    if(event.target.checked) { this.setState({toggleDisplay: "yes"}); } 
-                                    else {this.setState({toggleDisplay: "no"}); }}}/>
+                                        onClick={(event)=>{this.context.displayComponents[this.props.tabIndex]["tabendpoint"] = event.target.checked;  
+                                        if(event.target.checked) { this.setState({toggleDisplay: "yes"}); } 
+                                        else {this.setState({toggleDisplay: "no"}); }}}
+                                    />
                                     <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
                                     </label>
                             </div>
@@ -71,9 +76,10 @@ export default class MessageComponent extends Component {
                                     <label for="tabconditional"><b>Conditional Logic</b></label><br></br>
                                     <label className="switch" for="tabconditionallogic">
                                     <input type="checkbox" id="tabconditionallogic" name="tabconditionallogic" 
-                                    onClick={(event)=>{this.context.displayComponents[this.props.tabIndex]["tabconditionallogic"] = event.target.checked;  
-                                    if(event.target.checked) { this.setState({toggleDisplay: "yes"}); } 
-                                    else {this.setState({toggleDisplay: "no"}); }}}/>
+                                        onClick={(event)=>{this.context.displayComponents[this.props.tabIndex]["tabconditionallogic"] = event.target.checked;  
+                                        if(event.target.checked) { this.setState({toggleDisplay: "yes"}); } 
+                                        else {this.setState({toggleDisplay: "no"}); }}}
+                                    />
                                     <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
                                     </label>
                             </div>
