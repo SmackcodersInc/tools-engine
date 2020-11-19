@@ -66,7 +66,6 @@ class Taxonomy{
 	public static function editTerm( $term, $taxonomy ) {
 		// vars
 		$post_id = self::$instance->getTermPostId( $term->taxonomy, $term->term_id );
-
 		// update vars
 		self::$instance->view = 'edit';
 		
@@ -81,10 +80,11 @@ class Taxonomy{
 				$posttypes=$fieldGroup['location']['group_0'][0]['rule_0'][0]['param'];
                 $operator=$fieldGroup['location']['group_0'][0]['rule_0'][1]['operator'];
 				$posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value'];
+		
 				if($operator=='is equal to'){
 					if($posttypes=='Taxonomy'){
 						if( $taxonomy=='post_tag' ) {
-							if($posttype=='tag'  ){
+							if($posttype=='post_tag'  ){
 								echo '<h2>' . $fieldGroup['title'] . '</h2>';
 								echo '<table>';
 								$fields =self::$fieldInst-> getFields( $fieldGroup );
@@ -94,13 +94,18 @@ class Taxonomy{
 						}
 						else if ($taxonomy=='category'){
 							if($posttype=='category'  ){
-								echo '<h2>' . $fieldGroup['title'] . '</h2>';
-								echo '<table class="form-table">';
-								$fields =self::$fieldInst-> getFields( $fieldGroup );
-								self::$postInst->renderFields( $fields, $post_id, 'tr', 'field' );
-								echo '</table>';
+								self::$instance->display_category($fieldGroup, $post_id);
 							}
 						}	 
+					}
+					elseif($posttypes == 'Post Category'){
+						global $wpdb;
+						$current_term_id = $term->term_id;     
+						$postid = $wpdb->get_var("SELECT term_id FROM {$wpdb->prefix}terms WHERE slug = '$posttype'");
+					
+						if($postid == $current_term_id){
+							self::$instance->display_category($fieldGroup, $post_id);
+						}
 					}
 				}
 				else{
@@ -127,6 +132,14 @@ class Taxonomy{
 				}	
 			}
 		}
+	}
+
+	public function display_category($fieldGroup, $post_id){
+		echo '<h2>' . $fieldGroup['title'] . '</h2>';
+		echo '<table class="form-table">';
+		$fields = self::$fieldInst->getFields( $fieldGroup );
+		self::$postInst->renderFields( $fields, $post_id, 'tr', 'field' );
+		echo '</table>';
 	}
 	
 	public static function formData( $data = array() ) {

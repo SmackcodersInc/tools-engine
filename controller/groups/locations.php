@@ -359,12 +359,25 @@ class LocationRule
 	}
 
     public static function getTaxonomy(){
-		$taxonomies=array(
-			'All' => 'all',
-			'Category' => 'category',
-			'Tag' => 'tag',
-			'Format' => 'format'
-		);
+
+		$taxo = get_taxonomies();
+        foreach($taxo as $tax){ 
+            $terms_arg = array('taxonomy' => $tax,
+                                'hide_empty' => false,
+                            );
+			$all_term_taxos[] = $terms_arg['taxonomy'];
+		}
+		
+		$taxonomies = array_combine($all_term_taxos, $all_term_taxos);
+		unset($taxonomies['nav_menu']);
+		unset($taxonomies['link_category']);
+		
+		// $taxonomies=array(
+		// 	'All' => 'all',
+		// 	'Category' => 'category',
+		// 	'Tag' => 'tag',
+		// 	'Format' => 'format'
+		// );
 		$taxonomylabel = self::$instance->labelNameFormat($taxonomies);
 		echo wp_json_encode($taxonomylabel);
 		wp_die();
