@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
-//import CKEditor from '@ckeditor/ckeditor5-react';
+import { CKEditor } from '@ckeditor/ckeditor5-react';
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 
 export default class WysiwygComponent extends Component {
@@ -20,7 +20,7 @@ export default class WysiwygComponent extends Component {
         return(
             <div className="wp-ultimate-custom-fields" id="wysiwyg">
                 <label style={{fontWeight: "bold"}} for="wysiwyg">{this.state.wysiwygFieldLabel}</label><br></br>                
-                {/* <CKEditor
+                <CKEditor
                     editor={ ClassicEditor }
                      data="<p>Hello from CKEditor 5!</p>"
                     // onReady={ editor => {
@@ -37,7 +37,7 @@ export default class WysiwygComponent extends Component {
                     // onFocus={ ( event, editor ) => {
                     //     console.log( 'Focus.', editor );
                     // } }
-                /> */}
+                />
             </div>  
         )
     }

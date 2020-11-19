@@ -974,6 +974,9 @@ class PostView
 			?><div id="<?php echo $datetimepicker_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
 		}
 		if($field['type'] == 'Time Picker'){
+			if(empty($smack_field_value)){
+				$smack_field_value = '12:00 am';
+			}
 			$timepicker_id = "wp-ultimate-custom-fields-timepicker-" . $field['key'];
 			?><div id="<?php echo $timepicker_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
 		}

@@ -3,6 +3,7 @@ import 'rc-time-picker/assets/index.css';
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
 import TimePicker from 'rc-time-picker';
+import moment from 'moment';
 
 export default class TimePickerComponent extends Component {
     static contextType = AppContext;
@@ -12,28 +13,33 @@ export default class TimePickerComponent extends Component {
         this.state = {
             timeFieldLabel: this.props.timeFieldLabel,
             timeFieldName: this.props.timeFieldName,
-            timeFieldValue: this.props.timeFieldValue,
-            time: '10:00',            
-        }   
+            timeFieldValue: moment(),
+            timeFieldValue: this.props.timeFieldValue,            
+        }  
+        this.onChange = this.onChange.bind(this);    
     }
 
     onChange(time) {
         console.log('time', time);
-        this.setState({ timeFieldName: time });
+        this.setState({ timeFieldValue: time });
     }
 
     render() {
-        {console.log("Inside TimePicker Field")}
+        {console.log("Inside TimePicker Field", this.state.timeFieldValue)}
         return(
             <div className="wp-ultimate-custom-fields" id="Timepicker">
                 <label style={{fontWeight: "bold"}} for="Timepicker">{this.state.timeFieldLabel}</label><br></br>                
                 <TimePicker
                     id="Timepicker"
-                    className='form-control time-width'
-                    //selected={this.state.selectedDate}
+                    className='time-width'
+                    selected={this.state.timeFieldValue}
                     name={this.state.timeFieldName} 
-                    value={this.state.timeFieldValue}
+                   // value={this.state.timeFieldValue}
                     onChange={this.onChange}
+                    defaultValue={moment(this.state.timeFieldValue, 'HH:mm A')}
+                    //format='h:mm a'
+                    showSecond={false}
+                    use12Hours
                 />
             </div>
         )
