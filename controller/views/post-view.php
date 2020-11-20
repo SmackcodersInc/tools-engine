@@ -1648,9 +1648,13 @@ class PostView
 						update_post_meta( $post_id, $all_post_values, $get_ids  );
 					}
 					else{
-						update_post_meta( $post_id, $all_post_values, sanitize_text_field( $_POST[$all_post_values] ) );
+						if($_POST[$all_post_values] != strip_tags($_POST[$all_post_values])){
+							update_post_meta( $post_id, $all_post_values,  $_POST[$all_post_values]  );
+						}
+						else{
+							update_post_meta( $post_id, $all_post_values, sanitize_text_field( $_POST[$all_post_values] ) );
+						}
 					}
-					
 				}
 				else{ 
 					update_post_meta( $post_id, $all_post_values, $_POST[$all_post_values]  );
