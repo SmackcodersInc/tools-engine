@@ -126,6 +126,9 @@ export default class OembedComponent extends Component {
                     </div>
                 </div>
                 : "" }
+                {(this.state.showCloseField) ?
+                    <button type="button" className="btn btn-light btn-sm border float-bottom text-center" onClick={(event)=>{ this.setState({ showCloseField: false}); (this.state.showoEmbedComponentFields) ? this.setState({showoEmbedComponentFields: false}) : this.setState({showoEmbedComponentFields: true}); }} >Close Field</button>
+                : "" }
             </div> 
         );
     }
