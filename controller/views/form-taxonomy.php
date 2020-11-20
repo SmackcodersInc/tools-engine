@@ -33,37 +33,94 @@ class Taxonomy{
     }
 
     public static function validatePage() {
-		
-		// global
 		global $pagenow;
-		
-		
 		// validate page
-		if( $pagenow === 'edit-tags.php' || $pagenow === 'term.php' ) {
-			
+		if( $pagenow === 'edit-tags.php' || $pagenow === 'term.php' ) {	
 			return true;
-			
 		}
-		
-		
-		// return
+	
 		return false;		
 	}
 	public static function adminEnqueueScripts() {
 		// validate page
 		if( !self::$instance->validatePage() ) {	
 			return;
-			
 		}
 		
 		// vars
 		$screen = get_current_screen();
 		$taxonomy = $screen->taxonomy;
 		
-		add_action("{$taxonomy}_edit_form", 		array(self::$instance, 'editTerm'), 10, 2);	
+		add_action("{$taxonomy}_add_form_fields", 	array(self::$instance, 'add_term'), 10, 1);
+
+		add_action("{$taxonomy}_edit_form", array(self::$instance, 'editTerm'), 10, 2);	
+	}
+
+	public static function add_term($taxonomy){
+	
+		//$post_id = acf_get_term_post_id( $taxonomy, 0 );
+		$post_id = self::$instance->getTermPostId($taxonomy, 0 );
+		self::$instance->view = 'edit';
+		//$this->view = 'add';
+	
+		$fieldGroups = self::$groupInst->getFieldGroupsView(array(
+			'taxonomy' => $taxonomy
+		));
+
+		// 	echo '<div id="acf-term-fields" class="acf-fields -clear">';
+		// 	foreach( $field_groups as $field_group ) {
+		// 		$fields = acf_get_fields( $field_group );
+		// 		acf_render_fields( $fields, $post_id, 'div', 'field' );
+		// 	}
+		// 	echo '</div>';
+		// }
+
+		if( !empty($fieldGroups) ) { 	
+			foreach( $fieldGroups as $fieldGroup ) {
+				$posttypes=$fieldGroup['location']['group_0'][0]['rule_0'][0]['param'];
+                $operator=$fieldGroup['location']['group_0'][0]['rule_0'][1]['operator'];
+				$posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value'];
+			
+				if($operator=='is equal to'){
+					if($posttypes=='Taxonomy'){
+						if( $taxonomy=='post_tag' ) {
+							if($posttype=='post_tag'  ){
+								echo '<h2>' . $fieldGroup['title'] . '</h2>';
+								echo '<table>';
+								$fields =self::$fieldInst-> getFields( $fieldGroup );
+								echo self::$postInst->renderFields( $fields, $post_id, 'tr', 'field' );
+								echo '</table>';
+							}
+							elseif($posttype == 'category'){
+								echo '<h2>' . $fieldGroup['title'] . '</h2>';
+								echo '<table>';
+								$fields =self::$fieldInst-> getFields( $fieldGroup );
+								echo self::$postInst->renderFields( $fields, $post_id, 'tr', 'field' );
+								echo '</table>';
+							}
+						}
+						else if ($taxonomy=='category'){
+							if($posttype=='category'  ){
+								self::$instance->display_category($fieldGroup, $post_id);
+							}
+						}	 
+					}
+					elseif($posttypes == 'Post Category'){
+						global $wpdb;
+						$current_term_id = $term->term_id;     
+						$postid = $wpdb->get_var("SELECT term_id FROM {$wpdb->prefix}terms WHERE slug = '$posttype'");
+					
+						if($postid == $current_term_id){
+							self::$instance->display_category($fieldGroup, $post_id);
+						}
+					}
+				}
+			}
+		}
 	}
 
 	public static function editTerm( $term, $taxonomy ) {
+	
 		// vars
 		$post_id = self::$instance->getTermPostId( $term->taxonomy, $term->term_id );
 		// update vars
