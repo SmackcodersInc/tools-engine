@@ -72,7 +72,6 @@ class PostView
 
 	public static function add_meta_boxes( $post_type, $post ) {
 		global $post;
-	
 		$postboxes = array();
 		$fieldGroups = self::$groupInst->getFieldGroupsView(array(
 			'post_id'	=> $post->ID, 
@@ -262,6 +261,7 @@ class PostView
 					}
 					
 					if($posttypes=='Post Category'){
+				
 						global $wpdb;
 						$postid=$wpdb->get_results("SELECT term_id FROM wp_terms where slug='$posttype'");
 						$array = json_decode(json_encode($postid), true);
@@ -974,6 +974,9 @@ class PostView
 			?><div id="<?php echo $datetimepicker_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
 		}
 		if($field['type'] == 'Time Picker'){
+			if(empty($smack_field_value)){
+				$smack_field_value = '12:00 am';
+			}
 			$timepicker_id = "wp-ultimate-custom-fields-timepicker-" . $field['key'];
 			?><div id="<?php echo $timepicker_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
 		}
@@ -1645,9 +1648,13 @@ class PostView
 						update_post_meta( $post_id, $all_post_values, $get_ids  );
 					}
 					else{
-						update_post_meta( $post_id, $all_post_values, sanitize_text_field( $_POST[$all_post_values] ) );
+						if($_POST[$all_post_values] != strip_tags($_POST[$all_post_values])){
+							update_post_meta( $post_id, $all_post_values,  $_POST[$all_post_values]  );
+						}
+						else{
+							update_post_meta( $post_id, $all_post_values, sanitize_text_field( $_POST[$all_post_values] ) );
+						}
 					}
-					
 				}
 				else{ 
 					update_post_meta( $post_id, $all_post_values, $_POST[$all_post_values]  );
