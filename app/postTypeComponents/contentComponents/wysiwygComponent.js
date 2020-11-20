@@ -22,15 +22,17 @@ export default class WysiwygComponent extends Component {
                 <label style={{fontWeight: "bold"}} for="wysiwyg">{this.state.wysiwygFieldLabel}</label><br></br>                
                 <CKEditor
                     editor={ ClassicEditor }
-                     data="<p>Hello from CKEditor 5!</p>"
+                    data={this.state.wysiwygFieldValue}
                     // onReady={ editor => {
                     //     // You can store the "editor" and use when it is needed.
                     //     console.log( 'Editor is ready to use!', editor );
                     // } }
-                    // onChange={ ( event, editor ) => {
-                    //     const data = editor.getData();
-                    //     console.log( { event, editor, data } );
-                    // } }
+                    onChange={ ( event, editor ) => {
+                        const data = editor.getData();
+                        console.log( 'editor', data );
+                        //console.log( { event, editor, data } );
+                        this.setState({ wysiwygFieldValue: data });
+                    } }
                     // onBlur={ ( event, editor ) => {
                     //     console.log( 'Blur.', editor );
                     // } }
@@ -38,6 +40,7 @@ export default class WysiwygComponent extends Component {
                     //     console.log( 'Focus.', editor );
                     // } }
                 />
+                 <input type="hidden" id="wysiwyg-hidden" name={this.state.wysiwygFieldName}  value={this.state.wysiwygFieldValue}></input>
             </div>  
         )
     }
