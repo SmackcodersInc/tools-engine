@@ -106,12 +106,12 @@ export default class ImageComponent extends Component {
                                 <label for="imageurlreturnvalue">Image url</label>
                             
                                 <input type="radio" id="imageidarrayreturnvalue" value="imageidarrayreturnvalue" 
-                                    checked={(this.context.displayComponents[this.props.imageIndex]["radiobuttonimageid"] == 1) ? true : false} 
+                                    checked={this.context.displayComponents[this.props.imageIndex]["radiobuttonimageid"]} 
                                         onClick={(event) => { 
                                             if(event.target.checked){
-                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonimageid"] = 1; 
-                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonimagearray"] = 0; 
-                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonimageurl"] = 0; 
+                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonimageid"] = event.target.value; 
+                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonimagearray"] = false; 
+                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonimageurl"] = false; 
                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                             }
                                         console.log("Display Components", this.context.displayComponents); 
