@@ -47,15 +47,15 @@ export default class LinkComponent extends Component {
                                         type="radio" 
                                         id="linkarray"  
                                         value="linkarray" 
-                                        checked={(this.context.displayComponents[this.props.linkIndex]["linkLinkArray"] == 1) ? true : false} 
+                                        checked={ this.context.displayComponents[this.props.linkIndex]["linkLinkArray"] } 
                                         onClick={(event) => {
                                                                 if(event.target.checked){ 
-                                                                    this.context.displayComponents[this.props.linkIndex]["linkLinkArray"] = 1; 
-                                                                    this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"] = 0; 
-                                                                    this.context.setLinkArrayLinkArray(this.context.displayComponents[this.props.linkIndex]["linkLinkArray"]); 
-                                                                    this.context.setLinkUrlLinkArray(this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"]); 
-                                                                    this.context.displayComponents[this.props.linkIndex]["linkReturnValue"] = [ {"linkarray": this.context.displayComponents[this.props.linkIndex]["linkLinkArray"]}, {"linkurl": this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"]} ]; 
-                                                                    this.context.setReturnValueLinkArray(this.context.displayComponents[this.props.linkIndex]["linkReturnValue"]);
+                                                                    this.context.displayComponents[this.props.linkIndex]["linkLinkArray"] = event.target.checked; 
+                                                                    this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"] = false; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    // this.context.displayComponents[this.props.linkIndex]["linkReturnValue"] = [ {"linkarray": this.context.displayComponents[this.props.linkIndex]["linkLinkArray"]}, {"linkurl": this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"]} ]; 
+                                                                    console.log("Display Components", this.context.displayComponents);
+                                                                    
                                                                 } 
                                                             }
                                                 } 
@@ -67,15 +67,15 @@ export default class LinkComponent extends Component {
                                         type="radio" 
                                         id="linkurl"  
                                         value="linkurl" 
-                                        checked={(this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"] == 1) ? true : false} 
+                                        checked={ this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"] } 
                                         onClick={(event) => {
-                                                                if(event.target.checked){ 
-                                                                    this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"] = 1; 
-                                                                    this.context.displayComponents[this.props.linkIndex]["linkLinkArray"] = 0; 
-                                                                    this.context.setLinkUrlLinkArray(this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"]); 
-                                                                    this.context.setLinkArrayLinkArray(this.context.displayComponents[this.props.linkIndex]["linkLinkArray"]); 
-                                                                    this.context.displayComponents[this.props.linkIndex]["linkReturnValue"] = [ {"linkarray": this.context.displayComponents[this.props.linkIndex]["linkLinkArray"]}, {"linkurl": this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"]} ]; 
-                                                                    this.context.setReturnValueLinkArray(this.context.returnValueLinkArray); 
+                                                                if(event.target.checked) { 
+                                                                     
+                                                                    this.context.displayComponents[this.props.linkIndex]["linkLinkArray"] = false;
+                                                                    this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"] = event.target.checked; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    // this.context.displayComponents[this.props.linkIndex]["linkReturnValue"] = [ {"linkarray": this.context.displayComponents[this.props.linkIndex]["linkLinkArray"]}, {"linkurl": this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"]} ]; 
+                                                                    console.log("Display Components", this.context.displayComponents);
                                                                 } 
                                                             }
                                                 } 
@@ -84,81 +84,42 @@ export default class LinkComponent extends Component {
                                 </>
                             </div>
                             <div className="form-group">
-                                <label className="mr-2"><b>Conditional Logic</b></label>
-                                <label className="switch">
-                                    <input 
-                                        type="checkbox" 
-                                        onClick={(event)=>{
-                                                            if(event.target.checked){
-                                                                this.setState({conditionalLogic: "yes"}); 
-                                                                this.context.displayComponents[this.props.linkIndex]["linkConditionalLogic"] = 1; 
-                                                                this.context.setConditionalLogicLinkArray(this.context.displayComponents[this.props.linkIndex]["linkConditionalLogic"]); 
-                                                            } else {
-                                                                this.setState({conditionalLogic: "no"}); 
-                                                                this.context.displayComponents[this.props.linkIndex]["linkConditionalLogic"] = 0; 
-                                                                this.context.setConditionalLogicLinkArray(this.context.displayComponents[this.props.linkIndex]["linkConditionalLogic"]); 
-                                                            } 
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
-                                </label>
-                            </div>
-                            <div className="form-group">
-                                <label><b>Wrapper Attributes</b></label>
-                                <div className="d-flex">
-                                    <div className="ml-5">
-                                        <label className="border mb-0">width</label>
-                                            <input 
-                                                className="form-control" 
-                                                type="number" 
-                                                onBlur={(event)=>{
-                                                                    if(this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributesWidth"] == "") { 
-                                                                        console.log("width"); 
-                                                                        this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributes"] = [{"width": ""}, {"class": ""}, {"id": ""}]; 
-                                                                    } 
-                                                                    var width = {"width" : event.target.value}; 
-                                                                    this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributes"][0] = width; 
-                                                                    this.context.setWrapperAttributesLinkArray(this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributes"]); 
-                                                                }
-                                                        }
-                                            ></input>
-                                        <label className="border mb-0 ">%</label><br></br>
-                                    </div>
-                                    <div className="ml-5">
-                                        <label className="border mb-0">class</label>
+                                    <label><b>Conditional Logic</b></label>
+                                    <label className="switch">
                                         <input 
-                                            className="form-control" 
-                                            type="text" 
-                                            onBlur={(event)=>{ 
-                                                                if(this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributesClass"] == "") { 
-                                                                    console.log("class"); 
-                                                                    this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributes"] = [{"width": ""}, {"class": ""}, {"id": ""}]; 
+                                            type="checkbox" 
+                                            checked = { this.context.displayComponents[this.props.linkIndex]["linkConditionalLogic"] }
+                                            onClick={(event)=>{
+                                                                this.context.displayComponents[this.props.linkIndex]["linkConditionalLogic"] = event.target.checked; 
+                                                                if(event.target.checked){
+                                                                    this.setState({conditionalLogic: "yes"});                                                                   
+                                                                } else {
+                                                                    this.setState({conditionalLogic: "no"}); 
                                                                 } 
-                                                                var classWrapper = {"class" : event.target.value}; 
-                                                                this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributes"][1] = classWrapper; 
-                                                                this.context.setWrapperAttributesLinkArray(this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributes"]); 
                                                             }
-                                                    }>
-                                        </input>
-                                    </div>
-                                    <div className="ml-5">
-                                        <label className="border mb-0">id</label>
-                                        <input 
-                                            className="form-control" 
-                                            type="text" 
-                                            onBlur={(event)=>{ 
-                                                                if(this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributesId"] == "") { 
-                                                                    console.log("id"); this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributes"] = [{"width": ""}, {"class": ""}, {"id": ""}]; 
-                                                                } 
-                                                                var id = {"id" : event.target.value}; this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributes"][2] = id; 
-                                                                this.context.setWrapperAttributesLinkArray(this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributes"]); 
-                                                            }
-                                                    }>
-                                        </input>
-                                    </div>
-                                </div>
+                                                    }
+                                        />
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>  
+                                    </label>
                             </div>
+                            <div className="form-group">   
+                                <label><b>Wrapper Attributes</b></label><br></br>
+                                    <div className="d-flex">
+                                        <div className="ml-5">
+                                            <label className="border mb-0">width</label>
+                                                <input className="form-control" type="number" id="linkwrapperattributeswidth" name="linkwrapperattributeswidth"  onChange={(event)=>{ this.context.displayComponents[this.props.linkIndex]["linkwrapperattributeswidth"] =event.target.value; console.log("Display Components", this.context.displayComponents);}}></input>
+                                            <label className="border mb-0 ">%</label><br></br>
+                                        </div>
+                                        <div className="ml-5">
+                                            <label className="border mb-0">class</label>
+                                                <input className="form-control" type="text" id="linkwrapperattributesclass" name="linkwrapperattributesclass" onChange={(event)=>{ this.context.displayComponents[this.props.linkIndex]["linkwrapperattributesclass"] = event.target.value; console.log("Display Components", this.context.displayComponents);}}></input><br></br>
+                                        </div>
+                                        <div className="ml-5">
+                                            <label className="border mb-0">id</label>
+                                                <input className="form-control" type="text" id="linkwrapperattributesid" name="linkwrapperattributesid" onChange={(event)=>{ this.context.displayComponents[this.props.linkIndex]["linkwrapperattributesid"] =event.target.value; console.log("Display Components", this.context.displayComponents);}}></input>
+                                        </div>
+                                    </div>
+                            </div>           
                         </div>
                     </div>
                 </div>
