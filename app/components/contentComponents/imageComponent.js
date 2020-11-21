@@ -80,51 +80,42 @@ export default class ImageComponent extends Component {
                                 <label><b>Return Format</b></label><br></br>
                                 
                                     <input type="radio" id="imagearrayreturnvalue" value="imagearrayreturnvalue" 
-                                    checked={(this.context.displayComponents[this.props.imageIndex]["radiobuttonimagearray"] == 1) ? true : false} 
-                                        onClick={(event) => { if(event.target.checked){
-                                            this.context.displayComponents[this.props.imageIndex]["radiobuttonimagearray"] = 1; 
-                                            this.context.displayComponents[this.props.imageIndex]["radiobuttonimageurl"] = 0; 
-                                            this.context.displayComponents[this.props.imageIndex]["radiobuttonimageid"] = 0; 
-                                        this.context.setImageArrayImageArray(this.context.displayComponents[this.props.imageIndex]["radiobuttonimagearray"]); 
-                                        this.context.setImageUrlImageArray(this.context.displayComponents[this.props.imageIndex]["radiobuttonimageurl"]); 
-                                        this.context.setImageIdImageArray(this.context.displayComponents[this.props.imageIndex]["radiobuttonimageid"]);
-                                        this.context.displayComponents[this.props.imageIndex]["radiobuttonreturnvalue"] = [
-                                            {"value" : this.context.displayComponents[this.props.imageIndex]["radiobuttonimagearray"]}, 
-                                            {"label": this.context.displayComponents[this.props.imageIndex]["radiobuttonimageurl"]}, 
-                                            {"bothArray": this.context.displayComponents[this.props.imageIndex]["radiobuttonimageid"]} ];
-                                        console.log("Display Components", this.context.displayComponents); } }}/>
+                                    checked={this.context.displayComponents[this.props.imageIndex]["radiobuttonimagearray"]} 
+                                        onClick={(event) => { 
+                                            if(event.target.checked){
+                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonimagearray"] = event.target.value; 
+                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonimageurl"] = false; 
+                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonimageid"] = false; 
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                            }
+                                        console.log("Display Components", this.context.displayComponents); 
+                                        }}/>
                                 <label for="imagearrayreturnvalue">Image Array</label>
                                 
                                 <input type="radio" id="imageurlreturnvalue" value="imageurlreturnvalue" 
-                                    checked={(this.context.displayComponents[this.props.imageIndex]["radiobuttonimageurl"] == 1) ? true : false}
-                                        onClick={(event) => { if(event.target.checked) { 
-                                            this.context.displayComponents[this.props.imageIndex]["radiobuttonimageurl"] = 1; 
-                                            this.context.displayComponents[this.props.imageIndex]["radiobuttonimageid"] = 0; 
-                                            this.context.displayComponents[this.props.imageIndex]["radiobuttonimagearray"] = 0; 
-                                        this.context.setImageUrlImageArray(this.context.displayComponents[this.props.imageIndex]["radiobuttonimageurl"]); 
-                                        this.context.setImageIdImageArray(this.context.displayComponents[this.props.imageIndex]["radiobuttonimageid"]); 
-                                        this.context.setImageArrayImageArray(this.context.displayComponents[this.props.imageIndex]["radiobuttonimagearray"]); 
-                                        this.context.displayComponents[this.props.imageIndex]["radiobuttonreturnvalue"] = [
-                                            {"value" : this.context.displayComponents[this.props.imageIndex]["radiobuttonimagearray"]}, 
-                                            {"label": this.context.displayComponents[this.props.imageIndex]["radiobuttonimageurl"]}, 
-                                            {"bothArray": this.context.displayComponents[this.props.imageIndex]["radiobuttonimageid"]} ]; 
-                                        console.log("Display Components", this.context.displayComponents); } }} />
+                                    checked={this.context.displayComponents[this.props.imageIndex]["radiobuttonimageurl"]}
+                                        onClick={(event) => { 
+                                            if(event.target.checked) { 
+                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonimageurl"] = event.target.value; 
+                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonimageid"] = false; 
+                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonimagearray"] = false; 
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                            }
+                                            console.log("Display Components", this.context.displayComponents); 
+                                         }} />
                                 <label for="imageurlreturnvalue">Image url</label>
                             
                                 <input type="radio" id="imageidarrayreturnvalue" value="imageidarrayreturnvalue" 
                                     checked={(this.context.displayComponents[this.props.imageIndex]["radiobuttonimageid"] == 1) ? true : false} 
-                                        onClick={(event) => { if(event.target.checked){
-                                            this.context.displayComponents[this.props.imageIndex]["radiobuttonimageid"] = 1; 
-                                            this.context.displayComponents[this.props.imageIndex]["radiobuttonimagearray"] = 0; 
-                                            this.context.displayComponents[this.props.imageIndex]["radiobuttonimageurl"] = 0; 
-                                        this.context.setImageIdImageArray(this.context.displayComponents[this.props.imageIndex]["radiobuttonimageid"]); 
-                                        this.context.setImageArrayImageArray(this.context.displayComponents[this.props.imageIndex]["radiobuttonimagearray"]); 
-                                        this.context.setImageUrlImageArray(this.context.displayComponents[this.props.imageIndex]["radiobuttonimageurl"]); 
-                                        this.context.displayComponents[this.props.imageIndex]["radiobuttonreturnvalue"] = [
-                                            {"value" : this.context.displayComponents[this.props.imageIndex]["radiobuttonimagearray"]}, 
-                                            {"label": this.context.displayComponents[this.props.imageIndex]["radiobuttonimageurl"]}, 
-                                            {"bothArray": this.context.displayComponents[this.props.imageIndex]["radiobuttonimageid"]} ]; 
-                                        console.log("Display Components", this.context.displayComponents); } }} />
+                                        onClick={(event) => { 
+                                            if(event.target.checked){
+                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonimageid"] = 1; 
+                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonimagearray"] = 0; 
+                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonimageurl"] = 0; 
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                            }
+                                        console.log("Display Components", this.context.displayComponents); 
+                                        }} />
                                 <label for="imageidarrayreturnvalue">Image id</label>
                             </div>
                             <div className="form-group"> 
@@ -137,30 +128,25 @@ export default class ImageComponent extends Component {
                             <div className="form-group">
                                 <label><b>Library</b></label><br></br>
                                 <input type="radio" id="libraryall" value="libraryall" 
-                                    checked={(this.context.displayComponents[this.props.imageIndex]["libraryall"] == 1) ? true : false} 
-                                    onClick={(event)=>{ if(event.target.checked) { 
-                                        this.context.displayComponents[this.props.imageIndex]["libraryall"] = 1; 
-                                        this.context.displayComponents[this.props.imageIndex]["libararyuploadtopost"] = 0; 
-                                    this.context.setAllImageArray(this.context.displayComponents[this.props.imageIndex]["libraryall"]); 
-                                    this.context.setUploadedToPostImageArray(this.context.displayComponents[this.props.imageIndex]["libararyuploadtopost"]); 
-                                    this.context.displayComponents[this.props.imageIndex]["libary"]=[
-                                        {"all": this.context.displayComponents[this.props.imageIndex]["libraryall"]},
-                                        {"uploadedToPost": this.context.displayComponents[this.props.imageIndex]["libararyuploadtopost"]}]; 
-                                    console.log("Display Components", this.context.displayComponents); } }}
+                                    checked={this.context.displayComponents[this.props.imageIndex]["libraryall"]} 
+                                    onClick={(event)=>{ 
+                                        if(event.target.checked) { 
+                                            this.context.displayComponents[this.props.imageIndex]["libraryall"] = event.target.value; 
+                                            this.context.displayComponents[this.props.imageIndex]["libararyuploadtopost"] = false;
+                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                        } 
+                                    console.log("Display Components", this.context.displayComponents);  }}
                                 />
                                 <label for="libraryall">All</label>
 
                                 <input type="radio" id="libraryall" value="libraryall" 
-                                    checked={(this.context.displayComponents[this.props.imageIndex]["libararyuploadtopost"] == 1) ? true : false} 
+                                    checked={this.context.displayComponents[this.props.imageIndex]["libararyuploadtopost"]} 
                                     onClick={(event)=>{ if(event.target.checked) { 
-                                        this.context.displayComponents[this.props.imageIndex]["libararyuploadtopost"] = 1; 
-                                        this.context.displayComponents[this.props.imageIndex]["libraryall"] = 0; 
-                                    this.context.setUploadedToPostImageArray(this.context.displayComponents[this.props.imageIndex]["libararyuploadtopost"]); 
-                                    this.context.setAllImageArray(this.context.displayComponents[this.props.imageIndex]["libraryall"]); 
-                                    this.context.displayComponents[this.props.imageIndex]["libary"]=[
-                                        {"all": this.context.displayComponents[this.props.imageIndex]["libararyuploadtopost"]},
-                                        {"uploadedToPost": this.context.displayComponents[this.props.imageIndex]["libraryall"]}]; 
-                                    console.log("Display Components", this.context.displayComponents); } }}
+                                        this.context.displayComponents[this.props.imageIndex]["libararyuploadtopost"] = event.target.value; 
+                                        this.context.displayComponents[this.props.imageIndex]["libraryall"] = false; 
+                                        this.context.setDisplayComponents(this.context.displayComponents); 
+                                    }
+                                    console.log("Display Components", this.context.displayComponents);  }}
                                 />
                                 <label for="libraryall">Uploaded to post</label>
                             </div>

@@ -67,81 +67,67 @@ export default class FileComponent extends Component {
                                 <label><b>Return Format</b></label><br></br>
                                 
                                     <input type="radio" id="filearrayreturnvalue" value="filearrayreturnvalue" 
-                                    checked={(this.context.displayComponents[this.props.fileIndex]["radiobuttonfilearray"] == 1) ? true : false} 
-                                        onClick={(event) => { if(event.target.checked){
-                                            this.context.displayComponents[this.props.fileIndex]["radiobuttonfilearray"] = 1; 
-                                            this.context.displayComponents[this.props.fileIndex]["radiobuttonfileurl"] = 0; 
-                                            this.context.displayComponents[this.props.fileIndex]["radiobuttonfileid"] = 0; 
-                                        this.context.setFileArrayFileArray(this.context.displayComponents[this.props.fileIndex]["radiobuttonfilearray"]); 
-                                        this.context.setFileUrlFileArray(this.context.displayComponents[this.props.fileIndex]["radiobuttonfileurl"]); 
-                                        this.context.setFileIdFileArray(this.context.displayComponents[this.props.fileIndex]["radiobuttonfileid"]);
-                                        this.context.displayComponents[this.props.fileIndex]["radiobuttonreturnvalue"] = [
-                                            {"value" : this.context.displayComponents[this.props.fileIndex]["radiobuttonfilearray"]}, 
-                                            {"label": this.context.displayComponents[this.props.fileIndex]["radiobuttonfileurl"]}, 
-                                            {"bothArray": this.context.displayComponents[this.props.fileIndex]["radiobuttonfileid"]} ];
-                                        console.log("Display Components", this.context.displayComponents); } }}/>
+                                    checked={this.context.displayComponents[this.props.fileIndex]["radiobuttonfilearray"]} 
+                                        onClick={(event) => { 
+                                            if(event.target.checked){
+                                                this.context.displayComponents[this.props.fileIndex]["radiobuttonfilearray"] = event.target.value; 
+                                                this.context.displayComponents[this.props.fileIndex]["radiobuttonfileurl"] = false; 
+                                                this.context.displayComponents[this.props.fileIndex]["radiobuttonfileid"] = false; 
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                            }
+                                            console.log("Display Components", this.context.displayComponents); 
+                                        }}/>
                                 <label for="filearrayreturnvalue">File Array</label>
                                 
                                 <input type="radio" id="fileurlreturnvalue" value="fileurlreturnvalue" 
-                                    checked={(this.context.displayComponents[this.props.fileIndex]["radiobuttonfileurl"] == 1) ? true : false}
-                                        onClick={(event) => { if(event.target.checked) { 
-                                            this.context.displayComponents[this.props.fileIndex]["radiobuttonfileurl"] = 1; 
-                                            this.context.displayComponents[this.props.fileIndex]["radiobuttonfileid"] = 0; 
-                                            this.context.displayComponents[this.props.fileIndex]["radiobuttonfilearray"] = 0; 
-                                        this.context.setFileUrlFileArray(this.context.displayComponents[this.props.fileIndex]["radiobuttonfileurl"]); 
-                                        this.context.setFileIdFileArray(this.context.displayComponents[this.props.fileIndex]["radiobuttonfileid"]); 
-                                        this.context.setFileArrayFileArray(this.context.displayComponents[this.props.fileIndex]["radiobuttonfilearray"]); 
-                                        this.context.displayComponents[this.props.fileIndex]["radiobuttonreturnvalue"] = [
-                                            {"value" : this.context.displayComponents[this.props.fileIndex]["radiobuttonfilearray"]}, 
-                                            {"label": this.context.displayComponents[this.props.fileIndex]["radiobuttonfileurl"]}, 
-                                            {"bothArray": this.context.displayComponents[this.props.fileIndex]["radiobuttonfileid"]} ]; 
-                                        console.log("Display Components", this.context.displayComponents); } }} />
+                                    checked={this.context.displayComponents[this.props.fileIndex]["radiobuttonfileurl"]}
+                                        onClick={(event) => { 
+                                            if(event.target.checked) { 
+                                                this.context.displayComponents[this.props.fileIndex]["radiobuttonfileurl"] = event.target.value; 
+                                                this.context.displayComponents[this.props.fileIndex]["radiobuttonfileid"] = false; 
+                                                this.context.displayComponents[this.props.fileIndex]["radiobuttonfilearray"] = false; 
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                            }
+                                            console.log("Display Components", this.context.displayComponents); 
+                                        }} />
                                 <label for="fileurlreturnvalue">File url</label>
                             
                                 <input type="radio" id="fileidarrayreturnvalue" value="fileidarrayreturnvalue" 
-                                    checked={(this.context.displayComponents[this.props.fileIndex]["radiobuttonfileid"] == 1) ? true : false} 
-                                        onClick={(event) => { if(event.target.checked){
-                                            this.context.displayComponents[this.props.fileIndex]["radiobuttonfileid"] = 1; 
-                                            this.context.displayComponents[this.props.fileIndex]["radiobuttonfilearray"] = 0; 
-                                            this.context.displayComponents[this.props.fileIndex]["radiobuttonfileurl"] = 0; 
-                                        this.context.setFileIdFileArray(this.context.displayComponents[this.props.fileIndex]["radiobuttonfileid"]); 
-                                        this.context.setFileArrayFileArray(this.context.displayComponents[this.props.fileIndex]["radiobuttonfilearray"]); 
-                                        this.context.setFileUrlFileArray(this.context.displayComponents[this.props.fileIndex]["radiobuttonfileurl"]); 
-                                        this.context.displayComponents[this.props.fileIndex]["radiobuttonreturnvalue"] = [
-                                            {"value" : this.context.displayComponents[this.props.fileIndex]["radiobuttonfilearray"]}, 
-                                            {"label": this.context.displayComponents[this.props.fileIndex]["radiobuttonfileurl"]}, 
-                                            {"bothArray": this.context.displayComponents[this.props.fileIndex]["radiobuttonfileid"]} ]; 
-                                        console.log("Display Components", this.context.displayComponents); } }} />
+                                    checked={this.context.displayComponents[this.props.fileIndex]["radiobuttonfileid"]} 
+                                        onClick={(event) => { 
+                                            if(event.target.checked){
+                                            this.context.displayComponents[this.props.fileIndex]["radiobuttonfileid"] = event.target.value; 
+                                            this.context.displayComponents[this.props.fileIndex]["radiobuttonfilearray"] = false; 
+                                            this.context.displayComponents[this.props.fileIndex]["radiobuttonfileurl"] = false;
+                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                        }
+                                        console.log("Display Components", this.context.displayComponents); 
+                                        }} />
                                 <label for="fileidarrayreturnvalue">File id</label>
                             </div>
                             <div className="form-group">
                                 <label><b>Library</b></label><br></br>
                                 <input type="radio" id="libraryall" value="libraryall" 
-                                    checked={(this.context.displayComponents[this.props.fileIndex]["libraryall"] == 1) ? true : false} 
-                                    onClick={(event)=>{ if(event.target.checked) { 
-                                        this.context.displayComponents[this.props.fileIndex]["libraryall"] = 1; 
-                                        this.context.displayComponents[this.props.fileIndex]["libararyuploadtopost"] = 0; 
-                                    this.context.setAllFileArray(this.context.displayComponents[this.props.fileIndex]["libraryall"]); 
-                                    this.context.setUploadedToPostFileArray(this.context.displayComponents[this.props.fileIndex]["libararyuploadtopost"]); 
-                                    this.context.displayComponents[this.props.fileIndex]["libary"]=[
-                                        {"all": this.context.displayComponents[this.props.fileIndex]["libraryall"]},
-                                        {"uploadedToPost": this.context.displayComponents[this.props.fileIndex]["libararyuploadtopost"]}]; 
-                                    console.log("Display Components", this.context.displayComponents); } }}
-                                />
+                                    checked={this.context.displayComponents[this.props.fileIndex]["libraryall"]} 
+                                    onClick={(event)=>{ 
+                                        if(event.target.checked) { 
+                                            this.context.displayComponents[this.props.fileIndex]["libraryall"] = event.target.value; 
+                                            this.context.displayComponents[this.props.fileIndex]["libararyuploadtopost"] = false; 
+                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                        }
+                                    console.log("Display Components", this.context.displayComponents); 
+                                }}/>
                                 <label for="libraryall">All</label>
 
                                 <input type="radio" id="libraryall" value="libraryall" 
-                                    checked={(this.context.displayComponents[this.props.fileIndex]["libararyuploadtopost"] == 1) ? true : false} 
+                                    checked={this.context.displayComponents[this.props.fileIndex]["libararyuploadtopost"]} 
                                     onClick={(event)=>{ if(event.target.checked) { 
-                                        this.context.displayComponents[this.props.fileIndex]["libararyuploadtopost"] = 1; 
-                                        this.context.displayComponents[this.props.fileIndex]["libraryall"] = 0; 
-                                    this.context.setUploadedToPostFileArray(this.context.displayComponents[this.props.fileIndex]["libararyuploadtopost"]); 
-                                    this.context.setAllFileArray(this.context.displayComponents[this.props.fileIndex]["libraryall"]); 
-                                    this.context.displayComponents[this.props.fileIndex]["libary"]=[
-                                        {"all": this.context.displayComponents[this.props.fileIndex]["libararyuploadtopost"]},
-                                        {"uploadedToPost": this.context.displayComponents[this.props.fileIndex]["libraryall"]}]; 
-                                    console.log("Display Components", this.context.displayComponents); } }}
-                                />
+                                        this.context.displayComponents[this.props.fileIndex]["libararyuploadtopost"] = event.target.value; 
+                                        this.context.displayComponents[this.props.fileIndex]["libraryall"] = false; 
+                                        this.context.setDisplayComponents(this.context.displayComponents); 
+                                    }
+                                    console.log("Display Components", this.context.displayComponents); 
+                                }}/>
                                 <label for="libraryall">Uploaded to post</label>
                             </div>
                             <div className="form-group">   
