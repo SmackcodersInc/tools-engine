@@ -1,14 +1,16 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
+import Index from '../index.js'
 
-export default class MessageComponent extends Component {
+export default class GroupComponent extends Component {
     static contextType = AppContext;
     constructor(props) {
         super(props);
 		this.state = {
             showGroupComponentFields: false,
             toggleDisplay: "no",
-            showCloseField: false
+            showCloseField: false,
+            showSubField: false,
         }
     }
 
@@ -107,6 +109,8 @@ export default class MessageComponent extends Component {
                             </div>
                             <div className="form-group">
                                 <label for="groupsubfields"><b>Sub Fields</b></label><br></br>
+                                <button onClick={(event) => {this.setState({showSubField: true})}}>Add Field</button>
+                                {(this.state.showSubField) ? <Index /> : ""}
                             </div>
                             <div className="form-group">
                                 <label for="groupconditional"><b>Conditional Logic</b></label><br></br>
