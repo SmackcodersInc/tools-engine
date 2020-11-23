@@ -51,13 +51,12 @@ export default class TrueFalseComponent extends Component {
                                     id="default" 
                                     name="default" 
                                     value="default" 
+                                    checked = { this.context.displayComponents[this.props.trueFalseIndex]["trueFalseDefault"] }
                                     onClick={(event)=>{ 
                                                         if(event.target.checked) { 
-                                                            this.context.displayComponents[this.props.trueFalseIndex]["trueFalseDefault"] = 1; 
-                                                            this.context.setDefaultTrueFalseArray(this.context.displayComponents[this.props.trueFalseIndex]["trueFalseDefault"]); 
+                                                            this.context.displayComponents[this.props.trueFalseIndex]["trueFalseDefault"] = true; 
                                                         } else{ 
-                                                            this.context.displayComponents[this.props.trueFalseIndex]["trueFalseDefault"] = 0; 
-                                                            this.context.setDefaultTrueFalseArray(this.context.displayComponents[this.props.trueFalseIndex]["trueFalseDefault"]);
+                                                            this.context.displayComponents[this.props.trueFalseIndex]["trueFalseDefault"] = false; 
                                                         }
                                                     } 
                                             }
@@ -68,14 +67,14 @@ export default class TrueFalseComponent extends Component {
                                 <label className="switch">
                                     <input 
                                         type="checkbox" 
+                                        checked = { this.context.displayComponents[this.props.trueFalseIndex]["trueFalseStylisedUi"] }
                                         onClick={(event)=>{
                                                             if(event.target.checked){
                                                                 this.setState({stylisedUI: "yes"}); 
-                                                                this.context.displayComponents[this.props.trueFalseIndex]["trueFalseStylisedUi"] = 1; 
-                                                                this.context.setStylisedUiTrueFalseArray(this.context.displayComponents[this.props.trueFalseIndex]["trueFalseStylisedUi"]); 
+                                                                this.context.displayComponents[this.props.trueFalseIndex]["trueFalseStylisedUi"] = event.target.checked; 
                                                             } else { 
-                                                                this.setState({stylisedUI: "no"}); this.context.displayComponents[this.props.trueFalseIndex]["trueFalseStylisedUi"] = 0; 
-                                                                this.context.setStylisedUiTrueFalseArray(this.context.displayComponents[this.props.trueFalseIndex]["trueFalseStylisedUi"]); 
+                                                                this.setState({stylisedUI: "no"}); 
+                                                                this.context.displayComponents[this.props.trueFalseIndex]["trueFalseStylisedUi"] = false; 
                                                             } 
                                                         }
                                                 }
@@ -88,15 +87,14 @@ export default class TrueFalseComponent extends Component {
                                 <label className="switch">
                                     <input 
                                         type="checkbox" 
+                                        checked = { this.context.displayComponents[this.props.trueFalseIndex]["trueFalseConditionalLogic"] }
                                         onClick={(event)=>{
                                                             if(event.target.checked){
                                                                 this.setState({conditionalLogic: "yes"}); 
-                                                                this.context.displayComponents[this.props.trueFalseIndex]["trueFalseConditionalLogic"] = 1; 
-                                                                this.context.setConditionalLogicTrueFalseArray(this.context.displayComponents[this.props.trueFalseIndex]["trueFalseConditionalLogic"]); 
+                                                                this.context.displayComponents[this.props.trueFalseIndex]["trueFalseConditionalLogic"] = event.target.checked; 
                                                             } else {
                                                                 this.setState({conditionalLogic: "no"}); 
-                                                                this.context.displayComponents[this.props.trueFalseIndex]["trueFalseConditionalLogic"] = 0; 
-                                                                this.context.setConditionalLogicTrueFalseArray(this.context.displayComponents[this.props.trueFalseIndex]["trueFalseConditionalLogic"]); 
+                                                                this.context.displayComponents[this.props.trueFalseIndex]["trueFalseConditionalLogic"] = false; 
                                                             } 
                                                         }
                                                 }
@@ -104,61 +102,57 @@ export default class TrueFalseComponent extends Component {
                                     <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                 </label>
                             </div>
-                            <div className="form-group">
-                                <label><b>Wrapper Attributes</b></label>
+                            <div className="form-group">   
+                                <label><b>Wrapper Attributes</b></label><br></br>
                                 <div className="d-flex">
                                     <div className="ml-5">
                                         <label className="border mb-0">width</label>
                                             <input 
                                                 className="form-control" 
                                                 type="number" 
-                                                onBlur={(event)=>{
-                                                                    if(this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesWidth"] == "") { 
-                                                                        console.log("width"); 
-                                                                        this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributes"] = [{"width": ""}, {"class": ""}, {"id": ""}]; 
-                                                                    } 
-                                                                    var width = {"width" : event.target.value}; 
-                                                                    this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributes"][0] = width; 
-                                                                    this.context.setWrapperAttributesTrueFalseArray(this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributes"]); 
-                                                                }
+                                                id="truefalsewrapperattributeswidth" 
+                                                name="truefalsewrapperattributeswidth" 
+                                                value = { this.context.displayComponents[this.props.trueFalseIndex]["truefalsewrapperattributeswidth"] }
+                                                onChange={(event)=> { 
+                                                                        this.context.displayComponents[this.props.trueFalseIndex]["truefalsewrapperattributeswidth"] =event.target.value; 
+                                                                        console.log("Display Components", this.context.displayComponents);
+                                                                    }
                                                         }
-                                            ></input>
+                                            />
                                         <label className="border mb-0 ">%</label><br></br>
                                     </div>
                                     <div className="ml-5">
                                         <label className="border mb-0">class</label>
-                                        <input 
-                                            className="form-control" 
-                                            type="text" 
-                                            onBlur={(event)=>{ 
-                                                                if(this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesClass"] == "") { 
-                                                                    console.log("class"); 
-                                                                    this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributes"] = [{"width": ""}, {"class": ""}, {"id": ""}]; 
-                                                                } 
-                                                                var classWrapper = {"class" : event.target.value}; 
-                                                                this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributes"][1] = classWrapper; 
-                                                                this.context.setWrapperAttributesTrueFalseArray(this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributes"]); 
-                                                            }
-                                                    }>
-                                        </input>
+                                            <input 
+                                                className="form-control" 
+                                                type="text" 
+                                                id="truefalsewrapperattributesclass" 
+                                                name="truefalsewrapperattributesclass"
+                                                value = { this.context.displayComponents[this.props.trueFalseIndex]["truefalsewrapperattributesclass"] } 
+                                                onChange={(event)=> {   
+                                                                        this.context.displayComponents[this.props.trueFalseIndex]["truefalsewrapperattributesclass"] = event.target.value; 
+                                                                        console.log("Display Components", this.context.displayComponents);
+                                                                    }
+                                                        }
+                                            />
+                                            <br></br>
                                     </div>
                                     <div className="ml-5">
                                         <label className="border mb-0">id</label>
-                                        <input 
-                                            className="form-control" 
-                                            type="text" 
-                                            onBlur={(event)=>{ 
-                                                                if(this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesId"] == "") { 
-                                                                    console.log("id"); this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributes"] = [{"width": ""}, {"class": ""}, {"id": ""}]; 
-                                                                } 
-                                                                var id = {"id" : event.target.value}; this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributes"][2] = id; 
-                                                                this.context.setWrapperAttributesTrueFalseArray(this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributes"]); 
-                                                            }
-                                                    }>
-                                        </input>
+                                            <input 
+                                                className="form-control" 
+                                                type="text" id="truefalsewrapperattributesid" 
+                                                name="truefalsewrapperattributesid" 
+                                                value={ this.context.displayComponents[this.props.trueFalseIndex]["truefalsewrapperattributesid"] }
+                                                onChange={(event)=>{ 
+                                                                        this.context.displayComponents[this.props.trueFalseIndex]["truefalsewrapperattributesid"] =event.target.value; 
+                                                                        console.log("Display Components", this.context.displayComponents);
+                                                                    }
+                                                        }
+                                            />
                                     </div>
                                 </div>
-                            </div>
+                            </div>       
                         </div>
                     </div>
                 </div>

@@ -64,53 +64,141 @@ export default class SelectComponent extends Component {
                             <div className="form-group">
                                 <label><b>Allow Null?</b></label>
                                 <label className="switch">
-                                    <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({allowNull: "yes"}); this.context.displayComponents[this.props.selectIndex]["selectallowNull"] = 1; this.context.setAllowNullSelectArray(this.context.displayComponents[this.props.selectIndex]["selectallowNull"] ); } else {this.setState({allowNull: "no"}); this.context.displayComponents[this.props.selectIndex]["selectallowNull"]  = 0; this.context.setAllowNullSelectArray(this.context.displayComponents[this.props.selectIndex]["selectallowNull"] ); }  }}/>
+                                    <input type="checkbox" 
+                                        onClick={(event)=>  {
+                                                                if(event.target.checked){
+                                                                    this.setState({allowNull: "yes"}); 
+                                                                    this.context.displayComponents[this.props.selectIndex]["selectallowNull"] = event.target.checked; 
+                                                                } 
+                                                                else {
+                                                                    this.setState({allowNull: "no"}); 
+                                                                    this.context.displayComponents[this.props.selectIndex]["selectallowNull"]  = false; 
+                                                                }  
+                                                            }
+                                                }
+                                    />
                                     <span className="slider" style={{textAlign: (this.state.allowNull == "yes") ? "left" : "right"}}>{this.state.allowNull}</span>
                                 </label>
                             </div>
                             <div className="form-group">
                                 <label><b>Select multiple values?</b></label>
                                 <label className="switch">
-                                    <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({selectMultipleValues: "yes"}); this.context.displayComponents[this.props.selectIndex]["selectMultipleValues"] = 1; this.context.setSelectMultipleValuesSelectArray(this.context.displayComponents[this.props.selectIndex]["selectMultipleValues"]); } else {this.setState({selectMultipleValues: "no"}); this.context.displayComponents[this.props.selectIndex]["selectMultipleValues"] = 0; this.context.setSelectMultipleValuesSelectArray(this.context.displayComponents[this.props.selectIndex]["selectMultipleValues"]); }  }}/>
+                                    <input type="checkbox"
+                                        checked={this.context.displayComponents[this.props.selectIndex]["selectMultipleValues"]} 
+                                        onClick={(event)=>  {
+                                                                if(event.target.checked){
+                                                                    this.setState({selectMultipleValues: "yes"}); 
+                                                                    this.context.displayComponents[this.props.selectIndex]["selectMultipleValues"] = event.target.checked; 
+                                                                } 
+                                                                else {
+                                                                    this.setState({selectMultipleValues: "no"}); 
+                                                                    this.context.displayComponents[this.props.selectIndex]["selectMultipleValues"] = false; 
+                                                                }  
+                                                            }
+                                                }
+                                    />
                                     <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "yes") ? "left" : "right"}}>{this.state.selectMultipleValues}</span>
                                 </label>
                             </div>
                             <div className="form-group">
                                 <label><b>Stylised UI</b></label>
                                 <label className="switch">
-                                    <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({stylisedUI: "yes"}); this.context.displayComponents[this.props.selectIndex]["selectstylisedUI"] = 1; this.context.setStylisedUiSelectArray(this.context.displayComponents[this.props.selectIndex]["selectstylisedUI"]); } else {this.setState({stylisedUI: "no"}); this.context.displayComponents[this.props.selectIndex]["selectstylisedUI"] = 0; this.context.setStylisedUiSelectArray(this.context.displayComponents[this.props.selectIndex]["selectstylisedUI"]); } }}/>
+                                    <input type="checkbox" onClick={(event)=>{
+                                                                                if(event.target.checked){
+                                                                                    this.setState({stylisedUI: "yes"}); 
+                                                                                    this.context.displayComponents[this.props.selectIndex]["selectstylisedUI"] = true; 
+                                                                                } 
+                                                                                else {
+                                                                                    this.setState({stylisedUI: "no"}); 
+                                                                                    this.context.displayComponents[this.props.selectIndex]["selectstylisedUI"] = false; 
+                                                                                } 
+                                                                            }
+                                                                    }
+                                    />
                                     <span className="slider" style={{textAlign: (this.state.stylisedUI == "yes") ? "left" : "right"}}>{this.state.stylisedUI}</span>
                                 </label>
                             </div>
                             <div className="form-group">
                                 <label><b>Return Format</b></label>
-                                <Select value={this.context.displayComponents[this.props.selectIndex]["selectreturnFormat"]} options={this.optionsReturnFormat} onChange={(value) => {this.context.displayComponents[this.props.selectIndex]["selectreturnFormat"] = value; this.context.setReturnFormatSelectArray(this.context.displayComponents[this.props.selectIndex]["selectreturnFormat"]); }}></Select>
+                                <Select value={this.context.displayComponents[this.props.selectIndex]["selectreturnFormat"]} options={this.optionsReturnFormat} 
+                                    onChange={  (value) => {
+                                                                this.context.displayComponents[this.props.selectIndex]["selectreturnFormat"] = value; 
+                                                            }
+                                             }
+                                >                                    
+                                </Select>
                             </div>
                             <div className="form-group">
                                 <label><b>Conditional Logic</b></label>
                                 <label className="switch">
-                                    <input type="checkbox" onClick={(event)=>{if(event.target.checked){this.setState({conditionalLogic: "yes"}); this.context.displayComponents[this.props.selectIndex]["selectconditionalLogic"] = 1; this.context.setConditionalLogicSelectArray(this.context.displayComponents[this.props.selectIndex]["selectconditionalLogic"]); } else {this.setState({conditionalLogic: "no"}); this.context.displayComponents[this.props.selectIndex]["selectconditionalLogic"] = 0; this.context.setConditionalLogicSelectArray(this.context.displayComponents[this.props.selectIndex]["selectconditionalLogic"]); }  }}/>
+                                    <input 
+                                        type="checkbox"
+                                        checked={ this.context.displayComponents[this.props.selectIndex]["selectconditionalLogic"] } 
+                                        onClick={(event) => {
+                                                                if(event.target.checked){
+                                                                    this.setState({conditionalLogic: "yes"}); 
+                                                                    this.context.displayComponents[this.props.selectIndex]["selectconditionalLogic"] = 1; 
+                                                                } else {
+                                                                    this.setState({conditionalLogic: "no"}); 
+                                                                    this.context.displayComponents[this.props.selectIndex]["selectconditionalLogic"] = 0; 
+                                                                }  
+                                                            }
+                                                }
+                                    />
                                     <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                 </label>
                             </div>
-                            <div className="form-group">
-                                <label><b>Wrapper Attributes</b></label>
+                            <div className="form-group">   
+                                <label><b>Wrapper Attributes</b></label><br></br>
                                 <div className="d-flex">
                                     <div className="ml-5">
                                         <label className="border mb-0">width</label>
-                                            <input className="form-control" type="number" onBlur={(event)=>{if(this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesWidth"] == "") { console.log("width"); this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributes"] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var width = {"width" : event.target.value}; this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributes"][0] = width; this.context.setWrapperAttributesRadioButtonArray(this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributes"]); }}></input>
+                                            <input 
+                                                className="form-control" 
+                                                type="number" 
+                                                id="selectwrapperattributeswidth" 
+                                                name="selectwrapperattributeswidth" 
+                                                value={ this.context.displayComponents[this.props.selectIndex]["selectwrapperattributeswidth"] }
+                                                onChange={(event)=> { 
+                                                                        this.context.displayComponents[this.props.selectIndex]["selectwrapperattributeswidth"] =event.target.value; 
+                                                                        console.log("Display Components", this.context.displayComponents);
+                                                                    }
+                                                        }
+                                            />
                                         <label className="border mb-0 ">%</label><br></br>
                                     </div>
                                     <div className="ml-5">
                                         <label className="border mb-0">class</label>
-                                        <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesClass"] == "") { console.log("class"); this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributes"] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var classWrapper = {"class" : event.target.value}; this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributes"][1] = classWrapper; this.context.setWrapperAttributesRadioButtonArray(this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributes"]); }}></input>
+                                            <input 
+                                                className="form-control" 
+                                                type="text" 
+                                                id="selectwrapperattributesclass" 
+                                                name="selectwrapperattributesclass"
+                                                value={ this.context.displayComponents[this.props.selectIndex]["selectwrapperattributesclass"] }
+                                                onChange={(event)=> {   
+                                                                        this.context.displayComponents[this.props.selectIndex]["selectwrapperattributesclass"] = event.target.value; 
+                                                                        console.log("Display Components", this.context.displayComponents);
+                                                                    }
+                                                        }
+                                            />
+                                            <br></br>
                                     </div>
                                     <div className="ml-5">
                                         <label className="border mb-0">id</label>
-                                        <input className="form-control" type="text" onBlur={(event)=>{ if(this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesId"] == "") { console.log("id"); this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributes"] = [{"width": ""}, {"class": ""}, {"id": ""}]; } var id = {"id" : event.target.value}; this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributes"][2] = id; this.context.setWrapperAttributesRadioButtonArray(this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributes"]); }}></input>
+                                            <input 
+                                                className="form-control" 
+                                                type="text" id="selectwrapperattributesid" 
+                                                name="selectwrapperattributesid"
+                                                value={ this.context.displayComponents[this.props.selectIndex]["selectwrapperattributesid"] } 
+                                                onChange={(event)=>{ 
+                                                                        this.context.displayComponents[this.props.selectIndex]["selectwrapperattributesid"] =event.target.value; 
+                                                                        console.log("Display Components", this.context.displayComponents);
+                                                                    }
+                                                        }
+                                            />
                                     </div>
                                 </div>
-                            </div>
+                            </div>       
                         </div>
                     </div>
                 </div>
