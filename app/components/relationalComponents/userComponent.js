@@ -110,51 +110,42 @@ export default class UserComponent extends Component {
                             <label><b>Return Format</b></label><br></br>
                             
                             <input type="radio" id="valuereturnvalue" value="valuereturnvalue" 
-                                checked={(this.context.displayComponents[this.props.userIndex]["radiobuttonvalue"] == 1) ? true : false} 
-                                    onClick={(event) => { if(event.target.checked){
-                                        this.context.displayComponents[this.props.userIndex]["radiobuttonvalue"] = 1; 
-                                        this.context.displayComponents[this.props.userIndex]["radiobuttonlabel"] = 0; 
-                                        this.context.displayComponents[this.props.userIndex]["radiobuttonboth"] = 0; 
-                                    this.context.setValueRadioButtonArray(this.context.displayComponents[this.props.userIndex]["radiobuttonvalue"]); 
-                                    this.context.setLabelRadioButtonArray(this.context.displayComponents[this.props.userIndex]["radiobuttonlabel"]); 
-                                    this.context.setBothArrayRadioButtonArray(this.context.displayComponents[this.props.userIndex]["radiobuttonboth"]);
-                                    this.context.displayComponents[this.props.userIndex]["radiobuttonreturnvalue"] = [
-                                        {"value" : this.context.displayComponents[this.props.userIndex]["radiobuttonvalue"]}, 
-                                        {"label": this.context.displayComponents[this.props.userIndex]["radiobuttonlabel"]}, 
-                                        {"bothArray": this.context.displayComponents[this.props.userIndex]["radiobuttonboth"]} ];
-                                    console.log("Display Components", this.context.displayComponents); } }}/>
+                                checked={this.context.displayComponents[this.props.userIndex]["radiobuttonvalue"]} 
+                                    onClick={(event) => { 
+                                        if(event.target.checked){
+                                            this.context.displayComponents[this.props.userIndex]["radiobuttonvalue"] = event.target.value; 
+                                            this.context.displayComponents[this.props.userIndex]["radiobuttonlabel"] = false; 
+                                            this.context.displayComponents[this.props.userIndex]["radiobuttonboth"] = false; 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    console.log("Display Components", this.context.displayComponents); 
+                                    }}/>
                             <label for="valuereturnvalue">Value</label>
                             
                             <input type="radio" id="labelreturnvalue" value="labelreturnvalue" 
-                                checked={(this.context.displayComponents[this.props.userIndex]["radiobuttonlabel"] == 1) ? true : false}
-                                    onClick={(event) => { if(event.target.checked) { 
-                                        this.context.displayComponents[this.props.userIndex]["radiobuttonlabel"] = 1; 
-                                        this.context.displayComponents[this.props.userIndex]["radiobuttonboth"] = 0; 
-                                        this.context.displayComponents[this.props.userIndex]["radiobuttonvalue"] = 0; 
-                                    this.context.setLabelRadioButtonArray(this.context.displayComponents[this.props.userIndex]["radiobuttonlabel"]); 
-                                    this.context.setBothArrayRadioButtonArray(this.context.displayComponents[this.props.userIndex]["radiobuttonboth"]); 
-                                    this.context.setValueRadioButtonArray(this.context.displayComponents[this.props.userIndex]["radiobuttonvalue"]); 
-                                    this.context.displayComponents[this.props.userIndex]["radiobuttonreturnvalue"] = [
-                                        {"value" : this.context.displayComponents[this.props.userIndex]["radiobuttonvalue"]}, 
-                                        {"label": this.context.displayComponents[this.props.userIndex]["radiobuttonlabel"]}, 
-                                        {"bothArray": this.context.displayComponents[this.props.userIndex]["radiobuttonboth"]} ]; 
-                                    console.log("Display Components", this.context.displayComponents); } }} />
+                                checked={this.context.displayComponents[this.props.userIndex]["radiobuttonlabel"]}
+                                    onClick={(event) => { 
+                                        if(event.target.checked) { 
+                                            this.context.displayComponents[this.props.userIndex]["radiobuttonlabel"] = event.target.value; 
+                                            this.context.displayComponents[this.props.userIndex]["radiobuttonboth"] = false; 
+                                            this.context.displayComponents[this.props.userIndex]["radiobuttonvalue"] = false; 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        } 
+                                    console.log("Display Components", this.context.displayComponents); 
+                                    }} />
                             <label for="labelreturnvalue">Label</label>
                           
                             <input type="radio" id="botharrayreturnvalue" value="botharrayreturnvalue" 
-                                checked={(this.context.displayComponents[this.props.userIndex]["radiobuttonboth"] == 1) ? true : false} 
-                                    onClick={(event) => { if(event.target.checked){
-                                        this.context.displayComponents[this.props.userIndex]["radiobuttonboth"] = 1; 
-                                        this.context.displayComponents[this.props.userIndex]["radiobuttonvalue"] = 0; 
-                                        this.context.displayComponents[this.props.userIndex]["radiobuttonlabel"] = 0; 
-                                    this.context.setBothArrayRadioButtonArray(this.context.displayComponents[this.props.userIndex]["radiobuttonboth"]); 
-                                    this.context.setValueRadioButtonArray(this.context.displayComponents[this.props.userIndex]["radiobuttonvalue"]); 
-                                    this.context.setLabelRadioButtonArray(this.context.displayComponents[this.props.userIndex]["radiobuttonlabel"]); 
-                                    this.context.displayComponents[this.props.userIndex]["radiobuttonreturnvalue"] = [
-                                        {"value" : this.context.displayComponents[this.props.userIndex]["radiobuttonvalue"]}, 
-                                        {"label": this.context.displayComponents[this.props.userIndex]["radiobuttonlabel"]}, 
-                                        {"bothArray": this.context.displayComponents[this.props.userIndex]["radiobuttonboth"]} ]; 
-                                    console.log("Display Components", this.context.displayComponents); } }} />
+                                checked={this.context.displayComponents[this.props.userIndex]["radiobuttonboth"]} 
+                                    onClick={(event) => { 
+                                        if(event.target.checked){
+                                            this.context.displayComponents[this.props.userIndex]["radiobuttonboth"] = event.target.value; 
+                                            this.context.displayComponents[this.props.userIndex]["radiobuttonvalue"] = false; 
+                                            this.context.displayComponents[this.props.userIndex]["radiobuttonlabel"] = false; 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    console.log("Display Components", this.context.displayComponents); 
+                                    }} />
                             <label for="botharrayreturnvalue">Both (Array)</label>
                          
                         </div>
