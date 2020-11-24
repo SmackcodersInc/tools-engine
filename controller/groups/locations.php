@@ -343,17 +343,19 @@ class LocationRule
 	}
 
 	public static function getPostTaxonomy(){
-		$i = 0;
-		$choices = get_terms();
-		$choices2=json_decode(json_encode($choices),true);
+		// $i = 0;
+		// $choices = get_terms();
+		// $choices2=json_decode(json_encode($choices),true);
 	
-		foreach ($choices2 as $choice => $values){
-		$choice1[$values['term_id']]=$values['name'];
+		// foreach ($choices2 as $choice => $values){
+		// $choice1[$values['term_id']]=$values['name'];
 		
-		}
-		$posttaxonomy = self::$instance->getPostLabel($choice1);
-		$postTaxonomyList = self::$instance->labelNameFormat($posttaxonomy);
+		// }
+		// $posttaxonomy = self::$instance->getPostLabel($choice1);
+		// $postTaxonomyList = self::$instance->labelNameFormat($posttaxonomy);
 		
+		$postViewInstance = PostView::getInstance();
+		$postTaxonomyList = $postViewInstance->smack_get_taxonomies();
 		echo wp_json_encode($postTaxonomyList);
 		wp_die();
 	}
