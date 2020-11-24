@@ -26,43 +26,84 @@ export default class ColorPickerComponent extends Component {
                     <div className="col-md-12 text-center">
                         <div className="form-group">
                             <label for="colorpickerlabel"><b>Field Label</b></label>
-                            <input className="form-control" type="text" id="colorpickerlabel" name="colorpickerlabel" 
-                                onChange={(event) => {this.context.displayComponents[this.props.colorPickerIndex]["colorpickerlabel"] = event.target.value; 
-                                console.log("Display Components", this.context.displayComponents); }}
+                            <input 
+                                className="form-control" 
+                                type="text" 
+                                id="colorpickerlabel" 
+                                name="colorpickerlabel" 
+                                value={this.context.displayComponents[this.props.colorPickerIndex]["colorpickerlabel"]}
+                                onChange={(event) => {
+                                                        this.context.displayComponents[this.props.colorPickerIndex]["colorpickerlabel"] = event.target.value; 
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                        }
                             /><br></br>
                         </div>
                         <div className="form-group">
                             <label for="colorpickername"><b>Field Name</b></label>
-                            <input className="form-control" type="text" id="colorpickername" name="colorpickername" 
-                                onChange={(event) => {this.context.displayComponents[this.props.colorPickerIndex]["colorpickername"] = event.target.value; 
-                                console.log("Display Components", this.context.displayComponents); }}
+                            <input 
+                                className="form-control" 
+                                type="text" 
+                                id="colorpickername" 
+                                name="colorpickername" 
+                                value={this.context.displayComponents[this.props.colorPickerIndex]["colorpickername"]}
+                                onChange={(event) => {
+                                                        this.context.displayComponents[this.props.colorPickerIndex]["colorpickername"] = event.target.value; 
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                        }
                             /><br></br>
                         </div>
                         <div className="form-group">
                             <label for="colorpickerrequired"><b>Required</b></label>
-                            <input className="form-control" type="checkbox" id="colorpickerrequired" name="colorpickerrequired" 
-                                onClick={(event)=>{ this.context.displayComponents[this.props.colorPickerIndex]["colorpickerrequired"] = event.target.checked; 
-                                console.log("Display Components", this.context.displayComponents);}} 
+                            <input 
+                                className="form-control" 
+                                type="checkbox" 
+                                id="colorpickerrequired" 
+                                name="colorpickerrequired" 
+                                value={this.context.displayComponents[this.props.colorPickerIndex]["colorpickerrequired"]}
+                                onClick={(event)=>{ 
+                                                    this.context.displayComponents[this.props.colorPickerIndex]["colorpickerrequired"] = event.target.checked; 
+                                                    console.log("Display Components", this.context.displayComponents);
+                                                }
+                                        } 
                             /><br></br>
                         </div>
                     </div>
                         <div className="form-group">
                             <label for="colorpickerdefaultvalue"><b>Default value</b></label>
-                            <input className="form-control" type="color" id="colorpickerdefaultvalue" name="colorpickerdefaultvalue" 
-                                onClick={(event)=>{ this.context.displayComponents[this.props.colorPickerIndex]["colorpickerdefaultvalue"] = event.target.value; 
-                                console.log("Display Components", this.context.displayComponents);}} 
+                            <input 
+                                className="form-control" 
+                                type="color" 
+                                id="colorpickerdefaultvalue" 
+                                name="colorpickerdefaultvalue" 
+                                value={this.context.displayComponents[this.props.colorPickerIndex]["colorpickerdefaultvalue"]}
+                                onClick={(event)=>{ 
+                                                    this.context.displayComponents[this.props.colorPickerIndex]["colorpickerdefaultvalue"] = event.target.value; 
+                                                    console.log("Display Components", this.context.displayComponents);
+                                                }
+                                        } 
                             /><br></br>
                         </div>
                     <div className="col-md-12 text-center">
                         <div className="form-group">
                             <label for="colorpickerconditional"><b>Conditional Logic</b></label><br></br>
                             <label className="switch" for="colorpickerconditional">
-                            <input type="checkbox" id="colorpickerconditional" name="colorpickerconditional" 
+                            <input 
+                                type="checkbox" 
+                                id="colorpickerconditional" 
+                                name="colorpickerconditional" 
+                                value={this.context.displayComponents[this.props.colorPickerIndex]["colorpickerconditional"]}
                                 onClick={(event)=>{
-                                    this.context.displayComponents[this.props.colorPickerIndex]["colorpickerconditional"] = event.target.checked;  
-                                    if(event.target.checked) { this.setState({toggleDisplay: "yes"}); } 
-                                    else {this.setState({toggleDisplay: "no"}); }
-                                }}
+                                                    this.context.displayComponents[this.props.colorPickerIndex]["colorpickerconditional"] = event.target.checked;  
+                                                    if(event.target.checked) { 
+                                                        this.setState({toggleDisplay: "yes"}); 
+                                                    } 
+                                                    else {
+                                                        this.setState({toggleDisplay: "no"}); 
+                                                    }
+                                                }
+                                        }
                             />
                             <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
                             </label>
@@ -72,24 +113,51 @@ export default class ColorPickerComponent extends Component {
                                 <div className="d-flex">
                                     <div className="ml-5">
                                         <label className="border mb-0">width</label>
-                                            <input className="form-control" type="number" id="colorpickerwrapperattributeswidth" name="colorpickerwrapperattributeswidth" 
-                                                onChange={(event)=>{ this.context.displayComponents[this.props.colorPickerIndex]["colorpickerwrapperattributeswidth"] =event.target.value; 
-                                                console.log("Display Components", this.context.displayComponents);}}>
+                                            <input 
+                                                className="form-control" 
+                                                type="number" 
+                                                id="colorpickerwrapperattributeswidth" 
+                                                name="colorpickerwrapperattributeswidth" 
+                                                value={this.context.displayComponents[this.props.colorPickerIndex]["colorpickerwrapperattributeswidth"]}
+                                                onChange={(event)=>{ 
+                                                                    this.context.displayComponents[this.props.colorPickerIndex]["colorpickerwrapperattributeswidth"] =event.target.value; 
+                                                                    console.log("Display Components", this.context.displayComponents);
+                                                                }
+                                                        }
+                                            >
                                             </input>
                                             <label className="border mb-0 ">%</label><br></br>
                                     </div>
                                     <div className="ml-5">
                                             <label className="border mb-0">class</label>
-                                            <input className="form-control" type="text" id="colorpickerwrapperattributesclass" name="colorpickerwrapperattributesclass" 
-                                                onChange={(event)=>{ this.context.displayComponents[this.props.colorPickerIndex]["colorpickerwrapperattributesclass"] = event.target.value; 
-                                                console.log("Display Components", this.context.displayComponents);}}>
+                                            <input 
+                                                className="form-control" 
+                                                type="text" 
+                                                id="colorpickerwrapperattributesclass" 
+                                                name="colorpickerwrapperattributesclass" 
+                                                value={this.context.displayComponents[this.props.colorPickerIndex]["colorpickerwrapperattributesclass"]}
+                                                onChange={(event)=>{ 
+                                                                    this.context.displayComponents[this.props.colorPickerIndex]["colorpickerwrapperattributesclass"] = event.target.value; 
+                                                                    console.log("Display Components", this.context.displayComponents);
+                                                                }
+                                                        }
+                                            >
                                             </input><br></br>
                                     </div>
                                     <div className="ml-5">
                                             <label className="border mb-0">id</label>
-                                            <input className="form-control" type="text" id="colorpickerwrapperattributesid" name="colorpickerwrapperattributesid" 
-                                                onChange={(event)=>{ this.context.displayComponents[this.props.colorPickerIndex]["colorpickerwrapperattributesid"] =event.target.value; 
-                                                console.log("Display Components", this.context.displayComponents);}}>
+                                            <input 
+                                                className="form-control" 
+                                                type="text" 
+                                                id="colorpickerwrapperattributesid" 
+                                                name="colorpickerwrapperattributesid" 
+                                                value={this.context.displayComponents[this.props.colorPickerIndex]["colorpickerwrapperattributesid"]}
+                                                onChange={(event)=>{ 
+                                                                    this.context.displayComponents[this.props.colorPickerIndex]["colorpickerwrapperattributesid"] =event.target.value; 
+                                                                    console.log("Display Components", this.context.displayComponents);
+                                                                }
+                                                        }
+                                            >
                                             </input>
                                     </div>
                                 </div>

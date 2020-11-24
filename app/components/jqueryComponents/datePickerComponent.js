@@ -39,30 +39,61 @@ export default class DatePickerComponent extends Component {
                         <div className="col-md-12 text-center">
                             <div className="form-group">
                                 <label for="datepickerlabel"><b>Field Label</b></label>
-                                <input className="form-control" type="text" id="datepickerlabel" name="datepickerlabel" 
-                                    onChange={(event) => {this.context.displayComponents[this.props.datePickerIndex]["datepickerlabel"] = event.target.value; 
-                                    console.log("Display Components", this.context.displayComponents); }}
+                                <input 
+                                    className="form-control" 
+                                    type="text" 
+                                    id="datepickerlabel" 
+                                    name="datepickerlabel" 
+                                    value={this.context.displayComponents[this.props.datePickerIndex]["datepickerlabel"]}
+                                    onChange={(event) => {
+                                                            this.context.displayComponents[this.props.datePickerIndex]["datepickerlabel"] = event.target.value; 
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                        }
+                                            }
                                 /><br></br>
                             </div>
                             <div className="form-group">
                                 <label for="datepickername"><b>Field Name</b></label>
-                                <input className="form-control" type="text" id="datepickername" name="datepickername" 
-                                    onChange={(event) => {this.context.displayComponents[this.props.datePickerIndex]["datepickername"] = event.target.value; 
-                                    console.log("Display Components", this.context.displayComponents); }}
+                                <input 
+                                    className="form-control" 
+                                    type="text" 
+                                    id="datepickername" 
+                                    name="datepickername" 
+                                    value={this.context.displayComponents[this.props.datePickerIndex]["datepickername"]}
+                                    onChange={(event) => {
+                                                            this.context.displayComponents[this.props.datePickerIndex]["datepickername"] = event.target.value; 
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                        }
+                                            }
                                 /><br></br>
                             </div>
                             <div class="form-group">
                                 <label for="datepickerinstructions" className="mr-2"><b>Instructions</b></label>
-                                <textarea className="form-control text-center" id="datepickerinstructions" name="datepickerinstructions" rows="4" cols="25" 
-                                    onClick={(event)=>{ this.context.displayComponents[this.props.datePickerIndex]["datePickerInstructions"] = event.target.value; 
-                                    console.log("Display Components", this.context.displayComponents); }} 
+                                <textarea 
+                                    className="form-control text-center" 
+                                    id="datepickerinstructions" 
+                                    name="datepickerinstructions" rows="4" cols="25" 
+                                    value={this.context.displayComponents[this.props.datePickerIndex]["datePickerInstructions"]}
+                                    onClick={(event)=>{ 
+                                                        this.context.displayComponents[this.props.datePickerIndex]["datePickerInstructions"] = event.target.value; 
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                            } 
                                 /><br></br>
                             </div>
                             <div className="form-group">
                                 <label for="datepickerrequired" className="mr-2"><b>Required</b></label>
-                                <input className="form-control" type="checkbox" id="datepickerrequired" name="datepickerrequired" 
-                                    onClick={(event)=>{ this.context.displayComponents[this.props.datePickerIndex]["datePickerRequired"] = event.target.checked; 
-                                    console.log("Display Components", this.context.displayComponents);}} 
+                                <input 
+                                    className="form-control" 
+                                    type="checkbox" 
+                                    id="datepickerrequired" 
+                                    name="datepickerrequired" 
+                                    value={this.context.displayComponents[this.props.datePickerIndex]["datePickerRequired"]}
+                                    onClick={(event)=>{ 
+                                                        this.context.displayComponents[this.props.datePickerIndex]["datePickerRequired"] = event.target.checked; 
+                                                        console.log("Display Components", this.context.displayComponents);
+                                                    }
+                                            } 
                                 /><br></br>
                             </div>
                             <div className="form-group">
@@ -71,12 +102,12 @@ export default class DatePickerComponent extends Component {
                                     <input 
                                         type="radio" 
                                         id="datepickerdmydisplayformat" 
-                                        value="datepickerdmydisplayformat" 
+                                        value={this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"]}
                                         checked={this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"]} 
                                         onClick={(event)=>{ 
                                                             if(event.target.checked) {
                                                                 this.context.displayComponents[this.props.datePickerIndex]["datePickerDateMonthYearDisplayFormat"] = "d/m/y"; 
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"] = true; 
+                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"] = event.target.value; 
                                                                 this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedMonthDateYearDisplayFormat"] = false; 
                                                                 this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedFullMonthDayYearDisplayFormat"] = false; 
                                                                 this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
@@ -93,19 +124,19 @@ export default class DatePickerComponent extends Component {
                                     <input 
                                         type="radio" 
                                         id="datepickermdydisplayformat" 
-                                        value="datepickermdydisplayformat" 
+                                        value={this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedMonthDateYearDisplayFormat"]}
                                         checked={this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedMonthDateYearDisplayFormat"]} 
                                         onClick={(event)=>{
-                                                        if(event.target.checked) {
-                                                            this.context.displayComponents[this.props.datePickerIndex]["datePickerDateMonthYearDisplayFormat"] = "m/d/y"; 
-                                                            this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedMonthDateYearDisplayFormat"] = true; 
-                                                            this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedFullMonthDayYearDisplayFormat"] = false; 
-                                                            this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"] = false; 
-                                                            this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            if(event.target.checked) {
+                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerDateMonthYearDisplayFormat"] = "m/d/y"; 
+                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedMonthDateYearDisplayFormat"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedFullMonthDayYearDisplayFormat"] = false; 
+                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"] = false; 
+                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                            }
+                                                            console.log("Display Components", this.context.displayComponents);
                                                         }
-                                                        console.log("Display Components", this.context.displayComponents);
-                                                    }
                                                 }
                                     />
                                     <label for="female">03/21/2020</label>
@@ -115,19 +146,19 @@ export default class DatePickerComponent extends Component {
                                     <input 
                                         type="radio" 
                                         id="datepickerfjydisplayformat" 
-                                        value="datepickerfjydisplayformat" 
+                                        value={this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedFullMonthDayYearDisplayFormat"]}
                                         checked={this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedFullMonthDayYearDisplayFormat"]} 
                                         onClick={(event)=>{
-                                                        if(event.target.checked) {
-                                                            this.context.displayComponents[this.props.datePickerIndex]["datePickerDateMonthYearDisplayFormat"] = "F j, Y"; 
-                                                            this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedFullMonthDayYearDisplayFormat"] = true; 
-                                                            this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"] = false; 
-                                                            this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedMonthDateYearDisplayFormat"] = false; 
-                                                            this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            if(event.target.checked) {
+                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerDateMonthYearDisplayFormat"] = "F j, Y"; 
+                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedFullMonthDayYearDisplayFormat"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"] = false; 
+                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedMonthDateYearDisplayFormat"] = false; 
+                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                            }
+                                                            console.log("Display Components", this.context.displayComponents);
                                                         }
-                                                        console.log("Display Components", this.context.displayComponents);
-                                                    }
                                                 }
                                     />
                                     <label for="other">March 21, 2020</label>
@@ -137,18 +168,18 @@ export default class DatePickerComponent extends Component {
                                     <input 
                                         type="radio" 
                                         id="datepickercustomdisplayformat" 
-                                        value="datepickercustomdisplayformat" 
+                                        value={this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"]}
                                         checked={this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"]} 
                                         onClick={(event)=>{ 
-                                                        if(event.target.checked) {
-                                                            this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = event.target.checked; 
-                                                            this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"] = false; 
-                                                            this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedMonthDateYearDisplayFormat"] = false; 
-                                                            this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedFullMonthDayYearDisplayFormat"] = false; 
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            if(event.target.checked) {
+                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = event.target.checked; 
+                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"] = false; 
+                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedMonthDateYearDisplayFormat"] = false; 
+                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedFullMonthDayYearDisplayFormat"] = false; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                            }
+                                                            console.log("Display Components", this.context.displayComponents);
                                                         }
-                                                        console.log("Display Components", this.context.displayComponents);
-                                                    }
                                                 }
                                     />
                                     <label for="datepickercustomdisplayformat">Custom</label>
@@ -174,19 +205,19 @@ export default class DatePickerComponent extends Component {
                                         <input 
                                             type="radio" 
                                             id="datepickerdmyreturnformat" 
-                                            value="datepickerdmyreturnformat" 
+                                            value={this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedDateMonthYearReturnFormat"]}
                                             checked={this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedDateMonthYearReturnFormat"]} 
                                             onClick={(event)=>{ 
-                                                            if(event.target.checked) {
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerDateMonthYearReturnFormat"] = "d/m/y";  
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedDateMonthYearReturnFormat"] = true; 
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedMonthDateYearReturnFormat"] = false; 
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedFullMonthDayYearReturnFormat"] = false; 
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedYearMonthDateReturnFormat"] = false; 
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearReturnFormat"] = false; 
-                                                                this.context.setDisplayComponents(this.context.displayComponents);
-                                                            }
-                                                            console.log("Display Components", this.context.displayComponents);
+                                                                if(event.target.checked) {
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerDateMonthYearReturnFormat"] = "d/m/y";  
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedDateMonthYearReturnFormat"] = event.target.value; 
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedMonthDateYearReturnFormat"] = false; 
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedFullMonthDayYearReturnFormat"] = false; 
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedYearMonthDateReturnFormat"] = false; 
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearReturnFormat"] = false; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                                }
+                                                                console.log("Display Components", this.context.displayComponents);
                                                         }   
                                                     }
                                         />
@@ -197,20 +228,20 @@ export default class DatePickerComponent extends Component {
                                         <input 
                                             type="radio" 
                                             id="datepickermdyreturnformat" 
-                                            value="datepickermdyreturnformat" 
+                                            value={this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedMonthDateYearReturnFormat"]}
                                             checked={this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedMonthDateYearReturnFormat"]} 
                                             onClick={(event)=>{ 
-                                                            if(event.target.checked) {
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerDateMonthYearReturnFormat"] = "m/d/y";  
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedMonthDateYearReturnFormat"] = true; 
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedFullMonthDayYearReturnFormat"] = false; 
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedYearMonthDateReturnFormat"] = false; 
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedDateMonthYearReturnFormat"] = false; 
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearReturnFormat"] = false; 
-                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                                if(event.target.checked) {
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerDateMonthYearReturnFormat"] = "m/d/y";  
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedMonthDateYearReturnFormat"] = event.target.value; 
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedFullMonthDayYearReturnFormat"] = false; 
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedYearMonthDateReturnFormat"] = false; 
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedDateMonthYearReturnFormat"] = false; 
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearReturnFormat"] = false; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                                }
+                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayComponents);
-                                                        }
                                                     }
                                         />
                                         <label for="datepickermdyreturnformat">03/21/2020</label>
@@ -220,20 +251,20 @@ export default class DatePickerComponent extends Component {
                                         <input 
                                             type="radio" 
                                             id="datepickerfjyreturnformat" 
-                                            value="datepickerfjyreturnformat" 
+                                            value={this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedFullMonthDayYearReturnFormat"]} 
                                             checked={this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedFullMonthDayYearReturnFormat"]} 
                                             onClick={(event)=>{ 
-                                                            if(event.target.checked) {
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerDateMonthYearReturnFormat"] = "F j, Y"; 
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedFullMonthDayYearReturnFormat"] = true; 
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedYearMonthDateReturnFormat"] = false; 
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedDateMonthYearReturnFormat"] = false; 
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedMonthDateYearReturnFormat"] = false; 
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearReturnFormat"] = false; 
-                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                                if(event.target.checked) {
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerDateMonthYearReturnFormat"] = "F j, Y"; 
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedFullMonthDayYearReturnFormat"] = event.target.value; 
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedYearMonthDateReturnFormat"] = false; 
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedDateMonthYearReturnFormat"] = false; 
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedMonthDateYearReturnFormat"] = false; 
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearReturnFormat"] = false; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                                }
+                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayComponents);
-                                                        }
                                                     }
                                         />
                                         <label for="datepickerfjyreturnformat">March 21, 2020</label>
@@ -243,20 +274,20 @@ export default class DatePickerComponent extends Component {
                                         <input 
                                             type="radio" 
                                             id="datepickerymdreturnformat" 
-                                            value="datepickerymdreturnformat" 
+                                            value={this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedYearMonthDateReturnFormat"]} 
                                             checked={this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedYearMonthDateReturnFormat"]} 
                                             onClick={(event)=>{ 
-                                                            if(event.target.checked) {
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerDateMonthYearReturnFormat"] = "Ymd"; 
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedYearMonthDateReturnFormat"] = true; 
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedDateMonthYearReturnFormat"] = false; 
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedMonthDateYearReturnFormat"] = false; 
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedFullMonthDayYearReturnFormat"] = false; 
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearReturnFormat"] = false; 
-                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                                if(event.target.checked) {
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerDateMonthYearReturnFormat"] = "Ymd"; 
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedYearMonthDateReturnFormat"] = event.target.value; 
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedDateMonthYearReturnFormat"] = false; 
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedMonthDateYearReturnFormat"] = false; 
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedFullMonthDayYearReturnFormat"] = false; 
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearReturnFormat"] = false; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                                }
+                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayComponents);
-                                                        }
                                                     }
                                         />
                                         <label for="datepickerymdreturnformat">20200321</label>
@@ -266,19 +297,19 @@ export default class DatePickerComponent extends Component {
                                         <input 
                                             type="radio" 
                                             id="datepickercustomreturnformat" 
-                                            value="datepickercustomreturnformat" 
+                                            value={this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearReturnFormat"]}
                                             checked={this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearReturnFormat"]} 
                                             onClick={(event)=>{ 
-                                                            if(event.target.checked) {
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearReturnFormat"] = event.target.checked; 
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedDateMonthYearReturnFormat"] = false; 
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedMonthDateYearReturnFormat"] = false; 
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedFullMonthDayYearReturnFormat"] = false; 
-                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedYearMonthDateReturnFormat"] = false; 
-                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                                if(event.target.checked) {
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearReturnFormat"] = event.target.checked; 
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedDateMonthYearReturnFormat"] = false; 
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedMonthDateYearReturnFormat"] = false; 
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedFullMonthDayYearReturnFormat"] = false; 
+                                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedYearMonthDateReturnFormat"] = false; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                                }
+                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayComponents);
-                                                        }
                                                     }
                                         />
                                         <label for="datepickercustomreturnformat">Custom</label>
@@ -314,15 +345,21 @@ export default class DatePickerComponent extends Component {
                             <div className="form-group">
                                 <label for="datepickerconditional"><b>Conditional Logic</b></label><br></br>
                                 <label className="switch" for="datepickerconditionallogic">
-                                <input type="checkbox" id="datepickerconditionallogic" name="datepickerconditionallogic" 
+                                <input 
+                                    type="checkbox" 
+                                    id="datepickerconditionallogic" 
+                                    name="datepickerconditionallogic" 
+                                    value={this.context.displayComponents[this.props.datePickerIndex]["datepickerconditionallogic"]}
                                     onClick={(event)=>{
-                                        this.context.displayComponents[this.props.datePickerIndex]["datepickerconditionallogic"] = event.target.checked;  
-                                        if(event.target.checked) { 
-                                            this.setState({toggleDisplay: "yes"}); 
-                                        } 
-                                        else {
-                                            this.setState({toggleDisplay: "no"}); 
-                                        }}}
+                                                        this.context.displayComponents[this.props.datePickerIndex]["datepickerconditionallogic"] = event.target.checked;  
+                                                        if(event.target.checked) { 
+                                                            this.setState({toggleDisplay: "yes"}); 
+                                                        } 
+                                                        else {
+                                                            this.setState({toggleDisplay: "no"}); 
+                                                        }
+                                                    }
+                                            }
                                 />
                                 <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
                                 </label>
@@ -332,24 +369,50 @@ export default class DatePickerComponent extends Component {
                                 <div className="d-flex">
                                     <div className="ml-5">
                                         <label className="border mb-0">width</label>
-                                        <input className="form-control" type="number" id="datepickerwrapperattributeswidth" name="datepickerwrapperattributeswidth" 
-                                            onChange={(event)=>{ this.context.displayComponents[this.props.datePickerIndex]["datepickerwrapperattributeswidth"] =event.target.value; 
-                                            console.log("Display Components", this.context.displayComponents);}}>
+                                        <input 
+                                            className="form-control" 
+                                            type="number" 
+                                            id="datepickerwrapperattributeswidth" 
+                                            name="datepickerwrapperattributeswidth" 
+                                            value={this.context.displayComponents[this.props.datePickerIndex]["datepickerwrapperattributeswidth"]}
+                                            onChange={(event)=>{ 
+                                                                this.context.displayComponents[this.props.datePickerIndex]["datepickerwrapperattributeswidth"] =event.target.value; 
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                            }
+                                                    }>
                                         </input>
                                         <label className="border mb-0 ">%</label><br></br>
                                     </div>
                                     <div className="ml-5">
                                         <label className="border mb-0">class</label>
-                                        <input className="form-control" type="text" id="datepickerwrapperattributesclass" name="datepickerwrapperattributesclass" 
-                                            onChange={(event)=>{ this.context.displayComponents[this.props.datePickerIndex]["datepickerwrapperattributesclass"] = event.target.value; 
-                                            console.log("Display Components", this.context.displayComponents);}}>
+                                        <input 
+                                            className="form-control" 
+                                            type="text" 
+                                            id="datepickerwrapperattributesclass" 
+                                            name="datepickerwrapperattributesclass" 
+                                            value={this.context.displayComponents[this.props.datePickerIndex]["datepickerwrapperattributesclass"]}
+                                            onChange={(event)=>{ 
+                                                                this.context.displayComponents[this.props.datePickerIndex]["datepickerwrapperattributesclass"] = event.target.value; 
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                            }
+                                                    }
+                                        >
                                         </input><br></br>
                                     </div>
                                     <div className="ml-5">
                                         <label className="border mb-0">id</label>
-                                        <input className="form-control" type="text" id="datepickerwrapperattributesid" name="datepickerwrapperattributesid" 
-                                            onChange={(event)=>{ this.context.displayComponents[this.props.datePickerIndex]["datepickerwrapperattributesid"] =event.target.value; 
-                                            console.log("Display Components", this.context.displayComponents);}}>
+                                        <input 
+                                            className="form-control" 
+                                            type="text" 
+                                            id="datepickerwrapperattributesid" 
+                                            name="datepickerwrapperattributesid" 
+                                            value={this.context.displayComponents[this.props.datePickerIndex]["datepickerwrapperattributesid"]}
+                                            onChange={(event)=>{ 
+                                                                this.context.displayComponents[this.props.datePickerIndex]["datepickerwrapperattributesid"] =event.target.value; 
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                            }
+                                                    }
+                                        >
                                         </input>
                                     </div>
                                 </div>
