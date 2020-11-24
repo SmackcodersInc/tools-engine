@@ -30,9 +30,9 @@ export default class TextFieldComponent extends Component {
                                     className="form-control text-center" 
                                     id="textlabel" 
                                     name="textlabel" 
-                                    value={ this.context.displayComponents[this.props.textFieldIndex]["textfieldlabel"] }
+                                    value={ this.context.displayComponents[this.props.textFieldIndex]["textLabel"] }
                                     onChange={(event) => { 
-                                                            this.context.displayComponents[this.props.textFieldIndex]["textfieldlabel"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.textFieldIndex]["textLabel"] = event.target.value; 
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -45,9 +45,9 @@ export default class TextFieldComponent extends Component {
                                     className="form-control text-center" 
                                     id="textname" 
                                     name="textname" 
-                                    value={ this.context.displayComponents[this.props.textFieldIndex]["textfieldname"]}
+                                    value={ this.context.displayComponents[this.props.textFieldIndex]["textName"]}
                                     onChange={(event) => { 
-                                                            this.context.displayComponents[this.props.textFieldIndex]["textfieldname"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.textFieldIndex]["textName"] = event.target.value; 
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -60,9 +60,9 @@ export default class TextFieldComponent extends Component {
                                     className="form-control text-center" 
                                     id="textinstructions" 
                                     name="textinstructions" rows="4" cols="25" 
-                                    value={this.context.displayComponents[this.props.textFieldIndex]["textfieldinstructions"]}
+                                    value={this.context.displayComponents[this.props.textFieldIndex]["textInstructions"]}
                                     onClick={(event)=>{ 
-                                                        this.context.displayComponents[this.props.textFieldIndex]["textfieldinstructions"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.textFieldIndex]["textInstructions"] = event.target.value; 
                                                         console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             } 
@@ -73,9 +73,9 @@ export default class TextFieldComponent extends Component {
                                 <input type="checkbox" 
                                     id="textrequired" 
                                     name="textrequired" 
-                                    value={this.context.displayComponents[this.props.textFieldIndex]["textfieldrequired"]}
+                                    value={this.context.displayComponents[this.props.textFieldIndex]["textRequired"]}
                                     onClick={(event)=>{ 
-                                                        this.context.displayComponents[this.props.textFieldIndex]["textfieldrequired"] = event.target.checked; 
+                                                        this.context.displayComponents[this.props.textFieldIndex]["textRequired"] = event.target.checked; 
                                                         console.log("Display Components", this.context.displayComponents); 
                                                       }
                                             } 
@@ -87,9 +87,9 @@ export default class TextFieldComponent extends Component {
                                     className="form-control text-center" 
                                     id="textdefaultvalue" 
                                     name="textdefaultvalue" 
-                                    value={this.context.displayComponents[this.props.textFieldIndex]["textfielddefaultvalue"]}
+                                    value={this.context.displayComponents[this.props.textFieldIndex]["textDefaultValue"]}
                                     onChange={(event) => { 
-                                                            this.context.displayComponents[this.props.textFieldIndex]["textfielddefaultvalue"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.textFieldIndex]["textDefaultValue"] = event.target.value; 
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -101,9 +101,9 @@ export default class TextFieldComponent extends Component {
                                     className="form-control text-center" 
                                     id="textplaceholdertext" 
                                     name="textplaceholdertext" 
-                                    value={ this.context.displayComponents[this.props.textFieldIndex]["textfieldplaceholdertext"]}
+                                    value={ this.context.displayComponents[this.props.textFieldIndex]["textPlaceholderText"]}
                                     onChange={(event) => { 
-                                                            this.context.displayComponents[this.props.textFieldIndex]["textfieldplaceholdertext"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.textFieldIndex]["textPlaceholderText"] = event.target.value; 
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -115,9 +115,9 @@ export default class TextFieldComponent extends Component {
                                     className="form-control text-center" 
                                     id="textprepend" 
                                     name="textprepend" 
-                                    value={this.context.displayComponents[this.props.textFieldIndex]["textfieldprepend"]}
+                                    value={this.context.displayComponents[this.props.textFieldIndex]["textPrepend"]}
                                     onChange={(event) => { 
-                                                            this.context.displayComponents[this.props.textFieldIndex]["textfieldprepend"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.textFieldIndex]["textPrepend"] = event.target.value; 
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -129,9 +129,9 @@ export default class TextFieldComponent extends Component {
                                     className="form-control text-center" 
                                     id="textappend" 
                                     name="textappend" 
-                                    value={this.context.displayComponents[this.props.textFieldIndex]["textfieldappend"]}
+                                    value={this.context.displayComponents[this.props.textFieldIndex]["textAppend"]}
                                     onChange={(event) => { 
-                                                            this.context.displayComponents[this.props.textFieldIndex]["textfieldappend"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.textFieldIndex]["textAppend"] = event.target.value; 
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -143,9 +143,9 @@ export default class TextFieldComponent extends Component {
                                     className="form-control text-center" 
                                     id="textcharacterlimit" 
                                     name="textcharacterlimit" 
-                                    value={this.context.displayComponents[this.props.textFieldIndex]["textfieldcharacterlimit"]}
+                                    value={this.context.displayComponents[this.props.textFieldIndex]["textCharacterLimit"]}
                                     onChange={(event) => { 
-                                                            this.context.displayComponents[this.props.textFieldIndex]["textfieldcharacterlimit"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.textFieldIndex]["textCharacterLimit"] = event.target.value; 
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -157,9 +157,9 @@ export default class TextFieldComponent extends Component {
                                 <input type="checkbox" 
                                     id="textconditionallogic" 
                                     name="textconditionallogic" 
-                                    value={this.context.displayComponents[this.props.textFieldIndex]["textfieldconditionallogic"] }
+                                    value={this.context.displayComponents[this.props.textFieldIndex]["textConditionalLogic"] }
                                     onClick={(event)=>{
-                                            this.context.displayComponents[this.props.textFieldIndex]["textfieldconditionallogic"] = event.target.checked;  
+                                            this.context.displayComponents[this.props.textFieldIndex]["textConditionalLogic"] = event.target.checked;  
                                             if(event.target.checked) { 
                                                 this.setState({toggleDisplay: "yes"}); 
                                             } 
@@ -181,9 +181,9 @@ export default class TextFieldComponent extends Component {
                                                 type="number" 
                                                 id="textwrapperattributeswidth" 
                                                 name="textwrapperattributeswidth" 
-                                                value={this.context.displayComponents[this.props.textFieldIndex]["textfieldwrapperattributeswidth"]}
+                                                value={this.context.displayComponents[this.props.textFieldIndex]["textWrapperAttributesWidth"]}
                                                 onChange={(event)=>{ 
-                                                                    this.context.displayComponents[this.props.textFieldIndex]["textfieldwrapperattributeswidth"] =event.target.value; 
+                                                                    this.context.displayComponents[this.props.textFieldIndex]["textWrapperAttributesWidth"] =event.target.value; 
                                                                     console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                         }
@@ -197,9 +197,9 @@ export default class TextFieldComponent extends Component {
                                             type="text" 
                                             id="textwrapperattributesclass" 
                                             name="textwrapperattributesclass" 
-                                            value={this.context.displayComponents[this.props.textFieldIndex]["textfieldwrapperattributesclass"]}
+                                            value={this.context.displayComponents[this.props.textFieldIndex]["textWrapperAttributesClass"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.textFieldIndex]["textfieldwrapperattributesclass"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.textFieldIndex]["textWrapperAttributesClass"] = event.target.value; 
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -212,9 +212,9 @@ export default class TextFieldComponent extends Component {
                                             type="text" 
                                             id="textwrapperattributesid" 
                                             name="textwrapperattributesid" 
-                                            value={ this.context.displayComponents[this.props.textFieldIndex]["textfieldwrapperattributesid"]}
+                                            value={ this.context.displayComponents[this.props.textFieldIndex]["textWrapperAttributesId"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.textFieldIndex]["textfieldwrapperattributesid"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.textFieldIndex]["textWrapperAttributesId"] =event.target.value; 
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
