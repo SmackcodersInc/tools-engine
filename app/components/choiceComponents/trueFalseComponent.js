@@ -16,33 +16,125 @@ export default class TrueFalseComponent extends Component {
         return(
             <div className="border rounded" id="text">
                 <label for="truefalse">True False</label><br></br>
-                <i class="fa fa-times float-right" aria-hidden="true" onClick={(event) => {this.context.displayComponents.splice(this.props.trueFalseIndex, 1); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <i className="fa fa-pencil float-right" aria-hidden="true" onClick={(event) => { if(this.state.showCloseField) { this.setState({showCloseField: false}); } else { this.setState({showCloseField: true}); } (this.state.showTrueFalseComponentFields) ? this.setState({showTrueFalseComponentFields: false}) : this.setState({showTrueFalseComponentFields: true})}} ></i>
-                <i class="fa fa-copy float-right" onClick={(event) => {this.context.displayComponents.splice(this.props.trueFalseIndex, 0, {"field_name": "truefalse"}); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <input type="text" className="form-control" id="truefalse" name="truefalse" style={{display: (this.state.showTrueFalseComponentFields) ? "none" : "block"}} />
+                <i class="fa fa-times float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) =>  {
+                                            this.context.displayComponents.splice(this.props.trueFalseIndex, 1); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                            }
+                />
+                <i className="fa fa-pencil float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => { 
+                                            if(this.state.showCloseField) { 
+                                                this.setState({showCloseField: false}); 
+                                            } 
+                                            else { 
+                                                this.setState({showCloseField: true}); 
+                                            } 
+                                            (this.state.showTrueFalseComponentFields) ? 
+                                                this.setState({showTrueFalseComponentFields: false}) : 
+                                                this.setState({showTrueFalseComponentFields: true})
+                                        }
+                            } 
+                />
+                <i className="fa fa-copy float-right" 
+                    onClick={(event) => {   
+                                                this.context.displayComponents.splice(this.props.trueFalseIndex, 0, {"field_name": "truefalse"}); 
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                            }
+                />
+                <input type="text" 
+                        className="form-control" 
+                        id="truefalse" 
+                        name="truefalse" 
+                        style={{display: (this.state.showTrueFalseComponentFields) ? "none" : "block"}} 
+                />
                 {(this.state.showTrueFalseComponentFields) ?
                 <div className="container">
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             <div className="form-group">
                                 <label for="truefalselabel"><b>Field Label</b></label>
-                                <input className="form-control" type="text" id="truefalselabel" name="truefalselabel" onChange={(event) => {this.context.displayComponents[this.props.trueFalseIndex]["trueFalseLabel"] = event.target.value; console.log("Display Components", this.context.displayComponents); }}/><br></br>
+                                <input className="form-control" 
+                                        type="text" 
+                                        id="truefalselabel" 
+                                        name="truefalselabel"
+                                        value={ this.context.displayComponents[this.props.trueFalseIndex]["trueFalseLabel"] } 
+                                        onChange={(event) =>    {
+                                                                    this.context.displayComponents[this.props.trueFalseIndex]["trueFalseLabel"] = event.target.value; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    console.log("Display Components", this.context.displayComponents); 
+                                                                }
+                                                }
+                                />
+                                <br></br>
                             </div>
                             <div className="form-group">
                                 <label for="truefalsename"><b>Field Name</b></label>
-                                <input className="form-control" type="text" id="truefalsename" name="truefalsename" onChange={(event) => {this.context.displayComponents[this.props.trueFalseIndex]["trueFalseName"] = event.target.value; console.log("Display Components", this.context.displayComponents); }}/><br></br>
+                                <input className="form-control" 
+                                        type="text" 
+                                        id="truefalsename" 
+                                        name="truefalsename"
+                                        value={ this.context.displayComponents[this.props.trueFalseIndex]["trueFalseName"] } 
+                                        onChange={(event) =>    {
+                                                                    this.context.displayComponents[this.props.trueFalseIndex]["trueFalseName"] = event.target.value; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    console.log("Display Components", this.context.displayComponents); 
+                                                                }
+                                                }
+                                />
+                                <br></br>
                             </div>
                             <div class="form-group">
                                 <label for="truefalseinstructions" className="mr-2"><b>Instructions</b></label>
-                                <textarea className="form-control text-center" id="truefalseinstructions" name="truefalsetinstructions" rows="4" cols="25" onClick={(event)=>{ this.context.displayComponents[this.props.trueFalseIndex]["trueFalseInstructions"] = event.target.value; console.log("Display Components", this.context.displayComponents); }} /><br></br>
+                                <textarea className="form-control text-center" 
+                                            id="truefalseinstructions" 
+                                            name="truefalsetinstructions" 
+                                            rows="4" 
+                                            cols="25" 
+                                            value={ this.context.displayComponents[this.props.trueFalseIndex]["trueFalseInstructions"] }
+                                            onClick={(event)=>  { 
+                                                                    this.context.displayComponents[this.props.trueFalseIndex]["trueFalseInstructions"] = event.target.value; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    console.log("Display Components", this.context.displayComponents); 
+                                                                }
+                                                    } 
+                                />
+                                <br></br>
                             </div>
                             <div className="form-group">
                                 <label for="truefalserequired"><b>Required</b></label>
-                                <input className="form-control" type="checkbox" id="truefalserequired" name="truefalserequired" onClick={(event)=>{ this.context.displayComponents[this.props.trueFalseIndex]["trueFalseRequired"] = event.target.checked; console.log("Display Components", this.context.displayComponents);}} /><br></br>
+                                <input className="form-control" 
+                                        type="checkbox" 
+                                        id="truefalserequired" 
+                                        name="truefalserequired" 
+                                        checked={ this.context.displayComponents[this.props.trueFalseIndex]["trueFalseRequired"] }
+                                        onClick={(event)=>  { 
+                                                                this.context.displayComponents[this.props.trueFalseIndex]["trueFalseRequired"] = event.target.checked; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                            }
+                                                } 
+                                />
+                                <br></br>
                             </div>
                             <div className="form-group">
                                 <label><b>Message</b></label>
-                                <input className="form-control" type="text" id="textdefaultvalue" onChange={(event) => {this.context.displayComponents[this.props.trueFalseIndex]["trueFalseMessage"] = event.target.value; this.context.setMessageTrueFalseArray(this.context.displayComponents[this.props.trueFalseIndex]["trueFalseMessage"]); }}></input>
+                                <input className="form-control" 
+                                        type="text" 
+                                        id="textdefaultvalue"
+                                        value={ this.context.displayComponents[this.props.trueFalseIndex]["trueFalseMessage"] } 
+                                        onChange={(event) =>    {
+                                                                    this.context.displayComponents[this.props.trueFalseIndex]["trueFalseMessage"] = event.target.value;
+                                                                    this.context.setDisplayComponents(this.context.displayComponents); 
+                                                                    console.log("Display Components", this.context.displayComponents);
+                                                                    
+                                                                }
+                                                }
+                                />
                             </div>
                             <div className="form-group">
                                 <label><b>Default</b></label>
@@ -53,11 +145,10 @@ export default class TrueFalseComponent extends Component {
                                     value="default" 
                                     checked = { this.context.displayComponents[this.props.trueFalseIndex]["trueFalseDefault"] }
                                     onClick={(event)=>{ 
-                                                        if(event.target.checked) { 
-                                                            this.context.displayComponents[this.props.trueFalseIndex]["trueFalseDefault"] = true; 
-                                                        } else{ 
-                                                            this.context.displayComponents[this.props.trueFalseIndex]["trueFalseDefault"] = false; 
-                                                        }
+                                                        this.context.displayComponents[this.props.trueFalseIndex]["trueFalseDefault"] = event.target.checked;
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        console.log("Display Components", this.context.displayComponents);
+                                                        
                                                     } 
                                             }
                                 />
@@ -69,12 +160,14 @@ export default class TrueFalseComponent extends Component {
                                         type="checkbox" 
                                         checked = { this.context.displayComponents[this.props.trueFalseIndex]["trueFalseStylisedUi"] }
                                         onClick={(event)=>{
+                                                            this.context.displayComponents[this.props.trueFalseIndex]["trueFalseStylisedUi"] = event.target.checked;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                            console.log("Display Components", this.context.displayComponents); 
                                                             if(event.target.checked){
                                                                 this.setState({stylisedUI: "yes"}); 
-                                                                this.context.displayComponents[this.props.trueFalseIndex]["trueFalseStylisedUi"] = event.target.checked; 
+                                                                
                                                             } else { 
                                                                 this.setState({stylisedUI: "no"}); 
-                                                                this.context.displayComponents[this.props.trueFalseIndex]["trueFalseStylisedUi"] = false; 
                                                             } 
                                                         }
                                                 }
@@ -89,12 +182,13 @@ export default class TrueFalseComponent extends Component {
                                         type="checkbox" 
                                         checked = { this.context.displayComponents[this.props.trueFalseIndex]["trueFalseConditionalLogic"] }
                                         onClick={(event)=>{
+                                                            this.context.displayComponents[this.props.trueFalseIndex]["trueFalseConditionalLogic"] = event.target.checked;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                            console.log("Display Components", this.context.displayComponents);  
                                                             if(event.target.checked){
-                                                                this.setState({conditionalLogic: "yes"}); 
-                                                                this.context.displayComponents[this.props.trueFalseIndex]["trueFalseConditionalLogic"] = event.target.checked; 
+                                                                this.setState({conditionalLogic: "yes"});                                                                
                                                             } else {
                                                                 this.setState({conditionalLogic: "no"}); 
-                                                                this.context.displayComponents[this.props.trueFalseIndex]["trueFalseConditionalLogic"] = false; 
                                                             } 
                                                         }
                                                 }
@@ -115,6 +209,7 @@ export default class TrueFalseComponent extends Component {
                                                 value = { this.context.displayComponents[this.props.trueFalseIndex]["truefalsewrapperattributeswidth"] }
                                                 onChange={(event)=> { 
                                                                         this.context.displayComponents[this.props.trueFalseIndex]["truefalsewrapperattributeswidth"] =event.target.value; 
+                                                                        this.context.setDisplayComponents(this.context.displayComponents); 
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                         }
@@ -131,6 +226,7 @@ export default class TrueFalseComponent extends Component {
                                                 value = { this.context.displayComponents[this.props.trueFalseIndex]["truefalsewrapperattributesclass"] } 
                                                 onChange={(event)=> {   
                                                                         this.context.displayComponents[this.props.trueFalseIndex]["truefalsewrapperattributesclass"] = event.target.value; 
+                                                                        this.context.setDisplayComponents(this.context.displayComponents); 
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                         }
@@ -146,6 +242,7 @@ export default class TrueFalseComponent extends Component {
                                                 value={ this.context.displayComponents[this.props.trueFalseIndex]["truefalsewrapperattributesid"] }
                                                 onChange={(event)=>{ 
                                                                         this.context.displayComponents[this.props.trueFalseIndex]["truefalsewrapperattributesid"] =event.target.value; 
+                                                                        this.context.setDisplayComponents(this.context.displayComponents); 
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                         }
@@ -158,7 +255,17 @@ export default class TrueFalseComponent extends Component {
                 </div>
                 : "" }
                 {(this.state.showCloseField) ?
-                    <button type="button" className="btn btn-light btn-sm border float-bottom text-center" onClick={(event)=>{ this.setState({ showCloseField: false}); (this.state.showTrueFalseComponentFields) ? this.setState({showTrueFalseComponentFields: false}) : this.setState({showTrueFalseComponentFields: true}); }} >Close Field</button>
+                    <button type="button" 
+                            className="btn btn-light btn-sm border float-bottom text-center" 
+                            onClick={(event)=>  { 
+                                                    this.setState({ showCloseField: false}); 
+                                                    (this.state.showTrueFalseComponentFields) ? 
+                                                        this.setState({showTrueFalseComponentFields: false}) : 
+                                                        this.setState({showTrueFalseComponentFields: true}); 
+                                                }
+                                    } 
+                    >   Close Field
+                    </button>
                 : "" }
             </div> 
         );
