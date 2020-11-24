@@ -62,9 +62,10 @@ export default class NumberComponent extends Component {
                                 <input className="form-control" 
                                     type="text" id="numberfieldlabel" 
                                     name="numberlabel" 
-                                    value={this.context.displayComponents[this.props.numberIndex]["numberfieldlabel"]}
+                                    value={this.context.displayComponents[this.props.numberIndex]["numberLabel"]}
                                     onChange={(event) => {
-                                                            this.context.displayComponents[this.props.numberIndex]["numberfieldlabel"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.numberIndex]["numberLabel"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -76,9 +77,10 @@ export default class NumberComponent extends Component {
                                     type="text" 
                                     id="numberfieldname" 
                                     name="numberfieldname"
-                                    value={ this.context.displayComponents[this.props.numberIndex]["numberfieldname"]} 
+                                    value={ this.context.displayComponents[this.props.numberIndex]["numberName"]} 
                                     onChange={(event) => {
-                                                            this.context.displayComponents[this.props.numberIndex]["numberfieldname"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.numberIndex]["numberName"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -89,9 +91,10 @@ export default class NumberComponent extends Component {
                                 <textarea className="form-control text-center" 
                                     id="numberinstructions" 
                                     name="numberinstructions" rows="4" cols="25" 
-                                    value={this.context.displayComponents[this.props.numberIndex]["numberinstructions"]}
+                                    value={this.context.displayComponents[this.props.numberIndex]["numberInstructions"]}
                                     onClick={(event)=>{ 
-                                                        this.context.displayComponents[this.props.numberIndex]["numberinstructions"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.numberIndex]["numberInstructions"] = event.target.value;
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
@@ -103,9 +106,10 @@ export default class NumberComponent extends Component {
                                     type="checkbox" 
                                     id="numberrequired" 
                                     name="numberrequired" 
-                                    value={this.context.displayComponents[this.props.numberIndex]["numberrequired"]}
+                                    value={this.context.displayComponents[this.props.numberIndex]["numberRequired"]}
                                     onClick={(event)=>{ 
-                                                        this.context.displayComponents[this.props.numberIndex]["numberrequired"] = event.target.checked; 
+                                                        this.context.displayComponents[this.props.numberIndex]["numberRequired"] = event.target.checked;
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
                                                         console.log("Display Components", this.context.displayComponents);
                                                     }
                                             }
@@ -116,9 +120,10 @@ export default class NumberComponent extends Component {
                                 <input className="form-control" 
                                     type="text" 
                                     id="numberdefaultvalue" 
-                                    value={this.context.displayComponents[this.props.numberIndex]["numberdefaultvalue"]}
+                                    value={this.context.displayComponents[this.props.numberIndex]["numberDefaultValue"]}
                                     onChange={(event) => { 
-                                                            this.context.displayComponents[this.props.numberIndex]["numberdefaultvalue"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.numberIndex]["numberDefaultValue"] = event.target.value;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             } 
@@ -129,9 +134,10 @@ export default class NumberComponent extends Component {
                                 <input className="form-control" 
                                     type="text" 
                                     id="numberplaceholdertext" 
-                                    value={this.context.displayComponents[this.props.numberIndex]["numberplaceholdertext"]}
+                                    value={this.context.displayComponents[this.props.numberIndex]["numberPlaceholderText"]}
                                     onChange={(event) => { 
-                                                            this.context.displayComponents[this.props.numberIndex]["numberplaceholdertext"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.numberIndex]["numberPlaceholderText"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             } 
@@ -142,9 +148,10 @@ export default class NumberComponent extends Component {
                                 <input className="form-control" 
                                     type="text" 
                                     id="numberprepend" 
-                                    value={this.context.displayComponents[this.props.numberIndex]["numberprepend"]}
+                                    value={this.context.displayComponents[this.props.numberIndex]["numberPrepend"]}
                                     onChange={(event)=>{ 
-                                                        this.context.displayComponents[this.props.numberIndex]["numberprepend"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.numberIndex]["numberPrepend"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             }
@@ -155,9 +162,10 @@ export default class NumberComponent extends Component {
                                 <input className="form-control" 
                                     type="text" 
                                     id="numberappend" 
-                                    value={this.context.displayComponents[this.props.numberIndex]["numberprepend"]}
+                                    value={this.context.displayComponents[this.props.numberIndex]["numberPrepend"]}
                                     onChange={(event)=>{ 
-                                                        this.context.displayComponents[this.props.numberIndex]["numberprepend"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.numberIndex]["numberPrepend"] = event.target.value;
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
@@ -168,9 +176,10 @@ export default class NumberComponent extends Component {
                                 <input className="form-control" 
                                     type="number" 
                                     id="numberminimumvalue"
-                                    value={ this.context.displayComponents[this.props.numberIndex]["numberminimumvalue"] } 
+                                    value={ this.context.displayComponents[this.props.numberIndex]["numberMinimumValue"] } 
                                     onChange={(event)=>{ 
-                                                        this.context.displayComponents[this.props.numberIndex]["numberminimumvalue"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.numberIndex]["numberMinimumValue"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
@@ -181,9 +190,10 @@ export default class NumberComponent extends Component {
                                 <input className="form-control" 
                                     type="number" 
                                     id="numbermaximumvalue" 
-                                    value={this.context.displayComponents[this.props.numberIndex]["numbermaximumvalue"]}
+                                    value={this.context.displayComponents[this.props.numberIndex]["numberMaximumValue"]}
                                     onChange={(event)=>{ 
-                                                        this.context.displayComponents[this.props.numberIndex]["numbermaximumvalue"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.numberIndex]["numberMaximumValue"] = event.target.value;
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
@@ -194,9 +204,10 @@ export default class NumberComponent extends Component {
                                 <input className="form-control" 
                                     type="text" 
                                     id="numberstepsize" 
-                                    value={ this.context.displayComponents[this.props.numberIndex]["numberstepsize"]}
+                                    value={ this.context.displayComponents[this.props.numberIndex]["numberStepSize"]}
                                     onChange={(event) => { 
-                                                            this.context.displayComponents[this.props.numberIndex]["numberstepsize"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.numberIndex]["numberStepSize"] = event.target.value;
+                                                            this.context.setDisplayComponents(this.context.displayComponents);  
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             } 
@@ -208,9 +219,11 @@ export default class NumberComponent extends Component {
                                 <input type="checkbox" 
                                     id="numberconditionallogic" 
                                     name="numberconditionallogic" 
-                                    value={this.context.displayComponents[this.props.numberIndex]["numberconditionallogic"]}
+                                    value={this.context.displayComponents[this.props.numberIndex]["numberConditionalLogic"]}
                                     onClick={(event)=>{
-                                                        this.context.displayComponents[this.props.numberIndex]["numberconditionallogic"] = event.target.checked;  
+                                                        this.context.displayComponents[this.props.numberIndex]["numberConditionalLogic"] = event.target.checked; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents);  
                                                         if(event.target.checked) { 
                                                             this.setState({toggleDisplay: "yes"}); 
                                                         }
@@ -232,9 +245,10 @@ export default class NumberComponent extends Component {
                                                 type="number" 
                                                 id="numberwrapperattributeswidth" 
                                                 name="numberwrapperattributeswidth" 
-                                                value={this.context.displayComponents[this.props.numberIndex]["numberwrapperattributeswidth"]}
+                                                value={this.context.displayComponents[this.props.numberIndex]["numberWrapperAttributesWidth"]}
                                                 onChange={(event)=>{ 
-                                                                    this.context.displayComponents[this.props.numberIndex]["numberwrapperattributeswidth"] =event.target.value; 
+                                                                    this.context.displayComponents[this.props.numberIndex]["numberWrapperAttributesWidth"] =event.target.value;
+                                                                    this.context.setDisplayComponents(this.context.displayComponents); 
                                                                     console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                         }
@@ -247,9 +261,10 @@ export default class NumberComponent extends Component {
                                             type="text" 
                                             id="numberwrapperattributesclass" 
                                             name="numberwrapperattributesclass" 
-                                            value={this.context.displayComponents[this.props.numberIndex]["numberwrapperattributesclass"] }
+                                            value={this.context.displayComponents[this.props.numberIndex]["numberWrapperAttributesClass"] }
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.numberIndex]["numberwrapperattributesclass"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.numberIndex]["numberWrapperAttributesClass"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -261,9 +276,10 @@ export default class NumberComponent extends Component {
                                             type="text" 
                                             id="numberwrapperattributesid" 
                                             name="numberwrapperattributesid" 
-                                            value={this.context.displayComponents[this.props.numberIndex]["numberwrapperattributesid"]}
+                                            value={this.context.displayComponents[this.props.numberIndex]["numberWrapperAttributesId"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.numberIndex]["numberwrapperattributesid"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.numberIndex]["numberWrapperAttributesId"] = event.target.value;
+                                                                this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }

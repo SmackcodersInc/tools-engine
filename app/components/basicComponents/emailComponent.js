@@ -65,9 +65,10 @@ export default class EmailComponent extends Component {
                                         type="text" 
                                         id="emaillabel" 
                                         name="emaillabel" 
-                                        value={this.context.displayComponents[this.props.emailIndex]["emaillabel"]}
+                                        value={this.context.displayComponents[this.props.emailIndex]["emailLabel"]}
                                         onChange={(event) => { 
-                                                                this.context.displayComponents[this.props.emailIndex]["emaillabel"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.emailIndex]["emailLabel"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents); 
                                                             }
                                                 }
@@ -80,9 +81,10 @@ export default class EmailComponent extends Component {
                                         type="text" 
                                         id="emailname" 
                                         name="emailname" 
-                                        value={this.context.displayComponents[this.props.emailIndex]["emailname"]}
+                                        value={this.context.displayComponents[this.props.emailIndex]["emailName"]}
                                         onChange={(event) => { 
-                                                                this.context.displayComponents[this.props.emailIndex]["emailname"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.emailIndex]["emailName"] = event.target.value;
+                                                                this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 console.log("Display Components", this.context.displayComponents); 
                                                             }
                                                 }
@@ -94,9 +96,10 @@ export default class EmailComponent extends Component {
                                         className="form-control text-center" 
                                         id="emailinstructions" 
                                         name="emailinstructions" rows="4" cols="25" 
-                                        value={this.context.displayComponents[this.props.emailIndex]["emailinstructions"] }
+                                        value={this.context.displayComponents[this.props.emailIndex]["emailInstructions"] }
                                         onClick={(event)=>{ 
-                                                            this.context.displayComponents[this.props.emailIndex]["emailinstructions"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.emailIndex]["emailInstructions"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 } 
@@ -108,9 +111,10 @@ export default class EmailComponent extends Component {
                                         type="checkbox" 
                                         id="emailrequired" 
                                         name="emailrequired" 
-                                        value={this.context.displayComponents[this.props.emailIndex]["emailrequired"]}
+                                        value={this.context.displayComponents[this.props.emailIndex]["emailRequired"]}
                                         onClick={(event)=>{ 
-                                                            this.context.displayComponents[this.props.emailIndex]["emailrequired"] = event.target.checked; 
+                                                            this.context.displayComponents[this.props.emailIndex]["emailRequired"] = event.target.checked;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 } 
@@ -122,9 +126,10 @@ export default class EmailComponent extends Component {
                                         className="form-control" 
                                         type="text" 
                                         id="emaildefaultvalue" 
-                                        value={this.context.displayComponents[this.props.emailIndex]["emaildefaultvalue"]}
+                                        value={this.context.displayComponents[this.props.emailIndex]["emailDefaultValue"]}
                                         onChange={(event)=> { 
-                                                                this.context.displayComponents[this.props.emailIndex]["emaildefaultvalue"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.emailIndex]["emailDefaultValue"] = event.target.value;
+                                                                this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 console.log("Display Components", this.context.displayComponents); 
                                                             }
                                                 } 
@@ -136,9 +141,10 @@ export default class EmailComponent extends Component {
                                         className="form-control" 
                                         type="text" 
                                         id="emailplaceholdertext" 
-                                        value={this.context.displayComponents[this.props.emailIndex]["emailplaceholdertext"]}
+                                        value={this.context.displayComponents[this.props.emailIndex]["emailPlaceholderText"]}
                                         onChange={(event)=>{ 
-                                                            this.context.displayComponents[this.props.emailIndex]["emailplaceholdertext"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.emailIndex]["emailPlaceholderText"] = event.target.value;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 } 
@@ -150,9 +156,10 @@ export default class EmailComponent extends Component {
                                         className="form-control" 
                                         type="text" 
                                         id="emailprepend" 
-                                        value={ this.context.displayComponents[this.props.emailIndex]["emailprepend"]}
+                                        value={ this.context.displayComponents[this.props.emailIndex]["emailPrepend"]}
                                         onChange={(event) => { 
-                                                                this.context.displayComponents[this.props.emailIndex]["emailprepend"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.emailIndex]["emailPrepend"] = event.target.value;
+                                                                this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 console.log("Display Components", this.context.displayComponents); 
                                                             }
                                                 } 
@@ -164,9 +171,10 @@ export default class EmailComponent extends Component {
                                         className="form-control" 
                                         type="text" 
                                         id="emailappend" 
-                                        value={this.context.displayComponents[this.props.emailIndex]["emailappend"]}
+                                        value={this.context.displayComponents[this.props.emailIndex]["emailAppend"]}
                                         onChange={(event) => { 
-                                                                this.context.displayComponents[this.props.emailIndex]["emailappend"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.emailIndex]["emailAppend"] = event.target.value;
+                                                                this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 console.log("Display Components", this.context.displayComponents); 
                                                             }
                                                 }
@@ -179,9 +187,11 @@ export default class EmailComponent extends Component {
                                         type="checkbox" 
                                         id="emailconditionallogic" 
                                         name="emailconditionallogic" 
-                                        value={this.context.displayComponents[this.props.emailIndex]["emailconditionallogic"]}
+                                        value={this.context.displayComponents[this.props.emailIndex]["emailConditionalLogic"]}
                                         onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.emailIndex]["emailconditionallogic"] = event.target.checked;  
+                                                            this.context.displayComponents[this.props.emailIndex]["emailConditionalLogic"] = event.target.checked;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                            console.log("Display Components", this.context.displayComponents);  
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "yes"}); 
                                                             } 
@@ -204,9 +214,10 @@ export default class EmailComponent extends Component {
                                                     type="number" 
                                                     id="emailwrapperattributeswidth" 
                                                     name="emailwrapperattributeswidth" 
-                                                    value={this.context.displayComponents[this.props.emailIndex]["emailwrapperattributeswidth"]}
+                                                    value={this.context.displayComponents[this.props.emailIndex]["emailWrapperAttributesWidth"]}
                                                     onChange={(event)=>{ 
-                                                                        this.context.displayComponents[this.props.emailIndex]["emailwrapperattributeswidth"] =event.target.value; 
+                                                                        this.context.displayComponents[this.props.emailIndex]["emailWrapperAttributesWidth"] =event.target.value; 
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                             }
@@ -220,9 +231,10 @@ export default class EmailComponent extends Component {
                                                 type="text" 
                                                 id="emailwrapperattributesclass" 
                                                 name="emailwrapperattributesclass" 
-                                                value={this.context.displayComponents[this.props.emailIndex]["emailwrapperattributesclass"]}
+                                                value={this.context.displayComponents[this.props.emailIndex]["emailWrapperAttributesClass"]}
                                                 onChange={(event)=>{ 
-                                                                    this.context.displayComponents[this.props.emailIndex]["emailwrapperattributesclass"] = event.target.value; 
+                                                                    this.context.displayComponents[this.props.emailIndex]["emailWrapperAttributesClass"] = event.target.value; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
                                                                     console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                         }
@@ -235,9 +247,10 @@ export default class EmailComponent extends Component {
                                                 type="text" 
                                                 id="emailwrapperattributesid" 
                                                 name="emailwrapperattributesid" 
-                                                value={this.context.displayComponents[this.props.emailIndex]["emailwrapperattributesid"]}
+                                                value={this.context.displayComponents[this.props.emailIndex]["emailWrapperAttributesId"]}
                                                 onChange={(event)=>{ 
-                                                                    this.context.displayComponents[this.props.emailIndex]["emailwrapperattributesid"] =event.target.value; 
+                                                                    this.context.displayComponents[this.props.emailIndex]["emailWrapperAttributesId"] =event.target.value; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
                                                                     console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                         }

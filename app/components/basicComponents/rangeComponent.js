@@ -64,9 +64,10 @@ export default class RangeComponent extends Component {
                                         type="text" 
                                         id="rangelabel" 
                                         name="rangelabel" 
-                                        value={this.context.displayComponents[this.props.rangeIndex]["rangelabel"]}
+                                        value={this.context.displayComponents[this.props.rangeIndex]["rangeLabel"]}
                                         onChange={(event) => { 
-                                                            this.context.displayComponents[this.props.rangeIndex]["rangelabel"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.rangeIndex]["rangeLabel"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 }
@@ -78,9 +79,10 @@ export default class RangeComponent extends Component {
                                         type="text" 
                                         id="rangename" 
                                         name="rangename" 
-                                        value={this.context.displayComponents[this.props.rangeIndex]["rangename"]}
+                                        value={this.context.displayComponents[this.props.rangeIndex]["rangeName"]}
                                         onChange={(event) => { 
-                                                            this.context.displayComponents[this.props.rangeIndex]["rangename"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.rangeIndex]["rangeName"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 }
@@ -91,9 +93,10 @@ export default class RangeComponent extends Component {
                                     <textarea className="form-control text-center" 
                                         id="rangeinstructions" 
                                         name="rangeinstructions" rows="4" cols="25" 
-                                        value={this.context.displayComponents[this.props.rangeIndex]["rangeinstructions"] }
+                                        value={this.context.displayComponents[this.props.rangeIndex]["rangeInstructions"] }
                                         onClick={(event)=> { 
-                                                            this.context.displayComponents[this.props.rangeIndex]["rangeinstructions"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.rangeIndex]["rangeInstructions"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 } 
@@ -104,9 +107,10 @@ export default class RangeComponent extends Component {
                                     <input type="checkbox" 
                                         id="rangerequired" 
                                         name="rangerequired" 
-                                        value={this.context.displayComponents[this.props.rangeIndex]["rangerequired"]}
+                                        value={this.context.displayComponents[this.props.rangeIndex]["rangeRequired"]}
                                         onClick={(event)=>{ 
-                                                            this.context.displayComponents[this.props.rangeIndex]["rangerequired"] = event.target.checked;
+                                                            this.context.displayComponents[this.props.rangeIndex]["rangeRequired"] = event.target.checked;
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 } 
@@ -117,9 +121,10 @@ export default class RangeComponent extends Component {
                                     <input className="form-control" 
                                         type="text" 
                                         id="rangedefaultvalue" 
-                                        value={this.context.displayComponents[this.props.rangeIndex]["rangedefaultvalue"] }
+                                        value={this.context.displayComponents[this.props.rangeIndex]["rangeDefaultValue"] }
                                         onChange={(event)=>{ 
-                                                            this.context.displayComponents[this.props.rangeIndex]["rangedefaultvalue"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.rangeIndex]["rangeDefaultValue"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 }
@@ -131,9 +136,10 @@ export default class RangeComponent extends Component {
                                         placeholder="0" 
                                         type="number" 
                                         id="rangeminimumvalue" 
-                                        value={this.context.displayComponents[this.props.rangeIndex]["rangeminimumvalue"]}
+                                        value={this.context.displayComponents[this.props.rangeIndex]["rangeMinimumValue"]}
                                         onChange={(event)=>{ 
-                                                            this.context.displayComponents[this.props.rangeIndex]["rangeminimumvalue"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.rangeIndex]["rangeMinimumValue"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 } 
@@ -145,9 +151,10 @@ export default class RangeComponent extends Component {
                                         placeholder="100" 
                                         type="number" 
                                         id="rangemaximumvalue" 
-                                        value={this.context.displayComponents[this.props.rangeIndex]["rangemaximumvalue"] }
+                                        value={this.context.displayComponents[this.props.rangeIndex]["rangeMaximumValue"] }
                                         onChange={(event)=>{ 
-                                                            this.context.displayComponents[this.props.rangeIndex]["rangemaximumvalue"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.rangeIndex]["rangeMaximumValue"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 } 
@@ -159,9 +166,10 @@ export default class RangeComponent extends Component {
                                         placeholder="1" 
                                         type="number" 
                                         id="rangestepsize" 
-                                        value={this.context.displayComponents[this.props.rangeIndex]["rangestepsize"]}
+                                        value={this.context.displayComponents[this.props.rangeIndex]["rangeStepSize"]}
                                         onChange={(event)=>{ 
-                                                            this.context.displayComponents[this.props.rangeIndex]["rangestepsize"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.rangeIndex]["rangeStepSize"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 } 
@@ -172,9 +180,10 @@ export default class RangeComponent extends Component {
                                     <input className="form-control" 
                                         type="text" 
                                         id="rangeprepend" 
-                                        value={this.context.displayComponents[this.props.rangeIndex]["rangeprepend"]}
+                                        value={this.context.displayComponents[this.props.rangeIndex]["rangePrepend"]}
                                         onChange={(event) => { 
-                                                            this.context.displayComponents[this.props.rangeIndex]["rangeprepend"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.rangeIndex]["rangePrepend"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents);  
                                                         }
                                                 } 
@@ -185,9 +194,10 @@ export default class RangeComponent extends Component {
                                     <input className="form-control" 
                                         type="text" 
                                         id="rangeappend" 
-                                        value={this.context.displayComponents[this.props.rangeIndex]["rangeappend"]}
+                                        value={this.context.displayComponents[this.props.rangeIndex]["rangeAppend"]}
                                         onChange={(event) => { 
-                                                            this.context.displayComponents[this.props.rangeIndex]["rangeappend"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.rangeIndex]["rangeAppend"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 } 
@@ -199,9 +209,11 @@ export default class RangeComponent extends Component {
                                     <input type="checkbox" 
                                         id="rangeconditionallogic" 
                                         name="rangeconditionallogic" 
-                                        value={this.context.displayComponents[this.props.rangeIndex]["rangeconditionallogic"]}
+                                        value={this.context.displayComponents[this.props.rangeIndex]["rangeConditionalLogic"]}
                                         onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.rangeIndex]["rangeconditionallogic"] = event.target.checked; 
+                                                            this.context.displayComponents[this.props.rangeIndex]["rangeConditionalLogic"] = event.target.checked; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents); 
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "yes"}); 
                                                             }
@@ -223,9 +235,10 @@ export default class RangeComponent extends Component {
                                                     type="number" 
                                                     id="rangewrapperattributeswidth" 
                                                     name="rangewrapperattributeswidth"
-                                                    value={this.context.displayComponents[this.props.rangeIndex]["rangewrapperattributeswidth"]}
+                                                    value={this.context.displayComponents[this.props.rangeIndex]["rangeWrapperAttributesWidth"]}
                                                     onChange={(event)=>{ 
-                                                                        this.context.displayComponents[this.props.rangeIndex]["rangewrapperattributeswidth"] =event.target.value; 
+                                                                        this.context.displayComponents[this.props.rangeIndex]["rangeWrapperAttributesWidth"] =event.target.value; 
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                             }
@@ -238,9 +251,10 @@ export default class RangeComponent extends Component {
                                                 type="text" 
                                                 id="rangewrapperattributesclass" 
                                                 name="rangewrapperattributesclass" 
-                                                value={this.context.displayComponents[this.props.rangeIndex]["rangewrapperattributesclass"]}
+                                                value={this.context.displayComponents[this.props.rangeIndex]["rangeWrapperAttributesClass"]}
                                                 onChange={(event)=>{ 
-                                                                    this.context.displayComponents[this.props.rangeIndex]["rangewrapperattributesclass"] = event.target.value; 
+                                                                    this.context.displayComponents[this.props.rangeIndex]["rangeWrapperAttributesClass"] = event.target.value; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
                                                                     console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                         }
@@ -252,9 +266,10 @@ export default class RangeComponent extends Component {
                                                 type="text" 
                                                 id="rangewrapperattributesid" 
                                                 name="rangewrapperattributesid" 
-                                                value={this.context.displayComponents[this.props.rangeIndex]["rangewrapperattributesid"]}
+                                                value={this.context.displayComponents[this.props.rangeIndex]["rangeWrapperAttributesId"]}
                                                 onChange={(event)=>{ 
-                                                                    this.context.displayComponents[this.props.rangeIndex]["rangewrapperattributesid"] =event.target.value; 
+                                                                    this.context.displayComponents[this.props.rangeIndex]["rangeWrapperAttributesId"] =event.target.value;
+                                                                    this.context.setDisplayComponents(this.context.displayComponents); 
                                                                     console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                         }

@@ -62,9 +62,10 @@ export default class UrlComponent extends Component {
                                         type="text" 
                                         id="urllabel" 
                                         name="urllabel" 
-                                        value={this.context.displayComponents[this.props.urlIndex]["urllabel"]}
+                                        value={this.context.displayComponents[this.props.urlIndex]["urlLabel"]}
                                         onChange={(event) => { 
-                                                                this.context.displayComponents[this.props.urlIndex]["urllabel"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.urlIndex]["urlLabel"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents); 
                                                             }
                                                 }
@@ -77,9 +78,10 @@ export default class UrlComponent extends Component {
                                         type="text" 
                                         id="urlname" 
                                         name="urlname" 
-                                        value={this.context.displayComponents[this.props.urlIndex]["urlname"]}
+                                        value={this.context.displayComponents[this.props.urlIndex]["urlName"]}
                                         onChange={(event) => { 
-                                                                this.context.displayComponents[this.props.urlIndex]["urlname"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.urlIndex]["urlName"] = event.target.value;
+                                                                this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 console.log("Display Components", this.context.displayComponents); 
                                                             }
                                                 }
@@ -91,9 +93,10 @@ export default class UrlComponent extends Component {
                                         className="form-control text-center" 
                                         id="urlinstructions" 
                                         name="urlinstructions" rows="4" cols="25" 
-                                        value={this.context.displayComponents[this.props.urlIndex]["urlinstructions"]}
+                                        value={this.context.displayComponents[this.props.urlIndex]["urlInstructions"]}
                                         onClick={(event)=>{ 
-                                                            this.context.displayComponents[this.props.urlIndex]["urlinstructions"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.urlIndex]["urlInstructions"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 } 
@@ -106,9 +109,10 @@ export default class UrlComponent extends Component {
                                         type="checkbox" 
                                         id="urlrequired" 
                                         name="urlrequired" 
-                                        value={this.context.displayComponents[this.props.urlIndex]["urlrequired"]}
+                                        value={this.context.displayComponents[this.props.urlIndex]["urlRequired"]}
                                         onClick={(event)=>{ 
-                                                            this.context.displayComponents[this.props.urlIndex]["urlrequired"] = event.target.checked; 
+                                                            this.context.displayComponents[this.props.urlIndex]["urlRequired"] = event.target.checked; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 } 
@@ -120,9 +124,10 @@ export default class UrlComponent extends Component {
                                         className="form-control" 
                                         type="text" 
                                         id="urldefaultvalue" 
-                                        value={this.context.displayComponents[this.props.urlIndex]["urldefaultvalue"]}
+                                        value={this.context.displayComponents[this.props.urlIndex]["urlDefaultValue"]}
                                         onChange={(event)=>{ 
-                                                            this.context.displayComponents[this.props.urlIndex]["urldefaultvalue"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.urlIndex]["urlDDefaultValue"] = event.target.value;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 } 
@@ -134,9 +139,10 @@ export default class UrlComponent extends Component {
                                         className="form-control" 
                                         type="text" 
                                         id="urlplaceholdertext" 
-                                        value={this.context.displayComponents[this.props.urlIndex]["urlplaceholdertext"]}
+                                        value={this.context.displayComponents[this.props.urlIndex]["urlPlaceholderText"]}
                                         onChange={(event) => { 
-                                                                this.context.displayComponents[this.props.urlIndex]["urlplaceholdertext"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.urlIndex]["urlPlaceholderText"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents); 
                                                             }
                                                 } 
@@ -149,9 +155,10 @@ export default class UrlComponent extends Component {
                                             type="checkbox" 
                                             id="urlconditionallogic" 
                                             name="urlconditionallogic" 
-                                            value={this.context.displayComponents[this.props.urlIndex]["urlconditionallogic"]}
+                                            value={this.context.displayComponents[this.props.urlIndex]["urlConditionalLogic"]}
                                             onClick={(event)=>{
-                                                                this.context.displayComponents[this.props.urlIndex]["urlconditionallogic"] = event.target.checked; 
+                                                                this.context.displayComponents[this.props.urlIndex]["urlConditionalLogic"] = event.target.checked; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 if(event.target.checked) { 
                                                                     this.setState({toggleDisplay: "yes"}); 
                                                                 } 
@@ -174,9 +181,10 @@ export default class UrlComponent extends Component {
                                                     type="number" 
                                                     id="urlwrapperattributeswidth" 
                                                     name="urlwrapperattributeswidth" 
-                                                    value={this.context.displayComponents[this.props.urlIndex]["urlwrapperattributeswidth"]}
+                                                    value={this.context.displayComponents[this.props.urlIndex]["urlWrapperAttributesWidth"]}
                                                     onChange={(event)=>{ 
-                                                                        this.context.displayComponents[this.props.urlIndex]["urlwrapperattributeswidth"] =event.target.value; 
+                                                                        this.context.displayComponents[this.props.urlIndex]["urlWrapperAttributesWidth"] =event.target.value; 
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                             }
@@ -190,9 +198,10 @@ export default class UrlComponent extends Component {
                                                 type="text" 
                                                 id="urlwrapperattributesclass" 
                                                 name="urlwrapperattributesclass" 
-                                                value={this.context.displayComponents[this.props.urlIndex]["urlwrapperattributesclass"] }
+                                                value={this.context.displayComponents[this.props.urlIndex]["urlWrapperAttributesClass"] }
                                                 onChange={(event)=>{ 
-                                                                    this.context.displayComponents[this.props.urlIndex]["urlwrapperattributesclass"] = event.target.value; 
+                                                                    this.context.displayComponents[this.props.urlIndex]["urlWrapperAttributesClass"] = event.target.value; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
                                                                     console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                         }
@@ -205,9 +214,10 @@ export default class UrlComponent extends Component {
                                                 type="text" 
                                                 id="urlwrapperattributesid" 
                                                 name="urlwrapperattributesid" 
-                                                value={this.context.displayComponents[this.props.urlIndex]["urlwrapperattributesid"] }
+                                                value={this.context.displayComponents[this.props.urlIndex]["urlWrapperAttributesId"] }
                                                 onChange={(event)=>{ 
-                                                                    this.context.displayComponents[this.props.urlIndex]["urlwrapperattributesid"] = event.target.value; 
+                                                                    this.context.displayComponents[this.props.urlIndex]["urlWrapperAttributesId"] = event.target.value;
+                                                                    this.context.setDisplayComponents(this.context.displayComponents); 
                                                                     console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                         }
