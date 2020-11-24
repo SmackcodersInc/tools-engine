@@ -46,7 +46,7 @@ export default class PostObjectComponent extends Component {
         }        
         catch (e) {
             console.log(e)
-        }
+        }relationshiplabel
     } 
 
     async getTaxonomyTypes() {    
@@ -88,19 +88,62 @@ export default class PostObjectComponent extends Component {
                         <div className="col-md-12 text-center">
                             <div className="form-group">
                                 <label for="postobjectlabel"><b>Field Label</b></label>
-                                <input className="form-control" type="text" id="postobjectlabel" name="postobjectlabel" onChange={(event) => {this.context.displayComponents[this.props.postObjectIndex]["postobjectlabel"] = event.target.value; console.log("Display Components", this.context.displayComponents); }}/><br></br>
+                                <input 
+                                    className="form-control" 
+                                    type="text" 
+                                    id="postobjectlabel" 
+                                    name="postobjectlabel" 
+                                    value={this.context.displayComponents[this.props.postObjectIndex]["postobjectlabel"]}
+                                    onChange={(event) => {
+                                                            this.context.displayComponents[this.props.postObjectIndex]["postobjectlabel"] = event.target.value; 
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                        }
+                                            }
+                                /><br></br>
                             </div>
                             <div className="form-group">
                                 <label for="postobjectname"><b>Field Name</b></label>
-                                <input className="form-control" type="text" id="postobjectname" name="postobjectname" onChange={(event) => {this.context.displayComponents[this.props.postObjectIndex]["postobjectname"] = event.target.value; console.log("Display Components", this.context.displayComponents); }}/><br></br>
+                                <input 
+                                    className="form-control" 
+                                    type="text" 
+                                    id="postobjectname" 
+                                    name="postobjectname" 
+                                    value={this.context.displayComponents[this.props.postObjectIndex]["postobjectname"]}
+                                    onChange={(event) => {
+                                                        this.context.displayComponents[this.props.postObjectIndex]["postobjectname"] = event.target.value; 
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                            }
+                                /><br></br>
                             </div>
                             <div class="form-group">
                                 <label for="postobjectinstructions" className="mr-2"><b>Instructions</b></label>
-                                <textarea className="form-control text-center" id="postobjectinstructions" name="postobjectinstructions" rows="4" cols="25" onClick={(event)=>{ this.context.displayComponents[this.props.postObjectIndex]["postObjectInstructions"] = event.target.value; console.log("Display Components", this.context.displayComponents); }} /><br></br>
+                                <textarea 
+                                    className="form-control text-center" 
+                                    id="postobjectinstructions" 
+                                    name="postobjectinstructions" rows="4" cols="25" 
+                                    value={this.context.displayComponents[this.props.postObjectIndex]["postObjectInstructions"]}
+                                    onClick={(event)=>{ 
+                                                        this.context.displayComponents[this.props.postObjectIndex]["postObjectInstructions"] = event.target.value; 
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                            } 
+                            /><br></br>
                             </div>
                             <div className="form-group">
                                 <label for="postobjectrequired" className="mr-2"><b>Required</b></label>
-                                <input className="form-control" type="checkbox" id="postobjectrequired" name="postobjectrequired" onClick={(event)=>{ this.context.displayComponents[this.props.postObjectIndex]["postObjectRequired"] = event.target.checked; console.log("Display Components", this.context.displayComponents);}} /><br></br>
+                                <input 
+                                    className="form-control" 
+                                    type="checkbox" 
+                                    id="postobjectrequired" 
+                                    name="postobjectrequired" 
+                                    value={this.context.displayComponents[this.props.postObjectIndex]["postObjectRequired"]}
+                                    onClick={(event)=>{ 
+                                                        this.context.displayComponents[this.props.postObjectIndex]["postObjectRequired"] = event.target.checked; 
+                                                        console.log("Display Components", this.context.displayComponents);
+                                                    }
+                                            } 
+                                /><br></br>
                             </div>
                             <div className="form-group">
                                 <label><b>Filter by Post Type</b></label>
@@ -110,7 +153,11 @@ export default class PostObjectComponent extends Component {
                                     // defaultValue={this.optionsFilterByPostType.options[0]}
                                     isMulti
                                     options={this.optionsFilterByPostTypePostObject}
-                                    onChange={(options) => { this.context.displayComponents[this.props.postObjectIndex]["postObjectFilterByPostType"] = options; this.context.setFilterByPostTypePostObjectArray(this.context.displayComponents[this.props.postObjectIndex]["postObjectFilterByPostType"]); }}
+                                    onChange={(options) => { 
+                                                            this.context.displayComponents[this.props.postObjectIndex]["postObjectFilterByPostType"] = options; 
+                                                            console.log("Display Components", this.context.displayComponents);
+                                                        }
+                                            }
                                 />
                             </div>
                             <div className="form-group">
@@ -121,7 +168,11 @@ export default class PostObjectComponent extends Component {
                                         // defaultValue={this.optionsFilterByPostType.options[0]}
                                         isMulti
                                         options={this.optionsFilterByTaxonomyPostObject}
-                                        onChange={(options) => {this.context.displayComponents[this.props.postObjectIndex]["postObjectFilterByTaxonomy"] = options; this.context.setFilterByTaxonomyPostObjectArray(this.context.displayComponents[this.props.postObjectIndex]["postObjectFilterByTaxonomy"]); }}
+                                        onChange={(options) => {
+                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectFilterByTaxonomy"] = options; 
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                            }
+                                                }
                                 />
                             </div>
                             <div className="form-group">
@@ -129,15 +180,16 @@ export default class PostObjectComponent extends Component {
                                 <label className="switch">
                                     <input 
                                         type="checkbox" 
+                                        value={this.context.displayComponents[this.props.postObjectIndex]["postObjectAllowNull"]}
                                         onClick={(event)=>{
                                                             if(event.target.checked){
                                                                 this.setState({allowNullPostObject: "yes"}); 
-                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectAllowNull"] = 1; 
-                                                                this.context.setAllowNullPostObjectArray(this.context.displayComponents[this.props.postObjectIndex]["postObjectAllowNull"]); 
+                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectAllowNull"] = event.target.checked; 
+                                                                console.log("Display Components", this.context.displayComponents);
                                                             } else {
                                                                 this.setState({allowNullPostObject: "no"}); 
-                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectAllowNull"] = 0; 
-                                                                this.context.setAllowNullPostObjectArray(this.context.displayComponents[this.props.postObjectIndex]["postObjectAllowNull"]); 
+                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectAllowNull"] = false; 
+                                                                console.log("Display Components", this.context.displayComponents);
                                                             } 
                                                         }
                                                 }
@@ -150,15 +202,16 @@ export default class PostObjectComponent extends Component {
                                 <label className="switch">
                                     <input 
                                         type="checkbox" 
+                                        value={this.context.displayComponents[this.props.postObjectIndex]["postObjectSelectMultipleValues"]}
                                         onClick={(event)=>{
                                                             if(event.target.checked){
                                                                 this.setState({selectMultipleValues: "yes"}); 
-                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectSelectMultipleValues"] = 1; 
-                                                                this.context.setSelectMultipleValuesPostObjectArray(this.context.displayComponents[this.props.postObjectIndex]["postObjectSelectMultipleValues"]); 
+                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectSelectMultipleValues"] = event.target.checked; 
+                                                                console.log("Display Components", this.context.displayComponents);
                                                             } else {
                                                                 this.setState({selectMultipleValues: "no"}); 
-                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectSelectMultipleValues"] = 0; 
-                                                                this.context.setSelectMultipleValuesPostObjectArray(this.context.displayComponents[this.props.postObjectIndex]["postObjectSelectMultipleValues"]); 
+                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectSelectMultipleValues"] = false; 
+                                                                console.log("Display Components", this.context.displayComponents);
                                                             } 
                                                         }
                                                 }
@@ -171,17 +224,15 @@ export default class PostObjectComponent extends Component {
                                 <input 
                                     type="radio" 
                                     id="postobjectpostobject" 
-                                    value="postobjectpostobject" 
-                                    checked={(this.context.displayComponents[this.props.postObjectIndex]["postObjectPostObject"] == 1) ? true : false} 
+                                    value={this.context.displayComponents[this.props.postObjectIndex]["postObjectPostObject"]}
+                                    checked={this.context.displayComponents[this.props.postObjectIndex]["postObjectPostObject"]} 
                                     onClick={(event) => { 
                                                             if(event.target.checked) {
-                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectPostObject"] = 1; 
-                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectPostId"] = 0; 
-                                                                this.context.setPostObjectPostObjectArray(this.context.displayComponents[this.props.postObjectIndex]["postObjectPostObject"]); 
-                                                                this.context.setPostIdPostObjectArray(this.context.displayComponents[this.props.postObjectIndex]["postObjectPostId"]); 
-                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectReturnFormat"] = [{"postobject": this.context.displayComponents[this.props.postObjectIndex]["postObjectPostObject"]}, {"postid": this.context.displayComponents[this.props.postObjectIndex]["postObjectPostId"]} ]; 
-                                                                this.context.setReturnFormatPostObjectArray(this.context.displayComponents[this.props.postObjectIndex]["postObjectReturnFormat"]); 
+                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectPostObject"] = event.target.checked; 
+                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectPostId"] = false; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                             } 
+                                                            console.log("Display Components", this.context.displayComponents);
                                                         }
                                             } 
                                 />
@@ -189,17 +240,15 @@ export default class PostObjectComponent extends Component {
                                 <input 
                                     type="radio" 
                                     id="postobjectpostid" 
-                                    value="postobjectpostid" 
-                                    checked={(this.context.displayComponents[this.props.postObjectIndex]["postObjectPostId"] == 1) ? true : false} 
+                                    value={this.context.displayComponents[this.props.postObjectIndex]["postObjectPostId"]}
+                                    checked={this.context.displayComponents[this.props.postObjectIndex]["postObjectPostId"]} 
                                     onClick={(event) => { 
                                                             if(event.target.checked) {
-                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectPostId"] = 1; 
-                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectPostObject"] = 0; 
-                                                                this.context.setPostIdPostObjectArray(this.context.displayComponents[this.props.postObjectIndex]["postObjectPostId"]); 
-                                                                this.context.setPostObjectPostObjectArray(this.context.displayComponents[this.props.postObjectIndex]["postObjectPostObject"]); 
-                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectReturnFormat"] = [{"postobject": this.context.displayComponents[this.props.postObjectIndex]["postObjectPostObject"]}, {"postid": this.context.displayComponents[this.props.postObjectIndex]["postObjectPostId"]} ]; 
-                                                                this.context.setReturnFormatPostObjectArray(this.context.displayComponents[this.props.postObjectIndex]["postObjectReturnFormat"]); 
-                                                            } 
+                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectPostId"] = event.target.checked; 
+                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectPostObject"] = false; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                            }
+                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             } 
                                 />
@@ -210,15 +259,16 @@ export default class PostObjectComponent extends Component {
                                 <label className="switch">
                                     <input 
                                         type="checkbox" 
+                                        value={this.context.displayComponents[this.props.postObjectIndex]["postObjectConditionalLogic"]}
                                         onClick={(event)=>{ 
                                                             if(event.target.checked) { 
                                                                 this.setState({conditionalLogic: "yes"}); 
-                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectConditionalLogic"] = 1; 
-                                                                this.context.setConditionalLogicPostObjectArray(this.context.displayComponents[this.props.postObjectIndex]["postObjectConditionalLogic"]); 
+                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectConditionalLogic"] = event.target.checked; 
+                                                                console.log("Display Components", this.context.displayComponents);
                                                             } else { 
                                                                 this.setState({conditionalLogic: "no"}); 
-                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectConditionalLogic"] = 0; 
-                                                                this.context.setConditionalLogicPostObjectArray(this.context.displayComponents[this.props.postObjectIndex]["postObjectConditionalLogic"]); 
+                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectConditionalLogic"] = false; 
+                                                                console.log("Display Components", this.context.displayComponents); 
                                                             }
                                                         }
                                                 }
@@ -226,25 +276,24 @@ export default class PostObjectComponent extends Component {
                                     <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                 </label>
                             </div>
-                            <div className="form-group">
-                            <label><b>Wrapper Attributes</b></label>
+                            <div className="form-group">   
+                                <label><b>Wrapper Attributes</b></label><br></br>
                                 <div className="d-flex">
                                     <div className="ml-5">
                                         <label className="border mb-0">width</label>
-                                            <input 
-                                                className="form-control" 
-                                                type="number" 
-                                                onBlur={(event)=>{
-                                                                    if(this.context.displayComponents[this.props.postObjectIndex]["postObjectWrapperAttributesWidth"] == "") { 
-                                                                        console.log("width"); 
-                                                                        this.context.displayComponents[this.props.postObjectIndex]["postObjectWrapperAttributes"] = [{"width": ""}, {"class": ""}, {"id": ""}]; 
-                                                                    } 
-                                                                    var width = {"width" : event.target.value}; 
-                                                                    this.context.displayComponents[this.props.postObjectIndex]["postObjectWrapperAttributes"][0] = width; 
-                                                                    this.context.setWrapperAttributesPostObjectArray(this.context.displayComponents[this.props.postObjectIndex]["postObjectWrapperAttributes"]); 
-                                                                }
-                                                        }
-                                            ></input>
+                                        <input 
+                                            className="form-control" 
+                                            type="number" 
+                                            id="postobjectareawrapperattributeswidth" 
+                                            name="postobjectareawrapperattributeswidth" 
+                                            value={this.context.displayComponents[this.props.postObjectIndex]["postobjectareawrapperattributeswidth"]}
+                                            onChange={(event)=>{ 
+                                                                this.context.displayComponents[this.props.postObjectIndex]["postobjectareawrapperattributeswidth"] =event.target.value; 
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                            }
+                                                    }
+                                        >
+                                        </input>
                                         <label className="border mb-0 ">%</label><br></br>
                                     </div>
                                     <div className="ml-5">
@@ -252,31 +301,31 @@ export default class PostObjectComponent extends Component {
                                         <input 
                                             className="form-control" 
                                             type="text" 
-                                            onBlur={(event)=>{ 
-                                                                if(this.context.displayComponents[this.props.postObjectIndex]["postObjectWrapperAttributesClass"] == "") { 
-                                                                    console.log("class"); 
-                                                                    this.context.displayComponents[this.props.postObjectIndex]["postObjectWrapperAttributes"] = [{"width": ""}, {"class": ""}, {"id": ""}]; 
-                                                                } 
-                                                                var classWrapper = {"class" : event.target.value}; 
-                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectWrapperAttributes"][1] = classWrapper; 
-                                                                this.context.setWrapperAttributesPostObjectArray(this.context.displayComponents[this.props.postObjectIndex]["postObjectWrapperAttributes"]); 
+                                            id="postobjectareawrapperattributesclass" 
+                                            name="postobjectareawrapperattributesclass" 
+                                            value={this.context.displayComponents[this.props.postObjectIndex]["postobjectareawrapperattributesclass"]}
+                                            onChange={(event)=>{ 
+                                                                this.context.displayComponents[this.props.postObjectIndex]["postobjectareawrapperattributesclass"] = event.target.value; 
+                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
-                                                    }>
-                                        </input>
+                                                    }
+                                        >
+                                        </input><br></br>
                                     </div>
                                     <div className="ml-5">
                                         <label className="border mb-0">id</label>
                                         <input 
                                             className="form-control" 
                                             type="text" 
-                                            onBlur={(event)=>{ 
-                                                                if(this.context.displayComponents[this.props.postObjectIndex]["postObjectWrapperAttributesId"] == "") { 
-                                                                    console.log("id"); this.context.displayComponents[this.props.postObjectIndex]["postObjectWrapperAttributes"] = [{"width": ""}, {"class": ""}, {"id": ""}]; 
-                                                                } 
-                                                                var id = {"id" : event.target.value}; this.context.displayComponents[this.props.postObjectIndex]["postObjectWrapperAttributes"][2] = id; 
-                                                                this.context.setWrapperAttributesPostObjectArray(this.context.displayComponents[this.props.postObjectIndex]["postObjectWrapperAttributes"]); 
+                                            id="postobjectareawrapperattributesid" 
+                                            name="postobjectareawrapperattributesid" 
+                                            value={this.context.displayComponents[this.props.postObjectIndex]["postobjectareawrapperattributesid"]}
+                                            onChange={(event)=>{ 
+                                                                this.context.displayComponents[this.props.postObjectIndex]["postobjectareawrapperattributesid"] =event.target.value; 
+                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
-                                                    }>
+                                                    }
+                                        >
                                         </input>
                                     </div>
                                 </div>

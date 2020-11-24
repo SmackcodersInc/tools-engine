@@ -29,7 +29,8 @@ class Taxonomy{
     }
     public static function doHooks(){ 
         add_action( 'admin_enqueue_scripts',array( self::$instance, 'adminEnqueueScripts' ) );
-      
+		add_action('create_term',			array(self::$instance, 'save_term'), 10, 3);
+		add_action('edit_term',				array(self::$instance, 'save_term'), 10, 3);
     }
 
     public static function validatePage() {
@@ -56,6 +57,10 @@ class Taxonomy{
 		add_action("{$taxonomy}_edit_form", array(self::$instance, 'editTerm'), 10, 2);	
 	}
 
+	public function save_term($term_id, $tt_id, $taxonomy){
+		self::$postInst->saveFieldsMeta($term_id, 'taxo');
+    }
+
 	public static function add_term($taxonomy){
 	
 		//$post_id = acf_get_term_post_id( $taxonomy, 0 );
@@ -80,7 +85,7 @@ class Taxonomy{
 				$posttypes=$fieldGroup['location']['group_0'][0]['rule_0'][0]['param'];
                 $operator=$fieldGroup['location']['group_0'][0]['rule_0'][1]['operator'];
 				$posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value'];
-			
+				
 				if($operator=='is equal to'){
 					if($posttypes=='Taxonomy'){
 						if( $taxonomy=='post_tag' ) {
@@ -88,14 +93,14 @@ class Taxonomy{
 								echo '<h2>' . $fieldGroup['title'] . '</h2>';
 								echo '<table>';
 								$fields =self::$fieldInst-> getFields( $fieldGroup );
-								echo self::$postInst->renderFields( $fields, $post_id, 'tr', 'field' );
+								echo self::$postInst->renderFields( $fields, $post_id, 'tr', 'field', 'taxonomy' );
 								echo '</table>';
 							}
 							elseif($posttype == 'category'){
 								echo '<h2>' . $fieldGroup['title'] . '</h2>';
 								echo '<table>';
 								$fields =self::$fieldInst-> getFields( $fieldGroup );
-								echo self::$postInst->renderFields( $fields, $post_id, 'tr', 'field' );
+								echo self::$postInst->renderFields( $fields, $post_id, 'tr', 'field', 'taxonomy' );
 								echo '</table>';
 							}
 						}
@@ -103,6 +108,15 @@ class Taxonomy{
 							if($posttype=='category'  ){
 								self::$instance->display_category($fieldGroup, $post_id);
 							}
+						}
+						else{
+						 	echo '<h2>' . $fieldGroup['title'] . '</h2>';
+							// echo '<table class="form-table">';
+							echo '<div>';
+							$fields =self::$fieldInst-> getFields( $fieldGroup );
+							echo self::$postInst->renderFields( $fields, $post_id, 'div', 'field', 'taxonomy' );
+							echo '</div>';
+							//	echo '</table>';
 						}	 
 					}
 					elseif($posttypes == 'Post Category'){
@@ -120,8 +134,8 @@ class Taxonomy{
 	}
 
 	public static function editTerm( $term, $taxonomy ) {
+		global $wpdb;
 	
-		// vars
 		$post_id = self::$instance->getTermPostId( $term->taxonomy, $term->term_id );
 		// update vars
 		self::$instance->view = 'edit';
@@ -130,8 +144,7 @@ class Taxonomy{
 		$fieldGroups = self::$groupInst->getFieldGroupsView(array(
 			'taxonomy' => $taxonomy
 		));
-		
-		// render
+	
 		if( !empty($fieldGroups) ) { 	
 			foreach( $fieldGroups as $fieldGroup ) {
 				$posttypes=$fieldGroup['location']['group_0'][0]['rule_0'][0]['param'];
@@ -145,7 +158,7 @@ class Taxonomy{
 								echo '<h2>' . $fieldGroup['title'] . '</h2>';
 								echo '<table>';
 								$fields =self::$fieldInst-> getFields( $fieldGroup );
-								echo self::$postInst->renderFields( $fields, $post_id, 'tr', 'field' );
+								echo self::$postInst->renderFields( $fields, $post_id, 'tr', 'field', 'taxonomy' );
 								echo '</table>';
 							}
 						}
@@ -153,14 +166,23 @@ class Taxonomy{
 							if($posttype=='category'  ){
 								self::$instance->display_category($fieldGroup, $post_id);
 							}
+						}
+						else{
+							self::$instance->display_category($fieldGroup, $post_id);
 						}	 
 					}
 					elseif($posttypes == 'Post Category'){
-						global $wpdb;
 						$current_term_id = $term->term_id;     
 						$postid = $wpdb->get_var("SELECT term_id FROM {$wpdb->prefix}terms WHERE slug = '$posttype'");
 					
 						if($postid == $current_term_id){
+							self::$instance->display_category($fieldGroup, $post_id);
+						}
+					}
+					elseif($posttypes == 'Post Taxonomy'){
+						$current_term_id = $term->term_id;  
+
+						if($posttype == $current_term_id){
 							self::$instance->display_category($fieldGroup, $post_id);
 						}
 					}
@@ -172,7 +194,7 @@ class Taxonomy{
 								echo '<h2>' . $fieldGroup['title'] . '</h2>';
 								echo '<table>';
 								$fields =self::$fieldInst-> getFields( $fieldGroup );
-								echo self::$postInst->renderFields( $fields, $post_id, 'tr', 'field' );
+								echo self::$postInst->renderFields( $fields, $post_id, 'tr', 'field', 'taxonomy' );
 								echo '</table>';
 							}
 						}
@@ -181,7 +203,7 @@ class Taxonomy{
 								echo '<h2>' . $fieldGroup['title'] . '</h2>';
 								echo '<table class="form-table">';
 								$fields =self::$fieldInst-> getFields( $fieldGroup );
-								self::$postInst->renderFields( $fields, $post_id, 'tr', 'field' );
+								self::$postInst->renderFields( $fields, $post_id, 'tr', 'field', 'taxonomy' );
 								echo '</table>';
 							}	
 						}
@@ -195,7 +217,7 @@ class Taxonomy{
 		echo '<h2>' . $fieldGroup['title'] . '</h2>';
 		echo '<table class="form-table">';
 		$fields = self::$fieldInst->getFields( $fieldGroup );
-		self::$postInst->renderFields( $fields, $post_id, 'tr', 'field' );
+		self::$postInst->renderFields( $fields, $post_id, 'tr', 'field', 'taxonomy' );
 		echo '</table>';
 	}
 	

@@ -26,19 +26,62 @@ export default class LinkComponent extends Component {
                         <div className="col-md-12 text-center">
                             <div className="form-group">
                                 <label for="linklabel"><b>Field Label</b></label>
-                                <input className="form-control" type="text" id="linklabel" name="linklabel" onChange={(event) => {this.context.displayComponents[this.props.linkIndex]["linklabel"] = event.target.value; console.log("Display Components", this.context.displayComponents); }}/><br></br>
+                                <input 
+                                    className="form-control" 
+                                    type="text" 
+                                    id="linklabel" 
+                                    name="linklabel" 
+                                    value={this.context.displayComponents[this.props.linkIndex]["linklabel"]}
+                                    onChange={(event) => {
+                                                            this.context.displayComponents[this.props.linkIndex]["linklabel"] = event.target.value; 
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                        }
+                                            }
+                                /><br></br>
                             </div>
                             <div className="form-group">
                                 <label for="linkname"><b>Field Name</b></label>
-                                <input className="form-control" type="text" id="linkname" name="linkname" onChange={(event) => {this.context.displayComponents[this.props.linkIndex]["linkname"] = event.target.value; console.log("Display Components", this.context.displayComponents); }}/><br></br>
+                                <input 
+                                    className="form-control" 
+                                    type="text" 
+                                    id="linkname" 
+                                    name="linkname" 
+                                    value={this.context.displayComponents[this.props.linkIndex]["linkname"]}
+                                    onChange={(event) => {
+                                                            this.context.displayComponents[this.props.linkIndex]["linkname"] = event.target.value; 
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                        }
+                                            }
+                                /><br></br>
                             </div>
                             <div class="form-group">
                                 <label for="linkinstructions" className="mr-2"><b>Instructions</b></label>
-                                <textarea className="form-control text-center" id="linkinstructions" name="linkinstructions" rows="4" cols="25" onClick={(event)=>{ this.context.displayComponents[this.props.linkIndex]["linkInstructions"] = event.target.value; console.log("Display Components", this.context.displayComponents); }} /><br></br>
+                                <textarea 
+                                    className="form-control text-center" 
+                                    id="linkinstructions" 
+                                    name="linkinstructions" rows="4" cols="25" 
+                                    value={this.context.displayComponents[this.props.linkIndex]["linkInstructions"]}
+                                    onClick={(event)=>{ 
+                                                        this.context.displayComponents[this.props.linkIndex]["linkInstructions"] = event.target.value; 
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                            } 
+                                /><br></br>
                             </div>
                             <div className="form-group">
                                 <label for="linkrequired" className="mr-2"><b>Required</b></label>
-                                <input className="form-control" type="checkbox" id="linkrequired" name="linkrequired" onClick={(event)=>{ this.context.displayComponents[this.props.linkIndex]["linkRequired"] = event.target.checked; console.log("Display Components", this.context.displayComponents);}} /><br></br>
+                                <input 
+                                    className="form-control" 
+                                    type="checkbox" 
+                                    id="linkrequired" 
+                                    name="linkrequired" 
+                                    value={this.context.displayComponents[this.props.linkIndex]["linkRequired"]}
+                                    onClick={(event)=>{ 
+                                                        this.context.displayComponents[this.props.linkIndex]["linkRequired"] = event.target.checked; 
+                                                        console.log("Display Components", this.context.displayComponents);
+                                                    }
+                                            } 
+                                /><br></br>
                             </div>
                             <div className="form-group">
                                 <label><b>Return Value</b></label><br></br>
@@ -46,7 +89,7 @@ export default class LinkComponent extends Component {
                                     <input 
                                         type="radio" 
                                         id="linkarray"  
-                                        value="linkarray" 
+                                        value={this.context.displayComponents[this.props.linkIndex]["linkLinkArray"]} 
                                         checked={ this.context.displayComponents[this.props.linkIndex]["linkLinkArray"] } 
                                         onClick={(event) => {
                                                                 if(event.target.checked){ 
@@ -66,7 +109,7 @@ export default class LinkComponent extends Component {
                                     <input 
                                         type="radio" 
                                         id="linkurl"  
-                                        value="linkurl" 
+                                        value={this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"]} 
                                         checked={ this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"] } 
                                         onClick={(event) => {
                                                                 if(event.target.checked) { 
@@ -88,6 +131,7 @@ export default class LinkComponent extends Component {
                                     <label className="switch">
                                         <input 
                                             type="checkbox" 
+                                            value={this.context.displayComponents[this.props.linkIndex]["linkConditionalLogic"]}
                                             checked = { this.context.displayComponents[this.props.linkIndex]["linkConditionalLogic"] }
                                             onClick={(event)=>{
                                                                 this.context.displayComponents[this.props.linkIndex]["linkConditionalLogic"] = event.target.checked; 
@@ -107,16 +151,49 @@ export default class LinkComponent extends Component {
                                     <div className="d-flex">
                                         <div className="ml-5">
                                             <label className="border mb-0">width</label>
-                                                <input className="form-control" type="number" id="linkwrapperattributeswidth" name="linkwrapperattributeswidth"  onChange={(event)=>{ this.context.displayComponents[this.props.linkIndex]["linkwrapperattributeswidth"] =event.target.value; console.log("Display Components", this.context.displayComponents);}}></input>
+                                                <input 
+                                                    className="form-control" 
+                                                    type="number" 
+                                                    id="linkwrapperattributeswidth" 
+                                                    name="linkwrapperattributeswidth"  
+                                                    value={this.context.displayComponents[this.props.linkIndex]["linkwrapperattributeswidth"]}
+                                                    onChange={(event)=>{ 
+                                                                        this.context.displayComponents[this.props.linkIndex]["linkwrapperattributeswidth"] =event.target.value; 
+                                                                        console.log("Display Components", this.context.displayComponents);
+                                                                    }
+                                                            }
+                                                ></input>
                                             <label className="border mb-0 ">%</label><br></br>
                                         </div>
                                         <div className="ml-5">
                                             <label className="border mb-0">class</label>
-                                                <input className="form-control" type="text" id="linkwrapperattributesclass" name="linkwrapperattributesclass" onChange={(event)=>{ this.context.displayComponents[this.props.linkIndex]["linkwrapperattributesclass"] = event.target.value; console.log("Display Components", this.context.displayComponents);}}></input><br></br>
+                                                <input 
+                                                    className="form-control" 
+                                                    type="text" 
+                                                    id="linkwrapperattributesclass" 
+                                                    name="linkwrapperattributesclass" 
+                                                    value={this.context.displayComponents[this.props.linkIndex]["linkwrapperattributesclass"]}
+                                                    onChange={(event)=>{ 
+                                                                        this.context.displayComponents[this.props.linkIndex]["linkwrapperattributesclass"] = event.target.value; 
+                                                                        console.log("Display Components", this.context.displayComponents);
+                                                                    }
+                                                            }
+                                                ></input><br></br>
                                         </div>
                                         <div className="ml-5">
                                             <label className="border mb-0">id</label>
-                                                <input className="form-control" type="text" id="linkwrapperattributesid" name="linkwrapperattributesid" onChange={(event)=>{ this.context.displayComponents[this.props.linkIndex]["linkwrapperattributesid"] =event.target.value; console.log("Display Components", this.context.displayComponents);}}></input>
+                                                <input 
+                                                    className="form-control" 
+                                                    type="text" 
+                                                    id="linkwrapperattributesid" 
+                                                    name="linkwrapperattributesid"
+                                                    value={this.context.displayComponents[this.props.linkIndex]["linkwrapperattributesid"]} 
+                                                    onChange={(event)=>{ 
+                                                                        this.context.displayComponents[this.props.linkIndex]["linkwrapperattributesid"] =event.target.value; 
+                                                                        console.log("Display Components", this.context.displayComponents);
+                                                                    }
+                                                            }
+                                                ></input>
                                         </div>
                                     </div>
                             </div>           
@@ -125,7 +202,14 @@ export default class LinkComponent extends Component {
                 </div>
                 : "" }
                  {(this.state.showCloseField) ?
-                <button type="button" className="btn btn-light btn-sm border float-bottom text-center" onClick={(event)=>{ this.setState({ showCloseField: false}); (this.state.showLinkComponentFields) ? this.setState({showLinkComponentFields: false}) : this.setState({showLinkComponentFields: true}); }} >Close Field</button>
+                <button 
+                    type="button" 
+                    className="btn btn-light btn-sm border float-bottom text-center" 
+                    onClick={(event)=>{ 
+                                        this.setState({ showCloseField: false}); (this.state.showLinkComponentFields) ? this.setState({showLinkComponentFields: false}) : this.setState({showLinkComponentFields: true});
+                                    }
+                            } 
+                >Close Field</button>
                 : "" }
             </div> 
         );
