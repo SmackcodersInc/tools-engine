@@ -36,44 +36,143 @@ export default class TextAreaComponent extends Component {
                                 <div className="col-md-12 text-center">
                                     <div className="form-group">
                                         <label for="textareafieldlabel"><b>Field Label</b></label>
-                                        <input className="form-control" type="text" id="textareafieldlabel" name="textarealabel" onChange={(event) => {this.context.displayComponents[this.props.textAreaIndex]["textareafieldlabel"] = event.target.value; console.log("Display Components", this.context.displayComponents); }}/><br></br>
+                                        <input className="form-control" 
+                                            type="text" 
+                                            id="textareafieldlabel" 
+                                            name="textarealabel" 
+                                            value={this.context.displayComponents[this.props.textAreaIndex]["textareafieldlabel"]}
+                                            onChange={(event) => {
+                                                                    this.context.displayComponents[this.props.textAreaIndex]["textareafieldlabel"] = event.target.value; 
+                                                                    console.log("Display Components", this.context.displayComponents); 
+                                                                }
+                                                    }
+                                        /><br></br>
                                     </div>
                                     <div className="form-group">
                                         <label for="textareafieldname"><b>Field Name</b></label>
-                                        <input className="form-control" type="text" id="textareaname" name="textareaname" onChange={(event) => {this.context.displayComponents[this.props.textAreaIndex]["textareafieldname"] = event.target.value; console.log("Display Components", this.context.displayComponents); }}/><br></br>
+                                        <input className="form-control" 
+                                            type="text" 
+                                            id="textareaname" 
+                                            name="textareaname" 
+                                            value={this.context.displayComponents[this.props.textAreaIndex]["textareafieldname"]}
+                                            onChange={(event) => {
+                                                                    this.context.displayComponents[this.props.textAreaIndex]["textareafieldname"] = event.target.value; 
+                                                                    console.log("Display Components", this.context.displayComponents); 
+                                                                }
+                                                    }
+                                        /><br></br>
                                     </div>
                                     <div class="form-group">
                                         <label for="textareainstructions" className="mr-2"><b>Instructions</b></label>
-                                        <textarea className="form-control text-center" id="textareainstructions" name="textareainstructions" rows="4" cols="25" onClick={(event)=>{ this.context.displayComponents[this.props.textAreaIndex]["textareainstructions"] = event.target.value; console.log("Display Components", this.context.displayComponents); }} /><br></br>
+                                        <textarea className="form-control text-center" 
+                                            id="textareainstructions" 
+                                            name="textareainstructions" rows="4" cols="25" 
+                                            value={this.context.displayComponents[this.props.textAreaIndex]["textareainstructions"]}
+                                            onClick={(event)=>{ 
+                                                                this.context.displayComponents[this.props.textAreaIndex]["textareainstructions"] = event.target.value; 
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                            }
+                                                    } 
+                                        /><br></br>
                                     </div>
                                     <div className="form-group">
                                         <label for="textarearequired"><b>Required</b></label>
-                                        <input className="form-control "type="checkbox" id="textarearequired" name="textarearequired" onClick={(event)=>{ this.context.displayComponents[this.props.textAreaIndex]["textarearequired"] = event.target.checked; console.log("Display Components", this.context.displayComponents);}}/><br></br>
+                                        <input className="form-control "
+                                            type="checkbox" 
+                                            id="textarearequired" 
+                                            name="textarearequired" 
+                                            value={this.context.displayComponents[this.props.textAreaIndex]["textarearequired"]}
+                                            onClick={(event)=>{ 
+                                                                this.context.displayComponents[this.props.textAreaIndex]["textarearequired"] = event.target.checked; 
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                            }
+                                                    }
+                                        /><br></br>
                                     </div>
                                     <div className="form-group">
                                         <label><b>Default Value</b></label>
-                                        <input className="form-control" type="textarea" id="textareadefaultvalue" onChange={(event)=>{ this.context.displayComponents[this.props.textAreaIndex]["textareadefaultvalue"] = event.target.value; console.log("Display Components", this.context.displayComponents); }} /><br></br>
+                                        <input className="form-control" 
+                                            type="textarea" 
+                                            id="textareadefaultvalue" 
+                                            value={this.context.displayComponents[this.props.textAreaIndex]["textareadefaultvalue"]}
+                                            onChange={(event)=>{ 
+                                                                this.context.displayComponents[this.props.textAreaIndex]["textareadefaultvalue"] = event.target.value; 
+                                                                console.log("Display Components", this.context.displayComponents); 
+                                                            }
+                                                    } 
+                                        /><br></br>
                                     </div> 
                                     <div className="form-group">
                                         <label><b>Placeholder Text</b></label>
-                                        <input className="form-control" type="text" id="textareaplaceholdertext" onChange={(event)=>{ this.context.displayComponents[this.props.textAreaIndex]["textareaplaceholdertext"] = event.target.value; console.log("Display Components", this.context.displayComponents); }} />                                   
+                                        <input className="form-control" 
+                                            type="text" 
+                                            id="textareaplaceholdertext" 
+                                            value={this.context.displayComponents[this.props.textAreaIndex]["textareaplaceholdertext"]}
+                                            onChange={(event)=>{   
+                                                                this.context.displayComponents[this.props.textAreaIndex]["textareaplaceholdertext"] = event.target.value; 
+                                                                console.log("Display Components", this.context.displayComponents); 
+                                                            }
+                                                    } 
+                                        />                                   
                                     </div>
                                     <div className="form-group">
                                         <label><b>Character Limit</b></label>
-                                        <input className="form-control" type="number" id="textareanumber" onChange={(event)=>{ this.context.displayComponents[this.props.textAreaIndex]["textareacharacterlimit"] = event.target.value; console.log("Display Components", this.context.displayComponents); }} />
+                                        <input className="form-control" 
+                                            type="number" 
+                                            id="textareanumber" 
+                                            value={this.context.displayComponents[this.props.textAreaIndex]["textareacharacterlimit"]}
+                                            onChange={(event)=>{ 
+                                                                this.context.displayComponents[this.props.textAreaIndex]["textareacharacterlimit"] = event.target.value; 
+                                                                console.log("Display Components", this.context.displayComponents); 
+                                                            }
+                                                    } 
+                                        />
                                     </div>
                                     <div className="form-group">
                                         <label><b>Rows</b></label>
-                                        <input className="form-control" placeholder="8" type="number" id="textarearows" onChange={(event)=>{ this.context.displayComponents[this.props.textAreaIndex]["textarearows"] = event.target.value; console.log("Display Components", this.context.displayComponents); }} id="rows"/>
+                                        <input className="form-control" 
+                                            placeholder="8" 
+                                            type="number" 
+                                            id="textarearows" 
+                                            value={this.context.displayComponents[this.props.textAreaIndex]["textarearows"]}
+                                            onChange={(event)=>{ 
+                                                                this.context.displayComponents[this.props.textAreaIndex]["textarearows"] = event.target.value; 
+                                                                console.log("Display Components", this.context.displayComponents); 
+                                                            }
+                                                    } 
+                                            id="rows"
+                                        />
                                     </div>
                                     <div className="form-group">
                                         <label><b>New Lines</b></label>
-                                        <Select options={this.optionsNewLine} onChange={(value) => { this.context.displayComponents[this.props.textAreaIndex]["textareanewlines"] = value; console.log("Display Components", this.context.displayComponents); }}></Select>
+                                        <Select options={this.optionsNewLine} 
+                                            value={this.context.displayComponents[this.props.textAreaIndex]["textareanewlines"]}
+                                            onChange={(value) => { 
+                                                                this.context.displayComponents[this.props.textAreaIndex]["textareanewlines"] = value; 
+                                                                console.log("Display Components", this.context.displayComponents); 
+                                                            }
+                                                    }
+                                        >
+                                        </Select>
                                     </div>
                                     <div className="form-group">
                                         <label for="textareaconditional"><b>Conditional Logic</b></label><br></br>
                                         <label className="switch" for="textareaconditionallogic">
-                                        <input type="checkbox" id="textareaconditionallogic" name="textareaconditionallogic" onClick={(event)=>{this.context.displayComponents[this.props.textAreaIndex]["textareaconditionallogic"] = event.target.checked;  if(event.target.checked) { this.setState({toggleDisplay: "yes"}); } else {this.setState({toggleDisplay: "no"}); }}}/>
+                                        <input type="checkbox" 
+                                            id="textareaconditionallogic" 
+                                            name="textareaconditionallogic"
+                                            value={this.context.displayComponents[this.props.textAreaIndex]["textareaconditionallogic"]} 
+                                            onClick={(event)=>{
+                                                                this.context.displayComponents[this.props.textAreaIndex]["textareaconditionallogic"] = event.target.checked;  
+                                                                if(event.target.checked) { 
+                                                                    this.setState({toggleDisplay: "yes"}); 
+                                                                } 
+                                                                else {
+                                                                    this.setState({toggleDisplay: "no"}); 
+                                                                }
+                                                            }
+                                                    }
+                                        />
                                         <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
                                         </label>
                                     </div>
@@ -82,16 +181,46 @@ export default class TextAreaComponent extends Component {
                                         <div className="d-flex">
                                             <div className="ml-5">
                                                 <label className="border mb-0">width</label>
-                                                    <input className="form-control" type="number" id="textareawrapperattributeswidth" name="textareawrapperattributeswidth" onChange={(event)=>{ this.context.displayComponents[this.props.textAreaIndex]["textareawrapperattributeswidth"] =event.target.value; console.log("Display Components", this.context.displayComponents);}}></input>
+                                                    <input className="form-control" 
+                                                        type="number"
+                                                        id="textareawrapperattributeswidth" 
+                                                        name="textareawrapperattributeswidth" 
+                                                        value={this.context.displayComponents[this.props.textAreaIndex]["textareawrapperattributeswidth"]}
+                                                        onChange={(event)=>{ 
+                                                                            this.context.displayComponents[this.props.textAreaIndex]["textareawrapperattributeswidth"] =event.target.value; 
+                                                                            console.log("Display Components", this.context.displayComponents);
+                                                                        }
+                                                                }
+                                                    ></input>
                                                 <label className="border mb-0 ">%</label><br></br>
                                             </div>
                                             <div className="ml-5">
                                                 <label className="border mb-0">class</label>
-                                                    <input className="form-control" type="text" id="textareawrapperattributesclass" name="textareawrapperattributesclass" onChange={(event)=>{ this.context.displayComponents[this.props.textAreaIndex]["textareawrapperattributesclass"] = event.target.value; console.log("Display Components", this.context.displayComponents);}}></input><br></br>
+                                                <input className="form-control" 
+                                                    type="text" 
+                                                    id="textareawrapperattributesclass" 
+                                                    name="textareawrapperattributesclass" 
+                                                    value={this.context.displayComponents[this.props.textAreaIndex]["textareawrapperattributesclass"]}
+                                                    onChange={(event)=>{ 
+                                                                        this.context.displayComponents[this.props.textAreaIndex]["textareawrapperattributesclass"] = event.target.value; 
+                                                                        console.log("Display Components", this.context.displayComponents);
+                                                                    }
+                                                            }
+                                                ></input><br></br>
                                             </div>
                                             <div className="ml-5">
                                                 <label className="border mb-0">id</label>
-                                                    <input className="form-control" type="text" id="textareawrapperattributesid" name="textareawrapperattributesid" onChange={(event)=>{ this.context.displayComponents[this.props.textAreaIndex]["textareawrapperattributesid"] =event.target.value; console.log("Display Components", this.context.displayComponents);}}></input>
+                                                <input className="form-control" 
+                                                    type="text" 
+                                                    id="textareawrapperattributesid" 
+                                                    name="textareawrapperattributesid" 
+                                                    value={this.context.displayComponents[this.props.textAreaIndex]["textareawrapperattributesid"]}
+                                                    onChange={(event)=>{ 
+                                                                        this.context.displayComponents[this.props.textAreaIndex]["textareawrapperattributesid"] =event.target.value; 
+                                                                        console.log("Display Components", this.context.displayComponents);
+                                                                    }
+                                                            }
+                                                ></input>
                                             </div>
                                         </div>
                                     </div>

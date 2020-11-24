@@ -26,39 +26,81 @@ export default class OembedComponent extends Component {
                         <div className="col-md-12 text-center">
                             <div className="form-group">
                                 <label for="oEmbedlabel">Field Label</label>
-                                <input className="form-control" type="text" id="oEmbedlabel" name="oEmbedlabel" 
-                                    onChange={(event) => {this.context.displayComponents[this.props.oEmbedIndex]["oEmbedlabel"] = event.target.value; 
-                                    console.log("Display Components", this.context.displayComponents); }}
+                                <input 
+                                    className="form-control" 
+                                    type="text" 
+                                    id="oEmbedlabel" 
+                                    name="oEmbedlabel" 
+                                    value={this.context.displayComponents[this.props.oEmbedIndex]["oEmbedlabel"]}
+                                    onChange={(event) => {
+                                                            this.context.displayComponents[this.props.oEmbedIndex]["oEmbedlabel"] = event.target.value; 
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                        }
+                                            }
                                 /><br></br>
                             </div>
                             <div className="form-group">
                                 <label for="oEmbedname">Field Name</label>
-                                <input className="form-control" type="text" id="oEmbedname" name="oEmbedname" 
-                                    onChange={(event) => {this.context.displayComponents[this.props.oEmbedIndex]["oEmbedname"] = event.target.value; 
-                                    console.log("Display Components", this.context.displayComponents); }}
+                                <input 
+                                    className="form-control" 
+                                    type="text" 
+                                    id="oEmbedname" 
+                                    name="oEmbedname" 
+                                    value={this.context.displayComponents[this.props.oEmbedIndex]["oEmbedname"]}
+                                    onChange={(event) => {
+                                                            this.context.displayComponents[this.props.oEmbedIndex]["oEmbedname"] = event.target.value; 
+                                                            console.log("Display Components", this.context.displayComponents);
+                                                        }
+                                            }
                                 /><br></br>
                             </div>
                             <div className="form-group">
                                 <label for="oEmbedrequired">Required</label>
-                                <input className="form-control" type="checkbox" id="oEmbedrequired" name="oEmbedrequired" 
-                                    onClick={(event)=>{ this.context.displayComponents[this.props.oEmbedIndex]["oEmbedrequired"] = event.target.checked; 
-                                    console.log("Display Components", this.context.displayComponents); }} 
+                                <input 
+                                    className="form-control" 
+                                    type="checkbox" 
+                                    id="oEmbedrequired" 
+                                    name="oEmbedrequired" 
+                                    value={this.context.displayComponents[this.props.oEmbedIndex]["oEmbedrequired"]}
+                                    onClick={(event)=>{ 
+                                                        this.context.displayComponents[this.props.oEmbedIndex]["oEmbedrequired"] = event.target.checked; 
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                            } 
                                 /><br></br>
                             </div>
                             <div className="form-group">
                                 <label for="oembedinstructions" className="mr-2"><b>Instructions</b></label>
-                                <textarea className="form-control text-center" id="oembedinstructions" name="oembedinstructions" rows="4" cols="25"
-                                    onChange={(event)=>{ this.context.displayComponents[this.props.oEmbedIndex]["oembedinstructions"] = event.target.value; 
-                                    console.log("Display Components", this.context.displayComponents); }} 
+                                <textarea 
+                                    className="form-control text-center" 
+                                    id="oembedinstructions" 
+                                    name="oembedinstructions" rows="4" cols="25"
+                                    value={this.context.displayComponents[this.props.oEmbedIndex]["oembedinstructions"]}
+                                    onChange={(event)=>{ 
+                                                        this.context.displayComponents[this.props.oEmbedIndex]["oembedinstructions"] = event.target.value; 
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                            } 
                                 /><br></br>
                             </div> 
                             <div className="form-group">
                                 <label for="oembedrequired"><b>Required</b></label><br></br>
                                 <label className="switch" for="oembedrequired">
-                                    <input type="checkbox" id="oembedrequired" name="oembedrequired" 
-                                        onClick={(event)=>{this.context.displayComponents[this.props.oEmbedIndex]["oembedrequired"] = event.target.checked;  
-                                        if(event.target.checked) { this.setState({toggleDisplay: "yes"}); } 
-                                        else {this.setState({toggleDisplay: "no"}); }}}
+                                    <input 
+                                        type="checkbox" 
+                                        id="oembedrequired" 
+                                        name="oembedrequired" 
+                                        value={this.context.displayComponents[this.props.oEmbedIndex]["oembedrequired"]}
+                                        onClick={(event)=>{
+                                                            this.context.displayComponents[this.props.oEmbedIndex]["oembedrequired"] = event.target.checked;  
+                                                            if(event.target.checked) { 
+                                                                this.setState({toggleDisplay: "yes"}); 
+                                                            } 
+                                                            else {
+                                                                this.setState({toggleDisplay: "no"}); 
+                                                            }
+                                                        }
+                                                }
                                     />
                                     <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
                                 </label>
@@ -68,17 +110,33 @@ export default class OembedComponent extends Component {
                                 <div className="d-flex">
                                     <div className="ml-5">
                                         <label className="border mb-0">width</label>
-                                        <input type="number" id="embedwidth" name="embedwidth" 
-                                            onChange={(event)=>{ this.context.displayComponents[this.props.oEmbedIndex]["embedwidth"] =event.target.value; 
-                                            console.log("Display Components", this.context.displayComponents);}}>
+                                        <input 
+                                            type="number" 
+                                            id="embedwidth" 
+                                            name="embedwidth" 
+                                            value={this.context.displayComponents[this.props.oEmbedIndex]["embedwidth"]}
+                                            onChange={(event)=>{ 
+                                                                this.context.displayComponents[this.props.oEmbedIndex]["embedwidth"] =event.target.value; 
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                            }
+                                                    }
+                                        >
                                         </input>
                                         <label className="border mb-0 ">px</label><br></br>
                                     </div>
                                     <div className="ml-5">
                                         <label className="border mb-0">Height</label>
-                                        <input type="number" id="embedheight" name="embedheight" 
-                                            onChange={(event)=>{ this.context.displayComponents[this.props.oEmbedIndex]["embedheight"] = event.target.value; 
-                                            console.log("Display Components", this.context.displayComponents);}}>
+                                        <input 
+                                            type="number" 
+                                            id="embedheight" 
+                                            name="embedheight" 
+                                            value={this.context.displayComponents[this.props.oEmbedIndex]["embedheight"]}
+                                            onChange={(event)=>{ 
+                                                                this.context.displayComponents[this.props.oEmbedIndex]["embedheight"] = event.target.value; 
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                            }
+                                                    }
+                                        >
                                         </input>
                                         <label className="border mb-0 ">px</label><br></br>
                                     </div>
@@ -87,10 +145,21 @@ export default class OembedComponent extends Component {
                             <div className="form-group">
                                 <label for="oembedconditional"><b>Conditional Logic</b></label><br></br>
                                 <label className="switch" for="oembedconditionallogic">
-                                <input type="checkbox" id="oembedconditionallogic" name="oembedconditionallogic" 
-                                    onClick={(event)=>{this.context.displayComponents[this.props.oEmbedIndex]["oembedconditionallogic"] = event.target.checked;  
-                                    if(event.target.checked) { this.setState({toggleDisplay: "yes"}); } 
-                                    else {this.setState({toggleDisplay: "no"}); }}}
+                                <input 
+                                    type="checkbox" 
+                                    id="oembedconditionallogic" 
+                                    name="oembedconditionallogic" 
+                                    value={this.context.displayComponents[this.props.oEmbedIndex]["oembedconditionallogic"]}
+                                    onClick={(event)=>{
+                                                        this.context.displayComponents[this.props.oEmbedIndex]["oembedconditionallogic"] = event.target.checked;  
+                                                        if(event.target.checked) { 
+                                                            this.setState({toggleDisplay: "yes"}); 
+                                                        } 
+                                                        else {
+                                                            this.setState({toggleDisplay: "no"}); 
+                                                        }
+                                                    }
+                                            }
                                 />
                                 <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
                                 </label>
@@ -100,24 +169,51 @@ export default class OembedComponent extends Component {
                                 <div className="d-flex">
                                     <div className="ml-5">
                                         <label className="border mb-0">width</label>
-                                        <input className="form-control" type="number" id="oembedwrapperattributeswidth" name="oembedwrapperattributeswidth" 
-                                            onChange={(event)=>{ this.context.displayComponents[this.props.oEmbedIndex]["oembedwrapperattributeswidth"] =event.target.value; 
-                                            console.log("Display Components", this.context.displayComponents);}}>
+                                        <input 
+                                            className="form-control" 
+                                            type="number" 
+                                            id="oembedwrapperattributeswidth" 
+                                            name="oembedwrapperattributeswidth" 
+                                            value={this.context.displayComponents[this.props.oEmbedIndex]["oembedwrapperattributeswidth"]}
+                                            onChange={(event)=>{ 
+                                                                this.context.displayComponents[this.props.oEmbedIndex]["oembedwrapperattributeswidth"] =event.target.value; 
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                            }
+                                                    }
+                                        >
                                         </input>
                                         <label className="border mb-0 ">%</label><br></br>
                                     </div>
                                     <div className="ml-5">
                                         <label className="border mb-0">class</label>
-                                        <input className="form-control" type="text" id="oembedwrapperattributesclass" name="oembedwrapperattributesclass" 
-                                            onChange={(event)=>{ this.context.displayComponents[this.props.oEmbedIndex]["oembedwrapperattributesclass"] = event.target.value; 
-                                            console.log("Display Components", this.context.displayComponents);}}>
+                                        <input 
+                                            className="form-control" 
+                                            type="text" 
+                                            id="oembedwrapperattributesclass" 
+                                            name="oembedwrapperattributesclass" 
+                                            value={this.context.displayComponents[this.props.oEmbedIndex]["oembedwrapperattributesclass"]}
+                                            onChange={(event)=>{ 
+                                                                this.context.displayComponents[this.props.oEmbedIndex]["oembedwrapperattributesclass"] = event.target.value; 
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                            }
+                                                    }
+                                        >
                                         </input><br></br>
                                     </div>
                                     <div className="ml-5">
                                         <label className="border mb-0">id</label>
-                                        <input className="form-control" type="text" id="oembedwrapperattributesid" name="oembedwrapperattributesid" 
-                                            onChange={(event)=>{ this.context.displayComponents[this.props.oEmbedIndex]["oembedwrapperattributesid"] =event.target.value; 
-                                            console.log("Display Components", this.context.displayComponents);}}>
+                                        <input 
+                                            className="form-control" 
+                                            type="text" 
+                                            id="oembedwrapperattributesid" 
+                                            name="oembedwrapperattributesid" 
+                                            value={this.context.displayComponents[this.props.oEmbedIndex]["oembedwrapperattributesid"]}
+                                            onChange={(event)=>{ 
+                                                                this.context.displayComponents[this.props.oEmbedIndex]["oembedwrapperattributesid"] =event.target.value; 
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                            }
+                                                    }
+                                        >
                                         </input>
                                     </div>
                                 </div>
@@ -125,6 +221,9 @@ export default class OembedComponent extends Component {
                         </div>
                     </div>
                 </div>
+                : "" }
+                {(this.state.showCloseField) ?
+                    <button type="button" className="btn btn-light btn-sm border float-bottom text-center" onClick={(event)=>{ this.setState({ showCloseField: false}); (this.state.showoEmbedComponentFields) ? this.setState({showoEmbedComponentFields: false}) : this.setState({showoEmbedComponentFields: true}); }} >Close Field</button>
                 : "" }
             </div> 
         );

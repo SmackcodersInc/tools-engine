@@ -26,40 +26,137 @@ export default class EmailComponent extends Component {
                             <div className="col-md-12 text-center">
                                 <div className="form-group">
                                     <label for="emaillabel"><b>Field Label</b></label>
-                                    <input className="form-control" type="text" id="emaillabel" name="emaillabel" onChange={(event) => { this.context.displayComponents[this.props.emailIndex]["emaillabel"] = event.target.value; console.log("Display Components", this.context.displayComponents); }}/><br></br>
+                                    <input 
+                                        className="form-control" 
+                                        type="text" 
+                                        id="emaillabel" 
+                                        name="emaillabel" 
+                                        value={this.context.displayComponents[this.props.emailIndex]["emaillabel"]}
+                                        onChange={(event) => { 
+                                                                this.context.displayComponents[this.props.emailIndex]["emaillabel"] = event.target.value; 
+                                                                console.log("Display Components", this.context.displayComponents); 
+                                                            }
+                                                }
+                                    /><br></br>
                                 </div>
                                 <div className="form-group">
                                     <label for="emailname"><b>Field Name</b></label>
-                                    <input className="form-control" type="text" id="emailname" name="emailname" onChange={(event) => { this.context.displayComponents[this.props.emailIndex]["emailname"] = event.target.value; console.log("Display Components", this.context.displayComponents); }}/><br></br>
+                                    <input 
+                                        className="form-control" 
+                                        type="text" 
+                                        id="emailname" 
+                                        name="emailname" 
+                                        value={this.context.displayComponents[this.props.emailIndex]["emailname"]}
+                                        onChange={(event) => { 
+                                                                this.context.displayComponents[this.props.emailIndex]["emailname"] = event.target.value; 
+                                                                console.log("Display Components", this.context.displayComponents); 
+                                                            }
+                                                }
+                                    /><br></br>
                                 </div>
                                 <div class="form-group">
                                     <label for="emailinstructions" className="mr-2"><b>Instructions</b></label>
-                                    <textarea className="form-control text-center" id="emailinstructions" name="emailinstructions" rows="4" cols="25" onClick={(event)=>{ this.context.displayComponents[this.props.emailIndex]["emailinstructions"] = event.target.value; console.log("Display Components", this.context.displayComponents); }} /><br></br>
+                                    <textarea 
+                                        className="form-control text-center" 
+                                        id="emailinstructions" 
+                                        name="emailinstructions" rows="4" cols="25" 
+                                        value={this.context.displayComponents[this.props.emailIndex]["emailinstructions"] }
+                                        onClick={(event)=>{ 
+                                                            this.context.displayComponents[this.props.emailIndex]["emailinstructions"] = event.target.value; 
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                        }
+                                                } 
+                                    /><br></br>
                                 </div>
                                 <div className="form-group">
                                     <label for="emailrequired"><b>Required</b></label>
-                                    <input type="checkbox" id="emailrequired" name="emailrequired" onClick={(event)=>{ this.context.displayComponents[this.props.emailIndex]["emailrequired"] = event.target.checked; console.log("Display Components", this.context.displayComponents); }} /><br></br>
+                                    <input 
+                                        type="checkbox" 
+                                        id="emailrequired" 
+                                        name="emailrequired" 
+                                        value={this.context.displayComponents[this.props.emailIndex]["emailrequired"]}
+                                        onClick={(event)=>{ 
+                                                            this.context.displayComponents[this.props.emailIndex]["emailrequired"] = event.target.checked; 
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                        }
+                                                } 
+                                    /><br></br>
                                 </div> 
                                 <div className="form-group">
                                     <label><b>Default Value</b></label>
-                                    <input className="form-control" type="text" id="emaildefaultvalue" onChange={(event)=>{ this.context.displayComponents[this.props.emailIndex]["emaildefaultvalue"] = event.target.value; console.log("Display Components", this.context.displayComponents); }} />
+                                    <input 
+                                        className="form-control" 
+                                        type="text" 
+                                        id="emaildefaultvalue" 
+                                        value={this.context.displayComponents[this.props.emailIndex]["emaildefaultvalue"]}
+                                        onChange={(event)=> { 
+                                                                this.context.displayComponents[this.props.emailIndex]["emaildefaultvalue"] = event.target.value; 
+                                                                console.log("Display Components", this.context.displayComponents); 
+                                                            }
+                                                } 
+                                    />
                                 </div>
                                 <div className="form-group">
                                     <label><b>Placeholder Text</b></label>
-                                    <input className="form-control" type="text" id="emailplaceholdertext" onChange={(event)=>{ this.context.displayComponents[this.props.emailIndex]["emailplaceholdertext"] = event.target.value; console.log("Display Components", this.context.displayComponents); }} />
+                                    <input 
+                                        className="form-control" 
+                                        type="text" 
+                                        id="emailplaceholdertext" 
+                                        value={this.context.displayComponents[this.props.emailIndex]["emailplaceholdertext"]}
+                                        onChange={(event)=>{ 
+                                                            this.context.displayComponents[this.props.emailIndex]["emailplaceholdertext"] = event.target.value; 
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                        }
+                                                } 
+                                    />
                                 </div>
                                 <div className="form-group">
                                     <label><b>Prepend</b></label>
-                                    <input className="form-control" type="text" id="emailprepend" onChange={(event) => { this.context.displayComponents[this.props.emailIndex]["emailprepend"] = event.target.value; console.log("Display Components", this.context.displayComponents); }} />
+                                    <input 
+                                        className="form-control" 
+                                        type="text" 
+                                        id="emailprepend" 
+                                        value={ this.context.displayComponents[this.props.emailIndex]["emailprepend"]}
+                                        onChange={(event) => { 
+                                                                this.context.displayComponents[this.props.emailIndex]["emailprepend"] = event.target.value; 
+                                                                console.log("Display Components", this.context.displayComponents); 
+                                                            }
+                                                } 
+                                    />
                                 </div>
                                 <div className="form-group">
                                     <label><b>Append</b></label>
-                                    <input className="form-control" type="text" id="emailappend" onChange={(event) => { this.context.displayComponents[this.props.emailIndex]["emailprepend"] = event.target.value; console.log("Display Components", this.context.displayComponents); }}></input>
+                                    <input 
+                                        className="form-control" 
+                                        type="text" 
+                                        id="emailappend" 
+                                        value={this.context.displayComponents[this.props.emailIndex]["emailappend"]}
+                                        onChange={(event) => { 
+                                                                this.context.displayComponents[this.props.emailIndex]["emailappend"] = event.target.value; 
+                                                                console.log("Display Components", this.context.displayComponents); 
+                                                            }
+                                                }
+                                    ></input>
                                 </div>
                                 <div className="form-group">
                                     <label for="rangeconditional"><b>Conditional Logic</b></label><br></br>
                                     <label className="switch" for="emailconditionallogic">
-                                    <input type="checkbox" id="emailconditionallogic" name="emailconditionallogic" onClick={(event)=>{this.context.displayComponents[this.props.emailIndex]["emailconditionallogic"] = event.target.checked;  if(event.target.checked) { this.setState({toggleDisplay: "yes"}); } else {this.setState({toggleDisplay: "no"}); }}}/>
+                                    <input 
+                                        type="checkbox" 
+                                        id="emailconditionallogic" 
+                                        name="emailconditionallogic" 
+                                        value={this.context.displayComponents[this.props.emailIndex]["emailconditionallogic"]}
+                                        onClick={(event)=>{
+                                                            this.context.displayComponents[this.props.emailIndex]["emailconditionallogic"] = event.target.checked;  
+                                                            if(event.target.checked) { 
+                                                                this.setState({toggleDisplay: "yes"}); 
+                                                            } 
+                                                            else {
+                                                                this.setState({toggleDisplay: "no"}); 
+                                                            }
+                                                        }
+                                                }
+                                    />
                                     <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
                                     </label>
                                 </div>
@@ -68,16 +165,49 @@ export default class EmailComponent extends Component {
                                     <div className="d-flex">
                                         <div className="ml-5">
                                             <label className="border mb-0">width</label>
-                                                <input className="form-control" type="number" id="emailwrapperattributeswidth" name="emailwrapperattributeswidth" onChange={(event)=>{ this.context.displayComponents[this.props.emailIndex]["emailwrapperattributeswidth"] =event.target.value; console.log("Display Components", this.context.displayComponents);}}></input>
+                                                <input 
+                                                    className="form-control" 
+                                                    type="number" 
+                                                    id="emailwrapperattributeswidth" 
+                                                    name="emailwrapperattributeswidth" 
+                                                    value={this.context.displayComponents[this.props.emailIndex]["emailwrapperattributeswidth"]}
+                                                    onChange={(event)=>{ 
+                                                                        this.context.displayComponents[this.props.emailIndex]["emailwrapperattributeswidth"] =event.target.value; 
+                                                                        console.log("Display Components", this.context.displayComponents);
+                                                                    }
+                                                            }
+                                                ></input>
                                             <label className="border mb-0 ">%</label><br></br>
                                         </div>
                                         <div className="ml-5">
                                             <label className="border mb-0">class</label>
-                                            <input className="form-control" type="text" id="emailwrapperattributesclass" name="emailwrapperattributesclass" onChange={(event)=>{ this.context.displayComponents[this.props.emailIndex]["emailwrapperattributesclass"] = event.target.value; console.log("Display Components", this.context.displayComponents);}}></input><br></br>
+                                            <input 
+                                                className="form-control" 
+                                                type="text" 
+                                                id="emailwrapperattributesclass" 
+                                                name="emailwrapperattributesclass" 
+                                                value={this.context.displayComponents[this.props.emailIndex]["emailwrapperattributesclass"]}
+                                                onChange={(event)=>{ 
+                                                                    this.context.displayComponents[this.props.emailIndex]["emailwrapperattributesclass"] = event.target.value; 
+                                                                    console.log("Display Components", this.context.displayComponents);
+                                                                }
+                                                        }
+                                            ></input><br></br>
                                         </div>
                                         <div className="ml-5">
                                             <label className="border mb-0">id</label>
-                                            <input className="form-control" type="text" id="emailwrapperattributesid" name="emailwrapperattributesid" onChange={(event)=>{ this.context.displayComponents[this.props.emailIndex]["emailwrapperattributesid"] =event.target.value; console.log("Display Components", this.context.displayComponents);}}></input>
+                                            <input 
+                                                className="form-control" 
+                                                type="text" 
+                                                id="emailwrapperattributesid" 
+                                                name="emailwrapperattributesid" 
+                                                value={this.context.displayComponents[this.props.emailIndex]["emailwrapperattributesid"]}
+                                                onChange={(event)=>{ 
+                                                                    this.context.displayComponents[this.props.emailIndex]["emailwrapperattributesid"] =event.target.value; 
+                                                                    console.log("Display Components", this.context.displayComponents);
+                                                                }
+                                                        }
+                                            ></input>
                                         </div>
                                     </div>
                                 </div>
