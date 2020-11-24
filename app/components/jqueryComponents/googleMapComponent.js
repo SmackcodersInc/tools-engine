@@ -28,7 +28,8 @@ export default class GoogleMapComponent extends Component {
                                 <label for="googlemaplabel">Field Label</label>
                                 <input 
                                     className="form-control" 
-                                    type="text" id="googlemaplabel" 
+                                    type="text" 
+                                    id="googlemaplabel" 
                                     name="googlemaplabel" 
                                     value={this.context.displayComponents[this.props.googleMapIndex]["googlemaplabel"]}
                                     onChange={(event) => {

@@ -88,19 +88,62 @@ export default class RelationshipComponent extends Component {
                         <div className="col-md-12 text-center">
                             <div className="form-group">
                                 <label for="relationshiplabel"><b>Field Label</b></label>
-                                <input className="form-control" type="text" id="relationshiplabel" name="relationshiplabel" onChange={(event) => {this.context.displayComponents[this.props.relationshipIndex]["relationshiplabel"] = event.target.value; console.log("Display Components", this.context.displayComponents); }}/><br></br>
+                                <input 
+                                    className="form-control" 
+                                    type="text" 
+                                    id="relationshiplabel" 
+                                    name="relationshiplabel" 
+                                    value={this.context.displayComponents[this.props.relationshipIndex]["relationshiplabel"]}
+                                    onChange={(event) => {
+                                                            this.context.displayComponents[this.props.relationshipIndex]["relationshiplabel"] = event.target.value; 
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                        }
+                                            }
+                                /><br></br>
                             </div>
                             <div className="form-group">
                                 <label for="relationshipname"><b>Field Name</b></label>
-                                <input className="form-control" type="text" id="relationshipname" name="relationshipname" onChange={(event) => {this.context.displayComponents[this.props.relationshipIndex]["relationshipname"] = event.target.value; console.log("Display Components", this.context.displayComponents); }}/><br></br>
+                                <input 
+                                    className="form-control" 
+                                    type="text" 
+                                    id="relationshipname" 
+                                    name="relationshipname" 
+                                    value={this.context.displayComponents[this.props.relationshipIndex]["relationshipname"]}
+                                    onChange={(event) => {
+                                                            this.context.displayComponents[this.props.relationshipIndex]["relationshipname"] = event.target.value; 
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                        }
+                                            }
+                                /><br></br>
                             </div>
                             <div class="form-group">
                                 <label for="relationshipinstructions" className="mr-2"><b>Instructions</b></label>
-                                <textarea className="form-control text-center" id="relationshipinstructions" name="relationshipinstructions" rows="4" cols="25" onClick={(event)=>{ this.context.displayComponents[this.props.relationshipIndex]["relationshipInstructions"] = event.target.value; console.log("Display Components", this.context.displayComponents); }} /><br></br>
+                                <textarea 
+                                    className="form-control text-center" 
+                                    id="relationshipinstructions" 
+                                    name="relationshipinstructions" rows="4" cols="25" 
+                                    value={this.context.displayComponents[this.props.relationshipIndex]["relationshipInstructions"]}
+                                    onClick={(event)=>{ 
+                                                        this.context.displayComponents[this.props.relationshipIndex]["relationshipInstructions"] = event.target.value; 
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                            } 
+                                /><br></br>
                             </div>
                             <div className="form-group">
                                 <label for="relationshiprequired" className="mr-2"><b>Required</b></label>
-                                <input className="form-control" type="checkbox" id="relationshiprequired" name="relationshiprequired" onClick={(event)=>{ this.context.displayComponents[this.props.relationshipIndex]["relationshiprequired"] = event.target.checked; console.log("Display Components", this.context.displayComponents);}} /><br></br>
+                                <input 
+                                    className="form-control" 
+                                    type="checkbox" 
+                                    id="relationshiprequired" 
+                                    name="relationshiprequired" 
+                                    value={this.context.displayComponents[this.props.relationshipIndex]["relationshiprequired"]}
+                                    onClick={(event)=>{ 
+                                                        this.context.displayComponents[this.props.relationshipIndex]["relationshiprequired"] = event.target.checked; 
+                                                        console.log("Display Components", this.context.displayComponents);
+                                                    }
+                                            } 
+                                /><br></br>
                             </div>
                             <div className="form-group">
                                 <label><b>Filter by Post Type</b></label>
@@ -110,7 +153,11 @@ export default class RelationshipComponent extends Component {
                                         // defaultValue={this.optionsFilterByPostType.options[0]}
                                         isMulti
                                         options={this.optionsFilterByPostTypeRelationship}
-                                        onChange={(options) => { this.context.displayComponents[this.props.relationshipIndex]["relationshipFilterByPostType"] = options; this.context.setFilterByPostTypeRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipFilterByPostType"]); }}
+                                        onChange={(options) => { 
+                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipFilterByPostType"] = options; 
+                                                                console.log("Display Components", this.context.displayComponents); 
+                                                            }
+                                                }
                                 />
                             </div>
                             <div className="form-group">
@@ -121,7 +168,11 @@ export default class RelationshipComponent extends Component {
                                     // defaultValue={this.optionsFilterByPostType.options[0]}
                                     isMulti
                                     options={this.optionsFilterByTaxonomyRelationship}
-                                    onChange={(options) => {this.context.displayComponents[this.props.relationshipIndex]["relationshipFilterByTaxonomy"] = options; this.context.setFilterByTaxonomyRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipFilterByTaxonomy"]); }}
+                                    onChange={(options) => {
+                                                            this.context.displayComponents[this.props.relationshipIndex]["relationshipFilterByTaxonomy"] = options; 
+                                                            console.log("Display Components", this.context.displayComponents);
+                                                        }
+                                            }
                                 />
                             </div>
                             <div className="form-group">
@@ -130,17 +181,17 @@ export default class RelationshipComponent extends Component {
                                         type="checkbox" 
                                         id="relationshipsearch" 
                                         name="search" 
-                                        value="relationshipsearch" 
+                                        value={this.context.displayComponents[this.props.relationshipIndex]["relationshipSearch"]}
                                         onClick={(event) => { 
                                                                 if(event.target.checked) { 
-                                                                    this.context.displayComponents[this.props.relationshipIndex]["relationshipSearch"] = 1; 
-                                                                    this.context.setSearchRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipSearch"]); 
+                                                                    this.context.displayComponents[this.props.relationshipIndex]["relationshipSearch"] = event.target.checked; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents[this.props.relationshipIndex]["relationshipSearch"]); 
                                                                 } else{ 
-                                                                    this.context.displayComponents[this.props.relationshipIndex]["relationshipSearch"] = 0; 
-                                                                    this.context.setSearchRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipSearch"]); 
+                                                                    this.context.displayComponents[this.props.relationshipIndex]["relationshipSearch"] = false; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents[this.props.relationshipIndex]["relationshipSearch"]); 
                                                                 } 
                                                                 this.context.displayComponents[this.props.relationshipIndex]["relationshipFilters"] = [{"search": this.context.displayComponents[this.props.relationshipIndex]["relationshipSearch"]}, {"posttype": this.context.displayComponents[this.props.relationshipIndex]["relationshipPostType"]}, {"taxonomy": this.context.displayComponents[this.props.relationshipIndex]["relationshipTaxonomy"]} ]; 
-                                                                this.context.setFiltersRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipFilters"]); 
+                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 } 
                                     />
@@ -149,17 +200,17 @@ export default class RelationshipComponent extends Component {
                                         type="checkbox" 
                                         id="relationshipposttype" 
                                         name="posttype" 
-                                        value="relationshipposttype" 
+                                        value={this.context.displayComponents[this.props.relationshipIndex]["relationshipPostType"]}
                                         onClick={(event) => { 
                                                                 if(event.target.checked) { 
-                                                                    this.context.displayComponents[this.props.relationshipIndex]["relationshipPostType"] = 1; 
-                                                                    this.context.setPostTypeRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipPostType"]); 
+                                                                    this.context.displayComponents[this.props.relationshipIndex]["relationshipPostType"] = event.target.checked; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents[this.props.relationshipIndex]["relationshipPostType"]); 
                                                                 } else{ 
-                                                                    this.context.displayComponents[this.props.relationshipIndex]["relationshipPostType"] = 0; 
-                                                                    this.context.setPostTypeRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipPostType"]); 
+                                                                    this.context.displayComponents[this.props.relationshipIndex]["relationshipPostType"] = false; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents[this.props.relationshipIndex]["relationshipPostType"]); 
                                                                 } 
                                                                 this.context.displayComponents[this.props.relationshipIndex]["relationshipFilters"] = [{"search": this.context.displayComponents[this.props.relationshipIndex]["relationshipSearch"]}, {"posttype": this.context.displayComponents[this.props.relationshipIndex]["relationshipPostType"]}, {"taxonomy": this.context.displayComponents[this.props.relationshipIndex]["relationshipTaxonomy"]} ]; 
-                                                                this.context.setFiltersRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipFilters"]); 
+                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 } 
                                     />
@@ -168,17 +219,17 @@ export default class RelationshipComponent extends Component {
                                         type="checkbox" 
                                         id="relationshiptaxonomy" 
                                         name="taxonomy" 
-                                        value="relationshiptaxonomy" 
+                                        value={this.context.displayComponents[this.props.relationshipIndex]["relationshipTaxonomy"]}
                                         onClick={(event) => { 
                                                                 if(event.target.checked) { 
-                                                                    this.context.displayComponents[this.props.relationshipIndex]["relationshipTaxonomy"] = 1; 
-                                                                    this.context.setTaxonomyRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipTaxonomy"]); 
+                                                                    this.context.displayComponents[this.props.relationshipIndex]["relationshipTaxonomy"] = event.target.checked; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents[this.props.relationshipIndex]["relationshipTaxonomy"]); 
                                                                 } else{ 
-                                                                    this.context.displayComponents[this.props.relationshipIndex]["relationshipTaxonomy"] = 0; 
-                                                                    this.context.setTaxonomyRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipTaxonomy"]); 
+                                                                    this.context.displayComponents[this.props.relationshipIndex]["relationshipTaxonomy"] = false; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents[this.props.relationshipIndex]["relationshipTaxonomy"]); 
                                                                 } 
                                                                 this.context.displayComponents[this.props.relationshipIndex]["relationshipFilters"] = [{"search": this.context.displayComponents[this.props.relationshipIndex]["relationshipSearch"]}, {"posttype": this.context.displayComponents[this.props.relationshipIndex]["relationshipPostType"]}, {"taxonomy": this.context.displayComponents[this.props.relationshipIndex]["relationshipTaxonomy"]} ]; 
-                                                                this.context.setFiltersRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipFilters"]); 
+                                                                console.log("Display Components", this.context.displayComponents); 
                                                             }
                                                 } 
                                     />
@@ -190,14 +241,14 @@ export default class RelationshipComponent extends Component {
                                     type="checkbox" 
                                     id="search" 
                                     name="search" 
-                                    value="Search" 
+                                    value={this.context.displayComponents[this.props.relationshipIndex]["relationshipFeaturedImage"]}
                                     onClick={(event) => { 
                                                             if(event.target.checked) { 
-                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipFeaturedImage"] = 1; 
-                                                                this.context.setFeaturedImageRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipFeaturedImage"]); 
+                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipFeaturedImage"] = event.target.checked; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents[this.props.relationshipIndex]["relationshipFeaturedImage"]); 
                                                             } 
                                                             this.context.displayComponents[this.props.relationshipIndex]["relationshipElements"] = [ {"featuredimage": this.context.displayComponents[this.props.relationshipIndex]["relationshipFeaturedImage"]} ]; 
-                                                            this.context.setElementsRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipElements"]); 
+                                                            console.log("Display Components", this.context.displayComponents);
                                                         }
                                             } 
                                 />
@@ -205,28 +256,48 @@ export default class RelationshipComponent extends Component {
                             </div>
                             <div className="form-group">
                                 <label><b>Minimum posts</b></label>
-                                <input className="form-control" type="number" id="relationshipminimumposts" onChange={(event) => { this.context.displayComponents[this.props.relationshipIndex]["relationshipMinimumPosts"] = event.target.value; this.context.setMinimumPostsRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipMinimumPosts"]); }} ></input>
+                                <input 
+                                    className="form-control" 
+                                    type="number" 
+                                    id="relationshipminimumposts" 
+                                    value={this.context.displayComponents[this.props.relationshipIndex]["relationshipMinimumPosts"]}
+                                    onChange={(event) => { 
+                                                            this.context.displayComponents[this.props.relationshipIndex]["relationshipMinimumPosts"] = event.target.value; 
+                                                            console.log("Display Components", this.context.displayComponents);
+                                                        }
+                                            } 
+                                > 
+                                </input>
                             </div>
                             <div className="form-group">
                                 <label><b>Maximum posts</b></label>
-                                <input className="form-control" type="number" id="relationshipmaximumposts" onChange={(event) => { this.context.displayComponents[this.props.relationshipIndex]["relationshipMaximumPosts"] = event.target.value; this.context.setMaximumPostsRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipMaximumPosts"]); }} ></input>
+                                <input 
+                                    className="form-control" 
+                                    type="number" 
+                                    id="relationshipmaximumposts" 
+                                    value={this.context.displayComponents[this.props.relationshipIndex]["relationshipMaximumPosts"]}
+                                    onChange={(event) => { 
+                                                            this.context.displayComponents[this.props.relationshipIndex]["relationshipMaximumPosts"] = event.target.value; 
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                        }
+                                            } 
+                                > 
+                                </input>
                             </div>
                             <div className="form-group">
                                 <label><b>Return Format</b></label><br></br>
                                 <input 
                                     type="radio"  
                                     id="relationshippostobject" 
-                                    value="relationshippostobject" 
-                                    checked={(this.context.displayComponents[this.props.relationshipIndex]["relationshipPostObject"] == 1) ? true : false} 
+                                    value={this.context.displayComponents[this.props.relationshipIndex]["relationshipPostObject"]}
+                                    checked={this.context.displayComponents[this.props.relationshipIndex]["relationshipPostObject"]} 
                                     onClick ={(event) => { 
                                                             if(event.target.checked) { 
-                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipPostObject"] = 1; 
-                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipPostId"] = 0; 
-                                                                this.context.setPostObjectRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipPostObject"]); 
-                                                                this.context.setPostIdRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipPostId"]); 
-                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipReturnFormat"] = [{"postobject": this.context.displayComponents[this.props.relationshipIndex]["relationshipPostObject"]}, {"postid": this.context.displayComponents[this.props.relationshipIndex]["relationshipPostId"]} ]; 
-                                                                this.context.setReturnFormatRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipReturnFormat"]); 
-                                                            }  
+                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipPostObject"] = event.target.checked; 
+                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipPostId"] = false; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                            }
+                                                            console.log("Display Components", this.context.displayComponents);
                                                         }
                                             } 
                                 />
@@ -234,17 +305,15 @@ export default class RelationshipComponent extends Component {
                                 <input 
                                     type="radio" 
                                     id="relationsshippostid" 
-                                    value="relationsshippostid" 
-                                    checked={(this.context.displayComponents[this.props.relationshipIndex]["relationshipPostId"] == 1) ? true : false} 
+                                    value={this.context.displayComponents[this.props.relationshipIndex]["relationshipPostId"]}
+                                    checked={this.context.displayComponents[this.props.relationshipIndex]["relationshipPostId"]} 
                                     onClick ={(event) => { 
                                                             if(event.target.checked) { 
-                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipPostId"] = 1; 
-                                                                this.context.setPostIdRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipPostId"]); 
-                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipPostObject"] = 0;  
-                                                                this.context.setPostObjectRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipPostObject"]); 
-                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipReturnFormat"] = [{"postobject": this.context.displayComponents[this.props.relationshipIndex]["relationshipPostObject"]}, {"postid": this.context.displayComponents[this.props.relationshipIndex]["relationshipPostId"]} ]; 
-                                                                this.context.setReturnFormatRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipReturnFormat"]); 
+                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipPostId"] = event.target.checked; 
+                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipPostObject"] = false;  
+                                                                this.context.setDisplayComponents(this.context.displayComponents);    
                                                             }  
+                                                            console.log("Display Components", this.context.displayComponents);
                                                         }
                                             } 
                                 />
@@ -255,15 +324,16 @@ export default class RelationshipComponent extends Component {
                                 <label className="switch">
                                     <input 
                                         type="checkbox" 
+                                        value={this.context.displayComponents[this.props.relationshipIndex]["relationshipConditionalLogic"]}
                                         onClick={(event)=>{
                                                             if(event.target.checked){
                                                                 this.setState({conditionalLogic: "yes"}); 
-                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipConditionalLogic"] = 1; 
-                                                                this.context.setConditionalLogicRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipConditionalLogic"]); 
+                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipConditionalLogic"] = event.target.checked; 
+                                                                console.log("Display Components", this.context.displayComponents);
                                                             } else {
                                                                 this.setState({conditionalLogic: "no"}); 
-                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipConditionalLogic"] = 0; 
-                                                                this.context.setConditionalLogicRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipConditionalLogic"]); 
+                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipConditionalLogic"] = false; 
+                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                         }
                                                 }
@@ -271,25 +341,24 @@ export default class RelationshipComponent extends Component {
                                     <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                 </label>
                             </div>
-                            <div className="form-group">
-                            <label><b>Wrapper Attributes</b></label>
+                            <div className="form-group">   
+                                <label><b>Wrapper Attributes</b></label><br></br>
                                 <div className="d-flex">
                                     <div className="ml-5">
                                         <label className="border mb-0">width</label>
-                                            <input 
-                                                className="form-control" 
-                                                type="number" 
-                                                onBlur={(event)=>{
-                                                                    if(this.context.displayComponents[this.props.relationshipIndex]["relationshipWrapperAttributesWidth"] == "") { 
-                                                                        console.log("width"); 
-                                                                        this.context.displayComponents[this.props.relationshipIndex]["relationshipWrapperAttributes"] = [{"width": ""}, {"class": ""}, {"id": ""}]; 
-                                                                    } 
-                                                                    var width = {"width" : event.target.value}; 
-                                                                    this.context.displayComponents[this.props.relationshipIndex]["relationshipWrapperAttributes"][0] = width; 
-                                                                    this.context.setWrapperAttributesRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipWrapperAttributes"]); 
-                                                                }
-                                                        }
-                                            ></input>
+                                        <input 
+                                            className="form-control" 
+                                            type="number" 
+                                            id="relationshipareawrapperattributeswidth" 
+                                            name="relationshipareawrapperattributeswidth" 
+                                            value={this.context.displayComponents[this.props.relationshipIndex]["relationshipareawrapperattributeswidth"]}
+                                            onChange={(event)=>{ 
+                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipareawrapperattributeswidth"] =event.target.value; 
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                            }
+                                                    }
+                                        >
+                                        </input>
                                         <label className="border mb-0 ">%</label><br></br>
                                     </div>
                                     <div className="ml-5">
@@ -297,31 +366,31 @@ export default class RelationshipComponent extends Component {
                                         <input 
                                             className="form-control" 
                                             type="text" 
-                                            onBlur={(event)=>{ 
-                                                                if(this.context.displayComponents[this.props.relationshipIndex]["relationshipWrapperAttributesClass"] == "") { 
-                                                                    console.log("class"); 
-                                                                    this.context.displayComponents[this.props.relationshipIndex]["relationshipWrapperAttributes"] = [{"width": ""}, {"class": ""}, {"id": ""}]; 
-                                                                } 
-                                                                var classWrapper = {"class" : event.target.value}; 
-                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipWrapperAttributes"][1] = classWrapper; 
-                                                                this.context.setWrapperAttributesRelationshipArray(this.context.displayComponents[this.props.relationshipIndex]["relationshipWrapperAttributes"]); 
+                                            id="relationshipareawrapperattributesclass" 
+                                            name="relationshipareawrapperattributesclass" 
+                                            value={this.context.displayComponents[this.props.relationshipIndex]["relationshipareawrapperattributesclass"]}
+                                            onChange={(event)=>{ 
+                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipareawrapperattributesclass"] = event.target.value; 
+                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
-                                                    }>
-                                        </input>
+                                                    }
+                                        >
+                                        </input><br></br>
                                     </div>
                                     <div className="ml-5">
                                         <label className="border mb-0">id</label>
                                         <input 
                                             className="form-control" 
                                             type="text" 
-                                            onBlur={(event)=>{ 
-                                                                if(this.context.displayComponents[this.props.relationshipIndex]["relationshipWrapperAttributesId"] == "") { 
-                                                                    console.log("id"); this.context.displayComponents[this.props.relationshipIndex]["relationshipWrapperAttributes"] = [{"width": ""}, {"class": ""}, {"id": ""}]; 
-                                                                } 
-                                                                var id = {"id" : event.target.value}; this.context.displayComponents[this.props.relationshipIndex]["relationshipWrapperAttributes"][2] = id; 
-                                                                this.context.setWrapperAttributesRelationshipArray(this.context.displayComponents[this.props.relationshipIndexIndex]["relationshipWrapperAttributes"]); 
+                                            id="relationshipareawrapperattributesid" 
+                                            name="relationshipareawrapperattributesid" 
+                                            value={this.context.displayComponents[this.props.relationshipIndex]["relationshipareawrapperattributesid"]}
+                                            onChange={(event)=>{ 
+                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipareawrapperattributesid"] =event.target.value; 
+                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
-                                                    }>
+                                                    }
+                                        >
                                         </input>
                                     </div>
                                 </div>

@@ -117,7 +117,7 @@ export default class GroupComponent extends Component {
                                         checked={this.context.displayComponents[this.props.groupIndex]["radiobuttongroupblock"]} 
                                         onClick={(event) => { 
                                                             if(event.target.checked){
-                                                                this.context.displayComponents[this.props.groupIndex]["radiobuttongroupblock"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.groupIndex]["radiobuttongroupblock"] = event.target.checked; 
                                                                 this.context.displayComponents[this.props.groupIndex]["radiobuttongrouptable"] = false; 
                                                                 this.context.displayComponents[this.props.groupIndex]["radiobuttonlayoutrow"] = false; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
@@ -135,7 +135,7 @@ export default class GroupComponent extends Component {
                                     checked={this.context.displayComponents[this.props.groupIndex]["radiobuttongrouptable"]}
                                     onClick={(event) => { 
                                                         if(event.target.checked) { 
-                                                            this.context.displayComponents[this.props.groupIndex]["radiobuttongrouptable"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.groupIndex]["radiobuttongrouptable"] = event.target.checked; 
                                                             this.context.displayComponents[this.props.groupIndex]["radiobuttonlayoutrow"] = false; 
                                                             this.context.displayComponents[this.props.groupIndex]["radiobuttongroupblock"] = false; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -153,7 +153,7 @@ export default class GroupComponent extends Component {
                                     checked={this.context.displayComponents[this.props.groupIndex]["radiobuttonlayoutrow"]} 
                                     onClick={(event) => { 
                                                         if(event.target.checked){
-                                                            this.context.displayComponents[this.props.groupIndex]["radiobuttonlayoutrow"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.groupIndex]["radiobuttonlayoutrow"] = event.target.checked; 
                                                             this.context.displayComponents[this.props.groupIndex]["radiobuttongroupblock"] = false; 
                                                             this.context.displayComponents[this.props.groupIndex]["radiobuttongrouptable"] = false; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
