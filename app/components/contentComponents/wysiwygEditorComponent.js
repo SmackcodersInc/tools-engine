@@ -35,10 +35,44 @@ export default class FileComponent extends Component {
         return(
             <div className="border rounded" id="text">
                 <label for="wysiwyg">Wysiwyg Editor</label><br></br>
-                <i class="fa fa-times float-right" aria-hidden="true" onClick={(event) => {this.context.displayComponents.splice(this.props.wysiwygIndex, 1); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <i className="fa fa-pencil float-right" aria-hidden="true" onClick={(event) => { if(this.state.showCloseField) { this.setState({showCloseField: false}); } else { this.setState({showCloseField: true}); } (this.state.showWysiwygComponentFields) ? this.setState({showWysiwygComponentFields: false}) : this.setState({showWysiwygComponentFields: true})}} ></i>
-                <i class="fa fa-copy float-right" onClick={(event) => {this.context.displayComponents.splice(this.props.wysiwygIndex, 0, {"field_name": "wysiwyg"}); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <input className="form-control" type="text" id="wysiwyg" name="wysiwyg" style={{display: (this.state.showWysiwygComponentFields) ? "none" : "block"}} />
+                <i className="fa fa-times float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => {
+                                        this.context.displayComponents.splice(this.props.wysiwygIndex, 1); 
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                            }
+                ></i>
+                <i className="fa fa-pencil float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => { 
+                                            if(this.state.showCloseField) { 
+                                                this.setState({showCloseField: false}); 
+                                            } 
+                                            else { 
+                                                this.setState({showCloseField: true}); 
+                                            } 
+                                            (this.state.showWysiwygComponentFields) ? 
+                                                this.setState({showWysiwygComponentFields: false}) : 
+                                                this.setState({showWysiwygComponentFields: true})
+                                        }
+                            } 
+                ></i>
+                <i className="fa fa-copy float-right" 
+                    onClick={(event) => {
+                                        this.context.displayComponents.splice(this.props.wysiwygIndex, 0, {"field_name": "wysiwyg"}); 
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                            }
+                ></i>
+                <input 
+                    className="form-control" 
+                    type="text" 
+                    id="wysiwyg" 
+                    name="wysiwyg" 
+                    style={{display: (this.state.showWysiwygComponentFields) ? "none" : "block"}} 
+                />
+                
                 {(this.state.showWysiwygComponentFields) ?
                 <div className = "container">
                     <div className="row justify-content-md-center">
@@ -287,7 +321,19 @@ export default class FileComponent extends Component {
                 </div>
                 : "" }
                 {(this.state.showCloseField) ?
-                    <button type="button" className="btn btn-light btn-sm border float-bottom text-center" onClick={(event)=>{ this.setState({ showCloseField: false}); (this.state.showWysiwygComponentFields) ? this.setState({showWysiwygComponentFields: false}) : this.setState({showWysiwygComponentFields: true}); }} >Close Field</button>
+                    <button 
+                        type="button" 
+                        className="btn btn-light btn-sm border float-bottom text-center" 
+                        onClick={(event)=>{ 
+                                            this.setState({ showCloseField: false}); 
+                                            (this.state.showWysiwygComponentFields) ? 
+                                                this.setState({showWysiwygComponentFields: false}) : 
+                                                this.setState({showWysiwygComponentFields: true}); 
+                                        }
+                                } 
+                    >
+                        Close Field
+                    </button>
                 : "" }
             </div> 
         );

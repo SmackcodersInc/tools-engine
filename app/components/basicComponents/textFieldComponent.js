@@ -16,10 +16,44 @@ export default class TextFieldComponent extends Component {
         return(
             <div className="border rounded" id="text">
                 <label for="textfield">Text Field</label>
-                <i class="fa fa-times float-right" aria-hidden="true" onClick={(event) => {this.context.displayComponents.splice(this.props.textFieldIndex, 1); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <i className="fa fa-pencil float-right" aria-hidden="true" onClick={(event) => { if(this.state.showCloseField) { this.setState({showCloseField: false}); } else { this.setState({showCloseField: true}); } (this.state.showTextComponentFields) ? this.setState({showTextComponentFields: false}) : this.setState({showTextComponentFields: true})}} ></i>
-                <i class="fa fa-copy float-right" onClick={(event) => {this.context.displayComponents.splice(this.props.textFieldIndex, 0, {"field_name": "textfield"}); this.context.setDisplayComponents(this.context.displayComponents);}}></i><br></br>
-                <input type="text" className="form-control" id="textfield" name="textfield" style={{display: (this.state.showTextComponentFields) ? "none" : "block"}} />
+                <i className="fa fa-times float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => {
+                                        this.context.displayComponents.splice(this.props.textFieldIndex, 1); 
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                            }
+                ></i>
+                <i className="fa fa-pencil float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => { 
+                                            if(this.state.showCloseField) { 
+                                                this.setState({showCloseField: false}); 
+                                            } 
+                                            else { 
+                                                this.setState({showCloseField: true}); 
+                                            } 
+                                            (this.state.showTextComponentFields) ? 
+                                                this.setState({showTextComponentFields: false}) : 
+                                                this.setState({showTextComponentFields: true})
+                                        }
+                            } 
+                ></i>
+                <i className="fa fa-copy float-right" 
+                    onClick={(event) => {
+                                        this.context.displayComponents.splice(this.props.textFieldIndex, 0, {"field_name": "textfield"}); 
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                            }
+                ></i><br></br>
+                <input 
+                    type="text" 
+                    className="form-control" 
+                    id="textfield" 
+                    name="textfield" 
+                    style={{display: (this.state.showTextComponentFields) ? "none" : "block"}} 
+                />
+                
                 {(this.state.showTextComponentFields) ?
                 <div className="container">
                     <div className="row justify-content-md-center">
@@ -229,12 +263,19 @@ export default class TextFieldComponent extends Component {
                 : "" }
 
                 {(this.state.showCloseField) ?
-                <button type="button" 
-                    className="btn btn-light btn-sm border float-bottom text-center" 
-                    onClick={(event)=>{ 
-                        this.setState({ showCloseField: false}); (this.state.showTextComponentFields) ? this.setState({showTextComponentFields: false}) : this.setState({showTextComponentFields: true}); 
-                    }
-                } >Close Field</button>
+                    <button 
+                        type="button" 
+                        className="btn btn-light btn-sm border float-bottom text-center" 
+                        onClick={(event)=>{ 
+                                            this.setState({ showCloseField: false}); 
+                                            (this.state.showTextComponentFields) ? 
+                                                this.setState({showTextComponentFields: false}) : 
+                                                this.setState({showTextComponentFields: true}); 
+                                        }
+                                } 
+                    >
+                        Close Field
+                    </button>
                 : "" }
 
             </div> 

@@ -26,10 +26,44 @@ export default class MessageComponent extends Component {
         return(
             <div className="border rounded" id="text">
                 <label for="message">Message</label><br></br>
-                <i class="fa fa-times float-right" aria-hidden="true" onClick={(event) => {this.context.displayComponents.splice(this.props.messageIndex, 1); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <i className="fa fa-pencil float-right" aria-hidden="true" onClick={(event) => { if(this.state.showCloseField) { this.setState({showCloseField: false}); } else { this.setState({showCloseField: true}); } (this.state.showMessageComponentFields) ? this.setState({showMessageComponentFields: false}) : this.setState({showMessageComponentFields: true})}} ></i>
-                <i class="fa fa-copy float-right" onClick={(event) => {this.context.displayComponents.splice(this.props.messageIndex, 0, {"field_name": "message"}); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <input className="form-control" type="text" id="message" name="message" style={{display: (this.state.showMessageComponentFields) ? "none" : "block"}} />
+                <i className="fa fa-times float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => {
+                                        this.context.displayComponents.splice(this.props.messageIndex, 1); 
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                            }
+                ></i>
+                <i className="fa fa-pencil float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => { 
+                                        if(this.state.showCloseField) { 
+                                            this.setState({showCloseField: false}); 
+                                        } 
+                                        else { 
+                                            this.setState({showCloseField: true}); 
+                                        } 
+                                        (this.state.showMessageComponentFields) ? 
+                                            this.setState({showMessageComponentFields: false}) : 
+                                            this.setState({showMessageComponentFields: true})
+                                    }
+                            } 
+                ></i>
+                <i className="fa fa-copy float-right" 
+                    onClick={(event) => {
+                                        this.context.displayComponents.splice(this.props.messageIndex, 0, {"field_name": "message"}); 
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                            }
+                ></i>
+                <input 
+                    className="form-control" 
+                    type="text" 
+                    id="message" 
+                    name="message" 
+                    style={{display: (this.state.showMessageComponentFields) ? "none" : "block"}} 
+                />
+                
                 {(this.state.showMessageComponentFields) ?
                 <div className = "container">
                     <div className="row justify-content-md-center">
@@ -205,18 +239,21 @@ export default class MessageComponent extends Component {
                 </div>
                 : "" 
             }
-             {(this.state.showCloseField) ?
+            {(this.state.showCloseField) ?
                         <button 
                             type="button" 
                             className="btn btn-light btn-sm border float-bottom text-center" 
                             onClick={(event)=>{ 
-                                            this.setState({ showCloseField: false}); (this.state.showMessageComponentFields) ? this.setState({showMessageComponentFields: false}) : this.setState({showMessageComponentFields: true}); 
+                                            this.setState({ showCloseField: false}); 
+                                            (this.state.showMessageComponentFields) ? 
+                                                this.setState({showMessageComponentFields: false}) : 
+                                                this.setState({showMessageComponentFields: true}); 
                                             }
-                                        } 
+                                    } 
                         >
                             Close Field
                         </button>
-                    : "" }
+            : "" }
             </div> 
         );
     }

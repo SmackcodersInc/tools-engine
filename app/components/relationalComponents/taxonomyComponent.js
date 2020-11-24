@@ -46,10 +46,44 @@ export default class TaxonomyComponent extends Component {
         return(
             <div className="border rounded" id="text">
                 <label for="taxonomy">Taxonomy</label><br></br>
-                <i class="fa fa-times float-right" aria-hidden="true" onClick={(event) => {this.context.displayComponents.splice(this.props.taxonomyIndex, 1); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <i className="fa fa-pencil float-right" aria-hidden="true" onClick={(event) => { if(this.state.showCloseField) { this.setState({showCloseField: false}); } else { this.setState({showCloseField: true}); } (this.state.showTaxonomyComponentFields) ? this.setState({showTaxonomyComponentFields: false}) : this.setState({showTaxonomyComponentFields: true})}} ></i>
-                <i class="fa fa-copy float-right" onClick={(event) => {this.context.displayComponents.splice(this.props.taxonomyIndex, 0, {"field_name": "taxonomy"}); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <input type="text" className="form-control" id="" name="taxonomy" style={{display: (this.state.showTaxonomyComponentFields) ? "none" : "block"}} />
+                <i className="fa fa-times float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => {
+                                            this.context.displayComponents.splice(this.props.taxonomyIndex, 1); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                            }
+                ></i>
+                <i className="fa fa-pencil float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => { 
+                                            if(this.state.showCloseField) { 
+                                                this.setState({showCloseField: false}); 
+                                            } 
+                                            else { 
+                                                this.setState({showCloseField: true});
+                                            } 
+                                            (this.state.showTaxonomyComponentFields) ? 
+                                                this.setState({showTaxonomyComponentFields: false}) : 
+                                                this.setState({showTaxonomyComponentFields: true})
+                                        }
+                            } 
+                ></i>
+                <i className="fa fa-copy float-right" 
+                    onClick={(event) => {
+                                            this.context.displayComponents.splice(this.props.taxonomyIndex, 0, {"field_name": "taxonomy"}); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                            }
+                ></i>
+                <input 
+                    type="text" 
+                    className="form-control" 
+                    id="" 
+                    name="taxonomy" 
+                    style={{display: (this.state.showTaxonomyComponentFields) ? "none" : "block"}} 
+                />
+                
                 {(this.state.showTaxonomyComponentFields) ?
                 <div className="container">
                     <div className="row justify-content-md-center">
@@ -321,16 +355,19 @@ export default class TaxonomyComponent extends Component {
                 </div>
                 : "" }
                 {(this.state.showCloseField) ?
-                <button 
-                    type="button" 
-                    className="btn btn-light btn-sm border float-bottom text-center" 
-                    onClick={(event)=>{ 
-                                        this.setState({ showCloseField: false}); (this.state.showTaxonomyComponentFields) ? this.setState({showTaxonomyComponentFields: false}) : this.setState({showTaxonomyComponentFields: true}); 
-                                    }
-                            } 
-                >
-                    Close Field
-                </button>
+                    <button 
+                        type="button" 
+                        className="btn btn-light btn-sm border float-bottom text-center" 
+                        onClick={(event)=>{ 
+                                            this.setState({ showCloseField: false}); 
+                                            (this.state.showTaxonomyComponentFields) ? 
+                                                this.setState({showTaxonomyComponentFields: false}) : 
+                                                this.setState({showTaxonomyComponentFields: true}); 
+                                        }
+                                } 
+                    >
+                        Close Field
+                    </button>
                 : "" }
             </div> 
         );
