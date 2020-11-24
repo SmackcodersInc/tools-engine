@@ -38,8 +38,6 @@ class Users{
 		// save
 		add_action('user_register',					array(self::$instance, 'save_user'));
 		add_action('profile_update',				array(self::$instance, 'save_user'));
-       // add_action('create_term',			array($this, 'save_term'), 10, 3);
-		//add_action('edit_term',				array($this, 'save_term'), 10, 3);
     }
 
     public static function validatePage() {
@@ -91,40 +89,8 @@ class Users{
 		// 	acf_save_post( "user_$user_id" );
         // }
         
-        $get_array_keys = array_keys($_POST);
-		foreach($get_array_keys as $all_user_values){
-			if (strpos($all_user_values, 'wp-smack-') !== false) {
+        self::$postInst->saveFieldsMeta($user_id, 'user');
 
-				if(!is_array($_POST[$all_user_values])){
-
-					if ((strpos($_POST[$all_user_values], '[\"') !== false) || (strpos($_POST[$all_user_values], '[{\"url\":\"') !== false)) {
-						$result_array =  str_replace("\\" , '' , $_POST[$all_user_values]);
-						$result_array = json_decode($result_array, True);
-						update_user_meta( $user_id, $all_user_values, $result_array  );
-					}
-					elseif(strpos($_POST[$all_user_values], '[{\"label\":\"') !== false) {
-						$result_array =  str_replace("\\" , '' , $_POST[$all_user_values]);
-						$result_array = json_decode($result_array, True);
-					
-						if($result_array[0]['value']){
-							$get_ids = array_column($result_array, 'value');
-						}
-						elseif($result_array[0]['id']){
-							$get_ids = array_column($result_array, 'id');
-						}
-						
-						update_user_meta( $user_id, $all_user_values, $get_ids  );
-					}
-					else{
-						update_user_meta( $user_id, $all_user_values, sanitize_text_field( $_POST[$all_user_values] ) );
-					}
-					
-				}
-				else{ 
-					update_user_meta( $user_id, $all_user_values, $_POST[$all_user_values]  );
-				}
-			}
-		}
 	}
     
     public static function edit_profile(){ 
@@ -200,7 +166,7 @@ class Users{
                             
                             // render
                             echo $before;
-                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                             echo $after;	
                         }
                     }
@@ -214,7 +180,7 @@ class Users{
                             
                             // render
                             echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user');
                             echo $after;
                         }
             
@@ -228,7 +194,7 @@ class Users{
                             
                             // render
                             echo $before;
-                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                             echo $after;
                         }
                     }
@@ -242,7 +208,7 @@ class Users{
                             
                             // render
                             echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                             echo $after;
                         }
                     }
@@ -255,7 +221,7 @@ class Users{
                             
                             // render
                             echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                             echo $after;
                         }
                     }
@@ -268,7 +234,7 @@ class Users{
                             
                             // render
                             echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                             echo $after;
                         }
                     }
@@ -281,7 +247,7 @@ class Users{
                             
                             // render
                             echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                             echo $after;
                         }
                     }
@@ -293,7 +259,7 @@ class Users{
                             
                             // render
                             echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                             echo $after;
                         }
                     }
@@ -312,7 +278,7 @@ class Users{
                                 
                                 // render
                                 echo $before;
-                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                                 echo $after;
                             }
                         }
@@ -329,7 +295,7 @@ class Users{
                                 
                                 // render
                                 echo $before;
-                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                                 echo $after;
                             }
                         }
@@ -346,7 +312,7 @@ class Users{
                                 
                                 // render
                                 echo $before;
-                                self::$postInst->renderFields( $fields, $post_id, $args['el'],'label' );
+                                self::$postInst->renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                                 echo $after;
                             }
                         }
@@ -363,7 +329,7 @@ class Users{
                                 
                                 // render
                                 echo $before;
-                                self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                                self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                                 echo $after;
                             }
                         }
@@ -380,7 +346,7 @@ class Users{
                                 
                                 // render
                                 echo $before;
-                                self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                                self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                                 echo $after;
                             }
                         }
@@ -397,7 +363,7 @@ class Users{
                                 
                                 // render
                                 echo $before;
-                                self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                                self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                                 echo $after;
                             }
                         }
@@ -412,7 +378,7 @@ class Users{
                         
                         // render
                         echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                         echo $after;
                         
                     }
@@ -424,7 +390,7 @@ class Users{
                         
                         // render
                         echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                         echo $after;
                         
                     }
@@ -436,7 +402,7 @@ class Users{
                         
                         // render
                         echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                         echo $after;
                         
                     }
@@ -448,7 +414,7 @@ class Users{
                         
                         // render
                         echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                         echo $after;
                         
                     }
@@ -465,7 +431,7 @@ class Users{
                             
                             // render
                             echo $before;
-                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                             echo $after;	
                         }
                     }
@@ -479,7 +445,7 @@ class Users{
                             
                             // render
                             echo $before;
-                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                             echo $after;
                         }
             
@@ -493,7 +459,7 @@ class Users{
                             
                             // render
                             echo $before;
-                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                             echo $after;
                         }
                     }
@@ -507,7 +473,7 @@ class Users{
                             
                             // render
                             echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                             echo $after;
                         }
                     }
@@ -520,7 +486,7 @@ class Users{
                             
                             // render
                             echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                             echo $after;
                         }
                     }
@@ -533,7 +499,7 @@ class Users{
                             
                             // render
                             echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                             echo $after;
                         }
                     }
@@ -546,7 +512,7 @@ class Users{
                             
                             // render
                             echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                             echo $after;
                         }
                     }
@@ -558,7 +524,7 @@ class Users{
                             
                             // render
                             echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                             echo $after;
                         }
                     }
@@ -577,7 +543,7 @@ class Users{
                                 
                                 // render
                                 echo $before;
-                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                                 echo $after;
                             }
                         }
@@ -594,7 +560,7 @@ class Users{
                                 
                                 // render
                                 echo $before;
-                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                                 echo $after;
                             }
                         }
@@ -611,7 +577,7 @@ class Users{
                                 
                                 // render
                                 echo $before;
-                                self::$postInst->renderFields( $fields, $post_id, $args['el'],'label' );
+                                self::$postInst->renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                                 echo $after;
                             }
                         }
@@ -628,7 +594,7 @@ class Users{
                                 
                                 // render
                                 echo $before;
-                                self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                                self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                                 echo $after;
                     
                             }
@@ -646,7 +612,7 @@ class Users{
                                 
                                 // render
                                 echo $before;
-                                self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                                self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                                 echo $after;
                             }
                         }
@@ -663,7 +629,7 @@ class Users{
                                 
                                 // render
                                 echo $before;
-                                self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                                self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                                 echo $after;
                             }
                         }
@@ -678,7 +644,7 @@ class Users{
                         
                         // render
                         echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                         echo $after;
                         
                     }
@@ -690,7 +656,7 @@ class Users{
                         
                         // render
                         echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                         echo $after;
                         
                     }
@@ -702,7 +668,7 @@ class Users{
                         
                         // render
                         echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                         echo $after;
                         
                     }
@@ -714,7 +680,7 @@ class Users{
                         
                         // render
                         echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label' );
+                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
                         echo $after;
    
                     }

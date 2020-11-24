@@ -828,7 +828,7 @@ class PostView
 		self::$instance->renderFields( $fields, $post->ID, 'div', 'label' );
 	}
 	
-	public static function renderFields( $fields, $post_id = 0, $el = 'div', $instruction = 'label' ) {
+	public static function renderFields( $fields, $post_id = 0, $el = 'div', $instruction = 'label', $screen = null ) {
 		
 		// Parameter order changed in ACF 5.6.9.
 		if( is_array($post_id) ) {
@@ -844,14 +844,14 @@ class PostView
 				/*if( $field['value'] === null ) {
 					$field['value'] = self::$instance->getValue( $post_id, $field );
 				}*/ 
-				self::$instance->renderFieldWrap( $field, $el, $instruction );
+				self::$instance->renderFieldWrap( $field, $el, $instruction, $post_id, $screen );
 				//add_action( 'save_post', array(self::$instance,'save_amenities') );
 			}
 		}
 		do_action( 'acf/render_fields', $fields, $post_id );
 	}
 
-	public static function renderFieldWrap( $field, $element = 'div', $instruction = 'label' ) {
+	public static function renderFieldWrap( $field, $element = 'div', $instruction = 'label' , $postID, $screen) {
 		
 		$field = self::$ultimatefield->validateField( $field );
 		$field = self::$instance->prepareField( $field );
@@ -930,10 +930,15 @@ class PostView
 		$smack_field_label = $field['label'];
 		$smack_field_name = 'wp-smack-'. $field['_name'];
 
-		if($current_screen->id == 'user-edit'){
+		if($screen == 'user'){
 			global $user_id;
 			$smack_field_value = get_user_meta( $user_id, $smack_field_name, true );
-		}else{
+		}
+		elseif($screen == 'taxonomy'){
+			$get_term_id = explode('term_', $postID);
+			$smack_field_value = get_term_meta( $get_term_id[1], $smack_field_name, true );
+		}
+		else{
 			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
 		}
 		
@@ -1618,11 +1623,14 @@ class PostView
 		if ( $parent_id = wp_is_post_revision( $post_id ) ) {
 			$post_id = $parent_id;
 		}
-	
+
 		if(empty($post_id)){
 			$post_id = $_POST['ID'];
 		}
-	
+		self::$instance->saveFieldsMeta($post_id, 'post');
+	}
+
+	public function saveFieldsMeta($post_id, $type){
 		$get_array_keys = array_keys($_POST);
 		foreach($get_array_keys as $all_post_values){
 			if (strpos($all_post_values, 'wp-smack-') !== false) {
@@ -1632,7 +1640,8 @@ class PostView
 					if ((strpos($_POST[$all_post_values], '[\"') !== false) || (strpos($_POST[$all_post_values], '[{\"url\":\"') !== false)) {
 						$result_array =  str_replace("\\" , '' , $_POST[$all_post_values]);
 						$result_array = json_decode($result_array, True);
-						update_post_meta( $post_id, $all_post_values, $result_array  );
+
+						self::$instance->updateMetas($post_id, $all_post_values, $result_array, $type);
 					}
 					elseif(strpos($_POST[$all_post_values], '[{\"label\":\"') !== false) {
 						$result_array =  str_replace("\\" , '' , $_POST[$all_post_values]);
@@ -1645,21 +1654,33 @@ class PostView
 							$get_ids = array_column($result_array, 'id');
 						}
 						
-						update_post_meta( $post_id, $all_post_values, $get_ids  );
+						self::$instance->updateMetas($post_id, $all_post_values, $get_ids, $type);
 					}
 					else{
 						if($_POST[$all_post_values] != strip_tags($_POST[$all_post_values])){
-							update_post_meta( $post_id, $all_post_values,  $_POST[$all_post_values]  );
+							self::$instance->updateMetas($post_id, $all_post_values, $_POST[$all_post_values], $type);
 						}
 						else{
-							update_post_meta( $post_id, $all_post_values, sanitize_text_field( $_POST[$all_post_values] ) );
+							self::$instance->updateMetas($post_id, $all_post_values, sanitize_text_field( $_POST[$all_post_values] ), $type );
 						}
 					}
 				}
 				else{ 
-					update_post_meta( $post_id, $all_post_values, $_POST[$all_post_values]  );
+					self::$instance->updateMetas($post_id, $all_post_values, $_POST[$all_post_values], $type);
 				}
 			}
+		}
+	}
+
+	public function updateMetas($post_id, $meta_key, $meta_value, $type){
+		if($type == 'post'){
+			update_post_meta($post_id, $meta_key, $meta_value);
+		}
+		elseif($type == 'user'){
+			update_user_meta($post_id, $meta_key, $meta_value);
+		}
+		elseif($type == 'taxo'){
+			update_term_meta($post_id, $meta_key, $meta_value);
 		}
 	}
 
