@@ -16,10 +16,44 @@ export default class FileComponent extends Component {
         return(
             <div className="border rounded" id="text">
                 <label for="file">File</label><br></br>
-                <i class="fa fa-times float-right" aria-hidden="true" onClick={(event) => {this.context.displayComponents.splice(this.props.fileIndex, 1); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <i className="fa fa-pencil float-right" aria-hidden="true" onClick={(event) => { if(this.state.showCloseField) { this.setState({showCloseField: false}); } else { this.setState({showCloseField: true}); } (this.state.showFileComponentFields) ? this.setState({showFileComponentFields: false}) : this.setState({showFileComponentFields: true})}} ></i>
-                <i class="fa fa-copy float-right" onClick={(event) => {this.context.displayComponents.splice(this.props.fileIndex, 0, {"field_name": "file"}); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <input className="form-control" type="text" id="file" name="file" style={{display: (this.state.showFileComponentFields) ? "none" : "block"}} />
+                <i className="fa fa-times float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => {
+                                        this.context.displayComponents.splice(this.props.fileIndex, 1); 
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                            }
+                ></i>
+                <i className="fa fa-pencil float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => { 
+                                            if(this.state.showCloseField) { 
+                                                this.setState({showCloseField: false}); 
+                                            } 
+                                            else { 
+                                                this.setState({showCloseField: true}); 
+                                            }
+                                            (this.state.showFileComponentFields) ? 
+                                                this.setState({showFileComponentFields: false}) : 
+                                                this.setState({showFileComponentFields: true})
+                                        }
+                            } 
+                ></i>
+                <i className="fa fa-copy float-right" 
+                    onClick={(event) => {
+                                        this.context.displayComponents.splice(this.props.fileIndex, 0, {"field_name": "file"}); 
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                            }
+                ></i>
+                <input 
+                    className="form-control" 
+                    type="text" 
+                    id="file" 
+                    name="file" 
+                    style={{display: (this.state.showFileComponentFields) ? "none" : "block"}} 
+                />
+                
                 {(this.state.showFileComponentFields) ?
                 <div className = "container">
                     <div className="row justify-content-md-center">
@@ -328,8 +362,20 @@ export default class FileComponent extends Component {
                 </div> 
                 : "" }
                 {(this.state.showCloseField) ?
-                    <button type="button" className="btn btn-light btn-sm border float-bottom text-center" onClick={(event)=>{ this.setState({ showCloseField: false}); (this.state.showFileComponentFields) ? this.setState({showFileComponentFields: false}) : this.setState({showFileComponentFields: true}); }} >Close Field</button>
-                    : "" }
+                    <button 
+                        type="button" 
+                        className="btn btn-light btn-sm border float-bottom text-center" 
+                        onClick={(event)=>{ 
+                                            this.setState({ showCloseField: false}); 
+                                            (this.state.showFileComponentFields) ? 
+                                                this.setState({showFileComponentFields: false}) : 
+                                                this.setState({showFileComponentFields: true}); 
+                                        }
+                                } 
+                    >
+                        Close Field
+                    </button>
+                : "" }
             </div> 
         );
     }

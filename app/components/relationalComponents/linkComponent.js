@@ -16,10 +16,44 @@ export default class LinkComponent extends Component {
         return(
             <div className="border rounded" id="text">
                 <label for="link">Link</label><br></br>
-                <i class="fa fa-times float-right" aria-hidden="true" onClick={(event) => {this.context.displayComponents.splice(this.props.linkIndex, 1); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <i className="fa fa-pencil float-right" aria-hidden="true" onClick={(event) => { if(this.state.showCloseField) { this.setState({showCloseField: false}); } else { this.setState({showCloseField: true}); } (this.state.showLinkComponentFields) ? this.setState({showLinkComponentFields: false}) : this.setState({showLinkComponentFields: true})}} ></i>
-                <i class="fa fa-copy float-right" onClick={(event) => {this.context.displayComponents.splice(this.props.linkIndex, 0, {"field_name": "link"}); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <input type="text" className="form-control" id="link" name="link" style={{display: (this.state.showLinkComponentFields) ? "none" : "block"}} />
+                <i className="fa fa-times float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => {
+                                        this.context.displayComponents.splice(this.props.linkIndex, 1); 
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                            }
+                ></i>
+                <i className="fa fa-pencil float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => { 
+                                        if(this.state.showCloseField) { 
+                                            this.setState({showCloseField: false}); 
+                                        } 
+                                        else { 
+                                            this.setState({showCloseField: true}); 
+                                        } 
+                                        (this.state.showLinkComponentFields) ? 
+                                            this.setState({showLinkComponentFields: false}) : 
+                                            this.setState({showLinkComponentFields: true})
+                                    }
+                            } 
+                ></i>
+                <i className="fa fa-copy float-right" 
+                    onClick={(event) => {
+                                            this.context.displayComponents.splice(this.props.linkIndex, 0, {"field_name": "link"}); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                            }
+                ></i>
+                <input 
+                    type="text" 
+                    className="form-control" 
+                    id="link" 
+                    name="link" 
+                    style={{display: (this.state.showLinkComponentFields) ? "none" : "block"}} 
+                />
+                
                 {(this.state.showLinkComponentFields) ?
                 <div className="container">
                     <div className="row justify-content-md-center">
@@ -201,15 +235,18 @@ export default class LinkComponent extends Component {
                     </div>
                 </div>
                 : "" }
-                 {(this.state.showCloseField) ?
-                <button 
-                    type="button" 
-                    className="btn btn-light btn-sm border float-bottom text-center" 
-                    onClick={(event)=>{ 
-                                        this.setState({ showCloseField: false}); (this.state.showLinkComponentFields) ? this.setState({showLinkComponentFields: false}) : this.setState({showLinkComponentFields: true});
-                                    }
-                            } 
-                >Close Field</button>
+                {(this.state.showCloseField) ?
+                    <button 
+                        type="button" 
+                        className="btn btn-light btn-sm border float-bottom text-center" 
+                        onClick={(event)=>{ 
+                                            this.setState({ showCloseField: false}); 
+                                            (this.state.showLinkComponentFields) ? 
+                                                this.setState({showLinkComponentFields: false}) : 
+                                                this.setState({showLinkComponentFields: true});
+                                        }
+                                } 
+                    >Close Field</button>
                 : "" }
             </div> 
         );

@@ -18,10 +18,44 @@ export default class GroupComponent extends Component {
         return(
             <div className="border rounded" id="text">
                 <label for="group">Group</label><br></br>
-                <i class="fa fa-times float-right" aria-hidden="true" onClick={(event) => {this.context.displayComponents.splice(this.props.groupIndex, 1); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <i className="fa fa-pencil float-right" aria-hidden="true" onClick={(event) => { if(this.state.showCloseField) { this.setState({showCloseField: false}); } else { this.setState({showCloseField: true}); } (this.state.showGroupComponentFields) ? this.setState({showGroupComponentFields: false}) : this.setState({showGroupComponentFields: true})}} ></i>
-                <i class="fa fa-copy float-right" onClick={(event) => {this.context.displayComponents.splice(this.props.groupIndex, 0, {"field_name": "group"}); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <input className="form-control" type="text" id="group" name="group" style={{display: (this.state.showGroupComponentFields) ? "none" : "block"}} />
+                <i className="fa fa-times float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => {
+                                            this.context.displayComponents.splice(this.props.groupIndex, 1); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                            }
+                ></i>
+                <i className="fa fa-pencil float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => { 
+                                        if(this.state.showCloseField) { 
+                                            this.setState({showCloseField: false}); 
+                                        } 
+                                        else { 
+                                            this.setState({showCloseField: true}); 
+                                        } 
+                                        (this.state.showGroupComponentFields) ? 
+                                            this.setState({showGroupComponentFields: false}) : 
+                                            this.setState({showGroupComponentFields: true})
+                                    }
+                            } 
+                ></i>
+                <i className="fa fa-copy float-right" 
+                    onClick={(event) => {
+                                            this.context.displayComponents.splice(this.props.groupIndex, 0, {"field_name": "group"}); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                            }
+                ></i>
+                <input 
+                    className="form-control" 
+                    type="text" 
+                    id="group" 
+                    name="group" 
+                    style={{display: (this.state.showGroupComponentFields) ? "none" : "block"}} 
+                />
+                
                 {(this.state.showGroupComponentFields) ?
                 <div className = "container">
                     <div className="row justify-content-md-center">
@@ -255,18 +289,21 @@ export default class GroupComponent extends Component {
                     </div>
                 </div>
                 : "" }
-                 {(this.state.showCloseField) ?
+                {(this.state.showCloseField) ?
                     <button 
                         type="button" 
                         className="btn btn-light btn-sm border float-bottom text-center" 
                         onClick={(event)=>{ 
-                                            this.setState({ showCloseField: false}); (this.state.showGroupComponentFields) ? this.setState({showGroupComponentFields: false}) : this.setState({showGroupComponentFields: true}); 
+                                            this.setState({ showCloseField: false}); 
+                                            (this.state.showGroupComponentFields) ? 
+                                                this.setState({showGroupComponentFields: false}) : 
+                                                this.setState({showGroupComponentFields: true}); 
                                         }
                                 } 
                     >
                         Close Field
                     </button>
-                    : "" }
+                : "" }
             </div> 
         );
     }

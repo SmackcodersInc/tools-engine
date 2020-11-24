@@ -25,10 +25,43 @@ export default class MessageComponent extends Component {
         return(
             <div className="border rounded" id="text">
                 <label for="tab">Tab</label><br></br>
-                <i class="fa fa-times float-right" aria-hidden="true" onClick={(event) => {this.context.displayComponents.splice(this.props.tabIndex, 1); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <i className="fa fa-pencil float-right" aria-hidden="true" onClick={(event) => { if(this.state.showCloseField) { this.setState({showCloseField: false}); } else { this.setState({showCloseField: true}); } (this.state.showTabComponentFields) ? this.setState({showTabComponentFields: false}) : this.setState({showTabComponentFields: true})}} ></i>
-                <i class="fa fa-copy float-right" onClick={(event) => {this.context.displayComponents.splice(this.props.tabIndex, 0, {"field_name": "tab"}); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <input className="form-control" type="text" id="tab" name="tab" style={{display: (this.state.showTabComponentFields) ? "none" : "block"}} />
+                <i className="fa fa-times float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => {
+                                        this.context.displayComponents.splice(this.props.tabIndex, 1); 
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                            }
+                ></i>
+                <i className="fa fa-pencil float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => { 
+                                        if(this.state.showCloseField) { 
+                                            this.setState({showCloseField: false}); 
+                                        } 
+                                        else { 
+                                            this.setState({showCloseField: true}); 
+                                        } 
+                                        (this.state.showTabComponentFields) ? 
+                                            this.setState({showTabComponentFields: false}) : 
+                                            this.setState({showTabComponentFields: true})
+                                    }
+                            } 
+                ></i>
+                <i className="fa fa-copy float-right" 
+                    onClick={(event) => {
+                                        this.context.displayComponents.splice(this.props.tabIndex, 0, {"field_name": "tab"}); 
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                            }
+                ></i>
+                <input className="form-control" 
+                    type="text" 
+                    id="tab" 
+                    name="tab" 
+                    style={{display: (this.state.showTabComponentFields) ? "none" : "block"}} 
+                />
+                
                 {(this.state.showTabComponentFields) ?
                 <div className = "container">
                     <div className="row justify-content-md-center">
@@ -141,9 +174,20 @@ export default class MessageComponent extends Component {
                 : "" 
                 }
                 {(this.state.showCloseField) ?
-                    <button type="button" className="btn btn-light btn-sm border float-bottom text-center" onClick={(event)=>{ this.setState({ showCloseField: false}); (this.state.showTabComponentFields) ? this.setState({showTabComponentFields: false}) : this.setState({showTabComponentFields: true}); }} >Close Field</button>
-                    : "" 
-                }
+                    <button 
+                        type="button" 
+                        className="btn btn-light btn-sm border float-bottom text-center" 
+                        onClick={(event)=>{ 
+                                            this.setState({ showCloseField: false}); 
+                                            (this.state.showTabComponentFields) ? 
+                                                this.setState({showTabComponentFields: false}) : 
+                                                this.setState({showTabComponentFields: true}); 
+                                        }
+                                } 
+                    >
+                        Close Field
+                    </button>
+                : "" }
             </div> 
         );
     }

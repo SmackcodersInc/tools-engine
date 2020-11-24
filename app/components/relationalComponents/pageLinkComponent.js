@@ -79,10 +79,44 @@ export default class PageLinkComponent extends Component {
         return(
             <div className="border rounded" id="text">
                 <label for="pagelink">Page Link</label><br></br>
-                <i class="fa fa-times float-right" aria-hidden="true" onClick={(event) => {this.context.displayComponents.splice(this.props.pageLinkIndex, 1); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <i className="fa fa-pencil float-right" aria-hidden="true" onClick={(event) => { if(this.state.showCloseField) { this.setState({showCloseField: false}); } else { this.setState({showCloseField: true}); } (this.state.showPageLinkComponentFields) ? this.setState({showPageLinkComponentFields: false}) : this.setState({showPageLinkComponentFields: true})}} ></i>
-                <i class="fa fa-copy float-right" onClick={(event) => {this.context.displayComponents.splice(this.props.pageLinkIndex, 0, {"field_name": "pagelink"}); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <input type="text" className="form-control" id="pagelink" name="pagelink" style={{display: (this.state.showPageLinkComponentFields) ? "none" : "block"}} />
+                <i className="fa fa-times float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => {
+                                        this.context.displayComponents.splice(this.props.pageLinkIndex, 1); 
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                            }
+                ></i>
+                <i className="fa fa-pencil float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => { 
+                                            if(this.state.showCloseField) { 
+                                                this.setState({showCloseField: false}); 
+                                            } 
+                                            else { 
+                                                this.setState({showCloseField: true}); 
+                                            } 
+                                            (this.state.showPageLinkComponentFields) ? 
+                                                this.setState({showPageLinkComponentFields: false}) : 
+                                                this.setState({showPageLinkComponentFields: true})
+                                        }
+                            } 
+                ></i>
+                <i className="fa fa-copy float-right" 
+                    onClick={(event) => {
+                                            this.context.displayComponents.splice(this.props.pageLinkIndex, 0, {"field_name": "pagelink"}); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                            }
+                ></i>
+                <input 
+                    type="text" 
+                    className="form-control" 
+                    id="pagelink" 
+                    name="pagelink" 
+                    style={{display: (this.state.showPageLinkComponentFields) ? "none" : "block"}} 
+                />
+                
                 {(this.state.showPageLinkComponentFields) ?
                 <div className="container">
                     <div className="row justify-content-md-center">
@@ -325,7 +359,19 @@ export default class PageLinkComponent extends Component {
                 </div>
                 : "" }
                 {(this.state.showCloseField) ?
-                <button type="button" className="btn btn-light btn-sm border float-bottom text-center" onClick={(event)=>{ this.setState({ showCloseField: false}); (this.state.showPageLinkComponentFields) ? this.setState({showPageLinkComponentFields: false}) : this.setState({showPageLinkComponentFields: true}); }} >Close Field</button>
+                    <button 
+                        type="button" 
+                        className="btn btn-light btn-sm border float-bottom text-center" 
+                        onClick={(event)=>{ 
+                                            this.setState({ showCloseField: false}); 
+                                            (this.state.showPageLinkComponentFields) ? 
+                                                this.setState({showPageLinkComponentFields: false}) : 
+                                                this.setState({showPageLinkComponentFields: true}); 
+                                        }
+                                } 
+                    >
+                        Close Field
+                    </button>
                 : "" }
             </div> 
         );

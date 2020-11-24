@@ -16,10 +16,44 @@ export default class OembedComponent extends Component {
         return(
             <div className="border rounded" id="text">
                 <label for="oEmbed">oEmbed</label><br></br>
-                <i class="fa fa-times float-right" aria-hidden="true" onClick={(event) => {this.context.displayComponents.splice(this.props.oEmbedIndex, 1); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <i className="fa fa-pencil float-right" aria-hidden="true" onClick={(event) => { if(this.state.showCloseField) { this.setState({showCloseField: false}); } else { this.setState({showCloseField: true}); } (this.state.showoEmbedComponentFields) ? this.setState({showoEmbedComponentFields: false}) : this.setState({showoEmbedComponentFields: true})}} ></i>
-                <i class="fa fa-copy float-right" onClick={(event) => {this.context.displayComponents.splice(this.props.oEmbedIndex, 0, {"field_name": "oEmbed"}); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <input className="form-control" type="text" id="oEmbed" name="oEmbed" style={{display: (this.state.showoEmbedComponentFields) ? "none" : "block"}} />
+                <i className="fa fa-times float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => {
+                                        this.context.displayComponents.splice(this.props.oEmbedIndex, 1); 
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                            }
+                ></i>
+                <i className="fa fa-pencil float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => { 
+                                            if(this.state.showCloseField) { 
+                                                this.setState({showCloseField: false}); 
+                                            } 
+                                            else { 
+                                                this.setState({showCloseField: true}); 
+                                            } 
+                                            (this.state.showoEmbedComponentFields) ? 
+                                                this.setState({showoEmbedComponentFields: false}) : 
+                                                this.setState({showoEmbedComponentFields: true})
+                                        }
+                            } 
+                ></i>
+                <i className="fa fa-copy float-right" 
+                    onClick={(event) => {
+                                        this.context.displayComponents.splice(this.props.oEmbedIndex, 0, {"field_name": "oEmbed"}); 
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                            }
+                ></i>
+                <input 
+                    className="form-control" 
+                    type="text" 
+                    id="oEmbed" 
+                    name="oEmbed" 
+                    style={{display: (this.state.showoEmbedComponentFields) ? "none" : "block"}} 
+                />
+                
                 {(this.state.showoEmbedComponentFields) ?
                 <div className = "container">
                     <div className="row justify-content-md-center">
@@ -223,7 +257,19 @@ export default class OembedComponent extends Component {
                 </div>
                 : "" }
                 {(this.state.showCloseField) ?
-                    <button type="button" className="btn btn-light btn-sm border float-bottom text-center" onClick={(event)=>{ this.setState({ showCloseField: false}); (this.state.showoEmbedComponentFields) ? this.setState({showoEmbedComponentFields: false}) : this.setState({showoEmbedComponentFields: true}); }} >Close Field</button>
+                    <button 
+                        type="button" 
+                        className="btn btn-light btn-sm border float-bottom text-center" 
+                        onClick={(event)=>{ 
+                                            this.setState({ showCloseField: false}); 
+                                            (this.state.showoEmbedComponentFields) ? 
+                                                this.setState({showoEmbedComponentFields: false}) : 
+                                                this.setState({showoEmbedComponentFields: true}); 
+                                        }
+                                } 
+                    >
+                        Close Field
+                    </button>
                 : "" }
             </div> 
         );

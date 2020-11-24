@@ -29,10 +29,43 @@ export default class DatePickerComponent extends Component {
         return(
             <div className="border rounded" id="text">
                 <label for="datepicker">Date Picker</label><br></br>
-                <i class="fa fa-times float-right" aria-hidden="true" onClick={(event) => {this.context.displayComponents.splice(this.props.datePickerIndex, 1); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <i className="fa fa-pencil float-right" aria-hidden="true" onClick={(event) => { if(this.state.showCloseField) { this.setState({showCloseField: false}); } else { this.setState({showCloseField: true}); } (this.state.showDatePickerComponentFields) ? this.setState({showDatePickerComponentFields: false}) : this.setState({showDatePickerComponentFields: true})}} ></i>
-                <i class="fa fa-copy float-right" onClick={(event) => {this.context.displayComponents.splice(this.props.datePickerIndex, 0, {"field_name": "datepicker"}); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <input type="text" className="form-control" id="link" name="link" style={{display: (this.state.showDatePickerComponentFields) ? "none" : "block"}} />
+                <i className="fa fa-times float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => {
+                                        this.context.displayComponents.splice(this.props.datePickerIndex, 1); 
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                            }
+                ></i>
+                <i className="fa fa-pencil float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => { 
+                                        if(this.state.showCloseField) { 
+                                            this.setState({showCloseField: false}); 
+                                        } 
+                                        else { 
+                                            this.setState({showCloseField: true}); 
+                                        } 
+                                        (this.state.showDatePickerComponentFields) ? 
+                                            this.setState({showDatePickerComponentFields: false}) : 
+                                            this.setState({showDatePickerComponentFields: true})
+                                    }
+                            } 
+                ></i>
+                <i className="fa fa-copy float-right" 
+                    onClick={(event) => {
+                                        this.context.displayComponents.splice(this.props.datePickerIndex, 0, {"field_name": "datepicker"}); 
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                            }
+                ></i>
+                <input 
+                    type="text" 
+                    className="form-control" 
+                    id="link" 
+                    name="link" 
+                    style={{display: (this.state.showDatePickerComponentFields) ? "none" : "block"}} 
+                />
                 {(this.state.showDatePickerComponentFields) ?
                 <div className="container">
                     <div className="row justify-content-md-center">
@@ -422,7 +455,19 @@ export default class DatePickerComponent extends Component {
                 </div>
                 : "" }
                 {(this.state.showCloseField) ?
-                <button type="button" className="btn btn-light btn-sm border float-bottom text-center" onClick={(event)=>{ this.setState({ showCloseField: false}); (this.state.showDatePickerComponentFields) ? this.setState({showDatePickerComponentFields: false}) : this.setState({showDatePickerComponentFields: true}); }} >Close Field</button>
+                    <button 
+                        type="button" 
+                        className="btn btn-light btn-sm border float-bottom text-center" 
+                        onClick={(event)=>{ 
+                                            this.setState({ showCloseField: false}); 
+                                            (this.state.showDatePickerComponentFields) ? 
+                                                this.setState({showDatePickerComponentFields: false}) : 
+                                                this.setState({showDatePickerComponentFields: true}); 
+                                        }
+                                } 
+                    >
+                        Close Field
+                    </button>
                 : "" }
             </div> 
         );

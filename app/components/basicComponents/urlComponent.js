@@ -14,10 +14,43 @@ export default class UrlComponent extends Component {
         return(
             <div className="border rounded" id="text">
                 <label for="url">Url</label><br></br>
-                <i class="fa fa-times float-right" aria-hidden="true" onClick={(event) => {this.context.displayComponents.splice(this.props.urlIndex, 1); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <i className="fa fa-pencil float-right" aria-hidden="true" onClick={(event) => { if(this.state.showCloseField) { this.setState({showCloseField: false}); } else { this.setState({showCloseField: true}) } (this.state.showUrlComponentFields) ? this.setState({showUrlComponentFields: false}) : this.setState({showUrlComponentFields: true})}} ></i>
-                <i class="fa fa-copy float-right" onClick={(event) => {this.context.displayComponents.splice(this.props.urlIndex, 0, {"field_name": "url"}); this.context.setDisplayComponents(this.context.displayComponents);}}></i>
-                <input className="form-control" type="text" id="url" name="url" style={{display: (this.state.showUrlComponentFields) ? "none" : "block"}} />
+                <i className="fa fa-times float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => {
+                                        this.context.displayComponents.splice(this.props.urlIndex, 1); 
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                            }
+                ></i>
+                <i className="fa fa-pencil float-right" 
+                    aria-hidden="true" 
+                    onClick={(event) => { 
+                                            if(this.state.showCloseField) { 
+                                                this.setState({showCloseField: false}); 
+                                            }
+                                            else { 
+                                                this.setState({showCloseField: true})
+                                            } 
+                                            (this.state.showUrlComponentFields) ? 
+                                                this.setState({showUrlComponentFields: false}) : 
+                                                this.setState({showUrlComponentFields: true})
+                                        }
+                            } 
+                ></i>
+                <i className="fa fa-copy float-right" 
+                    onClick={(event) => {
+                                        this.context.displayComponents.splice(this.props.urlIndex, 0, {"field_name": "url"}); 
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                            }
+                ></i>
+                <input 
+                    className="form-control" 
+                    type="text" 
+                    id="url" 
+                    name="url" 
+                    style={{display: (this.state.showUrlComponentFields) ? "none" : "block"}} 
+                />
                 {(this.state.showUrlComponentFields) ?
                     <div className="container">
                         <div className="row justify-content-md-center">
@@ -187,7 +220,19 @@ export default class UrlComponent extends Component {
                     </div>        
                 : "" }
                 {(this.state.showCloseField) ?
-                    <button type="button" className="btn btn-light btn-sm border float-bottom text-center" onClick={(event)=>{ this.setState({ showCloseField: false}); (this.state.showUrlComponentFields) ? this.setState({showUrlComponentFields: false}) : this.setState({showUrlComponentFields: true}); }} >Close Field</button>
+                    <button 
+                        type="button" 
+                        className="btn btn-light btn-sm border float-bottom text-center" 
+                        onClick={(event)=>{ 
+                                            this.setState({ showCloseField: false}); 
+                                            (this.state.showUrlComponentFields) ? 
+                                                this.setState({showUrlComponentFields: false}) :
+                                                this.setState({showUrlComponentFields: true}); 
+                                        }
+                                } 
+                    >
+                        Close Field
+                    </button>
                 : "" }
             </div> 
         );
