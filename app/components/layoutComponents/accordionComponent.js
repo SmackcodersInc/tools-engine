@@ -65,9 +65,10 @@ export default class AccordionComponent extends Component {
                                     type="text" 
                                     id="accordionlabel" 
                                     name="accordionlabel" 
-                                    value={this.context.displayComponents[this.props.accordionIndex]["accordionlabel"]}
+                                    value={this.context.displayComponents[this.props.accordionIndex]["accordionLabel"]}
                                     onChange={(event) => { 
-                                                            this.context.displayComponents[this.props.accordionIndex]["accordionlabel"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.accordionIndex]["accordionLabel"] = event.target.value;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -80,9 +81,10 @@ export default class AccordionComponent extends Component {
                                     type="text" 
                                     id="accordionname" 
                                     name="accordionname" 
-                                    value={this.context.displayComponents[this.props.accordionIndex]["accordionname"]}
+                                    value={this.context.displayComponents[this.props.accordionIndex]["accordionName"]}
                                     onChange={(event) => { 
-                                                            this.context.displayComponents[this.props.accordionIndex]["accordionname"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.accordionIndex]["accordionName"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -95,9 +97,10 @@ export default class AccordionComponent extends Component {
                                     type="checkbox" 
                                     id="accordionrequired" 
                                     name="accordionrequired" 
-                                    value={this.context.displayComponents[this.props.accordionIndex]["accordionrequired"]}
+                                    value={this.context.displayComponents[this.props.accordionIndex]["accordionRequired"]}
                                     onClick={(event)=>{ 
-                                                        this.context.displayComponents[this.props.accordionIndex]["accordionrequired"] = event.target.checked; 
+                                                        this.context.displayComponents[this.props.accordionIndex]["accordionRequired"] = event.target.checked; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
@@ -109,9 +112,10 @@ export default class AccordionComponent extends Component {
                                     className="form-control text-center" 
                                     id="accordioninstructions" 
                                     name="accordioninstructions" rows="4" cols="25"
-                                    value={this.context.displayComponents[this.props.accordionIndex]["accordioninstructions"]}
+                                    value={this.context.displayComponents[this.props.accordionIndex]["accordionInstructions"]}
                                     onChange={(event)=>{ 
-                                                        this.context.displayComponents[this.props.accordionIndex]["accordioninstructions"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.accordionIndex]["accordionInstructions"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
@@ -124,9 +128,10 @@ export default class AccordionComponent extends Component {
                                         type="checkbox" 
                                         id="accordionopen" 
                                         name="accordionopen" 
-                                        value={this.context.displayComponents[this.props.accordionIndex]["accordionopen"]}
+                                        value={this.context.displayComponents[this.props.accordionIndex]["accordionOpen"]}
                                         onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.accordionIndex]["accordionopen"] = event.target.checked;  
+                                                            this.context.displayComponents[this.props.accordionIndex]["accordionOpen"] = event.target.checked;  
+                                                            console.log("Display Components", this.context.displayComponents);
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "yes"}); 
                                                             } 
@@ -146,9 +151,10 @@ export default class AccordionComponent extends Component {
                                         type="checkbox" 
                                         id="accordionmultiexpand" 
                                         name="accordionmultiexpand" 
-                                        value={this.context.displayComponents[this.props.accordionIndex]["accordionmultiexpand"]}
+                                        value={this.context.displayComponents[this.props.accordionIndex]["accordionMultiExpand"]}
                                         onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.accordionIndex]["accordionmultiexpand"] = event.target.checked;  
+                                                            this.context.displayComponents[this.props.accordionIndex]["accordionMultiExpand"] = event.target.checked;  
+                                                            console.log("Display Components", this.context.displayComponents);
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "yes"}); 
                                                             } 
@@ -168,9 +174,10 @@ export default class AccordionComponent extends Component {
                                         type="checkbox" 
                                         id="accordionendpoint" 
                                         name="accordionendpoint" 
-                                        value={this.context.displayComponents[this.props.accordionIndex]["accordionendpoint"]}
+                                        value={this.context.displayComponents[this.props.accordionIndex]["accordionEndPoint"]}
                                         onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.accordionIndex]["accordionendpoint"] = event.target.checked;  
+                                                            this.context.displayComponents[this.props.accordionIndex]["accordionEndPoint"] = event.target.checked;  
+                                                            console.log("Display Components", this.context.displayComponents);
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "yes"});
                                                             } 
@@ -190,9 +197,10 @@ export default class AccordionComponent extends Component {
                                         type="checkbox" 
                                         id="accordionconditionallogic" 
                                         name="accordionconditionallogic" 
-                                        value={this.context.displayComponents[this.props.accordionIndex]["accordionconditionallogic"]}
+                                        value={this.context.displayComponents[this.props.accordionIndex]["accordionConditionalLogic"]}
                                         onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.accordionIndex]["accordionconditionallogic"] = event.target.checked;  
+                                                            this.context.displayComponents[this.props.accordionIndex]["accordionConditionalLogic"] = event.target.checked;  
+                                                            console.log("Display Components", this.context.displayComponents);
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "yes"});
                                                             } 

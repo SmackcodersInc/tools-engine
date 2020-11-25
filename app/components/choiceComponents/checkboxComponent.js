@@ -63,9 +63,9 @@ export default class CheckboxComponent extends Component {
                                             type="text" 
                                             id="checkboxlabel" 
                                             name="checkboxlabel"
-                                            value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxlabel"] } 
+                                            value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxLabel"] } 
                                             onChange={(event) =>    {
-                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxlabel"] = event.target.value; 
+                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxLabel"] = event.target.value; 
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents); 
                                                                     }
@@ -79,9 +79,9 @@ export default class CheckboxComponent extends Component {
                                             type="text" 
                                             id="checkboxname" 
                                             name="checkboxname"
-                                            value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxname"] } 
+                                            value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxName"] } 
                                             onChange={(event) =>    {
-                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxname"] = event.target.value; 
+                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxName"] = event.target.value; 
                                                                         this.conttext.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents); 
                                                                     }
@@ -96,9 +96,9 @@ export default class CheckboxComponent extends Component {
                                                 name="checkboxinstructions" 
                                                 rows="4" 
                                                 cols="25"
-                                                value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxinstructions"] } 
-                                                onClick={(event)=>  { 
-                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxinstructions"] = event.target.value;
+                                                value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxInstructions"] } 
+                                                onChange={(event)=>  { 
+                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxInstructions"] = event.target.value;
                                                                         this.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents); 
                                                                     }
@@ -112,9 +112,9 @@ export default class CheckboxComponent extends Component {
                                             type="checkbox" 
                                             id="checkboxrequired" 
                                             name="checkboxrequired" 
-                                            checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxrequired"] }
+                                            checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxRequired"] }
                                             onClick={(event)=>  { 
-                                                                    this.context.displayComponents[this.props.checkboxIndex]["checkboxrequired"] = event.target.checked; 
+                                                                    this.context.displayComponents[this.props.checkboxIndex]["checkboxRequired"] = event.target.checked; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                     console.log("Display Components", this.context.displayComponents);
                                                                 }
@@ -127,9 +127,9 @@ export default class CheckboxComponent extends Component {
                                     <textarea class="form-control rounded-0" 
                                                 id="checkoxTextarea2" 
                                                 rows="3"
-                                                value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxchoices"] } 
+                                                value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxChoices"] } 
                                                 onChange={(event)=> {
-                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxchoices"] = event.target.value; 
+                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxChoices"] = event.target.value; 
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
@@ -140,10 +140,9 @@ export default class CheckboxComponent extends Component {
                                     <label><b>Allow 'custom' values to be added</b></label>
                                     <label className="switch">
                                         <input type="checkbox"
-                                                checked= { this.context.displayComponents[this.props.checkboxIndex]["checkboxallowcustom"] } 
+                                                checked= { this.context.displayComponents[this.props.checkboxIndex]["checkboxAllowCustom"] } 
                                                 onClick={(event)=>  {   
-                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxallowcustom"] = event.target.checked;
-                                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxAllowCustom"] = event.target.checked;
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                         if(event.target.checked){
                                                                             this.setState({allowCustom: "yes"});                                                                            
@@ -162,9 +161,9 @@ export default class CheckboxComponent extends Component {
                                     <textarea class="form-control rounded-0" 
                                                 id="checkboxTextarea3" 
                                                 rows="3"
-                                                value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxdefaultvalue"] } 
+                                                value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxDefaultValue"] } 
                                                 onChange={(event) =>    {
-                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxdefaultvalue"] = event.target.value;
+                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxDefaultValue"] = event.target.value;
                                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                                             console.log("Display Components", this.context.displayComponents);
                                                                         }
@@ -175,11 +174,11 @@ export default class CheckboxComponent extends Component {
                                     <label><b>Layout</b></label><br></br>
                                         <input type="radio" 
                                                 id="verticalcheckbox" 
-                                                checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxvertical"] } 
+                                                checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxVertical"] } 
                                                 onClick={(event)=> {
                                                                     
                                                                         if(event.target.checked){ 
-                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxvertical"] = event.target.checked; 
+                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxVertical"] = event.target.checked; 
                                                                             this.context.displayComponents[this.props.checkboxIndex]["checkboxhorizontal"] = false;
                                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                                             console.log("Display Components", this.context.displayComponents);  
@@ -190,11 +189,11 @@ export default class CheckboxComponent extends Component {
                                         <label for="verticalcheckbox">Vertical</label>
                                         <input type="radio" 
                                                 id="horizontalcheckbox" 
-                                                checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxhorizontal"] }
+                                                checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxHorizontal"] }
                                                 onClick={(event)=> { 
                                                                         if(event.target.checked){
-                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxvertical"] = false; 
-                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxhorizontal"] = event.target.checked;
+                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxVertical"] = false; 
+                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxHorizontal"] = event.target.checked;
                                                                             this.context.setDisplayComponents(this.context.displayComponents); 
                                                                             console.log("Display Components", this.context.displayComponents); 
                                                                         } 
@@ -207,10 +206,9 @@ export default class CheckboxComponent extends Component {
                                     <label><b>Toggle</b></label>
                                     <label className="switch">
                                         <input type="checkbox"
-                                                checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxtoggle"] } 
+                                                checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxToggle"] } 
                                                 onClick={(event)=>  {
-                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxtoggle"] = event.target.checked;
-                                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxToggle"] = event.target.checked;
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                         if(event.target.checked){
                                                                             this.setState({toggle: "yes"}); 
@@ -230,12 +228,12 @@ export default class CheckboxComponent extends Component {
                                         <input type="radio" 
                                             id="valuecheckbox" 
                                             value="valuecheckbox"
-                                            checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxvalue"] } 
+                                            checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxValue"] } 
                                             onClick={(event) => { 
                                                                     if(event.target.checked) { 
-                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxvalue"] = event.target.checked; 
-                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxlabel"] = false; 
-                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxboth"] = false; 
+                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxValue"] = event.target.checked; 
+                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxLabel"] = false; 
+                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxBoth"] = false; 
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                         // this.context.displayComponents[this.props.checkboxIndex]["checkboxreturn"] = [{"value" : this.context.displayComponents[this.props.checkboxIndex]["checkboxvalue"]}, {"label": this.context.displayComponents[this.props.checkboxIndex]["checkboxlabel"]}, {"bothArray": this.context.displayComponents[this.props.checkboxIndex]["checkboxboth"]} ]; this.context.setReturnValueCheckBoxArray(this.context.displayComponents[this.props.checkboxIndex]["checkboxreturn"]); } }}/>
@@ -247,12 +245,12 @@ export default class CheckboxComponent extends Component {
                                         <input type="radio" 
                                             id="labelcheckbox" 
                                             value="valuecheckbox"
-                                            checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxlabel"] } 
+                                            checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxLabel"] } 
                                             onClick={(event) => { 
                                                                     if(event.target.checked) { 
-                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxvalue"] = false;
-                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxlabel"] = event.target.checked; 
-                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxboth"] = false;                                                                         
+                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxValue"] = false;
+                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxLabel"] = event.target.checked; 
+                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxBoth"] = false;                                                                         
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                         // this.context.displayComponents[this.props.checkboxIndex]["checkboxreturn"] = [{"value" : this.context.displayComponents[this.props.checkboxIndex]["checkboxvalue"]}, {"label": this.context.displayComponents[this.props.checkboxIndex]["checkboxlabel"]}, {"bothArray": this.context.displayComponents[this.props.checkboxIndex]["checkboxboth"]} ]; this.context.setReturnValueCheckBoxArray(this.context.displayComponents[this.props.checkboxIndex]["checkboxreturn"]); 
@@ -264,12 +262,12 @@ export default class CheckboxComponent extends Component {
                                         <input type="radio" 
                                                 id="botharraycheckbox" 
                                                 value="valuecheckbox" 
-                                                checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxboth"] } 
+                                                checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxBoth"] } 
                                                 onClick={(event) => { 
                                                                         if(event.target.checked) { 
-                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxvalue"] = false; 
-                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxlabel"] = false; 
-                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxboth"] = event.target.checked;
+                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxValue"] = false; 
+                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxLabel"] = false; 
+                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxBoth"] = event.target.checked;
                                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                                             console.log("Display Components", this.context.displayComponents);
                                                                             // this.context.displayComponents[this.props.checkboxIndex]["checkboxreturn"] = [{"value" : this.context.displayComponents[this.props.checkboxIndex]["checkboxvalue"]}, {"label": this.context.displayComponents[this.props.checkboxIndex]["checkboxlabel"]}, {"bothArray": this.context.displayComponents[this.props.checkboxIndex]["checkboxboth"]} ]; this.context.setReturnValueCheckBoxArray(this.context.displayComponents[this.props.checkboxIndex]["checkboxreturn"]); 
@@ -283,10 +281,9 @@ export default class CheckboxComponent extends Component {
                                     <label><b>Conditional Logic</b></label>
                                     <label className="switch">
                                         <input type="checkbox"
-                                                checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxconditionallogic"] } 
+                                                checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxConditionalLogic"] } 
                                                 onClick={(event)=>  { 
-                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxconditionallogic"] = event.target.checked;
-                                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxConditionalLogic"] = event.target.checked;
                                                                         console.log("Display Components", this.context.displayComponents); 
                                                                         if(event.target.checked){
                                                                             this.setState({conditionalLogic: "yes"});                                                              
@@ -309,9 +306,9 @@ export default class CheckboxComponent extends Component {
                                                             type="number" 
                                                             id="checkboxwrapperattributeswidth" 
                                                             name="checkboxwrapperattributeswidth"
-                                                            value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxwrapperattributeswidth"] } 
+                                                            value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxWrapperAttributesWidth"] } 
                                                             onChange={(event)=> { 
-                                                                                    this.context.displayComponents[this.props.checkboxIndex]["checkboxwrapperattributeswidth"] = event.target.value; 
+                                                                                    this.context.displayComponents[this.props.checkboxIndex]["checkboxWrapperAttributesWidth"] = event.target.value; 
                                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                                     console.log("Display Components", this.context.displayComponents);
                                                                                 }
@@ -325,9 +322,9 @@ export default class CheckboxComponent extends Component {
                                                             type="text" 
                                                             id="checkboxwrapperattributesclass" 
                                                             name="checkboxwrapperattributesclass"
-                                                            value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxwrapperattributesclass"] } 
+                                                            value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxWrapperAttributesClass"] } 
                                                             onChange={(event)=> { 
-                                                                                    this.context.displayComponents[this.props.checkboxIndex]["checkboxwrapperattributesclass"] = event.target.value;
+                                                                                    this.context.displayComponents[this.props.checkboxIndex]["checkboxWrapperAttributesClass"] = event.target.value;
                                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                                     console.log("Display Components", this.context.displayComponents);
                                                                                 }
@@ -341,9 +338,9 @@ export default class CheckboxComponent extends Component {
                                                             type="text" 
                                                             id="checkboxwrapperattributesid" 
                                                             name="checkboxwrapperattributesid"
-                                                            value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxwrapperattributesid"] } 
+                                                            value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxWrapperAttributesId"] } 
                                                             onChange={(event)=> { 
-                                                                                    this.context.displayComponents[this.props.checkboxIndex]["checkboxwrapperattributesid"] = event.target.value;
+                                                                                    this.context.displayComponents[this.props.checkboxIndex]["checkboxWrapperAttributesId"] = event.target.value;
                                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                                     console.log("Display Components", this.context.displayComponents);
                                                                                 }

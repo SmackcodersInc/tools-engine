@@ -84,9 +84,10 @@ export default class FileComponent extends Component {
                                     type="text" 
                                     id="wysiwyglabel" 
                                     name="wysiwyglabel" 
-                                    value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwyglabel"]}
+                                    value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygLabel"]}
                                     onChange={(event) => {
-                                                            this.context.displayComponents[this.props.wysiwygIndex]["wysiwyglabel"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.wysiwygIndex]["wysiwygLabel"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -99,9 +100,10 @@ export default class FileComponent extends Component {
                                     type="text" 
                                     id="wysiwygname" 
                                     name="wysiwygname" 
-                                    value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygname"]}
+                                    value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"]}
                                     onChange={(event) => {
-                                                            this.context.displayComponents[this.props.wysiwygIndex]["wysiwygname"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -113,9 +115,10 @@ export default class FileComponent extends Component {
                                     type="checkbox" 
                                     id="wysiwygrequired" 
                                     name="wysiwygrequired"
-                                    value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygrequired"]} 
+                                    value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygRequired"]} 
                                     onClick={(event)=>{ 
-                                                        this.context.displayComponents[this.props.wysiwygIndex]["wysiwygrequired"] = event.target.checked; 
+                                                        this.context.displayComponents[this.props.wysiwygIndex]["wysiwygRequired"] = event.target.checked; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents);
                                                     }
                                             } 
@@ -127,45 +130,25 @@ export default class FileComponent extends Component {
                                     className="form-control text-center" 
                                     id="wysiwyginstructions" 
                                     name="wysiwyginstructions" rows="4" cols="25"
-                                    value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwyginstructions"]}
+                                    value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygInstructions"]}
                                     onChange={(event)=>{ 
-                                                        this.context.displayComponents[this.props.wysiwygIndex]["wysiwyginstructions"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.wysiwygIndex]["wysiwygInstructions"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
                             </div> 
                             <div className="form-group">
-                                <label for="wysiwygrequired"><b>Required</b></label><br></br>
-                                <label className="switch" for="wysiwygrequired">
-                                    <input 
-                                        type="checkbox" 
-                                        id="wysiwygrequired" 
-                                        name="wysiwygrequired" 
-                                        value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygrequired"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.wysiwygIndex]["wysiwygrequired"] = event.target.checked;  
-                                                            if(event.target.checked) { 
-                                                                this.setState({toggleDisplay: "yes"}); 
-                                                            } 
-                                                            else { 
-                                                                this.setState({toggleDisplay: "no"}); 
-                                                            }
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                </label>
-                            </div>
-                            <div className="form-group">
                                 <label for="wysiwygdefaultvalue" className="mr-2"><b>Default Value</b></label>
                                 <textarea 
                                     className="form-control text-center" 
                                     id="wysiwygdefaultvalue" 
                                     name="wysiwygdefaultvalue" rows="4" cols="25"
-                                    value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygdefaultvalue"]}
+                                    value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygDefaultValue"]}
                                     onChange={(event)=>{ 
-                                                        this.context.displayComponents[this.props.wysiwygIndex]["wysiwygdefaultvalue"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.wysiwygIndex]["wysiwygDefaultValue"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
@@ -175,9 +158,10 @@ export default class FileComponent extends Component {
                                 <label><b>Tool Bar</b></label>
                                 <Select 
                                     options={this.optionsToolBar} 
-                                    value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygtoolbar"]}
+                                    value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygToolbar"]}
                                     onChange={(value) => { 
-                                                            this.context.displayComponents[this.props.wysiwygIndex]["wysiwygtoolbar"] = value; 
+                                                            this.context.displayComponents[this.props.wysiwygIndex]["wysiwygToolbar"] = value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents);
                                                         }
                                             }
@@ -187,9 +171,10 @@ export default class FileComponent extends Component {
                                 <label><b>Tabs</b></label>
                                 <Select 
                                     options={this.optionsTabs} 
-                                    value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygtabs"]}
+                                    value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygTabs"]}
                                     onChange={(value) => { 
-                                                            this.context.displayComponents[this.props.wysiwygIndex]["wysiwygtabs"] = value; 
+                                                            this.context.displayComponents[this.props.wysiwygIndex]["wysiwygTabs"] = value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -203,9 +188,10 @@ export default class FileComponent extends Component {
                                         type="checkbox" 
                                         id="wysiwygshowmediauploadbuttons" 
                                         name="wysiwygshowmediauploadbuttons" 
-                                        value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygshowmediauploadbuttons"]}
+                                        value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygShowMediaUploadButtons"]}
                                         onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.wysiwygIndex]["wysiwygshowmediauploadbuttons"] = event.target.checked;  
+                                                            this.context.displayComponents[this.props.wysiwygIndex]["wysiwygShowMediaUploadButtons"] = event.target.checked; 
+                                                            console.log("Display Components", this.context.displayComponents);
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "yes"}); 
                                                             } 
@@ -225,9 +211,10 @@ export default class FileComponent extends Component {
                                         type="checkbox" 
                                         id="wysiwygdelayinitialization" 
                                         name="wysiwygdelayinitialization" 
-                                        value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygdelayinitialization"]}
+                                        value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygDelayInitialization"]}
                                         onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.wysiwygIndex]["wysiwygdelayinitialization"] = event.target.checked;  
+                                                            this.context.displayComponents[this.props.wysiwygIndex]["wysiwygDelayInitialization"] = event.target.checked; 
+                                                            console.log("Display Components", this.context.displayComponents);
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "yes"}); 
                                                             } 
@@ -247,9 +234,10 @@ export default class FileComponent extends Component {
                                     type="checkbox" 
                                     id="wysiwygconditionallogic" 
                                     name="wysiwygconditionallogic" 
-                                    value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygconditionallogic"]}
+                                    value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygConditionalLogic"]}
                                     onClick={(event)=>{
-                                                        this.context.displayComponents[this.props.wysiwygIndex]["wysiwygconditionallogic"] = event.target.checked;  
+                                                        this.context.displayComponents[this.props.wysiwygIndex]["wysiwygConditionalLogic"] = event.target.checked;
+                                                        console.log("Display Components", this.context.displayComponents);  
                                                         if(event.target.checked) { 
                                                             this.setState({toggleDisplay: "yes"}); 
                                                         } 
@@ -272,9 +260,10 @@ export default class FileComponent extends Component {
                                             type="number" 
                                             id="wysiwygwrapperattributeswidth" 
                                             name="wysiwygwrapperattributeswidth" 
-                                            value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygwrapperattributeswidth"]}
+                                            value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygWrapperAttributesWidth"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.wysiwygIndex]["wysiwygwrapperattributeswidth"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.wysiwygIndex]["wysiwygWrapperAttributesWidth"] =event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -289,9 +278,10 @@ export default class FileComponent extends Component {
                                             type="text" 
                                             id="wysiwygwrapperattributesclass" 
                                             name="wysiwygwrapperattributesclass" 
-                                            value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygwrapperattributesclass"]}
+                                            value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygWrapperAttributesClass"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.wysiwygIndex]["wysiwygwrapperattributesclass"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.wysiwygIndex]["wysiwygWrapperAttributesClass"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -305,9 +295,10 @@ export default class FileComponent extends Component {
                                             type="text" 
                                             id="wysiwygwrapperattributesid" 
                                             name="wysiwygwrapperattributesid" 
-                                            value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygwrapperattributesid"]}
+                                            value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygWrapperAttributesId"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.wysiwygIndex]["wysiwygwrapperattributesid"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.wysiwygIndex]["wysiwygWrapperAttributesId"] =event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
