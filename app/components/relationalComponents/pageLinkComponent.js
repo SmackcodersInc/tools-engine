@@ -128,9 +128,10 @@ export default class PageLinkComponent extends Component {
                                     type="text" 
                                     id="pagelinklabel" 
                                     name="pagelinklabel" 
-                                    value={this.context.displayComponents[this.props.pageLinkIndex]["pagelinklabel"]}
+                                    value={this.context.displayComponents[this.props.pageLinkIndex]["pageLinkLabel"]}
                                     onChange={(event) => {
-                                                        this.context.displayComponents[this.props.pageLinkIndex]["pagelinklabel"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.pageLinkIndex]["pageLinkLabel"] = event.target.value;
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             }
@@ -143,9 +144,10 @@ export default class PageLinkComponent extends Component {
                                     type="text" 
                                     id="pagelinkname" 
                                     name="pagelinkname" 
-                                    value={this.context.displayComponents[this.props.pageLinkIndex]["pagelinkname"]}
+                                    value={this.context.displayComponents[this.props.pageLinkIndex]["pageLinkName"]}
                                     onChange={(event) => {
-                                                        this.context.displayComponents[this.props.pageLinkIndex]["pagelinkname"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.pageLinkIndex]["pageLinkName"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             }
@@ -157,9 +159,10 @@ export default class PageLinkComponent extends Component {
                                     className="form-control text-center" 
                                     id="pagelinkinstructions" 
                                     name="pagelinkinstructions" rows="4" cols="25" 
-                                    value={this.context.displayComponents[this.props.pageLinkIndex]["pagelinkInstructions"]}
-                                    onClick={(event)=>{ 
-                                                        this.context.displayComponents[this.props.pageLinkIndex]["pagelinkInstructions"] = event.target.value; 
+                                    value={this.context.displayComponents[this.props.pageLinkIndex]["pageLinkInstructions"]}
+                                    onChange={(event)=>{ 
+                                                        this.context.displayComponents[this.props.pageLinkIndex]["pageLinkInstructions"] = event.target.value;
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
@@ -172,9 +175,10 @@ export default class PageLinkComponent extends Component {
                                     type="checkbox" 
                                     id="pagelinkrequired" 
                                     name="pagelinkrequired" 
-                                    value={this.context.displayComponents[this.props.pageLinkIndex]["pagelinkrequired"]}
+                                    value={this.context.displayComponents[this.props.pageLinkIndex]["pageLinkRequired"]}
                                     onClick={(event)=>{ 
-                                                        this.context.displayComponents[this.props.pageLinkIndex]["pagelinkrequired"] = event.target.checked; 
+                                                        this.context.displayComponents[this.props.pageLinkIndex]["pageLinkRequired"] = event.target.checked; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents);
                                                     }
                                             } 
@@ -189,7 +193,8 @@ export default class PageLinkComponent extends Component {
                                     isMulti
                                     options={this.optionsFilterByPostTypePageLink}
                                     onChange={(options) => { 
-                                                            this.context.displayComponents[this.props.pageLinkIndex]["pagelinkFilterByPostType"] = options; 
+                                                            this.context.displayComponents[this.props.pageLinkIndex]["pageLinkFilterByPostType"] = options; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents);
                                                         }
                                             }
@@ -205,7 +210,8 @@ export default class PageLinkComponent extends Component {
                                     isMulti
                                     options={this.optionsFilterByTaxonomyPageLink}
                                     onChange={(options) => {
-                                                            this.context.displayComponents[this.props.pageLinkIndex]["pagelinkFilterByTaxonomy"] = options; 
+                                                            this.context.displayComponents[this.props.pageLinkIndex]["pageLinkFilterByTaxonomy"] = options; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents);
                                                         }
                                             }
@@ -217,16 +223,14 @@ export default class PageLinkComponent extends Component {
                                 <label className="switch">
                                     <input 
                                         type="checkbox" 
-                                        value={this.context.displayComponents[this.props.pageLinkIndex]["pagelinkAllowNull"]}
+                                        value={this.context.displayComponents[this.props.pageLinkIndex]["pageLinkAllowNull"]}
                                         onClick={(event)=>{
+                                                            this.context.displayComponents[this.props.pageLinkIndex]["pageLinkAllowNull"] = event.target.checked; 
+                                                            console.log("Display Components", this.context.displayComponents);
                                                             if(event.target.checked){
-                                                                this.setState({allowNullPostObject: "yes"}); 
-                                                                this.context.displayComponents[this.props.pageLinkIndex]["pagelinkAllowNull"] = event.target.checked; 
-                                                                console.log("Display Components", this.context.displayComponents);
+                                                                this.setState({allowNullPostObject: "yes"});   
                                                             } else {
                                                                 this.setState({allowNullPostObject: "no"}); 
-                                                                this.context.displayComponents[this.props.pageLinkIndex]["pagelinkAllowNull"] = false; 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             } 
                                                         }
                                                 }
@@ -239,16 +243,14 @@ export default class PageLinkComponent extends Component {
                                 <label className="switch">
                                     <input 
                                         type="checkbox" 
-                                        value={this.context.displayComponents[this.props.pageLinkIndex]["pagelinkAllowArchives"]}
+                                        value={this.context.displayComponents[this.props.pageLinkIndex]["pageLinkAllowArchives"]}
                                         onClick={(event)=>{
+                                                            this.context.displayComponents[this.props.pageLinkIndex]["pageLinkAllowArchives"] = event.target.value; 
+                                                            console.log("Display Components", this.context.displayComponents);
                                                             if(event.target.checked){
-                                                                this.setState({allowArchivesUrls: "yes"}); 
-                                                                this.context.displayComponents[this.props.pageLinkIndex]["pagelinkAllowArchives"] = event.target.value; 
-                                                                console.log("Display Components", this.context.displayComponents); 
+                                                                this.setState({allowArchivesUrls: "yes"});    
                                                             } else {
                                                                 this.setState({allowArchivesUrls: "no"}); 
-                                                                this.context.displayComponents[this.props.pageLinkIndex]["pagelinkAllowArchives"] = false; 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             } 
                                                         }
                                                 }
@@ -261,16 +263,15 @@ export default class PageLinkComponent extends Component {
                                 <label className="switch">
                                     <input 
                                         type="checkbox" 
-                                        value={this.context.displayComponents[this.props.pageLinkIndex]["pagelinkSelectMultipleValues"]}
+                                        value={this.context.displayComponents[this.props.pageLinkIndex]["pageLinkSelectMultipleValues"]}
                                         onClick={(event)=>{
+                                                            this.context.displayComponents[this.props.pageLinkIndex]["pageLinkSelectMultipleValues"] = event.target.checked;
+                                                            console.log("Display Components", this.context.displayComponents);
                                                             if(event.target.checked){
                                                                 this.setState({selectMultipleValues: "yes"}); 
-                                                                this.context.displayComponents[this.props.pageLinkIndex]["pagelinkSelectMultipleValues"] = event.target.checked; 
-                                                                console.log("Display Components", this.context.displayComponents);
-                                                            } else {
+                                                            } 
+                                                            else {
                                                                 this.setState({selectMultipleValues: "no"}); 
-                                                                this.context.displayComponents[this.props.pageLinkIndex]["pagelinkSelectMultipleValues"] = false; 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             } 
                                                         }
                                                 }
@@ -283,16 +284,14 @@ export default class PageLinkComponent extends Component {
                                 <label className="switch">
                                     <input 
                                         type="checkbox" 
-                                        value={this.context.displayComponents[this.props.pageLinkIndex]["pagelinkConditionalLogic"]}
+                                        value={this.context.displayComponents[this.props.pageLinkIndex]["pageLinkConditionalLogic"]}
                                         onClick={(event)=>{
+                                                            this.context.displayComponents[this.props.pageLinkIndex]["pageLinkConditionalLogic"] = event.target.value; 
+                                                            console.log("Display Components", this.context.displayComponents);
                                                             if(event.target.checked){
                                                                 this.setState({conditionalLogic: "yes"}); 
-                                                                this.context.displayComponents[this.props.pageLinkIndex]["pagelinkConditionalLogic"] = event.target.value; 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             } else {
                                                                 this.setState({conditionalLogic: "no"}); 
-                                                                this.context.displayComponents[this.props.pageLinkIndex]["pagelinkConditionalLogic"]  = false; 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             } 
                                                         }
                                                 }
@@ -310,9 +309,10 @@ export default class PageLinkComponent extends Component {
                                             type="number" 
                                             id="pagelinkareawrapperattributeswidth" 
                                             name="pagelinkareawrapperattributeswidth" 
-                                            value={this.context.displayComponents[this.props.pageLinkIndex]["pagelinkareawrapperattributeswidth"]}
+                                            value={this.context.displayComponents[this.props.pageLinkIndex]["pageLinkareaWrapperAttributesWidth"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.pageLinkIndex]["pagelinkareawrapperattributeswidth"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.pageLinkIndex]["pageLinkareaWrapperAttributesWidth"] =event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -327,9 +327,10 @@ export default class PageLinkComponent extends Component {
                                             type="text" 
                                             id="pagelinkareawrapperattributesclass" 
                                             name="pagelinkareawrapperattributesclass" 
-                                            value={this.context.displayComponents[this.props.pageLinkIndex]["pagelinkareawrapperattributesclass"]}
+                                            value={this.context.displayComponents[this.props.pageLinkIndex]["pageLinkareaWrapperAttributesClass"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.pageLinkIndex]["pagelinkareawrapperattributesclass"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.pageLinkIndex]["pageLinkareaWrapperAttributesClass"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -343,9 +344,10 @@ export default class PageLinkComponent extends Component {
                                             type="text" 
                                             id="pagelinkareawrapperattributesid" 
                                             name="pagelinkareawrapperattributesid" 
-                                            value={this.context.displayComponents[this.props.pageLinkIndex]["pagelinkareawrapperattributesid"]}
+                                            value={this.context.displayComponents[this.props.pageLinkIndex]["pageLinkareaWrapperAttributesId"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.pageLinkIndex]["pagelinkareawrapperattributesid"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.pageLinkIndex]["pageLinkareaWrapperAttributesId"] =event.target.value;
+                                                                this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }

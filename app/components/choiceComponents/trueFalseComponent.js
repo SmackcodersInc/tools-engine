@@ -96,7 +96,7 @@ export default class TrueFalseComponent extends Component {
                                             rows="4" 
                                             cols="25" 
                                             value={ this.context.displayComponents[this.props.trueFalseIndex]["trueFalseInstructions"] }
-                                            onClick={(event)=>  { 
+                                            onChange={(event)=>  { 
                                                                     this.context.displayComponents[this.props.trueFalseIndex]["trueFalseInstructions"] = event.target.value; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                     console.log("Display Components", this.context.displayComponents); 
@@ -161,7 +161,6 @@ export default class TrueFalseComponent extends Component {
                                         checked = { this.context.displayComponents[this.props.trueFalseIndex]["trueFalseStylisedUi"] }
                                         onClick={(event)=>{
                                                             this.context.displayComponents[this.props.trueFalseIndex]["trueFalseStylisedUi"] = event.target.checked;
-                                                            this.context.setDisplayComponents(this.context.displayComponents); 
                                                             console.log("Display Components", this.context.displayComponents); 
                                                             if(event.target.checked){
                                                                 this.setState({stylisedUI: "yes"}); 
@@ -183,7 +182,6 @@ export default class TrueFalseComponent extends Component {
                                         checked = { this.context.displayComponents[this.props.trueFalseIndex]["trueFalseConditionalLogic"] }
                                         onClick={(event)=>{
                                                             this.context.displayComponents[this.props.trueFalseIndex]["trueFalseConditionalLogic"] = event.target.checked;
-                                                            this.context.setDisplayComponents(this.context.displayComponents); 
                                                             console.log("Display Components", this.context.displayComponents);  
                                                             if(event.target.checked){
                                                                 this.setState({conditionalLogic: "yes"});                                                                
@@ -206,9 +204,9 @@ export default class TrueFalseComponent extends Component {
                                                 type="number" 
                                                 id="truefalsewrapperattributeswidth" 
                                                 name="truefalsewrapperattributeswidth" 
-                                                value = { this.context.displayComponents[this.props.trueFalseIndex]["truefalsewrapperattributeswidth"] }
+                                                value = { this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesWidth"] }
                                                 onChange={(event)=> { 
-                                                                        this.context.displayComponents[this.props.trueFalseIndex]["truefalsewrapperattributeswidth"] =event.target.value; 
+                                                                        this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesWidth"] =event.target.value; 
                                                                         this.context.setDisplayComponents(this.context.displayComponents); 
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
@@ -223,9 +221,9 @@ export default class TrueFalseComponent extends Component {
                                                 type="text" 
                                                 id="truefalsewrapperattributesclass" 
                                                 name="truefalsewrapperattributesclass"
-                                                value = { this.context.displayComponents[this.props.trueFalseIndex]["truefalsewrapperattributesclass"] } 
+                                                value = { this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesClass"] } 
                                                 onChange={(event)=> {   
-                                                                        this.context.displayComponents[this.props.trueFalseIndex]["truefalsewrapperattributesclass"] = event.target.value; 
+                                                                        this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesClass"] = event.target.value; 
                                                                         this.context.setDisplayComponents(this.context.displayComponents); 
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
@@ -239,9 +237,9 @@ export default class TrueFalseComponent extends Component {
                                                 className="form-control" 
                                                 type="text" id="truefalsewrapperattributesid" 
                                                 name="truefalsewrapperattributesid" 
-                                                value={ this.context.displayComponents[this.props.trueFalseIndex]["truefalsewrapperattributesid"] }
+                                                value={ this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesId"] }
                                                 onChange={(event)=>{ 
-                                                                        this.context.displayComponents[this.props.trueFalseIndex]["truefalsewrapperattributesid"] =event.target.value; 
+                                                                        this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesId"] =event.target.value; 
                                                                         this.context.setDisplayComponents(this.context.displayComponents); 
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }

@@ -65,9 +65,10 @@ export default class GoogleMapComponent extends Component {
                                     type="text" 
                                     id="googlemaplabel" 
                                     name="googlemaplabel" 
-                                    value={this.context.displayComponents[this.props.googleMapIndex]["googlemaplabel"]}
+                                    value={this.context.displayComponents[this.props.googleMapIndex]["googleMapLabel"]}
                                     onChange={(event) => {
-                                                            this.context.displayComponents[this.props.googleMapIndex]["googlemaplabel"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.googleMapIndex]["googleMapLabel"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -80,9 +81,10 @@ export default class GoogleMapComponent extends Component {
                                     type="text" 
                                     id="googlemapname" 
                                     name="googlemapname" 
-                                    value={this.context.displayComponents[this.props.googleMapIndex]["googlemapname"]}
+                                    value={this.context.displayComponents[this.props.googleMapIndex]["googleMapName"]}
                                     onChange={(event) => {
-                                                            this.context.displayComponents[this.props.googleMapIndex]["googlemapname"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.googleMapIndex]["googleMapName"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -95,9 +97,10 @@ export default class GoogleMapComponent extends Component {
                                     type="checkbox" 
                                     id="googlemaprequired" 
                                     name="googlemaprequired" 
-                                    value={this.context.displayComponents[this.props.googleMapIndex]["googlemaprequired"]}
+                                    value={this.context.displayComponents[this.props.googleMapIndex]["googleMapRequired"]}
                                     onClick={(event)=>{ 
-                                                        this.context.displayComponents[this.props.googleMapIndex]["googlemaprequired"] = event.target.checked; 
+                                                        this.context.displayComponents[this.props.googleMapIndex]["googleMapRequired"] = event.target.checked; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents);
                                                     }
                                             } 
@@ -110,36 +113,15 @@ export default class GoogleMapComponent extends Component {
                                     className="form-control text-center" 
                                     id="googlemapinstructions" 
                                     name="googlemapinstructions" rows="4" cols="25"
-                                    value={this.context.displayComponents[this.props.googleMapIndex]["googlemapinstructions"]}
+                                    value={this.context.displayComponents[this.props.googleMapIndex]["googleMapInstructions"]}
                                     onChange={(event)=>{ 
-                                                        this.context.displayComponents[this.props.googleMapIndex]["googlemapinstructions"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.googleMapIndex]["googleMapInstructions"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
                             </div> 
-                            <div className="form-group">
-                                <label for="googlemaprequired"><b>Required</b></label><br></br>
-                                <label className="switch" for="googlemaprequired">
-                                    <input 
-                                        type="checkbox" 
-                                        id="googlemaprequired" 
-                                        name="googlemaprequired" 
-                                        value={this.context.displayComponents[this.props.googleMapIndex]["googlemaprequired"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.googleMapIndex]["googlemaprequired"] = event.target.checked;  
-                                                            if(event.target.checked) { 
-                                                                this.setState({toggleDisplay: "yes"}); 
-                                                            } 
-                                                            else {
-                                                                this.setState({toggleDisplay: "no"}); 
-                                                            }
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                </label>
-                            </div>
                             <div className="form-group">   
                                 <label><b>Center</b></label><br></br>
                                 <div className="d-flex">
@@ -149,9 +131,10 @@ export default class GoogleMapComponent extends Component {
                                             type="text" 
                                             id="googlemaplat" 
                                             name="googlemaplat"
-                                            value={this.context.displayComponents[this.props.googleMapIndex]["googlemaplat"]} 
+                                            value={this.context.displayComponents[this.props.googleMapIndex]["googleMapLat"]} 
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.googleMapIndex]["googlemaplat"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.googleMapIndex]["googleMapLat"] =event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -164,9 +147,10 @@ export default class GoogleMapComponent extends Component {
                                             type="text" 
                                             id="googlemaplng" 
                                             name="googlemaplng" 
-                                            value={this.context.displayComponents[this.props.googleMapIndex]["googlemaplng"]}
+                                            value={this.context.displayComponents[this.props.googleMapIndex]["googleMapLng"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.googleMapIndex]["googlemaplng"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.googleMapIndex]["googleMapLng"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -182,9 +166,10 @@ export default class GoogleMapComponent extends Component {
                                     type="text" 
                                     id="googlemapzoom" 
                                     name="googlemapzoom" 
-                                    value={this.context.displayComponents[this.props.googleMapIndex]["googlemapzoom"]}
+                                    value={this.context.displayComponents[this.props.googleMapIndex]["googleMapZoom"]}
                                     onChange={(event) => {
-                                                            this.context.displayComponents[this.props.googleMapIndex]["googlemapzoom"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.googleMapIndex]["googleMapZoom"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -196,9 +181,10 @@ export default class GoogleMapComponent extends Component {
                                     type="text" 
                                     id="googlemapheight" 
                                     name="googlemapheight" 
-                                    value={this.context.displayComponents[this.props.googleMapIndex]["googlemapheight"]}
+                                    value={this.context.displayComponents[this.props.googleMapIndex]["googleMapHeight"]}
                                     onChange={(event) => {
-                                                            this.context.displayComponents[this.props.googleMapIndex]["googlemapheight"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.googleMapIndex]["googleMapHeight"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -212,9 +198,10 @@ export default class GoogleMapComponent extends Component {
                                     type="checkbox" 
                                     id="googlemapconditionallogic" 
                                     name="googlemapconditionallogic" 
-                                    value={this.context.displayComponents[this.props.googleMapIndex]["googlemapconditionallogic"]}
+                                    value={this.context.displayComponents[this.props.googleMapIndex]["googleMapConditionalLogic"]}
                                     onClick={(event)=>{
-                                                        this.context.displayComponents[this.props.googleMapIndex]["googlemapconditionallogic"] = event.target.checked;  
+                                                        this.context.displayComponents[this.props.googleMapIndex]["googleMapConditionalLogic"] = event.target.checked;
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                         if(event.target.checked) { 
                                                             this.setState({toggleDisplay: "yes"});
                                                         } 
@@ -237,9 +224,10 @@ export default class GoogleMapComponent extends Component {
                                             type="number" 
                                             id="googlemapwrapperattributeswidth" 
                                             name="googlemapwrapperattributeswidth" 
-                                            value={this.context.displayComponents[this.props.googleMapIndex]["googlemapwrapperattributeswidth"]}
+                                            value={this.context.displayComponents[this.props.googleMapIndex]["googleMapWrapperAttributesWidth"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.googleMapIndex]["googlemapwrapperattributeswidth"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.googleMapIndex]["googleMapWrapperAttributesWidth"] =event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -254,9 +242,10 @@ export default class GoogleMapComponent extends Component {
                                             type="text" 
                                             id="googlemapwrapperattributesclass" 
                                             name="googlemapwrapperattributesclass" 
-                                            value={this.context.displayComponents[this.props.googleMapIndex]["googlemapwrapperattributesclass"]}
+                                            value={this.context.displayComponents[this.props.googleMapIndex]["googleMapWrapperAttributesClass"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.googleMapIndex]["googlemapwrapperattributesclass"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.googleMapIndex]["googleMapWrapperAttributesClass"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -270,9 +259,10 @@ export default class GoogleMapComponent extends Component {
                                             type="text" 
                                             id="googlemapwrapperattributesid" 
                                             name="googlemapwrapperattributesid"
-                                            value={this.context.displayComponents[this.props.googleMapIndex]["googlemapwrapperattributesid"]} 
+                                            value={this.context.displayComponents[this.props.googleMapIndex]["googleMapWrapperAttributesId"]} 
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.googleMapIndex]["googlemapwrapperattributesid"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.googleMapIndex]["googleMapWrapperAttributesId"] =event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }

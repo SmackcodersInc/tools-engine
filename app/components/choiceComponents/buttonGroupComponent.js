@@ -101,7 +101,7 @@ export default class ButtonGroupComponent extends Component {
                                         rows="4" 
                                         cols="25"
                                         value = { this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupInstructions"] } 
-                                        onClick={(event)=>  { 
+                                        onChange={(event)=>  { 
                                                                 this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupInstructions"] = event.target.value; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents); 
@@ -148,16 +148,13 @@ export default class ButtonGroupComponent extends Component {
                                             type="checkbox"
                                             checked={ this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupAllowNull"] } 
                                             onClick={(event)=>  {
+                                                                    this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupAllowNull"] = event.target.checked; 
+                                                                    console.log("Display Components", this.context.displayComponents);
                                                                     if(event.target.checked){
-                                                                        this.setState({allowNullButtonGroup: "yes"}); 
-                                                                        this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupAllowNull"] = event.target.checked; 
-                                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents);
-                                                                    } else {
+                                                                        this.setState({allowNullButtonGroup: "yes"});  
+                                                                    } 
+                                                                    else {
                                                                         this.setState({allowNullButtonGroup: "no"}); 
-                                                                        this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupAllowNull"] = false;
-                                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents);
                                                                     } 
                                                                 }
                                                     }
@@ -297,9 +294,9 @@ export default class ButtonGroupComponent extends Component {
                                                             type="number" 
                                                             id="buttongroupwrapperattributeswidth" 
                                                             name="buttongroupwrapperattributeswidth" 
-                                                            value={ this.context.displayComponents[this.props.buttonGroupIndex]["buttongroupwrapperattributeswidth"] } 
+                                                            value={ this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesWidth"] } 
                                                             onChange={(event)=> { 
-                                                                                    this.context.displayComponents[this.props.buttonGroupIndex]["buttongroupwrapperattributeswidth"] =event.target.value; 
+                                                                                    this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesWidth"] =event.target.value; 
                                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                                     console.log("Display Components", this.context.displayComponents);
                                                                                 }
@@ -313,8 +310,9 @@ export default class ButtonGroupComponent extends Component {
                                                             type="text" 
                                                             id="buttongroupwrapperattributesclass" 
                                                             name="buttongroupwrapperattributesclass" 
+                                                            value={this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesClass"]}
                                                             onChange={(event)=> { 
-                                                                                    this.context.displayComponents[this.props.buttonGroupIndex]["buttongroupwrapperattributesclass"] = event.target.value; 
+                                                                                    this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesClass"] = event.target.value; 
                                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                                     console.log("Display Components", this.context.displayComponents);                                                                                    
                                                                                 }
@@ -327,9 +325,10 @@ export default class ButtonGroupComponent extends Component {
                                                     <input className="form-control" 
                                                             type="text" 
                                                             id="buttongroupwrapperattributesid" 
-                                                            name="buttongroupwrapperattributesid" 
+                                                            name="buttongroupwrapperattributesid"
+                                                            value={this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesId"]} 
                                                             onChange={(event)=> { 
-                                                                                    this.context.displayComponents[this.props.buttonGroupIndex]["buttongroupwrapperattributesid"] =event.target.value;
+                                                                                    this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesId"] =event.target.value;
                                                                                     this.context.setDisplayComponents(this.context.displayComponents); 
                                                                                     console.log("Display Components", this.context.displayComponents);
                                                                                 }
@@ -347,7 +346,9 @@ export default class ButtonGroupComponent extends Component {
                             className="btn btn-light btn-sm border float-bottom text-center" 
                             onClick={(event)=>  { 
                                                     this.setState({ showCloseField: false}); 
-                                                    (this.state.showButtonGroupComponentFields) ? this.setState({showButtonGroupComponentFields: false}) : this.setState({showButtonGroupComponentFields: true}); 
+                                                    (this.state.showButtonGroupComponentFields) ? 
+                                                        this.setState({showButtonGroupComponentFields: false}) : 
+                                                        this.setState({showButtonGroupComponentFields: true}); 
                                                 }
                                     } 
                     >   Close Field

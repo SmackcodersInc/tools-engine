@@ -80,9 +80,10 @@ export default class UserComponent extends Component {
                                 type="text" 
                                 id="userlabel" 
                                 name="userlabel" 
-                                value={this.context.displayComponents[this.props.userIndex]["userlabel"]}
+                                value={this.context.displayComponents[this.props.userIndex]["userLabel"]}
                                 onChange={(event) => {
-                                                    this.context.displayComponents[this.props.userIndex]["userlabel"] = event.target.value; 
+                                                    this.context.displayComponents[this.props.userIndex]["userLabel"] = event.target.value; 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
                                                     console.log("Display Components", this.context.displayComponents); 
                                                 }
                                         }
@@ -95,9 +96,10 @@ export default class UserComponent extends Component {
                                 type="text" 
                                 id="username" 
                                 name="username" 
-                                value={this.context.displayComponents[this.props.userIndex]["username"]}
+                                value={this.context.displayComponents[this.props.userIndex]["userName"]}
                                 onChange={(event) => {
-                                                        this.context.displayComponents[this.props.userIndex]["username"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.userIndex]["userName"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
@@ -110,9 +112,10 @@ export default class UserComponent extends Component {
                                 type="checkbox" 
                                 id="userrequired" 
                                 name="userrequired" 
-                                value={this.context.displayComponents[this.props.userIndex]["userrequired"]}
+                                value={this.context.displayComponents[this.props.userIndex]["userRequired"]}
                                 onChange={(event) => {
-                                                        this.context.displayComponents[this.props.userIndex]["userrequired"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.userIndex]["userRequired"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
@@ -121,10 +124,11 @@ export default class UserComponent extends Component {
                         <div className="form-group"> 
                             <label><b>Filter by Role</b></label>
                             <Select 
-                                value={this.context.displayComponents[this.props.userIndex]["userareanewlines"]}
+                                value={this.context.displayComponents[this.props.userIndex]["userAreaNewLines"]}
                                 options={this.optionsUserRole} 
                                 onChange={(value) => { 
-                                                        this.context.displayComponents[this.props.userIndex]["userareanewlines"] = value; 
+                                                        this.context.displayComponents[this.props.userIndex]["userAreaNewLines"] = value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
@@ -136,16 +140,14 @@ export default class UserComponent extends Component {
                             <label className ="switch">
                             <input 
                                 type="checkbox"
-                                value={this.context.displayComponents[this.props.userIndex]["userallownull"]} 
+                                value={this.context.displayComponents[this.props.userIndex]["userAllowNull"]} 
                                 onClick={(event)=>{
+                                                    this.context.displayComponents[this.props.userIndex]["userAllowNull"] = event.target.checked; 
+                                                    console.log("Display Components", this.context.displayComponents);
                                                     if(event.target.checked){
                                                         this.setState({conditionalLogic: "yes"}); 
-                                                        this.context.displayComponents[this.props.userIndex]["userallownull"] = event.target.checked; 
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }else{
                                                         this.setState({conditionalLogic: "no"}); 
-                                                        this.context.displayComponents[this.props.userIndex]["userallownull"] = false; 
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                                 }
                                         }
@@ -158,16 +160,14 @@ export default class UserComponent extends Component {
                             <label className ="switch">
                             <input 
                                 type="checkbox" 
-                                value={this.context.displayComponents[this.props.userIndex]["userselectmultiplevalues"]}
+                                value={this.context.displayComponents[this.props.userIndex]["userSelectMultipleValues"]}
                                 onClick={(event)=>{
+                                                    this.context.displayComponents[this.props.userIndex]["userSelectMultipleValues"] = event.target.checked; 
+                                                    console.log("Display Components", this.context.displayComponents);
                                                     if(event.target.checked){   
                                                         this.setState({conditionalLogic: "yes"}); 
-                                                        this.context.displayComponents[this.props.userIndex]["userselectmultiplevalues"] = event.target.checked; 
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }else{
                                                         this.setState({conditionalLogic: "no"}); 
-                                                        this.context.displayComponents[this.props.userIndex]["userselectmultiplevalues"] = false; 
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                                 }
                                         }
@@ -181,13 +181,13 @@ export default class UserComponent extends Component {
                             <input 
                                 type="radio" 
                                 id="valuereturnvalue" 
-                                value={this.context.displayComponents[this.props.userIndex]["radiobuttonvalue"]}
-                                checked={this.context.displayComponents[this.props.userIndex]["radiobuttonvalue"]} 
+                                value="valuereturnvalue"
+                                checked={this.context.displayComponents[this.props.userIndex]["radiobuttonValue"]} 
                                 onClick={(event) => { 
                                                         if(event.target.checked){
-                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonvalue"] = event.target.checked; 
-                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonlabel"] = false; 
-                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonboth"] = false; 
+                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonValue"] = event.target.checked; 
+                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonLabel"] = false; 
+                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonBoth"] = false; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                         }
                                                         console.log("Display Components", this.context.displayComponents); 
@@ -199,13 +199,13 @@ export default class UserComponent extends Component {
                             <input 
                                 type="radio" 
                                 id="labelreturnvalue" 
-                                value={this.context.displayComponents[this.props.userIndex]["radiobuttonlabel"]}
-                                checked={this.context.displayComponents[this.props.userIndex]["radiobuttonlabel"]}
+                                value="labelreturnvalue"
+                                checked={this.context.displayComponents[this.props.userIndex]["radiobuttonLabel"]}
                                 onClick={(event) => { 
                                                         if(event.target.checked) { 
-                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonlabel"] = event.target.checked; 
-                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonboth"] = false; 
-                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonvalue"] = false; 
+                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonLabel"] = event.target.checked; 
+                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonBoth"] = false; 
+                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonValue"] = false; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                         } 
                                                         console.log("Display Components", this.context.displayComponents); 
@@ -217,13 +217,13 @@ export default class UserComponent extends Component {
                             <input 
                                 type="radio" 
                                 id="botharrayreturnvalue" 
-                                value={this.context.displayComponents[this.props.userIndex]["radiobuttonboth"]}
-                                checked={this.context.displayComponents[this.props.userIndex]["radiobuttonboth"]} 
+                                value="botharrayreturnvalue"
+                                checked={this.context.displayComponents[this.props.userIndex]["radiobuttonBoth"]} 
                                 onClick={(event) => { 
                                                         if(event.target.checked){
-                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonboth"] = event.target.checked; 
-                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonvalue"] = false; 
-                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonlabel"] = false; 
+                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonBoth"] = event.target.checked; 
+                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonValue"] = false; 
+                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonLabel"] = false; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                         }
                                                         console.log("Display Components", this.context.displayComponents); 
@@ -240,9 +240,10 @@ export default class UserComponent extends Component {
                                 type="checkbox" 
                                 id="userareaconditionallogic" 
                                 name="userareaconditionallogic" 
-                                value={this.context.displayComponents[this.props.userIndex]["userareaconditionallogic"]}
+                                value={this.context.displayComponents[this.props.userIndex]["userAreaConditionalLogic"]}
                                 onClick={(event)=>{
-                                                    this.context.displayComponents[this.props.userIndex]["userareaconditionallogic"] = event.target.checked;  
+                                                    this.context.displayComponents[this.props.userIndex]["userAreaConditionalLogic"] = event.target.checked;  
+                                                    console.log("Display Components", this.context.displayComponents);
                                                     if(event.target.checked) { 
                                                         this.setState({toggleDisplay: "yes"}); 
                                                     } 
@@ -265,9 +266,10 @@ export default class UserComponent extends Component {
                                             type="number" 
                                             id="userareawrapperattributeswidth" 
                                             name="userareawrapperattributeswidth" 
-                                            value={this.context.displayComponents[this.props.userIndex]["userareawrapperattributeswidth"]}
+                                            value={this.context.displayComponents[this.props.userIndex]["userAreaWrapperAttributesWidth"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.userIndex]["userareawrapperattributeswidth"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.userIndex]["userAreaWrapperAttributesWidth"] =event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -282,9 +284,10 @@ export default class UserComponent extends Component {
                                             type="text" 
                                             id="userareawrapperattributesclass" 
                                             name="userareawrapperattributesclass" 
-                                            value={this.context.displayComponents[this.props.userIndex]["userareawrapperattributesclass"]}
+                                            value={this.context.displayComponents[this.props.userIndex]["userAreaWrapperAttributesClass"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.userIndex]["userareawrapperattributesclass"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.userIndex]["userAreaWrapperAttributesClass"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -298,9 +301,10 @@ export default class UserComponent extends Component {
                                             type="text" 
                                             id="userareawrapperattributesid" 
                                             name="userareawrapperattributesid" 
-                                            value={this.context.displayComponents[this.props.userIndex]["userareawrapperattributesid"]}
+                                            value={this.context.displayComponents[this.props.userIndex]["userAreaWrapperAttributesId"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.userIndex]["userareawrapperattributesid"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.userIndex]["userAreaWrapperAttributesId"] =event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }

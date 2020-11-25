@@ -65,9 +65,10 @@ export default class LinkComponent extends Component {
                                     type="text" 
                                     id="linklabel" 
                                     name="linklabel" 
-                                    value={this.context.displayComponents[this.props.linkIndex]["linklabel"]}
+                                    value={this.context.displayComponents[this.props.linkIndex]["linkLabel"]}
                                     onChange={(event) => {
-                                                            this.context.displayComponents[this.props.linkIndex]["linklabel"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.linkIndex]["linkLabel"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -80,9 +81,10 @@ export default class LinkComponent extends Component {
                                     type="text" 
                                     id="linkname" 
                                     name="linkname" 
-                                    value={this.context.displayComponents[this.props.linkIndex]["linkname"]}
+                                    value={this.context.displayComponents[this.props.linkIndex]["linkName"]}
                                     onChange={(event) => {
-                                                            this.context.displayComponents[this.props.linkIndex]["linkname"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.linkIndex]["linkName"] = event.target.value;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -95,8 +97,9 @@ export default class LinkComponent extends Component {
                                     id="linkinstructions" 
                                     name="linkinstructions" rows="4" cols="25" 
                                     value={this.context.displayComponents[this.props.linkIndex]["linkInstructions"]}
-                                    onClick={(event)=>{ 
+                                    onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.linkIndex]["linkInstructions"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
@@ -112,6 +115,7 @@ export default class LinkComponent extends Component {
                                     value={this.context.displayComponents[this.props.linkIndex]["linkRequired"]}
                                     onClick={(event)=>{ 
                                                         this.context.displayComponents[this.props.linkIndex]["linkRequired"] = event.target.checked; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents);
                                                     }
                                             } 
@@ -123,7 +127,7 @@ export default class LinkComponent extends Component {
                                     <input 
                                         type="radio" 
                                         id="linkarray"  
-                                        value={this.context.displayComponents[this.props.linkIndex]["linkLinkArray"]} 
+                                        value="linkarray"
                                         checked={ this.context.displayComponents[this.props.linkIndex]["linkLinkArray"] } 
                                         onClick={(event) => {
                                                                 if(event.target.checked){ 
@@ -143,7 +147,7 @@ export default class LinkComponent extends Component {
                                     <input 
                                         type="radio" 
                                         id="linkurl"  
-                                        value={this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"]} 
+                                        value="linkurl"
                                         checked={ this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"] } 
                                         onClick={(event) => {
                                                                 if(event.target.checked) { 
@@ -169,6 +173,7 @@ export default class LinkComponent extends Component {
                                             checked = { this.context.displayComponents[this.props.linkIndex]["linkConditionalLogic"] }
                                             onClick={(event)=>{
                                                                 this.context.displayComponents[this.props.linkIndex]["linkConditionalLogic"] = event.target.checked; 
+                                                                console.log("Display Components", this.context.displayComponents);
                                                                 if(event.target.checked){
                                                                     this.setState({conditionalLogic: "yes"});                                                                   
                                                                 } else {
@@ -190,9 +195,10 @@ export default class LinkComponent extends Component {
                                                     type="number" 
                                                     id="linkwrapperattributeswidth" 
                                                     name="linkwrapperattributeswidth"  
-                                                    value={this.context.displayComponents[this.props.linkIndex]["linkwrapperattributeswidth"]}
+                                                    value={this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributesWidth"]}
                                                     onChange={(event)=>{ 
-                                                                        this.context.displayComponents[this.props.linkIndex]["linkwrapperattributeswidth"] =event.target.value; 
+                                                                        this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributesWidth"] =event.target.value; 
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                             }
@@ -206,9 +212,10 @@ export default class LinkComponent extends Component {
                                                     type="text" 
                                                     id="linkwrapperattributesclass" 
                                                     name="linkwrapperattributesclass" 
-                                                    value={this.context.displayComponents[this.props.linkIndex]["linkwrapperattributesclass"]}
+                                                    value={this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributesClass"]}
                                                     onChange={(event)=>{ 
-                                                                        this.context.displayComponents[this.props.linkIndex]["linkwrapperattributesclass"] = event.target.value; 
+                                                                        this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributesClass"] = event.target.value; 
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                             }
@@ -221,9 +228,10 @@ export default class LinkComponent extends Component {
                                                     type="text" 
                                                     id="linkwrapperattributesid" 
                                                     name="linkwrapperattributesid"
-                                                    value={this.context.displayComponents[this.props.linkIndex]["linkwrapperattributesid"]} 
+                                                    value={this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributesId"]} 
                                                     onChange={(event)=>{ 
-                                                                        this.context.displayComponents[this.props.linkIndex]["linkwrapperattributesid"] =event.target.value; 
+                                                                        this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributesId"] =event.target.value; 
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                             }
