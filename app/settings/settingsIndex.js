@@ -162,46 +162,47 @@ export default class SettingsIndex extends Component {
         val.push(this.groupObj);
         this.locationObj[this.locationKey] = val;
         
-        
-        for(var i =0; i<this.context.addedFieldsComponentArray.length; i++) {
-            if(this.context.fieldTypeArray[i].value == "Text") {
-                // console.log("Text", i);
+        for(var i=0; i<this.context.displayComponents.length; i++) {
+            if(this.context.displayComponents[i].field_name === "textfield") {
+                console.log("Display Components during publish", this.context.displayComponents.textName);
                 var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"default_value": this.context.defaultValueArray[i]},
-                    {"placeholder": this.context.placeHolderTextArray[i]},
-                    {"prepend": this.context.prependArray[i]},
-                    {"append": this.context.appendArray[i]},
-                    {"maxlength": this.context.characterLimitArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicArray[i]},
-                    {"wrapper": this.context.wrapperAttributesArray[i]},
-                ]
+                    {"ID": i},
+                    {"label": (typeof this.context.displayComponents[i].textLabel !== "undefined") ? this.context.displayComponents[i].textLabel : "" },
+                    {"name": (typeof this.context.displayComponents[i].textName !== "undefined") ? this.context.displayComponents[i].textName: "" },
+                    {"type": "text"},
+                    {"instructions": (typeof this.context.displayComponents[i].textInstructions !== "undefined") ? this.context.displayComponents[i].textInstructions : "" },
+                    {"required": (typeof this.context.displayComponents[i].textRequired !== "undefined") ? this.context.displayComponents[i].textRequired : "" },
+                    {"default_value": (typeof this.context.displayComponents[i].textDefaultValue !== "undefined") ? this.context.displayComponents[i].textDefaultValue : "" },
+                    {"placeholder": (typeof this.context.displayComponents[i].textPlaceholderText !== "undefined") ? this.context.displayComponents[i].textPlaceholderText : "" },
+                    {"prepend": (typeof this.context.displayComponents[i].textPrepend !== "undefined") ? this.context.displayComponents[i].textPrepend : "" },
+                    {"append": (typeof this.context.displayComponents[i].textAppend !== "undefined") ? this.context.displayComponents[i].textAppend : "" },
+                    {"maxlength": (typeof this.context.displayComponents[i].textCharacterLimit !== "undefined") ? this.context.displayComponents[i].textCharacterLimit : ""},
+                    {"conditional_logic": (typeof this.context.displayComponents[i].textConditionalLogic !== "undefined") ? this.context.displayComponents[i].textConditionalLogic : ""},
+                    // {"wrapper": this.context.wrapperAttributesArray[i]},
+                ] 
 
+                console.log("Value Inside in Publish", val);
+                                
                 var obj = {};
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;
             }
-            if(this.context.fieldTypeArray[i].value == "Text Area") {
+            if(this.context.displayComponents[i].field_name === "textarea") {
                 var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"default_value": this.context.defaultValueTextAreaArray[i]},
-                    {"placeholder": this.context.placeHolderTextTextAreaArray[i]},
-                    {"character_limit": this.context.characterLimitTextAreaArray[i]},
-                    {"rows": this.context.rowsTextAreaArray[i]},
-                    {"newlines": this.context.newLinesTextAreaArray[i].value},
-                    {"conditional_logic": this.context.conditionalLogicTextAreaArray[i]},
-                    {"wrapper": this.context.wrapperAttributesTextAreaArray[i]},
+                    {"ID": i},
+                    {"label": (typeof this.context.displayComponents[i].textAreaLabel !== "undefined") ? this.context.displayComponents[i].textAreaLabel : "" },
+                    {"name": (typeof this.context.displayComponents[i].textAreaName !== "undefined") ? this.context.displayComponents[i].textAreaName: "" },
+                    {"type": "Text Area"},
+                    {"instructions": (typeof this.context.displayComponents[i].textAreaInstructions !== "undefined") ? this.context.displayComponents[i].textAreaInstructions : "" },
+                    {"required": (typeof this.context.displayComponents[i].textAreaRequired !== "undefined") ? this.context.displayComponents[i].textAreaRequired : "" },
+                    {"default_value": (typeof this.context.displayComponents[i].textAreaDefaultValue !== "undefined") ? this.context.displayComponents[i].textAreaDefaultValue : "" },
+                    {"placeholder": (typeof this.context.displayComponents[i].textAreaPlaceholderText !== "undefined") ? this.context.displayComponents[i].textAreaPlaceholderText : "" },
+                    {"character_limit": (typeof this.context.displayComponents[i].textAreaCharacterLimit !== "undefined") ? this.context.displayComponents[i].textAreaCharacterLimit : "" },
+                    {"rows": (typeof this.context.displayComponents[i].textAreaRows !== "undefined") ? this.context.displayComponents[i].textAreaRows : "" },
+                    {"newlines": (typeof this.context.displayComponents[i].textAreaNewLines !== "undefined") ? this.context.displayComponents[i].textAreaNewLines : "" },
+                    {"conditional_logic": (typeof this.context.displayComponents[i].textAreaConditionalLogic !== "undefined") ? this.context.displayComponents[i].textAreaConditionalLogic : "" },
+                    // {"wrapper": this.context.wrapperAttributesTextAreaArray[i]},
                 ]
                 var obj = {};
                 var createdID = this.makeid(5);
@@ -209,567 +210,636 @@ export default class SettingsIndex extends Component {
                 this.state.firstData[i] = obj;
             }
             if(this.context.fieldTypeArray[i].value == "Number") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"default_value": this.context.defaultValueNumberArray[i]},
-                    {"placeholder": this.context.placeHolderTextNumberArray[i]},
-                    {"prepend": this.context.prependNumberArray[i]},
-                    {"append": this.context.appendNumberArray[i]},
-                    {"minimum_value": this.context.minimumValueNumberArray[i]},
-                    {"maximum_value": this.context.maximumValueNumberArray[i]},
-                    {"step_size": this.context.stepSizeNumberArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicNumberArray[i]},
-                    {"wrapper": this.context.wrapperAttributesNumberArray[i]},
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
+                        var val = [
+                            {"ID": i},
+                            {"label": (typeof this.context.displayComponents[i].numberLabel !== "undefined") ? this.context.displayComponents[i].numberLabel : "" },
+                            {"name": (typeof this.context.displayComponents[i].numberName !== "undefined") ? this.context.displayComponents[i].numberName: "" },
+                            {"type": "Number"},
+                            {"instructions": (typeof this.context.displayComponents[i].numberInstructions !== "undefined") ? this.context.displayComponents[i].numberInstructions : "" },
+                            {"required": (typeof this.context.displayComponents[i].numberRequired !== "undefined") ? this.context.displayComponents[i].numberRequired : "" },
+                            {"default_value": (typeof this.context.displayComponents[i].numberDefaultValue !== "undefined") ? this.context.displayComponents[i].numberDefaultValue : "" },
+                            {"placeholder": (typeof this.context.displayComponents[i].numberPlaceholderText !== "undefined") ? this.context.displayComponents[i].numberPlaceholderText : "" },
+                            {"prepend": (typeof this.context.displayComponents[i].numberPrepend !== "undefined") ? this.context.displayComponents[i].numberPrepend : "" },
+                            {"append": (typeof this.context.displayComponents[i].numberAppend !== "undefined") ? this.context.displayComponents[i].numberAppend : "" },
+                            {"minimum_value": (typeof this.context.displayComponents[i].numberMinimumValue !== "undefined") ? this.context.displayComponents[i].numberMinimumValue : "" },
+                            {"maximum_value": (typeof this.context.displayComponents[i].numberMaximumValue !== "undefined") ? this.context.displayComponents[i].numberMaximumValue : "" },
+                            {"step_size": (typeof this.context.displayComponents[i].numberStepSize !== "undefined") ? this.context.displayComponents[i].numberStepSize : "" },
+                            {"conditional_logic": (typeof this.context.displayComponents[i].numberConditionalLogic !== "undefined") ? this.context.displayComponents[i].numberConditionalLogic : "" },
+                            // {"wrapper": this.context.wrapperAttributesNumberArray[i]},
+                        ]
+                        var obj = {};
+                        var createdID = this.makeid(5);
+                        obj[createdID] = val;
+                        this.state.firstData[i] = obj;        
+                    }
+            }
+        // for(var i =0; i<this.context.addedFieldsComponentArray.length; i++) {
+        //     if(this.context.fieldTypeArray[i].value == "Text") {
+        //         // console.log("Text", i);
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"default_value": this.context.defaultValueArray[i]},
+        //             {"placeholder": this.context.placeHolderTextArray[i]},
+        //             {"prepend": this.context.prependArray[i]},
+        //             {"append": this.context.appendArray[i]},
+        //             {"maxlength": this.context.characterLimitArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicArray[i]},
+        //             {"wrapper": this.context.wrapperAttributesArray[i]},
+        //         ]
 
-            }
-            if(this.context.fieldTypeArray[i].value == "Range") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"default_value": this.context.defaultValueRangeArray[i]},
-                    {"minimum_value": this.context.minimumValueRangeArray[i]},
-                    {"maximum_value": this.context.maximumValueRangeArray[i]},
-                    {"step_size": this.context.stepSizeRangeArray[i]},
-                    {"prepend": this.context.prependRangeArray[i]},
-                    {"append": this.context.appendRangeArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicRangeArray[i]},
-                    {"wrapper": this.context.wrapperAttributesRangeArray[i]},
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].value == "Text Area") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"default_value": this.context.defaultValueTextAreaArray[i]},
+        //             {"placeholder": this.context.placeHolderTextTextAreaArray[i]},
+        //             {"character_limit": this.context.characterLimitTextAreaArray[i]},
+        //             {"rows": this.context.rowsTextAreaArray[i]},
+        //             {"newlines": this.context.newLinesTextAreaArray[i].value},
+        //             {"conditional_logic": this.context.conditionalLogicTextAreaArray[i]},
+        //             {"wrapper": this.context.wrapperAttributesTextAreaArray[i]},
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].value == "Number") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"default_value": this.context.defaultValueNumberArray[i]},
+        //             {"placeholder": this.context.placeHolderTextNumberArray[i]},
+        //             {"prepend": this.context.prependNumberArray[i]},
+        //             {"append": this.context.appendNumberArray[i]},
+        //             {"minimum_value": this.context.minimumValueNumberArray[i]},
+        //             {"maximum_value": this.context.maximumValueNumberArray[i]},
+        //             {"step_size": this.context.stepSizeNumberArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicNumberArray[i]},
+        //             {"wrapper": this.context.wrapperAttributesNumberArray[i]},
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
 
-            }
-            if(this.context.fieldTypeArray[i].value == "Email") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"default_value": this.context.defaultValueEmailArray[i]},
-                    {"placeholder": this.context.placeHolderTextEmailArray[i]},
-                    {"prepend": this.context.prependEmailArray[i]},
-                    {"append": this.context.appendEmailArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicEmailArray[i]},
-                    {"wrapper": this.context.wrapperAttributesEmailArray[i]},
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].value == "Range") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"default_value": this.context.defaultValueRangeArray[i]},
+        //             {"minimum_value": this.context.minimumValueRangeArray[i]},
+        //             {"maximum_value": this.context.maximumValueRangeArray[i]},
+        //             {"step_size": this.context.stepSizeRangeArray[i]},
+        //             {"prepend": this.context.prependRangeArray[i]},
+        //             {"append": this.context.appendRangeArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicRangeArray[i]},
+        //             {"wrapper": this.context.wrapperAttributesRangeArray[i]},
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
 
-            }
-            if(this.context.fieldTypeArray[i].value == "Url") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"default_value": this.context.defaultValueUrlArray[i]},
-                    {"placeholder": this.context.placeHolderTextUrlArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicUrlArray[i]},
-                    {"wrapper": this.context.wrapperAttributesUrlArray[i]},
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].value == "Email") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"default_value": this.context.defaultValueEmailArray[i]},
+        //             {"placeholder": this.context.placeHolderTextEmailArray[i]},
+        //             {"prepend": this.context.prependEmailArray[i]},
+        //             {"append": this.context.appendEmailArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicEmailArray[i]},
+        //             {"wrapper": this.context.wrapperAttributesEmailArray[i]},
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
 
-            }
-            if(this.context.fieldTypeArray[i].value == "Password") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"placeholder": this.context.placeHolderTextPasswordArray[i]},
-                    {"prepend": this.context.prependPasswordArray[i]},
-                    {"append": this.context.appendPasswordArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicPasswordArray[i]},
-                    {"wrapper": this.context.wrapperAttributesPasswordArray[i]},
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].value == "Url") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"default_value": this.context.defaultValueUrlArray[i]},
+        //             {"placeholder": this.context.placeHolderTextUrlArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicUrlArray[i]},
+        //             {"wrapper": this.context.wrapperAttributesUrlArray[i]},
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
 
-            }
-            if(this.context.fieldTypeArray[i].value == "Image") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"return_format": this.context.returnFormatImageArray[i]},
-                    {"preview_size": this.context.previewSizeImageArray[i]},
-                    {"library": this.context.libraryImageArray[i]},
-                    {"minimum": this.context.minimumImageArray[i]},
-                    {"maximum": this.context.maximumImageArray[i]},
-                    {"allowed_file_types": this.context.allowedFileTypesImageArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicImageArray[i]},
-                    {"wrapper": this.context.wrapperAttributesImageArray[i]},
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].value == "Password") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"placeholder": this.context.placeHolderTextPasswordArray[i]},
+        //             {"prepend": this.context.prependPasswordArray[i]},
+        //             {"append": this.context.appendPasswordArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicPasswordArray[i]},
+        //             {"wrapper": this.context.wrapperAttributesPasswordArray[i]},
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
 
-            }
-            if(this.context.fieldTypeArray[i].value == "File") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"return_value": this.context.returnValueFileArray[i]},
-                    {"library": this.context.libraryFileArray[i]},
-                    {"minimum": this.context.minimumFileArray[i]},
-                    {"maximum": this.context.maximumFileArray[i]},
-                    {"allowed_file_types": this.context.allowedFileTypesFileArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicFileArray[i]},
-                    {"wrapper": this.context.wrapperAttributesFileArray[i]},
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].value == "Image") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"return_format": this.context.returnFormatImageArray[i]},
+        //             {"preview_size": this.context.previewSizeImageArray[i]},
+        //             {"library": this.context.libraryImageArray[i]},
+        //             {"minimum": this.context.minimumImageArray[i]},
+        //             {"maximum": this.context.maximumImageArray[i]},
+        //             {"allowed_file_types": this.context.allowedFileTypesImageArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicImageArray[i]},
+        //             {"wrapper": this.context.wrapperAttributesImageArray[i]},
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
 
-            }
-            if(this.context.fieldTypeArray[i].value == "Wysiwyg Editor") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"default_value": this.context.defaultValueWysiwygArray[i]},
-                    {"tabs": this.context.tabsWysiwygArray[i].value},
-                    {"toolbar": this.context.toolBarWysiwygArray[i].value},
-                    {"show_media_upload_buttons": this.context.showMediaUploadButtonsWysiwygArray[i]},
-                    {"delay_intialization": this.context.delayInitializationWysiwygArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicWysiwygArray[i]},
-                    {"wrapper": this.context.wrapperAttributesWysiwygArray[i]},
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].value == "File") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"return_value": this.context.returnValueFileArray[i]},
+        //             {"library": this.context.libraryFileArray[i]},
+        //             {"minimum": this.context.minimumFileArray[i]},
+        //             {"maximum": this.context.maximumFileArray[i]},
+        //             {"allowed_file_types": this.context.allowedFileTypesFileArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicFileArray[i]},
+        //             {"wrapper": this.context.wrapperAttributesFileArray[i]},
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
 
-            }
-            if(this.context.fieldTypeArray[i].value == "oEmbed") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"embed_size": this.context.embedSizeOembedArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicOembedArray[i]},
-                    {"wrapper": this.context.wrapperAttributesOembedArray[i]},
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].value == "Wysiwyg Editor") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"default_value": this.context.defaultValueWysiwygArray[i]},
+        //             {"tabs": this.context.tabsWysiwygArray[i].value},
+        //             {"toolbar": this.context.toolBarWysiwygArray[i].value},
+        //             {"show_media_upload_buttons": this.context.showMediaUploadButtonsWysiwygArray[i]},
+        //             {"delay_intialization": this.context.delayInitializationWysiwygArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicWysiwygArray[i]},
+        //             {"wrapper": this.context.wrapperAttributesWysiwygArray[i]},
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
 
-            }
-            if(this.context.fieldTypeArray[i].value == "Select") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"choices": this.context.choicesSelectArray[i]},
-                    {"default_value": this.context.defaultValueSelectArray[i]},
-                    {"allow_null": this.context.allowNullSelectArray[i]},
-                    {"select_multiple_values": this.context.selectMultipleValuesSelectArray[i]},
-                    {"stylish_ui": this.context.stylisedUiSelectArray[i]},
-                    {"return_format": this.context.returnFormatSelectArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicSelectArray[i]},
-                    {"wrapper": this.context.wrapperAttributesSelectArray[i]},
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].value == "oEmbed") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"embed_size": this.context.embedSizeOembedArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicOembedArray[i]},
+        //             {"wrapper": this.context.wrapperAttributesOembedArray[i]},
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
 
-            }
-            if(this.context.fieldTypeArray[i].label === "Checkbox") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"choices": this.context.choicesCheckBoxArray[i]},
-                    {"allow_custom": this.context.allowCustomCheckBoxArray[i]},
-                    {"default_value": this.context.defaultValueCheckBoxArray[i]},
-                    {"layout": this.context.layoutCheckBoxArray[i]},
-                    {"toggle": this.context.toggleCheckBoxArray[i]},
-                    {"return_value": this.context.returnValueCheckBoxArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicCheckBoxArray[i]},
-                    {"wrapper_attributes": this.context.wrapperAttributesCheckBoxArray[i]},             
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.fieldTypeArray[i].label === "Radio Button") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"choices": this.context.choicesRadioButtonArray[i]},
-                    {"allow_null": this.context.allowNullRadioButtonArray[i]},
-                    {"other": this.context.otherRadioButtonArray[i]},
-                    {"default_value": this.context.defaultValueRadioButtonArray[i]},
-                    {"layout": this.context.layoutRadioButtonArray[i]},
-                    {"return_value": this.context.returnValueRadioButtonArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicRadioButtonArray[i]},
-                    {"wrapper_attributes": this.context.wrapperAttributesRadioButtonArray[i]},             
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.fieldTypeArray[i].label === "Button Group") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"choices": this.context.choicesButtonGroupArray[i]},
-                    {"allow_null": this.context.allowNullButtonGroupArray[i]},
-                    {"default_value": this.context.defaultValueButtonGroupArray[i]},
-                    {"layout": this.context.layoutButtonGroupArray[i]},
-                    {"return_value": this.context.returnValueButtonGroupArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicButtonGroupArray[i]},
-                    {"wrapper_attributes": this.context.wrapperAttributesButtonGroupArray[i]},             
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.fieldTypeArray[i].label === "True/False") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"message": this.context.messageTrueFalseArray[i]},
-                    {"default": this.context.defaultTrueFalseArray[i]},
-                    {"stylised_ui": this.context.stylisedUiTrueFalseArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicTrueFalseArray[i]},
-                    {"wrapper_attributes": this.context.wrapperAttributesTrueFalseArray[i]},             
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.fieldTypeArray[i].label === "Link") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"return_value": this.context.returnValueLinkArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicLinkArray[i]},
-                    {"wrapper_attributes": this.context.wrapperAttributesLinkArray[i]},             
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.fieldTypeArray[i].label === "Post Object") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"filter_by_post_type":this.context.filterByPostTypePostObjectArray[i]},
-                    {"filter_by_taxonomy":this.context.filterByTaxonomyPostObjectArray[i]},
-                    {"allow_null": this.context.allowNullPostObjectArray[i]},
-                    {"select_multiple_values": this.context.selectMultipleValuesPostObjectArray[i]},
-                    {"return_format": this.context.returnFormatPostObjectArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicPostObjectArray[i]},
-                    {"wrapper_attributes": this.context.wrapperAttributesPostObjectArray[i]},             
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.fieldTypeArray[i].label === "Page Link") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"filter_by_post_type":this.context.filterByPostTypePageLinkArray[i]},
-                    {"filter_by_taxonomy":this.context.filterByTaxonomyPageLinkArray[i]},
-                    {"allow_null": this.context.allowNullPageLinkArray[i]},
-                    {"allow_archives_urls": this.context.allowArchivesUrlsPageLinkArray[i]},
-                    {"select_multiple_values": this.context.selectMultipleValuesPageLinkArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicPageLinkArray[i]},
-                    {"wrapper_attributes": this.context.wrapperAttributesPageLinkArray[i]},             
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.fieldTypeArray[i].label === "Relationship") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"filter_by_post_type":this.context.filterByPostTypeRelationshipArray[i]},
-                    {"filter_by_taxonomy":this.context.filterByTaxonomyRelationshipArray[i]},
-                    {"filters": this.context.filtersRelationshipArray[i]},
-                    {"elements": this.context.elementsRelationshipArray[i]},
-                    {"minimum_posts": this.context.minimumPostsRelationshipArray[i]},
-                    {"maximum_posts": this.context.maximumPostsRelationshipArray[i]},
-                    {"return_format": this.context.returnFormatRelationshipArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicRelationshipArray[i]},
-                    {"wrapper_attributes": this.context.wrapperAttributesRelationshipArray[i]},             
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.fieldTypeArray[i].label === "Taxonomy") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"taxonomy":this.context.taxonomyTaxonomyArray[i]},
-                    {"appearance":this.context.appearanceTaxonomyArray[i]},
-                    {"create_terms": this.context.createTermsTaxonomyArray[i]},
-                    {"save_terms": this.context.saveTermsTaxonomyArray[i]},
-                    {"load_terms": this.context.loadTermsTaxonomyArray[i]},
-                    {"return_value": this.context.returnValueTaxonomyArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicTaxonomyArray[i]},
-                    {"wrapper_attributes": this.context.wrapperAttributesTaxonomyArray[i]},             
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.fieldTypeArray[i].label === "User") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"filter_by_role": this.context.filterByRoleUserArray[i]},
-                    {"allow_null": this.context.allowNullUserArray[i]},
-                    {"select_multiple_values": this.context.selectMultipleValuesUserArray[i]},
-                    {"return_format": this.context.returnFormatUserArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicUserArray[i]},
-                    {"wrapper_attributes": this.context.wrapperAttributesUserArray[i]},             
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.fieldTypeArray[i].label === "Google Map") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"center": this.context.centerGoogleMapArray[i]},
-                    {"zoom": this.context.zoomGoogleMapArray[i]},
-                    {"height": this.context.heightGoogleMapArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicGoogleMapArray[i]},
-                    {"wrapper_attributes": this.context.wrapperAttributesGoogleMapArray[i]},             
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.fieldTypeArray[i].label === "Date Picker") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"display_format": this.context.dateMonthYearDisplayFormatDatePickerArray[i]},
-                    {"return_format": this.context.dateMonthYearReturnFormatDatePickerArray[i]},
-                    {"week_starts_on": this.context.weekStartsOnDatePickerArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicDatePickerArray[i]},
-                    {"wrapper_attributes": this.context.wrapperAttributesDatePickerArray[i]},             
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.fieldTypeArray[i].label === "Date Time Picker") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"display_format": this.context.dateMonthYearDisplayFormatDateTimePickerArray[i]},
-                    {"return_format": this.context.dateMonthYearReturnFormatDateTimePickerArray[i]},
-                    {"week_starts_on": this.context.weekStartsOnDateTimePickerArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicDateTimePickerArray[i]},
-                    {"wrapper_attributes": this.context.wrapperAttributesDateTimePickerArray[i]},             
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.fieldTypeArray[i].label === "Time Picker") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"display_format": this.context.hourMinuteSecondDisplayFormatTimePickerArray[i]},
-                    {"return_format": this.context.hourMinuteSecondReturnFormatTimePickerArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicTimePickerArray[i]},
-                    {"wrapper_attributes": this.context.wrapperAttributesTimePickerArray[i]},             
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.fieldTypeArray[i].label === "Color Picker") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"name": this.context.fieldNameArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"required": this.context.requiredArray[i]},
-                    {"default_value": this.context.defaultValueColorPickerArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicColorPickerArray[i]},
-                    {"wrapper_attributes": this.context.wrapperAttributesColorPickerArray[i]},             
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.fieldTypeArray[i].label === "Message") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"message": this.context.messageMessageArray[i]},
-                    {"new_lines": this.context.newLinesMessageArray[i]},
-                    {"escape_html": this.context.escapeHtmlMessageArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicMessageArray[i]},
-                    {"wrapper_attributes": this.context.wrapperAttributesMessageArray[i]},             
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.fieldTypeArray[i].label === "Accordion") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"instructions": this.context.instructionsArray[i]},
-                    {"open": this.context.openAccordionArray[i]},
-                    {"multi_expand": this.context.multiExpandAccordionArray[i]},
-                    {"endpoint": this.context.endPointAccordionArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicAccordionArray[i]},
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.fieldTypeArray[i].label === "Tab") {
-                var val = [
-                    {"ID": this.context.fieldIdArray[i]},
-                    {"label": this.context.fieldLabelArray[i]},
-                    {"type": this.context.fieldTypeArray[i].value},
-                    {"placement": this.context.placementTabArray[i]},
-                    {"endpoint": this.context.endPointTabArray[i]},
-                    {"conditional_logic": this.context.conditionalLogicTabArray[i]},
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-        }
+        //     }
+        //     if(this.context.fieldTypeArray[i].value == "Select") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"choices": this.context.choicesSelectArray[i]},
+        //             {"default_value": this.context.defaultValueSelectArray[i]},
+        //             {"allow_null": this.context.allowNullSelectArray[i]},
+        //             {"select_multiple_values": this.context.selectMultipleValuesSelectArray[i]},
+        //             {"stylish_ui": this.context.stylisedUiSelectArray[i]},
+        //             {"return_format": this.context.returnFormatSelectArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicSelectArray[i]},
+        //             {"wrapper": this.context.wrapperAttributesSelectArray[i]},
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
+
+        //     }
+        //     if(this.context.fieldTypeArray[i].label === "Checkbox") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"choices": this.context.choicesCheckBoxArray[i]},
+        //             {"allow_custom": this.context.allowCustomCheckBoxArray[i]},
+        //             {"default_value": this.context.defaultValueCheckBoxArray[i]},
+        //             {"layout": this.context.layoutCheckBoxArray[i]},
+        //             {"toggle": this.context.toggleCheckBoxArray[i]},
+        //             {"return_value": this.context.returnValueCheckBoxArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicCheckBoxArray[i]},
+        //             {"wrapper_attributes": this.context.wrapperAttributesCheckBoxArray[i]},             
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].label === "Radio Button") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"choices": this.context.choicesRadioButtonArray[i]},
+        //             {"allow_null": this.context.allowNullRadioButtonArray[i]},
+        //             {"other": this.context.otherRadioButtonArray[i]},
+        //             {"default_value": this.context.defaultValueRadioButtonArray[i]},
+        //             {"layout": this.context.layoutRadioButtonArray[i]},
+        //             {"return_value": this.context.returnValueRadioButtonArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicRadioButtonArray[i]},
+        //             {"wrapper_attributes": this.context.wrapperAttributesRadioButtonArray[i]},             
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].label === "Button Group") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"choices": this.context.choicesButtonGroupArray[i]},
+        //             {"allow_null": this.context.allowNullButtonGroupArray[i]},
+        //             {"default_value": this.context.defaultValueButtonGroupArray[i]},
+        //             {"layout": this.context.layoutButtonGroupArray[i]},
+        //             {"return_value": this.context.returnValueButtonGroupArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicButtonGroupArray[i]},
+        //             {"wrapper_attributes": this.context.wrapperAttributesButtonGroupArray[i]},             
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].label === "True/False") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"message": this.context.messageTrueFalseArray[i]},
+        //             {"default": this.context.defaultTrueFalseArray[i]},
+        //             {"stylised_ui": this.context.stylisedUiTrueFalseArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicTrueFalseArray[i]},
+        //             {"wrapper_attributes": this.context.wrapperAttributesTrueFalseArray[i]},             
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].label === "Link") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"return_value": this.context.returnValueLinkArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicLinkArray[i]},
+        //             {"wrapper_attributes": this.context.wrapperAttributesLinkArray[i]},             
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].label === "Post Object") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"filter_by_post_type":this.context.filterByPostTypePostObjectArray[i]},
+        //             {"filter_by_taxonomy":this.context.filterByTaxonomyPostObjectArray[i]},
+        //             {"allow_null": this.context.allowNullPostObjectArray[i]},
+        //             {"select_multiple_values": this.context.selectMultipleValuesPostObjectArray[i]},
+        //             {"return_format": this.context.returnFormatPostObjectArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicPostObjectArray[i]},
+        //             {"wrapper_attributes": this.context.wrapperAttributesPostObjectArray[i]},             
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].label === "Page Link") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"filter_by_post_type":this.context.filterByPostTypePageLinkArray[i]},
+        //             {"filter_by_taxonomy":this.context.filterByTaxonomyPageLinkArray[i]},
+        //             {"allow_null": this.context.allowNullPageLinkArray[i]},
+        //             {"allow_archives_urls": this.context.allowArchivesUrlsPageLinkArray[i]},
+        //             {"select_multiple_values": this.context.selectMultipleValuesPageLinkArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicPageLinkArray[i]},
+        //             {"wrapper_attributes": this.context.wrapperAttributesPageLinkArray[i]},             
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].label === "Relationship") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"filter_by_post_type":this.context.filterByPostTypeRelationshipArray[i]},
+        //             {"filter_by_taxonomy":this.context.filterByTaxonomyRelationshipArray[i]},
+        //             {"filters": this.context.filtersRelationshipArray[i]},
+        //             {"elements": this.context.elementsRelationshipArray[i]},
+        //             {"minimum_posts": this.context.minimumPostsRelationshipArray[i]},
+        //             {"maximum_posts": this.context.maximumPostsRelationshipArray[i]},
+        //             {"return_format": this.context.returnFormatRelationshipArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicRelationshipArray[i]},
+        //             {"wrapper_attributes": this.context.wrapperAttributesRelationshipArray[i]},             
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].label === "Taxonomy") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"taxonomy":this.context.taxonomyTaxonomyArray[i]},
+        //             {"appearance":this.context.appearanceTaxonomyArray[i]},
+        //             {"create_terms": this.context.createTermsTaxonomyArray[i]},
+        //             {"save_terms": this.context.saveTermsTaxonomyArray[i]},
+        //             {"load_terms": this.context.loadTermsTaxonomyArray[i]},
+        //             {"return_value": this.context.returnValueTaxonomyArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicTaxonomyArray[i]},
+        //             {"wrapper_attributes": this.context.wrapperAttributesTaxonomyArray[i]},             
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].label === "User") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"filter_by_role": this.context.filterByRoleUserArray[i]},
+        //             {"allow_null": this.context.allowNullUserArray[i]},
+        //             {"select_multiple_values": this.context.selectMultipleValuesUserArray[i]},
+        //             {"return_format": this.context.returnFormatUserArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicUserArray[i]},
+        //             {"wrapper_attributes": this.context.wrapperAttributesUserArray[i]},             
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].label === "Google Map") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"center": this.context.centerGoogleMapArray[i]},
+        //             {"zoom": this.context.zoomGoogleMapArray[i]},
+        //             {"height": this.context.heightGoogleMapArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicGoogleMapArray[i]},
+        //             {"wrapper_attributes": this.context.wrapperAttributesGoogleMapArray[i]},             
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].label === "Date Picker") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"display_format": this.context.dateMonthYearDisplayFormatDatePickerArray[i]},
+        //             {"return_format": this.context.dateMonthYearReturnFormatDatePickerArray[i]},
+        //             {"week_starts_on": this.context.weekStartsOnDatePickerArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicDatePickerArray[i]},
+        //             {"wrapper_attributes": this.context.wrapperAttributesDatePickerArray[i]},             
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].label === "Date Time Picker") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"display_format": this.context.dateMonthYearDisplayFormatDateTimePickerArray[i]},
+        //             {"return_format": this.context.dateMonthYearReturnFormatDateTimePickerArray[i]},
+        //             {"week_starts_on": this.context.weekStartsOnDateTimePickerArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicDateTimePickerArray[i]},
+        //             {"wrapper_attributes": this.context.wrapperAttributesDateTimePickerArray[i]},             
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].label === "Time Picker") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"display_format": this.context.hourMinuteSecondDisplayFormatTimePickerArray[i]},
+        //             {"return_format": this.context.hourMinuteSecondReturnFormatTimePickerArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicTimePickerArray[i]},
+        //             {"wrapper_attributes": this.context.wrapperAttributesTimePickerArray[i]},             
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].label === "Color Picker") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"name": this.context.fieldNameArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"required": this.context.requiredArray[i]},
+        //             {"default_value": this.context.defaultValueColorPickerArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicColorPickerArray[i]},
+        //             {"wrapper_attributes": this.context.wrapperAttributesColorPickerArray[i]},             
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].label === "Message") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"message": this.context.messageMessageArray[i]},
+        //             {"new_lines": this.context.newLinesMessageArray[i]},
+        //             {"escape_html": this.context.escapeHtmlMessageArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicMessageArray[i]},
+        //             {"wrapper_attributes": this.context.wrapperAttributesMessageArray[i]},             
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].label === "Accordion") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"instructions": this.context.instructionsArray[i]},
+        //             {"open": this.context.openAccordionArray[i]},
+        //             {"multi_expand": this.context.multiExpandAccordionArray[i]},
+        //             {"endpoint": this.context.endPointAccordionArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicAccordionArray[i]},
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
+        //     }
+        //     if(this.context.fieldTypeArray[i].label === "Tab") {
+        //         var val = [
+        //             {"ID": this.context.fieldIdArray[i]},
+        //             {"label": this.context.fieldLabelArray[i]},
+        //             {"type": this.context.fieldTypeArray[i].value},
+        //             {"placement": this.context.placementTabArray[i]},
+        //             {"endpoint": this.context.endPointTabArray[i]},
+        //             {"conditional_logic": this.context.conditionalLogicTabArray[i]},
+        //         ]
+        //         var obj = {};
+        //         var createdID = this.makeid(5);
+        //         obj[createdID] = val;
+        //         this.state.firstData[i] = obj;
+        //     }
+        // }
       
        // console.log("Field Label", this.context.fieldLabelArray);
         // console.log("Field Name", this.context.fieldNameArray);

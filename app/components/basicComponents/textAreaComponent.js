@@ -74,9 +74,9 @@ export default class TextAreaComponent extends Component {
                                             type="text" 
                                             id="textareafieldlabel" 
                                             name="textarealabel" 
-                                            value={this.context.displayComponents[this.props.textAreaIndex]["textAreaFieldLabel"]}
+                                            value={this.context.displayComponents[this.props.textAreaIndex]["textAreaLabel"]}
                                             onChange={(event) => {
-                                                                    this.context.displayComponents[this.props.textAreaIndex]["textAreaFieldLabel"] = event.target.value; 
+                                                                    this.context.displayComponents[this.props.textAreaIndex]["textAreaLabel"] = event.target.value; 
                                                                     console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                     }
@@ -88,9 +88,9 @@ export default class TextAreaComponent extends Component {
                                             type="text" 
                                             id="textareaname" 
                                             name="textareaname" 
-                                            value={this.context.displayComponents[this.props.textAreaIndex]["textAreaFieldName"]}
+                                            value={this.context.displayComponents[this.props.textAreaIndex]["textAreaName"]}
                                             onChange={(event) => {
-                                                                    this.context.displayComponents[this.props.textAreaIndex]["textAreaFieldName"] = event.target.value; 
+                                                                    this.context.displayComponents[this.props.textAreaIndex]["textAreaName"] = event.target.value; 
                                                                     console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                     }
@@ -102,12 +102,13 @@ export default class TextAreaComponent extends Component {
                                             id="textareainstructions" 
                                             name="textareainstructions" rows="4" cols="25" 
                                             value={this.context.displayComponents[this.props.textAreaIndex]["textAreaInstructions"]}
-                                            onClick={(event)=>{ 
+                                            onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.textAreaIndex]["textAreaInstructions"] = event.target.value; 
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     } 
-                                        /><br></br>
+                                        />
+                                        <br></br>
                                     </div>
                                     <div className="form-group">
                                         <label for="textarearequired"><b>Required</b></label>

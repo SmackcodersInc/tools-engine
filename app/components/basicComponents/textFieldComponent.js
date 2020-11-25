@@ -95,12 +95,13 @@ export default class TextFieldComponent extends Component {
                                     id="textinstructions" 
                                     name="textinstructions" rows="4" cols="25" 
                                     value={this.context.displayComponents[this.props.textFieldIndex]["textInstructions"]}
-                                    onClick={(event)=>{ 
+                                    onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.textFieldIndex]["textInstructions"] = event.target.value; 
                                                         console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             } 
-                                /><br></br>
+                                />                                    
+                                <br></br>
                             </div>
                             <div class="form-group">
                                 <label for="textrequired" className="mr-2"><b>Required</b></label>

@@ -98,7 +98,8 @@ export default class NumberComponent extends Component {
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
-                                /><br></br>
+                                />                                    
+                                <br></br>
                             </div>
                             <div className="form-group">
                                 <label for="numberrequired"><b>Required</b></label>
@@ -162,9 +163,9 @@ export default class NumberComponent extends Component {
                                 <input className="form-control" 
                                     type="text" 
                                     id="numberappend" 
-                                    value={this.context.displayComponents[this.props.numberIndex]["numberPrepend"]}
+                                    value={this.context.displayComponents[this.props.numberIndex]["numberAppend"]}
                                     onChange={(event)=>{ 
-                                                        this.context.displayComponents[this.props.numberIndex]["numberPrepend"] = event.target.value;
+                                                        this.context.displayComponents[this.props.numberIndex]["numberAppend"] = event.target.value;
                                                         this.context.setDisplayComponents(this.context.displayComponents); 
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
