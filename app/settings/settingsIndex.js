@@ -323,13 +323,13 @@ export default class SettingsIndex extends Component {
                     {"instructions": (typeof this.context.displayComponents[i].imageInstructions !== "undefined") ? this.context.displayComponents[i].imageInstructions : "" },
                     {"required": (typeof this.context.displayComponents[i].imageRequired !== "undefined") ? this.context.displayComponents[i].imageRequired : "" },
                     {"return_format": (typeof this.context.displayComponents[i].imageReturnFormat !== "undefined") ? this.context.displayComponents[i].imageReturnFormat : "" },
-                    {"preview_size": (typeof this.context.displayComponents[this.props.imageIndex]["imagePreviewSize"] !== "undefined") ? this.context.displayComponents[this.props.imageIndex].imagePreviewSize : ""},
-                    {"library": (typeof this.context.displayComponents[this.props.imageIndex]["imageLibrary"] !== "undefined") ? this.context.displayComponents[this.props.imageIndex]["imageLibrary"] : "" },
-                    {"minimum": (typeof this.context.displayComponents[this.props.imageIndex]["imageMinimum"] !== "undefined") ? this.context.displayComponents[this.props.imageIndex]["imageMinimum"] : "" },
-                    {"maximum": (typeof this.context.displayComponents[this.props.imageIndex]["imageMaximum"] !== "undefined") ? this.context.displayComponents[this.props.imageIndex]["imageMaximum"] : "" },
-                    {"allowed_file_types": (typeof this.context.displayComponents[this.props.imageIndex]["imageFileType"] !== "undefined") ? this.context.displayComponents[this.props.imageIndex]["imageFileType"] : "" },
+                    {"preview_size": (typeof this.context.displayComponents[i].imagePreviewSize !== "undefined") ? this.context.displayComponents[i].imagePreviewSize : ""},
+                    {"library": (typeof this.context.displayComponents[i].imageLibrary !== "undefined") ? this.context.displayComponents[i].imageLibrary : "" },
+                    {"minimum": (typeof this.context.displayComponents[i].imageMinimum !== "undefined") ? this.context.displayComponents[i].imageMinimum : "" },
+                    {"maximum": (typeof this.context.displayComponents[i].imageMaximum !== "undefined") ? this.context.displayComponents[i].imageMaximum : "" },
+                    {"allowed_file_types": (typeof this.context.displayComponents[i].imageFileType !== "undefined") ? this.context.displayComponents[i].imageFileType : "" },
                     {"conditional_logic": (typeof this.context.displayComponents[i].imageConditionalLogic !== "undefined") ? this.context.displayComponents[i].imageConditionalLogic : "" },
-                    {"wrapper": (typeof this.context.displayComponents[this.props.imageIndex]["imageWrapperAttributes"] !== "undefined") ? this.context.displayComponents[this.props.imageIndex]["imageWrapperAttributes"] : "" },
+                    {"wrapper": (typeof this.context.displayComponents[i].imageWrapperAttributes!== "undefined") ? this.context.displayComponents[i].imageWrapperAttributes : "" },
                 ]
                 var obj = {};
                 var createdID = this.makeid(5);
