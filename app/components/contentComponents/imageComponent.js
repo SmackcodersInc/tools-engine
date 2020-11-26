@@ -224,7 +224,7 @@ export default class ImageComponent extends Component {
                                     checked={this.context.displayComponents[this.props.imageIndex]["libraryAll"]} 
                                     onClick={(event)=>{ 
                                                         if(event.target.checked) { 
-                                                            this.context.displayComponents[this.props.imageIndex]["libraryAll"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.imageIndex]["libraryAll"] = event.target.checked; 
                                                             this.context.displayComponents[this.props.imageIndex]["libararyUploadtoPost"] = false;
                                                             this.context.displayComponents[this.props.imageIndex]["imageLibrary"] = [
                                                                 { "all": this.context.displayComponents[this.props.imageIndex]["libraryAll"] },
