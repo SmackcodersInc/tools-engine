@@ -227,6 +227,11 @@ export default class GroupComponent extends Component {
                                             value={this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesWidth"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesWidth"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributes"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesWidth"]},
+                                                                    {"class": this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesClass"]},
+                                                                    {"id": this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesId"]}
+                                                                ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
@@ -245,6 +250,11 @@ export default class GroupComponent extends Component {
                                             value={this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesClass"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesClass"] = event.target.value;
+                                                                this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributes"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesWidth"]},
+                                                                    {"class": this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesClass"]},
+                                                                    {"id": this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesId"]}
+                                                                ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
@@ -262,6 +272,11 @@ export default class GroupComponent extends Component {
                                             value={this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesId"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesId"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributes"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesWidth"]},
+                                                                    {"class": this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesClass"]},
+                                                                    {"id": this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesId"]}
+                                                                ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }

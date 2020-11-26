@@ -104,6 +104,7 @@ class FieldGroup
 	}
 	
 	public static function postSave($post_id){
+		global $wpdb;
 		$location=str_replace( "\\", "", $_POST['ultimate_field_group']);
 		$location=json_decode($location,true);
 		$position=wp_unslash($_POST['position']);
@@ -114,9 +115,7 @@ class FieldGroup
 		foreach ($location as $keyloc=>$values){
 			if(is_array($values)){
 				$locations=$values[0];
-				
 				$posttypes=$values[0]['group_0'][0]['rule_0'][0]['param'];
-			
 			}
 		}
 		$labelins= wp_unslash($_POST['label_placement']);
@@ -126,45 +125,43 @@ class FieldGroup
 		$hide=wp_unslash( $_POST['hide_on_screen']);
 		$hide=json_decode($hide,true);
 		
-		 if( wp_is_post_revision($post_id) ) { 
+		if( wp_is_post_revision($post_id) ) { 
 			return $post_id;
 		}	
 		
-		global $wpdb;
+		$fieldGroup=array(
+			'ID'                    =>0,
+			'key'                   =>$_POST['key'],
+			'title'                 =>$_POST['field_group_name'],
+			'location'				=> $locations,
+			'menu_order'			=> 0,
+			'position'				=> $position['value'],
+			'style'					=> $style['value'],
+			'label_placement'		=> $labelins['value'],
+			'instruction_placement'	=> $inst['value'],
+			'hide_on_screen'		=> array(),
+			'active'				=> $_POST['active'],
+			'description'			=> $_POST['description'],
+		);
+	
+		//$posttype=$_POST['posttype'];
+		//$actiontype=$_POST['postaction'];
+		$url=$_POST['url'];
 		
-			$fieldGroup=array(
-				'ID'                    =>0,
-				'key'                   =>$_POST['key'],
-				'title'                 =>$_POST['field_group_name'],
-				'location'				=> $locations,
-				'menu_order'			=> 0,
-				'position'				=> $position['value'],
-				'style'					=> $style['value'],
-				'label_placement'		=> $labelins['value'],
-				'instruction_placement'	=> $inst['value'],
-				'hide_on_screen'		=> array(),
-				'active'				=> $_POST['active'],
-				'description'			=> $_POST['description'],
-			);
-		
-			//$posttype=$_POST['posttype'];
-			//$actiontype=$_POST['postaction'];
-			$url=$_POST['url'];
-			
-			$parse=parse_url($url, PHP_URL_QUERY);
-			$par=explode("=",$parse);
-			$par1=explode("&",$par[1]);
-			$id=$par1[0];
-			$action=$par[2];
-			$grp=self::$instance->updateFieldGroup( $fieldGroup,$url,$id);
-			$Id=$grp['ID'];
+		$parse=parse_url($url, PHP_URL_QUERY);
+		$par=explode("=",$parse);
+		$par1=explode("&",$par[1]);
+		$id=$par1[0];
+		$action=$par[2];
+		$grp=self::$instance->updateFieldGroup( $fieldGroup,$url,$id);
+		$Id=$grp['ID'];
        
 		if( !empty($_POST['ultimate_smack_fields']) ) {
 			
 			$fields=$_POST['ultimate_smack_fields'];
-			
 			$field = str_replace( "\\", "", $fields );
-            $field = json_decode( $field, true );
+			$field = json_decode( $field, true );
+
 			$key=str_replace("\\","",$_POST['key']);
 			$key=json_decode($key,true);
 		
@@ -197,10 +194,7 @@ class FieldGroup
 					}
 					$field1=self::$fieldInst->updateField( $newArray, $specific ,$action);	
 				}
-			}
-			
-			
-			
+			}	
 		}
 		
 		$field_grp_array = [];
@@ -208,19 +202,18 @@ class FieldGroup
 		$fields=self::$fieldInst->getFields($grp['ID']);
 		$result['field_group_name'] = $grp['title'];
 		$url=admin_url('post.php?post=' . $grp['ID'] . '&action=edit');
-		 if($grp['title']){
-			 $result['success']= true;
-		 }
+		if($grp['title']){
+			$result['success']= true;
+		}
 		else{
-		 $result['success']= false;
-	   }
-	   //if($field1['parent']==$grp['ID']){
-		
-		$result['fields']=$fields;
-	  // }  
+		 	$result['success']= false;
+	   	}
+	   	//if($field1['parent']==$grp['ID']){
+			$result['fields']=$fields;
+	  	// }  
 	   
-	   $result['location']=$grp['location'];
-	   $result['url']=$url;
+	   	$result['location']=$grp['location'];
+	   	$result['url']=$url;
 		echo wp_json_encode($result);
 		wp_die();			
 	}
@@ -230,8 +223,6 @@ class FieldGroup
 		$field_group = self::$instance->validateFieldGroup( $field_group );
 		$field_group = wp_unslash( $field_group );		
 		$field_group = self::$instance->parseType( $field_group );
-
-		
 
 		$_field_group = $field_group;
 		
@@ -336,43 +327,27 @@ class FieldGroup
 	}
 
 	public static function extractVars( &$array, $keys ) {
-		
 		$r = array();
-
 		foreach( $keys as $key ) {
-
 			$r[ $key ] = self::$instance->extractVar( $array, $key );
-
 		}
-	  
 		return $r;
 	}
 
 	public static function extractVar( &$array, $key, $default = null ) {
-
 		if( is_array($array) && array_key_exists($key, $array) ) { 
-
 			$v = $array[ $key ];
 			unset( $array[ $key ] );	
-			
-
-		}
-		
-		 
+		}	 
 		return $default;
 	}
+
 	public static function parseType( $v ) {
-
 		if( is_string($v) ) {
-
 			$v = trim( $v );
-
 			if( is_numeric($v) && strval(intval($v)) === $v ) {
-
 				$v = intval( $v );
-
 			}
-
 		}
 		return $v;
 	}
@@ -382,13 +357,10 @@ class FieldGroup
 		$rawFieldGroups = self::$instance->getRawFieldGroups();
       	
 		if( $rawFieldGroups ) {
-
 			foreach( $rawFieldGroups as $rawFieldGroup ) {
 				$fieldGroups[] = self::$instance->getFieldGroup( $rawFieldGroup['ID'] );
 			}
-
 		}
-           
 		return $fieldGroups;
 	}
 
@@ -414,9 +386,7 @@ class FieldGroup
 		foreach( $postIds as $postId ) {
 			$fieldGroups[] = self::$instance->getRawFieldGroup( $postId );
 		}
-
 		return $fieldGroups;
-
 	}
 
 	public function getFieldGroup( $id = 0 ) {

@@ -312,6 +312,11 @@ export default class TimePickerComponent extends Component {
                                             value={this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttributesWidth"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttributesWidth"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttiributes"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttributesWidth"]},
+                                                                    {"class": this.context.displayComponents[this.props.timePickerIndex]["googleMapWrapperAttributesClass"]},
+                                                                    {"id": this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttributesId"]}
+                                                                ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
@@ -330,6 +335,11 @@ export default class TimePickerComponent extends Component {
                                             value={this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttributesClass"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttributesClass"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttiributes"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttributesWidth"]},
+                                                                    {"class": this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttributesClass"]},
+                                                                    {"id": this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttributesId"]}
+                                                                ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
@@ -347,6 +357,11 @@ export default class TimePickerComponent extends Component {
                                             value={this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttributesId"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttributesId"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttiributes"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttributesWidth"]},
+                                                                    {"class": this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttributesClass"]},
+                                                                    {"id": this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttributesId"]}
+                                                                ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }

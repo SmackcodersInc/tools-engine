@@ -204,6 +204,11 @@ export default class MessageComponent extends Component {
                                                 value={ this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributesWidth"] }
                                                 onChange={(event)=>{ 
                                                                     this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributesWidth"] =event.target.value; 
+                                                                    this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributes"] =  [   
+                                                                        {"width": this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributesWidth"]},
+                                                                        {"class": this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributesClass"]},
+                                                                        {"id": this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributesId"]}
+                                                                    ]
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                     console.log("Display Components", this.context.displayComponents);
                                                                 }
@@ -222,6 +227,11 @@ export default class MessageComponent extends Component {
                                                 value={ this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributesClass"] }
                                                 onChange={(event)=>{ 
                                                                     this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributesClass"] = event.target.value; 
+                                                                    this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributes"] =  [   
+                                                                        {"width": this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributesWidth"]},
+                                                                        {"class": this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributesClass"]},
+                                                                        {"id": this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributesId"]}
+                                                                    ]
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                     console.log("Display Components", this.context.displayComponents);
                                                                 }
@@ -239,6 +249,11 @@ export default class MessageComponent extends Component {
                                                 value={ this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributesId"] }
                                                 onChange={(event)=>{ 
                                                                     this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributesId"] =event.target.value; 
+                                                                    this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributes"] =  [   
+                                                                        {"width": this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributesWidth"]},
+                                                                        {"class": this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributesClass"]},
+                                                                        {"id": this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributesId"]}
+                                                                    ]
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                     console.log("Display Components", this.context.displayComponents);
                                                                 }

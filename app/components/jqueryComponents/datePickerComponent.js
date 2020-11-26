@@ -415,6 +415,11 @@ export default class DatePickerComponent extends Component {
                                             value={this.context.displayComponents[this.props.datePickerIndex]["datePickerWrapperAttributesWidth"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.datePickerIndex]["datePickerWrapperAttributesWidth"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerWrapperAttributes"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.datePickerIndex]["datePickerWrapperAttributesWidth"]},
+                                                                    {"class": this.context.displayComponents[this.props.datePickerIndex]["datePickerWrapperAttributesClass"]},
+                                                                    {"id": this.context.displayComponents[this.props.datePickerIndex]["datePickerWrapperAttributesId"]}
+                                                                ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
@@ -432,6 +437,11 @@ export default class DatePickerComponent extends Component {
                                             value={this.context.displayComponents[this.props.datePickerIndex]["datePickerWrapperAttributesClass"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.datePickerIndex]["datePickerWrapperAttributesClass"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerWrapperAttributes"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.datePickerIndex]["datePickerWrapperAttributesWidth"]},
+                                                                    {"class": this.context.displayComponents[this.props.datePickerIndex]["datePickerWrapperAttributesClass"]},
+                                                                    {"id": this.context.displayComponents[this.props.datePickerIndex]["datePickerWrapperAttributesId"]}
+                                                                ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
@@ -449,6 +459,11 @@ export default class DatePickerComponent extends Component {
                                             value={this.context.displayComponents[this.props.datePickerIndex]["datePickerWrapperAttributesId"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.datePickerIndex]["datePickerWrapperAttributesId"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.datePickerIndex]["datePickerWrapperAttributes"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.datePickerIndex]["datePickerWrapperAttributesWidth"]},
+                                                                    {"class": this.context.displayComponents[this.props.datePickerIndex]["datePickerWrapperAttributesClass"]},
+                                                                    {"id": this.context.displayComponents[this.props.datePickerIndex]["datePickerWrapperAttributesId"]}
+                                                                ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }

@@ -118,7 +118,7 @@ class Users{
     }
 
     public static function render( $args = array() ) {
-
+    
         $args = wp_parse_args($args, array(
             'user_id'	=> 0,
             'view'		=> 'edit',
@@ -156,111 +156,50 @@ class Users{
             $posttypes=$fieldGroup['location']['group_0'][0]['rule_0'][0]['param'];
             $operator=$fieldGroup['location']['group_0'][0]['rule_0'][1]['operator'];
             $posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value'];
+        
             if($operator=='is equal to') {
                 if($posttypes=='Current User'){
                     if($posttype=='logged_in'){
                         if(is_user_logged_in()){
-                            if( $fieldGroup['style'] === 'default' ) {
-                                echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                            }
-                            
-                            // render
-                            echo $before;
-                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                            echo $after;	
+                            self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                         }
                     }
                     
                     else if($posttype=='viewing_front'){
-                        
                         if(!is_admin()){
-                            if( $fieldGroup['style'] === 'default' ) {
-                                echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                            }
-                            
-                            // render
-                            echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user');
-                            echo $after;
+                            self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                         }
-            
                     }
                     else if($posttype=='viewing_back'){
-                        
                         if(is_admin()){   
-                            if( $fieldGroup['style'] === 'default' ) {
-                                echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                            }
-                            
-                            // render
-                            echo $before;
-                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                            echo $after;
+                            self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                         }
                     }
                 }
                 if($posttypes=='Current User Role'){
                     if($posttype=='Administrator'){
                         if(current_user_can('administrator')) {
-                            if( $fieldGroup['style'] === 'default' ) {
-                                echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                            }
-                            
-                            // render
-                            echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                            echo $after;
+                            self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                         }
                     }
                     else if($posttype=='Editor'){	
                         if(current_user_can('editor')){
-                            
-                            if( $fieldGroup['style'] === 'default' ) {
-                                echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                            }
-                            
-                            // render
-                            echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                            echo $after;
+                            self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                         }
                     }
                     else if($posttype=='Author'){
-                        
                         if( current_user_can('author') ) {
-                            if( $fieldGroup['style'] === 'default' ) {
-                                echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                            }
-                            
-                            // render
-                            echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                            echo $after;
+                            self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                         }
                     }
                     else if($posttype=='Contributor'){
-                        
                         if( current_user_can('contributor')){
-                            if( $fieldGroup['style'] === 'default' ) {
-                                echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                            }
-                            
-                            // render
-                            echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                            echo $after;
+                            self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                         }
                     }
                     else if($posttype=='Subcriber'){
                         if( current_user_can('subscriber')){
-                            if( $fieldGroup['style'] === 'default' ) {
-                                echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                            }
-                            
-                            // render
-                            echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                            echo $after;
+                            self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                         }
                     }
                 }
@@ -272,14 +211,7 @@ class Users{
                             $roles = ( array ) $user->roles;
                             
                             if($roles){
-                                if( $fieldGroup['style'] === 'default' ) {
-                                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                                }
-                                
-                                // render
-                                echo $before;
-                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                                echo $after;
+                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                             }
                         }
                     }
@@ -289,14 +221,7 @@ class Users{
                             $roles = ( array ) $user->roles;
                             
                             if(in_array( 'administrator', $roles, true )){
-                                if( $fieldGroup['style'] === 'default' ) {
-                                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                                }
-                                
-                                // render
-                                echo $before;
-                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                                echo $after;
+                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                             }
                         }
                     }
@@ -306,14 +231,7 @@ class Users{
                             $roles = ( array ) $user->roles;
                             
                             if(in_array( 'editor', $roles, true )){
-                                if( $fieldGroup['style'] === 'default' ) {
-                                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                                }
-                                
-                                // render
-                                echo $before;
-                                self::$postInst->renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                                echo $after;
+                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                             }
                         }
                     }
@@ -323,14 +241,7 @@ class Users{
                             $roles = ( array ) $user->roles;
                             
                             if(in_array( 'author', $roles, true )){
-                                if( $fieldGroup['style'] === 'default' ) {
-                                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                                }
-                                
-                                // render
-                                echo $before;
-                                self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                                echo $after;
+                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                             }
                         }
                     }
@@ -340,14 +251,7 @@ class Users{
                             $roles = ( array ) $user->roles;
                             
                             if(in_array( 'contributor', $roles, true )){
-                                if( $fieldGroup['style'] === 'default' ) {
-                                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                                }
-                                
-                                // render
-                                echo $before;
-                                self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                                echo $after;
+                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                             }
                         }
                     }
@@ -357,66 +261,14 @@ class Users{
                             $roles = ( array ) $user->roles;
                             
                             if(in_array( 'subscriber', $roles, true )){
-                                if( $fieldGroup['style'] === 'default' ) {
-                                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                                }
-                                
-                                // render
-                                echo $before;
-                                self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                                echo $after;
+                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                             }
                         }
                     }
                 }
                 if($posttypes=='User Form'){
-                    if($posttype=='all'){
-                        
-                        if( $fieldGroup['style'] === 'default' ) {
-                            echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                        }
-                        
-                        // render
-                        echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                        echo $after;
-                        
-                    }
-                    else if($posttype=='add'){
-                        
-                        if( $fieldGroup['style'] === 'default' ) {
-                            echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                        }
-                        
-                        // render
-                        echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                        echo $after;
-                        
-                    }
-                    else if($posttype=='add/edit'){
-                        
-                        if( $fieldGroup['style'] === 'default' ) {
-                            echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                        }
-                        
-                        // render
-                        echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                        echo $after;
-                        
-                    }
-                    else if($posttype=='register'){
-                        
-                        if( $fieldGroup['style'] === 'default' ) {
-                            echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                        }
-                        
-                        // render
-                        echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                        echo $after;
-                        
+                    if($posttype == 'all' || $posttype == 'add' || $posttype == 'add/edit' || $posttype == 'register'){
+                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
                     }
                 }
             }
@@ -425,107 +277,44 @@ class Users{
                 if($posttypes=='Current User'){
                     if($posttype=='logged_in'){
                         if(!is_user_logged_in()){
-                            if( $fieldGroup['style'] === 'default' ) {
-                                echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                            }
-                            
-                            // render
-                            echo $before;
-                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                            echo $after;	
+                            self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    	
                         }
                     }
-                    
-                    else if($posttype=='viewing_front'){
-                        
+                    else if($posttype=='viewing_front'){  
                         if(is_admin()){
-                            if( $fieldGroup['style'] === 'default' ) {
-                                echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                            }
-                            
-                            // render
-                            echo $before;
-                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                            echo $after;
+                            self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
                         }
-            
                     }
                     else if($posttype=='viewing_back'){
-                        if(!is_admin()){
-                            
-                            if( $fieldGroup['style'] === 'default' ) {
-                                echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                            }
-                            
-                            // render
-                            echo $before;
-                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                            echo $after;
+                        if(!is_admin()){   
+                            self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
                         }
                     }
                 }
                 if($posttypes=='Current User Role'){
                     if($posttype=='Administrator'){
                         if(!current_user_can('administrator')) {
-                            if( $fieldGroup['style'] === 'default' ) {
-                                echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                            }
-                            
-                            // render
-                            echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                            echo $after;
+                            self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
                         }
                     }
                     else if($posttype=='Editor'){	
-                        if(!current_user_can('editor')){
-                            
-                            if( $fieldGroup['style'] === 'default' ) {
-                                echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                            }
-                            
-                            // render
-                            echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                            echo $after;
+                        if(!current_user_can('editor')){ 
+                            self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
                         }
                     }
-                    else if($posttype=='Author'){
-                        
+                    else if($posttype=='Author'){ 
                         if(! current_user_can('author') ) {
-                            if( $fieldGroup['style'] === 'default' ) {
-                                echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                            }
-                            
-                            // render
-                            echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                            echo $after;
+                            self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
                         }
                     }
                     else if($posttype=='Contributor'){
-                        
                         if( !current_user_can('contributor')){
-                            if( $fieldGroup['style'] === 'default' ) {
-                                echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                            }
-                            
-                            // render
-                            echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                            echo $after;
+                            self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
                         }
                     }
                     else if($posttype=='Subcriber'){
                         if( !current_user_can('subscriber')){
-                            if( $fieldGroup['style'] === 'default' ) {
-                                echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                            }
-                            
-                            // render
-                            echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                            echo $after;
+                            self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
                         }
                     }
                 }
@@ -537,14 +326,7 @@ class Users{
                             $roles = ( array ) $user->roles;
                             
                             if(!$roles){
-                                if( $fieldGroup['style'] === 'default' ) {
-                                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                                }
-                                
-                                // render
-                                echo $before;
-                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                                echo $after;
+                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
                             }
                         }
                     }
@@ -554,14 +336,7 @@ class Users{
                             $roles = ( array ) $user->roles;
                             
                             if(!in_array( 'administrator', $roles, true )){
-                                if( $fieldGroup['style'] === 'default' ) {
-                                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                                }
-                                
-                                // render
-                                echo $before;
-                            self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                                echo $after;
+                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
                             }
                         }
                     }
@@ -571,14 +346,7 @@ class Users{
                             $roles = ( array ) $user->roles;
                             
                             if(!in_array( 'editor', $roles, true )){
-                                if( $fieldGroup['style'] === 'default' ) {
-                                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                                }
-                                
-                                // render
-                                echo $before;
-                                self::$postInst->renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                                echo $after;
+                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
                             }
                         }
                     }
@@ -588,15 +356,7 @@ class Users{
                             $roles = ( array ) $user->roles;
                             
                             if(!in_array( 'author', $roles, true )){
-                                if( $fieldGroup['style'] === 'default' ) {
-                                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                                }
-                                
-                                // render
-                                echo $before;
-                                self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                                echo $after;
-                    
+                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
                             }
                         }
                     }
@@ -606,14 +366,7 @@ class Users{
                             $roles = ( array ) $user->roles;
                             
                             if(!in_array( 'contributor', $roles, true )){
-                                if( $fieldGroup['style'] === 'default' ) {
-                                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                                }
-                                
-                                // render
-                                echo $before;
-                                self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                                echo $after;
+                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
                             }
                         }
                     }
@@ -623,69 +376,28 @@ class Users{
                             $roles = ( array ) $user->roles;
                             
                             if(in_array( 'subscriber', $roles, true )){
-                                if( $fieldGroup['style'] === 'default' ) {
-                                    echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                                }
-                                
-                                // render
-                                echo $before;
-                                self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                                echo $after;
+                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
                             }
                         }
                     }
                 }
                 if($posttypes=='User Form'){
-                    if($posttype=='all'){
-                        
-                        if( $fieldGroup['style'] === 'default' ) {
-                            echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                        }
-                        
-                        // render
-                        echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                        echo $after;
-                        
-                    }
-                    else if($posttype=='add'){
-                        
-                        if( $fieldGroup['style'] === 'default' ) {
-                            echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                        }
-                        
-                        // render
-                        echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                        echo $after;
-                        
-                    }
-                    else if($posttype=='add/edit'){
-                        
-                        if( $fieldGroup['style'] === 'default' ) {
-                            echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                        }
-                        
-                        // render
-                        echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                        echo $after;
-                        
-                    }
-                    else if($posttype=='register'){
-                          
-                        if( $fieldGroup['style'] === 'default' ) {
-                            echo '<h2>' . $fieldGroup['title'] . '</h2>';
-                        }
-                        
-                        // render
-                        echo $before;
-                        self::$postInst-> renderFields( $fields, $post_id, $args['el'],'label', 'user' );
-                        echo $after;
-   
+                    if($posttype == 'all' || $posttype == 'add' || $posttype == 'add/edit' || $posttype == 'register'){
+                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
                     }
                 }
             }     
         }   
+    }
+
+    public function displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields){
+        if( $fieldGroup['style'] === 'default' ) {
+            echo '<h2>' . $fieldGroup['title'] . '</h2>';
+        }
+        
+        // render
+        echo $before;
+        self::$postInst->renderFields( $fields, $post_id, $args['el'],'label', 'user' );
+        echo $after;
     }
 }
