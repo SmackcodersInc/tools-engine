@@ -188,6 +188,10 @@ export default class ButtonGroupComponent extends Component {
                                                                     if(event.target.checked) {
                                                                         this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayoutHorizontal"] = event.target.checked;
                                                                         this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayoutVertical"] = false;
+                                                                        this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayout"] =  [   
+                                                                            {"vertical": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayoutVertical"]},
+                                                                            {"horizontal": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayoutHorizontal"]},
+                                                                        ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
@@ -203,6 +207,10 @@ export default class ButtonGroupComponent extends Component {
                                                                     if(event.target.checked) {
                                                                         this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayoutHorizontal"] = false;
                                                                         this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayoutVertical"] = event.target.checked;
+                                                                        this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayout"] =  [   
+                                                                            {"vertical": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayoutVertical"]},
+                                                                            {"horizontal": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayoutHorizontal"]},
+                                                                        ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
@@ -223,6 +231,11 @@ export default class ButtonGroupComponent extends Component {
                                                                         this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueValue"] = event.target.checked;
                                                                         this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueLabel"] = false;  
                                                                         this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueBothArray"] = false; 
+                                                                        this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValue"] =  [   
+                                                                            {"value": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueValue"]},
+                                                                            {"label": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueLabel"]},
+                                                                            {"bothArray": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueBothArray"]}
+                                                                        ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents);                                                                                                                                            
                                                                         console.log("Display Components", this.context.displayComponents);                                                                         
                                                                     } 
@@ -240,6 +253,11 @@ export default class ButtonGroupComponent extends Component {
                                                                         this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueValue"] = false;
                                                                         this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueLabel"] = event.target.checked;  
                                                                         this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueBothArray"] = false;
+                                                                        this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValue"] =  [   
+                                                                            {"value": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueValue"]},
+                                                                            {"label": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueLabel"]},
+                                                                            {"bothArray": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueBothArray"]}
+                                                                        ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents); 
                                                                     } 
@@ -257,6 +275,11 @@ export default class ButtonGroupComponent extends Component {
                                                                         this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueValue"] = false;
                                                                         this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueLabel"] = false;  
                                                                         this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueBothArray"] = event.target.checked;
+                                                                        this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValue"] =  [   
+                                                                            {"value": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueValue"]},
+                                                                            {"label": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueLabel"]},
+                                                                            {"bothArray": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueBothArray"]}
+                                                                        ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents); 
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }                                                          
@@ -297,6 +320,11 @@ export default class ButtonGroupComponent extends Component {
                                                             value={ this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesWidth"] } 
                                                             onChange={(event)=> { 
                                                                                     this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesWidth"] =event.target.value; 
+                                                                                    this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributes"] =  [   
+                                                                                        {"width": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesWidth"]},
+                                                                                        {"class": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesClass"]},
+                                                                                        {"id": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesId"]}
+                                                                                    ]
                                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                                     console.log("Display Components", this.context.displayComponents);
                                                                                 }
@@ -313,6 +341,11 @@ export default class ButtonGroupComponent extends Component {
                                                             value={this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesClass"]}
                                                             onChange={(event)=> { 
                                                                                     this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesClass"] = event.target.value; 
+                                                                                    this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributes"] =  [   
+                                                                                        {"width": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesWidth"]},
+                                                                                        {"class": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesClass"]},
+                                                                                        {"id": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesId"]}
+                                                                                    ]
                                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                                     console.log("Display Components", this.context.displayComponents);                                                                                    
                                                                                 }
@@ -329,6 +362,11 @@ export default class ButtonGroupComponent extends Component {
                                                             value={this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesId"]} 
                                                             onChange={(event)=> { 
                                                                                     this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesId"] =event.target.value;
+                                                                                    this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributes"] =  [   
+                                                                                        {"width": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesWidth"]},
+                                                                                        {"class": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesClass"]},
+                                                                                        {"id": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesId"]}
+                                                                                    ]
                                                                                     this.context.setDisplayComponents(this.context.displayComponents); 
                                                                                     console.log("Display Components", this.context.displayComponents);
                                                                                 }
