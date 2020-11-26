@@ -134,7 +134,10 @@ export default class LinkComponent extends Component {
                                                                     this.context.displayComponents[this.props.linkIndex]["linkLinkArray"] = event.target.checked; 
                                                                     this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"] = false; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    // this.context.displayComponents[this.props.linkIndex]["linkReturnValue"] = [ {"linkarray": this.context.displayComponents[this.props.linkIndex]["linkLinkArray"]}, {"linkurl": this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"]} ]; 
+                                                                    this.context.displayComponents[this.props.linkIndex]["linkReturnValue"] = [ 
+                                                                        {"linkarray": this.context.displayComponents[this.props.linkIndex]["linkLinkArray"]}, 
+                                                                        {"linkurl": this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"]} 
+                                                                    ]; 
                                                                     console.log("Display Components", this.context.displayComponents);
                                                                     
                                                                 } 
@@ -155,7 +158,10 @@ export default class LinkComponent extends Component {
                                                                     this.context.displayComponents[this.props.linkIndex]["linkLinkArray"] = false;
                                                                     this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"] = event.target.checked; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    // this.context.displayComponents[this.props.linkIndex]["linkReturnValue"] = [ {"linkarray": this.context.displayComponents[this.props.linkIndex]["linkLinkArray"]}, {"linkurl": this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"]} ]; 
+                                                                    this.context.displayComponents[this.props.linkIndex]["linkReturnValue"] = [ 
+                                                                        {"linkarray": this.context.displayComponents[this.props.linkIndex]["linkLinkArray"]}, 
+                                                                        {"linkurl": this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"]} 
+                                                                    ]; 
                                                                     console.log("Display Components", this.context.displayComponents);
                                                                 } 
                                                             }
@@ -198,6 +204,11 @@ export default class LinkComponent extends Component {
                                                     value={this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributesWidth"]}
                                                     onChange={(event)=>{ 
                                                                         this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributesWidth"] =event.target.value; 
+                                                                        this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributes"] =  [   
+                                                                            {"width": this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributesWidth"]},
+                                                                            {"class": this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributesClass"]},
+                                                                            {"id": this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributesId"]}
+                                                                        ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
@@ -215,6 +226,11 @@ export default class LinkComponent extends Component {
                                                     value={this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributesClass"]}
                                                     onChange={(event)=>{ 
                                                                         this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributesClass"] = event.target.value; 
+                                                                        this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributes"] =  [   
+                                                                            {"width": this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributesWidth"]},
+                                                                            {"class": this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributesClass"]},
+                                                                            {"id": this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributesId"]}
+                                                                        ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
@@ -231,6 +247,11 @@ export default class LinkComponent extends Component {
                                                     value={this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributesId"]} 
                                                     onChange={(event)=>{ 
                                                                         this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributesId"] =event.target.value; 
+                                                                        this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributes"] =  [   
+                                                                            {"width": this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributesWidth"]},
+                                                                            {"class": this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributesClass"]},
+                                                                            {"id": this.context.displayComponents[this.props.linkIndex]["linkWrapperAttributesId"]}
+                                                                        ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }

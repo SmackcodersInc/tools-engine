@@ -268,6 +268,10 @@ export default class PostObjectComponent extends Component {
                                                             if(event.target.checked) {
                                                                 this.context.displayComponents[this.props.postObjectIndex]["postObjectPostObject"] = event.target.checked; 
                                                                 this.context.displayComponents[this.props.postObjectIndex]["postObjectPostId"] = false; 
+                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectReturnFormat"] =  [   
+                                                                    {"postobject": this.context.displayComponents[this.props.postObjectIndex]["postObjectPostObject"]},
+                                                                    {"postid": this.context.displayComponents[this.props.postObjectIndex]["postObjectPostId"]},
+                                                                ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                             } 
                                                             console.log("Display Components", this.context.displayComponents);
@@ -284,6 +288,10 @@ export default class PostObjectComponent extends Component {
                                                             if(event.target.checked) {
                                                                 this.context.displayComponents[this.props.postObjectIndex]["postObjectPostId"] = event.target.checked; 
                                                                 this.context.displayComponents[this.props.postObjectIndex]["postObjectPostObject"] = false; 
+                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectReturnFormat"] =  [   
+                                                                    {"postobject": this.context.displayComponents[this.props.postObjectIndex]["postObjectPostObject"]},
+                                                                    {"postid": this.context.displayComponents[this.props.postObjectIndex]["postObjectPostId"]},
+                                                                ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
                                                             console.log("Display Components", this.context.displayComponents); 
@@ -326,6 +334,11 @@ export default class PostObjectComponent extends Component {
                                             value={this.context.displayComponents[this.props.postObjectIndex]["postObjectAreaWrapperAttributesWidth"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.postObjectIndex]["postObjectAreaWrapperAttributesWidth"] =event.target.value;
+                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectAreaWrapperAttributes"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.postObjectIndex]["postObjectAreaWrapperAttributesWidth"]},
+                                                                    {"class": this.context.displayComponents[this.props.postObjectIndex]["postObjectAreaWrapperAttributesClass"]},
+                                                                    {"id": this.context.displayComponents[this.props.postObjectIndex]["postObjectAreaWrapperAttributesId"]}
+                                                                ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
@@ -344,6 +357,11 @@ export default class PostObjectComponent extends Component {
                                             value={this.context.displayComponents[this.props.postObjectIndex]["postObjectAreaWrapperAttributesClass"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.postObjectIndex]["postObjectAreaWrapperAttributesClass"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectAreaWrapperAttributes"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.postObjectIndex]["postObjectAreaWrapperAttributesWidth"]},
+                                                                    {"class": this.context.displayComponents[this.props.postObjectIndex]["postObjectAreaWrapperAttributesClass"]},
+                                                                    {"id": this.context.displayComponents[this.props.postObjectIndex]["postObjectAreaWrapperAttributesId"]}
+                                                                ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
@@ -361,6 +379,11 @@ export default class PostObjectComponent extends Component {
                                             value={this.context.displayComponents[this.props.postObjectIndex]["postObjectAreaWrapperAttributesId"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.postObjectIndex]["postObjectAreaWrapperAttributesId"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectAreaWrapperAttributes"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.postObjectIndex]["postObjectAreaWrapperAttributesWidth"]},
+                                                                    {"class": this.context.displayComponents[this.props.postObjectIndex]["postObjectAreaWrapperAttributesClass"]},
+                                                                    {"id": this.context.displayComponents[this.props.postObjectIndex]["postObjectAreaWrapperAttributesId"]}
+                                                                ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
