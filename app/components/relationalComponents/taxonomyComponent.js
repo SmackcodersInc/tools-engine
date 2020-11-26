@@ -95,9 +95,10 @@ export default class TaxonomyComponent extends Component {
                                     type="text" 
                                     id="taxonomylabel" 
                                     name="taxonomylabel" 
-                                    value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomylabel"]}
+                                    value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyLabel"]}
                                     onChange={(event) => {
-                                                            this.context.displayComponents[this.props.taxonomyIndex]["taxonomylabel"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.taxonomyIndex]["taxonomyLabel"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -110,9 +111,10 @@ export default class TaxonomyComponent extends Component {
                                     type="text" 
                                     id="taxonomyname" 
                                     name="taxonomyname" 
-                                    value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyname"]}
+                                    value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyName"]}
                                     onChange={(event) => {
-                                                            this.context.displayComponents[this.props.taxonomyIndex]["taxonomyname"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.taxonomyIndex]["taxonomyName"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -125,8 +127,9 @@ export default class TaxonomyComponent extends Component {
                                     id="taxonomyinstructions" 
                                     name="taxonomyinstructions" rows="4" cols="25" 
                                     value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyInstructions"]}
-                                    onClick={(event)=>{ 
+                                    onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.taxonomyIndex]["taxonomyInstructions"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
@@ -142,6 +145,7 @@ export default class TaxonomyComponent extends Component {
                                     value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyRequired"]}
                                     onClick={(event)=>{ 
                                                         this.context.displayComponents[this.props.taxonomyIndex]["taxonomyRequired"] = event.target.checked; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents);
                                                     }
                                             } 
@@ -154,6 +158,7 @@ export default class TaxonomyComponent extends Component {
                                     options={this.optionsRelationTaxonomy} 
                                     onChange={(value) => {
                                                             this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTaxonomy"] = value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents);
                                                         }
                                             }
@@ -167,6 +172,7 @@ export default class TaxonomyComponent extends Component {
                                     options={this.optionsRelationAppearance} 
                                     onChange={(value) => { 
                                                             this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAppearance"] = value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents);
                                                         }
                                             }
@@ -179,15 +185,13 @@ export default class TaxonomyComponent extends Component {
                                         type="checkbox" 
                                         value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyCreateTerms"]}
                                         onClick={(event)=>{
+                                                            this.context.displayComponents[this.props.taxonomyIndex]["taxonomyCreateTerms"] = event.target.checked;
+                                                            console.log("Display Components", this.context.displayComponents);
                                                             if(event.target.checked){
                                                                 this.setState({createTermsRelation: "yes"}); 
-                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomyCreateTerms"] = event.target.checked; 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             } 
                                                             else {
                                                                 this.setState({createTermsRelation: "no"}); 
-                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomyCreateTerms"] = false; 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             } 
                                                         }
                                                 }
@@ -202,14 +206,12 @@ export default class TaxonomyComponent extends Component {
                                         type="checkbox" 
                                         value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomySaveTerms"]}
                                         onClick={(event)=>{
+                                                            this.context.displayComponents[this.props.taxonomyIndex]["taxonomySaveTerms"] = event.target.checked; 
+                                                            console.log("Display Components", this.context.displayComponents);
                                                             if(event.target.checked){
                                                                 this.setState({saveTermsRelation: "yes"}); 
-                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomySaveTerms"] = event.target.checked; 
-                                                                console.log("Display Components", this.context.displayComponents); 
                                                             } else {
                                                                 this.setState({saveTermsRelation: "no"}); 
-                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomySaveTerms"] = false; 
-                                                                console.log("Display Components", this.context.displayComponents); 
                                                             } 
                                                         }
                                                 }
@@ -224,14 +226,12 @@ export default class TaxonomyComponent extends Component {
                                         type="checkbox" 
                                         value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyLoadTerms"]}
                                         onClick={(event)=>{
+                                                            this.context.displayComponents[this.props.taxonomyIndex]["taxonomyLoadTerms"] = event.target.checked;
+                                                            console.log("Display Components", this.context.displayComponents);
                                                             if(event.target.checked){
                                                                 this.setState({loadTermsRelation: "yes"}); 
-                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomyLoadTerms"] = event.target.checked; 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             } else {
                                                                 this.setState({loadTermsRelation: "no"}); 
-                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomyLoadTerms"] = false; 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             } 
                                                         }
                                                 }
@@ -244,7 +244,7 @@ export default class TaxonomyComponent extends Component {
                                 <input 
                                     type="radio" 
                                     id="taxonomytermobject" 
-                                    value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermObject"]}
+                                    value="taxonomytermobject"
                                     checked={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermObject"]} 
                                     onClick={(event) => { 
                                                             if(event.target.checked){ 
@@ -260,7 +260,7 @@ export default class TaxonomyComponent extends Component {
                                 <input 
                                     type="radio" 
                                     id="taxonomytermid" 
-                                    value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermId"]}
+                                    value="taxonomytermid"
                                     checked={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermId"]} 
                                     onClick={(event) => { 
                                                             if(event.target.checked){ 
@@ -281,14 +281,12 @@ export default class TaxonomyComponent extends Component {
                                         type="checkbox" 
                                         value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyConditionalLogic"]}
                                         onClick={(event)=>{
+                                                            this.context.displayComponents[this.props.taxonomyIndex]["taxonomyConditionalLogic"] = event.target.checked;
+                                                            console.log("Display Components", this.context.displayComponents); 
                                                             if(event.target.checked){
                                                                 this.setState({conditionalLogic: "yes"}); 
-                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomyConditionalLogic"] = event.target.checked; 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             } else {
                                                                 this.setState({conditionalLogic: "no"}); 
-                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomyConditionalLogic"] = false; 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             } 
                                                         }
                                                 }
@@ -306,9 +304,10 @@ export default class TaxonomyComponent extends Component {
                                             type="number" 
                                             id="taxonomyareawrapperattributeswidth" 
                                             name="taxonomyareawrapperattributeswidth" 
-                                            value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyareawrapperattributeswidth"]}
+                                            value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesWidth"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomyareawrapperattributeswidth"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesWidth"] =event.target.value;
+                                                                this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -323,9 +322,10 @@ export default class TaxonomyComponent extends Component {
                                             type="text" 
                                             id="taxonomyareawrapperattributesclass" 
                                             name="taxonomyareawrapperattributesclass" 
-                                            value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyareawrapperattributesclass"]}
+                                            value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesClass"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomyareawrapperattributesclass"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesClass"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -339,9 +339,10 @@ export default class TaxonomyComponent extends Component {
                                             type="text" 
                                             id="taxonomyareawrapperattributesid" 
                                             name="taxonomyareawrapperattributesid" 
-                                            value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyareawrapperattributesid"]}
+                                            value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesId"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomyareawrapperattributesid"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesId"] =event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }

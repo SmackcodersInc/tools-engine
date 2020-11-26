@@ -77,9 +77,10 @@ export default class ImageComponent extends Component {
                                     type="text" 
                                     id="imagelabel" 
                                     name="imagelabel"
-                                    value={this.context.displayComponents[this.props.imageIndex]["imagelabel"] } 
+                                    value={this.context.displayComponents[this.props.imageIndex]["imageLabel"] } 
                                     onChange={(event) => {
-                                                            this.context.displayComponents[this.props.imageIndex]["imagelabel"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.imageIndex]["imageLabel"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -92,9 +93,10 @@ export default class ImageComponent extends Component {
                                     type="text" 
                                     id="imagename" 
                                     name="imagename" 
-                                    value={this.context.displayComponents[this.props.imageIndex]["imagename"] } 
+                                    value={this.context.displayComponents[this.props.imageIndex]["imageName"] } 
                                     onChange={(event) => {
-                                                            this.context.displayComponents[this.props.imageIndex]["imagename"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.imageIndex]["imageName"] = event.target.value;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -106,9 +108,10 @@ export default class ImageComponent extends Component {
                                     type="checkbox" 
                                     id="imagerequired" 
                                     name="imagerequired" 
-                                    value={this.context.displayComponents[this.props.imageIndex]["imagerequired"] } 
+                                    value={this.context.displayComponents[this.props.imageIndex]["imageRequired"] } 
                                     onClick={(event)=>{ 
-                                                        this.context.displayComponents[this.props.imageIndex]["imagerequired"] = event.target.checked; 
+                                                        this.context.displayComponents[this.props.imageIndex]["imageRequired"] = event.target.checked; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents);
                                                     }
                                             } 
@@ -120,49 +123,28 @@ export default class ImageComponent extends Component {
                                     className="form-control text-center" 
                                     id="imageinstructions" 
                                     name="imageinstructions" rows="4" cols="25"
-                                    value={this.context.displayComponents[this.props.imageIndex]["imageinstructions"] } 
+                                    value={this.context.displayComponents[this.props.imageIndex]["imageInstructions"] } 
                                     onChange={(event)=>{ 
-                                                        this.context.displayComponents[this.props.imageIndex]["imageinstructions"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.imageIndex]["imageInstructions"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
                             </div> 
-                            <div className="form-group">
-                                <label for="imagerequired"><b>Required</b></label><br></br>
-                                <label className="switch" for="imagerequired">
-                                    <input 
-                                        type="checkbox" 
-                                        id="imagerequired" 
-                                        name="imagerequired" 
-                                        value={this.context.displayComponents[this.props.imageIndex]["imagerequired"] } 
-                                        onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.imageIndex]["imagerequired"] = event.target.checked;  
-                                                            if(event.target.checked) { 
-                                                                this.setState({toggleDisplay: "yes"}); 
-                                                            } 
-                                                            else {
-                                                                this.setState({toggleDisplay: "no"}); 
-                                                            }
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                </label>
-                            </div>
                             <div className="form-group"> 
                                 <label><b>Return Format</b></label><br></br>
                                 
                                     <input 
                                         type="radio" 
                                         id="imagearrayreturnvalue" 
-                                        value={this.context.displayComponents[this.props.imageIndex]["radiobuttonimagearray"] } 
-                                        checked={this.context.displayComponents[this.props.imageIndex]["radiobuttonimagearray"]} 
+                                        value="imagearrayreturnvalue" 
+                                        checked={this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"]} 
                                         onClick={(event) => { 
                                                             if(event.target.checked){
-                                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonimagearray"] = event.target.value; 
-                                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonimageurl"] = false; 
-                                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonimageid"] = false; 
+                                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonImageUrl"] = false; 
+                                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonImageId"] = false; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
                                                             console.log("Display Components", this.context.displayComponents); 
@@ -174,13 +156,13 @@ export default class ImageComponent extends Component {
                                 <input 
                                     type="radio" 
                                     id="imageurlreturnvalue" 
-                                    value={this.context.displayComponents[this.props.imageIndex]["radiobuttonimageurl"] } 
-                                    checked={this.context.displayComponents[this.props.imageIndex]["radiobuttonimageurl"]}
+                                    value="imageurlreturnvalue"
+                                    checked={this.context.displayComponents[this.props.imageIndex]["radiobuttonImageUrl"]}
                                     onClick={(event) => { 
                                                             if(event.target.checked) { 
-                                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonimageurl"] = event.target.value; 
-                                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonimageid"] = false; 
-                                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonimagearray"] = false; 
+                                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonImageUrl"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonImageId"] = false; 
+                                                                this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"] = false; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
                                                             console.log("Display Components", this.context.displayComponents); 
@@ -192,13 +174,13 @@ export default class ImageComponent extends Component {
                                 <input 
                                     type="radio" 
                                     id="imageidarrayreturnvalue" 
-                                    value={this.context.displayComponents[this.props.imageIndex]["radiobuttonimageid"] } 
-                                    checked={this.context.displayComponents[this.props.imageIndex]["radiobuttonimageid"]} 
+                                    value="imageidarrayreturnvalue"
+                                    checked={this.context.displayComponents[this.props.imageIndex]["radiobuttonImageId"]} 
                                     onClick={(event) => { 
                                                         if(event.target.checked){
-                                                            this.context.displayComponents[this.props.imageIndex]["radiobuttonimageid"] = event.target.value; 
-                                                            this.context.displayComponents[this.props.imageIndex]["radiobuttonimagearray"] = false; 
-                                                            this.context.displayComponents[this.props.imageIndex]["radiobuttonimageurl"] = false; 
+                                                            this.context.displayComponents[this.props.imageIndex]["radiobuttonImageId"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"] = false; 
+                                                            this.context.displayComponents[this.props.imageIndex]["radiobuttonImageUrl"] = false; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                         }
                                                         console.log("Display Components", this.context.displayComponents); 
@@ -211,9 +193,10 @@ export default class ImageComponent extends Component {
                                 <label><b>Preview Size</b></label>
                                 <Select 
                                     options={this.optionsImagePreviewSize} 
-                                    value={this.context.displayComponents[this.props.imageIndex]["imagepreviewsize"] }
+                                    value={this.context.displayComponents[this.props.imageIndex]["imagePreviewSize"] }
                                     onChange={(value) => { 
-                                                        this.context.displayComponents[this.props.imageIndex]["imagepreviewsize"] = value; 
+                                                        this.context.displayComponents[this.props.imageIndex]["imagePreviewSize"] = value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); }}>
                                 </Select>
                             </div>
@@ -222,12 +205,12 @@ export default class ImageComponent extends Component {
                                 <input 
                                     type="radio" 
                                     id="libraryall" 
-                                    value={this.context.displayComponents[this.props.imageIndex]["libraryall"] } 
-                                    checked={this.context.displayComponents[this.props.imageIndex]["libraryall"]} 
+                                    value="libraryall" 
+                                    checked={this.context.displayComponents[this.props.imageIndex]["libraryAll"]} 
                                     onClick={(event)=>{ 
                                                         if(event.target.checked) { 
-                                                            this.context.displayComponents[this.props.imageIndex]["libraryall"] = event.target.value; 
-                                                            this.context.displayComponents[this.props.imageIndex]["libararyuploadtopost"] = false;
+                                                            this.context.displayComponents[this.props.imageIndex]["libraryAll"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.imageIndex]["libararyUploadtoPost"] = false;
                                                             this.context.setDisplayComponents(this.context.displayComponents); 
                                                         } 
                                                         console.log("Display Components", this.context.displayComponents);  
@@ -239,12 +222,12 @@ export default class ImageComponent extends Component {
                                 <input 
                                     type="radio" 
                                     id="libraryall" 
-                                    value={this.context.displayComponents[this.props.imageIndex]["libararyuploadtopost"] } 
-                                    checked={this.context.displayComponents[this.props.imageIndex]["libararyuploadtopost"]} 
+                                    value="libraryall"
+                                    checked={this.context.displayComponents[this.props.imageIndex]["libararyUploadtoPost"]} 
                                     onClick={(event)=>{ 
                                                         if(event.target.checked) { 
-                                                            this.context.displayComponents[this.props.imageIndex]["libararyuploadtopost"] = event.target.value; 
-                                                            this.context.displayComponents[this.props.imageIndex]["libraryall"] = false; 
+                                                            this.context.displayComponents[this.props.imageIndex]["libararyUploadtoPost"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.imageIndex]["libraryAll"] = false; 
                                                             this.context.setDisplayComponents(this.context.displayComponents); 
                                                         }
                                                         console.log("Display Components", this.context.displayComponents);  
@@ -264,9 +247,10 @@ export default class ImageComponent extends Component {
                                             type="number" 
                                             id="imageminimumwidth" 
                                             name="imageminimumwidth" 
-                                            value={this.context.displayComponents[this.props.imageIndex]["imageminimumwidth"] } 
+                                            value={this.context.displayComponents[this.props.imageIndex]["imageMinimumWidth"] } 
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.imageIndex]["imageminimumwidth"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.imageIndex]["imageMinimumWidth"] =event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -281,9 +265,10 @@ export default class ImageComponent extends Component {
                                             type="number" 
                                             id="imageminimumheight" 
                                             name="imageminimumheight" 
-                                            value={this.context.displayComponents[this.props.imageIndex]["imageminimumheight"] } 
+                                            value={this.context.displayComponents[this.props.imageIndex]["imageMinimumHeight"] } 
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.imageIndex]["imageminimumheight"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.imageIndex]["imageMinimumHeight"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -298,9 +283,10 @@ export default class ImageComponent extends Component {
                                             type="number" 
                                             id="imageminimumfilesize" 
                                             name="imageminimumfilesize" 
-                                            value={this.context.displayComponents[this.props.imageIndex]["imageminimumfilesize"] } 
+                                            value={this.context.displayComponents[this.props.imageIndex]["imageMinimumFileSize"] } 
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.imageIndex]["imageminimumfilesize"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.imageIndex]["imageMinimumFileSize"] =event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -321,9 +307,10 @@ export default class ImageComponent extends Component {
                                             type="number" 
                                             id="imagemaximumwidth" 
                                             name="imagemaximumwidth" 
-                                            value={this.context.displayComponents[this.props.imageIndex]["imagemaximumwidth"] } 
+                                            value={this.context.displayComponents[this.props.imageIndex]["imageMaximumWidth"] } 
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.imageIndex]["imagemaximumwidth"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.imageIndex]["imageMaximumWidth"] =event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -338,9 +325,10 @@ export default class ImageComponent extends Component {
                                             type="number" 
                                             id="imagemaximumheight" 
                                             name="imagemaximumheight" 
-                                            value={this.context.displayComponents[this.props.imageIndex]["imagemaximumheight"] } 
+                                            value={this.context.displayComponents[this.props.imageIndex]["imageMaximumHeight"] } 
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.imageIndex]["imagemaximumheight"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.imageIndex]["imageMaximumHeight"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -355,9 +343,10 @@ export default class ImageComponent extends Component {
                                             type="number" 
                                             id="imagemaximumfilesize" 
                                             name="imagemaximumfilesize" 
-                                            value={this.context.displayComponents[this.props.imageIndex]["imagemaximumfilesize"] } 
+                                            value={this.context.displayComponents[this.props.imageIndex]["imageMaximumFileSize"] } 
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.imageIndex]["imagemaximumfilesize"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.imageIndex]["imageMaximumFileSize"] =event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -375,9 +364,10 @@ export default class ImageComponent extends Component {
                                     type="text" 
                                     id="imagefiletype" 
                                     name="imagefiletype"
-                                    value={this.context.displayComponents[this.props.imageIndex]["imagefiletype"] }  
+                                    value={this.context.displayComponents[this.props.imageIndex]["imageFileType"] }  
                                     onChange={(event) => {
-                                                            this.context.displayComponents[this.props.imageIndex]["imagefiletype"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.imageIndex]["imageFileType"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -390,9 +380,10 @@ export default class ImageComponent extends Component {
                                     type="checkbox" 
                                     id="imageconditionallogic" 
                                     name="imageconditionallogic" 
-                                    value={this.context.displayComponents[this.props.imageIndex]["imageconditionallogic"] } 
+                                    value={this.context.displayComponents[this.props.imageIndex]["imageConditionalLogic"] } 
                                     onClick={(event)=>{
-                                                        this.context.displayComponents[this.props.imageIndex]["imageconditionallogic"] = event.target.checked;  
+                                                        this.context.displayComponents[this.props.imageIndex]["imageConditionalLogic"] = event.target.checked;  
+                                                        console.log("Display Components", this.context.displayComponents);
                                                         if(event.target.checked) { 
                                                             this.setState({toggleDisplay: "yes"}); 
                                                         } 
@@ -415,9 +406,10 @@ export default class ImageComponent extends Component {
                                             type="number" 
                                             id="imagewrapperattributeswidth" 
                                             name="imagewrapperattributeswidth" 
-                                            value={this.context.displayComponents[this.props.imageIndex]["imagewrapperattributeswidth"] } 
+                                            value={this.context.displayComponents[this.props.imageIndex]["imageWrapperAttributesWidth"] } 
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.imageIndex]["imagewrapperattributeswidth"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.imageIndex]["imageWrapperAttributesWidth"] =event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -432,9 +424,10 @@ export default class ImageComponent extends Component {
                                             type="text" 
                                             id="imagewrapperattributesclass" 
                                             name="imagewrapperattributesclass" 
-                                            value={this.context.displayComponents[this.props.imageIndex]["imagewrapperattributesclass"] } 
+                                            value={this.context.displayComponents[this.props.imageIndex]["imageWrapperAttributesClass"] } 
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.imageIndex]["imagewrapperattributesclass"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.imageIndex]["imageWrapperAttributesClass"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -448,9 +441,10 @@ export default class ImageComponent extends Component {
                                             type="text" 
                                             id="imagewrapperattributesid" 
                                             name="imagewrapperattributesid" 
-                                            value={this.context.displayComponents[this.props.imageIndex]["imagewrapperattributesid"] } 
+                                            value={this.context.displayComponents[this.props.imageIndex]["imageWrapperAttributesId"] } 
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.imageIndex]["imagewrapperattributesid"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.imageIndex]["imageWrapperAttributesId"] =event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }

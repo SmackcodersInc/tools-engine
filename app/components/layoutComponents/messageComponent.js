@@ -75,9 +75,10 @@ export default class MessageComponent extends Component {
                                     type="text" 
                                     id="messagelabel" 
                                     name="messagelabel" 
-                                    value={ this.context.displayComponents[this.props.messageIndex]["messagelabel"] }
+                                    value={ this.context.displayComponents[this.props.messageIndex]["messageLabel"] }
                                     onChange={(event) => { 
-                                                            this.context.displayComponents[this.props.messageIndex]["messagelabel"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.messageIndex]["messageLabel"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -90,9 +91,10 @@ export default class MessageComponent extends Component {
                                     type="text" 
                                     id="messagename" 
                                     name="messagename" 
-                                    value={ this.context.displayComponents[this.props.messageIndex]["messagename"] }
+                                    value={ this.context.displayComponents[this.props.messageIndex]["messageName"] }
                                     onChange={(event) => { 
-                                                            this.context.displayComponents[this.props.messageIndex]["messagename"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.messageIndex]["messageName"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -105,9 +107,10 @@ export default class MessageComponent extends Component {
                                     type="checkbox" 
                                     id="messagerequired" 
                                     name="messagerequired" 
-                                    value={ this.context.displayComponents[this.props.messageIndex]["messagerequired"] }
+                                    value={ this.context.displayComponents[this.props.messageIndex]["messageRequired"] }
                                     onClick={(event)=>{ 
-                                                        this.context.displayComponents[this.props.messageIndex]["messagerequired"] = event.target.checked; 
+                                                        this.context.displayComponents[this.props.messageIndex]["messageRequired"] = event.target.checked; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
@@ -119,9 +122,10 @@ export default class MessageComponent extends Component {
                                     className="form-control text-center" 
                                     id="messagearea" 
                                     name="messagearea" rows="4" cols="25"
-                                    value={ this.context.displayComponents[this.props.messageIndex]["messagearea"] }
+                                    value={ this.context.displayComponents[this.props.messageIndex]["messageArea"] }
                                     onChange={(event)=>{ 
-                                                        this.context.displayComponents[this.props.messageIndex]["messagearea"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.messageIndex]["messageArea"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
@@ -130,10 +134,15 @@ export default class MessageComponent extends Component {
                             <div className="form-group">
                                 <label><b>New Lines</b></label>
                                 <Select 
-                                    value={ this.context.displayComponents[this.props.messageIndex]["messagenewlines"] }
+                                    value={ this.context.displayComponents[this.props.messageIndex]["messageNewLines"] }
                                     options={this.optionsNewLine} 
-                                    onChange={(value) => { this.context.displayComponents[this.props.messageIndex]["messagenewlines"] = value; 
-                                    console.log("Display Components", this.context.displayComponents); }}>
+                                    onChange={(value) => { 
+                                                            this.context.displayComponents[this.props.messageIndex]["messageNewLines"] = value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                        }
+                                            }
+                                >
                                 </Select>
                             </div>
                             <div className="form-group">
@@ -143,9 +152,10 @@ export default class MessageComponent extends Component {
                                     type="checkbox" 
                                     id="messageareaescapehtml" 
                                     name="messageareaescapehtml" 
-                                    value={ this.context.displayComponents[this.props.messageIndex]["messageareaescapehtml"] }
+                                    value={ this.context.displayComponents[this.props.messageIndex]["messageAreaEscapeHtml"] }
                                     onClick={(event)=>{
-                                                        this.context.displayComponents[this.props.messageIndex]["messageareaescapehtml"] = event.target.checked;  
+                                                        this.context.displayComponents[this.props.messageIndex]["messageAreaEscapeHtml"] = event.target.checked;  
+                                                        console.log("Display Components", this.context.displayComponents);
                                                         if(event.target.checked) { 
                                                             this.setState({toggleDisplay: "yes"});
                                                         } 
@@ -165,9 +175,10 @@ export default class MessageComponent extends Component {
                                     type="checkbox" 
                                     id="messageareaconditionallogic" 
                                     name="messageareaconditionallogic" 
-                                    value={ this.context.displayComponents[this.props.messageIndex]["messageareaconditionallogic"] }
+                                    value={ this.context.displayComponents[this.props.messageIndex]["messageAreaConditionalLogic"] }
                                     onClick={(event)=>{
-                                                        this.context.displayComponents[this.props.messageIndex]["messageareaconditionallogic"] = event.target.checked;  
+                                                        this.context.displayComponents[this.props.messageIndex]["messageAreaConditionalLogic"] = event.target.checked;  
+                                                        console.log("Display Components", this.context.displayComponents);
                                                         if(event.target.checked) { 
                                                             this.setState({toggleDisplay: "yes"}); 
                                                         } 
@@ -190,9 +201,10 @@ export default class MessageComponent extends Component {
                                                 type="number" 
                                                 id="messageareawrapperattributeswidth" 
                                                 name="messageareawrapperattributeswidth" 
-                                                value={ this.context.displayComponents[this.props.messageIndex]["messageareawrapperattributeswidth"] }
+                                                value={ this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributesWidth"] }
                                                 onChange={(event)=>{ 
-                                                                    this.context.displayComponents[this.props.messageIndex]["messageareawrapperattributeswidth"] =event.target.value; 
+                                                                    this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributesWidth"] =event.target.value; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
                                                                     console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                         }
@@ -207,9 +219,10 @@ export default class MessageComponent extends Component {
                                                 type="text" 
                                                 id="messageareawrapperattributesclass" 
                                                 name="messageareawrapperattributesclass" 
-                                                value={ this.context.displayComponents[this.props.messageIndex]["messageareawrapperattributesclass"] }
+                                                value={ this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributesClass"] }
                                                 onChange={(event)=>{ 
-                                                                    this.context.displayComponents[this.props.messageIndex]["messageareawrapperattributesclass"] = event.target.value; 
+                                                                    this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributesClass"] = event.target.value; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
                                                                     console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                         }
@@ -223,9 +236,10 @@ export default class MessageComponent extends Component {
                                                 type="text" 
                                                 id="messageareawrapperattributesid" 
                                                 name="messageareawrapperattributesid" 
-                                                value={ this.context.displayComponents[this.props.messageIndex]["messageareawrapperattributesid"] }
+                                                value={ this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributesId"] }
                                                 onChange={(event)=>{ 
-                                                                    this.context.displayComponents[this.props.messageIndex]["messageareawrapperattributesid"] =event.target.value; 
+                                                                    this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributesId"] =event.target.value; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
                                                                     console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                         }

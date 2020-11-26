@@ -65,9 +65,10 @@ export default class OembedComponent extends Component {
                                     type="text" 
                                     id="oEmbedlabel" 
                                     name="oEmbedlabel" 
-                                    value={this.context.displayComponents[this.props.oEmbedIndex]["oEmbedlabel"]}
+                                    value={this.context.displayComponents[this.props.oEmbedIndex]["oEmbedLabel"]}
                                     onChange={(event) => {
-                                                            this.context.displayComponents[this.props.oEmbedIndex]["oEmbedlabel"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.oEmbedIndex]["oEmbedLabel"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -80,9 +81,10 @@ export default class OembedComponent extends Component {
                                     type="text" 
                                     id="oEmbedname" 
                                     name="oEmbedname" 
-                                    value={this.context.displayComponents[this.props.oEmbedIndex]["oEmbedname"]}
+                                    value={this.context.displayComponents[this.props.oEmbedIndex]["oEmbedName"]}
                                     onChange={(event) => {
-                                                            this.context.displayComponents[this.props.oEmbedIndex]["oEmbedname"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.oEmbedIndex]["oEmbedName"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents);
                                                         }
                                             }
@@ -95,9 +97,10 @@ export default class OembedComponent extends Component {
                                     type="checkbox" 
                                     id="oEmbedrequired" 
                                     name="oEmbedrequired" 
-                                    value={this.context.displayComponents[this.props.oEmbedIndex]["oEmbedrequired"]}
+                                    value={this.context.displayComponents[this.props.oEmbedIndex]["oEmbedRequired"]}
                                     onClick={(event)=>{ 
-                                                        this.context.displayComponents[this.props.oEmbedIndex]["oEmbedrequired"] = event.target.checked; 
+                                                        this.context.displayComponents[this.props.oEmbedIndex]["oEmbedRequired"] = event.target.checked; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
@@ -109,36 +112,15 @@ export default class OembedComponent extends Component {
                                     className="form-control text-center" 
                                     id="oembedinstructions" 
                                     name="oembedinstructions" rows="4" cols="25"
-                                    value={this.context.displayComponents[this.props.oEmbedIndex]["oembedinstructions"]}
+                                    value={this.context.displayComponents[this.props.oEmbedIndex]["oembedInstructions"]}
                                     onChange={(event)=>{ 
-                                                        this.context.displayComponents[this.props.oEmbedIndex]["oembedinstructions"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.oEmbedIndex]["oembedInstructions"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
                             </div> 
-                            <div className="form-group">
-                                <label for="oembedrequired"><b>Required</b></label><br></br>
-                                <label className="switch" for="oembedrequired">
-                                    <input 
-                                        type="checkbox" 
-                                        id="oembedrequired" 
-                                        name="oembedrequired" 
-                                        value={this.context.displayComponents[this.props.oEmbedIndex]["oembedrequired"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.oEmbedIndex]["oembedrequired"] = event.target.checked;  
-                                                            if(event.target.checked) { 
-                                                                this.setState({toggleDisplay: "yes"}); 
-                                                            } 
-                                                            else {
-                                                                this.setState({toggleDisplay: "no"}); 
-                                                            }
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                </label>
-                            </div>
                             <div className="form-group">   
                                 <label><b>Embed Size</b></label><br></br>
                                 <div className="d-flex">
@@ -148,9 +130,10 @@ export default class OembedComponent extends Component {
                                             type="number" 
                                             id="embedwidth" 
                                             name="embedwidth" 
-                                            value={this.context.displayComponents[this.props.oEmbedIndex]["embedwidth"]}
+                                            value={this.context.displayComponents[this.props.oEmbedIndex]["embedWidth"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.oEmbedIndex]["embedwidth"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.oEmbedIndex]["embedWidth"] =event.target.value;
+                                                                this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -164,9 +147,10 @@ export default class OembedComponent extends Component {
                                             type="number" 
                                             id="embedheight" 
                                             name="embedheight" 
-                                            value={this.context.displayComponents[this.props.oEmbedIndex]["embedheight"]}
+                                            value={this.context.displayComponents[this.props.oEmbedIndex]["embedHeight"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.oEmbedIndex]["embedheight"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.oEmbedIndex]["embedHeight"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -183,9 +167,10 @@ export default class OembedComponent extends Component {
                                     type="checkbox" 
                                     id="oembedconditionallogic" 
                                     name="oembedconditionallogic" 
-                                    value={this.context.displayComponents[this.props.oEmbedIndex]["oembedconditionallogic"]}
+                                    value={this.context.displayComponents[this.props.oEmbedIndex]["oembedConditionalLogic"]}
                                     onClick={(event)=>{
-                                                        this.context.displayComponents[this.props.oEmbedIndex]["oembedconditionallogic"] = event.target.checked;  
+                                                        this.context.displayComponents[this.props.oEmbedIndex]["oembedConditionalLogic"] = event.target.checked;  
+                                                        console.log("Display Components", this.context.displayComponents);
                                                         if(event.target.checked) { 
                                                             this.setState({toggleDisplay: "yes"}); 
                                                         } 
@@ -208,9 +193,10 @@ export default class OembedComponent extends Component {
                                             type="number" 
                                             id="oembedwrapperattributeswidth" 
                                             name="oembedwrapperattributeswidth" 
-                                            value={this.context.displayComponents[this.props.oEmbedIndex]["oembedwrapperattributeswidth"]}
+                                            value={this.context.displayComponents[this.props.oEmbedIndex]["oembedWrapperAttributesWidth"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.oEmbedIndex]["oembedwrapperattributeswidth"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.oEmbedIndex]["oembedWrapperAttributesWidth"] =event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -225,9 +211,10 @@ export default class OembedComponent extends Component {
                                             type="text" 
                                             id="oembedwrapperattributesclass" 
                                             name="oembedwrapperattributesclass" 
-                                            value={this.context.displayComponents[this.props.oEmbedIndex]["oembedwrapperattributesclass"]}
+                                            value={this.context.displayComponents[this.props.oEmbedIndex]["oembedWrapperAttributesClass"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.oEmbedIndex]["oembedwrapperattributesclass"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.oEmbedIndex]["oembedWrapperAttributesClass"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -241,9 +228,10 @@ export default class OembedComponent extends Component {
                                             type="text" 
                                             id="oembedwrapperattributesid" 
                                             name="oembedwrapperattributesid" 
-                                            value={this.context.displayComponents[this.props.oEmbedIndex]["oembedwrapperattributesid"]}
+                                            value={this.context.displayComponents[this.props.oEmbedIndex]["oembedWrapperAttributesId"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.oEmbedIndex]["oembedwrapperattributesid"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.oEmbedIndex]["oembedWrapperAttributesId"] =event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }

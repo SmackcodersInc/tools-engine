@@ -75,9 +75,9 @@ export default class SelectComponent extends Component {
                                         type="text" 
                                         id="selectlabel" 
                                         name="selectlabel"
-                                        value={ this.context.displayComponents[this.props.selectIndex]["selectlabel"] } 
+                                        value={ this.context.displayComponents[this.props.selectIndex]["selectLabel"] } 
                                         onChange={(event) =>    {
-                                                                    this.context.displayComponents[this.props.selectIndex]["selectlabel"] = event.target.value;
+                                                                    this.context.displayComponents[this.props.selectIndex]["selectLabel"] = event.target.value;
                                                                     this.context.setDisplayComponents(this.context.displayComponents); 
                                                                     console.log("Display Components", this.context.displayComponents); 
                                                                 }
@@ -91,9 +91,9 @@ export default class SelectComponent extends Component {
                                         type="text" 
                                         id="selectname" 
                                         name="selectname"
-                                        value={ this.context.displayComponents[this.props.selectIndex]["selectname"] } 
+                                        value={ this.context.displayComponents[this.props.selectIndex]["selectName"] } 
                                         onChange={(event) =>    {
-                                                                    this.context.displayComponents[this.props.selectIndex]["selectname"] = event.target.value;
+                                                                    this.context.displayComponents[this.props.selectIndex]["selectName"] = event.target.value;
                                                                     this.context.setDisplayComponents(this.context.displayComponents);  
                                                                     console.log("Display Components", this.context.displayComponents); 
                                                                 }
@@ -108,9 +108,9 @@ export default class SelectComponent extends Component {
                                             name="radiobuttoninstructions" 
                                             rows="4" 
                                             cols="25"
-                                            value={ this.context.displayComponents[this.props.radioButtonIndex]["radiobuttoninstructions"] } 
-                                            onClick={(event)=>  { 
-                                                                    this.context.displayComponents[this.props.radioButtonIndex]["radiobuttoninstructions"] = event.target.value;
+                                            value={ this.context.displayComponents[this.props.selectIndex]["radiobuttonInstructions"] } 
+                                            onChange={(event)=>  { 
+                                                                    this.context.displayComponents[this.props.selectIndex]["radiobuttonInstructions"] = event.target.value;
                                                                     this.context.setDisplayComponents(this.context.displayComponents); 
                                                                     console.log("Display Components", this.context.displayComponents); 
                                                                 }
@@ -124,9 +124,9 @@ export default class SelectComponent extends Component {
                                         type="checkbox" 
                                         id="selectrequired" 
                                         name="selectrequired" 
-                                        checked={ this.context.displayComponents[this.props.selectIndex]["selectrequired"] }
+                                        checked={ this.context.displayComponents[this.props.selectIndex]["selectRequired"] }
                                         onClick={(event)=>  { 
-                                                                this.context.displayComponents[this.props.selectIndex]["selectrequired"] = event.target.checked;
+                                                                this.context.displayComponents[this.props.selectIndex]["selectRequired"] = event.target.checked;
                                                                 this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
@@ -139,9 +139,9 @@ export default class SelectComponent extends Component {
                                 <textarea className="form-control rounded-0" 
                                             id="selectTextarea2" 
                                             rows="3"
-                                            value={ this.context.displayComponents[this.props.selectIndex]["selectchoices"] } 
+                                            value={ this.context.displayComponents[this.props.selectIndex]["selectChoices"] } 
                                             onChange={(event)=> {
-                                                                    this.context.displayComponents[this.props.selectIndex]["selectchoices"] = event.target.value; 
+                                                                    this.context.displayComponents[this.props.selectIndex]["selectChoices"] = event.target.value; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents); 
                                                                     console.log("Display Components", this.context.displayComponents);
                                                                 }
@@ -153,9 +153,9 @@ export default class SelectComponent extends Component {
                                 <textarea class="form-control rounded-0" 
                                             id="selectTextarea3" 
                                             rows="3"
-                                            value={ this.context.displayComponents[this.props.selectIndex]["selectdefaultValue"] }  
+                                            value={ this.context.displayComponents[this.props.selectIndex]["selectDefaultValue"] }  
                                             onChange={(event)=> {
-                                                                    this.context.displayComponents[this.props.selectIndex]["selectdefaultValue"] = event.target.value; 
+                                                                    this.context.displayComponents[this.props.selectIndex]["selectDefaultValue"] = event.target.value; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents); 
                                                                     console.log("Display Components", this.context.displayComponents);                                                                    
                                                                 }
@@ -166,10 +166,9 @@ export default class SelectComponent extends Component {
                                 <label><b>Allow Null?</b></label>
                                 <label className="switch">
                                     <input type="checkbox"
-                                        checked={ this.context.displayComponents[this.props.selectIndex]["selectallowNull"] } 
+                                        checked={ this.context.displayComponents[this.props.selectIndex]["selectAllowNull"] } 
                                         onClick={(event)=>  {
-                                                                this.context.displayComponents[this.props.selectIndex]["selectallowNull"] = event.target.checked; 
-                                                                this.context.setDisplayComponents(this.context.displayComponents); 
+                                                                this.context.displayComponents[this.props.selectIndex]["selectAllowNull"] = event.target.checked; 
                                                                 console.log("Display Components", this.context.displayComponents);
                                                                 if(event.target.checked){
                                                                     this.setState({allowNull: "yes"});                                                                    
@@ -189,8 +188,7 @@ export default class SelectComponent extends Component {
                                     <input type="checkbox"
                                         checked={this.context.displayComponents[this.props.selectIndex]["selectMultipleValues"]} 
                                         onClick={(event)=>  {
-                                                                this.context.displayComponents[this.props.selectIndex]["selectMultipleValues"] = event.target.checked; 
-                                                                this.context.setDisplayComponents(this.context.displayComponents); 
+                                                                this.context.displayComponents[this.props.selectIndex]["selectMultipleValues"] = event.target.checked;  
                                                                 console.log("Display Components", this.context.displayComponents);
                                                                 if(event.target.checked){
                                                                     this.setState({selectMultipleValues: "yes"});                                                                     
@@ -208,10 +206,9 @@ export default class SelectComponent extends Component {
                                 <label><b>Stylised UI</b></label>
                                 <label className="switch">
                                     <input type="checkbox"
-                                            checked={ this.context.displayComponents[this.props.selectIndex]["selectstylisedUI"] } 
+                                            checked={ this.context.displayComponents[this.props.selectIndex]["selectStylisedUI"] } 
                                             onClick={(event)=>  {
-                                                                    this.context.displayComponents[this.props.selectIndex]["selectstylisedUI"] = event.target.checked;
-                                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    this.context.displayComponents[this.props.selectIndex]["selectStylisedUI"] = event.target.checked;
                                                                     console.log("Display Components", this.context.displayComponents); 
                                                                     if(event.target.checked) {
                                                                         this.setState({stylisedUI: "yes"});                                                                         
@@ -227,10 +224,11 @@ export default class SelectComponent extends Component {
                             </div>
                             <div className="form-group">
                                 <label><b>Return Format</b></label>
-                                <Select value={this.context.displayComponents[this.props.selectIndex]["selectreturnFormat"]} 
+                                <Select value={this.context.displayComponents[this.props.selectIndex]["selectReturnFormat"]} 
                                         options={this.optionsReturnFormat} 
                                         onChange={  (value) => {
-                                                                    this.context.displayComponents[this.props.selectIndex]["selectreturnFormat"] = value; 
+                                                                    this.context.displayComponents[this.props.selectIndex]["selectReturnFormat"] = value;
+                                                                    this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 }
                                                 }
                                 />                  
@@ -240,14 +238,13 @@ export default class SelectComponent extends Component {
                                 <label className="switch">
                                     <input 
                                         type="checkbox"
-                                        checked={ this.context.displayComponents[this.props.selectIndex]["selectconditionalLogic"] } 
+                                        checked={ this.context.displayComponents[this.props.selectIndex]["selectConditionalLogic"] } 
                                         onClick={(event) => {
+                                                                this.context.displayComponents[this.props.selectIndex]["selectConditionalLogic"] = event.target.checked;
                                                                 if(event.target.checked){
                                                                     this.setState({conditionalLogic: "yes"}); 
-                                                                    this.context.displayComponents[this.props.selectIndex]["selectconditionalLogic"] = 1; 
                                                                 } else {
                                                                     this.setState({conditionalLogic: "no"}); 
-                                                                    this.context.displayComponents[this.props.selectIndex]["selectconditionalLogic"] = 0; 
                                                                 }  
                                                             }
                                                 }
@@ -265,9 +262,10 @@ export default class SelectComponent extends Component {
                                                 type="number" 
                                                 id="selectwrapperattributeswidth" 
                                                 name="selectwrapperattributeswidth" 
-                                                value={ this.context.displayComponents[this.props.selectIndex]["selectwrapperattributeswidth"] }
+                                                value={ this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesWidth"] }
                                                 onChange={(event)=> { 
-                                                                        this.context.displayComponents[this.props.selectIndex]["selectwrapperattributeswidth"] =event.target.value; 
+                                                                        this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesWidth"] =event.target.value; 
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                         }
@@ -281,9 +279,10 @@ export default class SelectComponent extends Component {
                                                 type="text" 
                                                 id="selectwrapperattributesclass" 
                                                 name="selectwrapperattributesclass"
-                                                value={ this.context.displayComponents[this.props.selectIndex]["selectwrapperattributesclass"] }
+                                                value={ this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesClass"] }
                                                 onChange={(event)=> {   
-                                                                        this.context.displayComponents[this.props.selectIndex]["selectwrapperattributesclass"] = event.target.value; 
+                                                                        this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesClass"] = event.target.value; 
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                         }
@@ -296,9 +295,10 @@ export default class SelectComponent extends Component {
                                                 className="form-control" 
                                                 type="text" id="selectwrapperattributesid" 
                                                 name="selectwrapperattributesid"
-                                                value={ this.context.displayComponents[this.props.selectIndex]["selectwrapperattributesid"] } 
+                                                value={ this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesId"] } 
                                                 onChange={(event)=>{ 
-                                                                        this.context.displayComponents[this.props.selectIndex]["selectwrapperattributesid"] =event.target.value; 
+                                                                        this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesId"] =event.target.value; 
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                         }

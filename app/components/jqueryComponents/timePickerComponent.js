@@ -64,9 +64,10 @@ export default class TimePickerComponent extends Component {
                                     type="text" 
                                     id="timepickerlabel" 
                                     name="timepickerlabel" 
-                                    value={this.context.displayComponents[this.props.timePickerIndex]["timepickerlabel"]}
+                                    value={this.context.displayComponents[this.props.timePickerIndex]["timePickerLabel"]}
                                     onChange={(event) => {
-                                                        this.context.displayComponents[this.props.timePickerIndex]["timepickerlabel"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.timePickerIndex]["timePickerLabel"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             }
@@ -79,9 +80,10 @@ export default class TimePickerComponent extends Component {
                                     type="text" 
                                     id="timepickername" 
                                     name="timepickername" 
-                                    value={this.context.displayComponents[this.props.timePickerIndex]["timepickername"]}
+                                    value={this.context.displayComponents[this.props.timePickerIndex]["timePickerName"]}
                                     onChange={(event) => {
-                                                            this.context.displayComponents[this.props.timePickerIndex]["timepickername"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.timePickerIndex]["timePickerName"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -94,9 +96,10 @@ export default class TimePickerComponent extends Component {
                                     type="checkbox" 
                                     id="timepickerrequired" 
                                     name="timepickerrequired" 
-                                    value={this.context.displayComponents[this.props.timePickerIndex]["timepickerrequired"]}
+                                    value={this.context.displayComponents[this.props.timePickerIndex]["timePickerRequired"]}
                                     onClick={(event)=>{ 
-                                                        this.context.displayComponents[this.props.timePickerIndex]["timepickerrequired"] = event.target.checked; 
+                                                        this.context.displayComponents[this.props.timePickerIndex]["timePickerRequired"] = event.target.checked; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents);
                                                     }
                                             } 
@@ -108,43 +111,22 @@ export default class TimePickerComponent extends Component {
                                     className="form-control text-center" 
                                     id="timepickerinstructions" 
                                     name="timepickerinstructions" rows="4" cols="25"
-                                    value={this.context.displayComponents[this.props.timePickerIndex]["timepickerinstructions"]}
+                                    value={this.context.displayComponents[this.props.timePickerIndex]["timePickerInstructions"]}
                                     onChange={(event)=>{ 
-                                                        this.context.displayComponents[this.props.timePickerIndex]["timepickerinstructions"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.timePickerIndex]["timePickerInstructions"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
                             </div> 
                             <div className="form-group">
-                                <label for="timepickerrequired"><b>Required</b></label><br></br>
-                                <label className="switch" for="timepickerrequired">
-                                    <input 
-                                        type="checkbox" 
-                                        id="timepickerrequired" 
-                                        name="timepickerrequired" 
-                                        value={this.context.displayComponents[this.props.timePickerIndex]["timepickerrequired"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.timePickerIndex]["timepickerrequired"] = event.target.checked;  
-                                                            if(event.target.checked) { 
-                                                                this.setState({toggleDisplay: "yes"}); 
-                                                            } 
-                                                            else {
-                                                                this.setState({toggleDisplay: "no"}); 
-                                                            }
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                </label>
-                            </div>
-                            <div className="form-group">
                                 <label><b>Display Format</b></label>
                                     <div className="d-flex">
                                         <input 
                                             type="radio" 
                                             id="timepickergiadisplayformat" 
-                                            value={this.context.displayComponents[this.props.timePickerIndex]["timePickerCheckedgiaDisplayFormat"]}
+                                            value="timepickergiadisplayformat"
                                             checked={this.context.displayComponents[this.props.timePickerIndex]["timePickerCheckedgiaDisplayFormat"]} 
                                             onClick={(event)=>{ 
                                                                 if(event.target.checked) {
@@ -165,7 +147,7 @@ export default class TimePickerComponent extends Component {
                                         <input 
                                             type="radio" 
                                             id="timepickerhisdisplayformat" 
-                                            value={this.context.displayComponents[this.props.timePickerIndex]["timePickerCheckedhisDisplayFormat"]}
+                                            value="timepickerhisdisplayformat"
                                             checked={this.context.displayComponents[this.props.timePickerIndex]["timePickerCheckedhisDisplayFormat"]} 
                                             onClick={(event)=>{ 
                                                                 if(event.target.checked) {
@@ -186,7 +168,7 @@ export default class TimePickerComponent extends Component {
                                         <input 
                                             type="radio" 
                                             id="timepickercustomdisplayformat" 
-                                            value={this.context.displayComponents[this.props.timePickerIndex]["timePickerCheckedCustomHourMinuteDisplayFormat"]} 
+                                            value="timepickercustomdisplayformat"
                                             checked={this.context.displayComponents[this.props.timePickerIndex]["timePickerCheckedCustomHourMinuteDisplayFormat"]} 
                                             onClick={(event)=>{ 
                                                                 if(event.target.checked) {
@@ -222,7 +204,7 @@ export default class TimePickerComponent extends Component {
                                         <input 
                                             type="radio" 
                                             id="timepickergiareturnformat" 
-                                            value={this.context.displayComponents[this.props.timePickerIndex]["timePickerCheckedgiaReturnFormat"]}
+                                            value="timepickergiareturnformat"
                                             checked={this.context.displayComponents[this.props.timePickerIndex]["timePickerCheckedgiaReturnFormat"]} 
                                             onClick={(event)=>{ 
                                                                 if(event.target.checked) {
@@ -243,7 +225,7 @@ export default class TimePickerComponent extends Component {
                                         <input 
                                             type="radio" 
                                             id="timepickerhisreturnformat" 
-                                            value={this.context.displayComponents[this.props.timePickerIndex]["timePickerCheckedhisReturnFormat"]}
+                                            value="timepickerhisreturnformat"
                                             checked={this.context.displayComponents[this.props.timePickerIndex]["timePickerCheckedhisReturnFormat"]} 
                                             onClick={(event)=>{ 
                                                                 if(event.target.checked) {
@@ -264,7 +246,7 @@ export default class TimePickerComponent extends Component {
                                         <input 
                                             type="radio" 
                                             id="timepickercustomreturnformat" 
-                                            value={this.context.displayComponents[this.props.timePickerIndex]["timePickerCheckedCustomHourMinuteReturnFormat"]}
+                                            value="timepickercustomreturnformat"
                                             checked={this.context.displayComponents[this.props.timePickerIndex]["timePickerCheckedCustomHourMinuteReturnFormat"]} 
                                             onClick={(event)=>{ 
                                                                 if(event.target.checked) {
@@ -301,9 +283,10 @@ export default class TimePickerComponent extends Component {
                                     type="checkbox" 
                                     id="timepickerconditionallogic" 
                                     name="timepickerconditionallogic" 
-                                    value={this.context.displayComponents[this.props.timePickerIndex]["timepickerconditionallogic"]}
+                                    value={this.context.displayComponents[this.props.timePickerIndex]["timePickerConditionalLogic"]}
                                     onClick={(event)=>{
-                                                        this.context.displayComponents[this.props.timePickerIndex]["timepickerconditionallogic"] = event.target.checked;  
+                                                        this.context.displayComponents[this.props.timePickerIndex]["timePickerConditionalLogic"] = event.target.checked; 
+                                                        console.log("Display Components", this.context.displayComponents);
                                                         if(event.target.checked) { 
                                                             this.setState({toggleDisplay: "yes"}); 
                                                         } 
@@ -326,9 +309,10 @@ export default class TimePickerComponent extends Component {
                                             type="number" 
                                             id="timepickerwrapperattributeswidth" 
                                             name="timepickerwrapperattributeswidth" 
-                                            value={this.context.displayComponents[this.props.timePickerIndex]["timepickerwrapperattributeswidth"]}
+                                            value={this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttributesWidth"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.timePickerIndex]["timepickerwrapperattributeswidth"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttributesWidth"] =event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -343,9 +327,10 @@ export default class TimePickerComponent extends Component {
                                             type="text" 
                                             id="timepickerwrapperattributesclass" 
                                             name="timepickerwrapperattributesclass" 
-                                            value={this.context.displayComponents[this.props.timePickerIndex]["timepickerwrapperattributesclass"]}
+                                            value={this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttributesClass"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.timePickerIndex]["timepickerwrapperattributesclass"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttributesClass"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -359,9 +344,10 @@ export default class TimePickerComponent extends Component {
                                             type="text" 
                                             id="timepickerwrapperattributesid" 
                                             name="timepickerwrapperattributesid" 
-                                            value={this.context.displayComponents[this.props.timePickerIndex]["timepickerwrapperattributesid"]}
+                                            value={this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttributesId"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.timePickerIndex]["timepickerwrapperattributesid"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttributesId"] =event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }

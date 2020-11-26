@@ -65,9 +65,10 @@ export default class FileComponent extends Component {
                                     type="text" 
                                     id="filelabel" 
                                     name="filelabel"
-                                    value={this.context.displayComponents[this.props.fileIndex]["filelabel"]} 
+                                    value={this.context.displayComponents[this.props.fileIndex]["fileLabel"]} 
                                     onChange={(event) => {
-                                                            this.context.displayComponents[this.props.fileIndex]["filelabel"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.fileIndex]["fileLabel"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -80,9 +81,10 @@ export default class FileComponent extends Component {
                                     type="text" 
                                     id="filename" 
                                     name="filename" 
-                                    value={this.context.displayComponents[this.props.fileIndex]["filename"]}
+                                    value={this.context.displayComponents[this.props.fileIndex]["fileName"]}
                                     onChange={(event) => {
-                                                            this.context.displayComponents[this.props.fileIndex]["filename"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.fileIndex]["fileName"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
@@ -95,9 +97,10 @@ export default class FileComponent extends Component {
                                     type="checkbox" 
                                     id="filerequired" 
                                     name="filerequired" 
-                                    value={this.context.displayComponents[this.props.fileIndex]["filerequired"]}
+                                    value={this.context.displayComponents[this.props.fileIndex]["fileRequired"]}
                                     onClick={(event)=>{ 
-                                                        this.context.displayComponents[this.props.fileIndex]["filerequired"] = event.target.checked; 
+                                                        this.context.displayComponents[this.props.fileIndex]["fileRequired"] = event.target.checked; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents);
                                                     }
                                             } 
@@ -109,49 +112,28 @@ export default class FileComponent extends Component {
                                     className="form-control text-center" 
                                     id="fileinstructions" 
                                     name="fileinstructions" rows="4" cols="25"
-                                    value={this.context.displayComponents[this.props.fileIndex]["fileinstructions"]}
+                                    value={this.context.displayComponents[this.props.fileIndex]["fileInstructions"]}
                                     onChange={(event)=>{ 
-                                                        this.context.displayComponents[this.props.fileIndex]["fileinstructions"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.fileIndex]["fileInstructions"] = event.target.value;
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
                             </div> 
-                            <div className="form-group">
-                                <label for="filerequired"><b>Required</b></label><br></br>
-                                <label className="switch" for="filerequired">
-                                    <input 
-                                        type="checkbox" 
-                                        id="filerequired" 
-                                        name="filerequired" 
-                                        value={this.context.displayComponents[this.props.fileIndex]["filerequired"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.fileIndex]["filerequired"] = event.target.checked;  
-                                                            if(event.target.checked) { 
-                                                                this.setState({toggleDisplay: "yes"}); 
-                                                            } 
-                                                            else {
-                                                                this.setState({toggleDisplay: "no"}); 
-                                                            }
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                </label>
-                            </div>
                             <div className="form-group"> 
                                 <label><b>Return Format</b></label><br></br>
                                 
                                     <input 
                                         type="radio" 
                                         id="filearrayreturnvalue" 
-                                        value={this.context.displayComponents[this.props.fileIndex]["radiobuttonfilearray"]}
-                                        checked={this.context.displayComponents[this.props.fileIndex]["radiobuttonfilearray"]} 
+                                        value="fileidarrayreturnvalue"
+                                        checked={this.context.displayComponents[this.props.fileIndex]["radiobuttonFileArray"]} 
                                         onClick={(event) => { 
                                                             if(event.target.checked){
-                                                                this.context.displayComponents[this.props.fileIndex]["radiobuttonfilearray"] = event.target.value; 
-                                                                this.context.displayComponents[this.props.fileIndex]["radiobuttonfileurl"] = false; 
-                                                                this.context.displayComponents[this.props.fileIndex]["radiobuttonfileid"] = false; 
+                                                                this.context.displayComponents[this.props.fileIndex]["radiobuttonFileArray"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.fileIndex]["radiobuttonFileUrl"] = false; 
+                                                                this.context.displayComponents[this.props.fileIndex]["radiobuttonFileId"] = false; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
                                                             console.log("Display Components", this.context.displayComponents); 
@@ -163,13 +145,13 @@ export default class FileComponent extends Component {
                                 <input 
                                     type="radio" 
                                     id="fileurlreturnvalue" 
-                                    value={this.context.displayComponents[this.props.fileIndex]["radiobuttonfileurl"]} 
-                                    checked={this.context.displayComponents[this.props.fileIndex]["radiobuttonfileurl"]}
+                                    value="fileidarrayreturnvalue" 
+                                    checked={this.context.displayComponents[this.props.fileIndex]["radiobuttonFileUrl"]}
                                     onClick={(event) => { 
                                                         if(event.target.checked) { 
-                                                            this.context.displayComponents[this.props.fileIndex]["radiobuttonfileurl"] = event.target.value; 
-                                                            this.context.displayComponents[this.props.fileIndex]["radiobuttonfileid"] = false; 
-                                                            this.context.displayComponents[this.props.fileIndex]["radiobuttonfilearray"] = false; 
+                                                            this.context.displayComponents[this.props.fileIndex]["radiobuttonFileUrl"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.fileIndex]["radiobuttonFileId"] = false; 
+                                                            this.context.displayComponents[this.props.fileIndex]["radiobuttonFileArray"] = false; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                         }
                                                         console.log("Display Components", this.context.displayComponents); 
@@ -181,13 +163,13 @@ export default class FileComponent extends Component {
                                 <input 
                                     type="radio" 
                                     id="fileidarrayreturnvalue" 
-                                    value={this.context.displayComponents[this.props.fileIndex]["radiobuttonfileid"] }
-                                    checked={this.context.displayComponents[this.props.fileIndex]["radiobuttonfileid"]} 
+                                    value="fileidarrayreturnvalue"
+                                    checked={this.context.displayComponents[this.props.fileIndex]["radiobuttonFileId"]} 
                                     onClick={(event) => { 
                                                         if(event.target.checked){
-                                                        this.context.displayComponents[this.props.fileIndex]["radiobuttonfileid"] = event.target.value; 
-                                                        this.context.displayComponents[this.props.fileIndex]["radiobuttonfilearray"] = false; 
-                                                        this.context.displayComponents[this.props.fileIndex]["radiobuttonfileurl"] = false;
+                                                        this.context.displayComponents[this.props.fileIndex]["radiobuttonFileId"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.fileIndex]["radiobuttonFileArray"] = false; 
+                                                        this.context.displayComponents[this.props.fileIndex]["radiobuttonFileUrl"] = false;
                                                         this.context.setDisplayComponents(this.context.displayComponents); 
                                                         }
                                                         console.log("Display Components", this.context.displayComponents); 
@@ -201,12 +183,12 @@ export default class FileComponent extends Component {
                                 <input 
                                     type="radio" 
                                     id="libraryall" 
-                                    value={this.context.displayComponents[this.props.fileIndex]["libraryall"] } 
-                                    checked={this.context.displayComponents[this.props.fileIndex]["libraryall"]} 
+                                    value="libraryall"
+                                    checked={this.context.displayComponents[this.props.fileIndex]["libraryAll"]} 
                                     onClick={(event)=>{ 
                                                         if(event.target.checked) { 
-                                                            this.context.displayComponents[this.props.fileIndex]["libraryall"] = event.target.value; 
-                                                            this.context.displayComponents[this.props.fileIndex]["libararyuploadtopost"] = false; 
+                                                            this.context.displayComponents[this.props.fileIndex]["libraryAll"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.fileIndex]["libararyUploadtoPost"] = false; 
                                                             this.context.setDisplayComponents(this.context.displayComponents); 
                                                         }
                                                         console.log("Display Components", this.context.displayComponents); 
@@ -218,12 +200,12 @@ export default class FileComponent extends Component {
                                 <input 
                                     type="radio" 
                                     id="libraryall" 
-                                    value={this.context.displayComponents[this.props.fileIndex]["libararyuploadtopost"] } 
-                                    checked={this.context.displayComponents[this.props.fileIndex]["libararyuploadtopost"]} 
+                                    value="libraryall" 
+                                    checked={this.context.displayComponents[this.props.fileIndex]["libararyUploadtoPost"]} 
                                     onClick={(event)=>{ 
                                                     if(event.target.checked) { 
-                                                        this.context.displayComponents[this.props.fileIndex]["libararyuploadtopost"] = event.target.value; 
-                                                        this.context.displayComponents[this.props.fileIndex]["libraryall"] = false; 
+                                                        this.context.displayComponents[this.props.fileIndex]["libararyUploadtoPost"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.fileIndex]["libraryAll"] = false; 
                                                         this.context.setDisplayComponents(this.context.displayComponents); 
                                                     }
                                                     console.log("Display Components", this.context.displayComponents); 
@@ -239,9 +221,10 @@ export default class FileComponent extends Component {
                                         type="number" 
                                         id="fileminimumsize" 
                                         name="fileminimumsize" 
-                                        value={this.context.displayComponents[this.props.fileIndex]["fileminimumsize"]}
+                                        value={this.context.displayComponents[this.props.fileIndex]["fileMinimumSize"]}
                                         onChange={(event)=>{ 
-                                                            this.context.displayComponents[this.props.fileIndex]["fileminimumsize"] =event.target.value; 
+                                                            this.context.displayComponents[this.props.fileIndex]["fileMinimumSize"] =event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents);
                                                         }
                                                 }
@@ -256,9 +239,10 @@ export default class FileComponent extends Component {
                                         type="number" 
                                         id="filemaximumsize" 
                                         name="filemaximumsize" 
-                                        value={this.context.displayComponents[this.props.fileIndex]["filemaximumsize"]}
+                                        value={this.context.displayComponents[this.props.fileIndex]["fileMaximumSize"]}
                                         onChange={(event)=>{ 
-                                                            this.context.displayComponents[this.props.fileIndex]["filemaximumsize"] =event.target.value; 
+                                                            this.context.displayComponents[this.props.fileIndex]["fileMaximumSize"] =event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents);
                                                         }
                                                 }
@@ -273,9 +257,10 @@ export default class FileComponent extends Component {
                                     type="text" 
                                     id="filefiletype" 
                                     name="filefiletype" 
-                                    value={this.context.displayComponents[this.props.fileIndex]["filefiletype"]}
+                                    value={this.context.displayComponents[this.props.fileIndex]["fileFileType"]}
                                     onChange={(event) => {
-                                                        this.context.displayComponents[this.props.fileIndex]["filefiletype"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.fileIndex]["fileFileType"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents);
                                                     }
                                             }
@@ -288,9 +273,10 @@ export default class FileComponent extends Component {
                                     type="checkbox" 
                                     id="fileconditionallogic" 
                                     name="fileconditionallogic" 
-                                    value={this.context.displayComponents[this.props.fileIndex]["fileconditionallogic"]}
+                                    value={this.context.displayComponents[this.props.fileIndex]["fileConditionalLogic"]}
                                     onClick={(event)=>{
-                                                        this.context.displayComponents[this.props.fileIndex]["fileconditionallogic"] = event.target.checked;  
+                                                        this.context.displayComponents[this.props.fileIndex]["fileConditionalLogic"] = event.target.checked;  
+                                                        console.log("Display Components", this.context.displayComponents);
                                                         if(event.target.checked) { 
                                                             this.setState({toggleDisplay: "yes"}); 
                                                         } 
@@ -313,9 +299,10 @@ export default class FileComponent extends Component {
                                             type="number" 
                                             id="filewrapperattributeswidth" 
                                             name="filewrapperattributeswidth" 
-                                            value={this.context.displayComponents[this.props.fileIndex]["filewrapperattributeswidth"]}
+                                            value={this.context.displayComponents[this.props.fileIndex]["fileWrapperAttributesWidth"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.fileIndex]["filewrapperattributeswidth"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.fileIndex]["fileWrapperAttributesWidth"] =event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -330,9 +317,10 @@ export default class FileComponent extends Component {
                                             type="text" 
                                             id="filewrapperattributesclass" 
                                             name="filewrapperattributesclass" 
-                                            value={this.context.displayComponents[this.props.fileIndex]["filewrapperattributesclass"]}
+                                            value={this.context.displayComponents[this.props.fileIndex]["fileWrapperAttributesClass"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.fileIndex]["filewrapperattributesclass"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.fileIndex]["fileWrapperAttributesClass"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -346,9 +334,10 @@ export default class FileComponent extends Component {
                                             type="text" 
                                             id="filewrapperattributesid" 
                                             name="filewrapperattributesid" 
-                                            value={this.context.displayComponents[this.props.fileIndex]["filewrapperattributesid"]}
+                                            value={this.context.displayComponents[this.props.fileIndex]["fileWrapperAttributesId"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.fileIndex]["filewrapperattributesid"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.fileIndex]["fileWrapperAttributesId"] =event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
