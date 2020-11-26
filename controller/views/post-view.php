@@ -24,6 +24,7 @@ class PostView
 		add_action('wp_ajax_smack_posttype_based_filter',array($this,'smack_posttype_based_filter'));
 		add_action('wp_ajax_smack_taxo_based_filter',array($this,'smack_taxo_based_filter'));
 		add_action('wp_ajax_smack_display_media',array($this,'smack_display_media'));
+		add_action('wp_ajax_smack_get_oembed_link',array($this,'smack_get_oembed_link'));	
 	}
 
 	public function smack_display_media(){
@@ -852,7 +853,7 @@ class PostView
 	}
 
 	public static function renderFieldWrap( $field, $element = 'div', $instruction = 'label' , $postID, $screen) {
-		
+	
 		$field = self::$ultimatefield->validateField( $field );
 		$field = self::$instance->prepareField( $field );
 		if( !$field ) {
@@ -1325,7 +1326,80 @@ class PostView
 		}
 
 		if($field['type']=='oEmbed'){
-			echo '<input type="url"  id="smack_oembed_field" name="smack_oembed_field" value="'.get_post_meta( get_the_ID(), 'smack_oembed_field', true ).'"/>';
+			//echo '<input type="url"  id="smack_oembed_field" name="smack_oembed_field" value="'.get_post_meta( get_the_ID(), 'smack_oembed_field', true ).'"/>';
+			?>
+				<label for="oembed"><b><?php echo $smack_field_label ?></b></label>
+			
+
+			<div class="form-group">
+				<!-- <input type="hidden" id="oembed_hidden" name=<?php echo $smack_field_name?> value=<?php echo $smack_field_value?> />
+				 -->
+				
+					<input class="form-control" type="text" id="oembed_input" placeholder="Enter Url.." name=<?php echo $smack_field_name?> value=<?php echo $smack_field_value?> />
+					
+					<!-- <button type="button" class="embed-button-close" id="embed-button-close-id" style="float:right; margin-bottom:100px" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button> -->
+				
+				
+				<?php 
+		
+				if( $smack_field_value ) {
+					?>
+						<script>
+							jQuery(document).ready(function($){
+								$("#testEmbed").hide();
+							});					
+						</script>
+					<?php
+			
+					echo self::$instance->wp_oembed_get($smack_field_value, 640, 390);
+				}else{ 
+					?>
+						<script>
+							jQuery(document).ready(function($){
+								$("#testEmbed").show();
+							});					
+						</script>
+					<?php
+				}
+				?>
+			</div>
+
+			<div id="testEmbed" class="border" style="text-align:center; height:100px; line-height:120px;">
+				<svg width="3em" height="3em" viewBox="0 0 16 16" class="bi bi-card-image" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+				<path fill-rule="evenodd" d="M14.5 3h-13a.5.5 0 0 0-.5.5v9c0 .013 0 .027.002.04V12l2.646-2.354a.5.5 0 0 1 .63-.062l2.66 1.773 3.71-3.71a.5.5 0 0 1 .577-.094L15 9.499V3.5a.5.5 0 0 0-.5-.5zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13zm4.502 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/>
+				</svg>
+			</div>
+
+			<div id="embedAppend"></div>
+
+			<script>
+				jQuery(document).ready(function($){
+					$("#oembed_input").change(function(){
+						var embedUrl = $("#oembed_input").val();
+						
+						$.ajax({
+							type: "POST",
+							url: ajaxurl,
+
+							data: {"action":"smack_get_oembed_link",
+								"embedUrl": embedUrl
+							},
+							
+							success: function(data){
+								console.log('data', JSON.parse(data));
+								var embedLink = JSON.parse(data);
+								
+								$("#testEmbed").hide();
+								$("#embedAppend").append(embedLink.embedLink);
+							}
+						});
+					});
+				});
+			</script>
+			
+			<?php
 		}
 
 		if($field['type'] == 'Link'){
@@ -1385,6 +1459,19 @@ class PostView
 		echo "</$inner_element>" . "\n";
 		echo "</$element>" . "\n";
 
+	}
+
+	public function smack_get_oembed_link(){
+		$get_embed_url = $_POST['embedUrl'];
+		$embed_link = self::$instance->wp_oembed_get($get_embed_url, 640, 390);
+		$response['embedLink'] = $embed_link;
+
+		?>
+		<input type="hidden" id="oembed_hidden" name="testooo" value=<?php echo $get_embed_url?> />
+		<?php		
+
+		echo wp_json_encode($response);
+		wp_die();		
 	}
 
 	public function get_all_terms(){
@@ -1605,7 +1692,8 @@ class PostView
 			// get emebed
 			$embed = $wp_embed->shortcode($res, $url);
 		
-		}		
+		}	
+		
 		// return
 		return $embed;
 	}
@@ -1618,7 +1706,7 @@ class PostView
 	}
 
 	public static function save_field_data( $post_id ) {
-
+	
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
 		if ( $parent_id = wp_is_post_revision( $post_id ) ) {
 			$post_id = $parent_id;

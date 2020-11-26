@@ -209,7 +209,7 @@ export default class SettingsIndex extends Component {
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;
             }
-            if(this.context.fieldTypeArray[i].field_name == "Number") {
+            if(this.context.displayComponents[i].field_name === "number") {
                     var val = [
                         {"ID": i},
                         {"label": (typeof this.context.displayComponents[i].numberLabel !== "undefined") ? this.context.displayComponents[i].numberLabel : "" },
@@ -231,10 +231,10 @@ export default class SettingsIndex extends Component {
                     var createdID = this.makeid(5);
                     obj[createdID] = val;
                     this.state.firstData[i] = obj;        
-                }
-            if(this.context.fieldTypeArray[i].field_name == "Range") {
+            }            
+            if(this.context.displayComponents[i].field_name === "range") {
                 var val = [
-                    {"ID": this.context.fieldIdArray[i]},
+                    {"ID": i},
                     {"label": (typeof this.context.displayComponents[i].rangeLabel !== "undefined") ? this.context.displayComponents[i].numberLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].rangeName !== "undefined") ? this.context.displayComponents[i].rangeName: "" },
                     {"type": "range" },
@@ -253,6 +253,27 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;        
+            }
+            if(this.context.displayComponents[i].field_name === "email") {
+                var val = [
+                    {"ID": i},
+                    {"label": (typeof this.context.displayComponents[i].emailLabel !== "undefined") ? this.context.displayComponents[i].emailLabel : "" },
+                    {"name": (typeof this.context.displayComponents[i].emailName !== "undefined") ? this.context.displayComponents[i].emailName: "" },
+                    {"type": "email"},
+                    {"instructions": (typeof this.context.displayComponents[i].emailInstructions !== "undefined") ? this.context.displayComponents[i].emailInstructions : "" },
+                    {"required": (typeof this.context.displayComponents[i].emailRequired !== "undefined") ? this.context.displayComponents[i].emailRequired : "" },
+                    {"default_value": (typeof this.context.displayComponents[i].emailDefaultValue !== "undefined") ? this.context.displayComponents[i].emailDefaultValue : "" },
+                    {"placeholder": (typeof this.context.displayComponents[i].emailPlaceholderText !== "undefined") ? this.context.displayComponents[i].emailPlaceholderText : "" },
+                    {"prepend": (typeof this.context.displayComponents[i].emailPrepend !== "undefined") ? this.context.displayComponents[i].emailPrepend : "" },
+                    {"append": (typeof this.context.displayComponents[i].emailAppend !== "undefined") ? this.context.displayComponents[i].emailAppend : "" },
+                    {"conditional_logic": (typeof this.context.displayComponents[i].emailConditionalLogic !== "undefined") ? this.context.displayComponents[i].emailConditionalLogic : "" },
+                    // {"wrapper": this.context.wrapperAttributesEmailArray[i]},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+
             }
         // for(var i =0; i<this.context.addedFieldsComponentArray.length; i++) {
         //     if(this.context.fieldTypeArray[i].value == "Text") {
