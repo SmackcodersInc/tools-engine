@@ -830,7 +830,7 @@ class PostView
 	}
 	
 	public static function renderFields( $fields, $post_id = 0, $el = 'div', $instruction = 'label', $screen = null ) {
-		
+
 		// Parameter order changed in ACF 5.6.9.
 		if( is_array($post_id) ) {
 			$args = func_get_args();
@@ -943,7 +943,7 @@ class PostView
 			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
 		}
 		
-		if($field['type'] =='Text'){
+		if($field['type'] =='text'){
 			$text_id = "wp-ultimate-custom-fields-text-" . $field['key'];
 			?><div id="<?php echo $text_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
 		}

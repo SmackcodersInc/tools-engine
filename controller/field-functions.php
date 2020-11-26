@@ -39,7 +39,7 @@ class UltimateFields
    
 	
 	public static function updateField( $field, $specific = array(),$action ) {
-			
+
 		$field = self::$instance->validateField( $field );
 		$field = wp_unslash( $field );        
 		$field = self::$groupInst->parseType( $field );
@@ -81,6 +81,7 @@ class UltimateFields
 		//remove_filter( 'content_save_pre', 'wp_targeted_link_rel' );
 		$save = wp_slash( $save );
 		$url1= admin_url('post.php?post=' . $field['parent'] . '&action=edit');
+
 		if($action == 'edit'){
 		 if( $field['ID'] != 0) {
 			wp_update_post( $save );
@@ -90,6 +91,7 @@ class UltimateFields
 		 }
 	    }
 	    else{
+			unset($save['ID']);
 			$field['ID'] = wp_insert_post( $save );
 		}       
 		
