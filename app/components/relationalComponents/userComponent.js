@@ -182,55 +182,70 @@ export default class UserComponent extends Component {
                                 type="radio" 
                                 id="valuereturnvalue" 
                                 value="valuereturnvalue"
-                                checked={this.context.displayComponents[this.props.userIndex]["radiobuttonValue"]} 
+                                checked={this.context.displayComponents[this.props.userIndex]["radiobuttonUserArray"]} 
                                 onClick={(event) => { 
                                                         if(event.target.checked){
-                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonValue"] = event.target.checked; 
-                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonLabel"] = false; 
-                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonBoth"] = false; 
+                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonUserArray"] = event.target.checked; 
+                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonUserObject"] = false; 
+                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonUserId"] = false;
+                                                            this.context.displayComponents[this.props.userIndex]["userRadioButtonReturnFormat"]=[
+                                                                {"userarray": this.context.displayComponents[this.props.userIndex]["radiobuttonUserArray"]},
+                                                                {"userobject": this.context.displayComponents[this.props.userIndex]["radiobuttonUserObject"]},
+                                                                {"userid": this.context.displayComponents[this.props.userIndex]["radiobuttonUserId"]},
+                                                            ];  
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                         }
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             />
-                            <label for="valuereturnvalue">Value</label>
+                            <label for="valuereturnvalue">User Array</label>
                             
                             <input 
                                 type="radio" 
                                 id="labelreturnvalue" 
                                 value="labelreturnvalue"
-                                checked={this.context.displayComponents[this.props.userIndex]["radiobuttonLabel"]}
+                                checked={this.context.displayComponents[this.props.userIndex]["radiobuttonUserObject"]}
                                 onClick={(event) => { 
                                                         if(event.target.checked) { 
-                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonLabel"] = event.target.checked; 
-                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonBoth"] = false; 
-                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonValue"] = false; 
+                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonUserObject"] = event.target.checked; 
+                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonUserId"] = false; 
+                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonUserArray"] = false; 
+                                                            this.context.displayComponents[this.props.userIndex]["userRadioButtonReturnFormat"]=[
+                                                                {"userarray": this.context.displayComponents[this.props.userIndex]["radiobuttonUserArray"]},
+                                                                {"userobject": this.context.displayComponents[this.props.userIndex]["radiobuttonUserObject"]},
+                                                                {"userid": this.context.displayComponents[this.props.userIndex]["radiobuttonUserId"]},
+                                                            ]; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                         } 
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         } 
                             />
-                            <label for="labelreturnvalue">Label</label>
+                            <label for="labelreturnvalue">User Object</label>
                           
                             <input 
                                 type="radio" 
                                 id="botharrayreturnvalue" 
                                 value="botharrayreturnvalue"
-                                checked={this.context.displayComponents[this.props.userIndex]["radiobuttonBoth"]} 
+                                checked={this.context.displayComponents[this.props.userIndex]["radiobuttonUserId"]} 
                                 onClick={(event) => { 
                                                         if(event.target.checked){
-                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonBoth"] = event.target.checked; 
-                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonValue"] = false; 
-                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonLabel"] = false; 
+                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonUserId"] = event.target.checked; 
+                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonUserArray"] = false; 
+                                                            this.context.displayComponents[this.props.userIndex]["radiobuttonUserObject"] = false; 
+                                                            this.context.displayComponents[this.props.userIndex]["userRadioButtonReturnFormat"]=[
+                                                                {"userarray": this.context.displayComponents[this.props.userIndex]["radiobuttonUserArray"]},
+                                                                {"userobject": this.context.displayComponents[this.props.userIndex]["radiobuttonUserObject"]},
+                                                                {"userid": this.context.displayComponents[this.props.userIndex]["radiobuttonUserId"]},
+                                                            ]; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                         }
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         } 
                             />
-                            <label for="botharrayreturnvalue">Both (Array)</label>
+                            <label for="botharrayreturnvalue">User Id</label>
                          
                         </div>
                         <div className="form-group">
@@ -269,6 +284,11 @@ export default class UserComponent extends Component {
                                             value={this.context.displayComponents[this.props.userIndex]["userAreaWrapperAttributesWidth"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.userIndex]["userAreaWrapperAttributesWidth"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.userIndex]["userAreaWrapperAttributes"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.userIndex]["userAreaWrapperAttributesWidth"]},
+                                                                    {"class": this.context.displayComponents[this.props.userIndex]["userAreaWrapperAttributesClass"]},
+                                                                    {"id": this.context.displayComponents[this.props.userIndex]["userAreaWrapperAttributesId"]}
+                                                                ] 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
@@ -287,6 +307,11 @@ export default class UserComponent extends Component {
                                             value={this.context.displayComponents[this.props.userIndex]["userAreaWrapperAttributesClass"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.userIndex]["userAreaWrapperAttributesClass"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.userIndex]["userAreaWrapperAttributes"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.userIndex]["userAreaWrapperAttributesWidth"]},
+                                                                    {"class": this.context.displayComponents[this.props.userIndex]["userAreaWrapperAttributesClass"]},
+                                                                    {"id": this.context.displayComponents[this.props.userIndex]["userAreaWrapperAttributesId"]}
+                                                                ] 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
@@ -304,6 +329,11 @@ export default class UserComponent extends Component {
                                             value={this.context.displayComponents[this.props.userIndex]["userAreaWrapperAttributesId"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.userIndex]["userAreaWrapperAttributesId"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.userIndex]["userAreaWrapperAttributes"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.userIndex]["userAreaWrapperAttributesWidth"]},
+                                                                    {"class": this.context.displayComponents[this.props.userIndex]["userAreaWrapperAttributesClass"]},
+                                                                    {"id": this.context.displayComponents[this.props.userIndex]["userAreaWrapperAttributesId"]}
+                                                                ] 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
