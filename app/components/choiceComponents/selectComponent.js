@@ -104,13 +104,13 @@ export default class SelectComponent extends Component {
                             <div class="form-group">
                                 <label for="selectinstructions" className="mr-2"><b>Instructions</b></label>
                                 <textarea className="form-control text-center" 
-                                            id="radiobuttoninstructions" 
-                                            name="radiobuttoninstructions" 
+                                            id="selectInstructions" 
+                                            name="selectInstructions" 
                                             rows="4" 
                                             cols="25"
-                                            value={ this.context.displayComponents[this.props.selectIndex]["radiobuttonInstructions"] } 
+                                            value={ this.context.displayComponents[this.props.selectIndex]["selectInstructions"] } 
                                             onChange={(event)=>  { 
-                                                                    this.context.displayComponents[this.props.selectIndex]["radiobuttonInstructions"] = event.target.value;
+                                                                    this.context.displayComponents[this.props.selectIndex]["selectInstructions"] = event.target.value;
                                                                     this.context.setDisplayComponents(this.context.displayComponents); 
                                                                     console.log("Display Components", this.context.displayComponents); 
                                                                 }
@@ -265,6 +265,11 @@ export default class SelectComponent extends Component {
                                                 value={ this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesWidth"] }
                                                 onChange={(event)=> { 
                                                                         this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesWidth"] =event.target.value; 
+                                                                        this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributes"] =  [   
+                                                                            {"width": this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesWidth"]},
+                                                                            {"class": this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesClass"]},
+                                                                            {"id": this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesId"]}
+                                                                        ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
@@ -282,6 +287,11 @@ export default class SelectComponent extends Component {
                                                 value={ this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesClass"] }
                                                 onChange={(event)=> {   
                                                                         this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesClass"] = event.target.value; 
+                                                                        this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributes"] =  [   
+                                                                            {"width": this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesWidth"]},
+                                                                            {"class": this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesClass"]},
+                                                                            {"id": this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesId"]}
+                                                                        ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
@@ -298,6 +308,11 @@ export default class SelectComponent extends Component {
                                                 value={ this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesId"] } 
                                                 onChange={(event)=>{ 
                                                                         this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesId"] =event.target.value; 
+                                                                        this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributes"] =  [   
+                                                                            {"width": this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesWidth"]},
+                                                                            {"class": this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesClass"]},
+                                                                            {"id": this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesId"]}
+                                                                        ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }

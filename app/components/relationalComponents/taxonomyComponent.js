@@ -250,6 +250,10 @@ export default class TaxonomyComponent extends Component {
                                                             if(event.target.checked){ 
                                                                 this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermObject"] = event.target.checked; 
                                                                 this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermId"] = false; 
+                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomyObject"] = [
+                                                                    { "termobject": this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermObject"] }, 
+                                                                    {"termid": this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermId"]} 
+                                                                ];
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                             } 
                                                             console.log("Display Components", this.context.displayComponents);
@@ -266,6 +270,10 @@ export default class TaxonomyComponent extends Component {
                                                             if(event.target.checked){ 
                                                                 this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermId"] = event.target.checked; 
                                                                 this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermObject"] = false; 
+                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomyObject"] = [
+                                                                    { "termobject": this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermObject"] }, 
+                                                                    {"termid": this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermId"]} 
+                                                                ];
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                             } 
                                                             console.log("Display Components", this.context.displayComponents);
@@ -307,6 +315,11 @@ export default class TaxonomyComponent extends Component {
                                             value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesWidth"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesWidth"] =event.target.value;
+                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributes"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesWidth"]},
+                                                                    {"class": this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesClass"]},
+                                                                    {"id": this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesId"]}
+                                                                ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
@@ -324,7 +337,12 @@ export default class TaxonomyComponent extends Component {
                                             name="taxonomyareawrapperattributesclass" 
                                             value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesClass"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesClass"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesClass"] = event.target.value;
+                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributes"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesWidth"]},
+                                                                    {"class": this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesClass"]},
+                                                                    {"id": this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesId"]}
+                                                                ] 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
@@ -342,6 +360,11 @@ export default class TaxonomyComponent extends Component {
                                             value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesId"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesId"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributes"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesWidth"]},
+                                                                    {"class": this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesClass"]},
+                                                                    {"id": this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesId"]}
+                                                                ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }

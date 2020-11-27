@@ -225,12 +225,16 @@ export default class RelationshipComponent extends Component {
                                         onClick={(event) => { 
                                                                 if(event.target.checked) { 
                                                                     this.context.displayComponents[this.props.relationshipIndex]["relationshipSearch"] = event.target.checked; 
-                                                                    this.context.setDisplayComponents(this.context.displayComponents[this.props.relationshipIndex]["relationshipSearch"]); 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 } else{ 
                                                                     this.context.displayComponents[this.props.relationshipIndex]["relationshipSearch"] = false; 
-                                                                    this.context.setDisplayComponents(this.context.displayComponents[this.props.relationshipIndex]["relationshipSearch"]); 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 } 
-                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipFilters"] = [{"search": this.context.displayComponents[this.props.relationshipIndex]["relationshipSearch"]}, {"posttype": this.context.displayComponents[this.props.relationshipIndex]["relationshipPostType"]}, {"taxonomy": this.context.displayComponents[this.props.relationshipIndex]["relationshipTaxonomy"]} ]; 
+                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipFilters"] = [
+                                                                    {"search": this.context.displayComponents[this.props.relationshipIndex]["relationshipSearch"]}, 
+                                                                    {"posttype": this.context.displayComponents[this.props.relationshipIndex]["relationshipPostType"]}, 
+                                                                    {"taxonomy": this.context.displayComponents[this.props.relationshipIndex]["relationshipTaxonomy"]} 
+                                                                ]; 
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 } 
@@ -244,12 +248,16 @@ export default class RelationshipComponent extends Component {
                                         onClick={(event) => { 
                                                                 if(event.target.checked) { 
                                                                     this.context.displayComponents[this.props.relationshipIndex]["relationshipPostType"] = event.target.checked; 
-                                                                    this.context.setDisplayComponents(this.context.displayComponents[this.props.relationshipIndex]["relationshipPostType"]); 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 } else{ 
                                                                     this.context.displayComponents[this.props.relationshipIndex]["relationshipPostType"] = false; 
-                                                                    this.context.setDisplayComponents(this.context.displayComponents[this.props.relationshipIndex]["relationshipPostType"]); 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 } 
-                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipFilters"] = [{"search": this.context.displayComponents[this.props.relationshipIndex]["relationshipSearch"]}, {"posttype": this.context.displayComponents[this.props.relationshipIndex]["relationshipPostType"]}, {"taxonomy": this.context.displayComponents[this.props.relationshipIndex]["relationshipTaxonomy"]} ]; 
+                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipFilters"] = [
+                                                                    {"search": this.context.displayComponents[this.props.relationshipIndex]["relationshipSearch"]}, 
+                                                                    {"posttype": this.context.displayComponents[this.props.relationshipIndex]["relationshipPostType"]}, 
+                                                                    {"taxonomy": this.context.displayComponents[this.props.relationshipIndex]["relationshipTaxonomy"]} 
+                                                                ]; 
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 } 
@@ -263,12 +271,16 @@ export default class RelationshipComponent extends Component {
                                         onClick={(event) => { 
                                                                 if(event.target.checked) { 
                                                                     this.context.displayComponents[this.props.relationshipIndex]["relationshipTaxonomy"] = event.target.checked; 
-                                                                    this.context.setDisplayComponents(this.context.displayComponents[this.props.relationshipIndex]["relationshipTaxonomy"]); 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
                                                                 } else{ 
                                                                     this.context.displayComponents[this.props.relationshipIndex]["relationshipTaxonomy"] = false; 
-                                                                    this.context.setDisplayComponents(this.context.displayComponents[this.props.relationshipIndex]["relationshipTaxonomy"]); 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
                                                                 } 
-                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipFilters"] = [{"search": this.context.displayComponents[this.props.relationshipIndex]["relationshipSearch"]}, {"posttype": this.context.displayComponents[this.props.relationshipIndex]["relationshipPostType"]}, {"taxonomy": this.context.displayComponents[this.props.relationshipIndex]["relationshipTaxonomy"]} ]; 
+                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipFilters"] = [
+                                                                    {"search": this.context.displayComponents[this.props.relationshipIndex]["relationshipSearch"]}, 
+                                                                    {"posttype": this.context.displayComponents[this.props.relationshipIndex]["relationshipPostType"]}, 
+                                                                    {"taxonomy": this.context.displayComponents[this.props.relationshipIndex]["relationshipTaxonomy"]} 
+                                                                ]; 
                                                                 console.log("Display Components", this.context.displayComponents); 
                                                             }
                                                 } 
@@ -276,7 +288,7 @@ export default class RelationshipComponent extends Component {
                                     <label for="taxonomy"> Taxonomy</label><br></br>
                             </div>
                             <div className="form-group">
-                                <label className="mr-2"><b>Elements</b></label>
+                                <label className="mr-2"><b>Elements</b></label><br></br>
                                 <input 
                                     type="checkbox" 
                                     id="search" 
@@ -285,9 +297,11 @@ export default class RelationshipComponent extends Component {
                                     onClick={(event) => { 
                                                             if(event.target.checked) { 
                                                                 this.context.displayComponents[this.props.relationshipIndex]["relationshipFeaturedImage"] = event.target.checked; 
-                                                                this.context.setDisplayComponents(this.context.displayComponents[this.props.relationshipIndex]["relationshipFeaturedImage"]); 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                             } 
-                                                            this.context.displayComponents[this.props.relationshipIndex]["relationshipElements"] = [ {"featuredimage": this.context.displayComponents[this.props.relationshipIndex]["relationshipFeaturedImage"]} ]; 
+                                                            this.context.displayComponents[this.props.relationshipIndex]["relationshipElements"] = [ 
+                                                                {"featuredimage": this.context.displayComponents[this.props.relationshipIndex]["relationshipFeaturedImage"]} 
+                                                            ]; 
                                                             console.log("Display Components", this.context.displayComponents);
                                                         }
                                             } 
@@ -337,6 +351,10 @@ export default class RelationshipComponent extends Component {
                                                             if(event.target.checked) { 
                                                                 this.context.displayComponents[this.props.relationshipIndex]["relationshipPostObject"] = event.target.checked; 
                                                                 this.context.displayComponents[this.props.relationshipIndex]["relationshipPostId"] = false; 
+                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipReturnFormat"] =  [   
+                                                                    {"postid": this.context.displayComponents[this.props.relationshipIndex]["relationshipPostId"]},
+                                                                    {"postobject": this.context.displayComponents[this.props.relationshipIndex]["relationshipPostObject"]},
+                                                                ]  
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
                                                             console.log("Display Components", this.context.displayComponents);
@@ -352,7 +370,11 @@ export default class RelationshipComponent extends Component {
                                     onClick ={(event) => { 
                                                             if(event.target.checked) { 
                                                                 this.context.displayComponents[this.props.relationshipIndex]["relationshipPostId"] = event.target.checked; 
-                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipPostObject"] = false;  
+                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipPostObject"] = false; 
+                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipReturnFormat"] =  [   
+                                                                    {"postid": this.context.displayComponents[this.props.relationshipIndex]["relationshipPostId"]},
+                                                                    {"postobject": this.context.displayComponents[this.props.relationshipIndex]["relationshipPostObject"]},
+                                                                ]  
                                                                 this.context.setDisplayComponents(this.context.displayComponents);    
                                                             }  
                                                             console.log("Display Components", this.context.displayComponents);
@@ -394,6 +416,11 @@ export default class RelationshipComponent extends Component {
                                             value={this.context.displayComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesWidth"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesWidth"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributes"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesWidth"]},
+                                                                    {"class": this.context.displayComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesClass"]},
+                                                                    {"id": this.context.displayComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesId"]}
+                                                                ] 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
@@ -411,7 +438,12 @@ export default class RelationshipComponent extends Component {
                                             name="relationshipareawrapperattributesclass" 
                                             value={this.context.displayComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesClass"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesClass"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesClass"] = event.target.value;
+                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributes"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesWidth"]},
+                                                                    {"class": this.context.displayComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesClass"]},
+                                                                    {"id": this.context.displayComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesId"]}
+                                                                ]  
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
@@ -429,6 +461,11 @@ export default class RelationshipComponent extends Component {
                                             value={this.context.displayComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesId"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesId"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributes"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesWidth"]},
+                                                                    {"class": this.context.displayComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesClass"]},
+                                                                    {"id": this.context.displayComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesId"]}
+                                                                ] 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
