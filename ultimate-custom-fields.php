@@ -47,7 +47,7 @@ function smack_duplicate(){
 	$get_parent_data = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE ID = $post_id AND post_type = 'ultimate-field-group' ", ARRAY_A);
 
 	$save = array(
-		'post_status'	=> 'publish',
+		'post_status'	=> $get_parent_data[0]['post_status'],
 		'post_type'		=> 'ultimate-field-group',
 		'post_title'	=> $get_parent_data[0]['post_title'] . ' (copy)',
 		'post_name'		=> $get_parent_data[0]['post_name'] . '-copy',

@@ -41,6 +41,7 @@ class Admin
 
 		add_action('admin_menu', array($this,'addpluginAdminmenu'));
 		add_action('init',	array(self::$instance, 'register_post_types'), 5);
+		add_action( 'init', array(self::$instance, 'register_post_status'), 5 );
 		add_action('current_screen',array(self::$instance, 'current_screen'));
 		add_action('admin_enqueue_scripts',array($this,'enqueueAdminScripts'));
 
@@ -113,6 +114,20 @@ class Admin
 			'show_in_menu'		=> false,
 		));
 
+	}
+
+	public static function register_post_status() {
+	
+		// Register the Disabled post status.
+		register_post_status('smack-disabled', array(
+			// 'label'                     => __( 'Inactive', 'acf' ),
+			'label'                     => 'Inactive',
+			'public'                    => true,
+			'exclude_from_search'       => false,
+			'show_in_admin_all_list'    => true,
+			'show_in_admin_status_list' => true,
+			'label_count'               => _n_noop( 'Inactive <span class="count">(%s)</span>', 'Inactive <span class="count">(%s)</span>', 'acf' ),
+		));
 	}
 
 	/**
