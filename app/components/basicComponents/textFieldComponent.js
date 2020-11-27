@@ -219,6 +219,12 @@ export default class TextFieldComponent extends Component {
                                                 value={this.context.displayComponents[this.props.textFieldIndex]["textWrapperAttributesWidth"]}
                                                 onChange={(event)=>{ 
                                                                     this.context.displayComponents[this.props.textFieldIndex]["textWrapperAttributesWidth"] =event.target.value; 
+                                                                    this.context.displayComponents[this.props.textFieldIndex]["textWrapperAttributes"] = [
+                                                                        { "width": this.context.displayComponents[this.props.textFieldIndex]["textWrapperAttributesWidth"] },
+                                                                        { "class": this.context.displayComponents[this.props.textFieldIndex]["textWrapperAttributesClass"] },
+                                                                        { "id": this.context.displayComponents[this.props.textFieldIndex]["textWrapperAttributesId"] }
+                                                                    ]
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
                                                                     console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                         }
@@ -235,6 +241,12 @@ export default class TextFieldComponent extends Component {
                                             value={this.context.displayComponents[this.props.textFieldIndex]["textWrapperAttributesClass"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.textFieldIndex]["textWrapperAttributesClass"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.textFieldIndex]["textWrapperAttributes"] = [
+                                                                    { "width": this.context.displayComponents[this.props.textFieldIndex]["textWrapperAttributesWidth"] },
+                                                                    { "class": this.context.displayComponents[this.props.textFieldIndex]["textWrapperAttributesClass"] },
+                                                                    { "id": this.context.displayComponents[this.props.textFieldIndex]["textWrapperAttributesId"] }
+                                                                ]
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -250,6 +262,12 @@ export default class TextFieldComponent extends Component {
                                             value={ this.context.displayComponents[this.props.textFieldIndex]["textWrapperAttributesId"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.textFieldIndex]["textWrapperAttributesId"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.textFieldIndex]["textWrapperAttributes"] = [
+                                                                    { "width": this.context.displayComponents[this.props.textFieldIndex]["textWrapperAttributesWidth"] },
+                                                                    { "class": this.context.displayComponents[this.props.textFieldIndex]["textWrapperAttributesClass"] },
+                                                                    { "id": this.context.displayComponents[this.props.textFieldIndex]["textWrapperAttributesId"] }
+                                                                ]
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
