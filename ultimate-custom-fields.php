@@ -38,6 +38,94 @@ add_action( 'admin_enqueue_scripts', 'Smackcoders\\ULTIMATECF\\specific_enqueue'
 require_once(__DIR__.'/admin-functions.php');
 require_once(__DIR__.'/plugin.php');
 
+add_filter( 'page_row_actions', 'Smackcoders\\ULTIMATECF\\remove_row_actions', 10, 2 );
+add_action('wp_ajax_smack_duplicate','Smackcoders\\ULTIMATECF\\smack_duplicate');
+
+function smack_duplicate(){
+	global $wpdb;
+	$post_id = $_POST['postId'];
+	$get_parent_data = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE ID = $post_id AND post_type = 'ultimate-field-group' ", ARRAY_A);
+
+	$save = array(
+		'post_status'	=> 'publish',
+		'post_type'		=> 'ultimate-field-group',
+		'post_title'	=> $get_parent_data[0]['post_title'] . ' (copy)',
+		'post_name'		=> $get_parent_data[0]['post_name'] . '-copy',
+		'post_excerpt'	=> $get_parent_data[0]['post_excerpt'] . '-copy',
+		'post_content'	=> $get_parent_data[0]['post_content'],
+		'menu_order'	=> $get_parent_data[0]['menu_order'],
+		'comment_status' => 'closed',
+		'ping_status'	=> 'closed',
+	);
+
+	$save = wp_slash( $save );
+	$new_id = wp_insert_post( $save );
+
+	$get_child_fields_data = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $post_id ", ARRAY_A);
+	foreach($get_child_fields_data as $child_fields_data){
+
+		$field_save = array(
+			'post_status'	=> 'publish',
+			'post_type'		=> 'smack-field',
+			'post_title'	=> $child_fields_data['post_title'],
+			'post_name'		=> $child_fields_data['post_name'],
+			'post_excerpt'	=> $child_fields_data['post_excerpt'],
+			'post_content'	=> $child_fields_data['post_content'],
+			'post_parent'	=> $new_id,
+			'menu_order'	=> $child_fields_data['menu_order'],
+		);
+		$field_save = wp_slash( $field_save );
+		$new_field_id = wp_insert_post( $field_save );
+
+	}
+
+	$response['success'] = true;
+	echo wp_json_encode($response);
+	wp_die();
+
+}
+
+function remove_row_actions( $actions, $post )
+{
+	
+    if( get_post_type() === 'ultimate-field-group' ){
+        unset( $actions['Quick Edit'] );
+		unset( $actions['inline hide-if-no-js'] );
+
+		$get_edit_data = $actions['edit'];
+		$get_post_id = $post->ID;
+		$actions['Duplicate'] = '<a href="#" title="" onclick="theFunction('.$get_post_id.');" rel="permalink">Duplicate</a>';
+		
+		?>
+			<script>
+				
+				function theFunction(postIds){
+					jQuery(document).ready(function($){
+						console.log('id', postIds);
+	
+						$.ajax({
+							type: "POST",
+							url: ajaxurl,
+
+							data: {"action":"smack_duplicate",
+								"postId": postIds
+							},
+							
+							success: function(data){
+								location.reload(true);
+							}
+						});
+					});	
+				}				
+			</script>
+
+		<?php
+
+		return $actions;
+    }
+}
+
+
 $ctrlExtensions = glob(__DIR__ . '/controller/*.php');
 
 foreach ($ctrlExtensions as $ctrlExtensionVal) {
