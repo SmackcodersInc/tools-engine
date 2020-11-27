@@ -76,7 +76,8 @@ export default class TextAreaComponent extends Component {
                                             name="textarealabel" 
                                             value={this.context.displayComponents[this.props.textAreaIndex]["textAreaLabel"]}
                                             onChange={(event) => {
-                                                                    this.context.displayComponents[this.props.textAreaIndex]["textAreaLabel"] = event.target.value; 
+                                                                    this.context.displayComponents[this.props.textAreaIndex]["textAreaLabel"] = event.target.value;
+                                                                    this.context.setDisplayComponents(this.context.displayComponents); 
                                                                     console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                     }
@@ -90,7 +91,8 @@ export default class TextAreaComponent extends Component {
                                             name="textareaname" 
                                             value={this.context.displayComponents[this.props.textAreaIndex]["textAreaName"]}
                                             onChange={(event) => {
-                                                                    this.context.displayComponents[this.props.textAreaIndex]["textAreaName"] = event.target.value; 
+                                                                    this.context.displayComponents[this.props.textAreaIndex]["textAreaName"] = event.target.value;
+                                                                    this.context.setDisplayComponents(this.context.displayComponents); 
                                                                     console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                     }
@@ -104,6 +106,7 @@ export default class TextAreaComponent extends Component {
                                             value={this.context.displayComponents[this.props.textAreaIndex]["textAreaInstructions"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.textAreaIndex]["textAreaInstructions"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     } 
@@ -118,7 +121,8 @@ export default class TextAreaComponent extends Component {
                                             name="textarearequired" 
                                             value={this.context.displayComponents[this.props.textAreaIndex]["textAreaRequired"]}
                                             onClick={(event)=>{ 
-                                                                this.context.displayComponents[this.props.textAreaIndex]["textAreaRequired"] = event.target.checked; 
+                                                                this.context.displayComponents[this.props.textAreaIndex]["textAreaRequired"] = event.target.checked;
+                                                                this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
@@ -132,6 +136,7 @@ export default class TextAreaComponent extends Component {
                                             value={this.context.displayComponents[this.props.textAreaIndex]["textAreaDefaultValue"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.textAreaIndex]["textAreaDefaultValue"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents); 
                                                             }
                                                     } 
@@ -144,7 +149,8 @@ export default class TextAreaComponent extends Component {
                                             id="textareaplaceholdertext" 
                                             value={this.context.displayComponents[this.props.textAreaIndex]["textAreaPlaceholderText"]}
                                             onChange={(event)=>{   
-                                                                this.context.displayComponents[this.props.textAreaIndex]["textAreaPlaceholderText"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.textAreaIndex]["textAreaPlaceholderText"] = event.target.value;
+                                                                this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 console.log("Display Components", this.context.displayComponents); 
                                                             }
                                                     } 
@@ -157,7 +163,8 @@ export default class TextAreaComponent extends Component {
                                             id="textareanumber" 
                                             value={this.context.displayComponents[this.props.textAreaIndex]["textAreaCharacterLimit"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.textAreaIndex]["textAreaCharacterLimit"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.textAreaIndex]["textAreaCharacterLimit"] = event.target.value;
+                                                                this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 console.log("Display Components", this.context.displayComponents); 
                                                             }
                                                     } 
@@ -172,6 +179,7 @@ export default class TextAreaComponent extends Component {
                                             value={this.context.displayComponents[this.props.textAreaIndex]["textAreaRows"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.textAreaIndex]["textAreaRows"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents); 
                                                             }
                                                     } 
@@ -183,7 +191,8 @@ export default class TextAreaComponent extends Component {
                                         <Select options={this.optionsNewLine} 
                                             value={this.context.displayComponents[this.props.textAreaIndex]["textAreaNewLines"]}
                                             onChange={(value) => { 
-                                                                this.context.displayComponents[this.props.textAreaIndex]["texAreaNewLines"] = value; 
+                                                                this.context.displayComponents[this.props.textAreaIndex]["texAreaNewLines"] = value;
+                                                                this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 console.log("Display Components", this.context.displayComponents); 
                                                             }
                                                     }
@@ -198,7 +207,8 @@ export default class TextAreaComponent extends Component {
                                             name="textareaconditionallogic"
                                             value={this.context.displayComponents[this.props.textAreaIndex]["textAreaConditionalLogic"]} 
                                             onClick={(event)=>{
-                                                                this.context.displayComponents[this.props.textAreaIndex]["textAreaConditionalLogic"] = event.target.checked;  
+                                                                this.context.displayComponents[this.props.textAreaIndex]["textAreaConditionalLogic"] = event.target.checked; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 if(event.target.checked) { 
                                                                     this.setState({toggleDisplay: "yes"}); 
                                                                 } 
@@ -223,6 +233,7 @@ export default class TextAreaComponent extends Component {
                                                         value={this.context.displayComponents[this.props.textAreaIndex]["textAreaWrapperAttributesWidth"]}
                                                         onChange={(event)=>{ 
                                                                             this.context.displayComponents[this.props.textAreaIndex]["textAreaWrapperAttributesWidth"] =event.target.value; 
+                                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                                             console.log("Display Components", this.context.displayComponents);
                                                                         }
                                                                 }
@@ -238,6 +249,7 @@ export default class TextAreaComponent extends Component {
                                                     value={this.context.displayComponents[this.props.textAreaIndex]["textAreaWrapperAttributesClass"]}
                                                     onChange={(event)=>{ 
                                                                         this.context.displayComponents[this.props.textAreaIndex]["textAreaWrapperAttributesClass"] = event.target.value; 
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                             }
@@ -252,6 +264,7 @@ export default class TextAreaComponent extends Component {
                                                     value={this.context.displayComponents[this.props.textAreaIndex]["textAreaWrapperattributesId"]}
                                                     onChange={(event)=>{ 
                                                                         this.context.displayComponents[this.props.textAreaIndex]["textAreaWrapperAttributesId"] =event.target.value; 
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                             }

@@ -92,9 +92,9 @@ export default class PasswordComponent extends Component {
                                     <textarea className="form-control text-center"
                                         id="passwordinstructions" 
                                         name="passwordinstructions" rows="4" cols="25" 
-                                        value={this.context.displayComponents[this.props.passwodIndex]["passwordInstructions"]}
+                                        value={this.context.displayComponents[this.props.passwordIndex]["passwordInstructions"]}
                                         onClick={(event)=>{ 
-                                                            this.context.displayComponents[this.props.passwodIndex]["passwordInstructions"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.passwordIndex]["passwordInstructions"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }

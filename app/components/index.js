@@ -132,7 +132,6 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["textName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
                         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        // this.context.displayComponents[i].type = {"label": response.data.fields[i].type, "value": response.data.fields[i].type};
                         this.context.displayComponents[i]["textInstructions"] = response.data.fields[i].instructions;
                         this.context.displayComponents[i]["textRequired"] = response.data.fields[i].required;
                         this.context.displayComponents[i]["textDefaultValue"] = response.data.fields[i].default_value;
@@ -153,7 +152,6 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["textAreaName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
                         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        // this.context.displayComponents[i].type = {"label": response.data.fields[i].type, "value": response.data.fields[i].type};
                         this.context.displayComponents[i]["textAreaInstructions"] = response.data.fields[i].instructions;
                         this.context.displayComponents[i]["textAreaRequired"] = response.data.fields[i].required;
                         this.context.displayComponents[i]["textAreaDefaultValue"] = response.data.fields[i].default_value;
@@ -164,7 +162,7 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["textAreaRows"] = response.data.fields[i].rows;
                         this.context.displayComponents[i]["textAreaNewLines"] = {"label": response.data.fields[i].newlines, "value": response.data.fields[i].newlines};
                         this.context.displayComponents[i]["textAreaConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["textWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                        // this.context.displayComponents[i]["textareaWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
                         this.setState({isPageRefresh: true});
@@ -176,7 +174,6 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["numberName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
                         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        // this.context.displayComponents[i].type = {"label": response.data.fields[i].type, "value": response.data.fields[i].type};
                         this.context.displayComponents[i]["numberInstructions"] = response.data.fields[i].instructions;
                         this.context.displayComponents[i]["numberRequired"] = response.data.fields[i].required;
                         this.context.displayComponents[i]["numberDefaultValue"] = response.data.fields[i].default_value;
@@ -187,11 +184,104 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["numberMaximumValue"] = response.data.fields[i].maximum_value;
                         this.context.displayComponents[i]["numberStepSize"] = response.data.fields[i].step_size;                    
                         this.context.displayComponents[i]["numberConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["textWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                        // this.context.displayComponents[i]["numberWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
                         this.setState({isPageRefresh: true});
                         document.getElementById("number").click();
+                    }
+                    if(response.data.fields[i].type === "range") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["rangeLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["rangeName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["rangeInstructions"] = response.data.fields[i].instructions;
+                        this.context.displayComponents[i]["rangeRequired"] = response.data.fields[i].required;
+                        this.context.displayComponents[i]["rangeDefaultValue"] = response.data.fields[i].default_value;
+                        this.context.displayComponents[i]["rangeMinimumValue"] = response.data.fields[i].minimum_value; 
+                        this.context.displayComponents[i]["rangeMaximumValue"] = response.data.fields[i].maximum_value;
+                        this.context.displayComponents[i]["rangeStepSize"] = response.data.fields[i].step_size; 
+                        this.context.displayComponents[i]["rangePrepend"] = response.data.fields[i].prepend;
+                        this.context.displayComponents[i]["rangeAppend"] = response.data.fields[i].append;            
+                        this.context.displayComponents[i]["rangeConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["rangeWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        this.setState({isPageRefresh: true});
+                        document.getElementById("range").click();
+                    }
+                    if(response.data.fields[i].type === "email") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["emailLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["emailName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["emailInstructions"] = response.data.fields[i].instructions;
+                        this.context.displayComponents[i]["emailRequired"] = response.data.fields[i].required;
+                        this.context.displayComponents[i]["emailDefaultValue"] = response.data.fields[i].default_value;
+                        this.context.displayComponents[i]["emailPlaceholderText"] = response.data.fields[i].placeholder;
+                        this.context.displayComponents[i]["emailPrepend"] = response.data.fields[i].prepend;
+                        this.context.displayComponents[i]["emailAppend"] = response.data.fields[i].append;
+                        this.context.displayComponents[i]["emailConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["emailWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        this.setState({isPageRefresh: true});
+                        document.getElementById("email").click();
+                    }
+                    if(response.data.fields[i].type === "url") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["urlLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["urlName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["urlInstructions"] = response.data.fields[i].instructions;
+                        this.context.displayComponents[i]["urlRequired"] = response.data.fields[i].required;
+                        this.context.displayComponents[i]["urlDefaultValue"] = response.data.fields[i].default_value;
+                        this.context.displayComponents[i]["urlPlaceholderText"] = response.data.fields[i].placeholder;
+                        this.context.displayComponents[i]["urlConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["urlWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        this.setState({isPageRefresh: true});
+                        document.getElementById("url").click();
+                    }
+                    if(response.data.fields[i].type === "password") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["passwordLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["passwordName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["passwordInstructions"] = response.data.fields[i].instructions;
+                        this.context.displayComponents[i]["passwordRequired"] = response.data.fields[i].required;
+                        this.context.displayComponents[i]["passwordPlaceholderText"] = response.data.fields[i].placeholder;
+                        this.context.displayComponents[i]["passwordPrepend"] = response.data.fields[i].prepend;
+                        this.context.displayComponents[i]["passwordAppend"] = response.data.fields[i].append;                        
+                        this.context.displayComponents[i]["passwwordConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["passwordWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        this.setState({isPageRefresh: true});
+                        document.getElementById("password").click();
+                    }
+                    if(response.data.fields[i].type === "password") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["passwordLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["passwordName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["passwordInstructions"] = response.data.fields[i].instructions;
+                        this.context.displayComponents[i]["passwordRequired"] = response.data.fields[i].required;
+                        this.context.displayComponents[i]["passwordPlaceholderText"] = response.data.fields[i].placeholder;
+                        this.context.displayComponents[i]["passwordPrepend"] = response.data.fields[i].prepend;
+                        this.context.displayComponents[i]["passwordAppend"] = response.data.fields[i].append;                        
+                        this.context.displayComponents[i]["passwwordConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["passwordWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        this.setState({isPageRefresh: true});
+                        document.getElementById("password").click();
                     }
                 }
                 for(var i=0; i<response.data.fields.length; i++) {
