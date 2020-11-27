@@ -207,6 +207,11 @@ export default class TrueFalseComponent extends Component {
                                                 value = { this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesWidth"] }
                                                 onChange={(event)=> { 
                                                                         this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesWidth"] =event.target.value; 
+                                                                        this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributes"] =  [   
+                                                                            {"width": this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesWidth"]},
+                                                                            {"class": this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesClass"]},
+                                                                            {"id": this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesId"]}
+                                                                        ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents); 
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
@@ -224,6 +229,11 @@ export default class TrueFalseComponent extends Component {
                                                 value = { this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesClass"] } 
                                                 onChange={(event)=> {   
                                                                         this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesClass"] = event.target.value; 
+                                                                        this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributes"] =  [   
+                                                                            {"width": this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesWidth"]},
+                                                                            {"class": this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesClass"]},
+                                                                            {"id": this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesId"]}
+                                                                        ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents); 
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
@@ -240,6 +250,11 @@ export default class TrueFalseComponent extends Component {
                                                 value={ this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesId"] }
                                                 onChange={(event)=>{ 
                                                                         this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesId"] =event.target.value; 
+                                                                        this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributes"] =  [   
+                                                                            {"width": this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesWidth"]},
+                                                                            {"class": this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesClass"]},
+                                                                            {"id": this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesId"]}
+                                                                        ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents); 
                                                                         console.log("Display Components", this.context.displayComponents);
                                                                     }
