@@ -82,6 +82,12 @@ public static 	function edit_attachment( $form_fields, $post ) {
 		
 		// loop
 		foreach( $fieldGroups as $fieldGroup ) {
+
+			// skip current loop if group is inactive
+            if(!$fieldGroup['active']){
+                continue;
+			}
+			
 			$posttypes=$fieldGroup['location']['group_0'][0]['rule_0'][0]['param'];
 				
 			$operator=$fieldGroup['location']['group_0'][0]['rule_0'][1]['operator'];

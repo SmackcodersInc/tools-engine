@@ -148,7 +148,12 @@ class Users{
         }
         
         foreach( $field_groups as $fieldGroup ) {
-            
+          
+            // skip current loop if group is inactive
+            if(!$fieldGroup['active']){
+                continue;
+            }
+                
             $fields = self::$fieldInst->getFields( $fieldGroup );
             if($fieldGroup['style']=='Standard (WP metabox)') {
                 $fieldGroup['style']='default';
@@ -156,7 +161,7 @@ class Users{
             $posttypes=$fieldGroup['location']['group_0'][0]['rule_0'][0]['param'];
             $operator=$fieldGroup['location']['group_0'][0]['rule_0'][1]['operator'];
             $posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value'];
-        
+      
             if($operator=='is equal to') {
                 if($posttypes=='Current User'){
                     if($posttype=='logged_in'){
@@ -391,6 +396,7 @@ class Users{
     }
 
     public function displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields){
+     
         if( $fieldGroup['style'] === 'default' ) {
             echo '<h2>' . $fieldGroup['title'] . '</h2>';
         }

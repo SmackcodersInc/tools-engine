@@ -104,6 +104,7 @@ class FieldGroup
 	}
 	
 	public static function postSave($post_id){
+	
 		global $wpdb;
 		$location=str_replace( "\\", "", $_POST['ultimate_field_group']);
 		$location=json_decode($location,true);

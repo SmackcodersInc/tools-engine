@@ -72,6 +72,7 @@ class PostView
 	}   
 
 	public static function add_meta_boxes( $post_type, $post ) {
+		
 		global $post;
 		$postboxes = array();
 		$fieldGroups = self::$groupInst->getFieldGroupsView(array(
@@ -81,7 +82,12 @@ class PostView
 	
 		if( $fieldGroups ) {
 			foreach( $fieldGroups as $fieldGroup ) {	
-                  
+			
+				// skip current loop if group is inactive
+				if(!$fieldGroup['active']){
+					continue;
+				}
+
 				$id = "ultimate-{$fieldGroup['key']}";			
 				$title = $fieldGroup['title'];				
 				$context = $fieldGroup['position'];		
@@ -830,8 +836,7 @@ class PostView
 	}
 	
 	public static function renderFields( $fields, $post_id = 0, $el = 'div', $instruction = 'label', $screen = null ) {
-
-		// Parameter order changed in ACF 5.6.9.
+		
 		if( is_array($post_id) ) {
 			$args = func_get_args();
 			$fields = $args[1];
@@ -942,8 +947,8 @@ class PostView
 		else{
 			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
 		}
-		
-		if($field['type'] =='text'){
+	
+		if($field['type'] == 'textfield'){
 			$text_id = "wp-ultimate-custom-fields-text-" . $field['key'];
 			?><div id="<?php echo $text_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
 		}
@@ -1711,7 +1716,7 @@ class PostView
 		if ( $parent_id = wp_is_post_revision( $post_id ) ) {
 			$post_id = $parent_id;
 		}
-
+		
 		if(empty($post_id)){
 			$post_id = $_POST['ID'];
 		}
