@@ -71,6 +71,7 @@ export default class Index extends Component {
     componentDidMount() {
         document.getElementById("postbox-container-1").style.display = "none";
         document.getElementById("postbox-container-2").style.width = "135%";
+        document.getElementById("title").style.display = "block";
         
         var ref = window.location.href;        
         var page = this.parseQueryString("?", ref);
@@ -265,23 +266,61 @@ export default class Index extends Component {
                         this.setState({isPageRefresh: true});
                         document.getElementById("password").click();
                     }
-                    if(response.data.fields[i].type === "password") {
+                    if(response.data.fields[i].type === "image") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["passwordLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["passwordName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["imageLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["imageName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
                         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["passwordInstructions"] = response.data.fields[i].instructions;
-                        this.context.displayComponents[i]["passwordRequired"] = response.data.fields[i].required;
-                        this.context.displayComponents[i]["passwordPlaceholderText"] = response.data.fields[i].placeholder;
-                        this.context.displayComponents[i]["passwordPrepend"] = response.data.fields[i].prepend;
-                        this.context.displayComponents[i]["passwordAppend"] = response.data.fields[i].append;                        
-                        this.context.displayComponents[i]["passwwordConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["passwordWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                        this.context.displayComponents[i]["imageInstructions"] = response.data.fields[i].instructions;
+                        this.context.displayComponents[i]["imageRequired"] = response.data.fields[i].required;
+                        this.context.displayComponents[i]["imageReturnFormat"] = response.data.fields[i].return_format;
+                        this.context.displayComponents[i]["imagePreviewSize"] = response.data.fields[i].preview_size;
+                        this.context.displayComponents[i]["imageLibrary"] = response.data.fields[i].library;                        
+                        this.context.displayComponents[i]["imageMinimum"] = response.data.fields[i].minimum;
+                        this.context.displayComponents[i]["imageMaximum"] = response.data.fields[i].maximum;
+                        this.context.displayComponents[i]["imageFileType"] = response.data.fields[i].allowed_file_types;
+                        this.context.displayComponents[i]["imageConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
                         this.setState({isPageRefresh: true});
                         document.getElementById("password").click();
+                    }
+                    if(response.data.fields[i].type === "file") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["fileLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["fileName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["fileInstructions"] = response.data.fields[i].instructions;
+                        this.context.displayComponents[i]["fileRequired"] = response.data.fields[i].required;
+                        this.context.displayComponents[i]["fileReturnFormat"] = response.data.fields[i].return_format;
+                        this.context.displayComponents[i]["imagePreviewSize"] = response.data.fields[i].preview_size;
+                        this.context.displayComponents[i]["imageLibrary"] = response.data.fields[i].library;                        
+                        this.context.displayComponents[i]["imageMinimum"] = response.data.fields[i].minimum;
+                        this.context.displayComponents[i]["imageMaximum"] = response.data.fields[i].maximum;
+                        this.context.displayComponents[i]["imageFileType"] = response.data.fields[i].allowed_file_types;
+                        this.context.displayComponents[i]["imageConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        this.setState({isPageRefresh: true});
+                        document.getElementById("password").click();
+                    }
+                    if(response.data.fields[i].type === "select") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["selectLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["selectName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["selectRequired"] = response.data.fields[i].required; 
+                        this.context.displayComponents[i]["selectInstructions"] = response.data.fields[i].instructions; 
+                        this.context.displayComponents[i]["selectReturnFormat"] = response.data.fields[i].return_format;
+                        this.context.displayComponents[i]["selectLibrary"] = response.data.fields[i].library; 
+                        this.context.displayComponents[i]["selectMinimum"] = response.data.fields[i].minimum;
+                        this.context.displayComponents[i]["selectMaximum"] = response.data.fields[i].maximum; 
+                        this.context.displayComponents[i]["imageFileType"] = response.data.fields[i].allowed_file_types;
                     }
                 }
                 for(var i=0; i<response.data.fields.length; i++) {
