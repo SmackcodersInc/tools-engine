@@ -10,7 +10,8 @@ export default class TextComponent extends Component {
         this.state = {
             textFieldLabel: this.props.textFieldLabel,
             textFieldName: this.props.textFieldName,
-            textFieldValue: this.props.textFieldValue              
+            textFieldValue: this.props.textFieldValue, 
+            textFieldPlaceholder: this.props.textFieldPlaceholder             
         }    
     }
 
@@ -19,7 +20,15 @@ export default class TextComponent extends Component {
         return(
             <div className="wp-ultimate-custom-fields" id="text">
                 <label style={{fontWeight: "bold"}} for="text">{this.props.textFieldLabel}</label><br></br>                
-                <input className="form-control" type="text" id="text" name={this.state.textFieldName} value={this.state.textFieldValue} onChange={(event)=>{this.setState({textFieldValue: event.target.value}); }} />                
+                <input 
+                    className="form-control" 
+                    type="text" 
+                    id="text" 
+                    name={this.state.textFieldName} 
+                    value={this.state.textFieldValue} 
+                    placeholder={this.state.textFieldPlaceholder} 
+                    onChange={(event)=>{this.setState({textFieldValue: event.target.value}); }} 
+                />                
             </div>
         )
     }

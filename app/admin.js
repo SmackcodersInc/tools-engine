@@ -177,6 +177,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         textFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
                         textFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         textFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        textFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
                         />
                     </AppProvider>
                             
@@ -206,6 +207,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         textareaFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
                         textareaFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         textareaFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        textareaFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
                         />
                     </AppProvider>
                             
@@ -235,6 +237,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         numberFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
                         numberFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         numberFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        numberFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
                         />
                     </AppProvider>
                             
@@ -293,6 +296,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         emailFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
                         emailFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         emailFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        emailFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
                         />
                     </AppProvider>
                             
@@ -322,6 +326,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         urlFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
                         urlFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         urlFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        urlFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
                         />
                     </AppProvider>
                             
@@ -351,6 +356,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         passwordFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
                         passwordFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         passwordFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        passwordFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
                         />
                     </AppProvider>
                             
