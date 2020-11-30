@@ -952,11 +952,11 @@ class PostView
 			$text_id = "wp-ultimate-custom-fields-text-" . $field['key'];
 			?><div id="<?php echo $text_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
 		}
-		if($field['type'] == 'Text Area'){
+		if($field['type'] == 'textarea'){
 			$textarea_id = "wp-ultimate-custom-fields-textarea-" . $field['key'];
 			?><div id="<?php echo $textarea_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
 		}
-		if($field['type'] =='Number'){
+		if($field['type'] =='number'){
 			$number_id = "wp-ultimate-custom-fields-number-" . $field['key'];
 			?><div id="<?php echo $number_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
 		}

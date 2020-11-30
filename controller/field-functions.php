@@ -83,12 +83,17 @@ class UltimateFields
 		$url1= admin_url('post.php?post=' . $field['parent'] . '&action=edit');
 
 		if($action == 'edit'){
-		 if( $field['ID'] != 0) {
-			wp_update_post( $save );
-		 } 
-		 else{
-			$field['ID'] = wp_insert_post( $save );
-		 }
+			if( $field['ID'] != 0) {
+				$update_result = wp_update_post( $save );
+				if($update_result == 0){
+					unset($save['ID']);
+					$field['ID'] = wp_insert_post( $save );
+				}
+			} 
+			else{
+				unset($save['ID']);
+				$field['ID'] = wp_insert_post( $save );
+			}
 	    }
 	    else{
 			unset($save['ID']);
