@@ -41,7 +41,7 @@ export default class RangeComponent extends Component {
                 ></i>
                 <i className="fa fa-copy float-right" 
                     onClick={(event) => {
-                                            this.context.displayComponents.splice(this.props.rangeIndex, 0, {"field_name": "number"}); 
+                                            this.context.displayComponents.splice(this.props.rangeIndex, 0, {"field_name": "range"}); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
                                         }
                             }

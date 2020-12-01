@@ -133,6 +133,10 @@ export default class OembedComponent extends Component {
                                             value={this.context.displayComponents[this.props.oEmbedIndex]["embedWidth"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.oEmbedIndex]["embedWidth"] =event.target.value;
+                                                                this.context.displayComponents[this.props.timePickerIndex]["embedSize"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.timePickerIndex]["embedWidth"]},
+                                                                    {"height": this.context.displayComponents[this.props.timePickerIndex]["embedHeight"]},
+                                                                ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
@@ -150,6 +154,10 @@ export default class OembedComponent extends Component {
                                             value={this.context.displayComponents[this.props.oEmbedIndex]["embedHeight"]}
                                             onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.oEmbedIndex]["embedHeight"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.timePickerIndex]["embedSize"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.timePickerIndex]["embedWidth"]},
+                                                                    {"height": this.context.displayComponents[this.props.timePickerIndex]["embedHeight"]},
+                                                                ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
