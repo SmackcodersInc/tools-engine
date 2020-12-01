@@ -10,7 +10,8 @@ export default class NumberComponent extends Component {
         this.state = {
             numberFieldLabel: this.props.numberFieldLabel,
             numberFieldName: this.props.numberFieldName,
-            numberFieldValue: this.props.numberFieldValue              
+            numberFieldValue: this.props.numberFieldValue,
+            numberFieldPlaceholder: this.props.numberFieldPlaceholder              
         }    
     }
 
@@ -19,7 +20,15 @@ export default class NumberComponent extends Component {
         return(
             <div className="wp-ultimate-custom-fields" id="number">
                 <label style={{fontWeight: "bold"}} for="number">{this.state.numberFieldLabel}</label><br></br>                
-                <input className="form-control" type="number" id="number" name={this.state.numberFieldName} value={this.state.numberFieldValue} onChange={(event)=>{this.setState({numberFieldValue: event.target.value}); }} />                
+                <input 
+                    className="form-control" 
+                    type="number" 
+                    id="number" 
+                    name={this.state.numberFieldName} 
+                    value={this.state.numberFieldValue} 
+                    placeholder={this.state.numberFieldPlaceholder} 
+                    onChange={(event)=>{this.setState({numberFieldValue: event.target.value}); }} 
+                />                
             </div>
         )
     }

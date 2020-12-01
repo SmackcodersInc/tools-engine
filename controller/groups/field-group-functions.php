@@ -277,7 +277,7 @@ class FieldGroup
 		if($action=='edit'){
 			$result['success']=true;
 		}
-		$fieldgrp_title=$wpdb->get_results("SELECT post_title from wp_posts where ID=$id");
+		$fieldgrp_title=$wpdb->get_results("SELECT post_title from {$wpdb->prefix}posts where ID=$id");
 	
 		$fieldGroup=self::$instance->getFieldGroup($id);
 		$fields=self::$fieldInst->getFields($fieldGroup);
