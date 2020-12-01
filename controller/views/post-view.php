@@ -947,6 +947,16 @@ class PostView
 			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
 		}
 	
+		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'Email' || $field['type'] == 'Url' || $field['type'] == 'Color Picker' || $field['type'] == 'Range' || $field['type'] == 'Select' || $field['type'] == 'Radio Button' || $field['type'] == 'True/False' || $field['type'] == 'Wysiwyg Editor'){
+			if($current_screen->action == 'add'){
+				$smack_field_value = $field['default_value'];
+			}
+		}
+
+		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'Email' || $field['type'] == 'Url' || $field['type'] == 'Password'){
+			$smack_field_placeholder = $field['placeholder'];
+		}
+
 		if($field['type'] == 'textfield'){
 			$text_id = "wp-ultimate-custom-fields-text-" . $field['key'];
 			?><div id="<?php echo $text_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
@@ -973,7 +983,7 @@ class PostView
 		}
 		if($field['type'] == 'password'){
 			$password_id = "wp-ultimate-custom-fields-password-" . $field['key'];
-			?><div id="<?php echo $password_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
+			?><div id="<?php echo $password_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>" data-placeholder="<?php echo $smack_field_placeholder ?>"></div><?php
 		}
 		if($field['type'] == 'datepicker'){
 			$datepicker_id = "wp-ultimate-custom-fields-datepicker-" . $field['key'];
@@ -1019,14 +1029,29 @@ class PostView
 			$temp = 0;
 
 			if(empty($smack_field_value)){
-				foreach($get_choices as $get_choice){
-					$get_choice_arr[$temp]['label'] = $get_choice;
-					if($temp == 0){
-						$get_choice_arr[$temp]['selected'] = true;
-					}else{
-						$get_choice_arr[$temp]['selected'] = false;
+				if($current_screen->action == 'add'){
+					if(!empty($field['default_value'])){
+						foreach($get_choices as $get_choice){
+							$get_choice_arr[$temp]['label'] = $get_choice;
+							if($field['default_value'] == $get_choice){
+								$get_choice_arr[$temp]['selected'] = true;
+							}else{
+								$get_choice_arr[$temp]['selected'] = false;
+							}
+							$temp++;
+						}
 					}
-					$temp++;
+				}
+				else{
+					foreach($get_choices as $get_choice){
+						$get_choice_arr[$temp]['label'] = $get_choice;
+						if($temp == 0){
+							$get_choice_arr[$temp]['selected'] = true;
+						}else{
+							$get_choice_arr[$temp]['selected'] = false;
+						}
+						$temp++;
+					}
 				}
 			}
 			else{
@@ -1049,6 +1074,13 @@ class PostView
 			if(empty($smack_field_value)){
 				$smack_field_value = [];
 			}
+
+			if($current_screen->action == 'add'){
+				if(!empty($field['default_value'])){
+					$smack_field_value = explode('n', $field['default_value']);
+				}
+			}
+
 			$get_choices = explode('n', $field['choices']);
 			?><div id="<?php echo $checkbox_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo htmlspecialchars(json_encode($smack_field_value), ENT_QUOTES, 'UTF-8'); ?>" data-params="<?php echo htmlspecialchars(json_encode($get_choices), ENT_QUOTES, 'UTF-8'); ?>"></div><?php
 		}
@@ -1715,7 +1747,7 @@ class PostView
 		if ( $parent_id = wp_is_post_revision( $post_id ) ) {
 			$post_id = $parent_id;
 		}
-		
+
 		if(empty($post_id)){
 			$post_id = $_POST['ID'];
 		}
