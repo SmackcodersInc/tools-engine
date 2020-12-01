@@ -152,7 +152,7 @@ class PostView
 						global $wpdb;
 						if($posttype=='publish'){
 							
-							$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='publish' AND post_type in('post','page')");
+							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='publish' AND post_type in('post','page')");
 						
 							$array = json_decode(json_encode($postid), true);
 							foreach($array as $key){
@@ -164,7 +164,7 @@ class PostView
 							
 						}
 						if($posttype=='future'){
-							$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='future' AND post_type in('post','page')");
+							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='future' AND post_type in('post','page')");
 							$array = json_decode(json_encode($postid), true);
 							foreach($array as $key){
 								$ids=$key['ID'];
@@ -175,7 +175,7 @@ class PostView
 
 						}
 						if($posttype=='draft'){
-							$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='draft' AND post_type in('post','page')");
+							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='draft' AND post_type in('post','page')");
 							$array = json_decode(json_encode($postid), true);
 							foreach($array as $key){
 								$ids=$key['ID'];
@@ -185,7 +185,7 @@ class PostView
 							}
 						}
 						if($posttype=='pending'){
-							$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='pending' AND post_type in('post','page')");
+							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='pending' AND post_type in('post','page')");
 							$array = json_decode(json_encode($postid), true);
 							foreach($array as $key){
 								$ids=$key['ID'];
@@ -195,7 +195,7 @@ class PostView
 							}	
 						}
 						if($posttype=='private'){
-							$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='private' AND post_type in('post','page')");
+							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='private' AND post_type in('post','page')");
 							$array = json_decode(json_encode($postid), true);
 							foreach($array as $key){
 								$ids=$key['ID'];
@@ -205,7 +205,7 @@ class PostView
 							}	
 						}
 						if($posttype=='trash'){
-							$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='trash' AND post_type in('post','page')");
+							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='trash' AND post_type in('post','page')");
 							$array = json_decode(json_encode($postid), true);
 							foreach($array as $key){
 								$ids=$key['ID'];
@@ -215,7 +215,7 @@ class PostView
 							}		
 						}
                        if($posttype=='auto-draft'){
-						$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='auto-draft' AND post_type in('post','page')");
+						$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='auto-draft' AND post_type in('post','page')");
 						$array = json_decode(json_encode($postid), true);
 						foreach($array as $key){
 							$ids=$key['ID'];
@@ -225,7 +225,7 @@ class PostView
 						}		 
 					   }
 					   if($posttype=='inherit'){
-						$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='inherit' AND post_type in('post','page')");
+						$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='inherit' AND post_type in('post','page')");
 						$array = json_decode(json_encode($postid), true);
 						foreach($array as $key){
 							$ids=$key['ID'];
@@ -235,7 +235,7 @@ class PostView
 						}		 
 					   }
 					   if($posttype=='request-confirmed'){
-						$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='request-confirmed' AND post_type in('post','page')");
+						$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='request-confirmed' AND post_type in('post','page')");
 						$array = json_decode(json_encode($postid), true);
 						foreach($array as $key){
 							$ids=$key['ID'];
@@ -245,7 +245,7 @@ class PostView
 						}		   
 					   }
 					   if($posttype=='request-failed'){
-						$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='request-failed' AND post_type in('post','page')");
+						$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='request-failed' AND post_type in('post','page')");
 						$array = json_decode(json_encode($postid), true);
 						foreach($array as $key){
 							$ids=$key['ID'];
@@ -255,7 +255,7 @@ class PostView
 						}		     
 					   }
 					   if($posttype=='request-completed'){
-						$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='request-completed' AND post_type in('post','page')");
+						$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='request-completed' AND post_type in('post','page')");
 						$array = json_decode(json_encode($postid), true);
 						foreach($array as $key){
 							$ids=$key['ID'];
@@ -270,15 +270,15 @@ class PostView
 					if($posttypes=='Post Category'){
 				
 						global $wpdb;
-						$postid=$wpdb->get_results("SELECT term_id FROM {$wpdb->prefix}terms where slug='$posttype'");
+						$postid=$wpdb->get_results("SELECT term_id FROM wp_terms where slug='$posttype'");
 						$array = json_decode(json_encode($postid), true);
 						foreach($array as $key){
 							$ids=$key['term_id'];
-							$posttaxid=$wpdb->get_results("SELECT term_taxonomy_id FROM  {$wpdb->prefix}term_taxonomy where term_id=$ids");
+							$posttaxid=$wpdb->get_results("SELECT term_taxonomy_id FROM  wp_term_taxonomy where term_id=$ids");
 							$array1=json_decode(json_encode($posttaxid), true);
 							foreach($array1 as $key1){
 								$ids1=$key1['term_taxonomy_id'];
-								$postobjid=$wpdb->get_results("SELECT object_id FROM {$wpdb->prefix}term_relationships WHERE term_taxonomy_id=$ids1");
+								$postobjid=$wpdb->get_results("SELECT object_id FROM wp_term_relationships WHERE term_taxonomy_id=$ids1");
 								$array2=json_decode(json_encode($postobjid), true);
 								foreach($array2 as $key2){
 									$ids2=$key2['object_id'];
@@ -291,15 +291,15 @@ class PostView
 					}
 					if($posttypes=='Post Taxonomy'){
 						global $wpdb;
-						$postid=$wpdb->get_results("SELECT term_id FROM {$wpdb->prefix}terms where name in('$posttype','post-format-$posttype')");
+						$postid=$wpdb->get_results("SELECT term_id FROM wp_terms where name in('$posttype','post-format-$posttype')");
 						$array = json_decode(json_encode($postid), true);
 						foreach($array as $key){
 							$ids=$key['term_id'];
-							$posttaxid=$wpdb->get_results("SELECT term_taxonomy_id FROM  {$wpdb->prefix}term_taxonomy where term_id=$ids");
+							$posttaxid=$wpdb->get_results("SELECT term_taxonomy_id FROM  wp_term_taxonomy where term_id=$ids");
 							$array1=json_decode(json_encode($posttaxid), true);
 							foreach($array1 as $key1){
 								$ids1=$key1['term_taxonomy_id'];
-								$postobjid=$wpdb->get_results("SELECT object_id FROM {$wpdb->prefix}term_relationships WHERE term_taxonomy_id=$ids1");
+								$postobjid=$wpdb->get_results("SELECT object_id FROM wp_term_relationships WHERE term_taxonomy_id=$ids1");
 								$array2=json_decode(json_encode($postobjid), true);
 								foreach($array2 as $key2){
 									$ids2=$key2['object_id'];
@@ -313,16 +313,16 @@ class PostView
 					}
 					if($posttypes=='Post Format'){
 						global $wpdb;
-						$postid=$wpdb->get_results("SELECT term_id FROM {$wpdb->prefix}terms where name='post-format-$posttype'");
+						$postid=$wpdb->get_results("SELECT term_id FROM wp_terms where name='post-format-$posttype'");
 						$array=json_decode(json_encode($postid),true);
 						foreach($array as $key){
 							$ids=$key['term_id'];
 							$ids=$key['term_id'];
-							$posttaxid=$wpdb->get_results("SELECT term_taxonomy_id FROM  {$wpdb->prefix}term_taxonomy where term_id=$ids");
+							$posttaxid=$wpdb->get_results("SELECT term_taxonomy_id FROM  wp_term_taxonomy where term_id=$ids");
 							$array1=json_decode(json_encode($posttaxid), true);
 							foreach($array1 as $key1){
 								$ids1=$key1['term_taxonomy_id'];
-								$postobjid=$wpdb->get_results("SELECT object_id FROM {$wpdb->prefix}term_relationships WHERE term_taxonomy_id=$ids1");
+								$postobjid=$wpdb->get_results("SELECT object_id FROM wp_term_relationships WHERE term_taxonomy_id=$ids1");
 								$array2=json_decode(json_encode($postobjid), true);
 								foreach($array2 as $key2){
 									$ids2=$key2['object_id'];
@@ -491,7 +491,7 @@ class PostView
 						global $wpdb;
 						if($posttype=='publish'){
 							
-							$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='publish' AND post_type in('post','page')");
+							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='publish' AND post_type in('post','page')");
 						
 							$array = json_decode(json_encode($postid), true);
 							foreach($array as $key){
@@ -503,7 +503,7 @@ class PostView
 							
 						}
 						if($posttype=='future'){
-							$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='future' AND post_type in('post','page')");
+							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='future' AND post_type in('post','page')");
 							$array = json_decode(json_encode($postid), true);
 							foreach($array as $key){
 								$ids=$key['ID'];
@@ -514,7 +514,7 @@ class PostView
 
 						}
 						if($posttype=='draft'){
-							$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='draft' AND post_type in('post','page')");
+							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='draft' AND post_type in('post','page')");
 							$array = json_decode(json_encode($postid), true);
 							foreach($array as $key){
 								$ids=$key['ID'];
@@ -524,7 +524,7 @@ class PostView
 							}
 						}
 						if($posttype=='pending'){
-							$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='pending' AND post_type in('post','page')");
+							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='pending' AND post_type in('post','page')");
 							$array = json_decode(json_encode($postid), true);
 							foreach($array as $key){
 								$ids=$key['ID'];
@@ -534,7 +534,7 @@ class PostView
 							}	
 						}
 						if($posttype=='private'){
-							$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='private' AND post_type in('post','page')");
+							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='private' AND post_type in('post','page')");
 							$array = json_decode(json_encode($postid), true);
 							foreach($array as $key){
 								$ids=$key['ID'];
@@ -544,7 +544,7 @@ class PostView
 							}	
 						}
 						if($posttype=='trash'){
-							$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='trash' AND post_type in('post','page')");
+							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='trash' AND post_type in('post','page')");
 							$array = json_decode(json_encode($postid), true);
 							foreach($array as $key){
 								$ids=$key['ID'];
@@ -554,7 +554,7 @@ class PostView
 							}		
 						}
 						if($posttype=='auto-draft'){
-							$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='auto-draft' AND post_type in('post','page')");
+							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='auto-draft' AND post_type in('post','page')");
 							$array = json_decode(json_encode($postid), true);
 							foreach($array as $key){
 								$ids=$key['ID'];
@@ -564,7 +564,7 @@ class PostView
 							}		 
 						}
 						if($posttype=='inherit'){
-							$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='inherit' AND post_type in('post','page')");
+							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='inherit' AND post_type in('post','page')");
 							$array = json_decode(json_encode($postid), true);
 							foreach($array as $key){
 								$ids=$key['ID'];
@@ -574,7 +574,7 @@ class PostView
 							}		 
 						}
 						if($posttype=='request-confirmed'){
-							$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='request-confirmed' AND post_type in('post','page')");
+							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='request-confirmed' AND post_type in('post','page')");
 							$array = json_decode(json_encode($postid), true);
 							foreach($array as $key){
 								$ids=$key['ID'];
@@ -584,7 +584,7 @@ class PostView
 							}		   
 						}
 						if($posttype=='request-failed'){
-							$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='request-failed' AND post_type in('post','page')");
+							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='request-failed' AND post_type in('post','page')");
 							$array = json_decode(json_encode($postid), true);
 							foreach($array as $key){
 								$ids=$key['ID'];
@@ -594,7 +594,7 @@ class PostView
 							}		     
 						}
 						if($posttype=='request-completed'){
-							$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='request-completed' AND post_type in('post','page')");
+							$postid=$wpdb->get_results("SELECT ID FROM wp_posts WHERE post_status='request-completed' AND post_type in('post','page')");
 							$array = json_decode(json_encode($postid), true);
 							foreach($array as $key){
 								$ids=$key['ID'];
@@ -606,15 +606,15 @@ class PostView
 					}
 					if($posttypes=='Post Category'){
 						global $wpdb;
-						$postid=$wpdb->get_results("SELECT term_id FROM {$wpdb->prefix}terms where slug='$posttype'");
+						$postid=$wpdb->get_results("SELECT term_id FROM wp_terms where slug='$posttype'");
 						$array = json_decode(json_encode($postid), true);
 						foreach($array as $key){
 							$ids=$key['term_id'];
-							$posttaxid=$wpdb->get_results("SELECT term_taxonomy_id FROM  {$wpdb->prefix}term_taxonomy where term_id=$ids");
+							$posttaxid=$wpdb->get_results("SELECT term_taxonomy_id FROM  wp_term_taxonomy where term_id=$ids");
 							 $array1=json_decode(json_encode($posttaxid), true);
 							 foreach($array1 as $key1){
 								$ids1=$key1['term_taxonomy_id'];
-								$postobjid=$wpdb->get_results("SELECT object_id FROM {$wpdb->prefix}term_relationships WHERE term_taxonomy_id=$ids1");
+								$postobjid=$wpdb->get_results("SELECT object_id FROM wp_term_relationships WHERE term_taxonomy_id=$ids1");
 								$array2=json_decode(json_encode($postobjid), true);
 								foreach($array2 as $key2){
 									$ids2=$key2['object_id'];
@@ -627,15 +627,15 @@ class PostView
 					}
 					if($posttypes=='Post Taxonomy'){
 						global $wpdb;
-						$postid=$wpdb->get_results("SELECT term_id FROM {$wpdb->prefix}terms where name in('$posttype','post-format-$posttype')");
+						$postid=$wpdb->get_results("SELECT term_id FROM wp_terms where name in('$posttype','post-format-$posttype')");
 						$array = json_decode(json_encode($postid), true);
 						foreach($array as $key){
 							$ids=$key['term_id'];
-							$posttaxid=$wpdb->get_results("SELECT term_taxonomy_id FROM  {$wpdb->prefix}term_taxonomy where term_id=$ids");
+							$posttaxid=$wpdb->get_results("SELECT term_taxonomy_id FROM  wp_term_taxonomy where term_id=$ids");
 							 $array1=json_decode(json_encode($posttaxid), true);
 							 foreach($array1 as $key1){
 								$ids1=$key1['term_taxonomy_id'];
-								$postobjid=$wpdb->get_results("SELECT object_id FROM {$wpdb->prefix}term_relationships WHERE term_taxonomy_id=$ids1");
+								$postobjid=$wpdb->get_results("SELECT object_id FROM wp_term_relationships WHERE term_taxonomy_id=$ids1");
 								$array2=json_decode(json_encode($postobjid), true);
 								foreach($array2 as $key2){
 									$ids2=$key2['object_id'];
@@ -649,16 +649,16 @@ class PostView
 
 					if($posttypes=='Post Format'){
 						global $wpdb;
-						$postid=$wpdb->get_results("SELECT term_id FROM {$wpdb->prefix}terms where name='post-format-$posttype'");
+						$postid=$wpdb->get_results("SELECT term_id FROM wp_terms where name='post-format-$posttype'");
 						$array=json_decode(json_encode($postid),true);
 						foreach($array as $key){
 							$ids=$key['term_id'];
 							$ids=$key['term_id'];
-							$posttaxid=$wpdb->get_results("SELECT term_taxonomy_id FROM  {$wpdb->prefix}term_taxonomy where term_id=$ids");
+							$posttaxid=$wpdb->get_results("SELECT term_taxonomy_id FROM  wp_term_taxonomy where term_id=$ids");
 							$array1=json_decode(json_encode($posttaxid), true);
 							foreach($array1 as $key1){
 								$ids1=$key1['term_taxonomy_id'];
-								$postobjid=$wpdb->get_results("SELECT object_id FROM {$wpdb->prefix}term_relationships WHERE term_taxonomy_id=$ids1");
+								$postobjid=$wpdb->get_results("SELECT object_id FROM wp_term_relationships WHERE term_taxonomy_id=$ids1");
 								$array2=json_decode(json_encode($postobjid), true);
 								foreach($array2 as $key2){
 									$ids2=$key2['object_id'];
@@ -947,61 +947,50 @@ class PostView
 			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
 		}
 	
-		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'Email' || $field['type'] == 'Url'){
-			if($current_screen->action == 'add'){
-				$smack_field_value = $field['default_value'];
-			}
-			$smack_field_placeholder = $field['placeholder'];
-		}
-
 		if($field['type'] == 'textfield'){
 			$text_id = "wp-ultimate-custom-fields-text-" . $field['key'];
-			?><div id="<?php echo $text_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>" data-placeholder="<?php echo $smack_field_placeholder ?>"></div><?php
+			?><div id="<?php echo $text_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
 		}
 		if($field['type'] == 'textarea'){
 			$textarea_id = "wp-ultimate-custom-fields-textarea-" . $field['key'];
-			?><div id="<?php echo $textarea_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>" data-placeholder="<?php echo $smack_field_placeholder ?>"></div><?php
+			?><div id="<?php echo $textarea_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
 		}
 		if($field['type'] =='number'){
 			$number_id = "wp-ultimate-custom-fields-number-" . $field['key'];
-			?><div id="<?php echo $number_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>" data-placeholder="<?php echo $smack_field_placeholder ?>"></div><?php
+			?><div id="<?php echo $number_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
 		}
 		if($field['type'] == 'range'){
 			$range_id = "wp-ultimate-custom-fields-range-" . $field['key'];
-			if($current_screen->action == 'add'){
-				$smack_field_value = $field['default_value'];
-			}
 			?><div id="<?php echo $range_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
 		}
 		if($field['type'] == 'email'){
 			$email_id = "wp-ultimate-custom-fields-email-" . $field['key'];
-			?><div id="<?php echo $email_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>" data-placeholder="<?php echo $smack_field_placeholder ?>"></div><?php
+			?><div id="<?php echo $email_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
 		}
-		if($field['type'] == 'Url'){
+		if($field['type'] == 'url'){
 			$url_id = "wp-ultimate-custom-fields-url-" . $field['key'];
-			?><div id="<?php echo $url_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>" data-placeholder="<?php echo $smack_field_placeholder ?>"></div><?php
+			?><div id="<?php echo $url_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
 		}
 		if($field['type'] == 'password'){
 			$password_id = "wp-ultimate-custom-fields-password-" . $field['key'];
-			$smack_field_placeholder = $field['placeholder'];
-			?><div id="<?php echo $password_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>" data-placeholder="<?php echo $smack_field_placeholder ?>"></div><?php
+			?><div id="<?php echo $password_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
 		}
-		if($field['type'] == 'Date Picker'){
+		if($field['type'] == 'datepicker'){
 			$datepicker_id = "wp-ultimate-custom-fields-datepicker-" . $field['key'];
 			?><div id="<?php echo $datepicker_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
 		}
-		if($field['type'] == 'Date Time Picker'){
+		if($field['type'] == 'datetimepicker'){
 			$datetimepicker_id = "wp-ultimate-custom-fields-datetimepicker-" . $field['key'];
 			?><div id="<?php echo $datetimepicker_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
 		}
-		if($field['type'] == 'Time Picker'){
+		if($field['type'] == 'timepicker'){
 			if(empty($smack_field_value)){
 				$smack_field_value = '12:00 am';
 			}
 			$timepicker_id = "wp-ultimate-custom-fields-timepicker-" . $field['key'];
 			?><div id="<?php echo $timepicker_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
 		}
-		if($field['type'] == 'Color Picker'){
+		if($field['type'] == 'colorpicker'){
 			$colorpicker_id = "wp-ultimate-custom-fields-colorpicker-" . $field['key'];
 			?><div id="<?php echo $colorpicker_id ?>" data-name="<?php echo $smack_field_name ?>" data-label="<?php echo $smack_field_label ?>" data-value="<?php echo $smack_field_value ?>"></div><?php
 		}
