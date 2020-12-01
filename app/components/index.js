@@ -12,7 +12,7 @@ import UrlComponent from './basicComponents/urlComponent.js';
 import PasswordComponent from './basicComponents/passwordComponent.js';
 import ImageComponent from './contentComponents/imageComponent.js';
 import FileComponent from './contentComponents/fileComponent.js';
-import WysiwygComponent from './contentComponents/wysiwygEditorComponent.js';
+import WysiwygComponent from './contentComponents/wysiwygComponent.js';
 import OembedComponent from './contentComponents/oEmbedComponent.js';
 import SelectComponent from './choiceComponents/selectComponent.js';
 import CheckboxComponent from './choiceComponents/checkboxComponent.js';
