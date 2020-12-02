@@ -12,7 +12,9 @@ export default class DateTimePickerComponent extends Component {
             dateTimeFieldValue: new Date(),
             dateTimeFieldLabel: this.props.dateTimeFieldLabel,
             dateTimeFieldName: this.props.dateTimeFieldName,     
-            dateTimeFieldValue: this.props.dateTimeFieldValue          
+            dateTimeFieldValue: this.props.dateTimeFieldValue,
+            dateTimeFieldDisplayDate: this.props.dateTimeFieldDisplayDate,
+            dateTimeFieldDisplayTime: this.props.dateTimeFieldDisplayTime          
         }
         this.handleDateChange = this.handleDateChange.bind(this);
     }
@@ -23,6 +25,7 @@ export default class DateTimePickerComponent extends Component {
 
     render() {
         {console.log("Inside datetimepicker Field", this.state.dateTimeFieldValue)}
+        {console.log("Inside datetimepicker display Field", this.state.dateTimeFieldDisplayDate)}
        
         return(
             <div className="wp-ultimate-custom-fields" id="datetimepicker">
@@ -36,6 +39,8 @@ export default class DateTimePickerComponent extends Component {
                     selected={this.state.dateTimeFieldValue}
                     name={this.state.dateTimeFieldName} 
                     value={this.state.dateTimeFieldValue}
+                    dateFormat={this.state.dateTimeFieldDisplayDate}
+                    timeFormat={this.state.dateTimeFieldDisplayTime}
                     onChange={this.handleDateChange} //when day is clicked
                 />
             </div>
