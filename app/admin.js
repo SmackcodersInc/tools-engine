@@ -717,6 +717,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             dateFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
                             dateFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                             dateFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                            dateFieldDisplayFormat={document.getElementById(divTagNames[i].id).getAttribute('data-display-format')}
                         />
                     </AppProvider>
                             
@@ -746,6 +747,8 @@ document.addEventListener('DOMContentLoaded', function() {
                             dateTimeFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
                             dateTimeFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                             dateTimeFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                            dateTimeFieldDisplayDate={document.getElementById(divTagNames[i].id).getAttribute('data-display-format-date')}
+                            dateTimeFieldDisplayTime={document.getElementById(divTagNames[i].id).getAttribute('data-display-format-time')}
                         />
                     </AppProvider>
                             
@@ -775,6 +778,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             timeFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
                             timeFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                             timeFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                            timeFieldDisplayFormat={document.getElementById(divTagNames[i].id).getAttribute('data-display-format')}
                         />
                     </AppProvider>
                             

@@ -69,9 +69,9 @@ export default class Index extends Component {
     }
 
     componentDidMount() {
-        document.getElementById("postbox-container-1").style.display = "none";
+        document.getElementById("postbox-container-1").style.display = "block";
         document.getElementById("postbox-container-2").style.width = "135%";
-        document.getElementById("title").style.display = "block";
+        // p document.getElementById("title").style.display = "block";
         
         var ref = window.location.href;        
         var page = this.parseQueryString("?", ref);
