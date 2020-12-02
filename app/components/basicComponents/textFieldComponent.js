@@ -16,7 +16,7 @@ export default class TextFieldComponent extends Component {
         return(
             <div className="border rounded" id="text">
                 <label for="textfield">Text Field</label>
-                <i className="fa fa-times float-right" 
+                <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
                     aria-hidden="true" 
                     onClick={(event) => {
                                         this.context.displayComponents.splice(this.props.textFieldIndex, 1); 
@@ -24,7 +24,7 @@ export default class TextFieldComponent extends Component {
                                     }
                             }
                 ></i>
-                <i className="fa fa-pencil float-right" 
+                <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
                     aria-hidden="true" 
                     onClick={(event) => { 
                                             if(this.state.showCloseField) { 
@@ -39,7 +39,7 @@ export default class TextFieldComponent extends Component {
                                         }
                             } 
                 ></i>
-                <i className="fa fa-copy float-right" 
+                <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
                     onClick={(event) => {
                                         this.context.displayComponents.splice(this.props.textFieldIndex, 0, {"field_name": "textfield"}); 
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -293,6 +293,7 @@ export default class TextFieldComponent extends Component {
 
                 {(this.state.showCloseField) ?
                     <button 
+                        style={{backgroundColor: "#00a699",color: "white"}}
                         type="button" 
                         className="btn btn-light btn-sm border float-bottom text-center" 
                         onClick={(event)=>{ 
