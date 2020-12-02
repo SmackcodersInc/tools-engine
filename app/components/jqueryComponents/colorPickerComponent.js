@@ -110,11 +110,12 @@ export default class ColorPickerComponent extends Component {
                             <label for="colorpickerdefaultvalue"><b>Default value</b></label>
                             <input 
                                 className="form-control" 
-                                type="color" 
+                                type="text" 
                                 id="colorpickerdefaultvalue" 
-                                name="colorpickerdefaultvalue" 
+                                name="colorpickerdefaultvalue"
+                                placeholder='#FFFFFF' 
                                 value={this.context.displayComponents[this.props.colorPickerIndex]["colorPickerDefaultValue"]}
-                                onClick={(event)=>{ 
+                                onChange={(event)=>{ 
                                                     this.context.displayComponents[this.props.colorPickerIndex]["colorPickerDefaultValue"] = event.target.value; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                     console.log("Display Components", this.context.displayComponents);
