@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import Select from 'react-select';
 import { AppContext } from '../../context.js';
 
-export default class FileComponent extends Component {
+export default class WysiwygComponent extends Component {
     static contextType = AppContext;
     constructor(props) {
         super(props);

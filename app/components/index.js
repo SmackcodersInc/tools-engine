@@ -12,7 +12,7 @@ import UrlComponent from './basicComponents/urlComponent.js';
 import PasswordComponent from './basicComponents/passwordComponent.js';
 import ImageComponent from './contentComponents/imageComponent.js';
 import FileComponent from './contentComponents/fileComponent.js';
-import WysiwygComponent from './contentComponents/wysiwygEditorComponent.js';
+import WysiwygComponent from './contentComponents/wysiwygComponent.js';
 import OembedComponent from './contentComponents/oEmbedComponent.js';
 import SelectComponent from './choiceComponents/selectComponent.js';
 import CheckboxComponent from './choiceComponents/checkboxComponent.js';
@@ -69,9 +69,9 @@ export default class Index extends Component {
     }
 
     componentDidMount() {
-        document.getElementById("postbox-container-1").style.display = "none";
+        document.getElementById("postbox-container-1").style.display = "block";
         document.getElementById("postbox-container-2").style.width = "135%";
-        document.getElementById("title").style.display = "block";
+        // p document.getElementById("title").style.display = "block";
         
         var ref = window.location.href;        
         var page = this.parseQueryString("?", ref);
@@ -1233,7 +1233,7 @@ export default class Index extends Component {
                             <div className="text-center" style={{ width: "200px", height: "50px", left:"25px", right: "25px", top: "70px", fontSize: "20px", padding: "8px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "textarea"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="basic" id="textarea" data="textarea">Text Area</Draggable></div>
                             <div className="text-center" style={{ width: "200px", height: "50px", left:"25px", right: "25px", top: "130px", fontSize: "20px", padding: "8px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "number"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="basic" id="number" data="number">Number</Draggable></div>
                             <div className="text-center" style={{ width: "200px", height: "50px", left:"25px", right: "25px", top: "190px", fontSize: "20px", padding: "8px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "range"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="basic" id="range" data="range">Range</Draggable></div>
-                            <div className="text-center" style={{ width: "200px", height: "50px", left: "25px", right: "25px", top: "250px", fontSize: "20px", padding: "8px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "email"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="basic" id="email" data="email">Email</Draggable></div>
+                            <div className="text-center" style={{ width: "200px", height: "50px", left: "25px", right: "25px", top: "250px", fontSize: "20px", padding: "8px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "email"}); this.context.setDisplayComponents(this.context.displayComponents); }}><i class="fa fa-envelope-square" aria-hidden="true"></i><Draggable type="basic" id="email" data="email">Email</Draggable></div>
                             <div className="text-center" style={{ width: "200px", height: "50px", left: "25px", right: "25px", top: "310px", fontSize: "20px", padding: "8px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "url"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="basic" id="url" data="url">Url</Draggable></div>
                             <div className="text-center" style={{ width: "200px", height: "50px", left: "25px", right: "25px", top: "370px", fontSize: "20px", padding: "8px", margin: "auto", color: "white", borderRadius: "5px",backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { this.context.displayComponents.push({"field_name": "password"}); this.context.setDisplayComponents(this.context.displayComponents); }}><Draggable type="basic" id="password" data="password">Password</Draggable></div>
                         </div> :
