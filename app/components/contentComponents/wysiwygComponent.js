@@ -78,7 +78,7 @@ export default class WysiwygComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             <div className="form-group">
-                                <label for="wysiwyglabel">Field Label</label>
+                                <label for="wysiwyglabel"><b>Field Label</b></label>
                                 <input 
                                     className="form-control" 
                                     type="text" 
@@ -94,7 +94,7 @@ export default class WysiwygComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group">
-                                <label for="wysiwygname">Field Name</label>
+                                <label for="wysiwygname"><b>Field Name</b></label>
                                 <input 
                                     className="form-control" 
                                     type="text" 
@@ -110,7 +110,7 @@ export default class WysiwygComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group">
-                                <label for="wysiwygrequired">Required</label>
+                                <label for="wysiwygrequired"><b>Required</b></label>
                                 <input 
                                     type="checkbox" 
                                     id="wysiwygrequired" 

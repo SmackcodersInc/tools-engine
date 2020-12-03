@@ -14,7 +14,9 @@ export default class TimePickerComponent extends Component {
             timeFieldLabel: this.props.timeFieldLabel,
             timeFieldName: this.props.timeFieldName,
             timeFieldValue: moment(),
-            timeFieldValue: this.props.timeFieldValue,            
+            timeFieldValue: this.props.timeFieldValue,
+            timeFieldDisplayFormat: this.props.timeFieldDisplayFormat,
+            timeFieldInstructions: this.props.timeFieldInstructions,            
         }  
         this.onChange = this.onChange.bind(this);    
     }
@@ -29,6 +31,7 @@ export default class TimePickerComponent extends Component {
         return(
             <div className="wp-ultimate-custom-fields" id="Timepicker">
                 <label style={{fontWeight: "bold"}} for="Timepicker">{this.state.timeFieldLabel}</label><br></br>                
+                {(this.state.timeFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.timeFieldInstructions}</p> : ""}
                 <TimePicker
                     id="Timepicker"
                     className='time-width'
@@ -36,10 +39,10 @@ export default class TimePickerComponent extends Component {
                     name={this.state.timeFieldName} 
                    // value={this.state.timeFieldValue}
                     onChange={this.onChange}
-                    defaultValue={moment(this.state.timeFieldValue, 'HH:mm A')}
-                    //format='h:mm a'
-                    showSecond={false}
-                    use12Hours
+                    defaultValue={moment(this.state.timeFieldValue, this.state.timeFieldDisplayFormat)}
+                    format={this.state.timeFieldDisplayFormat}
+                    //showSecond={false}
+                    //use12Hours
                 />
             </div>
         )

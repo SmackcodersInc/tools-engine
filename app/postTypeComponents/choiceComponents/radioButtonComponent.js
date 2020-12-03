@@ -11,6 +11,7 @@ export default class RadioButtonComponent extends Component {
             radioButtonFieldLabel: this.props.radioButtonFieldLabel,
             radioButtonFieldName: this.props.radioButtonFieldName,
             radioButtonFieldValue: this.props.radioButtonFieldValue,
+            radioButtonFieldInstructions: this.props.radioButtonFieldInstructions, 
             radioButtonFieldOptions: JSON.parse(this.props.radioButtonFieldOptions)             
         }    
     }
@@ -28,7 +29,7 @@ export default class RadioButtonComponent extends Component {
         return(
             <div className="wp-ultimate-custom-fields" id="radioButton">
                 <label style={{fontWeight: "bold"}} for="radioButton">{this.state.radioButtonFieldLabel}</label><br></br>                
-                
+                {(this.state.radioButtonFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.radioButtonFieldInstructions}</p> : ""}
                 {this.state.radioButtonFieldOptions.map(
                     (field, index) => {
                         

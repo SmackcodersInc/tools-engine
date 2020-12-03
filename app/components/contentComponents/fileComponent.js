@@ -59,7 +59,7 @@ export default class FileComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             <div className="form-group">
-                                <label for="filelabel">Field Label</label>
+                                <label for="filelabel"><b>Field Label</b></label>
                                 <input 
                                     className="form-control" 
                                     type="text" 
@@ -75,7 +75,7 @@ export default class FileComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group"> 
-                                <label for="filename">Field Name</label>
+                                <label for="filename"><b>Field Name</b></label>
                                 <input 
                                     className="form-control" 
                                     type="text" 
@@ -91,7 +91,7 @@ export default class FileComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group">    
-                                <label for="filerequired">Required</label>
+                                <label for="filerequired"><b>Required</b></label>
                                 <input 
                                     className="form-control" 
                                     type="checkbox" 

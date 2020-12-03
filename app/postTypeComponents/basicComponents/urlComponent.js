@@ -11,7 +11,8 @@ export default class UrlComponent extends Component {
             urlFieldLabel: this.props.urlFieldLabel,
             urlFieldName: this.props.urlFieldName,
             urlFieldValue: this.props.urlFieldValue,
-            urlFieldPlaceholder: this.props.urlFieldPlaceholder              
+            urlFieldPlaceholder: this.props.urlFieldPlaceholder,
+            urlFieldInstructions: this.props.urlFieldInstructions,               
         }    
     }
 
@@ -20,6 +21,7 @@ export default class UrlComponent extends Component {
         return(
             <div className="wp-ultimate-custom-fields" id="url">
                 <label style={{fontWeight: "bold"}} for="url">{this.state.urlFieldLabel}</label><br></br>                
+                {(this.state.urlFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.urlFieldInstructions}</p> : ""}
                 <input 
                     className="form-control" 
                     type="url" 

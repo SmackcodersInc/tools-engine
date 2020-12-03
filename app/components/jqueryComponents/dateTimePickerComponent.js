@@ -72,7 +72,7 @@ export default class DateTimePickerComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             <div className="form-group">
-                                <label for="datetimepickerlabel">Field Label</label>
+                                <label for="datetimepickerlabel"><b>Field Label</b></label>
                                 <input 
                                     className="form-control" 
                                     type="text" 
@@ -88,7 +88,7 @@ export default class DateTimePickerComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group">
-                                <label for="datetimepickername">Field Name</label>
+                                <label for="datetimepickername"><b>Field Name</b></label>
                                 <input 
                                     className="form-control" 
                                     type="text" 
@@ -104,7 +104,7 @@ export default class DateTimePickerComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group">
-                                <label for="datetimepickerrequired">Required</label>
+                                <label for="datetimepickerrequired"><b>Required</b></label>
                                 <input 
                                     className="form-control" 
                                     type="checkbox" 

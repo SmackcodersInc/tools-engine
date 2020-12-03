@@ -12,7 +12,10 @@ export default class DateTimePickerComponent extends Component {
             dateTimeFieldValue: new Date(),
             dateTimeFieldLabel: this.props.dateTimeFieldLabel,
             dateTimeFieldName: this.props.dateTimeFieldName,     
-            dateTimeFieldValue: this.props.dateTimeFieldValue          
+            dateTimeFieldValue: this.props.dateTimeFieldValue,
+            dateTimeFieldDisplayDate: this.props.dateTimeFieldDisplayDate,
+            dateTimeFieldInstructions: this.props.dateTimeFieldInstructions, 
+            dateTimeFieldDisplayTime: this.props.dateTimeFieldDisplayTime          
         }
         this.handleDateChange = this.handleDateChange.bind(this);
     }
@@ -23,10 +26,12 @@ export default class DateTimePickerComponent extends Component {
 
     render() {
         {console.log("Inside datetimepicker Field", this.state.dateTimeFieldValue)}
+        {console.log("Inside datetimepicker display Field", this.state.dateTimeFieldDisplayDate)}
        
         return(
             <div className="wp-ultimate-custom-fields" id="datetimepicker">
                 <label style={{fontWeight: "bold"}} for="datetimepicker">{this.state.dateTimeFieldLabel}</label><br></br>
+                {(this.state.dateTimeFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.dateTimeFieldInstructions}</p> : ""}
                 <input type="hidden" id="datetimepicker-hidden" name={this.state.dateTimeFieldName}  value={moment(this.state.dateTimeFieldValue).format('MM/DD/YYYY h:mm A')}></input>
                 <Datetime
                     id="datetimepicker"
@@ -36,6 +41,8 @@ export default class DateTimePickerComponent extends Component {
                     selected={this.state.dateTimeFieldValue}
                     name={this.state.dateTimeFieldName} 
                     value={this.state.dateTimeFieldValue}
+                    dateFormat={this.state.dateTimeFieldDisplayDate}
+                    timeFormat={this.state.dateTimeFieldDisplayTime}
                     onChange={this.handleDateChange} //when day is clicked
                 />
             </div>

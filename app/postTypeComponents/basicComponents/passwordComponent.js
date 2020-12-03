@@ -11,7 +11,8 @@ export default class PasswordComponent extends Component {
             passwordFieldLabel: this.props.passwordFieldLabel,
             passwordFieldName: this.props.passwordFieldName,
             passwordFieldValue: this.props.passwordFieldValue,
-            passwordFieldPlaceholder: this.props.passwordFieldPlaceholder              
+            passwordFieldPlaceholder: this.props.passwordFieldPlaceholder,
+            passwordFieldInstructions: this.props.passwordFieldInstructions,               
         }    
     }
 
@@ -20,6 +21,7 @@ export default class PasswordComponent extends Component {
         return(
             <div className="wp-ultimate-custom-fields" id="password">
                 <label style={{fontWeight: "bold"}} for="password">{this.state.passwordFieldLabel}</label><br></br>                
+                {(this.state.passwordFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.passwordFieldInstructions}</p> : ""}
                 <input 
                     className="form-control" 
                     type="password" 

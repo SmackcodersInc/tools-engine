@@ -17,6 +17,7 @@ export default class RelationalComponent extends Component {
             relationalFieldFilters: JSON.parse(this.props.relationalFieldFilters),
             relationalFieldTaxoValue: [],
             relationalFieldPostValue: [],
+            relationalFieldInstructions: this.props.relationalFieldInstructions, 
            // relationalFieldFilterValue: [{"label": "jiko", "value": "36860"}]
         }   
     }
@@ -81,6 +82,7 @@ export default class RelationalComponent extends Component {
             
             <div className="wp-ultimate-custom-fields" id="relationship">
                 <label style={{fontWeight: "bold"}} for="select">{this.state.relationalFieldLabel}</label><br></br>  
+                {(this.state.relationalFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.relationalFieldInstructions}</p> : ""}
                     <div className="smack-relationship-wrap">
                     <input type="hidden" id="relational-hidden" name={this.state.relationalFieldName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input>   
                         <Select
