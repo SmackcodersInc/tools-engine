@@ -11,7 +11,8 @@ export default class NumberComponent extends Component {
             numberFieldLabel: this.props.numberFieldLabel,
             numberFieldName: this.props.numberFieldName,
             numberFieldValue: this.props.numberFieldValue,
-            numberFieldPlaceholder: this.props.numberFieldPlaceholder              
+            numberFieldPlaceholder: this.props.numberFieldPlaceholder,
+            numberFieldInstructions: this.props.numberFieldInstructions,               
         }    
     }
 
@@ -20,6 +21,7 @@ export default class NumberComponent extends Component {
         return(
             <div className="wp-ultimate-custom-fields" id="number">
                 <label style={{fontWeight: "bold"}} for="number">{this.state.numberFieldLabel}</label><br></br>                
+                {(this.state.numberFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.numberFieldInstructions}</p> : ""} 
                 <input 
                     className="form-control" 
                     type="number" 

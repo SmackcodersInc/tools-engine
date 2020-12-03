@@ -59,7 +59,7 @@ export default class OembedComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             <div className="form-group">
-                                <label for="oEmbedlabel">Field Label</label>
+                                <label for="oEmbedlabel"><b>Field Label</b></label>
                                 <input 
                                     className="form-control" 
                                     type="text" 
@@ -75,7 +75,7 @@ export default class OembedComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group">
-                                <label for="oEmbedname">Field Name</label>
+                                <label for="oEmbedname"><b>Field Name</b></label>
                                 <input 
                                     className="form-control" 
                                     type="text" 
@@ -91,7 +91,7 @@ export default class OembedComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group">
-                                <label for="oEmbedrequired">Required</label>
+                                <label for="oEmbedrequired"><b>Required</b></label>
                                 <input 
                                     className="form-control" 
                                     type="checkbox" 

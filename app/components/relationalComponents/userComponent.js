@@ -105,6 +105,21 @@ export default class UserComponent extends Component {
                                         }
                             /><br></br>
                         </div>
+                        <div class="form-group">
+                            <label for="userinstructions" className="mr-2"><b>Instructions</b></label>
+                            <textarea 
+                                className="form-control text-center" 
+                                id="userinstructions" 
+                                name="userinstructions" rows="4" cols="25" 
+                                value={this.context.displayComponents[this.props.userIndex]["userInstructions"]}
+                                onChange={(event)=>{ 
+                                                    this.context.displayComponents[this.props.userIndex]["userInstructions"] = event.target.value; 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents); 
+                                                }
+                                        } 
+                            /><br></br>
+                        </div>
                         <div className="form-group"> 
                             <label for="userrequired"><b>Required</b></label>
                             <input 

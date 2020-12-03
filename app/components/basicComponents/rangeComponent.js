@@ -94,7 +94,7 @@ export default class RangeComponent extends Component {
                                         id="rangeinstructions" 
                                         name="rangeinstructions" rows="4" cols="25" 
                                         value={this.context.displayComponents[this.props.rangeIndex]["rangeInstructions"] }
-                                        onClick={(event)=> { 
+                                        onChange={(event)=> { 
                                                             this.context.displayComponents[this.props.rangeIndex]["rangeInstructions"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 

@@ -10,7 +10,8 @@ export default class UserComponent extends Component {
                 selectedOption: JSON.parse(this.props.userFieldValue),
                 userField: JSON.parse(this.props.userFieldOptions),
                 userFieldName: this.props.userFieldName,
-                userFieldLabel: this.props.userFieldLabel
+                userFieldLabel: this.props.userFieldLabel,
+                userFieldInstructions: this.props.userFieldInstructions, 
             }
     }
 
@@ -20,6 +21,7 @@ export default class UserComponent extends Component {
         return(
           <div className='form-group'>
             <label style={{fontWeight: "bold"}} for="user">{this.state.userFieldLabel}</label><br></br>
+            {(this.state.userFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.userFieldInstructions}</p> : ""}
             <Select
                 onChange={(value) => {this.setState({selectedOption: value})}}
                 isMulti = {false}

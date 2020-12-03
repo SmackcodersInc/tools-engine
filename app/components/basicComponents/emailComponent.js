@@ -97,7 +97,7 @@ export default class EmailComponent extends Component {
                                         id="emailinstructions" 
                                         name="emailinstructions" rows="4" cols="25" 
                                         value={this.context.displayComponents[this.props.emailIndex]["emailInstructions"] }
-                                        onClick={(event)=>{ 
+                                        onChange={(event)=>{ 
                                                             this.context.displayComponents[this.props.emailIndex]["emailInstructions"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 

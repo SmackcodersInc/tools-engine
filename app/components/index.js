@@ -552,6 +552,7 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
                         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
                         this.context.displayComponents[i]["userRequired"] = response.data.fields[i].required; 
+                        this.context.displayComponents[i]["userInstructions"] = response.data.fields[i].instructions; 
                         this.context.displayComponents[i]["userAreaNewLines"] = response.data.fields[i].filter_by_role; 
                         this.context.displayComponents[i]["userAllowNull"] = response.data.fields[i].allow_null;
                         this.context.displayComponents[i]["userSelectMultipleValues"] = response.data.fields[i].select_multiple_values;
@@ -641,6 +642,7 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
                         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
                         this.context.displayComponents[i]["colorPickerRequired"] = response.data.fields[i].required; 
+                        this.context.displayComponents[i]["colorPickerInstructions"] = response.data.fields[i].instructions; 
                         this.context.displayComponents[i]["colorPickerDefaultValue"] = response.data.fields[i].default_value; 
                         this.context.displayComponents[i]["colorPickerConditional"] = response.data.fields[i].conditional_logic;
                         this.context.displayComponents[i]["colorPickerWrapperAttributes"] = response.data.fields[i].wrapper;

@@ -105,6 +105,21 @@ export default class ColorPickerComponent extends Component {
                                         } 
                             /><br></br>
                         </div>
+                        <div className="form-group">
+                            <label for="colorpickerinstructions" className="mr-2"><b>Instructions</b></label>
+                            <textarea 
+                                className="form-control text-center" 
+                                id="colorpickerinstructions" 
+                                name="colorpickerinstructions" rows="4" cols="25"
+                                value={this.context.displayComponents[this.props.colorPickerIndex]["colorPickerInstructions"]}
+                                onChange={(event)=>{ 
+                                                    this.context.displayComponents[this.props.colorPickerIndex]["colorPickerInstructions"] = event.target.value; 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents); 
+                                                }
+                                        } 
+                            /><br></br>
+                        </div> 
                     </div>
                         <div className="form-group">
                             <label for="colorpickerdefaultvalue"><b>Default value</b></label>

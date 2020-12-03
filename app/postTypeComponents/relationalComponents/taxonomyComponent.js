@@ -12,6 +12,7 @@ export default class TaxonomyComponent extends Component {
             taxonomyFieldName: this.props.taxonomyFieldName,
             taxonomyFieldValue: JSON.parse(this.props.taxonomyFieldValue),
             taxonomyFieldOptions: JSON.parse(this.props.taxonomyFieldOptions),
+            taxonomyFieldInstructions: this.props.taxonomyFieldInstructions, 
             selectedOptions: []          
         }   
     }
@@ -42,7 +43,7 @@ export default class TaxonomyComponent extends Component {
         return(
             <div className="checkbox" id="taxonomy">
                 <label style={{fontWeight: "bold"}} for="taxonomy">{this.state.taxonomyFieldLabel}</label><br></br>                
-              
+                {(this.state.taxonomyFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.taxonomyFieldInstructions}</p> : ""}
                 <input type="hidden" id="taxonomy-hidden" name={this.state.taxonomyFieldName}  value={(this.state.taxonomyFieldValue.length > 0) ? JSON.stringify(this.state.taxonomyFieldValue) : " "} ></input>
                 <div className="form-control">
                     {this.state.taxonomyFieldOptions.map(

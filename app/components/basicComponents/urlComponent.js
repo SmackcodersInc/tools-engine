@@ -94,7 +94,7 @@ export default class UrlComponent extends Component {
                                         id="urlinstructions" 
                                         name="urlinstructions" rows="4" cols="25" 
                                         value={this.context.displayComponents[this.props.urlIndex]["urlInstructions"]}
-                                        onClick={(event)=>{ 
+                                        onChange={(event)=>{ 
                                                             this.context.displayComponents[this.props.urlIndex]["urlInstructions"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 

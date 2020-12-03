@@ -11,6 +11,7 @@ export default class TrueFalseComponent extends Component {
             trueFalseFieldLabel: this.props.trueFalseFieldLabel,
             trueFalseFieldName: this.props.trueFalseFieldName,
             trueFalseFieldValue: this.props.trueFalseFieldValue, 
+            trueFalseFieldInstructions: this.props.trueFalseFieldInstructions, 
             truefalseCheck: (this.props.trueFalseFieldValue == 1) ? true : false
         }   
     }
@@ -21,7 +22,7 @@ export default class TrueFalseComponent extends Component {
         return(
             <div className="checkbox" id="checkbox">
                 <label style={{fontWeight: "bold"}} for="checkbox">{this.state.trueFalseFieldLabel}</label><br></br>                
-              
+                {(this.state.trueFalseFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.trueFalseFieldInstructions}</p> : ""}
                 <input type="hidden" id="true-false-hidden" name={this.state.trueFalseFieldName}  value={this.state.trueFalseFieldValue} ></input> 
                     <div>
                         <input
