@@ -145,8 +145,8 @@ export default class Index extends Component {
                         // this.context.displayComponents[i]["textWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("textfield").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("textfield").click();
                     }
                     if(response.data.fields[i].type === "textarea") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -167,8 +167,8 @@ export default class Index extends Component {
                         // this.context.displayComponents[i]["textareaWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("textarea").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("textarea").click();
                     }
                     if(response.data.fields[i].type === "number") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -189,8 +189,8 @@ export default class Index extends Component {
                         // this.context.displayComponents[i]["numberWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("number").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("number").click();
                     }
                     if(response.data.fields[i].type === "range") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -210,8 +210,8 @@ export default class Index extends Component {
                         // this.context.displayComponents[i]["rangeWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("range").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("range").click();
                     }
                     if(response.data.fields[i].type === "email") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -229,8 +229,8 @@ export default class Index extends Component {
                         // this.context.displayComponents[i]["emailWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("email").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("email").click();
                     }
                     if(response.data.fields[i].type === "url") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -246,8 +246,8 @@ export default class Index extends Component {
                         // this.context.displayComponents[i]["urlWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("url").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("url").click();
                     }
                     if(response.data.fields[i].type === "password") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -264,8 +264,8 @@ export default class Index extends Component {
                         // this.context.displayComponents[i]["passwordWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("password").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("password").click();
                     }
                     if(response.data.fields[i].type === "image") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -285,8 +285,8 @@ export default class Index extends Component {
                         // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("image").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("image").click();
                     }
                     if(response.data.fields[i].type === "file") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -306,8 +306,8 @@ export default class Index extends Component {
                         // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("file").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("file").click();
                     }
                     if(response.data.fields[i].type === "oEmbed") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -322,8 +322,8 @@ export default class Index extends Component {
                         // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("oEmbed").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("oEmbed").click();
                     }
                     if(response.data.fields[i].type === "wysiwyg") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -342,8 +342,8 @@ export default class Index extends Component {
                         // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("wysiwyg").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("wysiwyg").click();
                     }
                     if(response.data.fields[i].type === "select") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -363,8 +363,8 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["selectWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("select").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("select").click();
                     }
                     if(response.data.fields[i].type === "checkbox") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -384,8 +384,8 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["checkboxWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("checkbox").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("checkbox").click();
                     }
                     if(response.data.fields[i].type === "radiobutton") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -405,8 +405,8 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["radiobuttonWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("radiobutton").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("radiobutton").click();
                     }
                     if(response.data.fields[i].type === "buttongroup") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -425,8 +425,8 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["buttonGroupWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("buttongroup").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("buttongroup").click();
                     }
                     if(response.data.fields[i].type === "truefalse") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -443,8 +443,8 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["trueFalseWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("truefalse").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("truefalse").click();
                     }
                     if(response.data.fields[i].type === "link") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -459,8 +459,8 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["linkWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("link").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("link").click();
                     }
                     if(response.data.fields[i].type === "postobject") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -479,8 +479,8 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["postObjectAreaWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("postobject").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("postobject").click();
                     }
                     if(response.data.fields[i].type === "pagelink") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -499,8 +499,8 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["pageLinkareaWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("pagelink").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("pagelink").click();
                     }
                     if(response.data.fields[i].type === "relationship") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -521,8 +521,8 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["relationshipAreaWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("relationship").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("relationship").click();
                     }
                     if(response.data.fields[i].type === "taxonomy") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -542,8 +542,8 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["taxonomyAreaWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("taxonomy").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("taxonomy").click();
                     }
                     if(response.data.fields[i].type === "user") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -560,8 +560,8 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["userAreaWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("user").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("user").click();
                     }
                     if(response.data.fields[i].type === "googlemap") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -578,8 +578,8 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["googleMapWrapperAttiributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("googlemap").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("googlemap").click();
                     }
                     if(response.data.fields[i].type === "datepicker") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -596,8 +596,8 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["datePickerWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("datepicker").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("datepicker").click();
                     }
                     if(response.data.fields[i].type === "datetimepicker") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -614,8 +614,8 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["dateTimePickerWrapperAttiributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("datetimepicker").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("datetimepicker").click();
                     }
                     if(response.data.fields[i].type === "timepicker") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -631,8 +631,8 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["timePickerWrapperAttiributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("timepicker").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("timepicker").click();
                     }
                     if(response.data.fields[i].type === "colorpicker") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -646,8 +646,8 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["colorPickerWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("colorpicker").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("colorpicker").click();
                     }
                     if(response.data.fields[i].type === "message") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -663,8 +663,8 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["messageAreaWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("message").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("message").click();
                     }
                     if(response.data.fields[i].type === "accordion") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -680,8 +680,8 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["accordionEndPoint"] = response.data.fields[i].endpoint;
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("accordion").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("accordion").click();
                     }
                     if(response.data.fields[i].type === "tab") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -695,8 +695,8 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["tabConditionalLogic"] = response.data.fields[i].conditional_logic;
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
-                        this.setState({isPageRefresh: true});
-                        document.getElementById("tab").click();
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("tab").click();
                     }
                 }
                 for(var i=0; i<response.data.fields.length; i++) {

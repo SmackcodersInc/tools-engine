@@ -858,7 +858,8 @@ class PostView
 	}
 
 	public static function renderFieldWrap( $field, $element = 'div', $instruction = 'label' , $postID, $screen) {
-	
+		
+		?><div id="wp-ultimate-test-div"></div><?php
 		$field = self::$ultimatefield->validateField( $field );
 		$field = self::$instance->prepareField( $field );
 		if( !$field ) {
