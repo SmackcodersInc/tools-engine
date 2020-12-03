@@ -141,6 +141,7 @@ export default class UserComponent extends Component {
                             <Select 
                                 value={this.context.displayComponents[this.props.userIndex]["userAreaNewLines"]}
                                 options={this.optionsUserRole} 
+                                isMulti = {true}
                                 onChange={(value) => { 
                                                         this.context.displayComponents[this.props.userIndex]["userAreaNewLines"] = value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);

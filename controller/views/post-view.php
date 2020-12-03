@@ -1318,7 +1318,7 @@ class PostView
 			}
 			if($field['type'] == 'user'){
 				$users_id = "wp-ultimate-custom-fields-user-" . $field['key'];
-				$get_users = self::$instance->get_all_users();
+				$get_users = self::$instance->get_all_users($field['filter_by_role']);
 				?><div 
 						id="<?php echo $users_id ?>" 
 						data-name="<?php echo $smack_field_name ?>" 
@@ -1828,13 +1828,19 @@ class PostView
 		return sprintf( '<input type="file" %s/>', self::$instance->escAttrs($attrs) );
 	}
 
-	public function get_all_users(){
+	public function get_all_users($filter_roles){
 		global $wpdb;
 		global $wp_roles;
         $all_roles = $wp_roles->role_names;
 		$all_users_array = [];
 		$temps = 0;
 
+		//filter by roles
+		if(!empty($filter_roles)){
+			$filter_by_roles = array_column($filter_roles, 'value');
+			$all_roles = array_intersect($all_roles, $filter_by_roles);
+		}
+	
 		foreach($all_roles as $each_role){
 			$args = array(
 				'role'    => $each_role,
