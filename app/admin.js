@@ -889,6 +889,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <MessageComponent 
                         messageFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         messageFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        messageFieldEscapeHtml={document.getElementById(divTagNames[i].id).getAttribute('data-escapehtml')}
                         />
                     </AppProvider>
                             

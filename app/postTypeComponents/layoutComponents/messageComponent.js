@@ -9,8 +9,18 @@ export default class MessageComponent extends Component {
         super(props);
         this.state = {
             messageFieldLabel: this.props.messageFieldLabel,
-            messageFieldValue: this.props.messageFieldValue,               
+            messageFieldValue: this.props.messageFieldValue,
+            messageFieldEscapeHtml: this.props.messageFieldEscapeHtml,         
         }    
+    }
+
+    returnHtml(){
+        if(this.state.messageFieldEscapeHtml == 'true'){
+            return <p dangerouslySetInnerHTML={{__html: this.state.messageFieldValue}}></p>;
+        }
+        else{
+            return <p>{this.state.messageFieldValue}</p>;
+        }
     }
 
     render() {
@@ -18,7 +28,7 @@ export default class MessageComponent extends Component {
         return(
             <div className="wp-ultimate-custom-fields" id="message">
                 <label style={{fontWeight: "bold"}} for="text">{this.props.messageFieldLabel}</label><br></br>                
-                {(this.state.messageFieldValue) !== "" ? <p>{this.state.messageFieldValue}</p> : ""}           
+                {(this.state.messageFieldValue) !== "" ?  this.returnHtml() : ""}           
             </div>
         )
     }
