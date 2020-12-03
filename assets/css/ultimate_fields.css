@@ -175,14 +175,14 @@ Author: Jebakumar Gomer Rajadurai
   text-align: center;
   position: absolute;
   left: 170px; 
-  top: 25px;
+  /* top: 25px; */
 }
 
 .colorpicker-color {
   width: 3%;
   position: absolute;
   left: 10px; 
-  top: 26px;
+  /* top: 26px; */
 }
 
 .colorpicker-wrap {
@@ -190,7 +190,7 @@ Author: Jebakumar Gomer Rajadurai
 }
 
 .colorpicker-select-button {
-  margin-left: 30px;
+  margin-left: 40px;
   font-size: 18px;
 }
 

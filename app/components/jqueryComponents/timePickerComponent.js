@@ -58,7 +58,7 @@ export default class TimePickerComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             <div className="form-group">
-                                <label for="timepickerlabel">Field Label</label>
+                                <label for="timepickerlabel"><b>Field Label</b></label>
                                 <input 
                                     className="form-control" 
                                     type="text" 
@@ -74,7 +74,7 @@ export default class TimePickerComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group">
-                                <label for="timepickername">Field Name</label>
+                                <label for="timepickername"><b>Field Name</b></label>
                                 <input 
                                     className="form-control" 
                                     type="text" 
@@ -90,7 +90,7 @@ export default class TimePickerComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group">
-                                <label for="timepickerrequired">Required</label>
+                                <label for="timepickerrequired"><b>Required</b></label>
                                 <input 
                                     className="form-control" 
                                     type="checkbox" 

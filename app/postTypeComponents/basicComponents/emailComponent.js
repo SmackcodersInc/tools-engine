@@ -11,7 +11,8 @@ export default class EmailComponent extends Component {
             emailFieldLabel: this.props.emailFieldLabel,
             emailFieldName: this.props.emailFieldName,
             emailFieldValue: this.props.emailFieldValue,
-            emailFieldPlaceholder: this.props.emailFieldPlaceholder              
+            emailFieldPlaceholder: this.props.emailFieldPlaceholder,
+            emailFieldInstructions: this.props.emailFieldInstructions,             
         }    
     }
 
@@ -20,6 +21,7 @@ export default class EmailComponent extends Component {
         return(
             <div className="wp-ultimate-custom-fields" id="email">
                 <label style={{fontWeight: "bold"}} for="email">{this.state.emailFieldLabel}</label><br></br>                
+                {(this.state.emailFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.emailFieldInstructions}</p> : ""}
                 <input 
                     className="form-control" 
                     type="email" 

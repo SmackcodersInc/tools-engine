@@ -71,7 +71,7 @@ export default class ImageComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             <div className="form-group">
-                                <label for="imagelabel">Field Label</label>
+                                <label for="imagelabel"><b>Field Label</b></label>
                                 <input 
                                     className="form-control" 
                                     type="text" 
@@ -87,7 +87,7 @@ export default class ImageComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group">  
-                                <label for="imagename">Field Name</label>
+                                <label for="imagename"><b>Field Name</b></label>
                                 <input 
                                     className="form-control" 
                                     type="text" 
@@ -103,7 +103,7 @@ export default class ImageComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group">
-                                <label for="imagerequired">Required</label>
+                                <label for="imagerequired"><b>Required</b></label>
                                 <input 
                                     type="checkbox" 
                                     id="imagerequired" 

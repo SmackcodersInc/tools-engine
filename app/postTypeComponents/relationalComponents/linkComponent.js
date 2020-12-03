@@ -20,6 +20,7 @@ export default class LinkComponent extends Component {
                 linkField: JSON.parse(this.props.linkFieldOptions),
                 linkFieldName: this.props.linkFieldName,
                 linkFieldLabel: this.props.linkFieldLabel,
+                linkFieldInstructions: this.props.linkFieldInstructions, 
             
                 showModal: false,
                 showLink: (JSON.parse(this.props.linkFieldValue)[0].url !== "") ? false : true,
@@ -55,7 +56,7 @@ export default class LinkComponent extends Component {
         return(
           <div className='form-group'>
             <label style={{fontWeight: "bold"}} for="link">{this.state.linkFieldLabel}</label><br></br>
-            
+            {(this.state.linkFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.linkFieldInstructions}</p> : ""}
             <input type="hidden" id="link-hidden" name={this.state.linkFieldName}  value={JSON.stringify(this.state.linkFieldValue)}></input>
 
             {(this.state.showLink) ? 

@@ -10,7 +10,8 @@ export default class PageLinkComponent extends Component {
                 selectedOption: JSON.parse(this.props.pagelinkFieldValue),
                 pagelinkField: JSON.parse(this.props.pagelinkFieldOptions),
                 pagelinkFieldName: this.props.pagelinkFieldName,
-                pagelinkFieldLabel: this.props.pagelinkFieldLabel
+                pagelinkFieldLabel: this.props.pagelinkFieldLabel,
+                pageLinkFieldInstructions: this.props.pageLinkFieldInstructions, 
             }
     }
 
@@ -20,6 +21,7 @@ export default class PageLinkComponent extends Component {
         return(
           <div className='form-group'>
             <label style={{fontWeight: "bold"}} for="pagelink">{this.state.pagelinkFieldLabel}</label><br></br>
+            {(this.state.pageLinkFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.pageLinkFieldInstructions}</p> : ""}
             <Select
                 onChange={(value) => {this.setState({selectedOption: value})}}
                 isMulti = {false}

@@ -11,7 +11,8 @@ export default class ButtonGroupComponent extends Component {
             buttonGroupFieldLabel: this.props.buttonGroupFieldLabel,
             buttonGroupFieldName: this.props.buttonGroupFieldName,
             buttonGroupFieldValue: this.props.buttonGroupFieldValue,
-            buttonGroupFieldOptions: JSON.parse(this.props.buttonGroupFieldOptions), 
+            buttonGroupFieldOptions: JSON.parse(this.props.buttonGroupFieldOptions),
+            buttonGroupFieldInstructions: this.props.buttonGroupFieldInstructions,  
         }   
     }
 
@@ -36,6 +37,7 @@ export default class ButtonGroupComponent extends Component {
         return(
           <>
             <label style={{fontWeight: "bold"}} for="checkbox">{this.state.buttonGroupFieldLabel}</label><br></br>                
+            {(this.state.buttonGroupFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.buttonGroupFieldInstructions}</p> : ""}
             <input type="hidden" id="button-group-hidden" name={this.state.buttonGroupFieldName}  value={this.state.buttonGroupFieldValue}/>
                    
             <div class="btn-group">    

@@ -37,6 +37,7 @@ import TimePickerComponent  from './postTypeComponents/jqueryComponents/timePick
 import ColorPickerComponent  from './postTypeComponents/jqueryComponents/colorPickerComponent.js'
 import WysiwygComponent  from './postTypeComponents/contentComponents/wysiwygComponent.js'
 import ImageComponent  from './postTypeComponents/contentComponents/imageComponent.js'
+import MessageComponent  from './postTypeComponents/layoutComponents/messageComponent.js'
 
 document.addEventListener('DOMContentLoaded', function() {
 //     ReactDOM.render(
@@ -178,6 +179,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         textFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         textFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         textFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
+                        textFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         />
                     </AppProvider>
                             
@@ -208,6 +210,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         textareaFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         textareaFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         textareaFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
+                        textareaFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         />
                     </AppProvider>
                             
@@ -238,6 +241,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         numberFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         numberFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         numberFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
+                        numberFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         />
                     </AppProvider>
                             
@@ -267,6 +271,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         rangeFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
                         rangeFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         rangeFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        rangeFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         />
                     </AppProvider>
                             
@@ -297,6 +302,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         emailFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         emailFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         emailFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
+                        emailFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         />
                     </AppProvider>
                             
@@ -327,6 +333,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         urlFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         urlFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         urlFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
+                        urlFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         />
                     </AppProvider>
                             
@@ -357,6 +364,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         passwordFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         passwordFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         passwordFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
+                        passwordFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         />
                     </AppProvider>
                             
@@ -387,6 +395,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         postobjectFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         postobjectFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         postobjectFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        postobjectFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         />
                     </AppProvider>
                             
@@ -417,6 +426,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         pagelinkFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         pagelinkFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         pagelinkFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        pageLinkFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         />
                     </AppProvider>
                             
@@ -447,6 +457,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         userFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         userFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         userFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        userFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         />
                     </AppProvider>
                             
@@ -477,6 +488,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         taxonomyFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         taxonomyFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         taxonomyFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        taxonomyFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         />
                     </AppProvider>
                             
@@ -507,6 +519,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         linkFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         linkFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         linkFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        linkFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         />
                     </AppProvider>
                             
@@ -537,6 +550,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         selectFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         selectFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         selectFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        selectFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         />
                     </AppProvider>
                             
@@ -569,6 +583,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         relationalFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
                         relationalFieldTaxos={document.getElementById(divTagNames[i].id).getAttribute('data-taxos')}
                         relationalFieldFilters={document.getElementById(divTagNames[i].id).getAttribute('data-filters')}
+                        relationalFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         />
                     </AppProvider>
                             
@@ -599,6 +614,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         checkboxFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         checkboxFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         checkboxFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        checkboxFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         />
                     </AppProvider>
                             
@@ -629,6 +645,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         radioButtonFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         radioButtonFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         radioButtonFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        radioButtonFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         />
                     </AppProvider>
                             
@@ -658,6 +675,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         trueFalseFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
                         trueFalseFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         trueFalseFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        trueFalseFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         />
                     </AppProvider>
                             
@@ -688,6 +706,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         buttonGroupFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         buttonGroupFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         buttonGroupFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        buttonGroupFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         />
                     </AppProvider>
                             
@@ -718,6 +737,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             dateFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                             dateFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                             dateFieldDisplayFormat={document.getElementById(divTagNames[i].id).getAttribute('data-display-format')}
+                            dateFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         />
                     </AppProvider>
                             
@@ -749,6 +769,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             dateTimeFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                             dateTimeFieldDisplayDate={document.getElementById(divTagNames[i].id).getAttribute('data-display-format-date')}
                             dateTimeFieldDisplayTime={document.getElementById(divTagNames[i].id).getAttribute('data-display-format-time')}
+                            dateTimeFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         />
                     </AppProvider>
                             
@@ -779,6 +800,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             timeFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                             timeFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                             timeFieldDisplayFormat={document.getElementById(divTagNames[i].id).getAttribute('data-display-format')}
+                            timeFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         />
                     </AppProvider>
                             
@@ -808,6 +830,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             colorFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
                             colorFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                             colorFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                            colorFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         />
                     </AppProvider>
                             
@@ -837,6 +860,35 @@ document.addEventListener('DOMContentLoaded', function() {
                             wysiwygFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
                             wysiwygFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                             wysiwygFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                            wysiwygFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        />
+                    </AppProvider>
+                            
+                </div>,
+    
+                document.getElementById(divTagNames[i].id) 
+            )     
+        }
+
+        if(divTagNames[i].id.includes("wp-ultimate-custom-fields-message")) {
+            ReactDOM.render(
+                <div className='text-container'>
+                    <ToastContainer
+                        position='top-right'
+                        autoClose={4000}
+                        hideProgressBar
+                        newestOnTop
+                        closeOnClick
+                        rtl={false}
+                        pauseOnVisibilityChange
+                        draggable
+                        pauseOnHover
+                    />  
+                            
+                    <AppProvider>
+                        <MessageComponent 
+                        messageFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                        messageFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         />
                     </AppProvider>
                             

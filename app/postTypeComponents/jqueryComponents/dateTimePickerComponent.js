@@ -14,6 +14,7 @@ export default class DateTimePickerComponent extends Component {
             dateTimeFieldName: this.props.dateTimeFieldName,     
             dateTimeFieldValue: this.props.dateTimeFieldValue,
             dateTimeFieldDisplayDate: this.props.dateTimeFieldDisplayDate,
+            dateTimeFieldInstructions: this.props.dateTimeFieldInstructions, 
             dateTimeFieldDisplayTime: this.props.dateTimeFieldDisplayTime          
         }
         this.handleDateChange = this.handleDateChange.bind(this);
@@ -30,6 +31,7 @@ export default class DateTimePickerComponent extends Component {
         return(
             <div className="wp-ultimate-custom-fields" id="datetimepicker">
                 <label style={{fontWeight: "bold"}} for="datetimepicker">{this.state.dateTimeFieldLabel}</label><br></br>
+                {(this.state.dateTimeFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.dateTimeFieldInstructions}</p> : ""}
                 <input type="hidden" id="datetimepicker-hidden" name={this.state.dateTimeFieldName}  value={moment(this.state.dateTimeFieldValue).format('MM/DD/YYYY h:mm A')}></input>
                 <Datetime
                     id="datetimepicker"

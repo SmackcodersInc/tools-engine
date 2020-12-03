@@ -12,6 +12,7 @@ export default class CheckboxComponent extends Component {
             checkboxFieldName: this.props.checkboxFieldName,
             checkboxFieldValue: JSON.parse(this.props.checkboxFieldValue),
             checkboxFieldOptions: JSON.parse(this.props.checkboxFieldOptions),
+            checkboxFieldInstructions: this.props.checkboxFieldInstructions, 
             selectedOptions: []          
         }   
     }
@@ -42,7 +43,7 @@ export default class CheckboxComponent extends Component {
         return(
             <div className="checkbox" id="checkbox">
                 <label style={{fontWeight: "bold"}} for="checkbox">{this.state.checkboxFieldLabel}</label><br></br>                
-              
+                {(this.state.checkboxFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.checkboxFieldInstructions}</p> : ""}
                 <input type="hidden" id="checkbox-hidden" name={this.state.checkboxFieldName}  value={(this.state.checkboxFieldValue.length > 0) ? JSON.stringify(this.state.checkboxFieldValue) : " "} ></input>
 
                 {this.state.checkboxFieldOptions.map(

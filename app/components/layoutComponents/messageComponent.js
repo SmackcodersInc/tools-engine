@@ -69,7 +69,7 @@ export default class MessageComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             <div className="form-group">
-                                <label for="messagelabel">Field Label</label>
+                                <label for="messagelabel"><b>Field Label</b></label>
                                 <input 
                                     className="form-control" 
                                     type="text" 
@@ -84,7 +84,7 @@ export default class MessageComponent extends Component {
                                             }
                                 /><br></br>
                             </div>
-                            <div className="form-group">
+                            {/* <div className="form-group">
                                 <label for="messagename">Field Name</label>
                                 <input 
                                     className="form-control" 
@@ -99,8 +99,8 @@ export default class MessageComponent extends Component {
                                                         }
                                             }
                                 /><br></br>
-                            </div>
-                            <div className="form-group">
+                            </div> */}
+                            {/* <div className="form-group">
                                 <label for="messagerequired">Required</label>
                                 <input 
                                     className="form-control" 
@@ -115,7 +115,7 @@ export default class MessageComponent extends Component {
                                                     }
                                             } 
                                 /><br></br>
-                            </div>
+                            </div> */}
                             <div className="form-group">
                                 <label for="messagearea" className="mr-2"><b>Message</b></label>
                                 <textarea 

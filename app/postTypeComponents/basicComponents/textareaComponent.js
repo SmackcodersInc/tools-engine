@@ -11,7 +11,8 @@ export default class TextAreaComponent extends Component {
             textareaFieldLabel: this.props.textareaFieldLabel,
             textareaFieldName: this.props.textareaFieldName,
             textareaFieldValue: this.props.textareaFieldValue,
-            textareaFieldPlaceholder: this.props.textareaFieldPlaceholder                 
+            textareaFieldPlaceholder: this.props.textareaFieldPlaceholder,
+            textareaFieldInstructions: this.props.textareaFieldInstructions,                  
         }    
     }
 
@@ -20,6 +21,7 @@ export default class TextAreaComponent extends Component {
         return(
             <div className="wp-ultimate-custom-fields" id="textarea">
                 <label style={{fontWeight: "bold"}} for="textarea">{this.props.textareaFieldLabel}</label><br></br>                
+                {(this.state.textareaFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldInstructions}</p> : ""}
                 <textarea 
                     className="form-control" 
                     rows="10" 

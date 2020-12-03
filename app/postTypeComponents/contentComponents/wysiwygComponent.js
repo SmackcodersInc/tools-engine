@@ -11,7 +11,8 @@ export default class WysiwygComponent extends Component {
         this.state = {
             wysiwygFieldLabel: this.props.wysiwygFieldLabel,
             wysiwygFieldName: this.props.wysiwygFieldName,
-            wysiwygFieldValue: this.props.wysiwygFieldValue              
+            wysiwygFieldValue: this.props.wysiwygFieldValue,
+            wysiwygFieldInstructions: this.props.wysiwygFieldInstructions,              
         }    
     }
 
@@ -20,6 +21,7 @@ export default class WysiwygComponent extends Component {
         return(
             <div className="wp-ultimate-custom-fields" id="wysiwyg">
                 <label style={{fontWeight: "bold"}} for="wysiwyg">{this.state.wysiwygFieldLabel}</label><br></br>                
+                {(this.state.wysiwygFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.wysiwygFieldInstructions}</p> : ""}
                 <CKEditor
                     editor={ ClassicEditor }
                     data={this.state.wysiwygFieldValue}

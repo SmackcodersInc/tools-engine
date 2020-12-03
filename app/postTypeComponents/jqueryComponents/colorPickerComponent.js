@@ -12,7 +12,8 @@ export default class ColorPickerComponent extends Component {
             showColorPicker: false,
             colorFieldLabel: this.props.colorFieldLabel,
             colorFieldName: this.props.colorFieldName,
-            colorFieldValue: this.props.colorFieldValue,   
+            colorFieldValue: this.props.colorFieldValue,
+            colorFieldInstructions: this.props.colorFieldInstructions,    
             color: 'red'       
         }
         this.handleChange = this.handleChange.bind(this);   
@@ -29,7 +30,7 @@ export default class ColorPickerComponent extends Component {
         return(
             <div className="wp-ultimate-custom-fields" id="colorpicker">
                 <label style={{fontWeight: "bold"}} for="colorpicker">{this.state.colorFieldLabel}</label><br></br>                
-            
+                {(this.state.colorFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.colorFieldInstructions}</p> : ""}
                 <div className="d-flex">
                     <input type="text" className="colorpicker-color" style={{backgroundColor: this.state.colorFieldValue}}/>
                     <button className="colorpicker-select-button" type="button" onClick={(event)=>{this.setState({showColorPicker: true}); }}>Select Color</button>               
@@ -37,10 +38,7 @@ export default class ColorPickerComponent extends Component {
 
                 { (this.state.showColorPicker) ? 
                     <>
-                    
                         <input className="colorpicker-text" type="text" name={this.state.colorFieldName} value={this.state.colorFieldValue}/>
-                   
-
                         <SketchPicker
                             id="colorpicker"
                             className="colorpicker-wrap"

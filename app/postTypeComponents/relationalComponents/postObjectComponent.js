@@ -11,7 +11,8 @@ export default class PostObjectComponent extends Component {
                 selectedOption: JSON.parse(this.props.postobjectFieldValue),
                 postobjectField: JSON.parse(this.props.postobjectFieldOptions),
                 postobjectFieldName: this.props.postobjectFieldName,
-                postobjectFieldLabel: this.props.postobjectFieldLabel
+                postobjectFieldLabel: this.props.postobjectFieldLabel,
+                postobjectFieldInstructions: this.props.postobjectFieldInstructions, 
             }
     }
 
@@ -21,6 +22,7 @@ export default class PostObjectComponent extends Component {
         return(
           <div className='form-group'>
             <label style={{fontWeight: "bold"}} for="postobject">{this.state.postobjectFieldLabel}</label><br></br>
+            {(this.state.postobjectFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.postobjectFieldInstructions}</p> : ""}
             <Select
                 onChange={(value) => {this.setState({selectedOption: value})}}
                 // defaultValue={this.state.postobjectField}
