@@ -1750,6 +1750,17 @@ class PostView
 			<?php	
 		}
 
+		if($field['type'] == 'message'){
+			$message_id = "wp-ultimate-custom-fields-message-" . $field['key'];
+			$smack_field_message = $field['message'];
+			?><div 
+					id="<?php echo $message_id ?>"  
+					data-label="<?php echo $smack_field_label ?>" 
+					data-value="<?php echo $smack_field_message ?>">
+				</div>
+			<?php
+		}
+
 		echo "</$inner_element>" . "\n";
 		echo "</$element>" . "\n";
 

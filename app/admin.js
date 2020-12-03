@@ -37,6 +37,7 @@ import TimePickerComponent  from './postTypeComponents/jqueryComponents/timePick
 import ColorPickerComponent  from './postTypeComponents/jqueryComponents/colorPickerComponent.js'
 import WysiwygComponent  from './postTypeComponents/contentComponents/wysiwygComponent.js'
 import ImageComponent  from './postTypeComponents/contentComponents/imageComponent.js'
+import MessageComponent  from './postTypeComponents/layoutComponents/messageComponent.js'
 
 document.addEventListener('DOMContentLoaded', function() {
 //     ReactDOM.render(
@@ -860,6 +861,34 @@ document.addEventListener('DOMContentLoaded', function() {
                             wysiwygFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                             wysiwygFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                             wysiwygFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        />
+                    </AppProvider>
+                            
+                </div>,
+    
+                document.getElementById(divTagNames[i].id) 
+            )     
+        }
+
+        if(divTagNames[i].id.includes("wp-ultimate-custom-fields-message")) {
+            ReactDOM.render(
+                <div className='text-container'>
+                    <ToastContainer
+                        position='top-right'
+                        autoClose={4000}
+                        hideProgressBar
+                        newestOnTop
+                        closeOnClick
+                        rtl={false}
+                        pauseOnVisibilityChange
+                        draggable
+                        pauseOnHover
+                    />  
+                            
+                    <AppProvider>
+                        <MessageComponent 
+                        messageFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                        messageFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         />
                     </AppProvider>
                             
