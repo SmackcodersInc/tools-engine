@@ -62,11 +62,12 @@ export default class PostObjectComponent extends Component {
             
             if(response.status === 200) {
                 var postTaxonomyArray = [];
-                var options = {};
-                var optionsKey = "options";                
-                options[optionsKey] = response.data;
-                postTaxonomyArray.push(options);
-                this.optionsFilterByTaxonomyPostObject = postTaxonomyArray;
+                // var options = {};
+                // var optionsKey = "options"; 
+                console.log("Response Taxonomy", response.data);              
+                // options[optionsKey] = response.data;
+                // postTaxonomyArray=response.data);
+                this.optionsFilterByTaxonomyPostObject = response.data;
             }
         }        
         catch (e) {
