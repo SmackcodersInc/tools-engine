@@ -46,7 +46,7 @@ export default class PostObjectComponent extends Component {
         }        
         catch (e) {
             console.log(e)
-        }relationshiplabel
+        }
     } 
 
     async getTaxonomyTypes() {    
