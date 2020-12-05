@@ -12,7 +12,8 @@ export default class CheckboxComponent extends Component {
             checkboxFieldName: this.props.checkboxFieldName,
             checkboxFieldValue: JSON.parse(this.props.checkboxFieldValue),
             checkboxFieldOptions: JSON.parse(this.props.checkboxFieldOptions),
-            checkboxFieldInstructions: this.props.checkboxFieldInstructions, 
+            checkboxFieldInstructions: this.props.checkboxFieldInstructions,
+            checkboxFieldLayout: this.props.checkboxFieldLayout, 
             selectedOptions: []          
         }   
     }
@@ -46,25 +47,26 @@ export default class CheckboxComponent extends Component {
                 {(this.state.checkboxFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.checkboxFieldInstructions}</p> : ""}
                 <input type="hidden" id="checkbox-hidden" name={this.state.checkboxFieldName}  value={(this.state.checkboxFieldValue.length > 0) ? JSON.stringify(this.state.checkboxFieldValue) : " "} ></input>
 
-                {this.state.checkboxFieldOptions.map(
-                    (field, index) => {
-                        
-                        return (
-                            <div>
-                                <input
-                                    type='checkbox'
-                                    id='checkbox'
-                                    name={this.state.checkboxFieldName}
-                                    value={JSON.stringify(this.state.checkboxFieldValue)} 
-                                    checked = {this.checkSelectedOptions(field)}                  
-                                    onChange={(event)=>{if(!event.target.checked) {this.removeCheckedValue(field);} else{this.state.checkboxFieldValue.push(field); this.state.selectedOptions.push(field); this.setState({selectedOptions: this.state.selectedOptions}); }}}
-                                />
-                                <label>{field}</label>
-                            </div>
-                        );
-                    })
-                }
-                
+                <div className={`${(this.state.checkboxFieldLayout) == "true" ? "d-flex" : "checkbox-layout"}`}>
+                    {this.state.checkboxFieldOptions.map(
+                        (field, index) => {
+                            
+                            return (
+                                <div>
+                                    <input
+                                        type='checkbox'
+                                        id='checkbox'
+                                        style= {{marginLeft: (this.state.checkboxFieldLayout) ? "10px": ""}}                                        name={this.state.checkboxFieldName}
+                                        value={JSON.stringify(this.state.checkboxFieldValue)} 
+                                        checked = {this.checkSelectedOptions(field)}                  
+                                        onChange={(event)=>{if(!event.target.checked) {this.removeCheckedValue(field);} else{this.state.checkboxFieldValue.push(field); this.state.selectedOptions.push(field); this.setState({selectedOptions: this.state.selectedOptions}); }}}
+                                    />
+                                    <label>{field}</label>
+                                </div>
+                            );
+                        })
+                    }
+                </div>
             </div>
         )
     }

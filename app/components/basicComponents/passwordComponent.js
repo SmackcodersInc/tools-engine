@@ -14,9 +14,9 @@ export default class PasswordComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded" id="text">
-                <label for="password">Password</label><br></br>
-                <i className="fa fa-times float-right" 
+            <div className="border rounded ml-5 mr-5 mt-5 mb-5" id="text" style={{boxShadow: "5px 10px #888888"}}>
+                <label for="password"><b>Password</b></label><br></br>
+                <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1" 
                     aria-hidden="true" 
                     onClick={(event) => {
                                         this.context.displayComponents.splice(this.props.passwordIndex, 1); 
@@ -24,7 +24,7 @@ export default class PasswordComponent extends Component {
                                     }
                             }
                 ></i>
-                <i className="fa fa-pencil float-right" 
+                <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
                     aria-hidden="true" 
                     onClick={(event) => { 
                                             if(this.state.showCloseField) { 
@@ -39,7 +39,7 @@ export default class PasswordComponent extends Component {
                                         }
                             } 
                 ></i>
-                <i className="fa fa-copy float-right" 
+                <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
                     onClick={(event) => {
                                         this.context.displayComponents.splice(this.props.passwordIndex, 0, {"field_name": "password"}); 
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -55,14 +55,16 @@ export default class PasswordComponent extends Component {
                 />
                 
                 {(this.state.showPasswordComponentFields) ?
-                    <div className="container">
+                    <div className="container bg-light mt-5">
                         <div className="row justify-content-md-center">
                             <div className="col-md-12 text-center">
-                                <div className="form-group">
-                                    <label for="passwordlabel"><b>Field Label</b></label>
-                                    <input className="form-control" 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="passwordlabel"><b>Field Label</b></label>
+                                    <input 
+                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="text" 
                                         id="passwordlabel" 
+                                        placeholder="Field Label"
                                         name="passwordlabel" 
                                         value={this.context.displayComponents[this.props.passwordIndex]["passwordLabel"]}
                                         onChange={(event) => { 
@@ -73,11 +75,14 @@ export default class PasswordComponent extends Component {
                                                 } 
                                     /><br></br>
                                 </div>
-                                <div className="form-group">
-                                    <label for="passwordname"><b>Field Name</b></label>
-                                    <input className="form-control" 
-                                        type="text" id="passwordname" 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="passwordname"><b>Field Name</b></label>
+                                    <input 
+                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                        type="text" 
+                                        id="passwordname" 
                                         name="passwordname" 
+                                        placeholder="Field Name"
                                         value={this.context.displayComponents[this.props.passwordIndex]["passwordName"]}
                                         onChange={(event) => { 
                                                                 this.context.displayComponents[this.props.passwordIndex]["passwordName"] = event.target.value;
@@ -87,9 +92,10 @@ export default class PasswordComponent extends Component {
                                                 }
                                     /><br></br>
                                 </div>
-                                <div class="form-group">
-                                    <label for="passwordinstructions" className="mr-2"><b>Instructions</b></label>
-                                    <textarea className="form-control text-center"
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label for="passwordinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                    <textarea 
+                                        className="form-control float-left col-md-8"
                                         id="passwordinstructions" 
                                         name="passwordinstructions" rows="4" cols="25" 
                                         value={this.context.displayComponents[this.props.passwordIndex]["passwordInstructions"]}
@@ -101,9 +107,11 @@ export default class PasswordComponent extends Component {
                                                 } 
                                     /><br></br>
                                 </div>
-                                <div class="form-group">
-                                    <label for="passwordrequired"><b>Required</b></label>
-                                    <input type="checkbox" 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="passwordrequired"><b>Required</b></label>
+                                    <input 
+                                        type="checkbox" 
+                                        className="mt-1 ml-2"
                                         id="passwordrequired" 
                                         name="passwordrequired" 
                                         value={this.context.displayComponents[this.props.passwordIndex]["passwordRequired"]}
@@ -115,9 +123,10 @@ export default class PasswordComponent extends Component {
                                                 } 
                                     /><br></br>
                                 </div>
-                                <div class="form-group">
-                                    <label><b>Placeholder Text</b></label>
-                                    <input className="form-control" 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Placeholder Text</b></label>
+                                    <input 
+                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                         type="text" 
                                         id="passwordplaceholdertext" 
                                         value={ this.context.displayComponents[this.props.passwordIndex]["passwordPlaceholderText"]}
@@ -129,9 +138,10 @@ export default class PasswordComponent extends Component {
                                                 } 
                                     />
                                 </div>
-                                <div class="form-group">
-                                    <label for="passwordprepend"><b>Prepend</b></label>
-                                    <input className="form-control" 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="passwordprepend"><b>Prepend</b></label>
+                                    <input 
+                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                         type="text" 
                                         id="passwordprepend"  
                                         value={this.context.displayComponents[this.props.passwordIndex]["passworrdPrepend"]}
@@ -143,9 +153,10 @@ export default class PasswordComponent extends Component {
                                                 } 
                                     />
                                 </div> 
-                                <div class="form-group">
-                                    <label><b>Append</b></label>
-                                    <input className="form-control" 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Append</b></label>
+                                    <input 
+                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                         type="text" 
                                         id="passwordappend" 
                                         value={this.context.displayComponents[this.props.passwordIndex]["passworrdAppend"]}
@@ -157,35 +168,39 @@ export default class PasswordComponent extends Component {
                                                 } 
                                     />
                                 </div>  
-                                <div className="form-group">
-                                    <label for="passwordconditional"><b>Conditional Logic</b></label><br></br>
-                                    <label className="switch" for="passwordconditionallogic">
-                                        <input type="checkbox" 
-                                            id="passwwordconditionallogic" 
-                                            name="passwordconditionallogic" 
-                                            value={this.context.displayComponents[this.props.passwordIndex]["passwordConditionalLogic"] }
-                                            onClick={(event)=>{
-                                                                this.context.displayComponents[this.props.passwordIndex]["passwordConditionalLogic"] = event.target.checked;
-                                                                this.context.setDisplayComponents(this.context.displayComponents);  
-                                                                console.log("Display Components", this.context.displayComponents);
-                                                                if(event.target.checked) { 
-                                                                    this.setState({toggleDisplay: "yes"}); 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="passwordconditional"><b>Conditional Logic</b></label><br></br>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch" for="passwordconditionallogic">
+                                            <input 
+                                                type="checkbox" 
+                                                id="passwwordconditionallogic" 
+                                                name="passwordconditionallogic" 
+                                                value={this.context.displayComponents[this.props.passwordIndex]["passwordConditionalLogic"] }
+                                                onClick={(event)=>{
+                                                                    this.context.displayComponents[this.props.passwordIndex]["passwordConditionalLogic"] = event.target.checked;
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);  
+                                                                    console.log("Display Components", this.context.displayComponents);
+                                                                    if(event.target.checked) { 
+                                                                        this.setState({toggleDisplay: "yes"}); 
+                                                                    }
+                                                                    else {
+                                                                        this.setState({toggleDisplay: "no"}); 
+                                                                    }
                                                                 }
-                                                                else {
-                                                                    this.setState({toggleDisplay: "no"}); 
-                                                                }
-                                                            }
-                                                    }
-                                        />
-                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                    </label>
+                                                        }
+                                            />
+                                            <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                        </label>
+                                    </div>
                                 </div>
-                                <div className="form-group">   
-                                    <label><b>Wrapper Attributes</b></label><br></br>
-                                    <div className="d-flex">
-                                        <div className="ml-5">
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                    <div className="col-md-8 d-flex">
+                                        <div className="ml-2">
                                             <label className="border mb-0">width</label>
-                                                <input className="form-control" 
+                                                <input 
+                                                    className="form-control" 
                                                     type="number" 
                                                     id="passwordwrapperattributeswidth" 
                                                     name="passwordwrapperattributeswidth" 
@@ -199,9 +214,10 @@ export default class PasswordComponent extends Component {
                                                 ></input>
                                             <label className="border mb-0 ">%</label><br></br>
                                         </div>
-                                        <div className="ml-5">
+                                        <div className="ml-2">
                                             <label className="border mb-0">class</label>
-                                            <input className="form-control" 
+                                            <input 
+                                                className="form-control" 
                                                 type="text" 
                                                 id="rangewrapperattributesclass" 
                                                 name="rangewrapperattributesclass" 
@@ -214,9 +230,10 @@ export default class PasswordComponent extends Component {
                                                         }
                                             ></input><br></br>
                                         </div>
-                                        <div className="ml-5">
+                                        <div className="ml-2">
                                             <label className="border mb-0">id</label>
-                                            <input className="form-control" 
+                                            <input 
+                                                className="form-control" 
                                                 type="text" 
                                                 id="rangewrapperattributesid" 
                                                 name="rangewrapperattributesid" 
@@ -230,25 +247,24 @@ export default class PasswordComponent extends Component {
                                             ></input>
                                         </div>
                                     </div>
-                                </div>                            
+                                </div>   
+                                <button 
+                                    type="button" 
+                                    style={{backgroundColor: "#00a699",color: "white"}}
+                                    className="btn btn-light btn-sm border float-right text-center" 
+                                    onClick={(event)=>{ 
+                                                        this.setState({ showCloseField: false}); 
+                                                        (this.state.showPasswordComponentFields) ? 
+                                                            this.setState({showPasswordComponentFields: false}) : 
+                                                            this.setState({showPasswordComponentFields: true});
+                                                    }
+                                            } 
+                                >
+                                    Close Field
+                                </button>                         
                             </div>
                         </div>
                     </div>               
-                : "" }
-                {(this.state.showCloseField) ?
-                    <button 
-                        type="button" 
-                        className="btn btn-light btn-sm border float-bottom text-center" 
-                        onClick={(event)=>{ 
-                                            this.setState({ showCloseField: false}); 
-                                            (this.state.showPasswordComponentFields) ? 
-                                                this.setState({showPasswordComponentFields: false}) : 
-                                                this.setState({showPasswordComponentFields: true});
-                                        }
-                                } 
-                    >
-                        Close Field
-                    </button>
                 : "" }
             </div> 
         );

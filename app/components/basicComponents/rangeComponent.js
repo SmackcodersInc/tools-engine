@@ -14,9 +14,9 @@ export default class RangeComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded" id="text">
-                <label for="range">Range</label><br></br>
-                <i className="fa fa-times float-right" 
+            <div className="border rounded ml-5 mr-5 mt-5 mb-5" id="text" style={{boxShadow: "5px 10px #888888"}}>  
+                <label for="range"><b>Range</b></label><br></br>
+                <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1" 
                     aria-hidden="true" 
                     onClick={(event) => {
                                         this.context.displayComponents.splice(this.props.rangeIndex, 1); 
@@ -24,7 +24,7 @@ export default class RangeComponent extends Component {
                                     }
                             }
                 ></i>
-                <i className="fa fa-pencil float-right" 
+                <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
                     aria-hidden="true" 
                     onClick={(event) => { 
                                             if(this.state.showCloseField) { 
@@ -39,7 +39,7 @@ export default class RangeComponent extends Component {
                                         }
                             } 
                 ></i>
-                <i className="fa fa-copy float-right" 
+                <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
                     onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.rangeIndex, 0, {"field_name": "range"}); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -55,13 +55,15 @@ export default class RangeComponent extends Component {
                 />
                 
                 {(this.state.showRangeComponentFields) ?
-                    <div className="container">
+                    <div className="container bg-light mt-5">
                         <div className="row justify-content-md-center">
                             <div className="col-md-12 text-center">
-                                <div className="form-group">
-                                    <label for="rangelabel"><b>Field Label</b></label>
-                                    <input className="form-control" 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="rangelabel"><b>Field Label</b></label>
+                                    <input 
+                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="text" 
+                                        placeholder="Field Label"
                                         id="rangelabel" 
                                         name="rangelabel" 
                                         value={this.context.displayComponents[this.props.rangeIndex]["rangeLabel"]}
@@ -73,12 +75,14 @@ export default class RangeComponent extends Component {
                                                 }
                                     /><br></br>
                                 </div>
-                                <div className="form-group">
-                                    <label for="rangename"><b>Field Name</b></label>
-                                    <input className="form-control" 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="rangename"><b>Field Name</b></label>
+                                    <input 
+                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="text" 
                                         id="rangename" 
-                                        name="rangename" 
+                                        name="rangename"
+                                        placeholder="Field Name" 
                                         value={this.context.displayComponents[this.props.rangeIndex]["rangeName"]}
                                         onChange={(event) => { 
                                                             this.context.displayComponents[this.props.rangeIndex]["rangeName"] = event.target.value; 
@@ -88,9 +92,10 @@ export default class RangeComponent extends Component {
                                                 }
                                     /><br></br>
                                 </div>
-                                <div class="form-group">
-                                    <label for="rangeinstructions" className="mr-2"><b>Instructions</b></label>
-                                    <textarea className="form-control text-center" 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label for="rangeinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                    <textarea 
+                                        className="form-control float-left col-md-8"
                                         id="rangeinstructions" 
                                         name="rangeinstructions" rows="4" cols="25" 
                                         value={this.context.displayComponents[this.props.rangeIndex]["rangeInstructions"] }
@@ -102,9 +107,11 @@ export default class RangeComponent extends Component {
                                                 } 
                                     /><br></br>
                                 </div>
-                                <div className="form-group">
-                                    <label for="rangerequired"><b>Required</b></label>
-                                    <input type="checkbox" 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="rangerequired"><b>Required</b></label>
+                                    <input 
+                                        type="checkbox" 
+                                        className="mt-1 ml-2"
                                         id="rangerequired" 
                                         name="rangerequired" 
                                         value={this.context.displayComponents[this.props.rangeIndex]["rangeRequired"]}
@@ -116,9 +123,10 @@ export default class RangeComponent extends Component {
                                                 } 
                                     /><br></br>
                                 </div>
-                                <div className="form-group">
-                                    <label><b>Default Value</b></label>
-                                    <input className="form-control" 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
+                                    <input 
+                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="text" 
                                         id="rangedefaultvalue" 
                                         value={this.context.displayComponents[this.props.rangeIndex]["rangeDefaultValue"] }
@@ -130,9 +138,10 @@ export default class RangeComponent extends Component {
                                                 }
                                     ></input>
                                 </div>
-                                <div className="form-group">
-                                    <label><b>Minimum Value</b></label>
-                                    <input className="form-control" 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum Value</b></label>
+                                    <input 
+                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         placeholder="0" 
                                         type="number" 
                                         id="rangeminimumvalue" 
@@ -145,9 +154,10 @@ export default class RangeComponent extends Component {
                                                 } 
                                     />
                                 </div>
-                                <div className="form-group">
-                                    <label><b>Maximum Value</b></label>
-                                    <input className="form-control" 
+                                <div className="form-group col-md-12 d-flex pl-0"> 
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Maximum Value</b></label>
+                                    <input 
+                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         placeholder="100" 
                                         type="number" 
                                         id="rangemaximumvalue" 
@@ -160,9 +170,10 @@ export default class RangeComponent extends Component {
                                                 } 
                                     />                                    
                                 </div>
-                                <div className="form-group">
-                                    <label><b>Step Size</b></label>
-                                    <input className="form-control" 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Step Size</b></label>
+                                    <input 
+                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         placeholder="1" 
                                         type="number" 
                                         id="rangestepsize" 
@@ -175,9 +186,10 @@ export default class RangeComponent extends Component {
                                                 } 
                                     />
                                 </div>
-                                <div className="form-group">
-                                    <label><b>Prepend</b></label>
-                                    <input className="form-control" 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Prepend</b></label>
+                                    <input 
+                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="text" 
                                         id="rangeprepend" 
                                         value={this.context.displayComponents[this.props.rangeIndex]["rangePrepend"]}
@@ -189,9 +201,10 @@ export default class RangeComponent extends Component {
                                                 } 
                                     />
                                 </div>
-                                <div className="form-group">
-                                    <label><b>Append</b></label>
-                                    <input className="form-control" 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Append</b></label>
+                                    <input 
+                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="text" 
                                         id="rangeappend" 
                                         value={this.context.displayComponents[this.props.rangeIndex]["rangeAppend"]}
@@ -203,35 +216,38 @@ export default class RangeComponent extends Component {
                                                 } 
                                     />
                                 </div>
-                                <div className="form-group">
-                                    <label for="rangeconditional"><b>Conditional Logic</b></label><br></br>
-                                    <label className="switch" for="rangeconditionallogic">
-                                    <input type="checkbox" 
-                                        id="rangeconditionallogic" 
-                                        name="rangeconditionallogic" 
-                                        value={this.context.displayComponents[this.props.rangeIndex]["rangeConditionalLogic"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.rangeIndex]["rangeConditionalLogic"] = event.target.checked; 
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
-                                                            if(event.target.checked) { 
-                                                                this.setState({toggleDisplay: "yes"}); 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="rangeconditional"><b>Conditional Logic</b></label><br></br>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch" for="rangeconditionallogic">
+                                        <input type="checkbox" 
+                                            id="rangeconditionallogic" 
+                                            name="rangeconditionallogic" 
+                                            value={this.context.displayComponents[this.props.rangeIndex]["rangeConditionalLogic"]}
+                                            onClick={(event)=>{
+                                                                this.context.displayComponents[this.props.rangeIndex]["rangeConditionalLogic"] = event.target.checked; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                                console.log("Display Components", this.context.displayComponents); 
+                                                                if(event.target.checked) { 
+                                                                    this.setState({toggleDisplay: "yes"}); 
+                                                                }
+                                                                else {
+                                                                    this.setState({toggleDisplay: "no"}); 
+                                                                }
                                                             }
-                                                            else {
-                                                                this.setState({toggleDisplay: "no"}); 
-                                                            }
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                    </label>
+                                                    }
+                                        />
+                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                        </label>
+                                    </div>
                                 </div>
-                                <div className="form-group">   
-                                    <label><b>Wrapper Attributes</b></label><br></br>
-                                    <div className="d-flex">
-                                        <div className="ml-5">
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                    <div className="col-md-8 d-flex">
+                                        <div className="ml-2">
                                             <label className="border mb-0">width</label>
-                                                <input className="form-control" 
+                                                <input 
+                                                    className="form-control" 
                                                     type="number" 
                                                     id="rangewrapperattributeswidth" 
                                                     name="rangewrapperattributeswidth"
@@ -245,9 +261,10 @@ export default class RangeComponent extends Component {
                                                 ></input>
                                             <label className="border mb-0 ">%</label><br></br>
                                         </div>
-                                        <div className="ml-5">
+                                        <div className="ml-2">
                                             <label className="border mb-0">class</label>
-                                            <input className="form-control" 
+                                            <input 
+                                                className="form-control" 
                                                 type="text" 
                                                 id="rangewrapperattributesclass" 
                                                 name="rangewrapperattributesclass" 
@@ -260,9 +277,10 @@ export default class RangeComponent extends Component {
                                                         }
                                             ></input><br></br>
                                         </div>
-                                        <div className="ml-5">
+                                        <div className="ml-2">
                                             <label className="border mb-0">id</label>
-                                            <input className="form-control" 
+                                            <input 
+                                                className="form-control" 
                                                 type="text" 
                                                 id="rangewrapperattributesid" 
                                                 name="rangewrapperattributesid" 
@@ -277,24 +295,23 @@ export default class RangeComponent extends Component {
                                         </div>
                                     </div>
                                 </div>
+                                <button 
+                                    type="button" 
+                                    style={{backgroundColor: "#00a699",color: "white"}}
+                                    className="btn btn-light btn-sm border float-right text-center" 
+                                    onClick={(event)=>{ 
+                                                        this.setState({ showCloseField: false}); 
+                                                        (this.state.showRangeComponentFields) ? 
+                                                            this.setState({showRangeComponentFields: false}) : 
+                                                            this.setState({showRangeComponentFields: true}); 
+                                                    }
+                                            } 
+                                >
+                                    Close Field
+                                </button>
                             </div>
                         </div>
                     </div>              
-                    : "" }
-                    {(this.state.showCloseField) ?
-                        <button 
-                            type="button" 
-                            className="btn btn-light btn-sm border float-bottom text-center" 
-                            onClick={(event)=>{ 
-                                                this.setState({ showCloseField: false}); 
-                                                (this.state.showRangeComponentFields) ? 
-                                                    this.setState({showRangeComponentFields: false}) : 
-                                                    this.setState({showRangeComponentFields: true}); 
-                                            }
-                                    } 
-                        >
-                            Close Field
-                        </button>
                     : "" }
             </div> 
         );
