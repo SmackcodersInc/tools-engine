@@ -11,7 +11,8 @@ export default class TrueFalseComponent extends Component {
             trueFalseFieldLabel: this.props.trueFalseFieldLabel,
             trueFalseFieldName: this.props.trueFalseFieldName,
             trueFalseFieldValue: this.props.trueFalseFieldValue, 
-            trueFalseFieldInstructions: this.props.trueFalseFieldInstructions, 
+            trueFalseFieldInstructions: this.props.trueFalseFieldInstructions,
+            trueFalseFieldMessage: this.props.trueFalseFieldMessage, 
             truefalseCheck: (this.props.trueFalseFieldValue == 1) ? true : false
         }   
     }
@@ -33,6 +34,8 @@ export default class TrueFalseComponent extends Component {
                             checked = {this.state.truefalseCheck}               
                             onChange={(event)=>{if(!event.target.checked) {this.setState({trueFalseFieldValue: 0}); this.setState({truefalseCheck: false});} else{this.setState({trueFalseFieldValue: 1}); this.setState({truefalseCheck: true});}}}
                         />
+                        <span>{this.state.trueFalseFieldMessage}</span>
+                       
                     </div>   
             </div>
         )

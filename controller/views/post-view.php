@@ -949,7 +949,7 @@ class PostView
 			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
 		}
 	
-		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'Email' || $field['type'] == 'Url' || $field['type'] == 'Color Picker' || $field['type'] == 'Range' || $field['type'] == 'Select' || $field['type'] == 'Radio Button' || $field['type'] == 'True/False' || $field['type'] == 'Wysiwyg Editor'){
+		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'Email' || $field['type'] == 'Url' || $field['type'] == 'Color Picker' || $field['type'] == 'Range' || $field['type'] == 'Select' || $field['type'] == 'Radio Button' || $field['type'] == 'truefalse' || $field['type'] == 'Wysiwyg Editor'){
 			if($current_screen->action == 'add'){
 				$smack_field_value = $field['default_value'];
 			}
@@ -1172,12 +1172,17 @@ class PostView
 		if($field['type'] == 'radiobutton'){
 			$radiobutton_id = "wp-ultimate-custom-fields-radiobutton-" . $field['key'];
 			$get_choices = explode('n', $field['choices']);
+
+			if($field['layout'][1]['horizontal']){
+				$smack_field_layout = "true";
+			}
 			?><div 
 					id="<?php echo $radiobutton_id ?>" 
 					data-name="<?php echo $smack_field_name ?>" 
 					data-label="<?php echo $smack_field_label ?>" 
 					data-value="<?php echo $smack_field_value ?>" 
 					data-instructions="<?php echo $smack_field_instructions ?>"
+					data-layout="<?php echo $smack_field_layout ?>"
 					data-params="<?php echo htmlspecialchars(json_encode($get_choices), ENT_QUOTES, 'UTF-8'); ?>">
 				</div>
 			<?php
@@ -1185,12 +1190,15 @@ class PostView
 
 		if($field['type'] == 'truefalse'){
 			$truefalse_id = "wp-ultimate-custom-fields-truefalse-" . $field['key'];
+			$smack_field_message = $field['message'];
+		
 			?><div 
 					id="<?php echo $truefalse_id ?>" 
 					data-name="<?php echo $smack_field_name ?>" 
 					data-label="<?php echo $smack_field_label ?>" 
 					data-value="<?php echo $smack_field_value ?>"
-					data-instructions="<?php echo $smack_field_instructions ?>">
+					data-instructions="<?php echo $smack_field_instructions ?>"
+					data-message="<?php echo $smack_field_message ?>">
 				</div>
 			<?php
 		}
@@ -1262,6 +1270,10 @@ class PostView
 				}
 			}
 
+			if($field['layout'][1]['horizontal']){
+				$smack_field_layout = "true";
+			}
+
 			$get_choices = explode('n', $field['choices']);
 			?><div 
 					id="<?php echo $checkbox_id ?>" 
@@ -1269,6 +1281,7 @@ class PostView
 					data-label="<?php echo $smack_field_label ?>" 
 					data-value="<?php echo htmlspecialchars(json_encode($smack_field_value), ENT_QUOTES, 'UTF-8'); ?>" 
 					data-instructions="<?php echo $smack_field_instructions ?>"
+					data-layout="<?php echo $smack_field_layout ?>"
 					data-params="<?php echo htmlspecialchars(json_encode($get_choices), ENT_QUOTES, 'UTF-8'); ?>">
 				</div>
 			<?php

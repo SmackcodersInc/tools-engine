@@ -615,6 +615,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         checkboxFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         checkboxFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
                         checkboxFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        checkboxFieldLayout={document.getElementById(divTagNames[i].id).getAttribute('data-layout')}
                         />
                     </AppProvider>
                             
@@ -646,6 +647,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         radioButtonFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         radioButtonFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
                         radioButtonFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        radioButtonFieldLayout={document.getElementById(divTagNames[i].id).getAttribute('data-layout')}
                         />
                     </AppProvider>
                             
@@ -676,6 +678,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         trueFalseFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         trueFalseFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         trueFalseFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        trueFalseFieldMessage={document.getElementById(divTagNames[i].id).getAttribute('data-message')}
                         />
                     </AppProvider>
                             
