@@ -15,9 +15,9 @@ export default class CheckboxComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded" id="text">
-                <label for="checkbox">Checkbox</label><br></br>
-                <i className="fa fa-times float-right" 
+            <div className="border rounded ml-5 mr-5 mt-5 mb-5" id="text" style={{boxShadow: "5px 10px #888888"}}>
+                <label for="checkbox"><b>Checkbox</b></label><br></br>
+                <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1" 
                     aria-hidden="true" 
                     onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.checkboxIndex, 1); 
@@ -25,7 +25,7 @@ export default class CheckboxComponent extends Component {
                                         }
                             }
                 />
-                <i className="fa fa-pencil float-right" 
+                <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1"
                     aria-hidden="true" 
                     onClick={(event) => { 
                                             if(this.state.showCloseField) { 
@@ -40,7 +40,7 @@ export default class CheckboxComponent extends Component {
                                         }
                             } 
                 />
-                <i className="fa fa-copy float-right" 
+                <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
                     onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.checkboxIndex, 0, {"field_name": "checkbox"}); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -54,15 +54,17 @@ export default class CheckboxComponent extends Component {
                         style={{display: (this.state.showCheckboxComponentFields) ? "none" : "block"}} 
                 />
                 {(this.state.showCheckboxComponentFields) ?
-                 <div className="container">
+                    <div className="container bg-light mt-5">
                         <div className="row justify-content-md-center">
                             <div className="col-md-12 text-center">
-                                <div className="form-group">
-                                    <label for="checkboxlabel"><b>Field Label</b></label>
-                                    <input className="form-control" 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="checkboxlabel"><b>Field Label</b></label>
+                                    <input 
+                                            className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                             type="text" 
                                             id="checkboxlabel" 
                                             name="checkboxlabel"
+                                            placeholder="Field Label"
                                             value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxLabel"] } 
                                             onChange={(event) =>    {
                                                                         this.context.displayComponents[this.props.checkboxIndex]["checkboxLabel"] = event.target.value; 
@@ -73,12 +75,14 @@ export default class CheckboxComponent extends Component {
                                     />
                                     <br></br>
                                 </div>
-                                <div className="form-group">
-                                    <label for="checkboxname"><b>Field Name</b></label>
-                                    <input className="form-control" 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="checkboxname"><b>Field Name</b></label>
+                                    <input 
+                                            className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                             type="text" 
                                             id="checkboxname" 
                                             name="checkboxname"
+                                            placeholder="Field Name"
                                             value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxName"] } 
                                             onChange={(event) =>    {
                                                                         this.context.displayComponents[this.props.checkboxIndex]["checkboxName"] = event.target.value; 
@@ -89,9 +93,10 @@ export default class CheckboxComponent extends Component {
                                     />
                                     <br></br>
                                 </div>
-                                <div class="form-group">
-                                    <label for="checkboxinstructions" className="mr-2"><b>Instructions</b></label>
-                                    <textarea className="form-control text-center" 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label for="checkboxinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                    <textarea 
+                                                className="form-control text-center" 
                                                 id="checkboxinstructions" 
                                                 name="checkboxinstructions" 
                                                 rows="4" 
@@ -106,9 +111,10 @@ export default class CheckboxComponent extends Component {
                                     />
                                     <br></br>
                                 </div>
-                                <div class="form-group">
-                                    <label for="checkboxrequired"><b>Required</b></label>
-                                    <input className="form-control" 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="checkboxrequired"><b>Required</b></label>
+                                    <input 
+                                            className="mt-1 ml-2"
                                             type="checkbox" 
                                             id="checkboxrequired" 
                                             name="checkboxrequired" 
@@ -122,9 +128,10 @@ export default class CheckboxComponent extends Component {
                                     />
                                     <br></br>
                                 </div> 
-                                <div className="form-group">
-                                    <label><b>Choices</b></label>
-                                    <textarea class="form-control rounded-0" 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Choices</b></label>
+                                    <textarea 
+                                                className="form-control col-md-8" 
                                                 id="checkoxTextarea2" 
                                                 rows="3"
                                                 value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxChoices"] } 
@@ -136,29 +143,32 @@ export default class CheckboxComponent extends Component {
                                                         }
                                     />
                                 </div>
-                                <div className="form-group">
-                                    <label><b>Allow 'custom' values to be added</b></label>
-                                    <label className="switch">
-                                        <input type="checkbox"
-                                                checked= { this.context.displayComponents[this.props.checkboxIndex]["checkboxAllowCustom"] } 
-                                                onClick={(event)=>  {   
-                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxAllowCustom"] = event.target.checked;
-                                                                        console.log("Display Components", this.context.displayComponents);
-                                                                        if(event.target.checked){
-                                                                            this.setState({allowCustom: "yes"});                                                                            
-                                                                        } 
-                                                                        else { 
-                                                                            this.setState({allowCustom: "no"}); 
-                                                                        } 
-                                                                    }
-                                                        }
-                                        />
-                                        <span className="slider" style={{textAlign: (this.state.allowCustom == "yes") ? "left" : "right"}}>{this.state.allowCustom} </span>                                    
-                                    </label>  
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Allow 'custom' values to be added</b></label>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch">
+                                            <input type="checkbox"
+                                                    checked= { this.context.displayComponents[this.props.checkboxIndex]["checkboxAllowCustom"] } 
+                                                    onClick={(event)=>  {   
+                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxAllowCustom"] = event.target.checked;
+                                                                            console.log("Display Components", this.context.displayComponents);
+                                                                            if(event.target.checked){
+                                                                                this.setState({allowCustom: "yes"});                                                                            
+                                                                            } 
+                                                                            else { 
+                                                                                this.setState({allowCustom: "no"}); 
+                                                                            } 
+                                                                        }
+                                                            }
+                                            />
+                                            <span className="slider" style={{textAlign: (this.state.allowCustom == "yes") ? "left" : "right"}}>{this.state.allowCustom} </span>                                    
+                                        </label> 
+                                    </div> 
                                 </div>
-                                <div className="form-group">
-                                    <label><b>Default Value</b></label>
-                                    <textarea class="form-control rounded-0" 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
+                                    <textarea 
+                                                className="form-control col-md-8"
                                                 id="checkboxTextarea3" 
                                                 rows="3"
                                                 value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxDefaultValue"] } 
@@ -170,9 +180,11 @@ export default class CheckboxComponent extends Component {
                                                         }
                                     />
                                 </div>
-                                <div className="form-group">
-                                    <label><b>Layout</b></label><br></br>
-                                        <input type="radio" 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Layout</b></label><br></br>
+                                        <input 
+                                                type="radio" 
+                                                className="mt-1 ml-2"
                                                 id="verticalcheckbox" 
                                                 checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxVertical"] } 
                                                 onClick={(event)=> {
@@ -191,7 +203,9 @@ export default class CheckboxComponent extends Component {
                                                         }
                                         />
                                         <label for="verticalcheckbox">Vertical</label>
-                                        <input type="radio" 
+                                        <input 
+                                                type="radio" 
+                                                className="mt-1 ml-2"
                                                 id="horizontalcheckbox" 
                                                 checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxHorizontal"] }
                                                 onClick={(event)=> { 
@@ -210,30 +224,34 @@ export default class CheckboxComponent extends Component {
                                         />
                                         <label for="horizontalcheckbox">Horizontal</label>                                   
                                 </div>
-                                <div className="form-group">
-                                    <label><b>Toggle</b></label>
-                                    <label className="switch">
-                                        <input type="checkbox"
-                                                checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxToggle"] } 
-                                                onClick={(event)=>  {
-                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxToggle"] = event.target.checked;
-                                                                        console.log("Display Components", this.context.displayComponents);
-                                                                        if(event.target.checked){
-                                                                            this.setState({toggle: "yes"}); 
-                                                                             
-                                                                        } 
-                                                                        else {
-                                                                            this.setState({toggle: "no"}); 
-                                                                        } 
-                                                                    }
-                                                        }
-                                        />
-                                        <span className="slider" style={{textAlign: (this.state.toggle == "yes") ? "left" : "right"}}>{this.state.toggle}</span>     
-                                    </label>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Toggle</b></label>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch">
+                                            <input type="checkbox"
+                                                    checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxToggle"] } 
+                                                    onClick={(event)=>  {
+                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxToggle"] = event.target.checked;
+                                                                            console.log("Display Components", this.context.displayComponents);
+                                                                            if(event.target.checked){
+                                                                                this.setState({toggle: "yes"}); 
+                                                                                
+                                                                            } 
+                                                                            else {
+                                                                                this.setState({toggle: "no"}); 
+                                                                            } 
+                                                                        }
+                                                            }
+                                            />
+                                            <span className="slider" style={{textAlign: (this.state.toggle == "yes") ? "left" : "right"}}>{this.state.toggle}</span>     
+                                        </label>
+                                    </div>
                                 </div>
-                                <div className="form-group">
-                                    <label><b>Return Value</b></label><br></br>
-                                        <input type="radio" 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
+                                        <input 
+                                            type="radio" 
+                                            className="mt-1 ml-2"
                                             id="valuecheckbox" 
                                             value="valuecheckbox"
                                             checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxValue"] } 
@@ -255,7 +273,9 @@ export default class CheckboxComponent extends Component {
                                                     }
                                         />
                                         <label for="valuecheckbox">Value</label>
-                                        <input type="radio" 
+                                        <input 
+                                            type="radio" 
+                                            className="mt-1 ml-2"
                                             id="labelcheckbox" 
                                             value="valuecheckbox"
                                             checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxLabel"] } 
@@ -277,7 +297,9 @@ export default class CheckboxComponent extends Component {
                                                     }
                                         />                                                                    
                                         <label for="labelcheckbox">Label</label>
-                                        <input type="radio" 
+                                        <input 
+                                                type="radio" 
+                                                className="mt-1 ml-2"
                                                 id="botharraycheckbox" 
                                                 value="valuecheckbox" 
                                                 checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxBoth"] } 
@@ -300,30 +322,32 @@ export default class CheckboxComponent extends Component {
                                         />
                                         <label for="botharraycheckbox">Both (Array)</label>
                                 </div>
-                                <div className="form-group">
-                                    <label><b>Conditional Logic</b></label>
-                                    <label className="switch">
-                                        <input type="checkbox"
-                                                checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxConditionalLogic"] } 
-                                                onClick={(event)=>  { 
-                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxConditionalLogic"] = event.target.checked;
-                                                                        console.log("Display Components", this.context.displayComponents); 
-                                                                        if(event.target.checked){
-                                                                            this.setState({conditionalLogic: "yes"});                                                              
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch">
+                                            <input type="checkbox"
+                                                    checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxConditionalLogic"] } 
+                                                    onClick={(event)=>  { 
+                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxConditionalLogic"] = event.target.checked;
+                                                                            console.log("Display Components", this.context.displayComponents); 
+                                                                            if(event.target.checked){
+                                                                                this.setState({conditionalLogic: "yes"});                                                              
+                                                                            }
+                                                                            else {
+                                                                                this.setState({conditionalLogic: "no"}); 
+                                                                            } 
                                                                         }
-                                                                        else {
-                                                                            this.setState({conditionalLogic: "no"}); 
-                                                                        } 
-                                                                    }
-                                                        }
-                                        />
-                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>  
-                                    </label>
+                                                            }
+                                            />
+                                            <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>  
+                                        </label>
+                                    </div>
                                 </div>
-                                <div className="form-group">   
-                                    <label><b>Wrapper Attributes</b></label><br></br>
-                                        <div className="d-flex">
-                                            <div className="ml-5">
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                        <div className="col-md-8 d-flex">
+                                            <div className="ml-2">
                                                 <label className="border mb-0">width</label>
                                                     <input className="form-control" 
                                                             type="number" 
@@ -344,7 +368,7 @@ export default class CheckboxComponent extends Component {
                                                     />
                                                 <label className="border mb-0 ">%</label><br></br>
                                             </div>
-                                            <div className="ml-5">
+                                            <div className="ml-2">
                                                 <label className="border mb-0">class</label>
                                                     <input className="form-control" 
                                                             type="text" 
@@ -365,7 +389,7 @@ export default class CheckboxComponent extends Component {
                                                     />
                                                     <br></br>
                                             </div>
-                                            <div className="ml-5">
+                                            <div className="ml-2">
                                                 <label className="border mb-0">id</label>
                                                     <input className="form-control" 
                                                             type="text" 
@@ -386,25 +410,25 @@ export default class CheckboxComponent extends Component {
                                                     />
                                             </div>
                                         </div>
-                                </div>            
+                                </div>   
+                                <button 
+                                        type="button" 
+                                        style={{backgroundColor: "#00a699",color: "white"}}
+                                        className="btn btn-light btn-sm border float-right text-center" 
+                                        onClick={(event)=>  { 
+                                                                this.setState({ showCloseField: false}); 
+                                                                (this.state.showCheckboxComponentFields) ? 
+                                                                    this.setState({showCheckboxComponentFields: false}) : 
+                                                                    this.setState({showCheckboxComponentFields: true}); 
+                                                            }
+                                                } 
+                                >
+                                    Close Field
+                                </button>         
                             </div>
                         </div>
                 </div>
                
-                : "" }
-                 {(this.state.showCloseField) ?
-                    <button type="button" 
-                            className="btn btn-light btn-sm border float-bottom text-center" 
-                            onClick={(event)=>  { 
-                                                    this.setState({ showCloseField: false}); 
-                                                    (this.state.showCheckboxComponentFields) ? 
-                                                        this.setState({showCheckboxComponentFields: false}) : 
-                                                        this.setState({showCheckboxComponentFields: true}); 
-                                                }
-                                    } 
-                    >
-                        Close Field
-                    </button>
                 : "" }
             </div> 
             

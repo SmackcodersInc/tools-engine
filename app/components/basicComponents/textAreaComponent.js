@@ -24,9 +24,9 @@ export default class TextAreaComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded" id="textarea">
-                <label for="textarea">Text Area</label><br></br>
-                    <i className="fa fa-times float-right" 
+            <div className="border rounded ml-5 mr-5 mt-5 mb-5" id="text" style={{boxShadow: "5px 10px #888888"}}>
+                <label for="textarea"><b>Text Area</b></label><br></br>
+                    <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1" 
                         aria-hidden="true" 
                         onClick={(event)=>{
                                             this.context.displayComponents.splice(this.props.textAreaIndex, 1); 
@@ -34,7 +34,7 @@ export default class TextAreaComponent extends Component {
                                         }
                                 }
                     ></i>
-                    <i className="fa fa-pencil float-right" 
+                    <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
                         aria-hidden="true" 
                         onClick={(event) => { 
                                                 if(this.state.showCloseField) { 
@@ -49,7 +49,7 @@ export default class TextAreaComponent extends Component {
                                             }
                                 }
                     ></i>
-                    <i className="fa fa-copy float-right" 
+                    <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
                         onClick={(event) => {
                                                 this.context.displayComponents.splice(this.props.textAreaIndex, 0, {"field_name": "textarea"}); 
                                                 this.context.setDisplayComponents(this.context.displayComponents); 
@@ -65,13 +65,15 @@ export default class TextAreaComponent extends Component {
                     />
                     
                     {(this.state.showTextAreaComponentFields) ?
-                        <div className="container">
+                        <div className="container bg-light mt-5">
                             <div className="row justify-content-md-center">
                                 <div className="col-md-12 text-center">
-                                    <div className="form-group">
-                                        <label for="textareafieldlabel"><b>Field Label</b></label>
-                                        <input className="form-control" 
+                                    <div className="form-group col-md-12 d-flex pl-0">
+                                        <label className="col-md-4 text-left ml-3 my-auto" for="textareafieldlabel"><b>Field Label</b></label>
+                                        <input 
+                                            className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                             type="text" 
+                                            placeholder="Field Label"
                                             id="textareafieldlabel" 
                                             name="textarealabel" 
                                             value={this.context.displayComponents[this.props.textAreaIndex]["textAreaLabel"]}
@@ -83,11 +85,13 @@ export default class TextAreaComponent extends Component {
                                                     }
                                         /><br></br>
                                     </div>
-                                    <div className="form-group">
-                                        <label for="textareafieldname"><b>Field Name</b></label>
-                                        <input className="form-control" 
+                                    <div className="form-group col-md-12 d-flex pl-0">
+                                        <label className="col-md-4 text-left ml-3 my-auto" for="textareafieldname"><b>Field Name</b></label>
+                                        <input 
+                                            className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                             type="text" 
                                             id="textareaname" 
+                                            placeholder="Field Name"
                                             name="textareaname" 
                                             value={this.context.displayComponents[this.props.textAreaIndex]["textAreaName"]}
                                             onChange={(event) => {
@@ -98,9 +102,10 @@ export default class TextAreaComponent extends Component {
                                                     }
                                         /><br></br>
                                     </div>
-                                    <div class="form-group">
-                                        <label for="textareainstructions" className="mr-2"><b>Instructions</b></label>
-                                        <textarea className="form-control text-center" 
+                                    <div className="form-group col-md-12 d-flex pl-0">
+                                        <label for="textareainstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                        <textarea 
+                                            className="form-control float-left col-md-8"
                                             id="textareainstructions" 
                                             name="textareainstructions" rows="4" cols="25" 
                                             value={this.context.displayComponents[this.props.textAreaIndex]["textAreaInstructions"]}
@@ -113,9 +118,10 @@ export default class TextAreaComponent extends Component {
                                         />
                                         <br></br>
                                     </div>
-                                    <div className="form-group">
-                                        <label for="textarearequired"><b>Required</b></label>
-                                        <input className="form-control "
+                                    <div className="form-group col-md-12 d-flex pl-0">
+                                        <label className="col-md-4 text-left ml-3 my-auto" for="textarearequired"><b>Required</b></label>
+                                        <input 
+                                            className="mt-1 ml-2"
                                             type="checkbox" 
                                             id="textarearequired" 
                                             name="textarearequired" 
@@ -128,9 +134,10 @@ export default class TextAreaComponent extends Component {
                                                     }
                                         /><br></br>
                                     </div>
-                                    <div className="form-group">
-                                        <label><b>Default Value</b></label>
-                                        <input className="form-control" 
+                                    <div className="form-group col-md-12 d-flex pl-0">
+                                        <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
+                                        <input 
+                                            className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                             type="textarea" 
                                             id="textareadefaultvalue" 
                                             value={this.context.displayComponents[this.props.textAreaIndex]["textAreaDefaultValue"]}
@@ -142,9 +149,10 @@ export default class TextAreaComponent extends Component {
                                                     } 
                                         /><br></br>
                                     </div> 
-                                    <div className="form-group">
-                                        <label><b>Placeholder Text</b></label>
-                                        <input className="form-control" 
+                                    <div className="form-group col-md-12 d-flex pl-0">
+                                        <label className="col-md-4 text-left ml-3 my-auto"><b>Placeholder Text</b></label>
+                                        <input 
+                                            className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                             type="text" 
                                             id="textareaplaceholdertext" 
                                             value={this.context.displayComponents[this.props.textAreaIndex]["textAreaPlaceholderText"]}
@@ -156,9 +164,10 @@ export default class TextAreaComponent extends Component {
                                                     } 
                                         />                                   
                                     </div>
-                                    <div className="form-group">
-                                        <label><b>Character Limit</b></label>
-                                        <input className="form-control" 
+                                    <div className="form-group col-md-12 d-flex pl-0">
+                                        <label className="col-md-4 text-left ml-3 my-auto"><b>Character Limit</b></label>
+                                        <input 
+                                            className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                             type="number" 
                                             id="textareanumber" 
                                             value={this.context.displayComponents[this.props.textAreaIndex]["textAreaCharacterLimit"]}
@@ -170,9 +179,10 @@ export default class TextAreaComponent extends Component {
                                                     } 
                                         />
                                     </div>
-                                    <div className="form-group">
-                                        <label><b>Rows</b></label>
-                                        <input className="form-control" 
+                                    <div className="form-group col-md-12 d-flex pl-0">
+                                        <label className="col-md-4 text-left ml-3 my-auto"><b>Rows</b></label>
+                                        <input 
+                                            className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                             placeholder="8" 
                                             type="number" 
                                             id="textarearows" 
@@ -186,9 +196,11 @@ export default class TextAreaComponent extends Component {
                                             id="rows"
                                         />
                                     </div>
-                                    <div className="form-group">
-                                        <label><b>New Lines</b></label>
-                                        <Select options={this.optionsNewLine} 
+                                    <div className="form-group col-md-12 d-flex pl-0">
+                                        <label className="col-md-4 text-left ml-3 my-auto"><b>New Lines</b></label>
+                                        <Select 
+                                            options={this.optionsNewLine} 
+                                            className="col-md-8"
                                             value={this.context.displayComponents[this.props.textAreaIndex]["textAreaNewLines"]}
                                             onChange={(value) => { 
                                                                 this.context.displayComponents[this.props.textAreaIndex]["texAreaNewLines"] = value;
@@ -199,34 +211,38 @@ export default class TextAreaComponent extends Component {
                                         >
                                         </Select>
                                     </div>
-                                    <div className="form-group">
-                                        <label for="textareaconditional"><b>Conditional Logic</b></label><br></br>
-                                        <label className="switch" for="textareaconditionallogic">
-                                        <input type="checkbox" 
-                                            id="textareaconditionallogic" 
-                                            name="textareaconditionallogic"
-                                            value={this.context.displayComponents[this.props.textAreaIndex]["textAreaConditionalLogic"]} 
-                                            onClick={(event)=>{
-                                                                this.context.displayComponents[this.props.textAreaIndex]["textAreaConditionalLogic"] = event.target.checked; 
-                                                                this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                if(event.target.checked) { 
-                                                                    this.setState({toggleDisplay: "yes"}); 
-                                                                } 
-                                                                else {
-                                                                    this.setState({toggleDisplay: "no"}); 
+                                    <div className="form-group col-md-12 d-flex pl-0">
+                                        <label className="col-md-4 text-left ml-3 my-auto" for="textareaconditional"><b>Conditional Logic</b></label><br></br>
+                                        <div className="col-md-8 mx-auto my-auto">
+                                            <label className="switch" for="textareaconditionallogic">
+                                            <input 
+                                                type="checkbox" 
+                                                id="textareaconditionallogic" 
+                                                name="textareaconditionallogic"
+                                                value={this.context.displayComponents[this.props.textAreaIndex]["textAreaConditionalLogic"]} 
+                                                onClick={(event)=>{
+                                                                    this.context.displayComponents[this.props.textAreaIndex]["textAreaConditionalLogic"] = event.target.checked; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents); 
+                                                                    if(event.target.checked) { 
+                                                                        this.setState({toggleDisplay: "yes"}); 
+                                                                    } 
+                                                                    else {
+                                                                        this.setState({toggleDisplay: "no"}); 
+                                                                    }
                                                                 }
-                                                            }
-                                                    }
-                                        />
-                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                        </label>
+                                                        }
+                                            />
+                                            <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                            </label>
+                                        </div>
                                     </div>
-                                    <div className="form-group">   
-                                        <label><b>Wrapper Attributes</b></label><br></br>
-                                        <div className="d-flex">
-                                            <div className="ml-5">
+                                    <div className="form-group col-md-12 d-flex pl-0">
+                                        <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                        <div className="col-md-8 d-flex">
+                                            <div className="ml-2">
                                                 <label className="border mb-0">width</label>
-                                                    <input className="form-control" 
+                                                    <input 
+                                                        className="form-control" 
                                                         type="number"
                                                         id="textareawrapperattributeswidth" 
                                                         name="textareawrapperattributeswidth" 
@@ -240,9 +256,10 @@ export default class TextAreaComponent extends Component {
                                                     ></input>
                                                 <label className="border mb-0 ">%</label><br></br>
                                             </div>
-                                            <div className="ml-5">
+                                            <div className="ml-2">
                                                 <label className="border mb-0">class</label>
-                                                <input className="form-control" 
+                                                <input 
+                                                    className="form-control" 
                                                     type="text" 
                                                     id="textareawrapperattributesclass" 
                                                     name="textareawrapperattributesclass" 
@@ -255,9 +272,10 @@ export default class TextAreaComponent extends Component {
                                                             }
                                                 ></input><br></br>
                                             </div>
-                                            <div className="ml-5">
+                                            <div className="ml-2">
                                                 <label className="border mb-0">id</label>
-                                                <input className="form-control" 
+                                                <input 
+                                                    className="form-control" 
                                                     type="text" 
                                                     id="textareawrapperattributesid" 
                                                     name="textareawrapperattributesid" 
@@ -272,26 +290,25 @@ export default class TextAreaComponent extends Component {
                                             </div>
                                         </div>
                                     </div>
+                                    <button 
+                                        type="button" 
+                                        style={{backgroundColor: "#00a699",color: "white"}}
+                                        className="btn btn-light btn-sm border float-right text-center" 
+                                        onClick={(event)=>{ 
+                                                            this.setState({ showCloseField: false});
+                                                            (this.state.showTextAreaComponentFields) ? 
+                                                                this.setState({showTextAreaComponentFields: false}) : 
+                                                                this.setState({showTextAreaComponentFields: true}); 
+                                                        }
+                                                } 
+                                    >
+                                        Close Field
+                                    </button>
                             </div>
                         </div> 
                     </div>            
                         : "" 
                     }
-                    {(this.state.showCloseField) ?
-                        <button 
-                            type="button" 
-                            className="btn btn-light btn-sm border float-bottom text-center" 
-                            onClick={(event)=>{ 
-                                                this.setState({ showCloseField: false});
-                                                (this.state.showTextAreaComponentFields) ? 
-                                                    this.setState({showTextAreaComponentFields: false}) : 
-                                                    this.setState({showTextAreaComponentFields: true}); 
-                                            }
-                                    } 
-                        >
-                            Close Field
-                        </button>
-                    : "" }
             </div>
             
         );

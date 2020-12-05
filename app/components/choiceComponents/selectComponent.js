@@ -27,9 +27,9 @@ export default class SelectComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded" id="text">
-                <label for="select">Select</label><br></br>
-                <i className="fa fa-times float-right" 
+            <div className="border rounded ml-5 mr-5 mt-5 mb-5" id="text" style={{boxShadow: "5px 10px #888888"}}>
+                <label for="select"><b>Select</b></label><br></br>
+                <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1" 
                     aria-hidden="true" 
                     onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.selectIndex, 1); 
@@ -37,7 +37,7 @@ export default class SelectComponent extends Component {
                                         }
                             }
                 />
-                <i className="fa fa-pencil float-right" 
+                <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1"
                     aria-hidden="true" 
                     onClick={(event) => { 
                                             if(this.state.showCloseField) { 
@@ -52,7 +52,7 @@ export default class SelectComponent extends Component {
                                         }
                             } 
                 />
-                <i className="fa fa-copy float-right" 
+                <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
                     onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.selectIndex, 0, {"field_name": "select"}); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -66,14 +66,16 @@ export default class SelectComponent extends Component {
                         style={{display: (this.state.showSelectComponentFields) ? "none" : "block"}} 
                 />
                 {(this.state.showSelectComponentFields) ?
-                <div className="container">
+                <div className="container bg-light mt-5">
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
-                            <div className="form-group">
-                                <label for="selectlabel"><b>Field Label</b></label>
-                                <input className="form-control" 
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="selectlabel"><b>Field Label</b></label>
+                                <input 
+                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="text" 
                                         id="selectlabel" 
+                                        placeholder="Field Label"
                                         name="selectlabel"
                                         value={ this.context.displayComponents[this.props.selectIndex]["selectLabel"] } 
                                         onChange={(event) =>    {
@@ -85,12 +87,14 @@ export default class SelectComponent extends Component {
                                 />
                                 <br></br>
                             </div>
-                            <div className="form-group">
-                                <label for="selectname"><b>Field Name</b></label>
-                                <input className="form-control" 
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="selectname"><b>Field Name</b></label>
+                                <input 
+                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="text" 
                                         id="selectname" 
                                         name="selectname"
+                                        placeholder="Field Name"
                                         value={ this.context.displayComponents[this.props.selectIndex]["selectName"] } 
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.selectIndex]["selectName"] = event.target.value;
@@ -101,9 +105,10 @@ export default class SelectComponent extends Component {
                                 />
                                 <br></br>
                             </div>
-                            <div class="form-group">
-                                <label for="selectinstructions" className="mr-2"><b>Instructions</b></label>
-                                <textarea className="form-control text-center" 
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label for="selectinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <textarea 
+                                            className="form-control text-center" 
                                             id="selectInstructions" 
                                             name="selectInstructions" 
                                             rows="4" 
@@ -118,9 +123,10 @@ export default class SelectComponent extends Component {
                                 />
                                 <br></br>
                             </div>
-                            <div className="form-group">
-                                <label for="selectrequired"><b>Required</b></label>
-                                <input className="form-control" 
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="selectrequired"><b>Required</b></label>
+                                <input 
+                                        className="mt-1 ml-2" 
                                         type="checkbox" 
                                         id="selectrequired" 
                                         name="selectrequired" 
@@ -134,9 +140,10 @@ export default class SelectComponent extends Component {
                                 />
                                 <br></br>
                             </div>
-                            <div className="form-group">
-                                <label><b>Choices</b></label>
-                                <textarea className="form-control rounded-0" 
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Choices</b></label>
+                                <textarea 
+                                            className="form-control col-md-8"
                                             id="selectTextarea2" 
                                             rows="3"
                                             value={ this.context.displayComponents[this.props.selectIndex]["selectChoices"] } 
@@ -148,9 +155,10 @@ export default class SelectComponent extends Component {
                                                     }
                                 />
                             </div>
-                            <div className="form-group">
-                                <label><b>Default Value</b></label>
-                                <textarea class="form-control rounded-0" 
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
+                                <textarea 
+                                            className="form-control col-md-8"
                                             id="selectTextarea3" 
                                             rows="3"
                                             value={ this.context.displayComponents[this.props.selectIndex]["selectDefaultValue"] }  
@@ -162,69 +170,77 @@ export default class SelectComponent extends Component {
                                                     }
                                 />
                             </div>
-                            <div className="form-group">
-                                <label><b>Allow Null?</b></label>
-                                <label className="switch">
-                                    <input type="checkbox"
-                                        checked={ this.context.displayComponents[this.props.selectIndex]["selectAllowNull"] } 
-                                        onClick={(event)=>  {
-                                                                this.context.displayComponents[this.props.selectIndex]["selectAllowNull"] = event.target.checked; 
-                                                                console.log("Display Components", this.context.displayComponents);
-                                                                if(event.target.checked){
-                                                                    this.setState({allowNull: "yes"});                                                                    
-                                                                } 
-                                                                else {
-                                                                    this.setState({allowNull: "no"}); 
-                                                                }  
-                                                            }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.allowNull == "yes") ? "left" : "right"}}>{this.state.allowNull}</span>
-                                </label>
-                            </div>
-                            <div className="form-group">
-                                <label><b>Select multiple values?</b></label>
-                                <label className="switch">
-                                    <input type="checkbox"
-                                        checked={this.context.displayComponents[this.props.selectIndex]["selectMultipleValues"]} 
-                                        onClick={(event)=>  {
-                                                                this.context.displayComponents[this.props.selectIndex]["selectMultipleValues"] = event.target.checked;  
-                                                                console.log("Display Components", this.context.displayComponents);
-                                                                if(event.target.checked){
-                                                                    this.setState({selectMultipleValues: "yes"});                                                                     
-                                                                } 
-                                                                else {
-                                                                    this.setState({selectMultipleValues: "no"}); 
-                                                                }  
-                                                            }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "yes") ? "left" : "right"}}>{this.state.selectMultipleValues}</span>
-                                </label>
-                            </div>
-                            <div className="form-group">
-                                <label><b>Stylised UI</b></label>
-                                <label className="switch">
-                                    <input type="checkbox"
-                                            checked={ this.context.displayComponents[this.props.selectIndex]["selectStylisedUI"] } 
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null?</b></label>
+                                <div className="col-md-8 mx-auto my-auto">
+                                    <label className="switch">
+                                        <input type="checkbox"
+                                            checked={ this.context.displayComponents[this.props.selectIndex]["selectAllowNull"] } 
                                             onClick={(event)=>  {
-                                                                    this.context.displayComponents[this.props.selectIndex]["selectStylisedUI"] = event.target.checked;
-                                                                    console.log("Display Components", this.context.displayComponents); 
-                                                                    if(event.target.checked) {
-                                                                        this.setState({stylisedUI: "yes"});                                                                         
+                                                                    this.context.displayComponents[this.props.selectIndex]["selectAllowNull"] = event.target.checked; 
+                                                                    console.log("Display Components", this.context.displayComponents);
+                                                                    if(event.target.checked){
+                                                                        this.setState({allowNull: "yes"});                                                                    
                                                                     } 
                                                                     else {
-                                                                        this.setState({stylisedUI: "no"}); 
-                                                                    } 
-                                                                 }
+                                                                        this.setState({allowNull: "no"}); 
+                                                                    }  
+                                                                }
                                                     }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.stylisedUI == "yes") ? "left" : "right"}}>{this.state.stylisedUI}</span>
-                                </label>
+                                        />
+                                        <span className="slider" style={{textAlign: (this.state.allowNull == "yes") ? "left" : "right"}}>{this.state.allowNull}</span>
+                                    </label>
+                                </div>
                             </div>
-                            <div className="form-group">
-                                <label><b>Return Format</b></label>
-                                <Select value={this.context.displayComponents[this.props.selectIndex]["selectReturnFormat"]} 
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Select multiple values?</b></label>
+                                <div className="col-md-8 mx-auto my-auto">
+                                    <label className="switch">
+                                        <input type="checkbox"
+                                            checked={this.context.displayComponents[this.props.selectIndex]["selectMultipleValues"]} 
+                                            onClick={(event)=>  {
+                                                                    this.context.displayComponents[this.props.selectIndex]["selectMultipleValues"] = event.target.checked;  
+                                                                    console.log("Display Components", this.context.displayComponents);
+                                                                    if(event.target.checked){
+                                                                        this.setState({selectMultipleValues: "yes"});                                                                     
+                                                                    } 
+                                                                    else {
+                                                                        this.setState({selectMultipleValues: "no"}); 
+                                                                    }  
+                                                                }
+                                                    }
+                                        />
+                                        <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "yes") ? "left" : "right"}}>{this.state.selectMultipleValues}</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Stylised UI</b></label>
+                                <div className="col-md-8 mx-auto my-auto">
+                                    <label className="switch">
+                                        <input type="checkbox"
+                                                checked={ this.context.displayComponents[this.props.selectIndex]["selectStylisedUI"] } 
+                                                onClick={(event)=>  {
+                                                                        this.context.displayComponents[this.props.selectIndex]["selectStylisedUI"] = event.target.checked;
+                                                                        console.log("Display Components", this.context.displayComponents); 
+                                                                        if(event.target.checked) {
+                                                                            this.setState({stylisedUI: "yes"});                                                                         
+                                                                        } 
+                                                                        else {
+                                                                            this.setState({stylisedUI: "no"}); 
+                                                                        } 
+                                                                    }
+                                                        }
+                                        />
+                                        <span className="slider" style={{textAlign: (this.state.stylisedUI == "yes") ? "left" : "right"}}>{this.state.stylisedUI}</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label>
+                                <Select 
+                                        className="col-md-8"
+                                        value={this.context.displayComponents[this.props.selectIndex]["selectReturnFormat"]} 
                                         options={this.optionsReturnFormat} 
                                         onChange={  (value) => {
                                                                     this.context.displayComponents[this.props.selectIndex]["selectReturnFormat"] = value;
@@ -233,29 +249,31 @@ export default class SelectComponent extends Component {
                                                 }
                                 />                  
                             </div>
-                            <div className="form-group">
-                                <label><b>Conditional Logic</b></label>
-                                <label className="switch">
-                                    <input 
-                                        type="checkbox"
-                                        checked={ this.context.displayComponents[this.props.selectIndex]["selectConditionalLogic"] } 
-                                        onClick={(event) => {
-                                                                this.context.displayComponents[this.props.selectIndex]["selectConditionalLogic"] = event.target.checked;
-                                                                if(event.target.checked){
-                                                                    this.setState({conditionalLogic: "yes"}); 
-                                                                } else {
-                                                                    this.setState({conditionalLogic: "no"}); 
-                                                                }  
-                                                            }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
-                                </label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
+                                <div className="col-md-8 mx-auto my-auto">
+                                    <label className="switch">
+                                        <input 
+                                            type="checkbox"
+                                            checked={ this.context.displayComponents[this.props.selectIndex]["selectConditionalLogic"] } 
+                                            onClick={(event) => {
+                                                                    this.context.displayComponents[this.props.selectIndex]["selectConditionalLogic"] = event.target.checked;
+                                                                    if(event.target.checked){
+                                                                        this.setState({conditionalLogic: "yes"}); 
+                                                                    } else {
+                                                                        this.setState({conditionalLogic: "no"}); 
+                                                                    }  
+                                                                }
+                                                    }
+                                        />
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                    </label>
+                                </div>
                             </div>
-                            <div className="form-group">   
-                                <label><b>Wrapper Attributes</b></label><br></br>
-                                <div className="d-flex">
-                                    <div className="ml-5">
+                            <div className="form-group col-md-12 d-flex pl-0">  
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                <div className="col-md-8 d-flex">
+                                    <div className="ml-2">
                                         <label className="border mb-0">width</label>
                                             <input 
                                                 className="form-control" 
@@ -277,7 +295,7 @@ export default class SelectComponent extends Component {
                                             />
                                         <label className="border mb-0 ">%</label><br></br>
                                     </div>
-                                    <div className="ml-5">
+                                    <div className="ml-2">
                                         <label className="border mb-0">class</label>
                                             <input 
                                                 className="form-control" 
@@ -299,7 +317,7 @@ export default class SelectComponent extends Component {
                                             />
                                             <br></br>
                                     </div>
-                                    <div className="ml-5">
+                                    <div className="ml-2">
                                         <label className="border mb-0">id</label>
                                             <input 
                                                 className="form-control" 
@@ -320,24 +338,24 @@ export default class SelectComponent extends Component {
                                             />
                                     </div>
                                 </div>
-                            </div>       
+                            </div>     
+                            <button 
+                                type="button" 
+                                style={{backgroundColor: "#00a699",color: "white"}}
+                                className="btn btn-light btn-sm border float-right text-center" 
+                                onClick={(event)=>  { 
+                                                        this.setState({ showCloseField: false}); 
+                                                        (this.state.showSelectComponentFields) ? 
+                                                            this.setState({showSelectComponentFields: false}) : 
+                                                            this.setState({showSelectComponentFields: true}); 
+                                                    }
+                                        } 
+                            >
+                                Close Field
+                            </button>  
                         </div>
                     </div>
                 </div>
-                : "" }
-                {(this.state.showCloseField) ?
-                    <button type="button" 
-                            className="btn btn-light btn-sm border float-bottom text-center" 
-                            onClick={(event)=>  { 
-                                                    this.setState({ showCloseField: false}); 
-                                                    (this.state.showSelectComponentFields) ? 
-                                                        this.setState({showSelectComponentFields: false}) : 
-                                                        this.setState({showSelectComponentFields: true}); 
-                                                }
-                                    } 
-                    >
-                        Close Field
-                    </button>
                 : "" }
             </div> 
         );

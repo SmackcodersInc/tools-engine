@@ -16,9 +16,9 @@ export default class ButtonGroupComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded" id="text">
-                <label for="buttongroup">Button Group</label><br></br>
-                <i className="fa fa-times float-right" 
+            <div className="border rounded ml-5 mr-5 mt-5 mb-5" id="text" style={{boxShadow: "5px 10px #888888"}}>
+                <label for="buttongroup"><b>Button Group</b></label><br></br>
+                <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
                     aria-hidden="true" 
                     onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.buttonGroupIndex, 1); 
@@ -26,7 +26,7 @@ export default class ButtonGroupComponent extends Component {
                                         }
                             }
                 />
-                <i className="fa fa-pencil float-right" 
+                <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1"
                     aria-hidden="true" 
                     onClick={(event) => { 
                                             if(this.state.showCloseField) { 
@@ -41,7 +41,7 @@ export default class ButtonGroupComponent extends Component {
                                         }
                             } 
                 />
-                <i className="fa fa-copy float-right" 
+                <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
                     onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.buttonGroupIndex, 0, {"field_name": "buttongroup"}); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -55,16 +55,17 @@ export default class ButtonGroupComponent extends Component {
                         style={{display: (this.state.showButtonGroupComponentFields) ? "none" : "block"}} 
                 />
                 {(this.state.showButtonGroupComponentFields) ?
-                    <div className="container">
+                    <div className="container bg-light mt-5">
                         <div className="row justify-content-md-center">
                             <div className="col-md-12 text-center">
-                                <div className="form-group">
-                                    <label for="buttongrouplabel"><b>Field Label</b></label>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="buttongrouplabel"><b>Field Label</b></label>
                                     <input 
-                                        className="form-control" 
+                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="text" 
                                         id="buttongrouplabel" 
                                         name="buttongrouplabel"
+                                        placeholder="Field Label"
                                         value={ this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLabel"] } 
                                         onChange={(event) =>    { 
                                                                     this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLabel"] = event.target.value;
@@ -75,13 +76,14 @@ export default class ButtonGroupComponent extends Component {
                                     />
                                     <br></br>
                                 </div>
-                                <div className="form-group">
-                                    <label for="buttongroupname"><b>Field Name</b></label>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="buttongroupname"><b>Field Name</b></label>
                                     <input 
-                                        className="form-control" 
+                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="text" 
                                         id="buttongroupname" 
                                         name="buttongroupname"
+                                        placeholder="Field Name"
                                         value={ this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupName"] } 
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupName"] = event.target.value; 
@@ -92,8 +94,8 @@ export default class ButtonGroupComponent extends Component {
                                     />
                                     <br></br>
                                 </div>
-                                <div class="form-group">
-                                    <label for="buttongroupinstructions" className="mr-2"><b>Instructions</b></label>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label for="buttongroupinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                     <textarea 
                                         className="form-control text-center" 
                                         id="buttongroupinstructions" 
@@ -110,10 +112,10 @@ export default class ButtonGroupComponent extends Component {
                                     />
                                     <br></br>
                                 </div>
-                                <div className="form-group">
-                                    <label for="buttongrouprequired"><b>Required</b></label>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="buttongrouprequired"><b>Required</b></label>
                                     <input 
-                                        className="form-control" 
+                                        className="mt-1 ml-2"
                                         type="checkbox" 
                                         id="buttongrouprequired" 
                                         name="buttongrouprequired"
@@ -127,9 +129,10 @@ export default class ButtonGroupComponent extends Component {
                                     />
                                     <br></br>
                                 </div> 
-                                <div className="form-group">
-                                    <label><b>Choices</b></label>
-                                    <textarea class="form-control rounded-0" 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Choices</b></label>
+                                    <textarea 
+                                        className="form-control col-md-8"
                                         id="buttongroupTextarea" 
                                         rows="3"
                                         value={ this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupChoices"] } 
@@ -141,31 +144,33 @@ export default class ButtonGroupComponent extends Component {
                                                 }
                                     />                           
                                 </div>
-                                <div className="form-group">
-                                    <label><b>Allow Null?</b></label> 
-                                    <label className="switch">
-                                        <input 
-                                            type="checkbox"
-                                            checked={ this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupAllowNull"] } 
-                                            onClick={(event)=>  {
-                                                                    this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupAllowNull"] = event.target.checked; 
-                                                                    console.log("Display Components", this.context.displayComponents);
-                                                                    if(event.target.checked){
-                                                                        this.setState({allowNullButtonGroup: "yes"});  
-                                                                    } 
-                                                                    else {
-                                                                        this.setState({allowNullButtonGroup: "no"}); 
-                                                                    } 
-                                                                }
-                                                    }
-                                        />
-                                        <span className="slider" style={{textAlign: (this.state.allowNullButtonGroup == "yes") ? "left" : "right"}}>{this.state.allowNullButtonGroup}</span>  
-                                    </label>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null?</b></label> 
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch">
+                                            <input 
+                                                type="checkbox"
+                                                checked={ this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupAllowNull"] } 
+                                                onClick={(event)=>  {
+                                                                        this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupAllowNull"] = event.target.checked; 
+                                                                        console.log("Display Components", this.context.displayComponents);
+                                                                        if(event.target.checked){
+                                                                            this.setState({allowNullButtonGroup: "yes"});  
+                                                                        } 
+                                                                        else {
+                                                                            this.setState({allowNullButtonGroup: "no"}); 
+                                                                        } 
+                                                                    }
+                                                        }
+                                            />
+                                            <span className="slider" style={{textAlign: (this.state.allowNullButtonGroup == "yes") ? "left" : "right"}}>{this.state.allowNullButtonGroup}</span>  
+                                        </label>
+                                    </div>
                                 </div>
-                                <div className="form-group">
-                                    <label><b>Default Value</b></label>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
                                     <input 
-                                        className="form-control" 
+                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="text" 
                                         id="defaultvalue"
                                         value={ this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupDefaultValue"] } 
@@ -177,10 +182,11 @@ export default class ButtonGroupComponent extends Component {
                                                 }
                                 />                                   
                                 </div>
-                                <div className="form-group">
-                                    <label><b>Layout</b></label><br></br>                                    
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Layout</b></label><br></br>                                    
                                         <input
                                             type="radio" 
+                                            className="mt-1 ml-2"
                                             id="horizontalbuttongroup"  
                                             value="horizontalbuttongroup" 
                                             checked={ this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayoutHorizontal"] } 
@@ -199,7 +205,8 @@ export default class ButtonGroupComponent extends Component {
                                         />
                                         <label for="horizontalbuttongroup">Horizontal</label>
                                         <input 
-                                            type="radio" 
+                                            type="radio"
+                                            className="mt-1 ml-2" 
                                             id="verticalbuttongroup" 
                                             value="verticalbuttongroup" 
                                             checked={ this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayoutVertical"] } 
@@ -219,10 +226,11 @@ export default class ButtonGroupComponent extends Component {
                                         <label for="verticalbuttongroup">Vertical</label>
                                     
                                 </div>
-                                <div className="form-group">
-                                    <label><b>Return Value</b></label><br></br>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
                                         <input 
                                             type="radio" 
+                                            className="mt-1 ml-2"
                                             id="valuebuttongroup"  
                                             value="valuebuttongroup" 
                                             checked={ this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueValue"] } 
@@ -245,6 +253,7 @@ export default class ButtonGroupComponent extends Component {
                                         <label for="valuebuttongroup">Value</label>
                                         <input 
                                             type="radio" 
+                                            className="mt-1 ml-2"
                                             id="idbuttongroup"  
                                             value="idbuttongroup" 
                                             checked={ this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueLabel"] } 
@@ -267,6 +276,7 @@ export default class ButtonGroupComponent extends Component {
                                         <label for="idbuttongroup">Label</label>
                                         <input 
                                             type="radio" 
+                                            className="mt-1 ml-2"
                                             id="botharraybuttongroup"  
                                             value="botharraybuttongroup"  
                                             checked={ this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueBothArray"] } 
@@ -288,8 +298,9 @@ export default class ButtonGroupComponent extends Component {
                                         />
                                         <label for="botharraybuttongroup">Both (Array)</label>
                                 </div>
-                                <div className="form-group">
-                                    <label><b>Conditional Logic</b></label>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
+                                    <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch">
                                         <input 
                                             type="checkbox" 
@@ -307,11 +318,12 @@ export default class ButtonGroupComponent extends Component {
                                         />
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>  
                                     </label>
+                                    </div>
                                 </div>
-                                <div className="form-group">   
-                                    <label><b>Wrapper Attributes</b></label><br></br>
-                                        <div className="d-flex">
-                                            <div className="ml-5">
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                        <div className="col-md-8 d-flex">
+                                            <div className="ml-2">
                                                 <label className="border mb-0">width</label>
                                                     <input className="form-control" 
                                                             type="number" 
@@ -332,7 +344,7 @@ export default class ButtonGroupComponent extends Component {
                                                     />
                                                 <label className="border mb-0 ">%</label><br></br>
                                             </div>
-                                            <div className="ml-5">
+                                            <div className="ml-2">
                                                 <label className="border mb-0">class</label>
                                                     <input className="form-control" 
                                                             type="text" 
@@ -353,7 +365,7 @@ export default class ButtonGroupComponent extends Component {
                                                     />
                                                     <br></br>
                                             </div>
-                                            <div className="ml-5">
+                                            <div className="ml-2">
                                                 <label className="border mb-0">id</label>
                                                     <input className="form-control" 
                                                             type="text" 
@@ -374,23 +386,23 @@ export default class ButtonGroupComponent extends Component {
                                                     />
                                             </div>
                                         </div>
-                                    </div>            
+                                </div> 
+                                <button 
+                                        type="button" 
+                                        style={{backgroundColor: "#00a699",color: "white"}}
+                                        className="btn btn-light btn-sm border float-right text-center" 
+                                        onClick={(event)=>  { 
+                                                                this.setState({ showCloseField: false}); 
+                                                                (this.state.showButtonGroupComponentFields) ? 
+                                                                    this.setState({showButtonGroupComponentFields: false}) : 
+                                                                    this.setState({showButtonGroupComponentFields: true}); 
+                                                            }
+                                                } 
+                                >   Close Field
+                                </button>           
                             </div>
                         </div>
                     </div>  
-                : "" }
-                 {(this.state.showCloseField) ?
-                    <button type="button" 
-                            className="btn btn-light btn-sm border float-bottom text-center" 
-                            onClick={(event)=>  { 
-                                                    this.setState({ showCloseField: false}); 
-                                                    (this.state.showButtonGroupComponentFields) ? 
-                                                        this.setState({showButtonGroupComponentFields: false}) : 
-                                                        this.setState({showButtonGroupComponentFields: true}); 
-                                                }
-                                    } 
-                    >   Close Field
-                    </button>
                 : "" }
             </div> 
         );
