@@ -64,7 +64,7 @@ export default class PostObjectComponent extends Component {
                 var postTaxonomyArray = [];
                 // var options = {};
                 // var optionsKey = "options"; 
-                console.log("Response Taxonomy", response.data);              
+                // console.log("Response Taxonomy", response.data);              
                 // options[optionsKey] = response.data;
                 // postTaxonomyArray=response.data);
                 this.optionsFilterByTaxonomyPostObject = response.data;
