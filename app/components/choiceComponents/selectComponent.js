@@ -141,8 +141,8 @@ export default class SelectComponent extends Component {
                                             id="selectTextarea2" 
                                             rows="3"
                                             value={ this.context.displayComponents[this.props.selectIndex]["selectChoices"] } 
-                                            onChange={(event)=> {
-                                                                    this.context.displayComponents[this.props.selectIndex]["selectChoices"] = event.target.value;
+                                            onChange={(event)=> {   
+                                                                    this.context.displayComponents[this.props.selectIndex]["selectChoices"] = event.target.value
                                                                     this.context.setDisplayComponents(this.context.displayComponents); 
                                                                     console.log("Display Components", this.context.displayComponents);
                                                                 }

@@ -71,6 +71,9 @@ export default class Index extends Component {
     componentDidMount() {
         document.getElementById("postbox-container-1").style.display = "block";
         document.getElementById("postbox-container-2").style.width = "135%";
+        document.getElementById("titlewrap").style.visibility = "hidden";
+        // document.getElementsByClassName("wp-heading-inline").style.display = "none";
+        // document.getElementsByClassName("page-title-action").style.display = "none";
         // p document.getElementById("title").style.display = "block";
         
         var ref = window.location.href;        
@@ -126,6 +129,10 @@ export default class Index extends Component {
             if(response.status === 200) {
                 console.log("Ajax Response", response.data);
                 this.context.setUrl(response.data.url);
+                this.context.fieldGroupNameStatus = response.data.success;                
+                this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
+                this.context.addNewFieldGroupName = response.data.field_group_name;
+                this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName);    
                 for(var i=0; i<response.data.fields.length; i++) {
                     console.log('data type', response.data.fields[i].type);
                     if(response.data.fields[i].type === "textfield") {
@@ -1420,7 +1427,7 @@ export default class Index extends Component {
                     }
                     </div>
 
-                    <table className="border">
+                    {/* <table className="border">
                         <tr style={this.styles.headerWrapper} >
                             <th style={{width: "34%"}}>Order</th>
                             <th style={{width: "34%"}}>Label</th>
@@ -1441,7 +1448,7 @@ export default class Index extends Component {
                         </table>
                    
                     : <AddFieldComponent/> 
-                    }             
+                    }              */}
             </div>
             </>
 
