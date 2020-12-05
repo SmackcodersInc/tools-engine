@@ -28,55 +28,54 @@ export default class UserComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded" id="text">
-            <label for="user">User</label><br></br>
-            <i className="fa fa-times float-right" 
-                aria-hidden="true" 
-                onClick={(event) => {
-                                        this.context.displayComponents.splice(this.props.userIndex, 1); 
-                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                    }
-                        }
-            ></i>
-            <i className="fa fa-pencil float-right" 
-                aria-hidden="true" 
-                onClick={(event) => { 
-                                        if(this.state.showCloseField) { 
-                                            this.setState({showCloseField: false}); 
-                                        } 
-                                        else { 
-                                            this.setState({showCloseField: true}); 
-                                        } 
-                                        (this.state.showUserComponentFields) ? 
-                                            this.setState({showUserComponentFields: false}) : 
-                                            this.setState({showUserComponentFields: true})
-                                    }
-                        } 
-            ></i>
-            <i className="fa fa-copy float-right" 
-                onClick={(event) => {
-                                        this.context.displayComponents.splice(this.props.userIndex, 0, {"field_name": "user"}); 
-                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                    }
-                        }
-            ></i>
-            <input 
-                className="form-control" 
-                type="text" 
-                id="user" 
-                className="form-control" 
-                name="user" 
-                style={{display: (this.state.showUserComponentFields) ? "none" : "block"}} 
-            />
-            
+            <div className="border rounded ml-5 mr-5 mt-5 mb-5" id="text" style={{boxShadow: "5px 10px #888888"}}>
+                <label for="user"><b>User</b></label><br></br>
+                <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"   
+                    aria-hidden="true" 
+                    onClick={(event) => {
+                                            this.context.displayComponents.splice(this.props.userIndex, 1); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                            }
+                ></i>
+                <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
+                    aria-hidden="true" 
+                    onClick={(event) => { 
+                                            if(this.state.showCloseField) { 
+                                                this.setState({showCloseField: false}); 
+                                            } 
+                                            else { 
+                                                this.setState({showCloseField: true}); 
+                                            } 
+                                            (this.state.showUserComponentFields) ? 
+                                                this.setState({showUserComponentFields: false}) : 
+                                                this.setState({showUserComponentFields: true})
+                                        }
+                            } 
+                ></i>
+                <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
+                    onClick={(event) => {
+                                            this.context.displayComponents.splice(this.props.userIndex, 0, {"field_name": "user"}); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                            }
+                ></i>
+                <input 
+                    className="form-control" 
+                    type="text" 
+                    id="user" 
+                    name="user" 
+                    style={{display: (this.state.showUserComponentFields) ? "none" : "block"}} 
+                />
+                
             {(this.state.showUserComponentFields) ?
-            <div className = "container">
+            <div className="container bg-light mt-5">
                 <div className="row justify-content-md-center">
                     <div className="col-md-12 text-center">
-                        <div className="form-group">
-                            <label for="userlabel"><b>Field Label</b></label>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="userlabel"><b>Field Label</b></label>
                             <input 
-                                className="form-control" 
+                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                 type="text" 
                                 id="userlabel" 
                                 name="userlabel" 
@@ -89,10 +88,10 @@ export default class UserComponent extends Component {
                                         }
                             /><br></br>
                         </div>
-                        <div className="form-group">
-                            <label for="username"><b>Field Name</b></label>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="username"><b>Field Name</b></label>
                             <input 
-                                className="form-control" 
+                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                 type="text" 
                                 id="username" 
                                 name="username" 
@@ -105,8 +104,8 @@ export default class UserComponent extends Component {
                                         }
                             /><br></br>
                         </div>
-                        <div class="form-group">
-                            <label for="userinstructions" className="mr-2"><b>Instructions</b></label>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label for="userinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                             <textarea 
                                 className="form-control text-center" 
                                 id="userinstructions" 
@@ -120,10 +119,10 @@ export default class UserComponent extends Component {
                                         } 
                             /><br></br>
                         </div>
-                        <div className="form-group"> 
-                            <label for="userrequired"><b>Required</b></label>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="userrequired"><b>Required</b></label>
                             <input 
-                                className="form-control" 
+                                className="ml-1 mt-1" 
                                 type="checkbox" 
                                 id="userrequired" 
                                 name="userrequired" 
@@ -136,9 +135,10 @@ export default class UserComponent extends Component {
                                         }
                             /><br></br>
                         </div>
-                        <div className="form-group"> 
-                            <label><b>Filter by Role</b></label>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto"><b>Filter by Role</b></label>
                             <Select 
+                                className="col-md-8"
                                 value={this.context.displayComponents[this.props.userIndex]["userAreaNewLines"]}
                                 options={this.optionsUserRole} 
                                 isMulti = {true}
@@ -151,51 +151,56 @@ export default class UserComponent extends Component {
                             >
                             </Select>
                         </div>
-                        <div className="form-group"> 
-                            <label><b>Allow Null</b></label>
-                            <label className ="switch">
-                            <input 
-                                type="checkbox"
-                                value={this.context.displayComponents[this.props.userIndex]["userAllowNull"]} 
-                                onClick={(event)=>{
-                                                    this.context.displayComponents[this.props.userIndex]["userAllowNull"] = event.target.checked; 
-                                                    console.log("Display Components", this.context.displayComponents);
-                                                    if(event.target.checked){
-                                                        this.setState({conditionalLogic: "yes"}); 
-                                                    }else{
-                                                        this.setState({conditionalLogic: "no"}); 
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null</b></label>
+                            <div className="col-md-8 mx-auto my-auto">
+                                <label className ="switch">
+                                <input 
+                                    type="checkbox"
+                                    value={this.context.displayComponents[this.props.userIndex]["userAllowNull"]} 
+                                    onClick={(event)=>{
+                                                        this.context.displayComponents[this.props.userIndex]["userAllowNull"] = event.target.checked; 
+                                                        console.log("Display Components", this.context.displayComponents);
+                                                        if(event.target.checked){
+                                                            this.setState({conditionalLogic: "yes"}); 
+                                                        }else{
+                                                            this.setState({conditionalLogic: "no"}); 
+                                                        }
                                                     }
-                                                }
-                                        }
-                            />
-                            <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
-                            </label>
+                                            }
+                                />
+                                <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                </label>
+                            </div>
                         </div>
-                        <div className="form-group"> 
-                            <label><b>Select Multiple Values</b></label>
-                            <label className ="switch">
-                            <input 
-                                type="checkbox" 
-                                value={this.context.displayComponents[this.props.userIndex]["userSelectMultipleValues"]}
-                                onClick={(event)=>{
-                                                    this.context.displayComponents[this.props.userIndex]["userSelectMultipleValues"] = event.target.checked; 
-                                                    console.log("Display Components", this.context.displayComponents);
-                                                    if(event.target.checked){   
-                                                        this.setState({conditionalLogic: "yes"}); 
-                                                    }else{
-                                                        this.setState({conditionalLogic: "no"}); 
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto"><b>Select Multiple Values</b></label>
+                            <div className="col-md-8 mx-auto my-auto">
+                                <label className ="switch">
+                                <input 
+                                    type="checkbox" 
+                                    value={this.context.displayComponents[this.props.userIndex]["userSelectMultipleValues"]}
+                                    onClick={(event)=>{
+                                                        this.context.displayComponents[this.props.userIndex]["userSelectMultipleValues"] = event.target.checked; 
+                                                        console.log("Display Components", this.context.displayComponents);
+                                                        if(event.target.checked){   
+                                                            this.setState({conditionalLogic: "yes"}); 
+                                                        }else{
+                                                            this.setState({conditionalLogic: "no"}); 
+                                                        }
                                                     }
-                                                }
-                                        }
-                            />
-                            <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
-                            </label>
+                                            }
+                                />
+                                <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                </label>
+                            </div>
                         </div>
-                        <div className="form-group"> 
-                            <label><b>Return Format</b></label><br></br>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
                             
                             <input 
                                 type="radio" 
+                                className="ml-1 mt-1" 
                                 id="valuereturnvalue" 
                                 value="valuereturnvalue"
                                 checked={this.context.displayComponents[this.props.userIndex]["radiobuttonUserArray"]} 
@@ -219,6 +224,7 @@ export default class UserComponent extends Component {
                             
                             <input 
                                 type="radio" 
+                                className="ml-1 mt-1" 
                                 id="labelreturnvalue" 
                                 value="labelreturnvalue"
                                 checked={this.context.displayComponents[this.props.userIndex]["radiobuttonUserObject"]}
@@ -242,6 +248,7 @@ export default class UserComponent extends Component {
                           
                             <input 
                                 type="radio" 
+                                className="ml-1 mt-1" 
                                 id="botharrayreturnvalue" 
                                 value="botharrayreturnvalue"
                                 checked={this.context.displayComponents[this.props.userIndex]["radiobuttonUserId"]} 
@@ -264,33 +271,35 @@ export default class UserComponent extends Component {
                             <label for="botharrayreturnvalue">User Id</label>
                          
                         </div>
-                        <div className="form-group">
-                            <label for="userareaconditional"><b>Conditional Logic</b></label><br></br>
-                            <label className="switch" for="userareaconditionallogic">
-                            <input 
-                                type="checkbox" 
-                                id="userareaconditionallogic" 
-                                name="userareaconditionallogic" 
-                                value={this.context.displayComponents[this.props.userIndex]["userAreaConditionalLogic"]}
-                                onClick={(event)=>{
-                                                    this.context.displayComponents[this.props.userIndex]["userAreaConditionalLogic"] = event.target.checked;  
-                                                    console.log("Display Components", this.context.displayComponents);
-                                                    if(event.target.checked) { 
-                                                        this.setState({toggleDisplay: "yes"}); 
-                                                    } 
-                                                    else {
-                                                        this.setState({toggleDisplay: "no"}); 
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="userareaconditional"><b>Conditional Logic</b></label><br></br>
+                            <div className="col-md-8 mx-auto my-auto">
+                                <label className="switch" for="userareaconditionallogic">
+                                <input 
+                                    type="checkbox" 
+                                    id="userareaconditionallogic" 
+                                    name="userareaconditionallogic" 
+                                    value={this.context.displayComponents[this.props.userIndex]["userAreaConditionalLogic"]}
+                                    onClick={(event)=>{
+                                                        this.context.displayComponents[this.props.userIndex]["userAreaConditionalLogic"] = event.target.checked;  
+                                                        console.log("Display Components", this.context.displayComponents);
+                                                        if(event.target.checked) { 
+                                                            this.setState({toggleDisplay: "yes"}); 
+                                                        } 
+                                                        else {
+                                                            this.setState({toggleDisplay: "no"}); 
+                                                        }
                                                     }
-                                                }
-                                        }
-                            />
-                            <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                            </label>
+                                            }
+                                />
+                                <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                </label>
+                            </div>
                         </div>
-                        <div className="form-group">   
-                            <label><b>Wrapper Attributes</b></label><br></br>
-                                <div className="d-flex">
-                                    <div className="ml-5">
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                <div className="col-md-8 d-flex">
+                                    <div className="ml-2">
                                         <label className="border mb-0">width</label>
                                         <input 
                                             className="form-control" 
@@ -313,7 +322,7 @@ export default class UserComponent extends Component {
                                         </input>
                                         <label className="border mb-0 ">%</label><br></br>
                                     </div>
-                                    <div className="ml-5">
+                                    <div className="ml-2">
                                         <label className="border mb-0">class</label>
                                         <input 
                                             className="form-control" 
@@ -335,7 +344,7 @@ export default class UserComponent extends Component {
                                         >
                                         </input><br></br>
                                     </div>
-                                    <div className="ml-5">
+                                    <div className="ml-2">
                                         <label className="border mb-0">id</label>
                                         <input 
                                             className="form-control" 
@@ -359,26 +368,25 @@ export default class UserComponent extends Component {
                                     </div>
                                 </div>
                         </div>
+                        <button 
+                            type="button" 
+                            className="btn btn-light btn-sm border float-right text-center" 
+                            style={{backgroundColor: "#00a699",color: "white"}}
+                            onClick={(event)=>{ 
+                                                this.setState({ showCloseField: false}); 
+                                                (this.state.showUserComponentFields) ? 
+                                                    this.setState({showUserComponentFields: false}) : 
+                                                    this.setState({showUserComponentFields: true}); 
+                                            }
+                                    } 
+                        >
+                            Close Field
+                        </button>
                     </div>
                 </div>
             </div>
             : "" 
         }
-        {(this.state.showCloseField) ?
-            <button 
-                type="button" 
-                className="btn btn-light btn-sm border float-bottom text-center" 
-                onClick={(event)=>{ 
-                                    this.setState({ showCloseField: false}); 
-                                    (this.state.showUserComponentFields) ? 
-                                        this.setState({showUserComponentFields: false}) : 
-                                        this.setState({showUserComponentFields: true}); 
-                                }
-                        } 
-            >
-                Close Field
-            </button>
-        : "" }
         </div> 
         );
     }
