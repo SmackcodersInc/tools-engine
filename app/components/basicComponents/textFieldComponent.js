@@ -58,11 +58,11 @@ export default class TextFieldComponent extends Component {
                 <div className="container bg-light mt-3">
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
-                            <div className="form-group col-md-12 d-flex">
-                                <label className="col-md-4 text-center mx-auto my-auto" for="textfieldlabel"><b>Field Label</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="textfieldlabel"><b>Field Label</b></label>
                                 <input 
                                     type="text" 
-                                    className="form-control col-md-8 mx-auto my-auto border-top-0 border-left-0 border-right-0" 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     id="textfieldlabel" 
                                     name="textlabel"
                                     placeholder="Field Label"
@@ -76,11 +76,11 @@ export default class TextFieldComponent extends Component {
                                 />
                                 <br></br>
                             </div>
-                            <div className="form-group d-flex">
-                                <label className="col-md-4 text-center mx-auto my-auto" for="textfieldname"><b>Field Name</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="textfieldname"><b>Field Name</b></label>
                                 <input 
                                     type="text" 
-                                    className="form-control col-md-8 mx-auto my-auto border-top-0 border-left-0 border-right-0" 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     id="textfieldname" 
                                     name="textname"
                                     placeholder="Field Name"                           
@@ -94,10 +94,10 @@ export default class TextFieldComponent extends Component {
                                 />
                                 <br></br>
                             </div>
-                            <div class="form-group d-flex">
-                                <label for="textinstructions" className="col-md-4 text-center mx-auto my-auto"><b>Instructions</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label for="textinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
-                                    className="form-control col-md-8 text-center"
+                                    className="form-control float-left col-md-8"
                                     id="textinstructions" 
                                     name="textinstructions" rows="4" cols="25" 
                                     value={this.context.displayComponents[this.props.textFieldIndex]["textInstructions"]}
@@ -110,10 +110,11 @@ export default class TextFieldComponent extends Component {
                                 />                                    
                                 <br></br>
                             </div>
-                            <div class="form-group d-flex">
-                                <label for="textrequired" className="col-md-4 text-center"><b>Required</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label for="textrequired" className="col-md-4 text-left ml-3 my-auto"><b>Required</b></label>
                                 <input 
                                     type="checkbox" 
+                                    className="mt-1 ml-2"
                                     id="textrequired" 
                                     name="textrequired" 
                                     value={this.context.displayComponents[this.props.textFieldIndex]["textRequired"]}
@@ -125,11 +126,11 @@ export default class TextFieldComponent extends Component {
                                             } 
                                 /><br></br>
                             </div>                            
-                            <div className="form-group d-flex">
-                                <label className="col-md-4 text-center mx-auto my-auto" for="textdefaultvalue"><b>Default Value</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="textdefaultvalue"><b>Default Value</b></label>
                                 <input 
                                     type="text" 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0 mx-auto my-auto"
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     id="textdefaultvalue" 
                                     name="textdefaultvalue" 
                                     value={this.context.displayComponents[this.props.textFieldIndex]["textDefaultValue"]}
@@ -141,11 +142,11 @@ export default class TextFieldComponent extends Component {
                                             }
                                 /><br></br>
                             </div>
-                            <div className="form-group d-flex">
-                                <label className="col-md-4 text-center mx-auto my-auto" for="textplaceholdertext"><b>Placeholder Text</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="textplaceholdertext"><b>Placeholder Text</b></label>
                                 <input 
                                     type="text" 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0 mx-auto my-auto"
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     id="textplaceholdertext" 
                                     name="textplaceholdertext" 
                                     value={ this.context.displayComponents[this.props.textFieldIndex]["textPlaceholderText"]}
@@ -157,11 +158,11 @@ export default class TextFieldComponent extends Component {
                                             }
                                 /><br></br>
                             </div>
-                            <div className="form-group d-flex">
-                                <label className="col-md-4 text-center mx-auto my-auto" for="textprepend"><b>Prepend</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="textprepend"><b>Prepend</b></label>
                                 <input 
                                     type="text" 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0 mx-auto my-auto" 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     id="textprepend" 
                                     name="textprepend" 
                                     value={this.context.displayComponents[this.props.textFieldIndex]["textPrepend"]}
@@ -173,11 +174,11 @@ export default class TextFieldComponent extends Component {
                                             }
                                 /><br></br>
                             </div>
-                            <div className="form-group d-flex">
-                                <label className="col-md-4 text-center mx-auto my-auto" for="textappend"><b>Append</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="textappend"><b>Append</b></label>
                                 <input 
                                     type="text" 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0 mx-auto my-auto"
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     id="textappend" 
                                     name="textappend" 
                                     value={this.context.displayComponents[this.props.textFieldIndex]["textAppend"]}
@@ -189,11 +190,11 @@ export default class TextFieldComponent extends Component {
                                             }
                                 /><br></br>
                             </div>
-                            <div className="form-group d-flex">
-                                <label className="col-md-4 text-center mx-auto my-auto" for="textcharacterlimit"><b>Character Limit</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="textcharacterlimit"><b>Character Limit</b></label>
                                 <input 
                                     type="number" 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0 mx-auto my-auto" 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     id="textcharacterlimit" 
                                     name="textcharacterlimit" 
                                     value={this.context.displayComponents[this.props.textFieldIndex]["textCharacterLimit"]}
@@ -205,8 +206,8 @@ export default class TextFieldComponent extends Component {
                                             }
                                 /><br></br>
                             </div>
-                            <div className="form-group d-flex">
-                                <label className="col-md-4 mx-auto my-auto" for="textconditional"><b>Conditional Logic</b></label><br></br>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="textconditional"><b>Conditional Logic</b></label><br></br>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch" for="textconditionallogic">
                                     <input 
@@ -230,9 +231,9 @@ export default class TextFieldComponent extends Component {
                                     </label>
                                 </div>
                             </div>
-                            <div className="form-group d-flex">   
-                                <label for="col-md-4 form-control mx-auto my-auto"><b>Wrapper Attributes</b></label><br></br>
-                                <div className="form-control col-md-8 d-flex">
+                            <div className="form-group col-md-12 d-flex pl-0"> 
+                                <label className="col-md-4 text-left ml-3 my-auto" for="textwrapperattributes"><b>Wrapper Attributes</b></label><br></br>
+                                <div className="col-md-8 d-flex">
                                     <div className="ml-2">
                                         <label className="border mb-0">width</label>
                                             <input 
@@ -301,29 +302,25 @@ export default class TextFieldComponent extends Component {
                                         </input>
                                     </div>
                                 </div>
-                            </div>                        
+                            </div> 
+                            <button 
+                                style={{backgroundColor: "#00a699",color: "white"}}
+                                type="button" 
+                                className="btn btn-light btn-sm border float-right text-center" 
+                                onClick={(event)=>{ 
+                                                    this.setState({ showCloseField: false}); 
+                                                    (this.state.showTextComponentFields) ? 
+                                                        this.setState({showTextComponentFields: false}) : 
+                                                        this.setState({showTextComponentFields: true}); 
+                                                }
+                                        } 
+                            >
+                                Close Field
+                            </button>                       
                         </div>
                     </div>
                 </div>
                 : "" }
-
-                {(this.state.showCloseField) ?
-                    <button 
-                        style={{backgroundColor: "#00a699",color: "white"}}
-                        type="button" 
-                        className="btn btn-light btn-sm border float-bottom text-center" 
-                        onClick={(event)=>{ 
-                                            this.setState({ showCloseField: false}); 
-                                            (this.state.showTextComponentFields) ? 
-                                                this.setState({showTextComponentFields: false}) : 
-                                                this.setState({showTextComponentFields: true}); 
-                                        }
-                                } 
-                    >
-                        Close Field
-                    </button>
-                : "" }
-
             </div> 
         );
     }
