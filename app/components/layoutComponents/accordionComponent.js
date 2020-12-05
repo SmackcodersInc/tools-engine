@@ -14,9 +14,9 @@ export default class AccordionComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded" id="text">
-                <label for="accordion">Accordion</label><br></br>
-                <i className="fa fa-times float-right" 
+            <div className="border rounded ml-5 mr-5 mt-5 mb-5" id="text" style={{boxShadow: "5px 10px #888888"}}>
+                <label for="accordion"><b>Accordion</b></label><br></br>
+                <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
                     aria-hidden="true" 
                     onClick={(event) => {
                                         this.context.displayComponents.splice(this.props.accordionIndex, 1); 
@@ -24,7 +24,7 @@ export default class AccordionComponent extends Component {
                                     }
                             }
                 ></i>
-                <i className="fa fa-pencil float-right" 
+                <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1"  
                     aria-hidden="true" 
                     onClick={(event) => { 
                                         if(this.state.showCloseField) { 
@@ -39,7 +39,7 @@ export default class AccordionComponent extends Component {
                                     }
                             } 
                 ></i>
-                <i className="fa fa-copy float-right" 
+                <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
                     onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.accordionIndex, 0, {"field_name": "accordion"}); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -55,15 +55,16 @@ export default class AccordionComponent extends Component {
                 />
                 
                 {(this.state.showAccordionComponentFields) ?
-                <div className = "container">
+                <div className="container bg-light mt-5 pt-3">
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
-                            <div className="form-group">
-                                <label for="accordionlabel">Field Label</label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="accordionlabel">Field Label</label>
                                 <input 
-                                    className="form-control" 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
                                     id="accordionlabel" 
+                                    placeholder="Field Label"
                                     name="accordionlabel" 
                                     value={this.context.displayComponents[this.props.accordionIndex]["accordionLabel"]}
                                     onChange={(event) => { 
@@ -74,12 +75,13 @@ export default class AccordionComponent extends Component {
                                             }
                                 /><br></br>
                             </div>  
-                            <div className="form-group">
-                                <label for="accordionname">Field Name</label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="accordionname">Field Name</label>
                                 <input 
-                                    className="form-control" 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
                                     id="accordionname" 
+                                    placeholder="Field Name"
                                     name="accordionname" 
                                     value={this.context.displayComponents[this.props.accordionIndex]["accordionName"]}
                                     onChange={(event) => { 
@@ -90,10 +92,10 @@ export default class AccordionComponent extends Component {
                                             }
                                 /><br></br>
                             </div>  
-                            <div className="form-group">
-                                <label for="accordionrequired">Required</label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="accordionrequired">Required</label>
                                 <input 
-                                    className="form-control" 
+                                    className="mt-1" 
                                     type="checkbox" 
                                     id="accordionrequired" 
                                     name="accordionrequired" 
@@ -106,8 +108,8 @@ export default class AccordionComponent extends Component {
                                             } 
                                 /><br></br>
                             </div>
-                            <div className="form-group">
-                                <label for="accordioninstructions" className="mr-2"><b>Instructions</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label for="accordioninstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
                                     className="form-control text-center" 
                                     id="accordioninstructions" 
@@ -121,118 +123,125 @@ export default class AccordionComponent extends Component {
                                             } 
                                 /><br></br>
                             </div> 
-                            <div className="form-group">
-                                    <label for="accordionopen"><b>Open</b></label><br></br>
-                                    <label className="switch" for="accordionopen">
-                                    <input 
-                                        type="checkbox" 
-                                        id="accordionopen" 
-                                        name="accordionopen" 
-                                        value={this.context.displayComponents[this.props.accordionIndex]["accordionOpen"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.accordionIndex]["accordionOpen"] = event.target.checked;  
-                                                            console.log("Display Components", this.context.displayComponents);
-                                                            if(event.target.checked) { 
-                                                                this.setState({toggleDisplay: "yes"}); 
-                                                            } 
-                                                            else {
-                                                                this.setState({toggleDisplay: "no"}); 
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="accordionopen"><b>Open</b></label><br></br>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch" for="accordionopen">
+                                        <input 
+                                            type="checkbox" 
+                                            id="accordionopen" 
+                                            name="accordionopen" 
+                                            value={this.context.displayComponents[this.props.accordionIndex]["accordionOpen"]}
+                                            onClick={(event)=>{
+                                                                this.context.displayComponents[this.props.accordionIndex]["accordionOpen"] = event.target.checked;  
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                                if(event.target.checked) { 
+                                                                    this.setState({toggleDisplay: "yes"}); 
+                                                                } 
+                                                                else {
+                                                                    this.setState({toggleDisplay: "no"}); 
+                                                                }
                                                             }
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                    </label>
+                                                    }
+                                        />
+                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                        </label>
+                                    </div>
                             </div>
-                            <div className="form-group">
-                                    <label for="accordionmultiexpand"><b>Multiexpand</b></label><br></br>
-                                    <label className="switch" for="accordionmultiexpand">
-                                    <input 
-                                        type="checkbox" 
-                                        id="accordionmultiexpand" 
-                                        name="accordionmultiexpand" 
-                                        value={this.context.displayComponents[this.props.accordionIndex]["accordionMultiExpand"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.accordionIndex]["accordionMultiExpand"] = event.target.checked;  
-                                                            console.log("Display Components", this.context.displayComponents);
-                                                            if(event.target.checked) { 
-                                                                this.setState({toggleDisplay: "yes"}); 
-                                                            } 
-                                                            else {
-                                                                this.setState({toggleDisplay: "no"}); 
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="accordionmultiexpand"><b>Multiexpand</b></label><br></br>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch" for="accordionmultiexpand">
+                                        <input 
+                                            type="checkbox" 
+                                            id="accordionmultiexpand" 
+                                            name="accordionmultiexpand" 
+                                            value={this.context.displayComponents[this.props.accordionIndex]["accordionMultiExpand"]}
+                                            onClick={(event)=>{
+                                                                this.context.displayComponents[this.props.accordionIndex]["accordionMultiExpand"] = event.target.checked;  
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                                if(event.target.checked) { 
+                                                                    this.setState({toggleDisplay: "yes"}); 
+                                                                } 
+                                                                else {
+                                                                    this.setState({toggleDisplay: "no"}); 
+                                                                }
                                                             }
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                    </label>
+                                                    }
+                                        />
+                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                        </label>
+                                    </div>
                             </div>
-                            <div className="form-group">
-                                    <label for="accordionendpoint"><b>Endpoint</b></label><br></br>
-                                    <label className="switch" for="accordionendpoint">
-                                    <input 
-                                        type="checkbox" 
-                                        id="accordionendpoint" 
-                                        name="accordionendpoint" 
-                                        value={this.context.displayComponents[this.props.accordionIndex]["accordionEndPoint"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.accordionIndex]["accordionEndPoint"] = event.target.checked;  
-                                                            console.log("Display Components", this.context.displayComponents);
-                                                            if(event.target.checked) { 
-                                                                this.setState({toggleDisplay: "yes"});
-                                                            } 
-                                                            else {
-                                                                this.setState({toggleDisplay: "no"}); 
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="accordionendpoint"><b>Endpoint</b></label><br></br>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch" for="accordionendpoint">
+                                        <input 
+                                            type="checkbox" 
+                                            id="accordionendpoint" 
+                                            name="accordionendpoint" 
+                                            value={this.context.displayComponents[this.props.accordionIndex]["accordionEndPoint"]}
+                                            onClick={(event)=>{
+                                                                this.context.displayComponents[this.props.accordionIndex]["accordionEndPoint"] = event.target.checked;  
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                                if(event.target.checked) { 
+                                                                    this.setState({toggleDisplay: "yes"});
+                                                                } 
+                                                                else {
+                                                                    this.setState({toggleDisplay: "no"}); 
+                                                                }
                                                             }
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                    </label>
+                                                    }
+                                        />
+                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                        </label>
+                                    </div>
                             </div>
-                            <div className="form-group">
-                                    <label for="accordionconditional"><b>Conditional Logic</b></label><br></br>
-                                    <label className="switch" for="accordionconditionallogic">
-                                    <input 
-                                        type="checkbox" 
-                                        id="accordionconditionallogic" 
-                                        name="accordionconditionallogic" 
-                                        value={this.context.displayComponents[this.props.accordionIndex]["accordionConditionalLogic"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.accordionIndex]["accordionConditionalLogic"] = event.target.checked;  
-                                                            console.log("Display Components", this.context.displayComponents);
-                                                            if(event.target.checked) { 
-                                                                this.setState({toggleDisplay: "yes"});
-                                                            } 
-                                                            else {
-                                                                this.setState({toggleDisplay: "no"}); 
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="accordionconditional"><b>Conditional Logic</b></label><br></br>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch" for="accordionconditionallogic">
+                                        <input 
+                                            type="checkbox" 
+                                            id="accordionconditionallogic" 
+                                            name="accordionconditionallogic" 
+                                            value={this.context.displayComponents[this.props.accordionIndex]["accordionConditionalLogic"]}
+                                            onClick={(event)=>{
+                                                                this.context.displayComponents[this.props.accordionIndex]["accordionConditionalLogic"] = event.target.checked;  
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                                if(event.target.checked) { 
+                                                                    this.setState({toggleDisplay: "yes"});
+                                                                } 
+                                                                else {
+                                                                    this.setState({toggleDisplay: "no"}); 
+                                                                }
                                                             }
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                    </label>
+                                                    }
+                                        />
+                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                        </label>
+                                    </div>
                             </div>
+                            <button 
+                                type="button" 
+                                className="btn btn-light btn-sm border float-right text-center" 
+                                style={{backgroundColor: "#00a699",color: "white"}}
+                                onClick={(event)=>{ 
+                                                    this.setState({ showCloseField: false}); (
+                                                    this.state.showAccordionComponentFields) ? 
+                                                        this.setState({showAccordionComponentFields: false}) : 
+                                                        this.setState({showAccordionComponentFields: true}); 
+                                                }
+                                        } 
+                            >
+                                Close Field
+                            </button>
                         </div>
                     </div>
                 </div>
                 : "" 
                 }
-                {(this.state.showCloseField) ?
-                    <button 
-                        type="button" 
-                        className="btn btn-light btn-sm border float-bottom text-center" 
-                        onClick={(event)=>{ 
-                                            this.setState({ showCloseField: false}); (
-                                            this.state.showAccordionComponentFields) ? 
-                                                this.setState({showAccordionComponentFields: false}) : 
-                                                this.setState({showAccordionComponentFields: true}); 
-                                        }
-                                } 
-                    >
-                        Close Field
-                    </button>
-                : "" }
             </div> 
         );
     }

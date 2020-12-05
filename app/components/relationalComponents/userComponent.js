@@ -69,7 +69,7 @@ export default class UserComponent extends Component {
                 />
                 
             {(this.state.showUserComponentFields) ?
-            <div className="container bg-light mt-5">
+            <div className="container bg-light mt-5 pt-3">
                 <div className="row justify-content-md-center">
                     <div className="col-md-12 text-center">
                         <div className="form-group col-md-12 d-flex pl-0">

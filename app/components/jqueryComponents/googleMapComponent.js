@@ -14,9 +14,9 @@ export default class GoogleMapComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded" id="text">
+            <div className="border rounded ml-5 mr-5 mt-5 mb-5" id="text" style={{boxShadow: "5px 10px #888888"}}>
                 <label for="googlemap">Google Map</label><br></br>
-                <i className="fa fa-times float-right" 
+                <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
                     aria-hidden="true" 
                     onClick={(event) => {
                                         this.context.displayComponents.splice(this.props.googleMapIndex, 1); 
@@ -24,7 +24,7 @@ export default class GoogleMapComponent extends Component {
                                     }
                             }
                 ></i>
-                <i className="fa fa-pencil float-right" 
+                <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
                     aria-hidden="true" 
                     onClick={(event) => { 
                                         if(this.state.showCloseField) { 
@@ -39,7 +39,7 @@ export default class GoogleMapComponent extends Component {
                                     }
                             } 
                 ></i>
-                <i className="fa fa-copy float-right" 
+                <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
                     onClick={(event) => {
                                         this.context.displayComponents.splice(this.props.googleMapIndex, 0, {"field_name": "googlemap"}); 
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -55,15 +55,16 @@ export default class GoogleMapComponent extends Component {
                 />
                 
                 {(this.state.showGoogleMapComponentFields) ?
-                <div className = "container">
+                <div className="container bg-light mt-5 pt-3">
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
-                            <div className="form-group">
-                                <label for="googlemaplabel">Field Label</label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="googlemaplabel">Field Label</label>
                                 <input 
-                                    className="form-control" 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
                                     id="googlemaplabel" 
+                                    placeholder="Field Label"
                                     name="googlemaplabel" 
                                     value={this.context.displayComponents[this.props.googleMapIndex]["googleMapLabel"]}
                                     onChange={(event) => {
@@ -74,13 +75,14 @@ export default class GoogleMapComponent extends Component {
                                             }
                                 /><br></br>
                             </div>
-                            <div className="form-group">   
-                                <label for="googlemapname">Field Name</label>
+                            <div className="form-group col-md-12 d-flex pl-0">   
+                                <label className="col-md-4 text-left ml-3 my-auto" for="googlemapname">Field Name</label>
                                 <input 
-                                    className="form-control" 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
                                     id="googlemapname" 
                                     name="googlemapname" 
+                                    placeholder="Field Name"
                                     value={this.context.displayComponents[this.props.googleMapIndex]["googleMapName"]}
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.googleMapIndex]["googleMapName"] = event.target.value; 
@@ -90,8 +92,8 @@ export default class GoogleMapComponent extends Component {
                                             }
                                 /><br></br>
                             </div>
-                            <div className="form-group">
-                                <label for="googlemaprequired">Required</label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="googlemaprequired">Required</label>
                                 <input 
                                     className="form-control" 
                                     type="checkbox" 
@@ -107,8 +109,8 @@ export default class GoogleMapComponent extends Component {
                                 />
                                 <br></br>
                             </div>
-                            <div className="form-group">
-                                <label for="googlemapinstructions" className="mr-2"><b>Instructions</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label for="googlemapinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
                                     className="form-control text-center" 
                                     id="googlemapinstructions" 
@@ -122,10 +124,10 @@ export default class GoogleMapComponent extends Component {
                                             } 
                                 /><br></br>
                             </div> 
-                            <div className="form-group">   
-                                <label><b>Center</b></label><br></br>
+                            <div className="form-group col-md-12 d-flex pl-0"> 
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Center</b></label><br></br>
                                 <div className="d-flex">
-                                    <div className="ml-5">
+                                    <div className="ml-2">
                                         <label className="border mb-0">lat</label>
                                         <input 
                                             type="text" 
@@ -145,7 +147,7 @@ export default class GoogleMapComponent extends Component {
                                         >
                                         </input>
                                     </div>
-                                    <div className="ml-5">
+                                    <div className="ml-2">
                                         <label className="border mb-0">lng</label>
                                         <input 
                                             type="text" 
@@ -167,10 +169,10 @@ export default class GoogleMapComponent extends Component {
                                     </div>
                                 </div>
                             </div>
-                            <div className="form-group">   
-                                <label for="googlemapzoom"><b>Zoom</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0"> 
+                                <label className="col-md-4 text-left ml-3 my-auto" for="googlemapzoom"><b>Zoom</b></label>
                                 <input 
-                                    className="form-control" 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
                                     id="googlemapzoom" 
                                     name="googlemapzoom" 
@@ -183,10 +185,11 @@ export default class GoogleMapComponent extends Component {
                                             }
                                 /><br></br>
                             </div>
-                            <div className="form-group">   
-                                <label for="googlemapzoom"><b>Height</b></label><br></br>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="googlemapzoom"><b>Height</b></label><br></br>
                                 <input 
                                     type="text" 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     id="googlemapheight" 
                                     name="googlemapheight" 
                                     value={this.context.displayComponents[this.props.googleMapIndex]["googleMapHeight"]}
@@ -199,33 +202,35 @@ export default class GoogleMapComponent extends Component {
                                 />
                                 <label className="border mb-0 ">px</label><br></br>
                             </div>
-                            <div className="form-group">
-                                <label for="googlemapconditional"><b>Conditional Logic</b></label><br></br>
-                                <label className="switch" for="googlemapconditionallogic">
-                                <input 
-                                    type="checkbox" 
-                                    id="googlemapconditionallogic" 
-                                    name="googlemapconditionallogic" 
-                                    value={this.context.displayComponents[this.props.googleMapIndex]["googleMapConditionalLogic"]}
-                                    onClick={(event)=>{
-                                                        this.context.displayComponents[this.props.googleMapIndex]["googleMapConditionalLogic"] = event.target.checked;
-                                                        console.log("Display Components", this.context.displayComponents); 
-                                                        if(event.target.checked) { 
-                                                            this.setState({toggleDisplay: "yes"});
-                                                        } 
-                                                        else {
-                                                            this.setState({toggleDisplay: "no"}); 
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="googlemapconditional"><b>Conditional Logic</b></label><br></br>
+                                <div className="col-md-8 mx-auto my-auto">
+                                    <label className="switch" for="googlemapconditionallogic">
+                                    <input 
+                                        type="checkbox" 
+                                        id="googlemapconditionallogic" 
+                                        name="googlemapconditionallogic" 
+                                        value={this.context.displayComponents[this.props.googleMapIndex]["googleMapConditionalLogic"]}
+                                        onClick={(event)=>{
+                                                            this.context.displayComponents[this.props.googleMapIndex]["googleMapConditionalLogic"] = event.target.checked;
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                            if(event.target.checked) { 
+                                                                this.setState({toggleDisplay: "yes"});
+                                                            } 
+                                                            else {
+                                                                this.setState({toggleDisplay: "no"}); 
+                                                            }
                                                         }
-                                                    }
-                                            }
-                                />
-                                <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                </label>
+                                                }
+                                    />
+                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                    </label>
+                                </div>
                             </div>
-                            <div className="form-group">   
-                                <label><b>Wrapper Attributes</b></label><br></br>
-                                <div className="d-flex">
-                                    <div className="ml-5">
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                <div className="col-md-8 d-flex">
+                                    <div className="ml-2">
                                         <label className="border mb-0">width</label>
                                         <input 
                                             className="form-control" 
@@ -248,7 +253,7 @@ export default class GoogleMapComponent extends Component {
                                         </input>
                                         <label className="border mb-0 ">%</label><br></br>
                                     </div>
-                                    <div className="ml-5">
+                                    <div className="ml-2">
                                         <label className="border mb-0">class</label>
                                         <input 
                                             className="form-control" 
@@ -270,7 +275,7 @@ export default class GoogleMapComponent extends Component {
                                         >
                                         </input><br></br>
                                     </div>
-                                    <div className="ml-5">
+                                    <div className="ml-2">
                                         <label className="border mb-0">id</label>
                                         <input 
                                             className="form-control" 
@@ -294,25 +299,24 @@ export default class GoogleMapComponent extends Component {
                                     </div>
                                 </div>
                             </div>
+                            <button 
+                                type="button" 
+                                className="btn btn-light btn-sm border float-right text-center" 
+                                style={{backgroundColor: "#00a699",color: "white"}}
+                                onClick={(event)=>{ 
+                                                    this.setState({ showCloseField: false}); 
+                                                    (this.state.showGoogleMapComponentFields) ? 
+                                                        this.setState({showGoogleMapComponentFields: false}) : 
+                                                        this.setState({showGoogleMapComponentFields: true}); 
+                                                }
+                                        } 
+                            >
+                                Close Field
+                            </button>
                         </div>
                     </div>
                 </div>
                         
-                : "" }
-                {(this.state.showCloseField) ?
-                    <button 
-                        type="button" 
-                        className="btn btn-light btn-sm border float-bottom text-center" 
-                        onClick={(event)=>{ 
-                                            this.setState({ showCloseField: false}); 
-                                            (this.state.showGoogleMapComponentFields) ? 
-                                                this.setState({showGoogleMapComponentFields: false}) : 
-                                                this.setState({showGoogleMapComponentFields: true}); 
-                                        }
-                                } 
-                    >
-                        Close Field
-                    </button>
                 : "" }
             </div> 
         );
