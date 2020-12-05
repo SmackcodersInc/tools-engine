@@ -152,7 +152,7 @@ export default class MessageComponent extends Component {
                                     type="checkbox" 
                                     id="messageareaescapehtml" 
                                     name="messageareaescapehtml" 
-                                    value={ this.context.displayComponents[this.props.messageIndex]["messageAreaEscapeHtml"] }
+                                    checked={ this.context.displayComponents[this.props.messageIndex]["messageAreaEscapeHtml"] }
                                     onClick={(event)=>{
                                                         this.context.displayComponents[this.props.messageIndex]["messageAreaEscapeHtml"] = event.target.checked;  
                                                         console.log("Display Components", this.context.displayComponents);

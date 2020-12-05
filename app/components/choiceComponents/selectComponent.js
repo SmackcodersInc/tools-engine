@@ -137,11 +137,12 @@ export default class SelectComponent extends Component {
                             <div className="form-group">
                                 <label><b>Choices</b></label>
                                 <textarea className="form-control rounded-0" 
+                                            type="text"
                                             id="selectTextarea2" 
                                             rows="3"
                                             value={ this.context.displayComponents[this.props.selectIndex]["selectChoices"] } 
                                             onChange={(event)=> {
-                                                                    this.context.displayComponents[this.props.selectIndex]["selectChoices"] = event.target.value; 
+                                                                    this.context.displayComponents[this.props.selectIndex]["selectChoices"] = event.target.value;
                                                                     this.context.setDisplayComponents(this.context.displayComponents); 
                                                                     console.log("Display Components", this.context.displayComponents);
                                                                 }

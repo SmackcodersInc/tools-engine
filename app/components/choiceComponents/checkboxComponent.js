@@ -179,10 +179,10 @@ export default class CheckboxComponent extends Component {
                                                                     
                                                                         if(event.target.checked){ 
                                                                             this.context.displayComponents[this.props.checkboxIndex]["checkboxVertical"] = event.target.checked; 
-                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxhorizontal"] = false;
+                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxHorizontal"] = false;
                                                                             this.context.displayComponents[this.props.checkboxIndex]["checkboxLayout"] =  [   
                                                                                 {"vertical": this.context.displayComponents[this.props.checkboxIndex]["checkboxVertical"]},
-                                                                                {"horizontal": this.context.displayComponents[this.props.checkboxIndex]["checkboxhorizontal"]},
+                                                                                {"horizontal": this.context.displayComponents[this.props.checkboxIndex]["checkboxHorizontal"]},
                                                                             ]
                                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                                             console.log("Display Components", this.context.displayComponents);  
@@ -200,7 +200,7 @@ export default class CheckboxComponent extends Component {
                                                                             this.context.displayComponents[this.props.checkboxIndex]["checkboxHorizontal"] = event.target.checked;
                                                                             this.context.displayComponents[this.props.checkboxIndex]["checkboxLayout"] =  [   
                                                                                 {"vertical": this.context.displayComponents[this.props.checkboxIndex]["checkboxVertical"]},
-                                                                                {"horizontal": this.context.displayComponents[this.props.checkboxIndex]["checkboxhorizontal"]},
+                                                                                {"horizontal": this.context.displayComponents[this.props.checkboxIndex]["checkboxHorizontal"]},
                                                                             ]
                                                                             this.context.setDisplayComponents(this.context.displayComponents); 
                                                                             console.log("Display Components", this.context.displayComponents); 
