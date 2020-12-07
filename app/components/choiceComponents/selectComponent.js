@@ -66,7 +66,7 @@ export default class SelectComponent extends Component {
                         style={{display: (this.state.showSelectComponentFields) ? "none" : "block"}} 
                 />
                 {(this.state.showSelectComponentFields) ?
-                <div className="container bg-light mt-5">
+                <div className="container bg-light mt-5 pt-3">
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
@@ -147,8 +147,8 @@ export default class SelectComponent extends Component {
                                             id="selectTextarea2" 
                                             rows="3"
                                             value={ this.context.displayComponents[this.props.selectIndex]["selectChoices"] } 
-                                            onChange={(event)=> {
-                                                                    this.context.displayComponents[this.props.selectIndex]["selectChoices"] = event.target.value;
+                                            onChange={(event)=> {   
+                                                                    this.context.displayComponents[this.props.selectIndex]["selectChoices"] = event.target.value
                                                                     this.context.setDisplayComponents(this.context.displayComponents); 
                                                                     console.log("Display Components", this.context.displayComponents);
                                                                 }

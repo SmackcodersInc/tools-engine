@@ -76,9 +76,9 @@ export default class RelationshipComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded" id="text">
-                <label for="relationship">Relationship</label><br></br>
-                <i className="fa fa-times float-right" 
+            <div className="border rounded ml-5 mr-5 mt-5 mb-5" id="text" style={{boxShadow: "5px 10px #888888"}}>
+                <label for="relationship"><b>Relationship</b></label><br></br>
+                <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
                     aria-hidden="true" 
                     onClick={(event) => {
                                         this.context.displayComponents.splice(this.props.relationshipIndex, 1); 
@@ -86,7 +86,7 @@ export default class RelationshipComponent extends Component {
                                     }
                             }
                 ></i>
-                <i className="fa fa-pencil float-right" 
+                <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
                     aria-hidden="true" 
                     onClick={(event) => { 
                                             if(this.state.showCloseField) { 
@@ -100,8 +100,8 @@ export default class RelationshipComponent extends Component {
                                                 this.setState({showRelationshipComponentFields: true})
                                         }
                             } 
-                        ></i>
-                <i className="fa fa-copy float-right" 
+                ></i>
+                <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
                     onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.relationshipIndex, 0, {"field_name": "relationship"}); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -117,13 +117,13 @@ export default class RelationshipComponent extends Component {
                 />
                 
                 {(this.state.showRelationshipComponentFields) ?
-                <div className="container">
+                <div className="container bg-light mt-5 pt-3">
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
-                            <div className="form-group">
-                                <label for="relationshiplabel"><b>Field Label</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="relationshiplabel"><b>Field Label</b></label>
                                 <input 
-                                    className="form-control" 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
                                     id="relationshiplabel" 
                                     name="relationshiplabel" 
@@ -136,10 +136,10 @@ export default class RelationshipComponent extends Component {
                                             }
                                 /><br></br>
                             </div>
-                            <div className="form-group">
-                                <label for="relationshipname"><b>Field Name</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="relationshipname"><b>Field Name</b></label>
                                 <input 
-                                    className="form-control" 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
                                     id="relationshipname" 
                                     name="relationshipname" 
@@ -152,10 +152,10 @@ export default class RelationshipComponent extends Component {
                                             }
                                 /><br></br>
                             </div>
-                            <div class="form-group">
-                                <label for="relationshipinstructions" className="mr-2"><b>Instructions</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label for="relationshipinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
-                                    className="form-control text-center" 
+                                    className="form-control" 
                                     id="relationshipinstructions" 
                                     name="relationshipinstructions" rows="4" cols="25" 
                                     value={this.context.displayComponents[this.props.relationshipIndex]["relationshipInstructions"]}
@@ -167,10 +167,10 @@ export default class RelationshipComponent extends Component {
                                             } 
                                 /><br></br>
                             </div>
-                            <div className="form-group">
-                                <label for="relationshiprequired" className="mr-2"><b>Required</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label for="relationshiprequired" className="col-md-4 text-left ml-3 my-auto"><b>Required</b></label>
                                 <input 
-                                    className="form-control" 
+                                    className="ml-1 mt-2" 
                                     type="checkbox" 
                                     id="relationshiprequired" 
                                     name="relationshiprequired" 
@@ -183,9 +183,10 @@ export default class RelationshipComponent extends Component {
                                             } 
                                 /><br></br>
                             </div>
-                            <div className="form-group">
-                                <label><b>Filter by Post Type</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Filter by Post Type</b></label>
                                 <Select
+                                        className="col-md-8"
                                         closeMenuOnSelect={false}
                                         placeholder="All post types"
                                         // defaultValue={this.optionsFilterByPostType.options[0]}
@@ -199,9 +200,10 @@ export default class RelationshipComponent extends Component {
                                                 }
                                 />
                             </div>
-                            <div className="form-group">
-                                <label><b>Filter by Taxonomy</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Filter by Taxonomy</b></label>
                                 <Select
+                                    className="col-md-8"
                                     closeMenuOnSelect={false}
                                     placeholder="All taxonomies"
                                     // defaultValue={this.optionsFilterByPostType.options[0]}
@@ -215,10 +217,11 @@ export default class RelationshipComponent extends Component {
                                             }
                                 />
                             </div>
-                            <div className="form-group">
-                                <label><b>Filters</b></label><br></br>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Filters</b></label><br></br>
                                     <input 
                                         type="checkbox" 
+                                        className="ml-1 mt-1" 
                                         id="relationshipsearch" 
                                         name="search" 
                                         value={this.context.displayComponents[this.props.relationshipIndex]["relationshipSearch"]}
@@ -239,9 +242,10 @@ export default class RelationshipComponent extends Component {
                                                             }
                                                 } 
                                     />
-                                    <label for="search"> Search</label><br></br>
+                                    <label for="search"> Search</label>
                                     <input 
                                         type="checkbox" 
+                                        className="ml-1 mt-1" 
                                         id="relationshipposttype" 
                                         name="posttype" 
                                         value={this.context.displayComponents[this.props.relationshipIndex]["relationshipPostType"]}
@@ -262,9 +266,10 @@ export default class RelationshipComponent extends Component {
                                                             }
                                                 } 
                                     />
-                                    <label for="posttype"> Post Type</label><br></br>
+                                    <label for="posttype"> Post Type</label>
                                     <input 
                                         type="checkbox" 
+                                        className="ml-1 mt-1" 
                                         id="relationshiptaxonomy" 
                                         name="taxonomy" 
                                         value={this.context.displayComponents[this.props.relationshipIndex]["relationshipTaxonomy"]}
@@ -287,10 +292,11 @@ export default class RelationshipComponent extends Component {
                                     />
                                     <label for="taxonomy"> Taxonomy</label><br></br>
                             </div>
-                            <div className="form-group">
-                                <label className="mr-2"><b>Elements</b></label><br></br>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Elements</b></label><br></br>
                                 <input 
                                     type="checkbox" 
+                                    className="ml-1 mt-1" 
                                     id="search" 
                                     name="search" 
                                     value={this.context.displayComponents[this.props.relationshipIndex]["relationshipFeaturedImage"]}
@@ -308,10 +314,10 @@ export default class RelationshipComponent extends Component {
                                 />
                                 <label for="search">Featured Image</label><br></br>
                             </div>
-                            <div className="form-group">
-                                <label><b>Minimum posts</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum posts</b></label>
                                 <input 
-                                    className="form-control" 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="number" 
                                     id="relationshipminimumposts" 
                                     value={this.context.displayComponents[this.props.relationshipIndex]["relationshipMinimumPosts"]}
@@ -324,10 +330,10 @@ export default class RelationshipComponent extends Component {
                                 > 
                                 </input>
                             </div>
-                            <div className="form-group">
-                                <label><b>Maximum posts</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Maximum posts</b></label>
                                 <input 
-                                    className="form-control" 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="number" 
                                     id="relationshipmaximumposts" 
                                     value={this.context.displayComponents[this.props.relationshipIndex]["relationshipMaximumPosts"]}
@@ -340,10 +346,11 @@ export default class RelationshipComponent extends Component {
                                 > 
                                 </input>
                             </div>
-                            <div className="form-group">
-                                <label><b>Return Format</b></label><br></br>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
                                 <input 
-                                    type="radio"  
+                                    type="radio" 
+                                    className="ml-1 mt-1"  
                                     id="relationshippostobject" 
                                     value="relationshippostobject"
                                     checked={this.context.displayComponents[this.props.relationshipIndex]["relationshipPostObject"]} 
@@ -364,6 +371,7 @@ export default class RelationshipComponent extends Component {
                                 <label for="relationshippostobject">Post Object</label>
                                 <input 
                                     type="radio" 
+                                    className="ml-1 mt-1" 
                                     id="relationsshippostid" 
                                     value="relationsshippostid"
                                     checked={this.context.displayComponents[this.props.relationshipIndex]["relationshipPostId"]} 
@@ -383,30 +391,32 @@ export default class RelationshipComponent extends Component {
                                 />
                                 <label for="relationsshippostid">Post ID</label>
                             </div>
-                            <div className="form-group">
-                                <label className="mr-2"><b>Conditional Logic</b></label>
-                                <label className="switch">
-                                    <input 
-                                        type="checkbox" 
-                                        value={this.context.displayComponents[this.props.relationshipIndex]["relationshipConditionalLogic"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.relationshipIndex]["relationshipConditionalLogic"] = event.target.checked; 
-                                                            console.log("Display Components", this.context.displayComponents);
-                                                            if(event.target.checked){
-                                                                this.setState({conditionalLogic: "yes"}); 
-                                                            } else {
-                                                                this.setState({conditionalLogic: "no"}); 
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
+                                <div className="col-md-8 mx-auto my-auto">
+                                    <label className="switch">
+                                        <input 
+                                            type="checkbox" 
+                                            value={this.context.displayComponents[this.props.relationshipIndex]["relationshipConditionalLogic"]}
+                                            onClick={(event)=>{
+                                                                this.context.displayComponents[this.props.relationshipIndex]["relationshipConditionalLogic"] = event.target.checked; 
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                                if(event.target.checked){
+                                                                    this.setState({conditionalLogic: "yes"}); 
+                                                                } else {
+                                                                    this.setState({conditionalLogic: "no"}); 
+                                                                }
                                                             }
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
-                                </label>
+                                                    }
+                                        />
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                    </label>
+                                </div>
                             </div>
-                            <div className="form-group">   
-                                <label><b>Wrapper Attributes</b></label><br></br>
-                                <div className="d-flex">
-                                    <div className="ml-5">
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                <div className="col-md-8 d-flex">
+                                    <div className="ml-2">
                                         <label className="border mb-0">width</label>
                                         <input 
                                             className="form-control" 
@@ -429,7 +439,7 @@ export default class RelationshipComponent extends Component {
                                         </input>
                                         <label className="border mb-0 ">%</label><br></br>
                                     </div>
-                                    <div className="ml-5">
+                                    <div className="ml-2">
                                         <label className="border mb-0">class</label>
                                         <input 
                                             className="form-control" 
@@ -451,7 +461,7 @@ export default class RelationshipComponent extends Component {
                                         >
                                         </input><br></br>
                                     </div>
-                                    <div className="ml-5">
+                                    <div className="ml-2">
                                         <label className="border mb-0">id</label>
                                         <input 
                                             className="form-control" 
@@ -475,24 +485,23 @@ export default class RelationshipComponent extends Component {
                                     </div>
                                 </div>
                             </div>
+                            <button 
+                                type="button" 
+                                className="btn btn-light btn-sm border float-right text-center" 
+                                style={{backgroundColor: "#00a699",color: "white"}}
+                                onClick={(event)=>{ 
+                                                    this.setState({ showCloseField: false}); 
+                                                    (this.state.showRelationshipComponentFields) ? 
+                                                        this.setState({showRelationshipComponentFields: false}) : 
+                                                        this.setState({showRelationshipComponentFields: true}); 
+                                                }
+                                        } 
+                            >
+                                Close Field
+                            </button>
                         </div>
                     </div>
                 </div>
-                : "" }
-                {(this.state.showCloseField) ?
-                    <button 
-                        type="button" 
-                        className="btn btn-light btn-sm border float-bottom text-center" 
-                        onClick={(event)=>{ 
-                                            this.setState({ showCloseField: false}); 
-                                            (this.state.showRelationshipComponentFields) ? 
-                                                this.setState({showRelationshipComponentFields: false}) : 
-                                                this.setState({showRelationshipComponentFields: true}); 
-                                        }
-                                } 
-                    >
-                        Close Field
-                    </button>
                 : "" }
             </div> 
         );

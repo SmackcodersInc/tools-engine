@@ -44,9 +44,9 @@ export default class TaxonomyComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded" id="text">
-                <label for="taxonomy">Taxonomy</label><br></br>
-                <i className="fa fa-times float-right" 
+            <div className="border rounded ml-5 mr-5 mt-5 mb-5" id="text" style={{boxShadow: "5px 10px #888888"}}>
+                <label for="taxonomy"><b>Taxonomy</b></label><br></br>
+                <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
                     aria-hidden="true" 
                     onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.taxonomyIndex, 1); 
@@ -54,7 +54,7 @@ export default class TaxonomyComponent extends Component {
                                         }
                             }
                 ></i>
-                <i className="fa fa-pencil float-right" 
+                <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
                     aria-hidden="true" 
                     onClick={(event) => { 
                                             if(this.state.showCloseField) { 
@@ -69,7 +69,7 @@ export default class TaxonomyComponent extends Component {
                                         }
                             } 
                 ></i>
-                <i className="fa fa-copy float-right" 
+                <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
                     onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.taxonomyIndex, 0, {"field_name": "taxonomy"}); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -79,19 +79,19 @@ export default class TaxonomyComponent extends Component {
                 <input 
                     type="text" 
                     className="form-control" 
-                    id="" 
+                    id="taxonomy" 
                     name="taxonomy" 
                     style={{display: (this.state.showTaxonomyComponentFields) ? "none" : "block"}} 
                 />
                 
                 {(this.state.showTaxonomyComponentFields) ?
-                <div className="container">
+                <div className="container bg-light mt-5 pt-3">
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
-                            <div className="form-group">
-                                <label for="taxonomylabel"><b>Field Label</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="taxonomylabel"><b>Field Label</b></label>
                                 <input 
-                                    className="form-control" 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
                                     id="taxonomylabel" 
                                     name="taxonomylabel" 
@@ -104,10 +104,10 @@ export default class TaxonomyComponent extends Component {
                                             }
                                 /><br></br>  
                             </div>
-                            <div className="form-group">
-                                <label for="taxonomyname"><b>Field Name</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="taxonomyname"><b>Field Name</b></label>
                                 <input 
-                                    className="form-control" 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
                                     id="taxonomyname" 
                                     name="taxonomyname" 
@@ -120,8 +120,8 @@ export default class TaxonomyComponent extends Component {
                                             }
                                 /><br></br>
                             </div>
-                            <div class="form-group">
-                                <label for="taxonomyinstructions" className="mr-2"><b>Instructions</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label for="taxonomyinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
                                     className="form-control text-center" 
                                     id="taxonomyinstructions" 
@@ -135,10 +135,10 @@ export default class TaxonomyComponent extends Component {
                                             } 
                                 /><br></br>
                             </div>
-                            <div className="form-group">
-                                <label for="taxonomyrequired" className="mr-2"><b>Required</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label for="taxonomyrequired" className="col-md-4 text-left ml-3 my-auto"><b>Required</b></label>
                                 <input 
-                                    className="form-control" 
+                                    className="ml-1 mt-1" 
                                     type="checkbox" 
                                     id="taxonomyrequired" 
                                     name="taxonomyrequired" 
@@ -151,9 +151,10 @@ export default class TaxonomyComponent extends Component {
                                             } 
                                 /><br></br>
                             </div>
-                            <div className="form-group">
-                                <label><b>Taxonomy</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Taxonomy</b></label>
                                 <Select 
+                                    className="col-md-8"
                                     value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTaxonomy"]} 
                                     options={this.optionsRelationTaxonomy} 
                                     onChange={(value) => {
@@ -165,9 +166,10 @@ export default class TaxonomyComponent extends Component {
                                 >
                                 </Select>
                             </div>
-                            <div className="form-group">
-                                <label><b>Appearance</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Appearance</b></label>
                                 <Select 
+                                    className="col-md-8"
                                     value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAppearance"]} 
                                     options={this.optionsRelationAppearance} 
                                     onChange={(value) => { 
@@ -178,71 +180,78 @@ export default class TaxonomyComponent extends Component {
                                             }
                                 ></Select>   
                             </div>
-                            <div className="form-group">
-                                <label className="mr-2"><b>Create Terms</b></label>
-                                <label className="switch">
-                                    <input 
-                                        type="checkbox" 
-                                        value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyCreateTerms"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.taxonomyIndex]["taxonomyCreateTerms"] = event.target.checked;
-                                                            console.log("Display Components", this.context.displayComponents);
-                                                            if(event.target.checked){
-                                                                this.setState({createTermsRelation: "yes"}); 
-                                                            } 
-                                                            else {
-                                                                this.setState({createTermsRelation: "no"}); 
-                                                            } 
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.createTermsRelation == "yes") ? "left" : "right"}}>{this.state.createTermsRelation}</span>
-                                </label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Create Terms</b></label>
+                                <div className="col-md-8 mx-auto my-auto">
+                                    <label className="switch">
+                                        <input 
+                                            type="checkbox" 
+                                            value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyCreateTerms"]}
+                                            onClick={(event)=>{
+                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomyCreateTerms"] = event.target.checked;
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                                if(event.target.checked){
+                                                                    this.setState({createTermsRelation: "yes"}); 
+                                                                } 
+                                                                else {
+                                                                    this.setState({createTermsRelation: "no"}); 
+                                                                } 
+                                                            }
+                                                    }
+                                        />
+                                        <span className="slider" style={{textAlign: (this.state.createTermsRelation == "yes") ? "left" : "right"}}>{this.state.createTermsRelation}</span>
+                                    </label>
+                                </div> 
                             </div>
-                            <div className="form-group">
-                                <label className="mr-2"><b>Save Terms</b></label>
-                                <label className="switch">
-                                    <input 
-                                        type="checkbox" 
-                                        value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomySaveTerms"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.taxonomyIndex]["taxonomySaveTerms"] = event.target.checked; 
-                                                            console.log("Display Components", this.context.displayComponents);
-                                                            if(event.target.checked){
-                                                                this.setState({saveTermsRelation: "yes"}); 
-                                                            } else {
-                                                                this.setState({saveTermsRelation: "no"}); 
-                                                            } 
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.saveTermsRelation == "yes") ? "left" : "right"}}>{this.state.saveTermsRelation}</span>  
-                                </label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Save Terms</b></label>
+                                <div className="col-md-8 mx-auto my-auto">
+                                    <label className="switch">
+                                        <input 
+                                            type="checkbox" 
+                                            value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomySaveTerms"]}
+                                            onClick={(event)=>{
+                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomySaveTerms"] = event.target.checked; 
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                                if(event.target.checked){
+                                                                    this.setState({saveTermsRelation: "yes"}); 
+                                                                } else {
+                                                                    this.setState({saveTermsRelation: "no"}); 
+                                                                } 
+                                                            }
+                                                    }
+                                        />
+                                        <span className="slider" style={{textAlign: (this.state.saveTermsRelation == "yes") ? "left" : "right"}}>{this.state.saveTermsRelation}</span>  
+                                    </label>
+                                </div>
                             </div>
-                            <div className="form-group">
-                                <label className="mr-2"><b>Load Terms</b></label>
-                                <label className="switch">
-                                    <input 
-                                        type="checkbox" 
-                                        value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyLoadTerms"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.taxonomyIndex]["taxonomyLoadTerms"] = event.target.checked;
-                                                            console.log("Display Components", this.context.displayComponents);
-                                                            if(event.target.checked){
-                                                                this.setState({loadTermsRelation: "yes"}); 
-                                                            } else {
-                                                                this.setState({loadTermsRelation: "no"}); 
-                                                            } 
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.loadTermsRelation == "yes") ? "left" : "right"}}>{this.state.loadTermsRelation}</span>
-                                </label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Load Terms</b></label>
+                                <div className="col-md-8 mx-auto my-auto">
+                                    <label className="switch">
+                                        <input 
+                                            type="checkbox" 
+                                            value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyLoadTerms"]}
+                                            onClick={(event)=>{
+                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomyLoadTerms"] = event.target.checked;
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                                if(event.target.checked){
+                                                                    this.setState({loadTermsRelation: "yes"}); 
+                                                                } else {
+                                                                    this.setState({loadTermsRelation: "no"}); 
+                                                                } 
+                                                            }
+                                                    }
+                                        />
+                                        <span className="slider" style={{textAlign: (this.state.loadTermsRelation == "yes") ? "left" : "right"}}>{this.state.loadTermsRelation}</span>
+                                    </label>
+                                </div>
                             </div>
-                            <div className="form-group">
-                                <label><b>Return Value</b></label><br></br>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
                                 <input 
                                     type="radio" 
+                                    className="ml-1 mt-1" 
                                     id="taxonomytermobject" 
                                     value="taxonomytermobject"
                                     checked={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermObject"]} 
@@ -263,6 +272,7 @@ export default class TaxonomyComponent extends Component {
                                 <label for="taxonomytermobject">Term Object</label>
                                 <input 
                                     type="radio" 
+                                    className="ml-1 mt-1" 
                                     id="taxonomytermid" 
                                     value="taxonomytermid"
                                     checked={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermId"]} 
@@ -282,30 +292,32 @@ export default class TaxonomyComponent extends Component {
                                 />
                                 <label for="taxonomytermid">Term ID</label>
                             </div>
-                            <div className="form-group">
-                                <label className="mr-2"><b>Conditional Logic</b></label>
-                                <label className="switch">
-                                    <input 
-                                        type="checkbox" 
-                                        value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyConditionalLogic"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.taxonomyIndex]["taxonomyConditionalLogic"] = event.target.checked;
-                                                            console.log("Display Components", this.context.displayComponents); 
-                                                            if(event.target.checked){
-                                                                this.setState({conditionalLogic: "yes"}); 
-                                                            } else {
-                                                                this.setState({conditionalLogic: "no"}); 
-                                                            } 
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
-                                </label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
+                                <div className="col-md-8 mx-auto my-auto">
+                                    <label className="switch">
+                                        <input 
+                                            type="checkbox" 
+                                            value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyConditionalLogic"]}
+                                            onClick={(event)=>{
+                                                                this.context.displayComponents[this.props.taxonomyIndex]["taxonomyConditionalLogic"] = event.target.checked;
+                                                                console.log("Display Components", this.context.displayComponents); 
+                                                                if(event.target.checked){
+                                                                    this.setState({conditionalLogic: "yes"}); 
+                                                                } else {
+                                                                    this.setState({conditionalLogic: "no"}); 
+                                                                } 
+                                                            }
+                                                    }
+                                        />
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                    </label>
+                                </div>
                             </div>
-                            <div className="form-group">   
-                                <label><b>Wrapper Attributes</b></label><br></br>
-                                <div className="d-flex">
-                                    <div className="ml-5">
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                <div className="col-md-8 d-flex">
+                                    <div className="ml-2">
                                         <label className="border mb-0">width</label>
                                         <input 
                                             className="form-control" 
@@ -328,7 +340,7 @@ export default class TaxonomyComponent extends Component {
                                         </input>
                                         <label className="border mb-0 ">%</label><br></br>
                                     </div>
-                                    <div className="ml-5">
+                                    <div className="ml-2">
                                         <label className="border mb-0">class</label>
                                         <input 
                                             className="form-control" 
@@ -350,7 +362,7 @@ export default class TaxonomyComponent extends Component {
                                         >
                                         </input><br></br>
                                     </div>
-                                    <div className="ml-5">
+                                    <div className="ml-2">
                                         <label className="border mb-0">id</label>
                                         <input 
                                             className="form-control" 
@@ -374,24 +386,23 @@ export default class TaxonomyComponent extends Component {
                                     </div>
                                 </div>
                             </div>
+                            <button 
+                                type="button" 
+                                className="btn btn-light btn-sm border float-right text-center" 
+                                style={{backgroundColor: "#00a699",color: "white"}}
+                                onClick={(event)=>{ 
+                                                    this.setState({ showCloseField: false}); 
+                                                    (this.state.showTaxonomyComponentFields) ? 
+                                                        this.setState({showTaxonomyComponentFields: false}) : 
+                                                        this.setState({showTaxonomyComponentFields: true}); 
+                                                }
+                                        } 
+                            >
+                                Close Field
+                            </button>
                         </div>
                     </div>
                 </div>
-                : "" }
-                {(this.state.showCloseField) ?
-                    <button 
-                        type="button" 
-                        className="btn btn-light btn-sm border float-bottom text-center" 
-                        onClick={(event)=>{ 
-                                            this.setState({ showCloseField: false}); 
-                                            (this.state.showTaxonomyComponentFields) ? 
-                                                this.setState({showTaxonomyComponentFields: false}) : 
-                                                this.setState({showTaxonomyComponentFields: true}); 
-                                        }
-                                } 
-                    >
-                        Close Field
-                    </button>
                 : "" }
             </div> 
         );

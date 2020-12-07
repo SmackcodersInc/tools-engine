@@ -24,9 +24,9 @@ export default class MessageComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded" id="text">
-                <label for="message">Message</label><br></br>
-                <i className="fa fa-times float-right" 
+            <div className="border rounded ml-5 mr-5 mt-5 mb-5" id="text" style={{boxShadow: "5px 10px #888888"}}>
+                <label for="message"><b>Message</b></label><br></br>
+                <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
                     aria-hidden="true" 
                     onClick={(event) => {
                                         this.context.displayComponents.splice(this.props.messageIndex, 1); 
@@ -34,7 +34,7 @@ export default class MessageComponent extends Component {
                                     }
                             }
                 ></i>
-                <i className="fa fa-pencil float-right" 
+                <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
                     aria-hidden="true" 
                     onClick={(event) => { 
                                         if(this.state.showCloseField) { 
@@ -49,7 +49,7 @@ export default class MessageComponent extends Component {
                                     }
                             } 
                 ></i>
-                <i className="fa fa-copy float-right" 
+                <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
                     onClick={(event) => {
                                         this.context.displayComponents.splice(this.props.messageIndex, 0, {"field_name": "message"}); 
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -65,15 +65,16 @@ export default class MessageComponent extends Component {
                 />
                 
                 {(this.state.showMessageComponentFields) ?
-                <div className = "container">
+                <div className="container bg-light mt-5 pt-3">
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
-                            <div className="form-group">
-                                <label for="messagelabel"><b>Field Label</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="messagelabel"><b>Field Label</b></label>
                                 <input 
-                                    className="form-control" 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
                                     id="messagelabel" 
+                                    placeholder="Field Label"
                                     name="messagelabel" 
                                     value={ this.context.displayComponents[this.props.messageIndex]["messageLabel"] }
                                     onChange={(event) => { 
@@ -116,10 +117,10 @@ export default class MessageComponent extends Component {
                                             } 
                                 /><br></br>
                             </div> */}
-                            <div className="form-group">
-                                <label for="messagearea" className="mr-2"><b>Message</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label for="messagearea" className="col-md-4 text-left ml-3 my-auto"><b>Message</b></label>
                                 <textarea 
-                                    className="form-control text-center" 
+                                    className="form-control col-md-8"
                                     id="messagearea" 
                                     name="messagearea" rows="4" cols="25"
                                     value={ this.context.displayComponents[this.props.messageIndex]["messageArea"] }
@@ -131,9 +132,10 @@ export default class MessageComponent extends Component {
                                             } 
                                 /><br></br>
                             </div> 
-                            <div className="form-group">
-                                <label><b>New Lines</b></label>
-                                <Select 
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>New Lines</b></label>
+                                <Select
+                                    className="col-md-8" 
                                     value={ this.context.displayComponents[this.props.messageIndex]["messageNewLines"] }
                                     options={this.optionsNewLine} 
                                     onChange={(value) => { 
@@ -145,56 +147,60 @@ export default class MessageComponent extends Component {
                                 >
                                 </Select>
                             </div>
-                            <div className="form-group">
-                                <label for="messageescapehtml"><b>Escape HTML</b></label><br></br>
-                                <label className="switch" for="messageareaescapehtml">
-                                <input 
-                                    type="checkbox" 
-                                    id="messageareaescapehtml" 
-                                    name="messageareaescapehtml" 
-                                    checked={ this.context.displayComponents[this.props.messageIndex]["messageAreaEscapeHtml"] }
-                                    onClick={(event)=>{
-                                                        this.context.displayComponents[this.props.messageIndex]["messageAreaEscapeHtml"] = event.target.checked;  
-                                                        console.log("Display Components", this.context.displayComponents);
-                                                        if(event.target.checked) { 
-                                                            this.setState({toggleDisplay: "yes"});
-                                                        } 
-                                                        else {
-                                                            this.setState({toggleDisplay: "no"}); 
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="messageescapehtml"><b>Escape HTML</b></label><br></br>
+                                <div className="col-md-8 mx-auto my-auto">
+                                    <label className="switch" for="messageareaescapehtml">
+                                    <input 
+                                        type="checkbox" 
+                                        id="messageareaescapehtml" 
+                                        name="messageareaescapehtml" 
+                                        checked={ this.context.displayComponents[this.props.messageIndex]["messageAreaEscapeHtml"] }
+                                        onClick={(event)=>{
+                                                            this.context.displayComponents[this.props.messageIndex]["messageAreaEscapeHtml"] = event.target.checked;  
+                                                            console.log("Display Components", this.context.displayComponents);
+                                                            if(event.target.checked) { 
+                                                                this.setState({toggleDisplay: "yes"});
+                                                            } 
+                                                            else {
+                                                                this.setState({toggleDisplay: "no"}); 
+                                                            }
                                                         }
-                                                    }
-                                            }
-                                />
-                                <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                </label>
+                                                }
+                                    />
+                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                    </label>
+                                </div>
                             </div>
-                            <div className="form-group">
-                                <label for="messageareaconditional"><b>Conditional Logic</b></label><br></br>
-                                <label className="switch" for="messageareaconditionallogic">
-                                <input 
-                                    type="checkbox" 
-                                    id="messageareaconditionallogic" 
-                                    name="messageareaconditionallogic" 
-                                    value={ this.context.displayComponents[this.props.messageIndex]["messageAreaConditionalLogic"] }
-                                    onClick={(event)=>{
-                                                        this.context.displayComponents[this.props.messageIndex]["messageAreaConditionalLogic"] = event.target.checked;  
-                                                        console.log("Display Components", this.context.displayComponents);
-                                                        if(event.target.checked) { 
-                                                            this.setState({toggleDisplay: "yes"}); 
-                                                        } 
-                                                        else {
-                                                            this.setState({toggleDisplay: "no"}); 
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="messageareaconditional"><b>Conditional Logic</b></label><br></br>
+                                <div className="col-md-8 mx-auto my-auto">
+                                    <label className="switch" for="messageareaconditionallogic">
+                                    <input 
+                                        type="checkbox" 
+                                        id="messageareaconditionallogic" 
+                                        name="messageareaconditionallogic" 
+                                        value={ this.context.displayComponents[this.props.messageIndex]["messageAreaConditionalLogic"] }
+                                        onClick={(event)=>{
+                                                            this.context.displayComponents[this.props.messageIndex]["messageAreaConditionalLogic"] = event.target.checked;  
+                                                            console.log("Display Components", this.context.displayComponents);
+                                                            if(event.target.checked) { 
+                                                                this.setState({toggleDisplay: "yes"}); 
+                                                            } 
+                                                            else {
+                                                                this.setState({toggleDisplay: "no"}); 
+                                                            }
                                                         }
-                                                    }
-                                            }
-                                />
-                                <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                </label>
+                                                }
+                                    />
+                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                    </label>
+                                </div>
                             </div>
-                            <div className="form-group">   
-                                <label><b>Wrapper Attributes</b></label><br></br>
-                                    <div className="d-flex">
-                                        <div className="ml-5">
+                            <div className="form-group col-md-12 d-flex pl-0"> 
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                    <div className="col-md-8 d-flex">
+                                        <div className="ml-2">
                                             <label className="border mb-0">width</label>
                                             <input 
                                                 className="form-control" 
@@ -217,7 +223,7 @@ export default class MessageComponent extends Component {
                                             </input>
                                             <label className="border mb-0 ">%</label><br></br>
                                         </div>
-                                        <div className="ml-5">
+                                        <div className="ml-2">
                                             <label className="border mb-0">class</label>
                                             <input 
                                                 className="form-control" 
@@ -239,7 +245,7 @@ export default class MessageComponent extends Component {
                                             >
                                             </input><br></br>
                                         </div>
-                                        <div className="ml-5">
+                                        <div className="ml-2">
                                             <label className="border mb-0">id</label>
                                             <input 
                                                 className="form-control" 
@@ -263,26 +269,25 @@ export default class MessageComponent extends Component {
                                         </div>
                                     </div>
                             </div>
+                            <button 
+                                type="button" 
+                                className="btn btn-light btn-sm border float-right text-center" 
+                                style={{backgroundColor: "#00a699",color: "white"}}
+                                onClick={(event)=>{ 
+                                                this.setState({ showCloseField: false}); 
+                                                (this.state.showMessageComponentFields) ? 
+                                                    this.setState({showMessageComponentFields: false}) : 
+                                                    this.setState({showMessageComponentFields: true}); 
+                                                }
+                                        } 
+                            >
+                                Close Field
+                            </button>
                         </div>
                     </div>
                 </div>
                 : "" 
             }
-            {(this.state.showCloseField) ?
-                        <button 
-                            type="button" 
-                            className="btn btn-light btn-sm border float-bottom text-center" 
-                            onClick={(event)=>{ 
-                                            this.setState({ showCloseField: false}); 
-                                            (this.state.showMessageComponentFields) ? 
-                                                this.setState({showMessageComponentFields: false}) : 
-                                                this.setState({showMessageComponentFields: true}); 
-                                            }
-                                    } 
-                        >
-                            Close Field
-                        </button>
-            : "" }
             </div> 
         );
     }

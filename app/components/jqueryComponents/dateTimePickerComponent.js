@@ -27,9 +27,9 @@ export default class DateTimePickerComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded" id="text">
+            <div className="border rounded ml-5 mr-5 mt-5 mb-5" id="text" style={{boxShadow: "5px 10px #888888"}}>
                 <label for="datetimepicker">Date Time Picker</label><br></br>
-                <i className="fa fa-times float-right" 
+                <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
                     aria-hidden="true" 
                     onClick={(event) => {
                                         this.context.displayComponents.splice(this.props.dateTimePickerIndex, 1); 
@@ -37,7 +37,7 @@ export default class DateTimePickerComponent extends Component {
                                     }
                             }
                 ></i>
-                <i className="fa fa-pencil float-right" 
+                <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
                     aria-hidden="true" 
                     onClick={(event) => { 
                                         if(this.state.showCloseField) { 
@@ -52,7 +52,7 @@ export default class DateTimePickerComponent extends Component {
                                     }
                             } 
                 ></i>
-                <i className="fa fa-copy float-right" 
+                <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
                     onClick={(event) => {
                                         this.context.displayComponents.splice(this.props.dateTimePickerIndex, 0, {"field_name": "datetimepicker"}); 
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -68,15 +68,16 @@ export default class DateTimePickerComponent extends Component {
                 />
                 
                 {(this.state.showDateTimePickerComponentFields) ?
-                <div className = "container">
+                <div className="container bg-light mt-5 pt-3">
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
-                            <div className="form-group">
-                                <label for="datetimepickerlabel"><b>Field Label</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="datetimepickerlabel"><b>Field Label</b></label>
                                 <input 
-                                    className="form-control" 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
                                     id="datetimepickerlabel" 
+                                    placeholder="Field Label"
                                     name="datetimepickerlabel" 
                                     value={this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerLabel"]}
                                     onChange={(event) => {
@@ -87,13 +88,14 @@ export default class DateTimePickerComponent extends Component {
                                             }
                                 /><br></br>
                             </div>
-                            <div className="form-group">
-                                <label for="datetimepickername"><b>Field Name</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="datetimepickername"><b>Field Name</b></label>
                                 <input 
-                                    className="form-control" 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
                                     id="datetimepickername" 
                                     name="datetimepickername" 
+                                    placeholder="Field Name"
                                     value={this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerName"]}
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerName"] = event.target.value; 
@@ -103,8 +105,8 @@ export default class DateTimePickerComponent extends Component {
                                             }
                                 /><br></br>
                             </div>
-                            <div className="form-group">
-                                <label for="datetimepickerrequired"><b>Required</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="datetimepickerrequired"><b>Required</b></label>
                                 <input 
                                     className="form-control" 
                                     type="checkbox" 
@@ -119,8 +121,8 @@ export default class DateTimePickerComponent extends Component {
                                             } 
                                 /><br></br>
                             </div>
-                            <div className="form-group">
-                                <label for="datetimepickerinstructions" className="mr-2"><b>Instructions</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label for="datetimepickerinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
                                     className="form-control text-center" 
                                     id="datetimepickerinstructions" 
@@ -134,11 +136,13 @@ export default class DateTimePickerComponent extends Component {
                                             } 
                                 /><br></br>
                             </div> 
-                            <div className="form-group">
-                                <label><b>Display Format</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Display Format</b></label>
+                                <div className="col-md-8"> 
                                     <div className="d-flex">
                                         <input 
                                             type="radio" 
+                                            className="mt-1"
                                             id="datetimepickerdmydisplayformat" 
                                             value="datetimepickerdmydisplayformat"
                                             checked={this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerCheckedDateMonthYearDisplayFormat"]} 
@@ -162,6 +166,7 @@ export default class DateTimePickerComponent extends Component {
                                     <div className="d-flex">
                                         <input 
                                             type="radio" 
+                                            className="mt-1"
                                             id="datetimepickermdydisplayformat" 
                                             value="datetimepickermdydisplayformat"
                                             checked={this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerCheckedMonthDateYearDisplayFormat"]} 
@@ -185,6 +190,7 @@ export default class DateTimePickerComponent extends Component {
                                     <div className="d-flex">
                                         <input 
                                             type="radio" 
+                                            className="mt-1"
                                             id="datetimepickerfjydisplayformat" 
                                             value="datetimepickerfjydisplayformat"
                                             checked={this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerCheckedFullMonthDayYearDisplayFormat"]} 
@@ -208,6 +214,7 @@ export default class DateTimePickerComponent extends Component {
                                     <div className="d-flex">
                                         <input 
                                             type="radio" 
+                                            className="mt-1"
                                             id="datetimepickerymddisplayformat" 
                                             value="datetimepickerymddisplayformat"
                                             checked={this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerCheckedYearMonthDateDisplayFormat"]} 
@@ -231,6 +238,7 @@ export default class DateTimePickerComponent extends Component {
                                     <div className="d-flex">
                                         <input 
                                             type="radio" 
+                                            className="mt-1"
                                             id="datetimepickercustomdisplayformat" 
                                             value="datetimepickercustomdisplayformat"
                                             checked={this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerCheckedCustomDateMonthYearDisplayFormat"]} 
@@ -263,12 +271,15 @@ export default class DateTimePickerComponent extends Component {
                                                 } 
                                         />
                                     </div>
+                                </div>
                             </div>
-                            <div className="form-group">
-                                <label><b>Return Format</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label>
+                                <div className="col-md-8">
                                     <div className="d-flex">
                                         <input 
                                             type="radio" 
+                                            className="mt-1"
                                             id="datetimepickerdmyreturnformat" 
                                             value="datetimepickerdmyreturnformat"
                                             checked={this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerCheckedDateMonthYearReturnFormat"]} 
@@ -292,6 +303,7 @@ export default class DateTimePickerComponent extends Component {
                                     <div className="d-flex">
                                         <input 
                                             type="radio" 
+                                            className="mt-1"
                                             id="datetimepickermdyreturnformat" 
                                             value="datetimepickermdyreturnformat"
                                             checked={this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerCheckedMonthDateYearReturnFormat"]} 
@@ -315,6 +327,7 @@ export default class DateTimePickerComponent extends Component {
                                     <div className="d-flex">
                                         <input 
                                             type="radio" 
+                                            className="mt-1"
                                             id="datetimepickerfjyreturnformat" 
                                             value="datetimepickerfjyreturnformat"
                                             checked={this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerCheckedFullMonthDayYearReturnFormat"]} 
@@ -338,6 +351,7 @@ export default class DateTimePickerComponent extends Component {
                                     <div className="d-flex">
                                         <input 
                                             type="radio" 
+                                            className="mt-1"
                                             id="datetimepickerymdreturnformat" 
                                             value="datetimepickerymdreturnformat"
                                             checked={this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerCheckedYearMonthDateReturnFormat"]} 
@@ -361,6 +375,7 @@ export default class DateTimePickerComponent extends Component {
                                     <div className="d-flex">
                                         <input 
                                             type="radio" 
+                                            className="mt-1"
                                             id="datetimepickercustomreturnformat" 
                                             value="datetimepickercustomreturnformat"
                                             checked={this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerCheckedCustomDateMonthYearReturnFormat"]} 
@@ -393,10 +408,12 @@ export default class DateTimePickerComponent extends Component {
                                                 } 
                                         />
                                     </div>
+                                </div>
                             </div>
-                            <div className="form-group">
-                                <label><b>Week Starts On</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Week Starts On</b></label>
                                 <Select 
+                                    className="col-md-8"
                                     value={this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerWeekStartsOn"]} 
                                     options={this.optionsWeeks} 
                                     onChange={ (value) => { 
@@ -407,33 +424,35 @@ export default class DateTimePickerComponent extends Component {
                                             }>
                                 </Select>   
                             </div>
-                            <div className="form-group">
-                                <label for="datetimepickerconditional"><b>Conditional Logic</b></label><br></br>
-                                <label className="switch" for="datetimepickerconditionallogic">
-                                <input 
-                                    type="checkbox" 
-                                    id="datetimepickerconditionallogic" 
-                                    name="datetimepickerconditionallogic" 
-                                    value={this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerConditionalLogic"]}
-                                    onClick={(event)=>{
-                                                        this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerConditionalLogic"] = event.target.checked;  
-                                                        console.log("Display Components", this.context.displayComponents);
-                                                        if(event.target.checked) { 
-                                                            this.setState({toggleDisplay: "yes"}); 
-                                                        } 
-                                                        else {
-                                                            this.setState({toggleDisplay: "no"}); 
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="datetimepickerconditional"><b>Conditional Logic</b></label><br></br>
+                                <div className="col-md-8 mx-auto my-auto">
+                                    <label className="switch" for="datetimepickerconditionallogic">
+                                    <input 
+                                        type="checkbox" 
+                                        id="datetimepickerconditionallogic" 
+                                        name="datetimepickerconditionallogic" 
+                                        value={this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerConditionalLogic"]}
+                                        onClick={(event)=>{
+                                                            this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerConditionalLogic"] = event.target.checked;  
+                                                            console.log("Display Components", this.context.displayComponents);
+                                                            if(event.target.checked) { 
+                                                                this.setState({toggleDisplay: "yes"}); 
+                                                            } 
+                                                            else {
+                                                                this.setState({toggleDisplay: "no"}); 
+                                                            }
                                                         }
-                                                    }
-                                            }
-                                />
-                                <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                </label>
+                                                }
+                                    />
+                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                    </label>
+                                </div>
                             </div>
-                            <div className="form-group">   
-                                <label><b>Wrapper Attributes</b></label><br></br>
-                                <div className="d-flex">
-                                    <div className="ml-5">
+                            <div className="form-group col-md-12 d-flex pl-0"> 
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                <div className="col-md-8 d-flex">
+                                    <div className="ml-2">
                                         <label className="border mb-0">width</label>
                                         <input 
                                             className="form-control" 
@@ -456,7 +475,7 @@ export default class DateTimePickerComponent extends Component {
                                         </input>
                                         <label className="border mb-0 ">%</label><br></br>
                                     </div>
-                                    <div className="ml-5">
+                                    <div className="ml-2">
                                         <label className="border mb-0">class</label>
                                         <input 
                                             className="form-control" 
@@ -478,7 +497,7 @@ export default class DateTimePickerComponent extends Component {
                                         >
                                         </input><br></br>
                                     </div>
-                                    <div className="ml-5">
+                                    <div className="ml-2">
                                         <label className="border mb-0">id</label>
                                         <input 
                                             className="form-control" 
@@ -502,24 +521,23 @@ export default class DateTimePickerComponent extends Component {
                                     </div>
                                 </div>
                             </div>
+                            <button 
+                                type="button" 
+                                className="btn btn-light btn-sm border float-right text-center" 
+                                style={{backgroundColor: "#00a699",color: "white"}}
+                                onClick={(event)=>{ 
+                                                    this.setState({ showCloseField: false}); 
+                                                    (this.state.showDateTimePickerComponentFields) ? 
+                                                        this.setState({showDateTimePickerComponentFields: false}) : 
+                                                        this.setState({showDateTimePickerComponentFields: true}); 
+                                                }
+                                        } 
+                            >
+                                Close Field
+                            </button>
                         </div>
                     </div>
                 </div>             
-                : "" }
-                {(this.state.showCloseField) ?
-                    <button 
-                        type="button" 
-                        className="btn btn-light btn-sm border float-bottom text-center" 
-                        onClick={(event)=>{ 
-                                            this.setState({ showCloseField: false}); 
-                                            (this.state.showDateTimePickerComponentFields) ? 
-                                                this.setState({showDateTimePickerComponentFields: false}) : 
-                                                this.setState({showDateTimePickerComponentFields: true}); 
-                                        }
-                                } 
-                    >
-                        Close Field
-                    </button>
                 : "" }
             </div> 
         );

@@ -23,9 +23,9 @@ export default class MessageComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded" id="text">
-                <label for="tab">Tab</label><br></br>
-                <i className="fa fa-times float-right" 
+            <div className="border rounded ml-5 mr-5 mt-5 mb-5" id="text" style={{boxShadow: "5px 10px #888888"}}>
+                <label for="tab"><b>Tab</b></label><br></br>
+                <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
                     aria-hidden="true" 
                     onClick={(event) => {
                                         this.context.displayComponents.splice(this.props.tabIndex, 1); 
@@ -33,7 +33,7 @@ export default class MessageComponent extends Component {
                                     }
                             }
                 ></i>
-                <i className="fa fa-pencil float-right" 
+                <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
                     aria-hidden="true" 
                     onClick={(event) => { 
                                         if(this.state.showCloseField) { 
@@ -48,7 +48,7 @@ export default class MessageComponent extends Component {
                                     }
                             } 
                 ></i>
-                <i className="fa fa-copy float-right" 
+                <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
                     onClick={(event) => {
                                         this.context.displayComponents.splice(this.props.tabIndex, 0, {"field_name": "tab"}); 
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -63,15 +63,16 @@ export default class MessageComponent extends Component {
                 />
                 
                 {(this.state.showTabComponentFields) ?
-                <div className = "container">
+                <div className="container bg-light mt-5 pt-3">
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
-                            <div className="form-group">
-                                <label for="tablabel">Field Label</label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="tablabel">Field Label</label>
                                 <input 
-                                    className="form-control" 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
                                     id="tablabel" 
+                                    placeholder="Field Label"
                                     name="tablabel" 
                                     value={this.context.displayComponents[this.props.tabIndex]["tabLabel"]}
                                     onChange={(event) => { 
@@ -82,12 +83,13 @@ export default class MessageComponent extends Component {
                                             }
                                 /><br></br>
                             </div>  
-                            <div className="form-group"> 
-                                <label for="tabname">Field Name</label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="tabname">Field Name</label>
                                 <input 
-                                    className="form-control" 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
                                     id="tabname" 
+                                    placeholder="Field Name"
                                     name="tabname" 
                                     value={this.context.displayComponents[this.props.tabIndex]["tabName"]}
                                     onChange={(event) => { 
@@ -98,8 +100,8 @@ export default class MessageComponent extends Component {
                                             }
                                 /><br></br>
                             </div> 
-                            <div className="form-group">
-                                <label for="tabrequired">Required</label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="tabrequired">Required</label>
                                 <input 
                                     className="form-control" 
                                     type="checkbox" 
@@ -114,9 +116,10 @@ export default class MessageComponent extends Component {
                                             } 
                                 /><br></br>
                             </div>
-                            <div className="form-group"> 
-                                <label><b>Placement</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Placement</b></label>
                                 <Select 
+                                    className="col-md-8"
                                     value={this.context.displayComponents[this.props.tabIndex]["tabPlacement"]}
                                     options={this.optionsPlacement} 
                                     onChange={(value) => { 
@@ -128,72 +131,75 @@ export default class MessageComponent extends Component {
                                 >
                                 </Select>
                             </div>
-                            <div className="form-group">
-                                    <label for="tabendpoint"><b>Endpoint</b></label><br></br>
-                                    <label className="switch" for="tabendpoint">
-                                    <input 
-                                        type="checkbox" 
-                                        id="tabendpoint" 
-                                        name="tabendpoint" 
-                                        value={this.context.displayComponents[this.props.tabIndex]["tabEndPoint"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.tabIndex]["tabEndPoint"] = event.target.checked; 
-                                                            console.log("Display Components", this.context.displayComponents); 
-                                                            if(event.target.checked) { 
-                                                                this.setState({toggleDisplay: "yes"}); 
-                                                            } 
-                                                            else {
-                                                                this.setState({toggleDisplay: "no"}); 
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="tabendpoint"><b>Endpoint</b></label><br></br>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch" for="tabendpoint">
+                                        <input 
+                                            type="checkbox" 
+                                            id="tabendpoint" 
+                                            name="tabendpoint" 
+                                            value={this.context.displayComponents[this.props.tabIndex]["tabEndPoint"]}
+                                            onClick={(event)=>{
+                                                                this.context.displayComponents[this.props.tabIndex]["tabEndPoint"] = event.target.checked; 
+                                                                console.log("Display Components", this.context.displayComponents); 
+                                                                if(event.target.checked) { 
+                                                                    this.setState({toggleDisplay: "yes"}); 
+                                                                } 
+                                                                else {
+                                                                    this.setState({toggleDisplay: "no"}); 
+                                                                }
                                                             }
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                    </label>
+                                                    }
+                                        />
+                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                        </label>
+                                    </div>
                             </div>
-                            <div className="form-group">
-                                    <label for="tabconditional"><b>Conditional Logic</b></label><br></br>
-                                    <label className="switch" for="tabconditionallogic">
-                                    <input 
-                                        type="checkbox" 
-                                        id="tabconditionallogic" 
-                                        name="tabconditionallogic" 
-                                        value={this.context.displayComponents[this.props.tabIndex]["tabConditionalLogic"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.tabIndex]["tabConditionalLogic"] = event.target.checked; 
-                                                            console.log("Display Components", this.context.displayComponents);
-                                                            if(event.target.checked) { 
-                                                                this.setState({toggleDisplay: "yes"}); 
-                                                            } 
-                                                            else {
-                                                                this.setState({toggleDisplay: "no"}); 
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="tabconditional"><b>Conditional Logic</b></label><br></br>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch" for="tabconditionallogic">
+                                        <input 
+                                            type="checkbox" 
+                                            id="tabconditionallogic" 
+                                            name="tabconditionallogic" 
+                                            value={this.context.displayComponents[this.props.tabIndex]["tabConditionalLogic"]}
+                                            onClick={(event)=>{
+                                                                this.context.displayComponents[this.props.tabIndex]["tabConditionalLogic"] = event.target.checked; 
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                                if(event.target.checked) { 
+                                                                    this.setState({toggleDisplay: "yes"}); 
+                                                                } 
+                                                                else {
+                                                                    this.setState({toggleDisplay: "no"}); 
+                                                                }
                                                             }
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                    </label>
+                                                    }
+                                        />
+                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                        </label>
+                                    </div>
                             </div>
+                            <button 
+                                type="button" 
+                                className="btn btn-light btn-sm border float-right text-center" 
+                                style={{backgroundColor: "#00a699",color: "white"}}
+                                onClick={(event)=>{ 
+                                                    this.setState({ showCloseField: false}); 
+                                                    (this.state.showTabComponentFields) ? 
+                                                        this.setState({showTabComponentFields: false}) : 
+                                                        this.setState({showTabComponentFields: true}); 
+                                                }
+                                        } 
+                            >
+                                Close Field
+                            </button>
                         </div>
                     </div>
                 </div>
                 : "" 
                 }
-                {(this.state.showCloseField) ?
-                    <button 
-                        type="button" 
-                        className="btn btn-light btn-sm border float-bottom text-center" 
-                        onClick={(event)=>{ 
-                                            this.setState({ showCloseField: false}); 
-                                            (this.state.showTabComponentFields) ? 
-                                                this.setState({showTabComponentFields: false}) : 
-                                                this.setState({showTabComponentFields: true}); 
-                                        }
-                                } 
-                    >
-                        Close Field
-                    </button>
-                : "" }
             </div> 
         );
     }

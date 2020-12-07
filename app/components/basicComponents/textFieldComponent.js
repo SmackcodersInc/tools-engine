@@ -55,7 +55,7 @@ export default class TextFieldComponent extends Component {
                 />
                 
                 {(this.state.showTextComponentFields) ?
-                <div className="container bg-light mt-3">
+                <div className="container bg-light mt-3 pt-3">
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">

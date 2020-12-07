@@ -27,9 +27,9 @@ export default class ImageComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded" id="text">
-                <label for="image">Image</label><br></br>
-                <i className="fa fa-times float-right" 
+            <div className="border rounded ml-5 mr-5 mt-5 mb-5" id="text" style={{boxShadow: "5px 10px #888888"}}>
+                <label for="image"><b>Image</b></label><br></br>
+                <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
                     aria-hidden="true" 
                     onClick={(event) => {
                                         this.context.displayComponents.splice(this.props.imageIndex, 1); 
@@ -37,7 +37,7 @@ export default class ImageComponent extends Component {
                                     }
                             }
                 ></i>
-                <i className="fa fa-pencil float-right" 
+                <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
                     aria-hidden="true" 
                     onClick={(event) => { 
                                             if(this.state.showCloseField) { 
@@ -52,7 +52,7 @@ export default class ImageComponent extends Component {
                                         }
                             } 
                 ></i>
-                <i className="fa fa-copy float-right" 
+                <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
                     onClick={(event) => {
                                         this.context.displayComponents.splice(this.props.imageIndex, 0, {"field_name": "image"}); 
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -67,16 +67,17 @@ export default class ImageComponent extends Component {
                     style={{display: (this.state.showImageComponentFields) ? "none" : "block"}} 
                 />
                 {(this.state.showImageComponentFields) ?
-                <div className = "container">
+                <div className="container bg-light mt-5 pt-3">
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
-                            <div className="form-group">
-                                <label for="imagelabel"><b>Field Label</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="imagelabel"><b>Field Label</b></label>
                                 <input 
-                                    className="form-control" 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
                                     id="imagelabel" 
                                     name="imagelabel"
+                                    placeholder="Field Label"
                                     value={this.context.displayComponents[this.props.imageIndex]["imageLabel"] } 
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.imageIndex]["imageLabel"] = event.target.value; 
@@ -86,12 +87,13 @@ export default class ImageComponent extends Component {
                                             }
                                 /><br></br>
                             </div>
-                            <div className="form-group">  
-                                <label for="imagename"><b>Field Name</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="imagename"><b>Field Name</b></label>
                                 <input 
-                                    className="form-control" 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
                                     id="imagename" 
+                                    placeholder="Field Name"
                                     name="imagename" 
                                     value={this.context.displayComponents[this.props.imageIndex]["imageName"] } 
                                     onChange={(event) => {
@@ -102,10 +104,11 @@ export default class ImageComponent extends Component {
                                             }
                                 /><br></br>
                             </div>
-                            <div className="form-group">
-                                <label for="imagerequired"><b>Required</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="imagerequired"><b>Required</b></label>
                                 <input 
                                     type="checkbox" 
+                                    className="mt-1 ml-2"
                                     id="imagerequired" 
                                     name="imagerequired" 
                                     value={this.context.displayComponents[this.props.imageIndex]["imageRequired"] } 
@@ -117,8 +120,8 @@ export default class ImageComponent extends Component {
                                             } 
                                 /><br></br>
                             </div>
-                            <div className="form-group">
-                                <label for="imageinstructions" className="mr-2"><b>Instructions</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label for="imageinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
                                     className="form-control text-center" 
                                     id="imageinstructions" 
@@ -132,11 +135,12 @@ export default class ImageComponent extends Component {
                                             } 
                                 /><br></br>
                             </div> 
-                            <div className="form-group"> 
-                                <label><b>Return Format</b></label><br></br>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
                                 
                                     <input 
                                         type="radio" 
+                                        className="mt-1 ml-2"
                                         id="imagearrayreturnvalue" 
                                         value="imagearrayreturnvalue" 
                                         checked={this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"]} 
@@ -160,6 +164,7 @@ export default class ImageComponent extends Component {
                                 
                                 <input 
                                     type="radio" 
+                                    className="mt-1 ml-2"
                                     id="imageurlreturnvalue" 
                                     value="imageurlreturnvalue"
                                     checked={this.context.displayComponents[this.props.imageIndex]["radiobuttonImageUrl"]}
@@ -183,6 +188,7 @@ export default class ImageComponent extends Component {
                             
                                 <input 
                                     type="radio" 
+                                    className="mt-1 ml-2"
                                     id="imageidarrayreturnvalue" 
                                     value="imageidarrayreturnvalue"
                                     checked={this.context.displayComponents[this.props.imageIndex]["radiobuttonImageId"]} 
@@ -204,9 +210,10 @@ export default class ImageComponent extends Component {
                                 />
                                 <label for="imageidarrayreturnvalue">Image id</label>
                             </div>
-                            <div className="form-group"> 
-                                <label><b>Preview Size</b></label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Preview Size</b></label>
                                 <Select 
+                                    className="col-md-8"
                                     options={this.optionsImagePreviewSize} 
                                     value={this.context.displayComponents[this.props.imageIndex]["imagePreviewSize"] }
                                     onChange={(value) => { 
@@ -215,10 +222,11 @@ export default class ImageComponent extends Component {
                                                         console.log("Display Components", this.context.displayComponents); }}>
                                 </Select>
                             </div>
-                            <div className="form-group">
-                                <label><b>Library</b></label><br></br>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Library</b></label><br></br>
                                 <input 
                                     type="radio" 
+                                    className="mt-1 ml-2"
                                     id="libraryall" 
                                     value="libraryall" 
                                     checked={this.context.displayComponents[this.props.imageIndex]["libraryAll"]} 
@@ -240,6 +248,7 @@ export default class ImageComponent extends Component {
 
                                 <input 
                                     type="radio" 
+                                    className="mt-1 ml-2"
                                     id="libraryall" 
                                     value="libraryall"
                                     checked={this.context.displayComponents[this.props.imageIndex]["libararyUploadtoPost"]} 
@@ -260,13 +269,13 @@ export default class ImageComponent extends Component {
                                 <label for="libraryall">Uploaded to post</label>
                             </div>
                             
-                            <div className="form-group">   
-                                <label><b>Minimum</b></label><br></br>
-                                <div className="d-flex">
-                                    <div className="ml-5">
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum</b></label><br></br>
+                                <div className="col-md-8 d-flex">
+                                    <div className="ml-2">
                                         <label className="border mb-0">width</label>
                                         <input 
-                                            className="form-control" 
+                                            className="form-control"
                                             type="number" 
                                             id="imageminimumwidth" 
                                             name="imageminimumwidth" 
@@ -286,10 +295,10 @@ export default class ImageComponent extends Component {
                                         </input>
                                         <label className="border mb-0 ">px</label><br></br>
                                     </div>
-                                    <div className="ml-5">
+                                    <div className="ml-2">
                                         <label className="border mb-0">Height</label>
                                         <input 
-                                            className="form-control" 
+                                            className="form-control"
                                             type="number" 
                                             id="imageminimumheight" 
                                             name="imageminimumheight" 
@@ -309,10 +318,10 @@ export default class ImageComponent extends Component {
                                         </input>
                                         <label className="border mb-0 ">px</label><br></br>
                                     </div>
-                                    <div className="ml-5">
+                                    <div className="ml-2">
                                         <label className="border mb-0">File Size</label>
                                         <input 
-                                            className="form-control" 
+                                            className="form-control"
                                             type="number" 
                                             id="imageminimumfilesize" 
                                             name="imageminimumfilesize" 
@@ -335,13 +344,13 @@ export default class ImageComponent extends Component {
                                 </div>
                             </div>
 
-                            <div className="form-group">   
-                                <label><b>Maximum</b></label><br></br>
-                                <div className="d-flex">
-                                    <div className="ml-5">
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Maximum</b></label><br></br>
+                                <div className="col-md-8 d-flex">
+                                    <div className="ml-2">
                                         <label className="border mb-0">width</label>
                                         <input 
-                                            className="form-control" 
+                                            className="form-control"
                                             type="number" 
                                             id="imagemaximumwidth" 
                                             name="imagemaximumwidth" 
@@ -361,10 +370,10 @@ export default class ImageComponent extends Component {
                                         </input>
                                         <label className="border mb-0 ">px</label><br></br>
                                     </div>
-                                    <div className="ml-5">
+                                    <div className="ml-2">
                                         <label className="border mb-0">Height</label>
                                         <input 
-                                            className="form-control" 
+                                            className="form-control"
                                             type="number" 
                                             id="imagemaximumheight" 
                                             name="imagemaximumheight" 
@@ -384,10 +393,10 @@ export default class ImageComponent extends Component {
                                         </input>
                                         <label className="border mb-0 ">px</label><br></br>
                                     </div>
-                                    <div className="ml-5">
+                                    <div className="ml-2">
                                         <label className="border mb-0">File Size</label>
                                         <input 
-                                            className="form-control" 
+                                            className="form-control"
                                             type="number" 
                                             id="imagemaximumfilesize" 
                                             name="imagemaximumfilesize" 
@@ -410,10 +419,10 @@ export default class ImageComponent extends Component {
                                 </div>
                             </div>
      
-                            <div className="form-group">
-                                <label for="imagefiletype">Allowed file types</label>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="imagefiletype">Allowed file types</label>
                                 <input 
-                                    className="form-control" 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
                                     id="imagefiletype" 
                                     name="imagefiletype"
@@ -426,33 +435,35 @@ export default class ImageComponent extends Component {
                                             }
                                 /><br></br>
                             </div>
-                            <div className="form-group">
-                                <label for="imageconditional"><b>Conditional Logic</b></label><br></br>
-                                <label className="switch" for="imageconditionallogic">
-                                <input 
-                                    type="checkbox" 
-                                    id="imageconditionallogic" 
-                                    name="imageconditionallogic" 
-                                    value={this.context.displayComponents[this.props.imageIndex]["imageConditionalLogic"] } 
-                                    onClick={(event)=>{
-                                                        this.context.displayComponents[this.props.imageIndex]["imageConditionalLogic"] = event.target.checked;  
-                                                        console.log("Display Components", this.context.displayComponents);
-                                                        if(event.target.checked) { 
-                                                            this.setState({toggleDisplay: "yes"}); 
-                                                        } 
-                                                        else {
-                                                            this.setState({toggleDisplay: "no"}); 
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="imageconditional"><b>Conditional Logic</b></label><br></br>
+                                <div className="col-md-8 mx-auto my-auto">
+                                    <label className="switch" for="imageconditionallogic">
+                                    <input 
+                                        type="checkbox" 
+                                        id="imageconditionallogic" 
+                                        name="imageconditionallogic" 
+                                        value={this.context.displayComponents[this.props.imageIndex]["imageConditionalLogic"] } 
+                                        onClick={(event)=>{
+                                                            this.context.displayComponents[this.props.imageIndex]["imageConditionalLogic"] = event.target.checked;  
+                                                            console.log("Display Components", this.context.displayComponents);
+                                                            if(event.target.checked) { 
+                                                                this.setState({toggleDisplay: "yes"}); 
+                                                            } 
+                                                            else {
+                                                                this.setState({toggleDisplay: "no"}); 
+                                                            }
                                                         }
-                                                    }
-                                            }
-                                />
-                                <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                </label>
+                                                }
+                                    />
+                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                    </label>
+                                </div>
                             </div>
-                            <div className="form-group">   
-                                <label><b>Wrapper Attributes</b></label><br></br>
-                                <div className="d-flex">
-                                    <div className="ml-5">
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                <div className="col-md-8 d-flex">
+                                    <div className="ml-2">
                                         <label className="border mb-0">width</label>
                                         <input 
                                             className="form-control" 
@@ -475,7 +486,7 @@ export default class ImageComponent extends Component {
                                         </input>
                                         <label className="border mb-0 ">%</label><br></br>
                                     </div>
-                                    <div className="ml-5">
+                                    <div className="ml-2">
                                         <label className="border mb-0">class</label>
                                         <input 
                                             className="form-control" 
@@ -497,7 +508,7 @@ export default class ImageComponent extends Component {
                                         >
                                         </input><br></br>
                                     </div>
-                                    <div className="ml-5">
+                                    <div className="ml-2">
                                         <label className="border mb-0">id</label>
                                         <input 
                                             className="form-control" 
@@ -521,26 +532,25 @@ export default class ImageComponent extends Component {
                                     </div>
                                 </div>
                             </div>
+                            <button 
+                                type="button" 
+                                className="btn btn-light btn-sm border float-right text-center" 
+                                style={{backgroundColor: "#00a699",color: "white"}}
+                                onClick={(event)=>{ 
+                                                    this.setState({ showCloseField: false}); 
+                                                    (this.state.showImageComponentFields) ? 
+                                                        this.setState({showImageComponentFields: false}) : 
+                                                        this.setState({showImageComponentFields: true}); 
+                                                }
+                                        } 
+                            >
+                                Close Field
+                            </button>
                         </div>
                     </div>
                 </div>
                 : "" 
                 }
-                {(this.state.showCloseField) ?
-                    <button 
-                        type="button" 
-                        className="btn btn-light btn-sm border float-bottom text-center" 
-                        onClick={(event)=>{ 
-                                            this.setState({ showCloseField: false}); 
-                                            (this.state.showImageComponentFields) ? 
-                                                this.setState({showImageComponentFields: false}) : 
-                                                this.setState({showImageComponentFields: true}); 
-                                        }
-                                } 
-                    >
-                        Close Field
-                    </button>
-                : "" }
             </div> 
         );
     }
