@@ -43,7 +43,7 @@ export default class RadioButtonComponent extends Component {
                                         style= {{marginLeft: (this.state.radioButtonFieldLayout) ? "10px": ""}}  
                                         name={this.state.radioButtonFieldName}
                                         value={this.state.radioButtonFieldValue}  
-                                        onClick={(event)=>{this.setState({radioButtonFieldValue: field}); }}                
+                                        onClick={(event)=>{this.setState({radioButtonFieldValue: field}); }} 
                                         checked = {this.checkSelectedOptions(field)} 
                                     />
                                     <label>{field}</label>

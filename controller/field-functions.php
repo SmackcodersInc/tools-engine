@@ -328,8 +328,11 @@ class UltimateFields
 			return false;
 		}
 		
-		
 		$field = (array) maybe_unserialize( $post->post_content );
+
+		// if(isset($field['choices']) && !empty($field['choices'])){
+		// 	$field['choices'] = str_replace('<br />', 'n', $field['choices']);
+		// }
 		
 		// update attributes
 		$field['ID'] = $post->ID;
@@ -353,7 +356,7 @@ class UltimateFields
 		
 		
 		$raw_fields = self::$instance->getRawFields( $parent['ID'] );
-			
+		
 		foreach( $raw_fields as $raw_field ) {
 			$fields[] = self::$instance->getField( $raw_field['ID'] );
 		}

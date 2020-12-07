@@ -1158,13 +1158,30 @@ class PostView
 		if($field['type'] == 'select'){
 			$select_id = "wp-ultimate-custom-fields-select-" . $field['key'];
 			$get_choices = explode('n', $field['choices']);
+
+			$temp = 0;
+			foreach($get_choices as $get_choice){
+				$select_choices[$temp]['label'] = $get_choice;
+				$select_choices[$temp]['value'] = $get_choice;
+				$temp++;
+			}
+
+			$temps = 0;
+			if(!empty($smack_field_value)){
+				foreach($smack_field_value as $field_value){
+					$field_array[$temps]['label'] = $field_value;
+					$field_array[$temps]['value'] = $field_value;
+					$temps++;
+				}
+			}
+
 			?><div 
 					id="<?php echo $select_id ?>" 
 					data-name="<?php echo $smack_field_name ?>" 
 					data-label="<?php echo $smack_field_label ?>" 
-					data-value="<?php echo $smack_field_value ?>" 
+					data-value="<?php echo htmlspecialchars(json_encode($field_array), ENT_QUOTES, 'UTF-8'); ?>" 
 					data-instructions="<?php echo $smack_field_instructions ?>"
-					data-params="<?php echo htmlspecialchars(json_encode($get_choices), ENT_QUOTES, 'UTF-8'); ?>">
+					data-params="<?php echo htmlspecialchars(json_encode($select_choices), ENT_QUOTES, 'UTF-8'); ?>">
 				</div>
 			<?php
 		}
@@ -1175,7 +1192,10 @@ class PostView
 
 			if($field['layout'][1]['horizontal']){
 				$smack_field_layout = "true";
+			}else{
+				$smack_field_layout = "false";
 			}
+
 			?><div 
 					id="<?php echo $radiobutton_id ?>" 
 					data-name="<?php echo $smack_field_name ?>" 
@@ -1273,6 +1293,9 @@ class PostView
 			if($field['layout'][1]['horizontal']){
 				$smack_field_layout = "true";
 			}
+			else{
+				$smack_field_layout = "false";
+			}
 
 			$get_choices = explode('n', $field['choices']);
 			?><div 
@@ -1291,22 +1314,28 @@ class PostView
 		if($field['type'] == 'postobject' || $field['type'] == 'pagelink' || $field['type'] == 'user'){
 			global $wpdb;
 			$field_array = [];
+			$temps = 0;
+		
 			if(!empty($smack_field_value)){
-				if($field['type'] == 'postobject' || $field['type'] == 'pagelink'){
-					$smack_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $smack_field_value ");
+				foreach($smack_field_value as $field_value){
+					if($field['type'] == 'postobject' || $field['type'] == 'pagelink'){
+						$smack_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $field_value ");
+					}
+					if($field['type'] == 'user'){
+						$smack_user_login = $wpdb->get_var("SELECT user_login FROM {$wpdb->prefix}users WHERE ID = $field_value ");
+						$smack_display_name = $wpdb->get_var("SELECT display_name FROM {$wpdb->prefix}users WHERE ID = $field_value ");
+						$smack_field_title = $smack_user_login .'('. $smack_display_name .')';
+					}	
+					$field_array[$temps]['label'] = $smack_field_title;
+					$field_array[$temps]['value'] = $field_value;
+					$temps++;
 				}
-				if($field['type'] == 'user'){
-					$smack_user_login = $wpdb->get_var("SELECT user_login FROM {$wpdb->prefix}users WHERE ID = $smack_field_value ");
-					$smack_display_name = $wpdb->get_var("SELECT display_name FROM {$wpdb->prefix}users WHERE ID = $smack_field_value ");
-					$smack_field_title = $smack_user_login .'('. $smack_display_name .')';
-				}	
-				$field_array['label'] = $smack_field_title;
-				$field_array['value'] = $smack_field_value;
 			}
 
 			if($field['type'] == 'postobject'){
 				$postobject_id = "wp-ultimate-custom-fields-postobject-" . $field['key'];
 				$get_titles = self::$instance->get_all_post_titles('postobject', $field['filter_by_post_type'], $field['filter_by_taxonomy']);
+
 				?><div 
 						id="<?php echo $postobject_id ?>" 
 						data-name="<?php echo $smack_field_name ?>" 
@@ -1615,6 +1644,8 @@ class PostView
 		}
 
 		if($field['type']=='oEmbed'){
+			$oembed_width = isset($field['embed_size'][0]['width']) ? $field['embed_size'][0]['width'] : 640;
+			$oembed_height = isset($field['embed_size'][0]['height']) ? $field['embed_size'][0]['height'] : 320;
 			//echo '<input type="url"  id="smack_oembed_field" name="smack_oembed_field" value="'.get_post_meta( get_the_ID(), 'smack_oembed_field', true ).'"/>';
 			?>
 				<label for="oembed"><b><?php echo $smack_field_label ?></b></label>
@@ -1636,8 +1667,7 @@ class PostView
 					<!-- <button type="button" class="embed-button-close" id="embed-button-close-id" style="float:right; margin-bottom:100px" aria-label="Close">
 						<span aria-hidden="true">&times;</span>
 					</button> -->
-				
-				
+			
 				<?php 
 		
 				if( $smack_field_value ) {
@@ -1649,7 +1679,7 @@ class PostView
 						</script>
 					<?php
 			
-					echo self::$instance->wp_oembed_get($smack_field_value, 640, 390);
+					echo self::$instance->wp_oembed_get($smack_field_value, $oembed_width, $oembed_height);
 				}else{ 
 					?>
 						<script>
@@ -1674,17 +1704,21 @@ class PostView
 				jQuery(document).ready(function($){
 					$("#oembed_input").change(function(){
 						var embedUrl = $("#oembed_input").val();
-						
+						var embedWidth = "<?php echo $oembed_width; ?>";
+						var embedHeight = "<?php echo $oembed_height; ?>";
+
 						$.ajax({
 							type: "POST",
 							url: ajaxurl,
 
 							data: {"action":"smack_get_oembed_link",
-								"embedUrl": embedUrl
+								"embedUrl": embedUrl,
+								"embedWidth": embedWidth,
+								"embedHeight": embedHeight
 							},
 							
 							success: function(data){
-								console.log('data', JSON.parse(data));
+								console.log('data', data);
 								var embedLink = JSON.parse(data);
 								
 								$("#testEmbed").hide();
@@ -1791,12 +1825,10 @@ class PostView
 
 	public function smack_get_oembed_link(){
 		$get_embed_url = $_POST['embedUrl'];
-		$embed_link = self::$instance->wp_oembed_get($get_embed_url, 640, 390);
+		$embed_width = $_POST['embedWidth'];
+		$embed_height = $_POST['embedHeight'];
+		$embed_link = self::$instance->wp_oembed_get($get_embed_url, $embed_width, $embed_height);
 		$response['embedLink'] = $embed_link;
-
-		?>
-		<input type="hidden" id="oembed_hidden" name="testooo" value=<?php echo $get_embed_url?> />
-		<?php		
 
 		echo wp_json_encode($response);
 		wp_die();		
@@ -1954,7 +1986,6 @@ class PostView
                 $temps++;
             }
 		}
-	
         return $final_array;
 	}
 

@@ -22,10 +22,11 @@ export default class PageLinkComponent extends Component {
           <div className='form-group'>
             <label style={{fontWeight: "bold"}} for="pagelink">{this.state.pagelinkFieldLabel}</label><br></br>
             {(this.state.pageLinkFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.pageLinkFieldInstructions}</p> : ""}
+            <input type="hidden" id="pagelink-hidden" name={this.state.pagelinkFieldName}  value={JSON.stringify(this.state.selectedOption)}></input>   
             <Select
                 onChange={(value) => {this.setState({selectedOption: value})}}
-                isMulti = {false}
-                name={this.state.pagelinkFieldName}
+                isMulti = {true}
+                //name={this.state.pagelinkFieldName}
                 options={this.state.pagelinkField}
                 value = {this.state.selectedOption}
                 className="basic-multi-select"
