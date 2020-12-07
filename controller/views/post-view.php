@@ -1158,13 +1158,30 @@ class PostView
 		if($field['type'] == 'select'){
 			$select_id = "wp-ultimate-custom-fields-select-" . $field['key'];
 			$get_choices = explode('n', $field['choices']);
+
+			$temp = 0;
+			foreach($get_choices as $get_choice){
+				$select_choices[$temp]['label'] = $get_choice;
+				$select_choices[$temp]['value'] = $get_choice;
+				$temp++;
+			}
+
+			$temps = 0;
+			if(!empty($smack_field_value)){
+				foreach($smack_field_value as $field_value){
+					$field_array[$temps]['label'] = $field_value;
+					$field_array[$temps]['value'] = $field_value;
+					$temps++;
+				}
+			}
+
 			?><div 
 					id="<?php echo $select_id ?>" 
 					data-name="<?php echo $smack_field_name ?>" 
 					data-label="<?php echo $smack_field_label ?>" 
-					data-value="<?php echo $smack_field_value ?>" 
+					data-value="<?php echo htmlspecialchars(json_encode($field_array), ENT_QUOTES, 'UTF-8'); ?>" 
 					data-instructions="<?php echo $smack_field_instructions ?>"
-					data-params="<?php echo htmlspecialchars(json_encode($get_choices), ENT_QUOTES, 'UTF-8'); ?>">
+					data-params="<?php echo htmlspecialchars(json_encode($select_choices), ENT_QUOTES, 'UTF-8'); ?>">
 				</div>
 			<?php
 		}
@@ -1175,7 +1192,10 @@ class PostView
 
 			if($field['layout'][1]['horizontal']){
 				$smack_field_layout = "true";
+			}else{
+				$smack_field_layout = "false";
 			}
+
 			?><div 
 					id="<?php echo $radiobutton_id ?>" 
 					data-name="<?php echo $smack_field_name ?>" 
@@ -1273,6 +1293,9 @@ class PostView
 			if($field['layout'][1]['horizontal']){
 				$smack_field_layout = "true";
 			}
+			else{
+				$smack_field_layout = "false";
+			}
 
 			$get_choices = explode('n', $field['choices']);
 			?><div 
@@ -1291,22 +1314,28 @@ class PostView
 		if($field['type'] == 'postobject' || $field['type'] == 'pagelink' || $field['type'] == 'user'){
 			global $wpdb;
 			$field_array = [];
+			$temps = 0;
+		
 			if(!empty($smack_field_value)){
-				if($field['type'] == 'postobject' || $field['type'] == 'pagelink'){
-					$smack_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $smack_field_value ");
+				foreach($smack_field_value as $field_value){
+					if($field['type'] == 'postobject' || $field['type'] == 'pagelink'){
+						$smack_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $field_value ");
+					}
+					if($field['type'] == 'user'){
+						$smack_user_login = $wpdb->get_var("SELECT user_login FROM {$wpdb->prefix}users WHERE ID = $field_value ");
+						$smack_display_name = $wpdb->get_var("SELECT display_name FROM {$wpdb->prefix}users WHERE ID = $field_value ");
+						$smack_field_title = $smack_user_login .'('. $smack_display_name .')';
+					}	
+					$field_array[$temps]['label'] = $smack_field_title;
+					$field_array[$temps]['value'] = $field_value;
+					$temps++;
 				}
-				if($field['type'] == 'user'){
-					$smack_user_login = $wpdb->get_var("SELECT user_login FROM {$wpdb->prefix}users WHERE ID = $smack_field_value ");
-					$smack_display_name = $wpdb->get_var("SELECT display_name FROM {$wpdb->prefix}users WHERE ID = $smack_field_value ");
-					$smack_field_title = $smack_user_login .'('. $smack_display_name .')';
-				}	
-				$field_array['label'] = $smack_field_title;
-				$field_array['value'] = $smack_field_value;
 			}
 
 			if($field['type'] == 'postobject'){
 				$postobject_id = "wp-ultimate-custom-fields-postobject-" . $field['key'];
 				$get_titles = self::$instance->get_all_post_titles('postobject', $field['filter_by_post_type'], $field['filter_by_taxonomy']);
+
 				?><div 
 						id="<?php echo $postobject_id ?>" 
 						data-name="<?php echo $smack_field_name ?>" 
@@ -1957,7 +1986,6 @@ class PostView
                 $temps++;
             }
 		}
-	
         return $final_array;
 	}
 

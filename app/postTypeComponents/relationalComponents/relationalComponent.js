@@ -114,7 +114,7 @@ export default class RelationalComponent extends Component {
                             menuIsOpen={true}
                             value={this.state.relationalFieldFilterValue}
                             maxMenuHeight={220}
-                            onChange={(value)=>{console.log('yeahhh', value);this.setState({relationalFieldFilterValue: value});console.log('selected', this.state.relationalFieldFilterValue); }}
+                            onChange={(value)=>{this.setState({relationalFieldFilterValue: value}); }}
                         />
                     
                     </div>

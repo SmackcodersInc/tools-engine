@@ -23,11 +23,12 @@ export default class PostObjectComponent extends Component {
           <div className='form-group'>
             <label style={{fontWeight: "bold"}} for="postobject">{this.state.postobjectFieldLabel}</label><br></br>
             {(this.state.postobjectFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.postobjectFieldInstructions}</p> : ""}
+            <input type="hidden" id="postobject-hidden" name={this.state.postobjectFieldName}  value={JSON.stringify(this.state.selectedOption)}></input>   
             <Select
                 onChange={(value) => {this.setState({selectedOption: value})}}
                 // defaultValue={this.state.postobjectField}
-                isMulti = {false}
-                name={this.state.postobjectFieldName}
+                isMulti = {true}
+               // name={this.state.postobjectFieldName}
                 options={this.state.postobjectField}
                 value = {this.state.selectedOption}
                 className="basic-multi-select"

@@ -56,7 +56,8 @@ export default class CheckboxComponent extends Component {
                                     <input
                                         type='checkbox'
                                         id='checkbox'
-                                        style= {{marginLeft: (this.state.checkboxFieldLayout) ? "10px": ""}}                                        name={this.state.checkboxFieldName}
+                                        style= {{marginLeft: (this.state.checkboxFieldLayout) ? "10px": ""}}                                        
+                                        name={this.state.checkboxFieldName}
                                         value={JSON.stringify(this.state.checkboxFieldValue)} 
                                         checked = {this.checkSelectedOptions(field)}                  
                                         onChange={(event)=>{if(!event.target.checked) {this.removeCheckedValue(field);} else{this.state.checkboxFieldValue.push(field); this.state.selectedOptions.push(field); this.setState({selectedOptions: this.state.selectedOptions}); }}}

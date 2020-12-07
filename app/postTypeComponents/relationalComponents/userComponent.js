@@ -22,10 +22,11 @@ export default class UserComponent extends Component {
           <div className='form-group'>
             <label style={{fontWeight: "bold"}} for="user">{this.state.userFieldLabel}</label><br></br>
             {(this.state.userFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.userFieldInstructions}</p> : ""}
+            <input type="hidden" id="user-hidden" name={this.state.userFieldName}  value={JSON.stringify(this.state.selectedOption)}></input>   
             <Select
                 onChange={(value) => {this.setState({selectedOption: value})}}
-                isMulti = {false}
-                name={this.state.userFieldName}
+                isMulti = {true}
+                //name={this.state.userFieldName}
                 options={this.state.userField}
                 value = {this.state.selectedOption}
                 className="basic-multi-select"
