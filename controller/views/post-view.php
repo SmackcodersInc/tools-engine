@@ -1615,6 +1615,8 @@ class PostView
 		}
 
 		if($field['type']=='oEmbed'){
+			$oembed_width = isset($field['embed_size'][0]['width']) ? $field['embed_size'][0]['width'] : 640;
+			$oembed_height = isset($field['embed_size'][0]['height']) ? $field['embed_size'][0]['height'] : 320;
 			//echo '<input type="url"  id="smack_oembed_field" name="smack_oembed_field" value="'.get_post_meta( get_the_ID(), 'smack_oembed_field', true ).'"/>';
 			?>
 				<label for="oembed"><b><?php echo $smack_field_label ?></b></label>
@@ -1636,8 +1638,7 @@ class PostView
 					<!-- <button type="button" class="embed-button-close" id="embed-button-close-id" style="float:right; margin-bottom:100px" aria-label="Close">
 						<span aria-hidden="true">&times;</span>
 					</button> -->
-				
-				
+			
 				<?php 
 		
 				if( $smack_field_value ) {
@@ -1649,7 +1650,7 @@ class PostView
 						</script>
 					<?php
 			
-					echo self::$instance->wp_oembed_get($smack_field_value, 640, 390);
+					echo self::$instance->wp_oembed_get($smack_field_value, $oembed_width, $oembed_height);
 				}else{ 
 					?>
 						<script>
@@ -1674,17 +1675,21 @@ class PostView
 				jQuery(document).ready(function($){
 					$("#oembed_input").change(function(){
 						var embedUrl = $("#oembed_input").val();
-						
+						var embedWidth = "<?php echo $oembed_width; ?>";
+						var embedHeight = "<?php echo $oembed_height; ?>";
+
 						$.ajax({
 							type: "POST",
 							url: ajaxurl,
 
 							data: {"action":"smack_get_oembed_link",
-								"embedUrl": embedUrl
+								"embedUrl": embedUrl,
+								"embedWidth": embedWidth,
+								"embedHeight": embedHeight
 							},
 							
 							success: function(data){
-								console.log('data', JSON.parse(data));
+								console.log('data', data);
 								var embedLink = JSON.parse(data);
 								
 								$("#testEmbed").hide();
@@ -1791,12 +1796,10 @@ class PostView
 
 	public function smack_get_oembed_link(){
 		$get_embed_url = $_POST['embedUrl'];
-		$embed_link = self::$instance->wp_oembed_get($get_embed_url, 640, 390);
+		$embed_width = $_POST['embedWidth'];
+		$embed_height = $_POST['embedHeight'];
+		$embed_link = self::$instance->wp_oembed_get($get_embed_url, $embed_width, $embed_height);
 		$response['embedLink'] = $embed_link;
-
-		?>
-		<input type="hidden" id="oembed_hidden" name="testooo" value=<?php echo $get_embed_url?> />
-		<?php		
 
 		echo wp_json_encode($response);
 		wp_die();		
