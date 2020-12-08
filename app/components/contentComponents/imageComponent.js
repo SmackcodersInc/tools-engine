@@ -14,12 +14,22 @@ export default class ImageComponent extends Component {
         this.optionsImagePreviewSize = [
             {
                 options: [  
-                    { label: "Thumbnail (150 x 150)", value: "Thumbnail (150 x 150)" },              
-                    { label: "Medium (300 x 300)", value: "Medium (300 x 300)" },                    
-                    { label: "Large (1024 X 1024)", value: "Large (1024 X 1024)" },
-                    { label: "Medium_large", value: "Medium_large" },
-                    { label: "Post Thumbnail(1568 x 9999)", value: "Post Thumbnail(1568 x 9999)" },
-                    { label: "Full Size", value: "Full Size" },
+                    { label: "Thumbnail (150 x 150)", value: "thumbnail" },              
+                    { label: "Medium (300 x 300)", value: "medium" },                    
+                    { label: "Large (1024 X 1024)", value: "large" },
+                    { label: "Medium_large", value: "medium_large" },
+                    { label: "Post Thumbnail(1200 x 9999)", value: "post_thumbnail" },
+                    { label: "Full Size", value: "full_size" },
+                ]
+            },
+        ];
+
+        this.optionsImageAllowedFileTypes = [
+            {
+                options: [  
+                    { label: "jpeg/jpg", value: "image/jpeg" },                                  
+                    { label: "png", value: "image/png" },
+                    { label: "gif", value: "image/gif" },
                 ]
             },
         ];
@@ -420,8 +430,8 @@ export default class ImageComponent extends Component {
                             </div>
      
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="imagefiletype">Allowed file types</label>
-                                <input 
+                                <label className="col-md-4 text-left ml-3 my-auto" for="imagefiletype"><b>Allowed file types</b></label>
+                                {/* <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
                                     id="imagefiletype" 
@@ -433,7 +443,22 @@ export default class ImageComponent extends Component {
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
-                                /><br></br>
+                                /> */}
+
+                                <Select 
+                                    className="col-md-8"
+                                    options={this.optionsImageAllowedFileTypes} 
+                                    value={this.context.displayComponents[this.props.imageIndex]["imageFileType"] }
+                                    isMulti={true}
+                                    onChange={(value) => { 
+                                                        this.context.displayComponents[this.props.imageIndex]["imageFileType"] = value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                        }}>
+                                </Select>
+
+
+                                <br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="imageconditional"><b>Conditional Logic</b></label><br></br>
