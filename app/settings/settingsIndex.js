@@ -1447,67 +1447,83 @@ export default class SettingsIndex extends Component {
             <>
                 <div className="container">
                     <h1>Settings</h1>
-                    <div className="">
-                        <table className="border field-table">
-                            <tr className="border col-md-12">
-                                <td className="border col-md-3" style={{width: "5%"}}> <label><b>Active</b></label></td>
-                                <td className="border col-md-9" colspan="9">
+                    <div className="container">
+                        <div className="border rounded">                    
+                            <div className="col-md-12 d-flex mt-3">
+                                <div className="col-md-3 my-auto"> <label><b>Active</b></label></div>
+                                <div className="col-md-3 mx-auto my-auto">
                                     <label className="switch">
-                                        <input type="checkbox" checked={this.checkActiveSettings()} onClick={(event)=>{if(event.target.checked){this.setState({active: "yes"}); this.context.activeField = 1; this.context.setActiveField(this.context.activeField);} else {this.setState({active: "no"}); this.context.activeField = 0; this.context.setActiveField(this.context.activeField); }}}/>
+                                        <input 
+                                            type="checkbox" 
+                                            checked={this.checkActiveSettings()} 
+                                            onClick={(event)=>{
+                                                                if(event.target.checked){
+                                                                    this.setState({active: "yes"}); 
+                                                                    this.context.activeField = 1; 
+                                                                    this.context.setActiveField(this.context.activeField);
+                                                                } 
+                                                                else {
+                                                                    this.setState({active: "no"}); 
+                                                                    this.context.activeField = 0; 
+                                                                    this.context.setActiveField(this.context.activeField); 
+                                                                }
+                                                            }
+                                                        }
+                                        />
                                         <span className="slider" style={{textAlign: (this.state.active == "yes") ? "left" : "right"}}>{this.state.active}</span>
                                         
                                     </label>
-                                </td>
-                            </tr>
-                            <tr className="border col-md-12">
-                                <td className="border col-md-3" style={{width: "5%"}}> <label><b>Style</b></label></td>
-                                <td className="border col-md-9" colspan="9">
+                                </div>
+                            </div>
+                            <div className="col-md-12 d-flex mt-3">
+                                <div className="col-md-3 my-auto"> <label><b>Style</b></label></div>
+                                <div className="col-md-6 my-auto mx-auto">
                                     <Select value={this.context.styleField} options={this.options} onChange={(value)=>{ this.context.styleField = value; this.context.setStyleField(this.context.styleField); }}> </Select>                                    
-                                </td>
-                            </tr>
-                            <tr className="border col-md-12">
-                                <td className="border col-md-3" style={{width: "5%"}}> <label><b>Position</b></label></td>
-                                <td className="border col-md-9" colspan="9">
+                                </div>
+                            </div>
+                            <div className="col-md-12 d-flex mt-3">
+                                <div className="col-md-3 my-auto" style={{width: "5%"}}> <label><b>Position</b></label></div>
+                                <div className="col-md-6 my-auto mx-auto">
                                     <Select value={this.context.positionField} options={this.options1} onChange={(value)=>{this.context.positionField = value; this.context.setPositionField(this.context.positionField);}}></Select>                                    
-                                </td>
-                            </tr>
-                            <tr className="border col-md-12">
-                                <td className="border col-md-3" style={{width: "5%"}}> <label><b>Label placement</b></label></td>
-                                <td className="border col-md-9" colspan="9">
+                                </div>
+                            </div>
+                            <div className="col-md-12 d-flex mt-3">
+                                <div className="col-md-3 my-auto" style={{width: "5%"}}> <label><b>Label placement</b></label></div>
+                                <div className="col-md-6 my-auto mx-auto">
                                     <Select value={this.context.labelPlacementField} options={this.options2} onChange={(value)=>{this.context.labelPlacementField = value; this.context.setLabelPlacementField(this.context.labelPlacementField);}}></Select>                                    
-                                </td>
-                            </tr>
-                            <tr className="border col-md-12">
-                                <td className="border col-md-3" style={{width: "5%"}}> <label><b>Instruction placement</b></label></td>
-                                <td className="border col-md-9" colspan="9">
+                                </div>
+                            </div>
+                            <div className="col-md-12 d-flex mt-3">
+                                <div className="col-md-3 my-auto" style={{width: "5%"}}> <label><b>Instruction placement</b></label></div>
+                                <div className="col-md-6 my-auto mx-auto">
                                     <Select value={this.context.instructionPlacementField} options={this.options3} onChange={(value) => {this.context.instructionPlacementField = value; this.context.setInstructionPlacementField(this.context.instructionPlacementField);}}></Select>                                    
-                                </td>
-                            </tr>
-                            <tr className="border col-md-12">
-                                <td className="border col-md-3" style={{width: "5%"}}> 
+                                </div>
+                            </div>
+                            <div className="col-md-12 d-flex mt-3">
+                                <div className="col-md-3 my-auto"> 
                                     <label><b>Order No.</b></label> 
                                         <p>
                                             <i>Field groups with a lower order will appear first</i>
                                         </p>
-                                </td>
-                                <td className="border" colspan="9">
+                                </div>
+                                <div className="col-md-6 my-auto mx-auto">
                                     <input className="form-control" type="number" id="orderno1" onChange={(event)=>{this.context.orderNumberField = event.target.value; this.context.setOrderNumberField(this.context.orderNumberField);}}></input>
-                                </td>
-                            </tr>
-                            <tr className="border col-md-12">
-                                <td className="border col-md-3" style={{width: "5%"}}> 
+                                </div>
+                            </div>
+                            <div className="col-md-12 d-flex mt-3">
+                                <div className="col-md-3 my-auto"> 
                                     <label><b>Description</b></label> 
                                         <p>
                                             <i>Shown in field group list</i>
                                         </p>
-                                </td>
-                                <td className="border" colspan="9">
+                                </div>
+                                <div className="col-md-6 my-auto mx-auto">
                                     <input className="form-control" type="text" id="orderno" onChange={(event)=>{this.context.descriptionField = event.target.value; this.context.setDescriptionField(this.context.descriptionField);}}></input>
-                                </td>
+                                </div>
 
-                            </tr>
-                            <tr className="border col-md-12">
-                                <td className="border col-md-3" style={{width: "5%"}}> 
+                            </div>
+                            <div className="col-md-12 d-flex mt-3">
+                                <div className="col-md-3 my-auto"> 
                                     <label><b>Hide on screen</b></label> 
                                         <p>
                                             <i>Select items to hide them from the edit screen.</i>
@@ -1515,42 +1531,47 @@ export default class SettingsIndex extends Component {
                                         <p>
                                             <i>If multiple field groups appear on an edit screen, the first field group's options will be used (the one with the lowest order number)</i>
                                         </p>
-                                </td>
-                                <td className="border" colspan="9">
-                                    <input type="checkbox" id="toggleall" name="toggleall" value="" onClick={(event)=>{this.context.toggleAllField = event.target.checked; this.context.setToggleAllField(this.context.toggleAllField); }} />
-                                    <label for="vehicle1"> Toggle All</label><br></br>
-                                    <input type="checkbox" id="permalink" name="permalink" value="" onClick={(event) =>{this.context.permalinkField = event.target.checked; this.context.setPermalinkField(this.context.permalinkField); }} />
-                                    <label for="permalink"> Permalink</label><br></br>
-                                    <input type="checkbox" id="contenteditor" name="contenteditor" value="" onClick={(event)=>{this.context.contentEditorField = event.target.checked; this.context.setContentEditorField(this.context.contentEditorField); }} />
-                                    <label for="contenteditor"> Content Editor</label><br></br> 
-                                    <input type="checkbox" id="excerp" name="excerp" value="" onClick={(event)=>{this.context.excerptField = event.target.checked; this.context.setExcerptField(this.context.excerptField);}} />
-                                    <label for="excerp"> Excerpt</label><br></br>
-                                    <input type="checkbox" id="discussion" name="discussion" value="" onClick={(event)=>{this.context.discussionField = event.target.checked; this.context.setDiscussionField(this.context.discussionField);}}/>
-                                    <label for="discussion"> Discussion</label><br></br> 
-                                    <input type="checkbox" id="comments" name="comments" value="" onClick={(event)=>{this.context.commentsField = event.target.checked; this.context.setCommentsField(this.context.commentsField);}} /> 
-                                    <label for="comments"> Comments</label><br></br> 
-                                    <input type="checkbox" id="revisions" name="revisions" value="" onClick={(event)=>{this.context.revisionsField = event.target.checked; this.context.setRevisionsField(this.context.revisionsField);}} /> 
-                                    <label for="revisions"> Revisions</label><br></br>
-                                    <input type="checkbox" id="slug" name="slug" value="" onClick={(event)=>{this.context.slugField = event.target.checked; this.context.setSlugField(this.context.slugField); }}/> 
-                                    <label for="slug"> Slug</label><br></br> 
-                                    <input type="checkbox" id="author" name="author" value="" onClick={(event) => {this.context.authorField = event.target.checked; this.context.setAuthorField(this.context.authorField);}} /> 
-                                    <label for="author"> Author</label><br></br> 
-                                    <input type="checkbox" id="format" name="format" value="" onClick={(event) => {this.context.formatField = event.target.checked; this.context.setFormatField(this.context.formatField); }} /> 
-                                    <label for="format"> Format</label><br></br>
-                                    <input type="checkbox" id="pageattributes" name="pageattributes" value="" onClick={(event) => {this.context.pageAttributesField = event.target.checked; this.context.setPageAttributesField(this.context.pageAttributesField);}} /> 
-                                    <label for="format"> Page Attributes</label><br></br>
-                                    <input type="checkbox" id="featuredimage" name="featturedimage" value="" onClick={(event) => {this.context.featuredImageField = event.target.checked; this.context.setFeaturedImageField(this.context.featuredImageField);}} /> 
-                                    <label for="format"> Featured Image</label><br></br>
-                                    <input type="checkbox" id="categories" name="categories" value="" onClick={(event) => {this.context.categoriesField = event.target.checked; this.context.setCategoriesField(this.context.categoriesField); }} /> 
-                                    <label for="format"> Categories</label><br></br>
-                                    <input type="checkbox" id="tags" name="tags" value="" onClick={(event) => {this.context.tagsField = event.target.checked; this.context.setTagsField(this.context.tagsField); }} /> 
-                                    <label for="format"> Tags</label><br></br>
-                                    <input type="checkbox" id="sendtrackbacks" name="sendtrackbacks" value="" onClick={(event) => {this.context.sendTrackbacksField = event.target.checked; this.context.setSendTrackbacksField(this.context.sendTrackbacksField);}} /> 
-                                    <label for="format"> Send Trackbacks</label><br></br>
-                                </td>
-                            </tr>
-                        </table>
-                            <button type="button" class="smack-btn smack-btn-primary btn-sm float-right" onClick={(event)=>{ this.publish(); }}>{(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}</button>
+                                </div>
+                                <div className="col-md-9 d-flex">
+                                    <div className="mt-1 mx-auto">
+                                        <input type="checkbox" id="toggleall" name="toggleall" value="" onClick={(event)=>{this.context.toggleAllField = event.target.checked; this.context.setToggleAllField(this.context.toggleAllField); }} />
+                                        <label for="vehicle1"> Toggle All</label><br></br>
+                                        <input type="checkbox" id="permalink" name="permalink" value="" onClick={(event) =>{this.context.permalinkField = event.target.checked; this.context.setPermalinkField(this.context.permalinkField); }} />
+                                        <label for="permalink"> Permalink</label><br></br>
+                                        <input type="checkbox" id="contenteditor" name="contenteditor" value="" onClick={(event)=>{this.context.contentEditorField = event.target.checked; this.context.setContentEditorField(this.context.contentEditorField); }} />
+                                        <label for="contenteditor"> Content Editor</label><br></br> 
+                                        <input type="checkbox" id="excerp" name="excerp" value="" onClick={(event)=>{this.context.excerptField = event.target.checked; this.context.setExcerptField(this.context.excerptField);}} />
+                                        <label for="excerp"> Excerpt</label><br></br>
+                                        <input type="checkbox" id="discussion" name="discussion" value="" onClick={(event)=>{this.context.discussionField = event.target.checked; this.context.setDiscussionField(this.context.discussionField);}}/>
+                                        <label for="discussion"> Discussion</label><br></br> 
+                                        <input type="checkbox" id="comments" name="comments" value="" onClick={(event)=>{this.context.commentsField = event.target.checked; this.context.setCommentsField(this.context.commentsField);}} /> 
+                                        <label for="comments"> Comments</label><br></br> 
+                                        <input type="checkbox" id="revisions" name="revisions" value="" onClick={(event)=>{this.context.revisionsField = event.target.checked; this.context.setRevisionsField(this.context.revisionsField);}} /> 
+                                        <label for="revisions"> Revisions</label><br></br>
+                                        <input type="checkbox" id="slug" name="slug" value="" onClick={(event)=>{this.context.slugField = event.target.checked; this.context.setSlugField(this.context.slugField); }}/> 
+                                        <label for="slug"> Slug</label><br></br> 
+                                    </div>
+                                    <div className="mt-1 mx-auto">
+                                        <input type="checkbox" id="author" name="author" value="" onClick={(event) => {this.context.authorField = event.target.checked; this.context.setAuthorField(this.context.authorField);}} /> 
+                                        <label for="author"> Author</label><br></br> 
+                                        <input type="checkbox" id="format" name="format" value="" onClick={(event) => {this.context.formatField = event.target.checked; this.context.setFormatField(this.context.formatField); }} /> 
+                                        <label for="format"> Format</label><br></br>
+                                        <input type="checkbox" id="pageattributes" name="pageattributes" value="" onClick={(event) => {this.context.pageAttributesField = event.target.checked; this.context.setPageAttributesField(this.context.pageAttributesField);}} /> 
+                                        <label for="format"> Page Attributes</label><br></br>
+                                        <input type="checkbox" id="featuredimage" name="featturedimage" value="" onClick={(event) => {this.context.featuredImageField = event.target.checked; this.context.setFeaturedImageField(this.context.featuredImageField);}} /> 
+                                        <label for="format"> Featured Image</label><br></br>
+                                        <input type="checkbox" id="categories" name="categories" value="" onClick={(event) => {this.context.categoriesField = event.target.checked; this.context.setCategoriesField(this.context.categoriesField); }} /> 
+                                        <label for="format"> Categories</label><br></br>
+                                        <input type="checkbox" id="tags" name="tags" value="" onClick={(event) => {this.context.tagsField = event.target.checked; this.context.setTagsField(this.context.tagsField); }} /> 
+                                        <label for="format"> Tags</label><br></br>
+                                        <input type="checkbox" id="sendtrackbacks" name="sendtrackbacks" value="" onClick={(event) => {this.context.sendTrackbacksField = event.target.checked; this.context.setSendTrackbacksField(this.context.sendTrackbacksField);}} /> 
+                                        <label for="format"> Send Trackbacks</label><br></br>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="smack-btn smack-btn-primary btn-sm float-right" onClick={(event)=>{ this.publish(); }}>{(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}</button> 
+                        </div>
+                        
                     </div>
                 </div>
             </>

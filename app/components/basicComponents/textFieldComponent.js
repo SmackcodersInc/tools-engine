@@ -15,7 +15,7 @@ export default class TextFieldComponent extends Component {
     render() {
         return(
             <div className="border rounded ml-5 mr-5 mt-5 mb-5" id="text" style={{boxShadow: "5px 10px #888888"}}>
-                <label for="textfield"><b>Text Field</b></label>
+                <label for="textfield"><b>Text Field</b></label><br></br>
                 <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
                     aria-hidden="true" 
                     onClick={(event) => {
@@ -55,7 +55,7 @@ export default class TextFieldComponent extends Component {
                 />
                 
                 {(this.state.showTextComponentFields) ?
-                <div className="container bg-light mt-3 pt-3">
+                <div className="container bg-light mt-5 pt-3">
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
