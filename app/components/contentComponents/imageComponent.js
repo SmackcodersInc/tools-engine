@@ -14,12 +14,12 @@ export default class ImageComponent extends Component {
         this.optionsImagePreviewSize = [
             {
                 options: [  
-                    { label: "Thumbnail (150 x 150)", value: "Thumbnail (150 x 150)" },              
-                    { label: "Medium (300 x 300)", value: "Medium (300 x 300)" },                    
-                    { label: "Large (1024 X 1024)", value: "Large (1024 X 1024)" },
-                    { label: "Medium_large", value: "Medium_large" },
-                    { label: "Post Thumbnail(1568 x 9999)", value: "Post Thumbnail(1568 x 9999)" },
-                    { label: "Full Size", value: "Full Size" },
+                    { label: "Thumbnail (150 x 150)", value: "thumbnail" },              
+                    { label: "Medium (300 x 300)", value: "medium" },                    
+                    { label: "Large (1024 X 1024)", value: "large" },
+                    { label: "Medium_large", value: "medium_large" },
+                    { label: "Post Thumbnail(1200 x 9999)", value: "post_thumbnail" },
+                    { label: "Full Size", value: "full_size" },
                 ]
             },
         ];

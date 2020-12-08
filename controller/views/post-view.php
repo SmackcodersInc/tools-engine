@@ -1408,6 +1408,33 @@ class PostView
 				$get_image_url = '';
 			}
 
+			if(!empty($field['preview_size']['value'])){
+				if($field['preview_size']['value'] == 'thumbnail'){
+					$image_width = $image_height = '150px';
+				}
+				elseif($field['preview_size']['value'] == 'medium'){
+					$image_width = $image_height = '300px';
+				}
+				elseif($field['preview_size']['value'] == 'large'){
+					$image_width = $image_height = '1024px';
+				}
+				elseif($field['preview_size']['value'] == 'medium_large'){
+					$image_width = '768px';
+					$image_height = 'none';
+				}
+				elseif($field['preview_size']['value'] == 'post_thumbnail'){
+					$image_width = '1200px';
+					$image_height = '9999px';
+				}
+				elseif($field['preview_size']['value'] == 'full_size'){
+					$image_width = $image_height = 'none';
+				}
+			}
+			else{
+				$image_width = $image_height = '150px';
+			}
+			
+
 			$image_file_types = '';
 			if(!empty($field['allowed_file_types'])){
 				$image_file_types = array_column($field['allowed_file_types'], 'value');
@@ -1424,7 +1451,7 @@ class PostView
 				<?php
 			}
 
-			echo ' <img type="image" id="upload_image" name="ad_image" src= "'.$get_image_url.'"/>';
+			echo ' <div style="max-width: '.$image_width.';max-height: '.$image_height.';"><img type="image" id="upload_image" name="ad_image" src= "'.$get_image_url.'"/></div>';
 			echo ' <input id="upload_image_button" class="button" type="button" value="Add Image" />';
 			echo' <br />';
 			echo '</label>';
