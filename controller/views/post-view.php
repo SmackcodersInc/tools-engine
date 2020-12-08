@@ -1407,6 +1407,13 @@ class PostView
 			}else{
 				$get_image_url = '';
 			}
+
+			$image_file_types = '';
+			if(!empty($field['allowed_file_types'])){
+				$image_file_types = array_column($field['allowed_file_types'], 'value');
+				$image_file_types = implode(',', $image_file_types); 
+			}
+		
 			?>
 				<label for="upload_image"><b><?php echo $smack_field_label ?></b></label>
 			<?php
@@ -1431,6 +1438,7 @@ class PostView
 			
 				jQuery(document).ready(function($){
 					var custom_uploader;
+					var allowedFileType = "<?php echo $image_file_types; ?>";
 
 					$('#upload_image_button').click(function(e) {
 						e.preventDefault();
@@ -1440,18 +1448,22 @@ class PostView
 							custom_uploader.open();
 							return;
 						}
-
+					
 						//Extend the wp.media object
 						custom_uploader = wp.media.frames.file_frame = wp.media({
 							title: 'Select',
 							button: {
 								text: 'Select'
 							},
-							multiple: true
+							multiple: true,
+							library: {
+								type: allowedFileType
+							},
 						});
 						custom_uploader.on('select', function() {
-							console.log(custom_uploader.state().get('selection').toJSON());
+							console.log('custom uploader', custom_uploader.state().get('selection').toJSON());
 							attachment = custom_uploader.state().get('selection').first().toJSON();
+							console.log('attchments', attachment);
 							$("#upload_image").attr("src", attachment.url).val(attachment.url);
 							$("#upload_image_hidden").val(attachment.id);
 						});
@@ -1505,6 +1517,12 @@ class PostView
 
 			<label for="upload_file"><b><?php echo $smack_field_label ?></b></label><br>
 			<?php
+
+			$file_types = '';
+			if(!empty($field['allowed_file_types'])){
+				$file_types = array_column($field['allowed_file_types'], 'value');
+				$file_types = implode(',', $file_types); 
+			}
 
 			if(!empty($smack_field_instructions)){
 				?>
@@ -1560,7 +1578,8 @@ class PostView
 			<script>
 				jQuery(document).ready(function($){
 					var custom_uploader;
-					
+					var allowedFileType = "<?php echo $file_types; ?>";
+
 					$('#upload_file_button').click(function(e) {
 
 						e.preventDefault();
@@ -1577,7 +1596,10 @@ class PostView
 							button: {
 								text: 'Select'
 							},
-							multiple: true
+							multiple: true,
+							library: {
+								type: allowedFileType
+							},
 						});
 						custom_uploader.on('select', function() {
 							console.log(custom_uploader.state().get('selection').toJSON());
@@ -1933,10 +1955,6 @@ class PostView
 		return $all_users_array;
 	}
 	
-	public function test_function($post_type, $taxonomy_type){
-
-	}
-
 	public function get_all_post_titles($type, $post_type_filter = null, $taxonomy_type_filter = null){
 		global $wpdb;
         $all_post_titles = [];
@@ -2180,7 +2198,7 @@ class PostView
 		if ( $parent_id = wp_is_post_revision( $post_id ) ) {
 			$post_id = $parent_id;
 		}
-	
+
 		if(empty($post_id)){
 			$post_id = $_POST['ID'];
 		}

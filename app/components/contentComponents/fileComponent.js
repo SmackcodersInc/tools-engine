@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
+import Select from 'react-select';
 
 export default class FileComponent extends Component {
     static contextType = AppContext;
@@ -10,6 +11,16 @@ export default class FileComponent extends Component {
             toggleDisplay: "no",
             showCloseField: false
         }
+
+        this.optionsAllowedFileTypes = [
+            {
+                options: [  
+                    { label: "csv", value: "text/csv" },                                  
+                    { label: "txt", value: "text/plain" },
+                    { label: "pdf", value: "application/pdf" },
+                ]
+            },
+        ];
     }
 
     render() {
@@ -261,7 +272,7 @@ export default class FileComponent extends Component {
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="filefiletype"><b>Allowed file types</b></label>
-                                <input 
+                                {/* <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
                                     id="filefiletype" 
@@ -273,7 +284,20 @@ export default class FileComponent extends Component {
                                                         console.log("Display Components", this.context.displayComponents);
                                                     }
                                             }
-                                /><br></br>
+                                /> */}
+
+                                <Select 
+                                    className="col-md-8"
+                                    options={this.optionsAllowedFileTypes} 
+                                    value={this.context.displayComponents[this.props.fileIndex]["fileFileType"] }
+                                    isMulti={true}
+                                    onChange={(value) => { 
+                                                        this.context.displayComponents[this.props.fileIndex]["fileFileType"] = value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                        }}>
+                                </Select>
+                                <br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="fileconditional"><b>Conditional Logic</b></label><br></br>
