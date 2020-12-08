@@ -80,35 +80,17 @@ export default class RelationalComponent extends Component {
 
         return(
             
-            <div className="wp-ultimate-custom-fields" id="relationship">
+            <div className="wp-ultimate-custom-fields" style={{height:300}} id="relationship">
                 <label style={{fontWeight: "bold"}} for="select">{this.state.relationalFieldLabel}</label><br></br>  
                 {(this.state.relationalFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.relationalFieldInstructions}</p> : ""}
-                    <div className="smack-relationship-wrap">
+                    <div className="col-md-12 d-flex">
                     <input type="hidden" id="relational-hidden" name={this.state.relationalFieldName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input>   
-                        <Select
-                           // name={this.state.relationalFieldName}
-                            value={this.state.relationalFieldTaxoValue}
-                            options={this.state.relationalFieldTaxos}
-                            className="basic-multi-select smack-relationship-taxos"
-                            classNamePrefix="select"
-                            onChange={(value)=>{this.setState({relationalFieldTaxoValue: value}); this.selectedTaxoType(value)}}
-                        />
-                    
-                        <Select
-                            //name={this.state.relationalFieldName}
-                            value={this.state.relationalFieldPostValue}
-                            options={this.state.relationalFieldOptions}
-                            className="basic-multi-select smack-relationship-posttypes" 
-                            classNamePrefix="select"
-                            // onChange={(value)=>{this.setState({relationalFieldPostValue: value}); }}
-                            onChange={(value)=> {this.setState({relationalFieldPostValue: value}); this.selectedPostType(value)}}
-                        />
-                        
+                       
                         <Select
                             //name={this.state.relationalFieldName}
                             //value={this.state.relationalFieldFilterValue}
                             options={this.state.relationalFieldFilters}
-                            className="basic-multi-select smack-relationship-filters" 
+                            className="col-md-4 mx-auto my-auto" 
                             classNamePrefix="select"
                             isMulti = {true}
                             menuIsOpen={true}
@@ -116,7 +98,25 @@ export default class RelationalComponent extends Component {
                             maxMenuHeight={220}
                             onChange={(value)=>{this.setState({relationalFieldFilterValue: value}); }}
                         />
-                    
+                        <Select
+                            //name={this.state.relationalFieldName}
+                            value={this.state.relationalFieldPostValue}
+                            options={this.state.relationalFieldOptions}
+                            className="col-md-4 mx-auto my-auto" 
+                            classNamePrefix="select"
+                            // onChange={(value)=>{this.setState({relationalFieldPostValue: value}); }}
+                            onChange={(value)=> {this.setState({relationalFieldPostValue: value}); this.selectedPostType(value)}}
+                        />
+                        
+                        
+                         <Select
+                           // name={this.state.relationalFieldName}
+                            value={this.state.relationalFieldTaxoValue}
+                            options={this.state.relationalFieldTaxos}
+                            className="col-md-4 mx-auto my-auto"
+                            classNamePrefix="select"
+                            onChange={(value)=>{this.setState({relationalFieldTaxoValue: value}); this.selectedTaxoType(value)}}
+                        />
                     </div>
             </div>                   
                    
