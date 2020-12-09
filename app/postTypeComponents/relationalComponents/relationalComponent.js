@@ -20,10 +20,8 @@ export default class RelationalComponent extends Component {
             relationalFieldInstructions: this.props.relationalFieldInstructions, 
            // relationalFieldFilterValue: [{"label": "jiko", "value": "36860"}]
 
-           showMaximumAlertMessage: false,
-           //showMinimumAlertMessage: false,
-           relationalFieldMaximumPosts: this.props.relationalFieldMaximumPosts,
-           //relationalFieldMinimumPosts: this.props.relationalFieldMinimumPosts,
+	        showMaximumAlertMessage: false,
+	        relationalFieldMaximumPosts: this.props.relationalFieldMaximumPosts,
         }   
     }
 
@@ -81,53 +79,31 @@ export default class RelationalComponent extends Component {
 
     render() {
         {console.log("Inside relational Field", this.state.relationalFieldTaxos)}
-        {console.log("Inside relational Function", this.state.relationalFieldFilterValue)}
+        {console.log("Inside relational Functio", this.state.relationalFieldFilterValue)}
 
         return(
             
-            <div className="wp-ultimate-custom-fields" id="relationship">
+            <div className="wp-ultimate-custom-fields" style={{height:300}} id="relationship">
                 <label style={{fontWeight: "bold"}} for="select">{this.state.relationalFieldLabel}</label><br></br>  
                 {(this.state.relationalFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.relationalFieldInstructions}</p> : ""}
-                    
-                { (this.state.showMaximumAlertMessage) ? <p style={{color: "red"}}>Maximum Posts reached ( {this.state.relationalFieldMaximumPosts} values)</p> : ""}
 
-                {/* { (this.state.showMinimumAlertMessage) ? <p style={{color: "red"}}>Minimum Posts required ( {this.state.relationalFieldMinimumPosts} values)</p> : ""} */}
+		        { (this.state.showMaximumAlertMessage) ? <p style={{color: "red"}}>Maximum Posts reached ( {this.state.relationalFieldMaximumPosts} values)</p> : ""}
 
-                    <div className="smack-relationship-wrap">
+                    <div className="col-md-12 d-flex">
                     <input type="hidden" id="relational-hidden" name={this.state.relationalFieldName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input>   
-        
-                        <Select
-                           // name={this.state.relationalFieldName}
-                            value={this.state.relationalFieldTaxoValue}
-                            options={this.state.relationalFieldTaxos}
-                            className="basic-multi-select smack-relationship-taxos"
-                            classNamePrefix="select"
-                            onChange={(value)=>{this.setState({relationalFieldTaxoValue: value}); this.selectedTaxoType(value)}}
-                        />
-                    
+                       
                         <Select
                             //name={this.state.relationalFieldName}
-                            value={this.state.relationalFieldPostValue}
-                            options={this.state.relationalFieldOptions}
-                            className="basic-multi-select smack-relationship-posttypes" 
-                            classNamePrefix="select"
-                            // onChange={(value)=>{this.setState({relationalFieldPostValue: value}); }}
-                            onChange={(value)=> {this.setState({relationalFieldPostValue: value}); this.selectedPostType(value)}}
-                        />
-                        
-                        <Select
-                            //name={this.state.relationalFieldName}
+                            //value={this.state.relationalFieldFilterValue}
                             options={this.state.relationalFieldFilters}
-                            className="basic-multi-select smack-relationship-filters" 
+                            className="col-md-4 mx-auto my-auto" 
                             classNamePrefix="select"
                             isMulti = {true}
                             menuIsOpen={true}
                             value={this.state.relationalFieldFilterValue}
                             maxMenuHeight={220}
-                            // onChange={(value)=>{this.setState({relationalFieldFilterValue: value}); }}
-                            // onChange={(value)=>{this.setState({relationalFieldFilterValue: (value === null) ? [] : (value.length <= 3) ? value : this.state.relationalFieldFilterValue}); if(value.length <= 3) { this.setState({showMaximumAlertMessage: false})}else{ this.setState({showMaximumAlertMessage: true}) }}}
-                           
-                           onChange={(value)=>{
+                            //onChange={(value)=>{this.setState({relationalFieldFilterValue: value}); }}
+				            onChange={(value)=>{
                                                 if(this.state.relationalFieldMaximumPosts !== 0) {
                                                     this.setState({relationalFieldFilterValue: (value === null) ? [] : (value.length <= this.state.relationalFieldMaximumPosts) ? value : this.state.relationalFieldFilterValue}); 
                                                     if(value.length <= this.state.relationalFieldMaximumPosts) { 
@@ -142,7 +118,25 @@ export default class RelationalComponent extends Component {
                                             }
                                         }
                         />
-                    
+                        <Select
+                            //name={this.state.relationalFieldName}
+                            value={this.state.relationalFieldPostValue}
+                            options={this.state.relationalFieldOptions}
+                            className="col-md-4 mx-auto my-auto" 
+                            classNamePrefix="select"
+                            // onChange={(value)=>{this.setState({relationalFieldPostValue: value}); }}
+                            onChange={(value)=> {this.setState({relationalFieldPostValue: value}); this.selectedPostType(value)}}
+                        />
+                        
+                        
+                         <Select
+                           // name={this.state.relationalFieldName}
+                            value={this.state.relationalFieldTaxoValue}
+                            options={this.state.relationalFieldTaxos}
+                            className="col-md-4 mx-auto my-auto"
+                            classNamePrefix="select"
+                            onChange={(value)=>{this.setState({relationalFieldTaxoValue: value}); this.selectedTaxoType(value)}}
+                        />
                     </div>
             </div>                   
                    
