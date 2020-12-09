@@ -19,6 +19,11 @@ export default class RelationalComponent extends Component {
             relationalFieldPostValue: [],
             relationalFieldInstructions: this.props.relationalFieldInstructions, 
            // relationalFieldFilterValue: [{"label": "jiko", "value": "36860"}]
+
+           showMaximumAlertMessage: false,
+           //showMinimumAlertMessage: false,
+           relationalFieldMaximumPosts: this.props.relationalFieldMaximumPosts,
+           //relationalFieldMinimumPosts: this.props.relationalFieldMinimumPosts,
         }   
     }
 
@@ -76,15 +81,21 @@ export default class RelationalComponent extends Component {
 
     render() {
         {console.log("Inside relational Field", this.state.relationalFieldTaxos)}
-        {console.log("Inside relational Functio", this.state.relationalFieldFilterValue)}
+        {console.log("Inside relational Function", this.state.relationalFieldFilterValue)}
 
         return(
             
             <div className="wp-ultimate-custom-fields" id="relationship">
                 <label style={{fontWeight: "bold"}} for="select">{this.state.relationalFieldLabel}</label><br></br>  
                 {(this.state.relationalFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.relationalFieldInstructions}</p> : ""}
+                    
+                { (this.state.showMaximumAlertMessage) ? <p style={{color: "red"}}>Maximum Posts reached ( {this.state.relationalFieldMaximumPosts} values)</p> : ""}
+
+                {/* { (this.state.showMinimumAlertMessage) ? <p style={{color: "red"}}>Minimum Posts required ( {this.state.relationalFieldMinimumPosts} values)</p> : ""} */}
+
                     <div className="smack-relationship-wrap">
                     <input type="hidden" id="relational-hidden" name={this.state.relationalFieldName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input>   
+        
                         <Select
                            // name={this.state.relationalFieldName}
                             value={this.state.relationalFieldTaxoValue}
@@ -106,7 +117,6 @@ export default class RelationalComponent extends Component {
                         
                         <Select
                             //name={this.state.relationalFieldName}
-                            //value={this.state.relationalFieldFilterValue}
                             options={this.state.relationalFieldFilters}
                             className="basic-multi-select smack-relationship-filters" 
                             classNamePrefix="select"
@@ -114,7 +124,23 @@ export default class RelationalComponent extends Component {
                             menuIsOpen={true}
                             value={this.state.relationalFieldFilterValue}
                             maxMenuHeight={220}
-                            onChange={(value)=>{this.setState({relationalFieldFilterValue: value}); }}
+                            // onChange={(value)=>{this.setState({relationalFieldFilterValue: value}); }}
+                            // onChange={(value)=>{this.setState({relationalFieldFilterValue: (value === null) ? [] : (value.length <= 3) ? value : this.state.relationalFieldFilterValue}); if(value.length <= 3) { this.setState({showMaximumAlertMessage: false})}else{ this.setState({showMaximumAlertMessage: true}) }}}
+                           
+                           onChange={(value)=>{
+                                                if(this.state.relationalFieldMaximumPosts !== 0) {
+                                                    this.setState({relationalFieldFilterValue: (value === null) ? [] : (value.length <= this.state.relationalFieldMaximumPosts) ? value : this.state.relationalFieldFilterValue}); 
+                                                    if(value.length <= this.state.relationalFieldMaximumPosts) { 
+                                                        this.setState({showMaximumAlertMessage: false})
+                                                    }else{ 
+                                                        this.setState({showMaximumAlertMessage: true}) 
+                                                    }
+                                                }
+                                                else{
+                                                    this.setState({relationalFieldFilterValue: value});
+                                                }
+                                            }
+                                        }
                         />
                     
                     </div>

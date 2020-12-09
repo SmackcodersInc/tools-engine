@@ -584,6 +584,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         relationalFieldTaxos={document.getElementById(divTagNames[i].id).getAttribute('data-taxos')}
                         relationalFieldFilters={document.getElementById(divTagNames[i].id).getAttribute('data-filters')}
                         relationalFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        relationalFieldMaximumPosts={document.getElementById(divTagNames[i].id).getAttribute('data-maximum')}
+                        //relationalFieldMinimumPosts={document.getElementById(divTagNames[i].id).getAttribute('data-minimum')}
                         />
                     </AppProvider>
                             

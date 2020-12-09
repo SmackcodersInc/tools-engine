@@ -1832,6 +1832,15 @@ class PostView
 			else{
 				$field_arr = [];
 			}
+
+			$smack_relationship_maximum_posts = 0;
+			//$smack_relationship_minimum_posts = 0;
+			if(!empty($field['maximum_posts'])){
+				$smack_relationship_maximum_posts = $field['maximum_posts'];
+			}
+			// if(!empty($field['minimum_posts'])){
+			// 	$smack_relationship_minimum_posts = $field['minimum_posts'];
+			// }
 	
 			?><div 
 					id="<?php echo $relational_id ?>" 
@@ -1842,6 +1851,7 @@ class PostView
 					data-instructions="<?php echo $smack_field_instructions ?>"
 					data-taxos="<?php echo htmlspecialchars(json_encode($get_taxonomies), ENT_QUOTES, 'UTF-8'); ?>"
 					data-filters="<?php echo htmlspecialchars(json_encode($get_filer_array), ENT_QUOTES, 'UTF-8'); ?>"
+					data-maximum="<?php echo $smack_relationship_maximum_posts ?>" 
 					>
 				</div>
 			<?php	
@@ -2225,7 +2235,7 @@ class PostView
 		if ( $parent_id = wp_is_post_revision( $post_id ) ) {
 			$post_id = $parent_id;
 		}
-
+	
 		if(empty($post_id)){
 			$post_id = $_POST['ID'];
 		}
