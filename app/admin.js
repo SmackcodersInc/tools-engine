@@ -180,6 +180,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         textFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         textFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
                         textFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        textFieldRequired={document.getElementById(divTagNames[i].id).getAttribute('data-required')}
+                        textFieldRequiredAlert={document.getElementById(divTagNames[i].id).getAttribute('data-required-alert')}
                         />
                     </AppProvider>
                             

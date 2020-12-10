@@ -117,6 +117,8 @@ class FieldGroup
 			if(is_array($values)){
 				$locations=$values[0];
 				$posttypes=$values[0]['group_0'][0]['rule_0'][0]['param'];
+
+				$posttype=$values[0]['group_0'][0]['rule_0'][2]['value'];
 			}
 		}
 		$labelins= wp_unslash($_POST['label_placement']);
@@ -155,8 +157,10 @@ class FieldGroup
 		$id=$par1[0];
 		$action=$par[2];
 		$grp=self::$instance->updateFieldGroup( $fieldGroup,$url,$id);
+		
 		$Id=$grp['ID'];
-       
+	   
+		$required_fields = [];
 		if( !empty($_POST['ultimate_smack_fields']) ) {
 			
 			$fields=$_POST['ultimate_smack_fields'];
@@ -194,9 +198,26 @@ class FieldGroup
 						}
 					}
 					$field1=self::$fieldInst->updateField( $newArray, $specific ,$action);	
+				
+					if(!empty($field1['required'])){
+						array_push($required_fields,  'wp-smack-'. $field1['_name']);
+					}
+					
 				}
 			}	
 		}
+		
+		$check_for_existing_required_fields = get_option('wp_smack_required_fields');
+		
+		update_option('wp_smack_required_fields', $required_fields);
+		// if(empty($check_for_existing_required_fields)){
+		// 	update_option('wp_smack_required_fields_'. $posttype, $required_fields);
+		// }
+		// else{
+		// 	delete_option('wp_smack_required_fields_'. $posttype);
+		// 	update_option('wp_smack_required_fields_'. $posttype, $required_fields);
+		// }
+
 		
 		$field_grp_array = [];
 		$field_grp_array['title'] = $grp['title'];
@@ -214,7 +235,7 @@ class FieldGroup
 	  	// }  
 	   
 	   	$result['location']=$grp['location'];
-	   	$result['url']=$url;
+		$result['url']=$url;
 		echo wp_json_encode($result);
 		wp_die();			
 	}
