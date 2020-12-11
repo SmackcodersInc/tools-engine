@@ -14,8 +14,27 @@ export default class TextComponent extends Component {
             textFieldPlaceholder: this.props.textFieldPlaceholder,
             textFieldInstructions: this.props.textFieldInstructions, 
             //textFieldRequired: this.props.textFieldRequired,
-            //textFieldRequiredAlert: this.props.textFieldRequiredAlert,               
+            //textFieldRequiredAlert: this.props.textFieldRequiredAlert,  
+            textFieldPrepend: this.props.textFieldPrepend,
+            textFieldAppend: this.props.textFieldAppend,                  
         }    
+    }
+
+    calculatePrependWidth(){ 
+        return (this.state.textFieldPrepend.length + 1) * 12;
+    }
+
+    calculateAppendWidth(){
+        return (this.state.textFieldAppend.length + 1) * 14;
+    }
+
+    getClassName(){
+        if(this.state.textFieldPrepend !== "" || this.state.textFieldAppend !== ""){
+            return "d-flex";
+        }
+        else{
+            return "";
+        }
     }
 
     render() {
@@ -25,15 +44,33 @@ export default class TextComponent extends Component {
                 <label style={{fontWeight: "bold"}} for="text">{this.props.textFieldLabel}{(this.state.textFieldRequired) === 'true' ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>                
                 {/* {(this.state.textFieldRequiredAlert) === "true" ? <div style={{color: "red"}}>This field is required</div> : ""} */}
                 {(this.state.textFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textFieldInstructions}</p> : ""}
-                <input 
-                    className="form-control" 
-                    type="text" 
-                    id="text" 
-                    name={this.state.textFieldName} 
-                    value={this.state.textFieldValue} 
-                    placeholder={this.state.textFieldPlaceholder} 
-                    onChange={(event)=>{this.setState({textFieldValue: event.target.value}); }} 
-                />                
+                
+                <div className={this.getClassName()}>
+                    
+                    {(this.state.textFieldPrepend) !== "" ?
+                        <div>
+                            <input className="form-control" type="text" placeholder={this.state.textFieldPrepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
+                        </div>
+                    : ""
+                    }
+
+                    <input 
+                        className="form-control" 
+                        type="text" 
+                        id="text" 
+                        name={this.state.textFieldName} 
+                        value={this.state.textFieldValue} 
+                        placeholder={this.state.textFieldPlaceholder} 
+                        onChange={(event)=>{this.setState({textFieldValue: event.target.value}); }} 
+                    />  
+
+                    {(this.state.textFieldAppend) !== "" ?
+                        <div>
+                            <input className="form-control" type="text" placeholder={this.state.textFieldAppend} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
+                        </div>
+                    : ""
+                    }
+                </div>                
             </div>
         )
     }

@@ -12,8 +12,27 @@ export default class EmailComponent extends Component {
             emailFieldName: this.props.emailFieldName,
             emailFieldValue: this.props.emailFieldValue,
             emailFieldPlaceholder: this.props.emailFieldPlaceholder,
-            emailFieldInstructions: this.props.emailFieldInstructions,             
+            emailFieldInstructions: this.props.emailFieldInstructions,
+            emailFieldPrepend: this.props.emailFieldPrepend,
+            emailFieldAppend: this.props.emailFieldAppend,             
         }    
+    }
+
+    calculatePrependWidth(){ 
+        return (this.state.emailFieldPrepend.length + 1) * 12;
+    }
+
+    calculateAppendWidth(){
+        return (this.state.emailFieldAppend.length + 1) * 14;
+    }
+
+    getClassName(){
+        if(this.state.emailFieldPrepend !== "" || this.state.emailFieldAppend !== ""){
+            return "d-flex";
+        }
+        else{
+            return "";
+        }
     }
 
     render() {
@@ -22,15 +41,33 @@ export default class EmailComponent extends Component {
             <div className="wp-ultimate-custom-fields" id="email">
                 <label style={{fontWeight: "bold"}} for="email">{this.state.emailFieldLabel}</label><br></br>                
                 {(this.state.emailFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.emailFieldInstructions}</p> : ""}
-                <input 
-                    className="form-control" 
-                    type="email" 
-                    id="email" 
-                    name={this.state.emailFieldName} 
-                    value={this.state.emailFieldValue} 
-                    placeholder={this.state.emailFieldPlaceholder} 
-                    onChange={(event)=>{this.setState({emailFieldValue: event.target.value}); }} 
-                />                
+                
+                <div className={this.getClassName()}>
+                    
+                    {(this.state.emailFieldPrepend) !== "" ?
+                        <div>
+                            <input className="form-control" type="text" placeholder={this.state.emailFieldPrepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
+                        </div>
+                    : ""
+                    }
+
+                    <input 
+                        className="form-control" 
+                        type="email" 
+                        id="email" 
+                        name={this.state.emailFieldName} 
+                        value={this.state.emailFieldValue} 
+                        placeholder={this.state.emailFieldPlaceholder} 
+                        onChange={(event)=>{this.setState({emailFieldValue: event.target.value}); }} 
+                    />    
+
+                    {(this.state.emailFieldAppend) !== "" ?
+                        <div>
+                            <input className="form-control" type="text" placeholder={this.state.emailFieldAppend} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
+                        </div>
+                    : ""
+                    }
+                </div>                
             </div>
         )
     }

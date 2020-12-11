@@ -959,7 +959,7 @@ class PostView
 			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
 		}	
 	
-		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'Email' || $field['type'] == 'Url' || $field['type'] == 'Color Picker' || $field['type'] == 'Range' || $field['type'] == 'Select' || $field['type'] == 'Radio Button' || $field['type'] == 'truefalse' || $field['type'] == 'Wysiwyg Editor'){
+		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'Email' || $field['type'] == 'Url' || $field['type'] == 'Color Picker' || $field['type'] == 'range' || $field['type'] == 'Select' || $field['type'] == 'Radio Button' || $field['type'] == 'truefalse' || $field['type'] == 'Wysiwyg Editor'){
 			if($current_screen->action == 'add'){
 				$smack_field_value = $field['default_value'];
 			}
@@ -967,6 +967,11 @@ class PostView
 
 		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'Email' || $field['type'] == 'Url' || $field['type'] == 'Password'){
 			$smack_field_placeholder = $field['placeholder'];
+		}
+
+		if($field['type'] == 'textfield' || $field['type'] == 'range' || $field['type'] =='number' || $field['type'] == 'Email' || $field['type'] == 'Password'){
+			$smack_field_prepend = $field['prepend'];
+			$smack_field_append = $field['append'];
 		}
 
 		if($field['type'] == 'textfield'){
@@ -979,7 +984,9 @@ class PostView
 					data-value="<?php echo $smack_field_value ?>"
 					data-instructions="<?php echo $smack_field_instructions ?>"
 					data-required="<?php echo $is_required ?>"
-					data-required-alert="<?php echo $required_message ?>">
+					data-required-alert="<?php echo $required_message ?>"
+					data-prepend="<?php echo $smack_field_prepend ?>"
+					data-append="<?php echo $smack_field_append ?>">
 				</div>
 			<?php
 		}
@@ -1001,7 +1008,9 @@ class PostView
 					data-name="<?php echo $smack_field_name ?>" 
 					data-label="<?php echo $smack_field_label ?>" 
 					data-value="<?php echo $smack_field_value ?>"
-					data-instructions="<?php echo $smack_field_instructions ?>">
+					data-instructions="<?php echo $smack_field_instructions ?>"
+					data-prepend="<?php echo $smack_field_prepend ?>"
+					data-append="<?php echo $smack_field_append ?>">
 				</div>
 			<?php
 		}
@@ -1012,7 +1021,9 @@ class PostView
 					data-name="<?php echo $smack_field_name ?>" 
 					data-label="<?php echo $smack_field_label ?>" 
 					data-value="<?php echo $smack_field_value ?>"
-					data-instructions="<?php echo $smack_field_instructions ?>">
+					data-instructions="<?php echo $smack_field_instructions ?>"
+					data-prepend="<?php echo $smack_field_prepend ?>"
+					data-append="<?php echo $smack_field_append ?>">
 				</div>
 			<?php
 		}
@@ -1023,7 +1034,9 @@ class PostView
 					data-name="<?php echo $smack_field_name ?>" 
 					data-label="<?php echo $smack_field_label ?>" 
 					data-value="<?php echo $smack_field_value ?>"
-					data-instructions="<?php echo $smack_field_instructions ?>">
+					data-instructions="<?php echo $smack_field_instructions ?>"
+					data-prepend="<?php echo $smack_field_prepend ?>"
+					data-append="<?php echo $smack_field_append ?>">
 				</div>
 			<?php
 		}
@@ -1046,7 +1059,9 @@ class PostView
 					data-label="<?php echo $smack_field_label ?>" 
 					data-value="<?php echo $smack_field_value ?>"
 					data-instructions="<?php echo $smack_field_instructions ?>" 
-					data-placeholder="<?php echo $smack_field_placeholder ?>">
+					data-placeholder="<?php echo $smack_field_placeholder ?>"
+					data-prepend="<?php echo $smack_field_prepend ?>"
+					data-append="<?php echo $smack_field_append ?>">
 				</div>
 			<?php
 		}
