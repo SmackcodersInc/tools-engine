@@ -19,6 +19,9 @@ export default class RelationalComponent extends Component {
             relationalFieldPostValue: [],
             relationalFieldInstructions: this.props.relationalFieldInstructions, 
            // relationalFieldFilterValue: [{"label": "jiko", "value": "36860"}]
+
+	        showMaximumAlertMessage: false,
+	        relationalFieldMaximumPosts: this.props.relationalFieldMaximumPosts,
         }   
     }
 
@@ -83,6 +86,9 @@ export default class RelationalComponent extends Component {
             <div className="wp-ultimate-custom-fields" style={{height:300}} id="relationship">
                 <label style={{fontWeight: "bold"}} for="select">{this.state.relationalFieldLabel}</label><br></br>  
                 {(this.state.relationalFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.relationalFieldInstructions}</p> : ""}
+
+		        { (this.state.showMaximumAlertMessage) ? <p style={{color: "red"}}>Maximum Posts reached ( {this.state.relationalFieldMaximumPosts} values)</p> : ""}
+
                     <div className="col-md-12 d-flex">
                     <input type="hidden" id="relational-hidden" name={this.state.relationalFieldName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input>   
                        
@@ -96,7 +102,21 @@ export default class RelationalComponent extends Component {
                             menuIsOpen={true}
                             value={this.state.relationalFieldFilterValue}
                             maxMenuHeight={220}
-                            onChange={(value)=>{this.setState({relationalFieldFilterValue: value}); }}
+                            //onChange={(value)=>{this.setState({relationalFieldFilterValue: value}); }}
+				            onChange={(value)=>{
+                                                if(this.state.relationalFieldMaximumPosts !== 0) {
+                                                    this.setState({relationalFieldFilterValue: (value === null) ? [] : (value.length <= this.state.relationalFieldMaximumPosts) ? value : this.state.relationalFieldFilterValue}); 
+                                                    if(value.length <= this.state.relationalFieldMaximumPosts) { 
+                                                        this.setState({showMaximumAlertMessage: false})
+                                                    }else{ 
+                                                        this.setState({showMaximumAlertMessage: true}) 
+                                                    }
+                                                }
+                                                else{
+                                                    this.setState({relationalFieldFilterValue: value});
+                                                }
+                                            }
+                                        }
                         />
                         <Select
                             //name={this.state.relationalFieldName}

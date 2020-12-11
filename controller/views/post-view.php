@@ -57,11 +57,12 @@ class PostView
 		add_action('load-post.php',		array(self::$instance, 'startView'));
 		add_action('load-post-new.php',	array(self::$instance, 'startView'));
 		add_action( 'save_post', array(self::$instance,'save_field_data'));
+	
 		//	add_action('current_screen',array(self::$instance, 'current_screen'));
 		//	add_action('save_post', 	array(self::$instance, function() use ( $_POST['ultimate-smack-field'] ) {  save_field_data( $_POST['ultimate-smack-field'] ); }));
 		//add_action('wp_ajax_saveFields',array(self::$instance, 'postSave'), 10, 2); 
 	}
-    
+
 	public static function startView(){ 
 		global $typenow;
 		$exceptType = array('ultimate-field-group', 'attachment');
@@ -937,6 +938,15 @@ class PostView
 		$smack_field_instructions = $field['instructions'];
 		$smack_field_name = 'wp-smack-'. $field['_name'];
 
+		$is_required = ($field['required']) ? 'true' : 'false';
+		$check_for_required = get_option('wp_smack_required_fields_missing');
+		if(in_array($smack_field_name, $check_for_required)){
+			$required_message = 'true';
+		}else{
+			$required_message = 'false';
+		}
+		// $required_message = !empty($check_for_required) ? $check_for_required : 'false';
+                
 		if($screen == 'user'){
 			global $user_id;
 			$smack_field_value = get_user_meta( $user_id, $smack_field_name, true );
@@ -947,9 +957,9 @@ class PostView
 		}
 		else{
 			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
-		}
+		}	
 	
-		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'Email' || $field['type'] == 'Url' || $field['type'] == 'Color Picker' || $field['type'] == 'Range' || $field['type'] == 'Select' || $field['type'] == 'Radio Button' || $field['type'] == 'truefalse' || $field['type'] == 'Wysiwyg Editor'){
+		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'Email' || $field['type'] == 'Url' || $field['type'] == 'Color Picker' || $field['type'] == 'range' || $field['type'] == 'Select' || $field['type'] == 'Radio Button' || $field['type'] == 'truefalse' || $field['type'] == 'Wysiwyg Editor'){
 			if($current_screen->action == 'add'){
 				$smack_field_value = $field['default_value'];
 			}
@@ -959,14 +969,24 @@ class PostView
 			$smack_field_placeholder = $field['placeholder'];
 		}
 
+		if($field['type'] == 'textfield' || $field['type'] == 'range' || $field['type'] =='number' || $field['type'] == 'Email' || $field['type'] == 'Password'){
+			$smack_field_prepend = $field['prepend'];
+			$smack_field_append = $field['append'];
+		}
+
 		if($field['type'] == 'textfield'){
 			$text_id = "wp-ultimate-custom-fields-text-" . $field['key'];
+			   
 			?><div 
 					id="<?php echo $text_id ?>" 
 					data-name="<?php echo $smack_field_name ?>" 
 					data-label="<?php echo $smack_field_label ?>" 
 					data-value="<?php echo $smack_field_value ?>"
-					data-instructions="<?php echo $smack_field_instructions ?>">
+					data-instructions="<?php echo $smack_field_instructions ?>"
+					data-required="<?php echo $is_required ?>"
+					data-required-alert="<?php echo $required_message ?>"
+					data-prepend="<?php echo $smack_field_prepend ?>"
+					data-append="<?php echo $smack_field_append ?>">
 				</div>
 			<?php
 		}
@@ -988,7 +1008,9 @@ class PostView
 					data-name="<?php echo $smack_field_name ?>" 
 					data-label="<?php echo $smack_field_label ?>" 
 					data-value="<?php echo $smack_field_value ?>"
-					data-instructions="<?php echo $smack_field_instructions ?>">
+					data-instructions="<?php echo $smack_field_instructions ?>"
+					data-prepend="<?php echo $smack_field_prepend ?>"
+					data-append="<?php echo $smack_field_append ?>">
 				</div>
 			<?php
 		}
@@ -999,7 +1021,9 @@ class PostView
 					data-name="<?php echo $smack_field_name ?>" 
 					data-label="<?php echo $smack_field_label ?>" 
 					data-value="<?php echo $smack_field_value ?>"
-					data-instructions="<?php echo $smack_field_instructions ?>">
+					data-instructions="<?php echo $smack_field_instructions ?>"
+					data-prepend="<?php echo $smack_field_prepend ?>"
+					data-append="<?php echo $smack_field_append ?>">
 				</div>
 			<?php
 		}
@@ -1010,7 +1034,9 @@ class PostView
 					data-name="<?php echo $smack_field_name ?>" 
 					data-label="<?php echo $smack_field_label ?>" 
 					data-value="<?php echo $smack_field_value ?>"
-					data-instructions="<?php echo $smack_field_instructions ?>">
+					data-instructions="<?php echo $smack_field_instructions ?>"
+					data-prepend="<?php echo $smack_field_prepend ?>"
+					data-append="<?php echo $smack_field_append ?>">
 				</div>
 			<?php
 		}
@@ -1033,7 +1059,9 @@ class PostView
 					data-label="<?php echo $smack_field_label ?>" 
 					data-value="<?php echo $smack_field_value ?>"
 					data-instructions="<?php echo $smack_field_instructions ?>" 
-					data-placeholder="<?php echo $smack_field_placeholder ?>">
+					data-placeholder="<?php echo $smack_field_placeholder ?>"
+					data-prepend="<?php echo $smack_field_prepend ?>"
+					data-append="<?php echo $smack_field_append ?>">
 				</div>
 			<?php
 		}
@@ -1681,15 +1709,30 @@ class PostView
 		}
 
 		if($field['type'] == 'wysiwyg'){
-			$wysiwyg_id = "wp-ultimate-custom-fields-wysiwyg-" . $field['key'];
-			?><div 
-					id="<?php echo $wysiwyg_id ?>" 
-					data-name="<?php echo $smack_field_name ?>" 
-					data-label="<?php echo $smack_field_label ?>" 
-					data-value="<?php echo $smack_field_value ?>"
-					data-instructions="<?php echo $smack_field_instructions ?>">
-				</div>
+			?>
+				<label for="wysiwyg"><b><?php echo $smack_field_label ?></b></label>
 			<?php
+
+			if(!empty($smack_field_instructions)){
+				?>
+					<p style="color:gray;"><?php echo $smack_field_instructions ?></p>
+				<?php
+			}
+			
+			if($field['show_media_upload_buttons']){
+				$show_media = true;
+			}
+			else{
+				$show_media = false;
+			}
+
+			$settings = array(
+				'editor_height' => 230, // In pixels, takes precedence and has no default value
+				'textarea_rows' => 10,
+				'media_buttons' => $show_media,
+				//'quicktags' => false  // Has no visible effect if editor_height is set, default is 20
+			);
+			wp_editor( $smack_field_value, $smack_field_name , $settings);
 		}
 
 		if($field['type']=='oEmbed'){
@@ -1832,6 +1875,15 @@ class PostView
 			else{
 				$field_arr = [];
 			}
+
+			$smack_relationship_maximum_posts = 0;
+			//$smack_relationship_minimum_posts = 0;
+			if(!empty($field['maximum_posts'])){
+				$smack_relationship_maximum_posts = $field['maximum_posts'];
+			}
+			// if(!empty($field['minimum_posts'])){
+			// 	$smack_relationship_minimum_posts = $field['minimum_posts'];
+			// }
 	
 			?><div 
 					id="<?php echo $relational_id ?>" 
@@ -1842,6 +1894,7 @@ class PostView
 					data-instructions="<?php echo $smack_field_instructions ?>"
 					data-taxos="<?php echo htmlspecialchars(json_encode($get_taxonomies), ENT_QUOTES, 'UTF-8'); ?>"
 					data-filters="<?php echo htmlspecialchars(json_encode($get_filer_array), ENT_QUOTES, 'UTF-8'); ?>"
+					data-maximum="<?php echo $smack_relationship_maximum_posts ?>" 
 					>
 				</div>
 			<?php	
@@ -2225,11 +2278,35 @@ class PostView
 		if ( $parent_id = wp_is_post_revision( $post_id ) ) {
 			$post_id = $parent_id;
 		}
-
+	
 		if(empty($post_id)){
 			$post_id = $_POST['ID'];
 		}
+
+		// if(self::$instance->checkRequiredFields($post_id, 'post')){
+		// 	return;
+		// }
+		
 		self::$instance->saveFieldsMeta($post_id, 'post');
+	}
+
+	public function checkRequiredFields(){
+		$get_required_fields = get_option('wp_smack_required_fields');
+
+		$smack_required_fields_missing = [];
+		foreach($get_required_fields as $required_fields){
+			if(empty($_POST[$required_fields])){
+				array_push($smack_required_fields_missing, $required_fields);
+				$has_error = 'true';
+			}
+		}
+		update_option('wp_smack_required_fields_missing', $smack_required_fields_missing);
+		if($has_error == 'true'){
+			return true;
+		}
+		else{
+			return false;
+		}
 	}
 
 	public function saveFieldsMeta($post_id, $type){

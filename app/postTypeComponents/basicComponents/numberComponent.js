@@ -12,27 +12,63 @@ export default class NumberComponent extends Component {
             numberFieldName: this.props.numberFieldName,
             numberFieldValue: this.props.numberFieldValue,
             numberFieldPlaceholder: this.props.numberFieldPlaceholder,
-            numberFieldInstructions: this.props.numberFieldInstructions,  
-            postType: "user"             
+            numberFieldInstructions: this.props.numberFieldInstructions,              
+            numberFieldPrepend: this.props.numberFieldPrepend,
+            numberFieldAppend: this.props.numberFieldAppend, 
+            postType: "user",           
         }    
+    }
+
+    calculatePrependWidth(){ 
+        return (this.state.numberFieldPrepend.length + 1) * 12;
+    }
+
+    calculateAppendWidth(){
+        return (this.state.numberFieldAppend.length + 1) * 14;
+    }
+
+    getClassName(){
+        if(this.state.numberFieldPrepend !== "" || this.state.numberFieldAppend !== ""){
+            return "d-flex";
+        }
+        else{
+            return "";
+        }
     }
 
     render() {
         {console.log("Inside Number Field")}
         return(
             (this.state.postType === "post") ?
+            
             <div className="wp-ultimate-custom-fields" id="number">
                 <label style={{fontWeight: "bold"}} for="number">{this.state.numberFieldLabel}</label><br></br>                
                 {(this.state.numberFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.numberFieldInstructions}</p> : ""} 
-                <input 
-                    className="form-control" 
-                    type="number" 
-                    id="number" 
-                    name={this.state.numberFieldName} 
-                    value={this.state.numberFieldValue} 
-                    placeholder={this.state.numberFieldPlaceholder} 
-                    onChange={(event)=>{this.setState({numberFieldValue: event.target.value}); }} 
-                />                
+                <div className={this.getClassName()}>
+                    
+                    {(this.state.numberFieldPrepend) !== "" ?
+                        <div>
+                            <input className="form-control" type="text" placeholder={this.state.numberFieldPrepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
+                        </div>
+                    : ""
+                    }
+                    <input 
+                        className="form-control" 
+                        type="number" 
+                        id="number" 
+                        name={this.state.numberFieldName} 
+                        value={this.state.numberFieldValue} 
+                        placeholder={this.state.numberFieldPlaceholder} 
+                        onChange={(event)=>{this.setState({numberFieldValue: event.target.value}); }} 
+                    /> 
+                    
+                    {(this.state.numberFieldAppend) !== "" ?
+                        <div>
+                            <input className="form-control" type="text" placeholder={this.state.numberFieldAppend} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
+                        </div>
+                    : ""
+                    }
+                </div>            
             </div>
             :
             <table className="form-table">
