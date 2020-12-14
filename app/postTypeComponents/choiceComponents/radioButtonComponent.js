@@ -13,7 +13,8 @@ export default class RadioButtonComponent extends Component {
             radioButtonFieldValue: this.props.radioButtonFieldValue,
             radioButtonFieldInstructions: this.props.radioButtonFieldInstructions,
             radioButtonFieldLayout: this.props.radioButtonFieldLayout, 
-            radioButtonFieldOptions: JSON.parse(this.props.radioButtonFieldOptions)             
+            radioButtonFieldOptions: JSON.parse(this.props.radioButtonFieldOptions),
+            postType:"user"             
         }    
     }
 
@@ -28,6 +29,7 @@ export default class RadioButtonComponent extends Component {
     render() {
         {console.log("Inside Radio Field")}
         return(
+            (this.state.postType === "post") ?
             <div className="wp-ultimate-custom-fields" id="radioButton">
                 <label style={{fontWeight: "bold"}} for="radioButton">{this.state.radioButtonFieldLabel}</label><br></br>                
                 {(this.state.radioButtonFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.radioButtonFieldInstructions}</p> : ""}
@@ -53,6 +55,36 @@ export default class RadioButtonComponent extends Component {
                     }
                 </div>
             </div>
+            :
+            <table className="form-table">
+                <tr>
+                    <th style={{fontWeight: "bold"}} for="radioButton">{this.state.radioButtonFieldLabel}</th>                
+                    {(this.state.radioButtonFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.radioButtonFieldInstructions}</p> : ""}
+                    <td>
+                        <div className={`${(this.state.radioButtonFieldLayout) == "true" ? "d-flex" : "radiobutton-layout"}`}>
+                            {this.state.radioButtonFieldOptions.map(
+                                (field, index) => {
+                                    
+                                    return (
+                                        <div>
+                                            <input
+                                                type='radio'
+                                                id='radioButton'
+                                                style= {{marginLeft: (this.state.radioButtonFieldLayout) ? "10px": ""}}  
+                                                name={this.state.radioButtonFieldName}
+                                                value={this.state.radioButtonFieldValue}  
+                                                onClick={(event)=>{this.setState({radioButtonFieldValue: field}); }} 
+                                                checked = {this.checkSelectedOptions(field)} 
+                                            />
+                                            <label>{field}</label>
+                                        </div>
+                                    );
+                                })
+                            }
+                        </div>
+                    </td>
+                </tr>
+            </table>
         )
     }
 }
