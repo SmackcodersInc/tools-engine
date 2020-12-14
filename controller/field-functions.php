@@ -330,9 +330,10 @@ class UltimateFields
 		
 		$field = (array) maybe_unserialize( $post->post_content );
 
-		// if(isset($field['choices']) && !empty($field['choices'])){
-		// 	$field['choices'] = str_replace('<br />', 'n', $field['choices']);
-		// }
+		//added
+		if(isset($field['choices']) && !empty($field['choices'])){
+			$field['choices'] = str_replace('<br />', "\n", $field['choices']);
+		}
 		
 		// update attributes
 		$field['ID'] = $post->ID;
