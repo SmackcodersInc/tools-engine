@@ -180,6 +180,10 @@ document.addEventListener('DOMContentLoaded', function() {
                         textFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         textFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
                         textFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        textFieldPrepend={document.getElementById(divTagNames[i].id).getAttribute('data-prepend')}
+                        textFieldAppend={document.getElementById(divTagNames[i].id).getAttribute('data-append')}
+                        textFieldRequired={document.getElementById(divTagNames[i].id).getAttribute('data-required')}
+                        textFieldRequiredAlert={document.getElementById(divTagNames[i].id).getAttribute('data-required-alert')}
                         />
                     </AppProvider>
                             
@@ -242,6 +246,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         numberFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         numberFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
                         numberFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        numberFieldPrepend={document.getElementById(divTagNames[i].id).getAttribute('data-prepend')}
+                        numberFieldAppend={document.getElementById(divTagNames[i].id).getAttribute('data-append')}
                         />
                     </AppProvider>
                             
@@ -272,6 +278,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         rangeFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         rangeFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         rangeFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        rangeFieldPrepend={document.getElementById(divTagNames[i].id).getAttribute('data-prepend')}
+                        rangeFieldAppend={document.getElementById(divTagNames[i].id).getAttribute('data-append')}
                         />
                     </AppProvider>
                             
@@ -303,6 +311,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         emailFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         emailFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
                         emailFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        emailFieldPrepend={document.getElementById(divTagNames[i].id).getAttribute('data-prepend')}
+                        emailFieldAppend={document.getElementById(divTagNames[i].id).getAttribute('data-append')}
                         />
                     </AppProvider>
                             
@@ -365,6 +375,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         passwordFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         passwordFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
                         passwordFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        passwordFieldPrepend={document.getElementById(divTagNames[i].id).getAttribute('data-prepend')}
+                        passwordFieldAppend={document.getElementById(divTagNames[i].id).getAttribute('data-append')}
                         />
                     </AppProvider>
                             

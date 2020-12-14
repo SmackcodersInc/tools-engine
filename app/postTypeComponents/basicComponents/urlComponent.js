@@ -12,13 +12,15 @@ export default class UrlComponent extends Component {
             urlFieldName: this.props.urlFieldName,
             urlFieldValue: this.props.urlFieldValue,
             urlFieldPlaceholder: this.props.urlFieldPlaceholder,
-            urlFieldInstructions: this.props.urlFieldInstructions,               
+            urlFieldInstructions: this.props.urlFieldInstructions, 
+            postType: "user"            
         }    
     }
 
     render() {
         {console.log("Inside URL Field")}
         return(
+            (this.state.postType === "post") ?
             <div className="wp-ultimate-custom-fields" id="url">
                 <label style={{fontWeight: "bold"}} for="url">{this.state.urlFieldLabel}</label><br></br>                
                 {(this.state.urlFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.urlFieldInstructions}</p> : ""}
@@ -32,6 +34,23 @@ export default class UrlComponent extends Component {
                     onChange={(event)=>{this.setState({urlFieldValue: event.target.value}); }} 
                 />                
             </div>
+            :
+            <table className="form-table">
+                <tr className="float-left">
+                    <th style={{fontWeight: "bold"}} for="url">{this.state.urlFieldLabel}</th>                
+                    {(this.state.urlFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.urlFieldInstructions}</p> : ""}
+                    <td>
+                        <input 
+                            className="regular-text" 
+                            type="url" 
+                            id="url" 
+                            name={this.state.urlFieldName} 
+                            value={this.state.urlFieldValue} 
+                            onChange={(event)=>{this.setState({urlFieldValue: event.target.value}); }} 
+                        />     
+                    </td>
+                </tr>
+            </table>
         )
     }
 }

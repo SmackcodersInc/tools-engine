@@ -41,6 +41,19 @@ require_once(__DIR__.'/plugin.php');
 add_filter( 'page_row_actions', 'Smackcoders\\ULTIMATECF\\remove_row_actions', 10, 2 );
 add_action('wp_ajax_smack_duplicate','Smackcoders\\ULTIMATECF\\smack_duplicate');
 
+add_shortcode("smack-field", 'Smackcoders\\ULTIMATECF\\smack_field_shortcode_function');
+
+function smack_field_shortcode_function($atts, $content, $shortcode_tag){
+	global $post;
+	preg_match_all("/\\[(.*?)\\]/", $post->post_content, $matches); 
+	$shortcode = $matches[1][0];	
+	$attr = substr($shortcode, strpos($shortcode, "=") + 1);
+	$attr = preg_match('/"([^"]+)"/', $attr, $m);
+	
+	$get_value = get_post_meta($post->ID, 'wp-smack-'.$m[1], true);
+	return $get_value;
+}
+
 function smack_duplicate(){
 	global $wpdb;
 	$post_id = $_POST['postId'];
@@ -167,4 +180,3 @@ function specific_enqueue($hook_suffix){
 
 register_activation_hook( __FILE__, array('Smackcoders\\ULTIMATECF\\Plugin','activate' ));
 register_deactivation_hook( __FILE__, array('Smackcoders\\ULTIMATECF\\Plugin','deactivate' ));
-
