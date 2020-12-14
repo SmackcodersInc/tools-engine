@@ -959,7 +959,7 @@ class PostView
 			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
 		}	
 	
-		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'Email' || $field['type'] == 'Url' || $field['type'] == 'Color Picker' || $field['type'] == 'range' || $field['type'] == 'Select' || $field['type'] == 'Radio Button' || $field['type'] == 'truefalse' || $field['type'] == 'Wysiwyg Editor'){
+		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'Email' || $field['type'] == 'Url' || $field['type'] == 'Color Picker' || $field['type'] == 'range' || $field['type'] == 'Radio Button' || $field['type'] == 'truefalse' || $field['type'] == 'Wysiwyg Editor'){
 			if($current_screen->action == 'add'){
 				$smack_field_value = $field['default_value'];
 			}
@@ -1185,13 +1185,19 @@ class PostView
 
 		if($field['type'] == 'select'){
 			$select_id = "wp-ultimate-custom-fields-select-" . $field['key'];
-			$get_choices = explode('n', $field['choices']);
+			$get_choices = explode("\n", $field['choices']);
 
 			$temp = 0;
 			foreach($get_choices as $get_choice){
 				$select_choices[$temp]['label'] = $get_choice;
 				$select_choices[$temp]['value'] = $get_choice;
 				$temp++;
+			}
+
+			if($current_screen->action == 'add'){
+				if(!empty($field['default_value'])){
+					$smack_field_value = explode("\n", $field['default_value']);
+				}
 			}
 
 			$temps = 0;
@@ -1216,7 +1222,7 @@ class PostView
 
 		if($field['type'] == 'radiobutton'){
 			$radiobutton_id = "wp-ultimate-custom-fields-radiobutton-" . $field['key'];
-			$get_choices = explode('n', $field['choices']);
+			$get_choices = explode("\n", $field['choices']);
 
 			if($field['layout'][1]['horizontal']){
 				$smack_field_layout = "true";
@@ -1253,7 +1259,7 @@ class PostView
 
 		if($field['type'] == 'buttongroup'){
 			$buttongroup_id = "wp-ultimate-custom-fields-buttongroup-" . $field['key'];
-			$get_choices = explode('n', $field['choices']);
+			$get_choices = explode("\n", $field['choices']);
 			$get_choice_arr = [];
 			$temp = 0;
 
@@ -1314,7 +1320,7 @@ class PostView
 
 			if($current_screen->action == 'add'){
 				if(!empty($field['default_value'])){
-					$smack_field_value = explode('n', $field['default_value']);
+					$smack_field_value = explode("\n", $field['default_value']);
 				}
 			}
 
@@ -1325,7 +1331,7 @@ class PostView
 				$smack_field_layout = "false";
 			}
 
-			$get_choices = explode('n', $field['choices']);
+			$get_choices = explode("\n", $field['choices']);
 			?><div 
 					id="<?php echo $checkbox_id ?>" 
 					data-name="<?php echo $smack_field_name ?>" 
