@@ -924,14 +924,14 @@ class PostView
 		
 		global $post;
 		$attributes_html = self::$instance->escAttrs( $wrapper );
-		echo "<$element $attributes_html>" . "\n";
-		if( $element !== 'td' ) {
-			echo "<$inner_element class=\"acf-label\">" . "\n";
-			self::$instance->renderFieldLabel( $field );
+		// echo "<$element $attributes_html>" . "\n";
+		// if( $element !== 'td' ) {
+		// 	echo "<$inner_element class=\"acf-label\">" . "\n";
+		// 	self::$instance->renderFieldLabel( $field );
 				
-			echo "</$inner_element>" . "\n";
-		}
-		echo "<$inner_element class=\"acf-input\">" . "\n";
+		// 	echo "</$inner_element>" . "\n";
+		// }
+		// echo "<$inner_element class=\"acf-input\">" . "\n";
 
 		$current_screen = get_current_screen();
 		$smack_field_label = $field['label'];
