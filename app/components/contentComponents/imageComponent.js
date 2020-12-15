@@ -106,6 +106,13 @@ export default class ImageComponent extends Component {
                                     placeholder="Field Name"
                                     name="imagename" 
                                     value={this.context.displayComponents[this.props.imageIndex]["imageName"] } 
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.imageIndex]["imageName"]);
+                                        if(this.context.displayComponents[this.props.imageIndex]["imageName"] === "" || this.context.displayComponents[this.props.imageIndex]["imageName"] === undefined) {
+                                            this.context.displayComponents[this.props.imageIndex]["imageName"] = this.context.displayComponents[this.props.imageIndex]["imageLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.imageIndex]["imageName"] = event.target.value;
                                                             this.context.setDisplayComponents(this.context.displayComponents); 

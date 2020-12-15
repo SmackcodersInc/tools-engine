@@ -1425,7 +1425,7 @@ export default class SettingsIndex extends Component {
             });
             
             if(response.status === 200) {
-                console.log("Ajax Response", response.data);
+                console.log("Ajax Settings Response", response.data);
                 for(var i=0; i<response.data.fields.length; i++) {
                     this.context.fieldIdArray[i] = response.data.fields[i].ID
                 }

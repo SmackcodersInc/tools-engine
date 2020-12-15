@@ -39,6 +39,7 @@
         "moment-timezone": "^0.5.31",
         "rc-time-picker": "^3.7.3",
         "react": "^16.14.0",
+        "react-beautiful-dnd": "^13.0.0",
         "react-color": "^2.19.3",
         "react-color-picker": "^4.0.2",
         "react-confirm-alert": "^2.6.2",

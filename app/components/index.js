@@ -1,5 +1,6 @@
 import React, { Component, useContext, useEffect } from 'react';
 import { AppContext } from '../context.js';
+// import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { Draggable, Droppable } from 'react-drag-and-drop';
 import AddFieldComponent from './addFieldComponent.js';
 import axios from 'axios';
@@ -131,7 +132,7 @@ export default class Index extends Component {
                 this.context.setUrl(response.data.url);
                 this.context.fieldGroupNameStatus = response.data.success;                
                 this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
-                this.context.addNewFieldGroupName = response.data.field_group_name;
+                this.context.addNewFieldGroupName = response.data.post_title[0].post_title;
                 this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName);    
                 for(var i=0; i<response.data.fields.length; i++) {
                     console.log('data type', response.data.fields[i].type);

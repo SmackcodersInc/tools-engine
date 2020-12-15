@@ -83,6 +83,13 @@ export default class RadioButtonComponent extends Component {
                                         placeholder="Field Name"
                                         name="radiobuttonname"
                                         value={ this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonName"] } 
+                                        onClick = {(event) => {
+                                            console.log("Text Name", this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonName"]);
+                                            if(this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonName"] === "" || this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonName"] === undefined) {
+                                                this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonName"] = this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonLabel"].toLowerCase().replace(/ /g,"_");
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                            }
+                                        }}
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonName"] = event.target.value; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);

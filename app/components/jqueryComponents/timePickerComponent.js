@@ -83,6 +83,13 @@ export default class TimePickerComponent extends Component {
                                     placeholder="Field Name"
                                     name="timepickername" 
                                     value={this.context.displayComponents[this.props.timePickerIndex]["timePickerName"]}
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.timePickerIndex]["timePickerName"]);
+                                        if(this.context.displayComponents[this.props.timePickerIndex]["timePickerName"] === "" || this.context.displayComponents[this.props.timePickerIndex]["timePickerName"] === undefined) {
+                                            this.context.displayComponents[this.props.timePickerIndex]["timePickerName"] = this.context.displayComponents[this.props.timePickerIndex]["timePickerLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.timePickerIndex]["timePickerName"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);

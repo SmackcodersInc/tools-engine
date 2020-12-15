@@ -13,7 +13,8 @@ export default class DatePickerComponent extends Component {
             dateFieldName: this.props.dateFieldName,
             dateFieldValue: this.props.dateFieldValue,
             dateFieldInstructions: this.props.dateFieldInstructions, 
-            dateFieldDisplayFormat: this.props.dateFieldDisplayFormat             
+            dateFieldDisplayFormat: this.props.dateFieldDisplayFormat,
+            postType:"user"             
         }
         this.handleDateChange = this.handleDateChange.bind(this);
     }
@@ -28,6 +29,7 @@ export default class DatePickerComponent extends Component {
         {console.log("Inside datepicker Field", this.state.dateFieldValue)}
        
         return(
+            (this.state.postType === "post") ?
             <div className="wp-ultimate-custom-fields" id="datepicker">
                 <label style={{fontWeight: "bold"}} for="datepicker">{this.state.dateFieldLabel}</label><br></br>
                 {(this.state.dateFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.dateFieldInstructions}</p> : ""}
@@ -42,6 +44,25 @@ export default class DatePickerComponent extends Component {
                     onChange={this.handleDateChange} //when day is clicked
                 />
             </div>
+            :
+            <table className="form-table">
+                <tr>
+                <th style={{fontWeight: "bold"}} for="datepicker">{this.state.dateFieldLabel}</th>
+                {(this.state.dateFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.dateFieldInstructions}</p> : ""}
+                <td>
+                    <input type="hidden" id="datepicker-hidden" name={this.state.dateFieldName}  value={moment(this.state.dateFieldValue).format('YYYY/MM/DD')}></input>
+                    <DatePicker
+                        id="datepicker"
+                        className='regular-text'
+                        selected={this.state.selectedDate}
+                        //name={this.state.dateFieldName} 
+                        value={this.state.dateFieldValue}
+                        dateFormat={this.state.dateFieldDisplayFormat}
+                        onChange={this.handleDateChange} //when day is clicked
+                    />
+                </td>
+                </tr>
+            </table>
         )
     }
 }

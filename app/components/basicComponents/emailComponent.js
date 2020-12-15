@@ -84,6 +84,13 @@ export default class EmailComponent extends Component {
                                         placeholder="Field Name"
                                         name="emailname" 
                                         value={this.context.displayComponents[this.props.emailIndex]["emailName"]}
+                                        onClick = {(event) => {
+                                            console.log("Text Name", this.context.displayComponents[this.props.emailIndex]["emailName"]);
+                                            if(this.context.displayComponents[this.props.emailIndex]["emailName"] === "" || this.context.displayComponents[this.props.emailIndex]["emailName"] === undefined) {
+                                                this.context.displayComponents[this.props.emailIndex]["emailName"] = this.context.displayComponents[this.props.emailIndex]["emailLabel"].toLowerCase().replace(/ /g,"_");
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                            }
+                                        }}
                                         onChange={(event) => { 
                                                                 this.context.displayComponents[this.props.emailIndex]["emailName"] = event.target.value;
                                                                 this.context.setDisplayComponents(this.context.displayComponents); 

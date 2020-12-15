@@ -81,6 +81,13 @@ export default class UrlComponent extends Component {
                                         name="urlname" 
                                         placeholder="Field Name"
                                         value={this.context.displayComponents[this.props.urlIndex]["urlName"]}
+                                        onClick = {(event) => {
+                                            console.log("Text Name", this.context.displayComponents[this.props.urlIndex]["urlName"]);
+                                            if(this.context.displayComponents[this.props.urlIndex]["urlName"] === "" || this.context.displayComponents[this.props.urlIndex]["urlName"] === undefined) {
+                                                this.context.displayComponents[this.props.urlIndex]["urlName"] = this.context.displayComponents[this.props.urlIndex]["urlLabel"].toLowerCase().replace(/ /g,"_");
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                            }
+                                        }}
                                         onChange={(event) => { 
                                                                 this.context.displayComponents[this.props.urlIndex]["urlName"] = event.target.value;
                                                                 this.context.setDisplayComponents(this.context.displayComponents); 

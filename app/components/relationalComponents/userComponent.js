@@ -96,6 +96,13 @@ export default class UserComponent extends Component {
                                 id="username" 
                                 name="username" 
                                 value={this.context.displayComponents[this.props.userIndex]["userName"]}
+                                onClick = {(event) => {
+                                    console.log("Text Name", this.context.displayComponents[this.props.userIndex]["userName"]);
+                                    if(this.context.displayComponents[this.props.userIndex]["userName"] === "" || this.context.displayComponents[this.props.userIndex]["userName"] === undefined) {
+                                        this.context.displayComponents[this.props.userIndex]["userName"] = this.context.displayComponents[this.props.userIndex]["userLabel"].toLowerCase().replace(/ /g,"_");
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                                }}
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.userIndex]["userName"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
