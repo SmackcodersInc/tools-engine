@@ -97,6 +97,13 @@ export default class DateTimePickerComponent extends Component {
                                     name="datetimepickername" 
                                     placeholder="Field Name"
                                     value={this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerName"]}
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerName"]);
+                                        if(this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerName"] === "" || this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerName"] === undefined) {
+                                            this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerName"] = this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerName"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);

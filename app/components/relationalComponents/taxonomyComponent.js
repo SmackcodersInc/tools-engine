@@ -112,6 +112,13 @@ export default class TaxonomyComponent extends Component {
                                     id="taxonomyname" 
                                     name="taxonomyname" 
                                     value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyName"]}
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.taxonomyIndex]["taxonomyName"]);
+                                        if(this.context.displayComponents[this.props.taxonomyIndex]["taxonomyName"] === "" || this.context.displayComponents[this.props.taxonomyIndex]["taxonomyName"] === undefined) {
+                                            this.context.displayComponents[this.props.taxonomyIndex]["taxonomyName"] = this.context.displayComponents[this.props.taxonomyIndex]["taxonomyLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.taxonomyIndex]["taxonomyName"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);

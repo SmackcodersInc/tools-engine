@@ -83,6 +83,13 @@ export default class NumberComponent extends Component {
                                     placeholder="Field Name"
                                     name="numberfieldname"
                                     value={ this.context.displayComponents[this.props.numberIndex]["numberName"]} 
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.numberIndex]["numberName"]);
+                                        if(this.context.displayComponents[this.props.numberIndex]["numberName"] === "" || this.context.displayComponents[this.props.numberIndex]["numberName"] === undefined) {
+                                            this.context.displayComponents[this.props.numberIndex]["numberName"] = this.context.displayComponents[this.props.numberIndex]["numberLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.numberIndex]["numberName"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);

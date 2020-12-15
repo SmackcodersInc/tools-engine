@@ -95,6 +95,13 @@ export default class FileComponent extends Component {
                                     placeholder="Field Name"
                                     name="filename" 
                                     value={this.context.displayComponents[this.props.fileIndex]["fileName"]}
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.fileIndex]["fileName"]);
+                                        if(this.context.displayComponents[this.props.fileIndex]["fileName"] === "" || this.context.displayComponents[this.props.fileIndex]["fileName"] === undefined) {
+                                            this.context.displayComponents[this.props.fileIndex]["fileName"] = this.context.displayComponents[this.props.fileIndex]["fileLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.fileIndex]["fileName"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);

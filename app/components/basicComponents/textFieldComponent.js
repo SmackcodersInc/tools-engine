@@ -88,7 +88,7 @@ export default class TextFieldComponent extends Component {
                                     onClick = {(event) => {
                                         console.log("Text Name", this.context.displayComponents[this.props.textFieldIndex]["textName"]);
                                         if(this.context.displayComponents[this.props.textFieldIndex]["textName"] === "" || this.context.displayComponents[this.props.textFieldIndex]["textName"] === undefined) {
-                                            this.context.displayComponents[this.props.textFieldIndex]["textName"] = this.context.displayComponents[this.props.textFieldIndex]["textLabel"].toLowerCase().replace(' ', '_');
+                                            this.context.displayComponents[this.props.textFieldIndex]["textName"] = this.context.displayComponents[this.props.textFieldIndex]["textLabel"].toLowerCase().replace(/ /g,"_");
                                             this.context.setDisplayComponents(this.context.displayComponents);
                                         }
                                     }}

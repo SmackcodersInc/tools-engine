@@ -145,6 +145,13 @@ export default class PageLinkComponent extends Component {
                                     id="pagelinkname" 
                                     name="pagelinkname" 
                                     value={this.context.displayComponents[this.props.pageLinkIndex]["pageLinkName"]}
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.pageLinkIndex]["pageLinkName"]);
+                                        if(this.context.displayComponents[this.props.pageLinkIndex]["pageLinkName"] === "" || this.context.displayComponents[this.props.pageLinkIndex]["pageLinkName"] === undefined) {
+                                            this.context.displayComponents[this.props.pageLinkIndex]["pageLinkName"] = this.context.displayComponents[this.props.pageLinkIndex]["pageLinkLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => {
                                                         this.context.displayComponents[this.props.pageLinkIndex]["pageLinkName"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);

@@ -84,6 +84,13 @@ export default class GoogleMapComponent extends Component {
                                     name="googlemapname" 
                                     placeholder="Field Name"
                                     value={this.context.displayComponents[this.props.googleMapIndex]["googleMapName"]}
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.googleMapIndex]["googleMapName"]);
+                                        if(this.context.displayComponents[this.props.googleMapIndex]["googleMapName"] === "" || this.context.displayComponents[this.props.googleMapIndex]["googleMapName"] === undefined) {
+                                            this.context.displayComponents[this.props.googleMapIndex]["googleMapName"] = this.context.displayComponents[this.props.googleMapIndex]["googleMapLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.googleMapIndex]["googleMapName"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);

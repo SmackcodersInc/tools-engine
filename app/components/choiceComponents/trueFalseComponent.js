@@ -83,6 +83,13 @@ export default class TrueFalseComponent extends Component {
                                         placeholder="Field Name"
                                         name="truefalsename"
                                         value={ this.context.displayComponents[this.props.trueFalseIndex]["trueFalseName"] } 
+                                        onClick = {(event) => {
+                                            console.log("Text Name", this.context.displayComponents[this.props.trueFalseIndex]["trueFalseName"]);
+                                            if(this.context.displayComponents[this.props.trueFalseIndex]["trueFalseName"] === "" || this.context.displayComponents[this.props.trueFalseIndex]["trueFalseName"] === undefined) {
+                                                this.context.displayComponents[this.props.trueFalseIndex]["trueFalseName"] = this.context.displayComponents[this.props.trueFalseIndex]["trueFalseLabel"].toLowerCase().replace(/ /g,"_");
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                            }
+                                        }}
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.trueFalseIndex]["trueFalseName"] = event.target.value; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);

@@ -103,6 +103,13 @@ export default class WysiwygComponent extends Component {
                                     name="wysiwygname" 
                                     placeholder="Field Name"
                                     value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"]}
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"]);
+                                        if(this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"] === "" || this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"] === undefined) {
+                                            this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"] = this.context.displayComponents[this.props.wysiwygIndex]["wysiwygLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);

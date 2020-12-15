@@ -144,6 +144,13 @@ export default class RelationshipComponent extends Component {
                                     id="relationshipname" 
                                     name="relationshipname" 
                                     value={this.context.displayComponents[this.props.relationshipIndex]["relationshipName"]}
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.relationshipIndex]["relationshipName"]);
+                                        if(this.context.displayComponents[this.props.relationshipIndex]["relationshipName"] === "" || this.context.displayComponents[this.props.relationshipIndex]["relationshipName"] === undefined) {
+                                            this.context.displayComponents[this.props.relationshipIndex]["relationshipName"] = this.context.displayComponents[this.props.relationshipIndex]["relationshipLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.relationshipIndex]["relationshipName"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);

@@ -86,6 +86,13 @@ export default class GroupComponent extends Component {
                                     placeholder="Field Name"
                                     name="groupname" 
                                     value={this.context.displayComponents[this.props.groupIndex]["groupName"]}
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.groupIndex]["groupName"]);
+                                        if(this.context.displayComponents[this.props.groupIndex]["groupName"] === "" || this.context.displayComponents[this.props.groupIndex]["groupName"] === undefined) {
+                                            this.context.displayComponents[this.props.groupIndex]["groupName"] = this.context.displayComponents[this.props.groupIndex]["groupLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => { 
                                                             this.context.displayComponents[this.props.groupIndex]["groupName"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);

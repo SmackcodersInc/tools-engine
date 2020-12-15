@@ -96,6 +96,13 @@ export default class DatePickerComponent extends Component {
                                     placeholder="Field Name"
                                     name="datepickername" 
                                     value={this.context.displayComponents[this.props.datePickerIndex]["datePickerName"]}
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.datePickerIndex]["datePickerName"]);
+                                        if(this.context.displayComponents[this.props.datePickerIndex]["datePickerName"] === "" || this.context.displayComponents[this.props.datePickerIndex]["datePickerName"] === undefined) {
+                                            this.context.displayComponents[this.props.datePickerIndex]["datePickerName"] = this.context.displayComponents[this.props.datePickerIndex]["datePickerLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.datePickerIndex]["datePickerName"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);

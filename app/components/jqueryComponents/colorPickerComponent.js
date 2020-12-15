@@ -83,6 +83,13 @@ export default class ColorPickerComponent extends Component {
                                     name="colorpickername" 
                                     placeholder="Field Name"
                                     value={this.context.displayComponents[this.props.colorPickerIndex]["colorPickerName"]}
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.colorPickerIndex]["colorPickerName"]);
+                                        if(this.context.displayComponents[this.props.colorPickerIndex]["colorPickerName"] === "" || this.context.displayComponents[this.props.colorPickerIndex]["colorPickerName"] === undefined) {
+                                            this.context.displayComponents[this.props.colorPickerIndex]["colorPickerName"] = this.context.displayComponents[this.props.colorPickerIndex]["colorPickerLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.colorPickerIndex]["colorPickerName"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);

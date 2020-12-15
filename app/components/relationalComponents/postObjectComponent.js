@@ -145,6 +145,13 @@ export default class PostObjectComponent extends Component {
                                     id="postobjectname" 
                                     name="postobjectname" 
                                     value={this.context.displayComponents[this.props.postObjectIndex]["postObjectName"]}
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.postObjectIndex]["postObjectName"]);
+                                        if(this.context.displayComponents[this.props.postObjectIndex]["postObjectName"] === "" || this.context.displayComponents[this.props.postObjectIndex]["postObjectName"] === undefined) {
+                                            this.context.displayComponents[this.props.postObjectIndex]["postObjectName"] = this.context.displayComponents[this.props.postObjectIndex]["postObjectLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => {
                                                         this.context.displayComponents[this.props.postObjectIndex]["postObjectName"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);

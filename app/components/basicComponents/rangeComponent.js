@@ -84,6 +84,13 @@ export default class RangeComponent extends Component {
                                         name="rangename"
                                         placeholder="Field Name" 
                                         value={this.context.displayComponents[this.props.rangeIndex]["rangeName"]}
+                                        onClick = {(event) => {
+                                            console.log("Text Name", this.context.displayComponents[this.props.rangeIndex]["rangeName"]);
+                                            if(this.context.displayComponents[this.props.rangeIndex]["rangeName"] === "" || this.context.displayComponents[this.props.rangeIndex]["rangeName"] === undefined) {
+                                                this.context.displayComponents[this.props.rangeIndex]["rangeName"] = this.context.displayComponents[this.props.rangeIndex]["rangeLabel"].toLowerCase().replace(/ /g,"_");
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                            }
+                                        }}
                                         onChange={(event) => { 
                                                             this.context.displayComponents[this.props.rangeIndex]["rangeName"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);

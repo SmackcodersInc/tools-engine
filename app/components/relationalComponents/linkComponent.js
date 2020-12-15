@@ -82,6 +82,13 @@ export default class LinkComponent extends Component {
                                     id="linkname" 
                                     name="linkname" 
                                     value={this.context.displayComponents[this.props.linkIndex]["linkName"]}
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.linkIndex]["linkName"]);
+                                        if(this.context.displayComponents[this.props.linkIndex]["linkName"] === "" || this.context.displayComponents[this.props.linkIndex]["linkName"] === undefined) {
+                                            this.context.displayComponents[this.props.linkIndex]["linkName"] = this.context.displayComponents[this.props.linkIndex]["linkLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.linkIndex]["linkName"] = event.target.value;
                                                             this.context.setDisplayComponents(this.context.displayComponents); 

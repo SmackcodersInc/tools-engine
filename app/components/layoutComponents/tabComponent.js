@@ -92,6 +92,13 @@ export default class MessageComponent extends Component {
                                     placeholder="Field Name"
                                     name="tabname" 
                                     value={this.context.displayComponents[this.props.tabIndex]["tabName"]}
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.tabIndex]["tabName"]);
+                                        if(this.context.displayComponents[this.props.tabIndex]["tabName"] === "" || this.context.displayComponents[this.props.tabIndex]["tabName"] === undefined) {
+                                            this.context.displayComponents[this.props.tabIndex]["tabName"] = this.context.displayComponents[this.props.tabIndex]["tabLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => { 
                                                             this.context.displayComponents[this.props.tabIndex]["tabName"] = event.target.value;
                                                             this.context.setDisplayComponents(this.context.displayComponents); 

@@ -84,6 +84,13 @@ export default class AccordionComponent extends Component {
                                     placeholder="Field Name"
                                     name="accordionname" 
                                     value={this.context.displayComponents[this.props.accordionIndex]["accordionName"]}
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.accordionIndex]["accordionName"]);
+                                        if(this.context.displayComponents[this.props.accordionIndex]["accordionName"] === "" || this.context.displayComponents[this.props.accordionIndex]["accordionName"] === undefined) {
+                                            this.context.displayComponents[this.props.accordionIndex]["accordionName"] = this.context.displayComponents[this.props.accordionIndex]["accordionLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => { 
                                                             this.context.displayComponents[this.props.accordionIndex]["accordionName"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);

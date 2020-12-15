@@ -94,6 +94,13 @@ export default class TextAreaComponent extends Component {
                                             placeholder="Field Name"
                                             name="textareaname" 
                                             value={this.context.displayComponents[this.props.textAreaIndex]["textAreaName"]}
+                                            onClick = {(event) => {
+                                                console.log("Text Name", this.context.displayComponents[this.props.textAreaIndex]["textAreaName"]);
+                                                if(this.context.displayComponents[this.props.textAreaIndex]["textAreaName"] === "" || this.context.displayComponents[this.props.textAreaIndex]["textAreaName"] === undefined) {
+                                                    this.context.displayComponents[this.props.textAreaIndex]["textAreaName"] = this.context.displayComponents[this.props.textAreaIndex]["textAreaLabel"].toLowerCase().replace(/ /g,"_");
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                }
+                                            }}
                                             onChange={(event) => {
                                                                     this.context.displayComponents[this.props.textAreaIndex]["textAreaName"] = event.target.value;
                                                                     this.context.setDisplayComponents(this.context.displayComponents); 

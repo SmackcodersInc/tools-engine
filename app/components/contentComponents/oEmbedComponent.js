@@ -84,6 +84,13 @@ export default class OembedComponent extends Component {
                                     name="oEmbedname" 
                                     placeholder="Field Name"
                                     value={this.context.displayComponents[this.props.oEmbedIndex]["oEmbedName"]}
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.oEmbedIndex]["oEmbedName"]);
+                                        if(this.context.displayComponents[this.props.oEmbedIndex]["oEmbedName"] === "" || this.context.displayComponents[this.props.oEmbedIndex]["oEmbedName"] === undefined) {
+                                            this.context.displayComponents[this.props.oEmbedIndex]["oEmbedName"] = this.context.displayComponents[this.props.oEmbedIndex]["oEmbedLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.oEmbedIndex]["oEmbedName"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);

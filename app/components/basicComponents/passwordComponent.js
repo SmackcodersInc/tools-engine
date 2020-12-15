@@ -84,6 +84,13 @@ export default class PasswordComponent extends Component {
                                         name="passwordname" 
                                         placeholder="Field Name"
                                         value={this.context.displayComponents[this.props.passwordIndex]["passwordName"]}
+                                        onClick = {(event) => {
+                                            console.log("Text Name", this.context.displayComponents[this.props.passwordIndex]["passwordName"]);
+                                            if(this.context.displayComponents[this.props.passwordIndex]["passwordName"] === "" || this.context.displayComponents[this.props.passwordIndex]["passwordName"] === undefined) {
+                                                this.context.displayComponents[this.props.passwordIndex]["passwordName"] = this.context.displayComponents[this.props.passwordIndex]["passwordLabel"].toLowerCase().replace(/ /g,"_");
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                            }
+                                        }}
                                         onChange={(event) => { 
                                                                 this.context.displayComponents[this.props.passwordIndex]["passwordName"] = event.target.value;
                                                                 this.context.setDisplayComponents(this.context.displayComponents); 

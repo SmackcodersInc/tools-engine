@@ -96,6 +96,13 @@ export default class SelectComponent extends Component {
                                         name="selectname"
                                         placeholder="Field Name"
                                         value={ this.context.displayComponents[this.props.selectIndex]["selectName"] } 
+                                        onClick = {(event) => {
+                                            console.log("Text Name", this.context.displayComponents[this.props.selectIndex]["selectName"]);
+                                            if(this.context.displayComponents[this.props.selectIndex]["selectName"] === "" || this.context.displayComponents[this.props.selectIndex]["selectName"] === undefined) {
+                                                this.context.displayComponents[this.props.selectIndex]["selectName"] = this.context.displayComponents[this.props.selectIndex]["selectLabel"].toLowerCase().replace(/ /g,"_");
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                            }
+                                        }}
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.selectIndex]["selectName"] = event.target.value;
                                                                     this.context.setDisplayComponents(this.context.displayComponents);  

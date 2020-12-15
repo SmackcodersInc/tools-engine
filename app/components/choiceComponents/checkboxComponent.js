@@ -84,6 +84,13 @@ export default class CheckboxComponent extends Component {
                                             name="checkboxname"
                                             placeholder="Field Name"
                                             value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxName"] } 
+                                            onClick = {(event) => {
+                                                console.log("Text Name", this.context.displayComponents[this.props.checkboxIndex]["checkboxName"]);
+                                                if(this.context.displayComponents[this.props.checkboxIndex]["checkboxName"] === "" || this.context.displayComponents[this.props.checkboxIndex]["checkboxName"] === undefined) {
+                                                    this.context.displayComponents[this.props.checkboxIndex]["checkboxName"] = this.context.displayComponents[this.props.checkboxIndex]["checkboxLabel"].toLowerCase().replace(/ /g,"_");
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                }
+                                            }}
                                             onChange={(event) =>    {
                                                                         this.context.displayComponents[this.props.checkboxIndex]["checkboxName"] = event.target.value; 
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
