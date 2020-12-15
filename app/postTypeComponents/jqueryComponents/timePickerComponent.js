@@ -16,7 +16,8 @@ export default class TimePickerComponent extends Component {
             timeFieldValue: moment(),
             timeFieldValue: this.props.timeFieldValue,
             timeFieldDisplayFormat: this.props.timeFieldDisplayFormat,
-            timeFieldInstructions: this.props.timeFieldInstructions,            
+            timeFieldInstructions: this.props.timeFieldInstructions,
+            postType:"user"            
         }  
         this.onChange = this.onChange.bind(this);    
     }
@@ -29,6 +30,7 @@ export default class TimePickerComponent extends Component {
     render() {
         {console.log("Inside TimePicker Field", this.state.timeFieldValue)}
         return(
+            (this.state.postType === "post") ?
             <div className="wp-ultimate-custom-fields" id="Timepicker">
                 <label style={{fontWeight: "bold"}} for="Timepicker">{this.state.timeFieldLabel}</label><br></br>                
                 {(this.state.timeFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.timeFieldInstructions}</p> : ""}
@@ -45,6 +47,27 @@ export default class TimePickerComponent extends Component {
                     //use12Hours
                 />
             </div>
+            :
+            <table className="form-table">
+                <tr>
+                    <th style={{fontWeight: "bold"}} for="Timepicker">{this.state.timeFieldLabel}</th>               
+                    {(this.state.timeFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.timeFieldInstructions}</p> : ""}
+                    <td>
+                        <TimePicker
+                            id="Timepicker"
+                            className='regular-text'
+                            selected={this.state.timeFieldValue}
+                            name={this.state.timeFieldName} 
+                        // value={this.state.timeFieldValue}
+                            onChange={this.onChange}
+                            defaultValue={moment(this.state.timeFieldValue, this.state.timeFieldDisplayFormat)}
+                            format={this.state.timeFieldDisplayFormat}
+                            //showSecond={false}
+                            //use12Hours
+                        />
+                    </td>
+                </tr>
+            </table>
         )
     }
 }
