@@ -204,7 +204,7 @@ export default class ImageComponent extends Component {
                                     checked={this.context.displayComponents[this.props.imageIndex]["radiobuttonImageId"]} 
                                     onClick={(event) => { 
                                                         if(event.target.checked){
-                                                            this.context.displayComponents[this.props.imageIndex]["radiobuttonImageId"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.imageIndex]["radiobuttonImageId"] = event.target.checked; 
                                                             this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"] = false; 
                                                             this.context.displayComponents[this.props.imageIndex]["radiobuttonImageUrl"] = false; 
                                                             this.context.displayComponents[this.props.imageIndex]["imageReturnFormat"] = [

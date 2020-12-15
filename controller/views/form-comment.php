@@ -29,7 +29,7 @@ class Comments {
     }
     public static function doHooks(){
         add_action( 'admin_enqueue_scripts',			array( self::$instance, 'admin_enqueue_scripts' ) );
-        add_filter('comment_form_field_comment',		array(self::$instance, 'comment_form_field_comment'), 999, 1);
+        //add_filter('comment_form_field_comment',		array(self::$instance, 'comment_form_field_comment'), 999, 1);
         add_action( 'edit_comment', 					array( self::$instance, 'save_comment' ), 10, 1 );
 		add_action( 'comment_post', 					array( self::$instance, 'save_comment' ), 10, 1 );
 		
@@ -114,15 +114,15 @@ public static function edit_comment( $comment ) {
                         }
                         
                         ?>
-                        <div id="acf-<?php echo $field_group['ID']; ?>" class="stuffbox">
+                        <div id="smack-<?php echo $field_group['ID']; ?>" class="stuffbox">
                             <h3 class="hndle"><?php echo $field_group['title']; ?></h3>
                             <div class="inside">
                                 <?php self::$postInst->renderFields( $fields, $post_id, 'div', 'label' ); ?>
                                
                                 <script type="text/javascript">
-                                if( typeof acf !== 'undefined' ) {
+                                if( typeof smack !== 'undefined' ) {
                                         
-                                    acf.newPostbox(<?php echo json_encode($o); ?>);	
+                                    smack.newPostbox(<?php echo json_encode($o); ?>);	
                                 
                                 }
                                 </script>
@@ -158,15 +158,15 @@ public static function edit_comment( $comment ) {
                         }
                         
                         ?>
-                        <div id="acf-<?php echo $field_group['ID']; ?>" class="stuffbox">
+                        <div id="smack-<?php echo $field_group['ID']; ?>" class="stuffbox">
                             <h3 class="hndle"><?php echo $field_group['title']; ?></h3>
                             <div class="inside">
                                 <?php self::$postInst->renderFields( $fields, $post_id, 'div', 'label' ); ?>
                                
                                 <script type="text/javascript">
-                                if( typeof acf !== 'undefined' ) {
+                                if( typeof smack !== 'undefined' ) {
                                         
-                                    acf.newPostbox(<?php echo json_encode($o); ?>);	
+                                    smack.newPostbox(<?php echo json_encode($o); ?>);	
                                 
                                 }
                                 </script>

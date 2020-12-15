@@ -143,7 +143,7 @@ class Users{
         $after = '</tbody></table>';
                 
         if( $args['el'] == 'div') {
-            $before = '<div class="acf-user-' . $args['view'] . '-fields acf-fields -clear">';
+            $before = '<div class="smack-user-' . $args['view'] . '-fields smack-fields -clear">';
             $after = '</div>';
         }
         

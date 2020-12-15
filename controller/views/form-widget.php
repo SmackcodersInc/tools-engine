@@ -53,7 +53,7 @@ class Widgets {
 		
 		// vars
 		$post_id = 0;
-		$prefix = 'widget-' . $widget->id_base . '[' . $widget->number . '][acf]';
+		$prefix = 'widget-' . $widget->id_base . '[' . $widget->number . '][smack]';
 		
 		
 		// get id
@@ -84,7 +84,7 @@ class Widgets {
 			
 			
 			// wrap
-			echo '<div class="acf-widget-fields acf-fields -clear">';
+			echo '<div class="smack-widget-fields smack-fields -clear">';
 			
 			// loop
 			foreach( $field_groups as $field_group ) { 
@@ -114,7 +114,7 @@ class Widgets {
                 <script type="text/javascript">
                 (function($) {
                     
-                    acf.doAction('append', $('[id^="widget"][id$="<?php echo $widget->id; ?>"]') );
+                    smack.doAction('append', $('[id^="widget"][id$="<?php echo $widget->id; ?>"]') );
                     
                 })(jQuery);	
                 </script>
@@ -128,7 +128,7 @@ class Widgets {
     public static function save_widget( $instance, $new_instance, $old_instance, $widget ) {
 		
 		// bail ealry if not valid (!customize + acf values + nonce)
-		if( isset($_POST['wp_customize']) || !isset($new_instance['acf'])  ) return $instance;
+		if( isset($_POST['wp_customize']) || !isset($new_instance['smack'])  ) return $instance;
 		
 		
 		// save

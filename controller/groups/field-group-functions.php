@@ -91,7 +91,7 @@ class FieldGroup
 			foreach( $ids as $id ) {
 
 				if( !$id ) continue;
-				acf_delete_field( $id );
+				smack_delete_field( $id );
 
 			}			
 

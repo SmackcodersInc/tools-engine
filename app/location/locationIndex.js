@@ -227,7 +227,7 @@ export default class LocationIndex extends Component {
     
                 {"active": 1},
                 {"style": "default"},
-                {"position": "acf_after_title"},
+                {"position": "smack_after_title"},
                 {"label_placement": "top"},
                 {"instruction_placement": "label"},
                 {"menu_order": 0},

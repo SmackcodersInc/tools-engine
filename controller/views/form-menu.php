@@ -51,7 +51,7 @@ class Taxmenu{
 		add_action('admin_footer', array(self::$instance, 'adminFooter'), 1);
     }
    
-    public static function acf_maybe_get_POST( $key = '', $default = null ) {
+    public static function smack_maybe_get_POST( $key = '', $default = null ) {
 	
         return isset( $_POST[$key] ) ? $_POST[$key] : $default;
         
@@ -59,7 +59,7 @@ class Taxmenu{
     public static function wp_nav_menu_item_custom_fields( $item_id, $item, $depth, $args, $id = '' ) {
 		
 		// vars
-		$prefix = "menu-item-acf[$item_id]";
+		$prefix = "menu-item-smack[$item_id]";
 		
 		// get field groups
 		$fieldGroups = self::$groupInst->getFieldGroupsView(array(
@@ -72,7 +72,7 @@ class Taxmenu{
 		if( !empty($fieldGroups) ) {
 			
 			// open
-			echo '<div class="acf-menu-item-fields acf-fields -clear">';
+			echo '<div class="smack-menu-item-fields smack-fields -clear">';
 			
 			// loop
 			foreach( $fieldGroups as $fieldGroup ) {
@@ -245,7 +245,7 @@ class Taxmenu{
 			if( self::$instance->isAjax('add-menu-item') ): ?>
                 <script type="text/javascript">
                 (function($) {
-                    acf.doAction('append', $('#menu-item-settings-<?php echo $item_id; ?>') );
+                    smack.doAction('append', $('#menu-item-settings-<?php echo $item_id; ?>') );
                 })(jQuery);
                 </script>
                 <?php endif;
@@ -302,11 +302,11 @@ class Taxmenu{
 	public static function update_nav_menu_items( $menu_id ) {
        
 		// bail ealry if not set
-		if( empty($_POST['menu-item-acf']) )  return;
+		if( empty($_POST['menu-item-smack']) )  return;
 		
 		
 		// loop
-		foreach( $_POST['menu-item-acf'] as $post_id => $values ) {
+		foreach( $_POST['menu-item-smack'] as $post_id => $values ) {
 			
 			//acf_save_post( $post_id, $values );
 				
@@ -641,7 +641,7 @@ class Taxmenu{
 			
 			
 			// bail early if is 'acf[' input
-			if( pair.name.indexOf('acf[') > -1 ) return;
+			if( pair.name.indexOf('smack[') > -1 ) return;
 						
 			
 			// append

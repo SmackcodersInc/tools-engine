@@ -66,11 +66,11 @@ public static 	function edit_attachment( $form_fields, $post ) {
 	// render
 	if( !empty($fieldGroups) ) {
 		
-		// get acf_form_data
+		// get smack_form_data
 		ob_start();
 		
 		
-	/*	acf_form_data(array( 
+	/*	smack_form_data(array( 
 			'screen'	=> 'attachment',
 			'post_id'	=> $post_id,
 		));*/
@@ -116,7 +116,7 @@ public static 	function edit_attachment( $form_fields, $post ) {
 		
 		
 		// close
-		echo '<tr class="compat-field-acf-blank"><td>';
+		echo '<tr class="compat-field-smack-blank"><td>';
 		
 		
 		
@@ -126,7 +126,7 @@ public static 	function edit_attachment( $form_fields, $post ) {
 		ob_end_clean();
 		
 		
-		$form_fields[ 'acf-form-data' ] = array(
+		$form_fields[ 'smack-form-data' ] = array(
 			   'label' => '',
 			   'input' => 'html',
 			   'html' => $html

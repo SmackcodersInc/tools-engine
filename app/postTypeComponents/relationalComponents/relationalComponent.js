@@ -79,7 +79,8 @@ export default class RelationalComponent extends Component {
 
     render() {
         {console.log("Inside relational Field", this.state.relationalFieldTaxos)}
-        {console.log("Inside relational Functio", this.state.relationalFieldFilterValue)}
+        {console.log("Inside relationalFieldMaximumPosts", this.state.relationalFieldMaximumPosts)}
+        {console.log("showMaximumAlertMessage", this.state.showMaximumAlertMessage)}
 
         return(
             
@@ -104,7 +105,7 @@ export default class RelationalComponent extends Component {
                             maxMenuHeight={220}
                             //onChange={(value)=>{this.setState({relationalFieldFilterValue: value}); }}
 				            onChange={(value)=>{
-                                                if(this.state.relationalFieldMaximumPosts !== 0) {
+                                                if(this.state.relationalFieldMaximumPosts != 0) {
                                                     this.setState({relationalFieldFilterValue: (value === null) ? [] : (value.length <= this.state.relationalFieldMaximumPosts) ? value : this.state.relationalFieldFilterValue}); 
                                                     if(value.length <= this.state.relationalFieldMaximumPosts) { 
                                                         this.setState({showMaximumAlertMessage: false})

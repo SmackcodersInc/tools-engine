@@ -843,7 +843,7 @@ class PostView
 			$fields = $args[1];
 			$post_id = $args[0];
 		}
-		$fields = apply_filters( 'acf/pre_render_fields', $fields, $post_id );
+		$fields = apply_filters( 'smack/pre_render_fields', $fields, $post_id );
 		//$fields = array_filter( $fields );
 		
 		if( $fields ) {
@@ -855,7 +855,7 @@ class PostView
 				//add_action( 'save_post', array(self::$instance,'save_amenities') );
 			}
 		}
-		do_action( 'acf/render_fields', $fields, $post_id );
+		do_action( 'smack/render_fields', $fields, $post_id );
 	}
 
 	public static function renderFieldWrap( $field, $element = 'div', $instruction = 'label' , $postID, $screen) {
@@ -908,7 +908,7 @@ class PostView
 		$wrapper['class'] = str_replace( 'field-field-', 'field-', $wrapper['class'] );
 		
 		if( $field['wrapper'] ) {
-			$wrapper = self::$instance->acf_merge_attributes( $wrapper, $field['wrapper'] );
+			$wrapper = self::$instance->smack_merge_attributes( $wrapper, $field['wrapper'] );
 		}
 		
 		$width = self::$groupInst->extractVar( $wrapper, 'width' );
@@ -924,14 +924,17 @@ class PostView
 		
 		global $post;
 		$attributes_html = self::$instance->escAttrs( $wrapper );
-		// echo "<$element $attributes_html>" . "\n";
-		// if( $element !== 'td' ) {
-		// 	echo "<$inner_element class=\"acf-label\">" . "\n";
-		// 	self::$instance->renderFieldLabel( $field );
+
+
+		echo "<$element $attributes_html>" . "\n";
+		if( $element !== 'td' ) {
+			echo "<$inner_element class=\"smack-label\">" . "\n";
+			self::$instance->renderFieldLabel( $field );
 				
-		// 	echo "</$inner_element>" . "\n";
-		// }
-		// echo "<$inner_element class=\"acf-input\">" . "\n";
+			echo "</$inner_element>" . "\n";
+		}
+		echo "<$inner_element class=\"smack-input\">" . "\n";
+
 
 		$current_screen = get_current_screen();
 		$smack_field_label = $field['label'];
@@ -946,7 +949,7 @@ class PostView
 			$required_message = 'false';
 		}
 		// $required_message = !empty($check_for_required) ? $check_for_required : 'false';
-                
+	
 		if($screen == 'user'){
 			global $user_id;
 			$smack_field_value = get_user_meta( $user_id, $smack_field_name, true );
@@ -1442,6 +1445,15 @@ class PostView
 				$get_image_url = '';
 			}
 
+			?>
+				<script>
+					var imageId = "<?php echo $smack_field_value; ?>";
+					jQuery(document).ready(function($){
+						$("#upload_image_hidden").val(imageId);
+					});					
+				</script>
+			<?php
+
 			if(!empty($field['preview_size']['value'])){
 				if($field['preview_size']['value'] == 'thumbnail'){
 					$image_width = $image_height = '150px';
@@ -1693,7 +1705,7 @@ class PostView
 					<span aria-hidden="true">&times;</span>
 				</button>
 				<div class="file-icon">
-					<img data-name="icon" src="<?php echo $file_dummy_image; ?>" alt="" title="acfsupwork1">
+					<img data-name="icon" src="<?php echo $file_dummy_image; ?>" alt="" title="smackupwork1">
 				</div>
 				<div class="file-info">
 					<p>
@@ -1998,7 +2010,7 @@ class PostView
 		return $taxo_arr;
 	}
 
-	public function acf_get_file_input( $attrs = array() ) {	
+	public function smack_get_file_input( $attrs = array() ) {	
 		return sprintf( '<input type="file" %s/>', self::$instance->escAttrs($attrs) );
 	}
 
@@ -2317,6 +2329,7 @@ class PostView
 
 	public function saveFieldsMeta($post_id, $type){
 		$get_array_keys = array_keys($_POST);
+	
 		foreach($get_array_keys as $all_post_values){
 			if (strpos($all_post_values, 'wp-smack-') !== false) {
 
@@ -2407,7 +2420,7 @@ class PostView
 		}
 	}
 
-	public static function acf_esc_html( $string = '' ) {
+	public static function smack_esc_html( $string = '' ) {
 		$string = strval($string);
 		
 		if( strpos($string, '<script') !== false ) {
@@ -2423,19 +2436,19 @@ class PostView
 		$label = $field['label'];
 		
 		if( $context == 'admin' && $label === '' ) {
-			$label = __('(no label)', 'acf');
+			$label = __('(no label)', 'smack');
 		}
 		
 		if( $field['required'] ) {
-			$label .= ' <span class="acf-required">*</span>';
+			$label .= ' <span class="smack-required">*</span>';
 		}
-		$label = apply_filters( "acf/get_field_label", $label, $field, $context );
+		$label = apply_filters( "smack/get_field_label", $label, $field, $context );
 		
 		// Return label.
 		return $label;
 	}
 
-	public static function acf_merge_attributes( $array1, $array2 ) {
+	public static function smack_merge_attributes( $array1, $array2 ) {
 		
 		// Merge together attributes.
 		$array3 = array_merge( $array1, $array2 );
@@ -2465,15 +2478,15 @@ class PostView
 			$field['name'] = "{$field['prefix']}[{$field['name']}]";
 		}
 		
-		$field['id'] =self::$instance-> acf_idify( $field['name'] );
+		$field['id'] =self::$instance-> smack_idify( $field['name'] );
 		$field['_prepare'] = true;	
-		$field = apply_filters( "acf/prepare_field", $field );
+		$field = apply_filters( "smack/prepare_field", $field );
 		
 		// return
 		return $field;
 	}
 
-    public static function acf_idify( $str = '' ) {
+    public static function smack_idify( $str = '' ) {
 		return str_replace(array('][', '[', ']'), array('-', '-', ''), strtolower($str));
     }
 
@@ -2560,9 +2573,9 @@ class PostView
 			return self::$instance->postDeleteValue( $postId, $field );
 		}
 
-		$return = acf_update_metadata( $postId, $field['name'], $value );
+		$return = smack_update_metadata( $postId, $field['name'], $value );
 		self::$instance->postUpdateMetadata( $postId, $field['name'], $field['key'], true );
-		acf_flush_value_cache( $postId, $field['name'] );
+		smack_flush_value_cache( $postId, $field['name'] );
 		return $return;
 	}
 
@@ -2623,7 +2636,7 @@ class PostView
 		}
 
 		if( $type === 'option' ) {
-			$autoload = (bool) acf_get_setting('autoload');
+			$autoload = (bool) smack_get_setting('autoload');
 			return delete_option( "{$prefix}{$id}_{$name}" );
 
 		} else {
