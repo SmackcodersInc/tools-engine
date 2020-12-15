@@ -12,6 +12,7 @@ export default class PageLinkComponent extends Component {
                 pagelinkFieldName: this.props.pagelinkFieldName,
                 pagelinkFieldLabel: this.props.pagelinkFieldLabel,
                 pageLinkFieldInstructions: this.props.pageLinkFieldInstructions, 
+                postType:"user"
             }
     }
 
@@ -19,20 +20,40 @@ export default class PageLinkComponent extends Component {
         {console.log("Inside pagelink Field", this.state.selectedOption)}
     
         return(
-          <div className='form-group'>
-            <label style={{fontWeight: "bold"}} for="pagelink">{this.state.pagelinkFieldLabel}</label><br></br>
-            {(this.state.pageLinkFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.pageLinkFieldInstructions}</p> : ""}
-            <input type="hidden" id="pagelink-hidden" name={this.state.pagelinkFieldName}  value={JSON.stringify(this.state.selectedOption)}></input>   
-            <Select
-                onChange={(value) => {this.setState({selectedOption: value})}}
-                isMulti = {true}
-                //name={this.state.pagelinkFieldName}
-                options={this.state.pagelinkField}
-                value = {this.state.selectedOption}
-                className="basic-multi-select"
-                classNamePrefix="select"
-            />
-          </div> 
+            (this.state.postType === "post") ?
+            <div className='form-group'>
+              <label style={{fontWeight: "bold"}} for="pagelink">{this.state.pagelinkFieldLabel}</label><br></br>
+              {(this.state.pageLinkFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.pageLinkFieldInstructions}</p> : ""}
+              <input type="hidden" id="pagelink-hidden" name={this.state.pagelinkFieldName}  value={JSON.stringify(this.state.selectedOption)}></input>   
+              <Select
+                  onChange={(value) => {this.setState({selectedOption: value})}}
+                  isMulti = {true}
+                  //name={this.state.pagelinkFieldName}
+                  options={this.state.pagelinkField}
+                  value = {this.state.selectedOption}
+                  className="basic-multi-select"
+                  classNamePrefix="select"
+              />
+            </div>
+            :
+            <table className="form-table">
+                  <tr>
+                  <th style={{fontWeight: "bold"}} for="pagelink">{this.state.pagelinkFieldLabel}</th>
+                    {(this.state.pageLinkFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.pageLinkFieldInstructions}</p> : ""}
+                    <td>
+                      <input type="hidden" id="pagelink-hidden" name={this.state.pagelinkFieldName}  value={JSON.stringify(this.state.selectedOption)}></input>   
+                      <Select
+                          onChange={(value) => {this.setState({selectedOption: value})}}
+                          isMulti = {true}
+                          //name={this.state.pagelinkFieldName}
+                          options={this.state.pagelinkField}
+                          value = {this.state.selectedOption}
+                          className="basic-multi-select regular-text"
+                          classNamePrefix="select"
+                      />  
+                    </td>             
+                  </tr>
+            </table> 
         )
     }
 }
