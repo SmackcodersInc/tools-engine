@@ -15,15 +15,15 @@ export default class RangeComponent extends Component {
             maximumRange: 100,
             rangeFieldInstructions: this.props.rangeFieldInstructions,                
             rangeFieldPrepend: this.props.rangeFieldPrepend,
-            rangeFieldAppend: this.props.rangeFieldAppend,  
-            postType: "user",              
+            rangeFieldAppend: this.props.rangeFieldAppend,
+            rangeFieldPageType: this.props.rangeFieldPageType,               
         }    
     }
 
     render() {
         {console.log("Inside Range Field")}
         return(
-            (this.state.postType === "post") ?
+            (this.state.rangeFieldPageType === "post") ?
             <div className="wp-ultimate-custom-fields" id="range">
                 <label style={{fontWeight: "bold"}} for="range">{this.state.rangeFieldLabel}</label><br></br>                
                 {(this.state.rangeFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.rangeFieldInstructions}</p> : ""}

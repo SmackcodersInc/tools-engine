@@ -13,7 +13,7 @@ export default class SelectComponent extends Component {
             selectFieldValue: JSON.parse(this.props.selectFieldValue),
             selectFieldInstructions: this.props.selectFieldInstructions, 
             selectFieldOptions: JSON.parse(this.props.selectFieldOptions),
-            postType: "user",           
+            selectFieldPageType: this.props.selectFieldPageType,             
         }   
     }
 
@@ -21,7 +21,7 @@ export default class SelectComponent extends Component {
         {console.log("Inside select Field")}
         {console.log("select array", this.state.selectFieldOptions)}
         return(
-            (this.state.postType === "post") ?
+            (this.state.selectFieldPageType === "post") ?
             <div className="wp-ultimate-custom-fields" id="select">
                 <label style={{fontWeight: "bold"}} for="select">{this.state.selectFieldLabel}</label><br></br>                
                 {(this.state.selectFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.selectFieldInstructions}</p> : ""}

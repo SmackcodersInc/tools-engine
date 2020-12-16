@@ -22,7 +22,7 @@ export default class RelationalComponent extends Component {
 
 	        showMaximumAlertMessage: false,
             relationalFieldMaximumPosts: this.props.relationalFieldMaximumPosts,
-            postType:"user"
+            relationalFieldPageType: this.props.relationalFieldPageType,
         }   
     }
 
@@ -84,7 +84,7 @@ export default class RelationalComponent extends Component {
         {console.log("showMaximumAlertMessage", this.state.showMaximumAlertMessage)}
 
         return(
-            (this.state.postType === "post") ?
+            (this.state.relationalFieldPageType === "post") ?
             <div className="wp-ultimate-custom-fields" style={{height:300}} id="relationship">
                 <label style={{fontWeight: "bold"}} for="select">{this.state.relationalFieldLabel}</label><br></br>  
                 {(this.state.relationalFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.relationalFieldInstructions}</p> : ""}

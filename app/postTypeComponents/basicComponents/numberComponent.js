@@ -15,7 +15,7 @@ export default class NumberComponent extends Component {
             numberFieldInstructions: this.props.numberFieldInstructions,              
             numberFieldPrepend: this.props.numberFieldPrepend,
             numberFieldAppend: this.props.numberFieldAppend, 
-            postType: "user",           
+            numberFieldPageType: this.props.numberFieldPageType,              
         }    
     }
 
@@ -39,7 +39,7 @@ export default class NumberComponent extends Component {
     render() {
         {console.log("Inside Number Field")}
         return(
-            (this.state.postType === "post") ?
+            (this.state.numberFieldPageType === "post") ?
             
             <div className="wp-ultimate-custom-fields" id="number">
                 <label style={{fontWeight: "bold"}} for="number">{this.state.numberFieldLabel}</label><br></br>                

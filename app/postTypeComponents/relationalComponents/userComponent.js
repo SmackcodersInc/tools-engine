@@ -12,7 +12,7 @@ export default class UserComponent extends Component {
                 userFieldName: this.props.userFieldName,
                 userFieldLabel: this.props.userFieldLabel,
                 userFieldInstructions: this.props.userFieldInstructions, 
-                postType:"user"
+                userFieldPageType: this.props.userFieldPageType, 
             }
     }
 
@@ -20,7 +20,7 @@ export default class UserComponent extends Component {
         {console.log("Inside User Field", this.state.selectedOption)}
     
         return(
-          (this.state.postType === "post") ?
+          (this.state.userFieldPageType === "post") ?
           <div className='form-group'>
             <label style={{fontWeight: "bold"}} for="user">{this.state.userFieldLabel}</label><br></br>
             {(this.state.userFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.userFieldInstructions}</p> : ""}

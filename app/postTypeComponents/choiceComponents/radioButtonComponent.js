@@ -14,7 +14,7 @@ export default class RadioButtonComponent extends Component {
             radioButtonFieldInstructions: this.props.radioButtonFieldInstructions,
             radioButtonFieldLayout: this.props.radioButtonFieldLayout, 
             radioButtonFieldOptions: JSON.parse(this.props.radioButtonFieldOptions),
-            postType:"user"             
+            radioButtonFieldPageType: this.props.radioButtonFieldPageType,                 
         }    
     }
 
@@ -29,7 +29,7 @@ export default class RadioButtonComponent extends Component {
     render() {
         {console.log("Inside Radio Field")}
         return(
-            (this.state.postType === "post") ?
+            (this.state.radioButtonFieldPageType === "post") ?
             <div className="wp-ultimate-custom-fields" id="radioButton">
                 <label style={{fontWeight: "bold"}} for="radioButton">{this.state.radioButtonFieldLabel}</label><br></br>                
                 {(this.state.radioButtonFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.radioButtonFieldInstructions}</p> : ""}

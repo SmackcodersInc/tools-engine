@@ -15,7 +15,7 @@ export default class EmailComponent extends Component {
             emailFieldInstructions: this.props.emailFieldInstructions,             
             emailFieldPrepend: this.props.emailFieldPrepend,
             emailFieldAppend: this.props.emailFieldAppend, 
-            postType:"user",            
+            emailFieldPageType: this.props.emailFieldPageType,             
         }    
     }
 
@@ -39,7 +39,7 @@ export default class EmailComponent extends Component {
     render() {
         {console.log("Inside Email Field")}
         return(
-            (this.state.postType === "post") ?
+            (this.state.emailFieldPageType === "post") ?
             <div className="wp-ultimate-custom-fields" id="email">
                 <label style={{fontWeight: "bold"}} for="email">{this.state.emailFieldLabel}</label><br></br>                
                 {(this.state.emailFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.emailFieldInstructions}</p> : ""}

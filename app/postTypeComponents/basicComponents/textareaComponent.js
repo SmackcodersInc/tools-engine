@@ -12,15 +12,15 @@ export default class TextAreaComponent extends Component {
             textareaFieldName: this.props.textareaFieldName,
             textareaFieldValue: this.props.textareaFieldValue,
             textareaFieldPlaceholder: this.props.textareaFieldPlaceholder,
-            textareaFieldInstructions: this.props.textareaFieldInstructions,   
-            postType: "user"               
+            textareaFieldInstructions: this.props.textareaFieldInstructions, 
+            textareaFieldPageType: this.props.textareaFieldPageType,                    
         }    
     }
 
     render() {
         {console.log("Inside Textarea Field", this.state.textareaFieldValue)}
         return(
-            (this.state.postType ==="post") ?
+            (this.state.textareaFieldPageType ==="post") ?
             <div className="wp-ultimate-custom-fields" id="textarea">
                 <label style={{fontWeight: "bold"}} for="textarea">{this.props.textareaFieldLabel}</label><br></br>                
                 {(this.state.textareaFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldInstructions}</p> : ""}

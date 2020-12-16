@@ -14,7 +14,7 @@ export default class TaxonomyComponent extends Component {
             taxonomyFieldOptions: JSON.parse(this.props.taxonomyFieldOptions),
             taxonomyFieldInstructions: this.props.taxonomyFieldInstructions, 
             selectedOptions: [],
-            posttype:"user"          
+            taxonomyFieldPageType: this.props.taxonomyFieldPageType,      
         }   
     }
 
@@ -42,7 +42,7 @@ export default class TaxonomyComponent extends Component {
         {console.log("Inside checkbox Field")}
         {console.log("select array length", this.state.taxonomyFieldValue.length)}
         return(
-            (this.state.postType === "post") ?
+            (this.state.taxonomyFieldPageType === "post") ?
             <div className="checkbox" id="taxonomy">
                 <label style={{fontWeight: "bold"}} for="taxonomy">{this.state.taxonomyFieldLabel}</label><br></br>                
                 {(this.state.taxonomyFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.taxonomyFieldInstructions}</p> : ""}

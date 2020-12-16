@@ -13,14 +13,14 @@ export default class UrlComponent extends Component {
             urlFieldValue: this.props.urlFieldValue,
             urlFieldPlaceholder: this.props.urlFieldPlaceholder,
             urlFieldInstructions: this.props.urlFieldInstructions, 
-            postType: "user"            
+            urlFieldPageType: this.props.urlFieldPageType,               
         }    
     }
 
     render() {
         {console.log("Inside URL Field")}
         return(
-            (this.state.postType === "post") ?
+            (this.state.urlFieldPageType === "post") ?
             <div className="wp-ultimate-custom-fields" id="url">
                 <label style={{fontWeight: "bold"}} for="url">{this.state.urlFieldLabel}</label><br></br>                
                 {(this.state.urlFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.urlFieldInstructions}</p> : ""}

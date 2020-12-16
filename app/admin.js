@@ -182,6 +182,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         textFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         textFieldPrepend={document.getElementById(divTagNames[i].id).getAttribute('data-prepend')}
                         textFieldAppend={document.getElementById(divTagNames[i].id).getAttribute('data-append')}
+                        textFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         textFieldRequired={document.getElementById(divTagNames[i].id).getAttribute('data-required')}
                         textFieldRequiredAlert={document.getElementById(divTagNames[i].id).getAttribute('data-required-alert')}
                         />
@@ -215,6 +216,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         textareaFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         textareaFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
                         textareaFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        textareaFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -248,6 +250,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         numberFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         numberFieldPrepend={document.getElementById(divTagNames[i].id).getAttribute('data-prepend')}
                         numberFieldAppend={document.getElementById(divTagNames[i].id).getAttribute('data-append')}
+                        numberFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -280,6 +283,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         rangeFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         rangeFieldPrepend={document.getElementById(divTagNames[i].id).getAttribute('data-prepend')}
                         rangeFieldAppend={document.getElementById(divTagNames[i].id).getAttribute('data-append')}
+                        rangeFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -313,6 +317,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         emailFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         emailFieldPrepend={document.getElementById(divTagNames[i].id).getAttribute('data-prepend')}
                         emailFieldAppend={document.getElementById(divTagNames[i].id).getAttribute('data-append')}
+                        emailFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -344,6 +349,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         urlFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         urlFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
                         urlFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        urlFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -377,6 +383,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         passwordFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         passwordFieldPrepend={document.getElementById(divTagNames[i].id).getAttribute('data-prepend')}
                         passwordFieldAppend={document.getElementById(divTagNames[i].id).getAttribute('data-append')}
+                        passwordFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -408,6 +415,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         postobjectFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         postobjectFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
                         postobjectFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        postobjectFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -439,6 +447,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         pagelinkFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         pagelinkFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
                         pageLinkFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        pageLinkFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -470,6 +479,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         userFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         userFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
                         userFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        userFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -501,6 +511,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         taxonomyFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         taxonomyFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
                         taxonomyFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        taxonomyFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -532,6 +543,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         linkFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         linkFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
                         linkFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        linkFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -563,6 +575,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         selectFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         selectFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
                         selectFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        selectFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -598,6 +611,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         relationalFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         relationalFieldMaximumPosts={document.getElementById(divTagNames[i].id).getAttribute('data-maximum')}
                         //relationalFieldMinimumPosts={document.getElementById(divTagNames[i].id).getAttribute('data-minimum')}
+                        relationalFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -630,6 +644,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         checkboxFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
                         checkboxFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         checkboxFieldLayout={document.getElementById(divTagNames[i].id).getAttribute('data-layout')}
+                        checkboxFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -662,6 +677,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         radioButtonFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
                         radioButtonFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         radioButtonFieldLayout={document.getElementById(divTagNames[i].id).getAttribute('data-layout')}
+                        radioButtonFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -693,6 +709,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         trueFalseFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         trueFalseFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         trueFalseFieldMessage={document.getElementById(divTagNames[i].id).getAttribute('data-message')}
+                        trueFalseFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -724,6 +741,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         buttonGroupFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         buttonGroupFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
                         buttonGroupFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        buttonGroupFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -755,6 +773,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             dateFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                             dateFieldDisplayFormat={document.getElementById(divTagNames[i].id).getAttribute('data-display-format')}
                             dateFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                            dateFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -787,6 +806,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             dateTimeFieldDisplayDate={document.getElementById(divTagNames[i].id).getAttribute('data-display-format-date')}
                             dateTimeFieldDisplayTime={document.getElementById(divTagNames[i].id).getAttribute('data-display-format-time')}
                             dateTimeFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                            dateTimeFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -818,6 +838,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             timeFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                             timeFieldDisplayFormat={document.getElementById(divTagNames[i].id).getAttribute('data-display-format')}
                             timeFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                            timeFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -848,6 +869,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             colorFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                             colorFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                             colorFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                            colorFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -878,6 +900,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             wysiwygFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                             wysiwygFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                             wysiwygFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                            wysiwygFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -907,6 +930,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         messageFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         messageFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         messageFieldEscapeHtml={document.getElementById(divTagNames[i].id).getAttribute('data-escapehtml')}
+                        messageFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
