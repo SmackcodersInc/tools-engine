@@ -15,7 +15,7 @@ export default class NumberComponent extends Component {
             numberFieldInstructions: this.props.numberFieldInstructions,              
             numberFieldPrepend: this.props.numberFieldPrepend,
             numberFieldAppend: this.props.numberFieldAppend, 
-            postType: "user",           
+            postType: "category_edit",           
         }    
     }
 
@@ -71,6 +71,7 @@ export default class NumberComponent extends Component {
                 </div>            
             </div>
             :
+            (this.state.postType === "user") ?
             <table className="form-table">
                 <tr>
                     <th style={{fontWeight: "bold"}} for="number">{this.state.numberFieldLabel}</th><br></br>                
@@ -88,6 +89,44 @@ export default class NumberComponent extends Component {
                     </td>
                 </tr>
             </table>
+            :
+            (this.state.postType === "category") ?
+            <div className="wp-ultimate-custom-fields" id="number">
+                <label style={{fontWeight: "bold"}} for="number">{this.state.numberFieldLabel}</label>               
+                {(this.state.numberFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.numberFieldInstructions}</p> : ""}             
+                    <input 
+                        size="35"
+                        type="number" 
+                        id="number" 
+                        name={this.state.numberFieldName} 
+                        value={this.state.numberFieldValue} 
+                        placeholder={this.state.numberFieldPlaceholder} 
+                        onChange={(event)=>{this.setState({numberFieldValue: event.target.value}); }} 
+                    />            
+            </div>
+            :
+            (this.state.postType === "category_edit") ?
+            <table className="form-table">
+                <tr>
+                    <th style={{fontWeight: "bold"}} for="number">{this.state.numberFieldLabel}</th><br></br>                
+                    {(this.state.numberFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.numberFieldInstructions}</p> : ""} 
+                    <td>
+                        <input
+                            size="65" 
+                            type="number" 
+                            id="number" 
+                            name={this.state.numberFieldName} 
+                            value={this.state.numberFieldValue} 
+                            placeholder={this.state.numberFieldPlaceholder} 
+                            onChange={(event)=>{this.setState({numberFieldValue: event.target.value}); }} 
+                        />    
+                    </td>
+                </tr>
+            </table>
+            :
+            <div>
+
+            </div>
         )
     }
 }

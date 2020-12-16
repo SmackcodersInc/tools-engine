@@ -16,7 +16,7 @@ export default class RangeComponent extends Component {
             rangeFieldInstructions: this.props.rangeFieldInstructions,                
             rangeFieldPrepend: this.props.rangeFieldPrepend,
             rangeFieldAppend: this.props.rangeFieldAppend,  
-            postType: "user",              
+            postType: "category_edit",              
         }    
     }
 
@@ -32,10 +32,8 @@ export default class RangeComponent extends Component {
                         <div className="mt-2 mr-2">{this.state.rangeFieldPrepend}</div>
                     : ""
                     }
-
                     <input className="form-control range-width" type="range" id="range" min={this.state.minimumRange} max={this.state.maximumRange} name={this.state.rangeFieldName} value={this.state.rangeFieldValue} onChange={(event)=>{this.setState({rangeFieldValue: event.target.value}); }} />                
-                    <input className="form-control number-width" type="number" value={this.state.rangeFieldValue} onChange={(event)=>{this.setState({rangeFieldValue: event.target.value}); }}/>
-                
+                    <input className="form-control number-width" type="number" value={this.state.rangeFieldValue} onChange={(event)=>{this.setState({rangeFieldValue: event.target.value}); }}/>                
                     {(this.state.rangeFieldAppend) !== "" ?
                         <div className="mt-2 ml-2">{this.state.rangeFieldAppend}</div>
                     : ""
@@ -43,6 +41,7 @@ export default class RangeComponent extends Component {
                 </div>
             </div>
             :
+            (this.state.postType === "post") ?
             <table className="form-table">
                 <tr>
                     <th style={{fontWeight: "bold"}} for="range">{this.state.rangeFieldLabel}</th><br></br>                
@@ -67,7 +66,55 @@ export default class RangeComponent extends Component {
                    </td>
                 </tr>
             </table>
+            :
+            (this.state.postType === "category") ?
+            <div className="wp-ultimate-custom-fields" id="range">
+                <label style={{fontWeight: "bold"}} for="range">{this.state.rangeFieldLabel}</label>               
+                {(this.state.rangeFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.rangeFieldInstructions}</p> : ""}
+                <div className="d-flex">
+                    {(this.state.rangeFieldPrepend) !== "" ?
+                        <div className="mt-2 mr-2">{this.state.rangeFieldPrepend}</div>
+                    : ""
+                    }
+                    <input width="20" type="range" id="range" min={this.state.minimumRange} max={this.state.maximumRange} name={this.state.rangeFieldName} value={this.state.rangeFieldValue} onChange={(event)=>{this.setState({rangeFieldValue: event.target.value}); }} />                
+                    <input className="form-control ml-2" type="number" style={{width:"3.9em"}} value={this.state.rangeFieldValue} onChange={(event)=>{this.setState({rangeFieldValue: event.target.value}); }}/>
+                    {(this.state.rangeFieldAppend) !== "" ?
+                        <div className="mt-2 ml-2">{this.state.rangeFieldAppend}</div>
+                    : ""
+                    }
+                </div>
+            </div>
+            :
+            (this.state.postType === "category_edit") ?
+            <table className="form-table">
+                <tr>
+                    <th style={{fontWeight: "bold"}} for="range">{this.state.rangeFieldLabel}</th><br></br>                
+                    {(this.state.rangeFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.rangeFieldInstructions}</p> : ""}
+                    <td>
+                        <input 
+                            size="45"
+                            type="range" 
+                            id="range" 
+                            min={this.state.minimumRange} 
+                            max={this.state.maximumRange} 
+                            name={this.state.rangeFieldName} 
+                            value={this.state.rangeFieldValue} 
+                            onChange={(event)=>{this.setState({rangeFieldValue: event.target.value}); }} 
+                        />               
+                        <input 
+                            style={{width:"3.9em"}}
+                            className="ml-2"
+                            type="number" 
+                            value={this.state.rangeFieldValue} 
+                            onChange={(event)=>{this.setState({rangeFieldValue: event.target.value}); }}
+                        />
+                   </td>
+                </tr>
+            </table>
+            :
+            <div>
 
+            </div>
         )
     }
 }

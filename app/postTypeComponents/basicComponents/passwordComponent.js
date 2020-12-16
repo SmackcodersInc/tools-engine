@@ -15,7 +15,7 @@ export default class PasswordComponent extends Component {
             passwordFieldInstructions: this.props.passwordFieldInstructions,              
             passwordFieldPrepend: this.props.passwordFieldPrepend,
             passwordrFieldAppend: this.props.passwordrFieldAppend, 
-            postType:"user" ,                 
+            postType:"category_edit" ,                 
         }    
     }
 
@@ -72,6 +72,7 @@ export default class PasswordComponent extends Component {
                 </div>              
             </div>
             :
+            (this.state.postType === "user") ?
             <table className="form-table">
                 <tr className="float-left">
                     <th style={{fontWeight: "bold"}} for="password">{this.state.passwordFieldLabel}</th>                
@@ -89,6 +90,44 @@ export default class PasswordComponent extends Component {
                     </td>
                 </tr>
             </table>
+            :
+            (this.state.postType === "category") ?
+            <div className="wp-ultimate-custom-fields" id="password">
+                <label style={{fontWeight: "bold"}} for="password">{this.state.passwordFieldLabel}</label>              
+                {(this.state.passwordFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.passwordFieldInstructions}</p> : ""}
+                <input 
+                    size="35"
+                    type="password" 
+                    id="password" 
+                    name={this.state.passwordFieldName} 
+                    value={this.state.passwordFieldValue} 
+                    placeholder={this.state.passwordFieldPlaceholder} 
+                    onChange={(event)=>{this.setState({passwordFieldValue: event.target.value}); }} 
+                />    
+            </div>
+            :
+            (this.state.postType === "category_edit") ?
+            <table className="form-table">
+                <tr className="float-left">
+                    <th style={{fontWeight: "bold"}} for="password">{this.state.passwordFieldLabel}</th>                
+                    {(this.state.passwordFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.passwordFieldInstructions}</p> : ""}
+                    <td>
+                        <input 
+                            size="65" 
+                            type="password" 
+                            id="password" 
+                            name={this.state.passwordFieldName} 
+                            value={this.state.passwordFieldValue} 
+                            placeholder={this.state.passwordFieldPlaceholder} 
+                            onChange={(event)=>{this.setState({passwordFieldValue: event.target.value}); }} 
+                        />        
+                    </td>
+                </tr>
+            </table>
+            :
+            <div>
+
+            </div>
         )
     }
 }

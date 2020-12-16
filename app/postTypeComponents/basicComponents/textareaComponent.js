@@ -13,7 +13,7 @@ export default class TextAreaComponent extends Component {
             textareaFieldValue: this.props.textareaFieldValue,
             textareaFieldPlaceholder: this.props.textareaFieldPlaceholder,
             textareaFieldInstructions: this.props.textareaFieldInstructions,   
-            postType: "user"               
+            postType: "category_edit"               
         }    
     }
 
@@ -36,6 +36,7 @@ export default class TextAreaComponent extends Component {
                 />                
             </div>
             :
+            (this.state.postType ==="user") ?
             <table className="form-table">
                 <tr>
                     <th style={{fontWeight: "bold"}} for="textarea">{this.props.textareaFieldLabel}</th><br></br>                
@@ -52,7 +53,45 @@ export default class TextAreaComponent extends Component {
                         />
                     </td>
                 </tr>            
-            </table>                 
+            </table>   
+            :
+            (this.state.postType ==="category") ?
+            <div className="wp-ultimate-custom-fields" id="textarea">
+                <label style={{fontWeight: "bold"}} for="textarea">{this.props.textareaFieldLabel}</label>               
+                {(this.state.textareaFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldInstructions}</p> : ""}
+                <textarea 
+                    rows="3" 
+                    cols="35"  
+                    id="textarea" 
+                    name={this.state.textareaFieldName} 
+                    value={this.state.textareaFieldValue} 
+                    placeholder={this.state.textareaFieldPlaceholder}
+                    onChange={(event)=>{this.setState({textareaFieldValue: event.target.value}); }} 
+                />                
+            </div> 
+            :
+            (this.state.postType ==="category_edit") ?
+            <table className="form-table">
+                <tr>
+                    <th style={{fontWeight: "bold"}} for="textarea">{this.props.textareaFieldLabel}</th><br></br>                
+                    {(this.state.textareaFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldInstructions}</p> : ""}
+                    <td>
+                        <textarea 
+                            rows="5" 
+                            cols="65"  
+                            id="textarea" 
+                            name={this.state.textareaFieldName} 
+                            value={this.state.textareaFieldValue} 
+                            placeholder={this.state.textareaFieldPlaceholder}
+                            onChange={(event)=>{this.setState({textareaFieldValue: event.target.value}); }} 
+                        />
+                    </td>
+                </tr>            
+            </table> 
+            :
+            <div>
+
+            </div>            
         )
     }
 }

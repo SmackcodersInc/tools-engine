@@ -926,14 +926,14 @@ class PostView
 		$attributes_html = self::$instance->escAttrs( $wrapper );
 
 
-		echo "<$element $attributes_html>" . "\n";
-		if( $element !== 'td' ) {
-			echo "<$inner_element class=\"smack-label\">" . "\n";
-			self::$instance->renderFieldLabel( $field );
+		// echo "<$element $attributes_html>" . "\n";
+		// if( $element !== 'td' ) {
+		// 	echo "<$inner_element class=\"smack-label\">" . "\n";
+		// 	self::$instance->renderFieldLabel( $field );
 				
-			echo "</$inner_element>" . "\n";
-		}
-		echo "<$inner_element class=\"smack-input\">" . "\n";
+		// 	echo "</$inner_element>" . "\n";
+		// }
+		// echo "<$inner_element class=\"smack-input\">" . "\n";
 
 
 		$current_screen = get_current_screen();

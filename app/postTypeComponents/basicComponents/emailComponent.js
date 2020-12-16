@@ -15,7 +15,7 @@ export default class EmailComponent extends Component {
             emailFieldInstructions: this.props.emailFieldInstructions,             
             emailFieldPrepend: this.props.emailFieldPrepend,
             emailFieldAppend: this.props.emailFieldAppend, 
-            postType:"user",            
+            postType:"category_edit",            
         }    
     }
 
@@ -72,6 +72,7 @@ export default class EmailComponent extends Component {
                 </div>                
             </div>
             :
+            (this.state.postType === "user") ?
             <table className="form-table">
                 <tr className="float-left">
                     <th style={{fontWeight: "bold"}} for="email">{this.state.emailFieldLabel}</th>                
@@ -89,6 +90,44 @@ export default class EmailComponent extends Component {
                     </td>
                 </tr>
             </table>
+            :
+            (this.state.postType === "category") ?
+            <div className="wp-ultimate-custom-fields" id="email">
+                <label style={{fontWeight: "bold"}} for="email">{this.state.emailFieldLabel}</label>               
+                {(this.state.emailFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.emailFieldInstructions}</p> : ""}
+                <input 
+                    size="35"
+                    type="email" 
+                    id="email" 
+                    name={this.state.emailFieldName} 
+                    value={this.state.emailFieldValue} 
+                    placeholder={this.state.emailFieldPlaceholder} 
+                    onChange={(event)=>{this.setState({emailFieldValue: event.target.value}); }} 
+                />                
+            </div>
+            :
+            (this.state.postType === "category_edit") ?
+            <table className="form-table">
+                <tr className="float-left">
+                    <th style={{fontWeight: "bold"}} for="email">{this.state.emailFieldLabel}</th>                
+                    {(this.state.emailFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.emailFieldInstructions}</p> : ""}
+                    <td>
+                        <input 
+                            size="65" 
+                            type="email" 
+                            id="email" 
+                            name={this.state.emailFieldName} 
+                            value={this.state.emailFieldValue} 
+                            placeholder={this.state.emailFieldPlaceholder} 
+                            onChange={(event)=>{this.setState({emailFieldValue: event.target.value}); }} 
+                        />        
+                    </td>
+                </tr>
+            </table>
+            :
+            <div>
+
+            </div>
         )
     }
 }
