@@ -239,7 +239,7 @@ export default class ImageComponent extends Component {
                                                         console.log("Display Components", this.context.displayComponents); }}>
                                 </Select>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Library</b></label><br></br>
                                 <input 
                                     type="radio" 
@@ -434,7 +434,7 @@ export default class ImageComponent extends Component {
                                         <label className="border mb-0 ">MB</label><br></br>
                                     </div>
                                 </div>
-                            </div>
+                            </div> */}
      
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="imagefiletype"><b>Allowed file types</b></label>
@@ -467,7 +467,7 @@ export default class ImageComponent extends Component {
 
                                 <br></br>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="imageconditional"><b>Conditional Logic</b></label><br></br>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch" for="imageconditionallogic">
@@ -563,7 +563,7 @@ export default class ImageComponent extends Component {
                                         </input>
                                     </div>
                                 </div>
-                            </div>
+                            </div> */}
                             <button 
                                 type="button" 
                                 className="btn btn-light btn-sm border float-right text-center" 
