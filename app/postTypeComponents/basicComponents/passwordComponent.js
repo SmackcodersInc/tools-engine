@@ -15,7 +15,7 @@ export default class PasswordComponent extends Component {
             passwordFieldInstructions: this.props.passwordFieldInstructions,              
             passwordFieldPrepend: this.props.passwordFieldPrepend,
             passwordrFieldAppend: this.props.passwordrFieldAppend, 
-            postType:"category_edit" ,                 
+            passwordFieldPageType: this.props.passwordFieldPageType,           
         }    
     }
 
@@ -39,7 +39,7 @@ export default class PasswordComponent extends Component {
     render() {
         {console.log("Inside Password Field")}
         return(
-            (this.state.postType === "post") ?
+            (this.state.passwordFieldPageType === "post") ?
             <div className="wp-ultimate-custom-fields" id="password">
                 <label style={{fontWeight: "bold"}} for="password">{this.state.passwordFieldLabel}</label><br></br>                
                 {(this.state.passwordFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.passwordFieldInstructions}</p> : ""}
@@ -72,7 +72,7 @@ export default class PasswordComponent extends Component {
                 </div>              
             </div>
             :
-            (this.state.postType === "user") ?
+            (this.state.passwordFieldPageType === "user") ?
             <table className="form-table">
                 <tr className="float-left">
                     <th style={{fontWeight: "bold"}} for="password">{this.state.passwordFieldLabel}</th>                
@@ -91,7 +91,7 @@ export default class PasswordComponent extends Component {
                 </tr>
             </table>
             :
-            (this.state.postType === "category") ?
+            (this.state.passwordFieldPageType === "taxonomy") ?
             <div className="wp-ultimate-custom-fields" id="password">
                 <label style={{fontWeight: "bold"}} for="password">{this.state.passwordFieldLabel}</label>              
                 {(this.state.passwordFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.passwordFieldInstructions}</p> : ""}
@@ -106,7 +106,7 @@ export default class PasswordComponent extends Component {
                 />    
             </div>
             :
-            (this.state.postType === "category_edit") ?
+            (this.state.passwordFieldPageType === "taxonomy-edit") ?
             <table className="form-table">
                 <tr className="float-left">
                     <th style={{fontWeight: "bold"}} for="password">{this.state.passwordFieldLabel}</th>                

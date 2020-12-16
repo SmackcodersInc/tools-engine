@@ -13,7 +13,7 @@ export default class ButtonGroupComponent extends Component {
             buttonGroupFieldValue: this.props.buttonGroupFieldValue,
             buttonGroupFieldOptions: JSON.parse(this.props.buttonGroupFieldOptions),
             buttonGroupFieldInstructions: this.props.buttonGroupFieldInstructions, 
-            postType:"user"            
+            buttonGroupFieldPageType: this.props.buttonGroupFieldPageType,          
         }   
     }
 
@@ -36,7 +36,7 @@ export default class ButtonGroupComponent extends Component {
         {console.log("Inside buttonGroup Field", this.state.buttonGroupFieldOptions)}
 
         return(
-            (this.state.postType === "post") ?
+            (this.state.buttonGroupFieldPageType === "post") ?
             <>
                 <label style={{fontWeight: "bold"}} for="checkbox">{this.state.buttonGroupFieldLabel}</label><br></br>                
                 {(this.state.buttonGroupFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.buttonGroupFieldInstructions}</p> : ""}

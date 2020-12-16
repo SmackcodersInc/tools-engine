@@ -12,7 +12,7 @@ export default class PageLinkComponent extends Component {
                 pagelinkFieldName: this.props.pagelinkFieldName,
                 pagelinkFieldLabel: this.props.pagelinkFieldLabel,
                 pageLinkFieldInstructions: this.props.pageLinkFieldInstructions, 
-                postType:"user"
+                pageLinkFieldPageType: this.props.pageLinkFieldPageType, 
             }
     }
 
@@ -20,7 +20,7 @@ export default class PageLinkComponent extends Component {
         {console.log("Inside pagelink Field", this.state.selectedOption)}
     
         return(
-            (this.state.postType === "post") ?
+            (this.state.pageLinkFieldPageType === "post") ?
             <div className='form-group'>
               <label style={{fontWeight: "bold"}} for="pagelink">{this.state.pagelinkFieldLabel}</label><br></br>
               {(this.state.pageLinkFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.pageLinkFieldInstructions}</p> : ""}

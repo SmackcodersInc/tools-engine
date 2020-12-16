@@ -13,7 +13,7 @@ export default class PostObjectComponent extends Component {
                 postobjectFieldName: this.props.postobjectFieldName,
                 postobjectFieldLabel: this.props.postobjectFieldLabel,
                 postobjectFieldInstructions: this.props.postobjectFieldInstructions, 
-                postType:"user",
+                postobjectFieldPageType: this.props.postobjectFieldPageType, 
             }
     }
 
@@ -21,7 +21,7 @@ export default class PostObjectComponent extends Component {
         {console.log("Inside postobject Field", this.state.selectedOption)}
     
         return(
-          (this.state.postType === "post") ?
+          (this.state.postobjectFieldPageType === "post") ?
           <div className='form-group'>
             <label style={{fontWeight: "bold"}} for="postobject">{this.state.postobjectFieldLabel}</label><br></br>
             {(this.state.postobjectFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.postobjectFieldInstructions}</p> : ""}

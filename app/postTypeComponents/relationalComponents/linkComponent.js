@@ -21,7 +21,7 @@ export default class LinkComponent extends Component {
                 linkFieldName: this.props.linkFieldName,
                 linkFieldLabel: this.props.linkFieldLabel,
                 linkFieldInstructions: this.props.linkFieldInstructions, 
-                postType:"user",
+                linkFieldPageType: this.props.linkFieldPageType, 
             
                 showModal: false,
                 showLink: (JSON.parse(this.props.linkFieldValue)[0].url !== "") ? false : true,
@@ -55,7 +55,7 @@ export default class LinkComponent extends Component {
         {console.log("Inside linkvalue", this.state.selectedLink)}
     
         return(
-            (this.state.postType === "post") ?
+            (this.state.linkFieldPageType === "post") ?
             <div className='form-group'>
                 <label style={{fontWeight: "bold"}} for="link">{this.state.linkFieldLabel}</label><br></br>
                 {(this.state.linkFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.linkFieldInstructions}</p> : ""}

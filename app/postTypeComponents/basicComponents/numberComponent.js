@@ -15,7 +15,7 @@ export default class NumberComponent extends Component {
             numberFieldInstructions: this.props.numberFieldInstructions,              
             numberFieldPrepend: this.props.numberFieldPrepend,
             numberFieldAppend: this.props.numberFieldAppend, 
-            postType: "category_edit",           
+            numberFieldPageType: this.props.numberFieldPageType,              
         }    
     }
 
@@ -39,7 +39,7 @@ export default class NumberComponent extends Component {
     render() {
         {console.log("Inside Number Field")}
         return(
-            (this.state.postType === "post") ?
+            (this.state.numberFieldPageType === "post") ?
             
             <div className="wp-ultimate-custom-fields" id="number">
                 <label style={{fontWeight: "bold"}} for="number">{this.state.numberFieldLabel}</label><br></br>                
@@ -71,7 +71,7 @@ export default class NumberComponent extends Component {
                 </div>            
             </div>
             :
-            (this.state.postType === "user") ?
+            (this.state.numberFieldPageType === "user") ?
             <table className="form-table">
                 <tr>
                     <th style={{fontWeight: "bold"}} for="number">{this.state.numberFieldLabel}</th><br></br>                
@@ -90,7 +90,7 @@ export default class NumberComponent extends Component {
                 </tr>
             </table>
             :
-            (this.state.postType === "category") ?
+            (this.state.numberFieldPageType === "taxonomy") ?
             <div className="wp-ultimate-custom-fields" id="number">
                 <label style={{fontWeight: "bold"}} for="number">{this.state.numberFieldLabel}</label>               
                 {(this.state.numberFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.numberFieldInstructions}</p> : ""}             
@@ -105,7 +105,7 @@ export default class NumberComponent extends Component {
                     />            
             </div>
             :
-            (this.state.postType === "category_edit") ?
+            (this.state.numberFieldPageType === "taxonomy-edit") ?
             <table className="form-table">
                 <tr>
                     <th style={{fontWeight: "bold"}} for="number">{this.state.numberFieldLabel}</th><br></br>                

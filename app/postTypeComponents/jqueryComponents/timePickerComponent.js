@@ -17,7 +17,7 @@ export default class TimePickerComponent extends Component {
             timeFieldValue: this.props.timeFieldValue,
             timeFieldDisplayFormat: this.props.timeFieldDisplayFormat,
             timeFieldInstructions: this.props.timeFieldInstructions,
-            postType:"user"            
+            timeFieldPageType: this.props.timeFieldPageType,             
         }  
         this.onChange = this.onChange.bind(this);    
     }
@@ -30,7 +30,7 @@ export default class TimePickerComponent extends Component {
     render() {
         {console.log("Inside TimePicker Field", this.state.timeFieldValue)}
         return(
-            (this.state.postType === "post") ?
+            (this.state.timeFieldPageType === "post") ?
             <div className="wp-ultimate-custom-fields" id="Timepicker">
                 <label style={{fontWeight: "bold"}} for="Timepicker">{this.state.timeFieldLabel}</label><br></br>                
                 {(this.state.timeFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.timeFieldInstructions}</p> : ""}

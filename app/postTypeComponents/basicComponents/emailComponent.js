@@ -15,7 +15,7 @@ export default class EmailComponent extends Component {
             emailFieldInstructions: this.props.emailFieldInstructions,             
             emailFieldPrepend: this.props.emailFieldPrepend,
             emailFieldAppend: this.props.emailFieldAppend, 
-            postType:"category_edit",            
+            emailFieldPageType: this.props.emailFieldPageType,             
         }    
     }
 
@@ -39,7 +39,7 @@ export default class EmailComponent extends Component {
     render() {
         {console.log("Inside Email Field")}
         return(
-            (this.state.postType === "post") ?
+            (this.state.emailFieldPageType === "post") ?
             <div className="wp-ultimate-custom-fields" id="email">
                 <label style={{fontWeight: "bold"}} for="email">{this.state.emailFieldLabel}</label><br></br>                
                 {(this.state.emailFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.emailFieldInstructions}</p> : ""}
@@ -72,7 +72,7 @@ export default class EmailComponent extends Component {
                 </div>                
             </div>
             :
-            (this.state.postType === "user") ?
+            (this.state.emailFieldPageType === "user") ?
             <table className="form-table">
                 <tr className="float-left">
                     <th style={{fontWeight: "bold"}} for="email">{this.state.emailFieldLabel}</th>                
@@ -91,7 +91,7 @@ export default class EmailComponent extends Component {
                 </tr>
             </table>
             :
-            (this.state.postType === "category") ?
+            (this.state.emailFieldPageType === "taxonomy") ?
             <div className="wp-ultimate-custom-fields" id="email">
                 <label style={{fontWeight: "bold"}} for="email">{this.state.emailFieldLabel}</label>               
                 {(this.state.emailFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.emailFieldInstructions}</p> : ""}
@@ -106,7 +106,7 @@ export default class EmailComponent extends Component {
                 />                
             </div>
             :
-            (this.state.postType === "category_edit") ?
+            (this.state.emailFieldPageType === "taxonomy-edit") ?
             <table className="form-table">
                 <tr className="float-left">
                     <th style={{fontWeight: "bold"}} for="email">{this.state.emailFieldLabel}</th>                

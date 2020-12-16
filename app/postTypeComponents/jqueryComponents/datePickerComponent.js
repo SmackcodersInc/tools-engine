@@ -14,7 +14,7 @@ export default class DatePickerComponent extends Component {
             dateFieldValue: this.props.dateFieldValue,
             dateFieldInstructions: this.props.dateFieldInstructions, 
             dateFieldDisplayFormat: this.props.dateFieldDisplayFormat,
-            postType:"user"             
+            dateFieldPageType: this.props.dateFieldPageType,                
         }
         this.handleDateChange = this.handleDateChange.bind(this);
     }
@@ -29,7 +29,7 @@ export default class DatePickerComponent extends Component {
         {console.log("Inside datepicker Field", this.state.dateFieldValue)}
        
         return(
-            (this.state.postType === "post") ?
+            (this.state.dateFieldPageType === "post") ?
             <div className="wp-ultimate-custom-fields" id="datepicker">
                 <label style={{fontWeight: "bold"}} for="datepicker">{this.state.dateFieldLabel}</label><br></br>
                 {(this.state.dateFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.dateFieldInstructions}</p> : ""}

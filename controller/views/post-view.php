@@ -837,7 +837,7 @@ class PostView
 	}
 	
 	public static function renderFields( $fields, $post_id = 0, $el = 'div', $instruction = 'label', $screen = null ) {
-		
+	
 		if( is_array($post_id) ) {
 			$args = func_get_args();
 			$fields = $args[1];
@@ -937,6 +937,23 @@ class PostView
 
 
 		$current_screen = get_current_screen();
+
+		if($current_screen->id == 'post'){
+			$page_type = 'post';
+		}
+		elseif($current_screen->base == 'edit-tags'){
+			$page_type = 'taxonomy';
+		}
+		elseif($current_screen->base == 'term'){
+			$page_type = 'taxonomy-edit';
+		}
+		elseif($current_screen->id == 'product'){
+			$page_type = 'product';
+		}
+		elseif($current_screen->id == 'user' || $current_screen->id == 'user-edit' || $current_screen->id == 'profile'){
+			$page_type = 'user';
+		}
+
 		$smack_field_label = $field['label'];
 		$smack_field_instructions = $field['instructions'];
 		$smack_field_name = 'wp-smack-'. $field['_name'];
@@ -989,7 +1006,8 @@ class PostView
 					data-required="<?php echo $is_required ?>"
 					data-required-alert="<?php echo $required_message ?>"
 					data-prepend="<?php echo $smack_field_prepend ?>"
-					data-append="<?php echo $smack_field_append ?>">
+					data-append="<?php echo $smack_field_append ?>"
+					data-page-type="<?php echo $page_type ?>">
 				</div>
 			<?php
 		}
@@ -1000,7 +1018,8 @@ class PostView
 					data-name="<?php echo $smack_field_name ?>" 
 					data-label="<?php echo $smack_field_label ?>" 
 					data-value="<?php echo $smack_field_value ?>"
-					data-instructions="<?php echo $smack_field_instructions ?>">
+					data-instructions="<?php echo $smack_field_instructions ?>"
+					data-page-type="<?php echo $page_type ?>">
 				</div>
 			<?php
 		}
@@ -1013,7 +1032,8 @@ class PostView
 					data-value="<?php echo $smack_field_value ?>"
 					data-instructions="<?php echo $smack_field_instructions ?>"
 					data-prepend="<?php echo $smack_field_prepend ?>"
-					data-append="<?php echo $smack_field_append ?>">
+					data-append="<?php echo $smack_field_append ?>"
+					data-page-type="<?php echo $page_type ?>">
 				</div>
 			<?php
 		}
@@ -1026,7 +1046,8 @@ class PostView
 					data-value="<?php echo $smack_field_value ?>"
 					data-instructions="<?php echo $smack_field_instructions ?>"
 					data-prepend="<?php echo $smack_field_prepend ?>"
-					data-append="<?php echo $smack_field_append ?>">
+					data-append="<?php echo $smack_field_append ?>"
+					data-page-type="<?php echo $page_type ?>">
 				</div>
 			<?php
 		}
@@ -1039,7 +1060,8 @@ class PostView
 					data-value="<?php echo $smack_field_value ?>"
 					data-instructions="<?php echo $smack_field_instructions ?>"
 					data-prepend="<?php echo $smack_field_prepend ?>"
-					data-append="<?php echo $smack_field_append ?>">
+					data-append="<?php echo $smack_field_append ?>"
+					data-page-type="<?php echo $page_type ?>">
 				</div>
 			<?php
 		}
@@ -1050,7 +1072,8 @@ class PostView
 					data-name="<?php echo $smack_field_name ?>" 
 					data-label="<?php echo $smack_field_label ?>" 
 					data-value="<?php echo $smack_field_value ?>"
-					data-instructions="<?php echo $smack_field_instructions ?>">
+					data-instructions="<?php echo $smack_field_instructions ?>"
+					data-page-type="<?php echo $page_type ?>">
 				</div>
 			<?php
 		}
@@ -1064,7 +1087,8 @@ class PostView
 					data-instructions="<?php echo $smack_field_instructions ?>" 
 					data-placeholder="<?php echo $smack_field_placeholder ?>"
 					data-prepend="<?php echo $smack_field_prepend ?>"
-					data-append="<?php echo $smack_field_append ?>">
+					data-append="<?php echo $smack_field_append ?>"
+					data-page-type="<?php echo $page_type ?>">
 				</div>
 			<?php
 		}
@@ -1097,7 +1121,8 @@ class PostView
 					data-label="<?php echo $smack_field_label ?>" 
 					data-value="<?php echo $smack_field_value ?>" 
 					data-instructions="<?php echo $smack_field_instructions ?>"
-					data-display-format="<?php echo $datepicker_display_format ?>">
+					data-display-format="<?php echo $datepicker_display_format ?>"
+					data-page-type="<?php echo $page_type ?>">
 				</div>
 			<?php
 		}
@@ -1138,7 +1163,8 @@ class PostView
 					data-value="<?php echo $smack_field_value ?>" 
 					data-instructions="<?php echo $smack_field_instructions ?>"
 					data-display-format-date="<?php echo $datetimepicker_display_date ?>" 
-					data-display-format-time="<?php echo $datetimepicker_display_time ?>">
+					data-display-format-time="<?php echo $datetimepicker_display_time ?>"
+					data-page-type="<?php echo $page_type ?>">
 				</div>
 			<?php
 		}
@@ -1170,7 +1196,8 @@ class PostView
 					data-label="<?php echo $smack_field_label ?>" 
 					data-value="<?php echo $smack_field_value ?>" 
 					data-instructions="<?php echo $smack_field_instructions ?>" 
-					data-display-format="<?php echo $timepicker_display_format ?>">
+					data-display-format="<?php echo $timepicker_display_format ?>"
+					data-page-type="<?php echo $page_type ?>">
 				</div>
 			<?php
 		}
@@ -1181,7 +1208,8 @@ class PostView
 					data-name="<?php echo $smack_field_name ?>" 
 					data-label="<?php echo $smack_field_label ?>" 
 					data-value="<?php echo $smack_field_value ?>"
-					data-instructions="<?php echo $smack_field_instructions ?>">
+					data-instructions="<?php echo $smack_field_instructions ?>"
+					data-page-type="<?php echo $page_type ?>">
 				</div>
 			<?php
 		}
@@ -1218,7 +1246,8 @@ class PostView
 					data-label="<?php echo $smack_field_label ?>" 
 					data-value="<?php echo htmlspecialchars(json_encode($field_array), ENT_QUOTES, 'UTF-8'); ?>" 
 					data-instructions="<?php echo $smack_field_instructions ?>"
-					data-params="<?php echo htmlspecialchars(json_encode($select_choices), ENT_QUOTES, 'UTF-8'); ?>">
+					data-params="<?php echo htmlspecialchars(json_encode($select_choices), ENT_QUOTES, 'UTF-8'); ?>"
+					data-page-type="<?php echo $page_type ?>">
 				</div>
 			<?php
 		}
@@ -1240,7 +1269,8 @@ class PostView
 					data-value="<?php echo $smack_field_value ?>" 
 					data-instructions="<?php echo $smack_field_instructions ?>"
 					data-layout="<?php echo $smack_field_layout ?>"
-					data-params="<?php echo htmlspecialchars(json_encode($get_choices), ENT_QUOTES, 'UTF-8'); ?>">
+					data-params="<?php echo htmlspecialchars(json_encode($get_choices), ENT_QUOTES, 'UTF-8'); ?>"
+					data-page-type="<?php echo $page_type ?>">
 				</div>
 			<?php
 		}
@@ -1255,7 +1285,8 @@ class PostView
 					data-label="<?php echo $smack_field_label ?>" 
 					data-value="<?php echo $smack_field_value ?>"
 					data-instructions="<?php echo $smack_field_instructions ?>"
-					data-message="<?php echo $smack_field_message ?>">
+					data-message="<?php echo $smack_field_message ?>"
+					data-page-type="<?php echo $page_type ?>">
 				</div>
 			<?php
 		}
@@ -1310,7 +1341,8 @@ class PostView
 					data-label="<?php echo $smack_field_label ?>" 
 					data-value="<?php echo $smack_field_value ?>" 
 					data-instructions="<?php echo $smack_field_instructions ?>"
-					data-params="<?php echo htmlspecialchars(json_encode($get_choice_arr), ENT_QUOTES, 'UTF-8'); ?>">
+					data-params="<?php echo htmlspecialchars(json_encode($get_choice_arr), ENT_QUOTES, 'UTF-8'); ?>"
+					data-page-type="<?php echo $page_type ?>">
 				</div>
 			<?php
 		}
@@ -1342,7 +1374,8 @@ class PostView
 					data-value="<?php echo htmlspecialchars(json_encode($smack_field_value), ENT_QUOTES, 'UTF-8'); ?>" 
 					data-instructions="<?php echo $smack_field_instructions ?>"
 					data-layout="<?php echo $smack_field_layout ?>"
-					data-params="<?php echo htmlspecialchars(json_encode($get_choices), ENT_QUOTES, 'UTF-8'); ?>">
+					data-params="<?php echo htmlspecialchars(json_encode($get_choices), ENT_QUOTES, 'UTF-8'); ?>"
+					data-page-type="<?php echo $page_type ?>">
 				</div>
 			<?php
 		}
@@ -1379,7 +1412,8 @@ class PostView
 						data-label="<?php echo $smack_field_label ?>" 
 						data-value="<?php echo htmlspecialchars(json_encode($field_array), ENT_QUOTES, 'UTF-8'); ?>" 
 						data-instructions="<?php echo $smack_field_instructions ?>"
-						data-params="<?php echo htmlspecialchars(json_encode($get_titles), ENT_QUOTES, 'UTF-8'); ?>">
+						data-params="<?php echo htmlspecialchars(json_encode($get_titles), ENT_QUOTES, 'UTF-8'); ?>"
+						data-page-type="<?php echo $page_type ?>">
 					</div>
 				<?php
 			}
@@ -1392,7 +1426,8 @@ class PostView
 						data-label="<?php echo $smack_field_label ?>" 
 						data-value="<?php echo htmlspecialchars(json_encode($field_array), ENT_QUOTES, 'UTF-8'); ?>" 
 						data-instructions="<?php echo $smack_field_instructions ?>"
-						data-params="<?php echo htmlspecialchars(json_encode($get_titles), ENT_QUOTES, 'UTF-8'); ?>">
+						data-params="<?php echo htmlspecialchars(json_encode($get_titles), ENT_QUOTES, 'UTF-8'); ?>"
+						data-page-type="<?php echo $page_type ?>">
 					</div>
 				<?php
 			}
@@ -1405,7 +1440,8 @@ class PostView
 						data-label="<?php echo $smack_field_label ?>" 
 						data-value="<?php echo htmlspecialchars(json_encode($field_array), ENT_QUOTES, 'UTF-8'); ?>" 
 						data-instructions="<?php echo $smack_field_instructions ?>"
-						data-params="<?php echo htmlspecialchars(json_encode($get_users), ENT_QUOTES, 'UTF-8'); ?>">
+						data-params="<?php echo htmlspecialchars(json_encode($get_users), ENT_QUOTES, 'UTF-8'); ?>"
+						data-page-type="<?php echo $page_type ?>">
 					</div>
 				<?php
 			}
@@ -1431,7 +1467,8 @@ class PostView
 					data-label="<?php echo $smack_field_label ?>" 
 					data-value="<?php echo htmlspecialchars(json_encode($smack_field_array), ENT_QUOTES, 'UTF-8'); ?>" 
 					data-instructions="<?php echo $smack_field_instructions ?>"
-					data-params="<?php echo htmlspecialchars(json_encode($get_choices), ENT_QUOTES, 'UTF-8'); ?>">
+					data-params="<?php echo htmlspecialchars(json_encode($get_choices), ENT_QUOTES, 'UTF-8'); ?>"
+					data-page-type="<?php echo $page_type ?>">
 				</div>
 			<?php
 		}
@@ -1858,7 +1895,8 @@ class PostView
 					data-label="<?php echo $smack_field_label ?>" 
 					data-value="<?php echo htmlspecialchars(json_encode($smack_field_value), ENT_QUOTES, 'UTF-8'); ?>" 
 					data-instructions="<?php echo $smack_field_instructions ?>"
-					data-params="<?php echo htmlspecialchars(json_encode($get_titles), ENT_QUOTES, 'UTF-8'); ?>">
+					data-params="<?php echo htmlspecialchars(json_encode($get_titles), ENT_QUOTES, 'UTF-8'); ?>"
+					data-page-type="<?php echo $page_type ?>">
 				</div>
 			<?php	
 		}
@@ -1912,7 +1950,8 @@ class PostView
 					data-instructions="<?php echo $smack_field_instructions ?>"
 					data-taxos="<?php echo htmlspecialchars(json_encode($get_taxonomies), ENT_QUOTES, 'UTF-8'); ?>"
 					data-filters="<?php echo htmlspecialchars(json_encode($get_filer_array), ENT_QUOTES, 'UTF-8'); ?>"
-					data-maximum="<?php echo $smack_relationship_maximum_posts ?>" 
+					data-maximum="<?php echo $smack_relationship_maximum_posts ?>"
+					data-page-type="<?php echo $page_type ?>" 
 					>
 				</div>
 			<?php	
@@ -1933,7 +1972,8 @@ class PostView
 					id="<?php echo $message_id ?>"  
 					data-label="<?php echo $smack_field_label ?>" 
 					data-value="<?php echo $smack_field_message ?>"
-					data-escapehtml="<?php echo $smack_field_escape_html ?>">
+					data-escapehtml="<?php echo $smack_field_escape_html ?>"
+					data-page-type="<?php echo $page_type ?>">
 				</div>
 			<?php
 		}

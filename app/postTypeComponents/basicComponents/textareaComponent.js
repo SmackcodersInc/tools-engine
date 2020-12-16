@@ -12,15 +12,15 @@ export default class TextAreaComponent extends Component {
             textareaFieldName: this.props.textareaFieldName,
             textareaFieldValue: this.props.textareaFieldValue,
             textareaFieldPlaceholder: this.props.textareaFieldPlaceholder,
-            textareaFieldInstructions: this.props.textareaFieldInstructions,   
-            postType: "category_edit"               
+            textareaFieldInstructions: this.props.textareaFieldInstructions, 
+            textareaFieldPageType: this.props.textareaFieldPageType,                    
         }    
     }
 
     render() {
         {console.log("Inside Textarea Field", this.state.textareaFieldValue)}
         return(
-            (this.state.postType ==="post") ?
+            (this.state.textareaFieldPageType ==="post") ?
             <div className="wp-ultimate-custom-fields" id="textarea">
                 <label style={{fontWeight: "bold"}} for="textarea">{this.props.textareaFieldLabel}</label><br></br>                
                 {(this.state.textareaFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldInstructions}</p> : ""}
@@ -36,7 +36,7 @@ export default class TextAreaComponent extends Component {
                 />                
             </div>
             :
-            (this.state.postType ==="user") ?
+            (this.state.textareaFieldPageType ==="user") ?
             <table className="form-table">
                 <tr>
                     <th style={{fontWeight: "bold"}} for="textarea">{this.props.textareaFieldLabel}</th><br></br>                
@@ -55,7 +55,7 @@ export default class TextAreaComponent extends Component {
                 </tr>            
             </table>   
             :
-            (this.state.postType ==="category") ?
+            (this.state.textareaFieldPageType ==="taxonomy") ?
             <div className="wp-ultimate-custom-fields" id="textarea">
                 <label style={{fontWeight: "bold"}} for="textarea">{this.props.textareaFieldLabel}</label>               
                 {(this.state.textareaFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldInstructions}</p> : ""}
@@ -70,7 +70,7 @@ export default class TextAreaComponent extends Component {
                 />                
             </div> 
             :
-            (this.state.postType ==="category_edit") ?
+            (this.state.textareaFieldPageType ==="taxonomy-edit") ?
             <table className="form-table">
                 <tr>
                     <th style={{fontWeight: "bold"}} for="textarea">{this.props.textareaFieldLabel}</th><br></br>                

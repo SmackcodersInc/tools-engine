@@ -15,7 +15,7 @@ export default class ColorPickerComponent extends Component {
             colorFieldValue: this.props.colorFieldValue,
             colorFieldInstructions: this.props.colorFieldInstructions,    
             color: 'red' ,
-            postType: "user"     
+            colorFieldPageType: this.props.colorFieldPageType,       
         }
         this.handleChange = this.handleChange.bind(this);   
     }
@@ -29,7 +29,7 @@ export default class ColorPickerComponent extends Component {
     render() {
         {console.log("Inside colorPicker Field")}
         return(
-            (this.state.postType === "post") ?
+            (this.state.colorFieldPageType === "post") ?
             <div className="wp-ultimate-custom-fields" id="colorpicker">
                 <label style={{fontWeight: "bold"}} for="colorpicker">{this.state.colorFieldLabel}</label><br></br>                
                 {(this.state.colorFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.colorFieldInstructions}</p> : ""}

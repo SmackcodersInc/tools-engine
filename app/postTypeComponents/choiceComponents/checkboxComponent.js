@@ -15,7 +15,7 @@ export default class CheckboxComponent extends Component {
             checkboxFieldInstructions: this.props.checkboxFieldInstructions,
             checkboxFieldLayout: this.props.checkboxFieldLayout, 
             selectedOptions: [],
-            postType:"user"                     
+            checkboxFieldPageType: this.props.checkboxFieldPageType,                       
         }   
     }
 
@@ -43,7 +43,7 @@ export default class CheckboxComponent extends Component {
         {console.log("Inside checkbox Field")}
         {console.log("select array", this.state.selectedOptions)}
         return(
-            (this.state.postType === "post") ?
+            (this.state.checkboxFieldPageType === "post") ?
             <div className="checkbox" id="checkbox">
                 <label style={{fontWeight: "bold"}} for="checkbox">{this.state.checkboxFieldLabel}</label><br></br>                
                 {(this.state.checkboxFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.checkboxFieldInstructions}</p> : ""}

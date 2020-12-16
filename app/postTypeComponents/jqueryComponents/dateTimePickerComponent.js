@@ -16,7 +16,7 @@ export default class DateTimePickerComponent extends Component {
             dateTimeFieldDisplayDate: this.props.dateTimeFieldDisplayDate,
             dateTimeFieldInstructions: this.props.dateTimeFieldInstructions, 
             dateTimeFieldDisplayTime: this.props.dateTimeFieldDisplayTime,
-            postType:"user"          
+            dateTimeFieldPageType: this.props.dateTimeFieldPageType,            
         }
         this.handleDateChange = this.handleDateChange.bind(this);
     }
@@ -30,7 +30,7 @@ export default class DateTimePickerComponent extends Component {
         {console.log("Inside datetimepicker display Field", this.state.dateTimeFieldDisplayDate)}
        
         return(
-            (this.state.postType === "post") ?
+            (this.state.dateTimeFieldPageType === "post") ?
             <div className="wp-ultimate-custom-fields" id="datetimepicker">
                 <label style={{fontWeight: "bold"}} for="datetimepicker">{this.state.dateTimeFieldLabel}</label><br></br>
                 {(this.state.dateTimeFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.dateTimeFieldInstructions}</p> : ""}

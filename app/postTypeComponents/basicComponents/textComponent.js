@@ -17,7 +17,7 @@ export default class TextComponent extends Component {
             //textFieldRequiredAlert: this.props.textFieldRequiredAlert,  
             textFieldPrepend: this.props.textFieldPrepend,
             textFieldAppend: this.props.textFieldAppend, 
-            postType: "category_edit",                 
+            textFieldPageType: this.props.textFieldPageType,              
         }    
     }
 
@@ -41,7 +41,7 @@ export default class TextComponent extends Component {
     render() {
         {console.log("Inside Text Field")}
         return(
-            (this.state.postType === "post") ?
+            (this.state.textFieldPageType === "post") ?
             <div className="wp-ultimate-custom-fields" id="text">
                 <label style={{fontWeight: "bold"}} for="text">{this.props.textFieldLabel}{(this.state.textFieldRequired) === 'true' ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>                
                 {/* {(this.state.textFieldRequiredAlert) === "true" ? <div style={{color: "red"}}>This field is required</div> : ""} */}
@@ -75,7 +75,7 @@ export default class TextComponent extends Component {
                 </div>                
             </div>
             :
-            (this.state.postType === "category") ?
+            (this.state.textFieldPageType === "taxonomy") ?
             <div className="wp-ultimate-custom-fields" id="text">
                 <label style={{fontWeight: "bold"}} for="text">{this.props.textFieldLabel}</label>               
                 {(this.state.textFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textFieldInstructions}</p> : ""}
@@ -91,7 +91,7 @@ export default class TextComponent extends Component {
                 />                
             </div>
             :
-            (this.state.postType === "user") ?
+            (this.state.textFieldPageType === "user") ?
             <table className="form-table">
                 <tr className="float-left">
                     <th style={{fontWeight: "bold"}} for="text">{this.props.textFieldLabel}</th>                
@@ -110,7 +110,7 @@ export default class TextComponent extends Component {
                 </tr>
             </table>
             :
-            (this.state.postType === "category_edit") ?
+            (this.state.textFieldPageType === "taxonomy-edit") ?
             <table className="form-table">
                 <tr>
                 <th style={{fontWeight: "bold"}} for="text">{this.props.textFieldLabel}</th> 
@@ -130,7 +130,7 @@ export default class TextComponent extends Component {
             </table>
             :
             <div>
-
+                
             </div>
         )
     }
