@@ -388,7 +388,7 @@ export default class DatePickerComponent extends Component {
                                     </div>
                                 </div>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Week Starts On</b></label>
                                 <Select 
                                     className="col-md-8"
@@ -401,8 +401,8 @@ export default class DatePickerComponent extends Component {
                                                         }
                                             }>
                                 </Select>   
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            </div> */}
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="datepickerconditional"><b>Conditional Logic</b></label><br></br>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch" for="datepickerconditionallogic">
@@ -497,7 +497,7 @@ export default class DatePickerComponent extends Component {
                                         </input>
                                     </div>
                                 </div>
-                            </div>
+                            </div> */}
                             <button 
                                 type="button" 
                                 className="btn btn-light btn-sm border float-right text-center" 
