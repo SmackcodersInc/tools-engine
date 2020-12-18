@@ -36,6 +36,7 @@ export default class SelectComponent extends Component {
                 />
             </div>
             :
+            (this.state.selectFieldPageType === "user") ?
             <table className="form-table">
                 <tr className="float-left">
                     <th style={{fontWeight: "bold"}} for="select">{this.state.selectFieldLabel}</th>                
@@ -53,7 +54,44 @@ export default class SelectComponent extends Component {
                     </td>
                 </tr>
             </table>
-            
+            :
+            (this.state.selectFieldPageType === "taxonomy") ?
+            <div className="wp-ultimate-custom-fields" id="select">
+                <label style={{fontWeight: "bold"}} for="select">{this.state.selectFieldLabel}</label>               
+                {(this.state.selectFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.selectFieldInstructions}</p> : ""}
+                <input type="hidden" id="select-hidden" name={this.state.selectFieldName}  value={JSON.stringify(this.state.selectFieldValue)}></input>   
+                <Select
+                    isMulti = {true}
+                    options={this.state.selectFieldOptions}
+                    value = {this.state.selectFieldValue}
+                    className="basic-multi-select"
+                    classNamePrefix="select"
+                    onChange={(value) => {this.setState({selectFieldValue: value})}}
+                />
+            </div>
+            :
+            (this.state.selectFieldPageType === "taxonomy-edit") ?
+            <table className="form-table">
+                <tr>
+                    <th style={{fontWeight: "bold"}} for="select">{this.state.selectFieldLabel}</th>                
+                    {(this.state.selectFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.selectFieldInstructions}</p> : ""}
+                    <td>
+                        <input type="hidden" id="select-hidden" name={this.state.selectFieldName}  value={JSON.stringify(this.state.selectFieldValue)}></input>   
+                        <Select
+                            isMulti = {true}
+                            options={this.state.selectFieldOptions}
+                            value = {this.state.selectFieldValue}
+                            className="basic-multi-select"
+                            classNamePrefix="select"
+                            onChange={(value) => {this.setState({selectFieldValue: value})}}
+                        />
+                    </td>
+                </tr>
+            </table>
+            :
+            <div>
+
+            </div>
         )
     }
 }

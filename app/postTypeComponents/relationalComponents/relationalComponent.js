@@ -91,14 +91,14 @@ export default class RelationalComponent extends Component {
 
 		        { (this.state.showMaximumAlertMessage) ? <p style={{color: "red"}}>Maximum Posts reached ( {this.state.relationalFieldMaximumPosts} values)</p> : ""}
 
-                    <div className="col-md-12 d-flex">
+                    <div className="row">
                     <input type="hidden" id="relational-hidden" name={this.state.relationalFieldName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input>   
                        
                         <Select
                            // name={this.state.relationalFieldName}
                             value={this.state.relationalFieldTaxoValue}
                             options={this.state.relationalFieldTaxos}
-                            className="col-md-4 mx-auto my-auto"
+                            className="col-4"
                             classNamePrefix="select"
                             onChange={(value)=>{this.setState({relationalFieldTaxoValue: value}); this.selectedTaxoType(value)}}
                         />
@@ -106,7 +106,7 @@ export default class RelationalComponent extends Component {
                             //name={this.state.relationalFieldName}
                             value={this.state.relationalFieldPostValue}
                             options={this.state.relationalFieldOptions}
-                            className="col-md-4 mx-auto my-auto" 
+                            className="col-4" 
                             classNamePrefix="select"
                             // onChange={(value)=>{this.setState({relationalFieldPostValue: value}); }}
                             onChange={(value)=> {this.setState({relationalFieldPostValue: value}); this.selectedPostType(value)}}
@@ -116,7 +116,7 @@ export default class RelationalComponent extends Component {
                             //name={this.state.relationalFieldName}
                             //value={this.state.relationalFieldFilterValue}
                             options={this.state.relationalFieldFilters}
-                            className="col-md-4 mx-auto my-auto" 
+                            className="col-4" 
                             classNamePrefix="select"
                             isMulti = {true}
                             menuIsOpen={true}
@@ -141,6 +141,7 @@ export default class RelationalComponent extends Component {
                     </div>
             </div>  
             :
+            (this.state.relationalFieldPageType === "user") ?
             <table className="form-table">
                 <tr>
                     <th className="align-middle" style={{fontWeight: "bold"}} for="select">{this.state.relationalFieldLabel}</th><br></br>  
@@ -152,7 +153,7 @@ export default class RelationalComponent extends Component {
                             <tr>
                             <input type="hidden" id="relational-hidden" name={this.state.relationalFieldName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input>   
                                 
-                                <td className="align-top">
+                                <td className="align-top pl-0">
                                 <Select
                                 // name={this.state.relationalFieldName}
                                     value={this.state.relationalFieldTaxoValue}
@@ -162,7 +163,7 @@ export default class RelationalComponent extends Component {
                                     onChange={(value)=>{this.setState({relationalFieldTaxoValue: value}); this.selectedTaxoType(value)}}
                                 />
                                 </td>
-                                <td className="align-top">
+                                <td className="align-top pl-0 pr-0">
                                 <Select
                                     //name={this.state.relationalFieldName}
                                     value={this.state.relationalFieldPostValue}
@@ -174,7 +175,7 @@ export default class RelationalComponent extends Component {
                                 />
                                 </td>
                 
-                                <td className="align-top">
+                                <td className="align-top pr-0">
                                 <Select
                                     //name={this.state.relationalFieldName}
                                     //value={this.state.relationalFieldFilterValue}
@@ -206,7 +207,136 @@ export default class RelationalComponent extends Component {
                         </table>
                     </td>
                 </tr>
-            </table>                 
+            </table>  
+            :
+            (this.state.relationalFieldPageType === "taxonomy") ?
+            <div className="wp-ultimate-custom-fields" style={{height:300}} id="relationship">
+                <label style={{fontWeight: "bold"}} for="select">{this.state.relationalFieldLabel}</label>  
+                {(this.state.relationalFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.relationalFieldInstructions}</p> : ""}
+
+		        { (this.state.showMaximumAlertMessage) ? <p style={{color: "red"}}>Maximum Posts reached ( {this.state.relationalFieldMaximumPosts} values)</p> : ""}
+
+                    <div className="row">
+                    <input type="hidden" id="relational-hidden" name={this.state.relationalFieldName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input>   
+                       
+                        <Select
+                           // name={this.state.relationalFieldName}
+                            value={this.state.relationalFieldTaxoValue}
+                            options={this.state.relationalFieldTaxos}
+                            className="col-4"
+                            classNamePrefix="select"
+                            onChange={(value)=>{this.setState({relationalFieldTaxoValue: value}); this.selectedTaxoType(value)}}
+                        />
+                        <Select
+                            //name={this.state.relationalFieldName}
+                            value={this.state.relationalFieldPostValue}
+                            options={this.state.relationalFieldOptions}
+                            className="col-4" 
+                            classNamePrefix="select"
+                            // onChange={(value)=>{this.setState({relationalFieldPostValue: value}); }}
+                            onChange={(value)=> {this.setState({relationalFieldPostValue: value}); this.selectedPostType(value)}}
+                        />
+                        
+                        <Select
+                            //name={this.state.relationalFieldName}
+                            //value={this.state.relationalFieldFilterValue}
+                            options={this.state.relationalFieldFilters}
+                            className="col-4" 
+                            classNamePrefix="select"
+                            isMulti = {true}
+                            menuIsOpen={true}
+                            value={this.state.relationalFieldFilterValue}
+                            maxMenuHeight={220}
+                            //onChange={(value)=>{this.setState({relationalFieldFilterValue: value}); }}
+				            onChange={(value)=>{
+                                                if(this.state.relationalFieldMaximumPosts != 0) {
+                                                    this.setState({relationalFieldFilterValue: (value === null) ? [] : (value.length <= this.state.relationalFieldMaximumPosts) ? value : this.state.relationalFieldFilterValue}); 
+                                                    if(value.length <= this.state.relationalFieldMaximumPosts) { 
+                                                        this.setState({showMaximumAlertMessage: false})
+                                                    }else{ 
+                                                        this.setState({showMaximumAlertMessage: true}) 
+                                                    }
+                                                }
+                                                else{
+                                                    this.setState({relationalFieldFilterValue: value});
+                                                }
+                                            }
+                                        }
+                        />
+                    </div>
+            </div> 
+            :
+            (this.state.relationalFieldPageType === "taxonomy-edit") ?
+            <table className="form-table">
+                <tr>
+                    <th className="align-middle" style={{fontWeight: "bold"}} for="select">{this.state.relationalFieldLabel}</th><br></br>  
+                    {(this.state.relationalFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.relationalFieldInstructions}</p> : ""}
+
+                    { (this.state.showMaximumAlertMessage) ? <p style={{color: "red"}}>Maximum Posts reached ( {this.state.relationalFieldMaximumPosts} values)</p> : ""}
+                    <td>
+                        <table className="form-table" style={{height:300}}> 
+                            <tr>
+                            <input type="hidden" id="relational-hidden" name={this.state.relationalFieldName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input>   
+                                
+                                <td className="align-top pl-0">
+                                <Select
+                                // name={this.state.relationalFieldName}
+                                    value={this.state.relationalFieldTaxoValue}
+                                    options={this.state.relationalFieldTaxos}
+                                    
+                                    classNamePrefix="select"
+                                    onChange={(value)=>{this.setState({relationalFieldTaxoValue: value}); this.selectedTaxoType(value)}}
+                                />
+                                </td>
+                                <td className="align-top pl-0 pr-0">
+                                <Select
+                                    //name={this.state.relationalFieldName}
+                                    value={this.state.relationalFieldPostValue}
+                                    options={this.state.relationalFieldOptions}
+                                    
+                                    classNamePrefix="select"
+                                    // onChange={(value)=>{this.setState({relationalFieldPostValue: value}); }}
+                                    onChange={(value)=> {this.setState({relationalFieldPostValue: value}); this.selectedPostType(value)}}
+                                />
+                                </td>
+                
+                                <td className="align-top pr-0">
+                                <Select
+                                    //name={this.state.relationalFieldName}
+                                    //value={this.state.relationalFieldFilterValue}
+                                    options={this.state.relationalFieldFilters}
+                                    
+                                    classNamePrefix="select"
+                                    isMulti = {true}
+                                    menuIsOpen={true}
+                                    value={this.state.relationalFieldFilterValue}
+                                    maxMenuHeight={220}
+                                    //onChange={(value)=>{this.setState({relationalFieldFilterValue: value}); }}
+                                    onChange={(value)=>{
+                                                        if(this.state.relationalFieldMaximumPosts !== 0) {
+                                                            this.setState({relationalFieldFilterValue: (value === null) ? [] : (value.length <= this.state.relationalFieldMaximumPosts) ? value : this.state.relationalFieldFilterValue}); 
+                                                            if(value.length <= this.state.relationalFieldMaximumPosts) { 
+                                                                this.setState({showMaximumAlertMessage: false})
+                                                            }else{ 
+                                                                this.setState({showMaximumAlertMessage: true}) 
+                                                            }
+                                                        }
+                                                        else{
+                                                            this.setState({relationalFieldFilterValue: value});
+                                                        }
+                                                    }
+                                                }
+                                />
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table> 
+            :
+            <div>
+
+            </div>               
                    
         )
     }
