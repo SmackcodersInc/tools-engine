@@ -100,6 +100,7 @@ export default class DateTimePickerComponent extends Component {
                     <td>
                         <Datetime
                             id="datetimepicker"
+                            className="w-100"
                             // timeFormat={true}
                             // closeOnSelect={true}
                             selected={this.state.dateTimeFieldValue}

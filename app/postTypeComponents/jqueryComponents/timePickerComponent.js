@@ -77,7 +77,7 @@ export default class TimePickerComponent extends Component {
                 <TimePicker
                     id="Timepicker"
                     className='regular-text'
-                    style={{width:"22em"}}
+                    style={{width:"23em"}}
                     selected={this.state.timeFieldValue}
                     name={this.state.timeFieldName} 
                 // value={this.state.timeFieldValue}
@@ -98,7 +98,7 @@ export default class TimePickerComponent extends Component {
                         <TimePicker
                             id="Timepicker"
                             className='regular-text'
-                            style={{width:"41em"}}
+                            style={{width:"39em"}}
                             selected={this.state.timeFieldValue}
                             name={this.state.timeFieldName} 
                         // value={this.state.timeFieldValue}

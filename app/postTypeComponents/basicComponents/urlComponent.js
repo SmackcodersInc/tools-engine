@@ -53,7 +53,7 @@ export default class UrlComponent extends Component {
                 </tr>
             </table>
             :
-            (this.state.urlFieldPageType === "taxonomy ") ?
+            (this.state.urlFieldPageType === "taxonomy") ?
             <div className="wp-ultimate-custom-fields" id="url">
                 <label style={{fontWeight: "bold"}} for="url">{this.state.urlFieldLabel}</label>               
                 {(this.state.urlFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.urlFieldInstructions}</p> : ""}
