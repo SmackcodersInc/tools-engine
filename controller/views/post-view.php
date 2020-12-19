@@ -925,17 +925,6 @@ class PostView
 		global $post;
 		$attributes_html = self::$instance->escAttrs( $wrapper );
 
-
-		// echo "<$element $attributes_html>" . "\n";
-		// if( $element !== 'td' ) {
-		// 	echo "<$inner_element class=\"smack-label\">" . "\n";
-		// 	self::$instance->renderFieldLabel( $field );
-				
-		// 	echo "</$inner_element>" . "\n";
-		// }
-		// echo "<$inner_element class=\"smack-input\">" . "\n";
-
-
 		$current_screen = get_current_screen();
 
 		if($current_screen->id == 'post'){
@@ -952,6 +941,17 @@ class PostView
 		}
 		elseif($current_screen->id == 'user' || $current_screen->id == 'user-edit' || $current_screen->id == 'profile'){
 			$page_type = 'user';
+		}
+
+		if($page_type == 'post' || $page_type == 'user'){
+			echo "<$element $attributes_html>" . "\n";
+			if( $element !== 'td' ) {
+				echo "<$inner_element class=\"smack-label\">" . "\n";
+				self::$instance->renderFieldLabel( $field );
+					
+				echo "</$inner_element>" . "\n";
+			}
+			echo "<$inner_element class=\"smack-input\">" . "\n";
 		}
 
 		$smack_field_label = $field['label'];
