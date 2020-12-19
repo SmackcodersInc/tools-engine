@@ -38,6 +38,7 @@ export default class PostObjectComponent extends Component {
             />
           </div> 
           :
+          (this.state.postobjectFieldPageType === "user") ?
           <table className="form-table">
             <tr>
               <th style={{fontWeight: "bold"}} for="postobject">{this.state.postobjectFieldLabel}</th>
@@ -57,6 +58,48 @@ export default class PostObjectComponent extends Component {
               </td>
             </tr>
           </table>
+          :
+          (this.state.postobjectFieldPageType === "taxonomy") ?
+          <div className='form-group'>
+            <label style={{fontWeight: "bold"}} for="postobject">{this.state.postobjectFieldLabel}</label>
+            {(this.state.postobjectFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.postobjectFieldInstructions}</p> : ""}
+            <input type="hidden" id="postobject-hidden" name={this.state.postobjectFieldName}  value={JSON.stringify(this.state.selectedOption)}></input>   
+            <Select
+                onChange={(value) => {this.setState({selectedOption: value})}}
+                // defaultValue={this.state.postobjectField}
+                isMulti = {true}
+               // name={this.state.postobjectFieldName}
+                options={this.state.postobjectField}
+                value = {this.state.selectedOption}
+                className="basic-multi-select"
+                classNamePrefix="select"
+            />
+          </div> 
+          :
+          (this.state.postobjectFieldPageType === "taxonomy-edit") ?
+          <table className="form-table">
+            <tr>
+              <th style={{fontWeight: "bold"}} for="postobject">{this.state.postobjectFieldLabel}</th>
+              {(this.state.postobjectFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.postobjectFieldInstructions}</p> : ""}
+              <td>
+                <input type="hidden" id="postobject-hidden" name={this.state.postobjectFieldName}  value={JSON.stringify(this.state.selectedOption)}></input>   
+                <Select
+                    onChange={(value) => {this.setState({selectedOption: value})}}
+                    // defaultValue={this.state.postobjectField}
+                    isMulti = {true}
+                  // name={this.state.postobjectFieldName}
+                    options={this.state.postobjectField}
+                    value = {this.state.selectedOption}
+                    className="basic-multi-select"
+                    classNamePrefix="select"
+                />
+              </td>
+            </tr>
+          </table>
+          :
+          <div>
+
+          </div>
         )
     }
 }
