@@ -1,7 +1,8 @@
 import React, { Component, useContext, useEffect } from 'react';
 import { AppContext } from '../context.js';
-// import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
-import { Draggable, Droppable } from 'react-drag-and-drop';
+import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
+import ReactDOM from 'react-dom';
+// import { Draggable, Droppable } from 'react-drag-and-drop';
 import AddFieldComponent from './addFieldComponent.js';
 import axios from 'axios';
 import TextFieldComponent from './basicComponents/textFieldComponent.js';
@@ -36,6 +37,63 @@ import AccordionComponent from './layoutComponents/accordionComponent.js';
 import TabComponent from './layoutComponents/tabComponent.js';
 import GroupComponent from './layoutComponents/groupComponent.js';
 
+const getItems = (count, offset = 0) =>
+    Array.from({ length: count.length }, (v, k) => k).map(k => ({
+        id: `item-${k + offset}`,
+        content: count[k]
+    }));
+
+// a little function to help us with reordering the result
+const reorder = (list, startIndex, endIndex) => {
+    const result = Array.from(list);
+    const [removed] = result.splice(startIndex, 1);
+    result.splice(endIndex, 0, removed);
+
+    return result;
+};
+
+/**
+ * Moves an item from one list to another list.
+ */
+const move = (source, destination, droppableSource, droppableDestination) => {
+    console.log("Source", source);
+    console.log("Destination", destination);
+    console.log("Droppable Source", droppableSource);
+    console.log("Droppable Destination", droppableDestination);
+    const sourceClone = Array.from(source);
+    const destClone = Array.from(destination);
+    const [removed] = sourceClone.splice(droppableSource.index, 1);
+    // const [removed] = sourceClone;
+    destClone.splice(droppableDestination.index, 0, removed);
+
+    const result = {};
+    result[droppableSource.droppableId] = sourceClone;
+    result[droppableDestination.droppableId] = destClone;
+
+    return result;
+};
+
+const grid = 8;
+
+const getItemStyle = (isDragging, draggableStyle) => ({
+    // some basic styles to make the items look a bit nicer
+    userSelect: 'none',
+    padding: grid * 2,
+    margin: `0 0 ${grid}px 0`,
+
+    // change background colour if dragging
+    background: isDragging ? '#00a699' : '#cce2e0',
+
+    // styles we need to apply on draggables
+    ...draggableStyle
+});
+
+const getListStyle = isDraggingOver => ({
+    background: isDraggingOver ? 'lightblue' : 'white',
+    padding: grid,
+    width: 250
+});
+
 export default class Index extends Component {
     static contextType = AppContext;
 
@@ -53,29 +111,385 @@ export default class Index extends Component {
             showJqueryFields: false,
             showLayoutFields: false,
             isPageRefresh: false,
+            items: getItems(0),
+            selected: getItems(["Text", "TextArea", "Number", "Range", "Url", "Password"]),
+            basicComponents: ["Text", "TextArea", "Number", "Range", "Url", "Password"]
         }
-        this.styles = {
-            headerWrapper: {
-                borderBottomColor: 'red',
-                borderBottomWidth: 2,
-                marginBottom: 30,
-            },
-            header: {
-                fontSize: 36,
-                alignSelf: 'auto',
-                color: 'red',
-            
-            },
-        };        
     }
+        id2List = {
+            droppable: 'items',
+            droppable2: 'selected'
+        };
+    
+        getList = id => this.state[this.id2List[id]];
 
+        makeid(length) {
+            var result           = '';
+            var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            var charactersLength = characters.length;
+            for ( var i = 0; i < length; i++ ) {
+               result += characters.charAt(Math.floor(Math.random() * charactersLength));
+            }
+            return result;
+         }
+    
+        onDragEnd = result => {
+            const { source, destination, draggableId } = result;
+            console.log("Result", result);
+            console.log("Source Droppable Id", source.droppableId);
+            console.log("Destination Droppable Id", destination.droppableId);
+
+                      
+    
+            // dropped outside the list
+            if (!destination) {
+                return;
+            }
+    
+            if ((source.droppableId === destination.droppableId) && (JSON.stringify(source) != JSON.stringify(destination))) {
+                if(destination.droppableId === 'droppable'){
+                    this.context.displayComponents = reorder(
+                        // this.getList(source.droppableId),
+                        this.context.displayComponents,
+                        source.index,
+                        destination.index
+                    );
+                    this.context.setDisplayComponents( this.context.displayComponents);
+                    
+                    // let state = { items };
+        
+                    // if (source.droppableId === 'droppable2') {
+                    //     state = { items: items };
+                    // }
+                    // this.setState(state);
+                }       
+            } else {
+                if(destination.droppableId === 'droppable') {
+                    // const result = move(
+                    //     this.getList(source.droppableId),
+                    //     this.getList(destination.droppableId),
+                    //     source,
+                    //     destination
+                    // );
+
+                    if(this.context.displayComponents.length == 0) {
+
+                        if(result.draggableId === "Text") {
+                            this.context.displayComponents.push({"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents);          
+                        }
+                        if(result.draggableId === "TextArea") {
+                            this.context.displayComponents.push({"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Number") {
+                            this.context.displayComponents.push({"field_name": "number", "field_index": `number-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);  
+                        }
+                        if(result.draggableId === "Range") {
+                            this.context.displayComponents.push({"field_name": "range", "field_index": `range-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Email") {
+                            this.context.displayComponents.push({"field_name": "email", "field_index": `email-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Url") {
+                            this.context.displayComponents.push({"field_name": "url", "field_index": `url-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);  
+                        }
+                        if(result.draggableId === "Password") {
+                            this.context.displayComponents.push({"field_name": "password", "field_index": `password-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Image") {
+                            this.context.displayComponents.push({"field_name": "image", "field_index": `image-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "File") {
+                            this.context.displayComponents.push({"field_name": "file", "field_index": `file-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Wysiwyg Editior") {
+                            this.context.displayComponents.push({"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "oEmbed") {
+                            this.context.displayComponents.push({"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Select") {
+                            this.context.displayComponents.push({"field_name": "select", "field_index": `select-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Checkbox") {
+                            this.context.displayComponents.push({"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Radio Button") {
+                            this.context.displayComponents.push({"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Button Group") {
+                            this.context.displayComponents.push({"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "True/False") {
+                            this.context.displayComponents.push({"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Link") {
+                            this.context.displayComponents.push({"field_name": "link", "field_index": `link-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Post Object") {
+                            this.context.displayComponents.push({"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Page Link") {
+                            this.context.displayComponents.push({"field_name": "pagelink", "field_index": `pagelink-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Relationship") {
+                            this.context.displayComponents.push({"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Taxonomy") {
+                            this.context.displayComponents.push({"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "User") {
+                            this.context.displayComponents.push({"field_name": "user", "field_index": `user-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Google Map") {
+                            this.context.displayComponents.push({"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Date Picker") {
+                            this.context.displayComponents.push({"field_name": "datepicker", "field_index": `datepicker-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Date Time Picker") {
+                            this.context.displayComponents.push({"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Time Picker") {
+                            this.context.displayComponents.push({"field_name": "timepicker", "field_index": `timepicker-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Color Picker") {
+                            this.context.displayComponents.push({"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                    }
+
+                    else {
+
+                        if(result.draggableId === "Text") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents);           
+                        }
+                        if(result.draggableId === "TextArea") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Number") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "number", "field_index": `number-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Range") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "range", "field_index": `range-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Email") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "email", "field_index": `email-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents);  
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Url") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "url", "field_index": `url-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Password") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "password", "field_index": `url-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);  
+                        }
+                        if(result.draggableId === "Image") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "image", "field_index": `image-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "File") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "file", "field_index": `file-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Wysiwyg Editor") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "oEmbed") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "oembed", "field_index": `oembed-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Select") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "select", "field_index": `select-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Checkbox") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Radio Button") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "True/False") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Link") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "link", "field_index": `link-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Post Object") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Page Link") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "pagelink", "field_index": `pagelink-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Relationship") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Taxonomy") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "User") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "user", "field_index": `user-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Google Map") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Date Picker") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "datepicker", "field_index": `datepicker-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Date Time Picker") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Time Picker") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "timepicker", "field_index": `timepicker-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Color Picker") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Message") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "message", "field_index": `message-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Accordion") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "accordion", "field_index": `accordion-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Tab") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "tab", "field_index": `tab-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Group") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "tab", "field_index": `tab-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        
+                    }
+          
+        
+                    console.log("Selected", this.state.selected, draggableId);
+                    
+                    
+                    this.setState({
+                        items: result.droppable,
+                        // selected: result.droppable2
+                        selected: this.state.selected
+                    });
+
+                }
+
+                }
+            
+        };
+    
+        // Normally you would want to split things out into separate components.
+        // But in this example everything is just done in one place for simplicity
+    
     componentDidMount() {
-        document.getElementById("postbox-container-1").style.display = "block";
-        document.getElementById("postbox-container-2").style.width = "135%";
-        document.getElementById("titlewrap").style.visibility = "hidden";
-        // document.getElementsByClassName("wp-heading-inline").style.display = "none";
-        // document.getElementsByClassName("page-title-action").style.display = "none";
-        // p document.getElementById("title").style.display = "block";
+        
+        // document.getElementsByClassName("wp-heading-inline").style.display = "block";
+        // document.getElementsByClassName("page-title-action").style.display = "block";
+        // document.getElementById("title").style.display = "block";
         
         var ref = window.location.href;        
         var page = this.parseQueryString("?", ref);
@@ -83,6 +497,14 @@ export default class Index extends Component {
         if((page.post !== "") && (page.action === "edit")) {
             this.sendPostIdAction(page.post, page.action);
         }
+        if(page.post_type === "ultimate-field-group") {
+            document.getElementById("postbox-container-1").style.display = "block";
+            document.getElementById("postbox-container-2").style.width = "135%";
+            document.getElementById("titlewrap").style.visibility = "hidden";
+        }
+
+        // this.state.selected = getItems(0,this.state.basicComponents.length, this.state.basicComponents);
+        
         // console.log('test', document.getElementById('publish'));
         // console.log("Data Sent To Bacck End", this.context.fieldLabelArray);
         // console.log("Data Sent To Back End", this.context.fieldNameArray);
@@ -138,6 +560,8 @@ export default class Index extends Component {
                     console.log('data type', response.data.fields[i].type);
                     if(response.data.fields[i].type === "textfield") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["textLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["textName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -158,6 +582,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "textarea") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["textAreaLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["textAreaName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -180,6 +606,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "number") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["numberLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["numberName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -202,6 +630,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "range") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["rangeLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["rangeName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -223,6 +653,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "email") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["emailLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["emailName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -242,6 +674,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "url") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["urlLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["urlName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -259,6 +693,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "password") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["passwordLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["passwordName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -277,6 +713,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "image") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["imageLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["imageName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -298,6 +736,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "file") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["fileLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["fileName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -319,6 +759,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "oEmbed") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["oEmbedLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["oEmbedName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -335,6 +777,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "wysiwyg") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["wysiwygLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["wysiwygName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -355,6 +799,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "select") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["selectLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["selectName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -376,6 +822,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "checkbox") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["checkboxLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["checkboxName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -397,6 +845,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "radiobutton") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["radiobuttonLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["radiobuttonName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -418,6 +868,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "buttongroup") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["buttonGroupLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["buttonGroupName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -438,6 +890,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "truefalse") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["trueFalseLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["trueFalseName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -456,6 +910,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "link") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["linkLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["linkName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -472,6 +928,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "postobject") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["postObjectLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["postObjectName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -492,6 +950,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "pagelink") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["pageLinkLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["pageLinkName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -512,6 +972,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "relationship") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["relationshipLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["relationshipName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -534,6 +996,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "taxonomy") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["taxonomyLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["taxonomyName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -555,6 +1019,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "user") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["userLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["userName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -574,6 +1040,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "googlemap") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["googleMapLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["googleMapName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -592,6 +1060,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "datepicker") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["datePickerLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["datePickerName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -610,6 +1080,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "datetimepicker") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["dateTimePickerLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["dateTimePickerName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -628,6 +1100,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "timepicker") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["timePickerLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["timePickerName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -645,6 +1119,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "colorpicker") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["colorPickerLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["colorPickerName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -661,6 +1137,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "message") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["messageLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["messageName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -678,6 +1156,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "accordion") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["accordionLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["accordionName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -695,6 +1175,8 @@ export default class Index extends Component {
                     }
                     if(response.data.fields[i].type === "tab") {
                         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
                         this.context.displayComponents[i]["tabLabel"] = response.data.fields[i].label;
                         this.context.displayComponents[i]["tabName"] = response.data.fields[i].name;
                         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
@@ -1278,8 +1760,8 @@ export default class Index extends Component {
         }                                                       
         // => banana 
     }
-    
-    
+
+       
     render() {
         // const Type = ({size=24, color="#000000"}) => (<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>);           
         
@@ -1310,69 +1792,219 @@ export default class Index extends Component {
                     <h1>Fields</h1>
                     <ul className="nav nav-pills nav-fill">
                         <li className="nav-item">
-                            <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showContentFields: false, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false}); }}>Basic</a>
+                            <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showContentFields: false, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Text", "TextArea", "Number", "Range", "Url", "Password"]) }); }}>Basic</a>
                         </li>
                         <li className="nav-item" style={{backgroundColor: (this.state.showContentFields) ? "#00a699" : ""}}>
-                            <a className={`nav-link ${(this.state.showContentFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: true, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false}); }}>Content</a>
+                            <a className={`nav-link ${(this.state.showContentFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: true, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Image", "File", "Wysiwyg Editor", "oEmbed"])}); }}>Content</a>
                         </li>
                         <li className="nav-item">
-                            <a className={`nav-link ${(this.state.showChoiceFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: true, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false}); }}>Choice</a>
+                            <a className={`nav-link ${(this.state.showChoiceFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: true, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Select", "Checkbox", "Radio Button", "Button Group", "True/False"])}); }} >Choice</a>
                         </li>
                         <li className="nav-item">
-                            <a className={`nav-link ${(this.state.showRelationalFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: false, showRelationalFields: true, showJqueryFields: false, showLayoutFields: false}); }}>Relational</a>
+                            <a className={`nav-link ${(this.state.showRelationalFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: false, showRelationalFields: true, showJqueryFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Link", "Post Object", "Page Link", "Relationship", "Taxonomy", "User"])}); }}>Relational</a>
                         </li>
                         <li className="nav-item">
-                            <a className={`nav-link ${(this.state.showJqueryFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: false, showRelationalFields: false, showJqueryFields: true, showLayoutFields: false}); }}>JQUERY</a>
+                            <a className={`nav-link ${(this.state.showJqueryFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: false, showRelationalFields: false, showJqueryFields: true, showLayoutFields: false}); this.setState({selected: getItems(["Google Map", "Date Picker", "Date Time Picker", "Time Picker", "Color Picker"])}); }}>JQUERY</a>
                         </li>
                         <li className="nav-item">
-                            <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: true}); }}>Layout</a>
+                            <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Accordion", "Tab", "Group"])}); }}>Layout</a>
                         </li>
                     </ul>
                     
-                    <div className="d-flex">   
-                    <Droppable
-                        types={['basic', 'content', 'choice', 'relational', 'jquery', 'layout']} // <= allowed drop types
-                        onDrop={this.onDrop.bind(this)}> 
-                        <div id="droppable_area" className="border rounded text-center" style={{width: "800px", height: "auto", minHeight: "1000px", maxWidth: "98%"}}> 
-                                ***** Drag a field to this area *****
-                            {this.context.displayComponents.map((components, index) => {
-                                return(
-                                    (components.field_name === "textfield") ? <TextFieldComponent textFieldIndex={index}/> : 
-                                    (components.field_name === "textarea") ? <TextAreaComponent textAreaIndex={index}/> : 
-                                    (components.field_name === "number") ? <NumberComponent numberIndex={index} /> : 
-                                    (components.field_name === "range") ? <RangeComponent rangeIndex={index} /> :
-                                    (components.field_name === "email") ? <EmailComponent emailIndex={index} /> :
-                                    (components.field_name === "url") ? <UrlComponent urlIndex={index} /> :
-                                    (components.field_name === "password") ? <PasswordComponent passwordIndex={index} /> :
-                                    (components.field_name === "image") ? <ImageComponent imageIndex={index}/> : 
-                                    (components.field_name === "file") ? <FileComponent fileIndex={index}/> : 
-                                    (components.field_name === "wysiwyg") ? <WysiwygComponent wysiwygIndex={index}/> : 
-                                    (components.field_name === "oEmbed") ? <OembedComponent oEmbedIndex={index}/> : 
-                                    (components.field_name === "select") ? <SelectComponent selectIndex={index}/> : 
-                                    (components.field_name === "checkbox") ? <CheckboxComponent checkboxIndex={index}/> : 
-                                    (components.field_name === "radiobutton") ? <RadioButtonComponent radioButtonIndex={index}/> : 
-                                    (components.field_name === "buttongroup") ? <ButtonGroupComponent buttonGroupIndex={index}/> : 
-                                    (components.field_name === "truefalse") ? <TrueFalseComponent trueFalseIndex={index}/> :
-                                    (components.field_name === "link") ? <LinkComponent linkIndex={index}/> : 
-                                    (components.field_name === "postobject") ? <PostObjectComponent postObjectIndex={index}/> : 
-                                    (components.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index}/> : 
-                                    (components.field_name === "relationship") ? <RelationshipComponent relationshipIndex={index}/> : 
-                                    (components.field_name === "taxonomy") ? <TaxonomyComponent taxonomyIndex={index}/> : 
-                                    (components.field_name === "user") ? <UserComponent userIndex={index}/> : 
-                                    (components.field_name === "googlemap") ? <GoogleMapComponent googleMapIndex={index}/> :
-                                    (components.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index}/> : 
-                                    (components.field_name === "datetimepicker") ? <DateTimePickerComponent dateTimePickerIndex={index}/> :
-                                    (components.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index}/> :
-                                    (components.field_name === "colorpicker") ? <ColorPickerComponent colorPickerIndex={index}/> : 
-                                    (components.field_name === "message") ? <MessageComponent messageIndex={index}/> : 
-                                    (components.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
-                                    (components.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
-                                    (components.field_name === "group") ? <GroupComponent groupIndex={index}/> : ""
-                                )
-                            }) }                       
-                                        
+                    
+                <div className="d-flex w-100">  
+                <DragDropContext onDragEnd={this.onDragEnd}>
+                <Droppable droppableId="droppable">
+                    {(provided, snapshot) => (
+                        <div
+                            className = "w-75"
+                            ref={provided.innerRef}
+                            style={getListStyle(snapshot.isDraggingOver)}>
+                            {this.context.displayComponents.map((component, index) => (
+                                <Draggable
+                                    key={component.field_index}
+                                    draggableId={component.field_index}
+                                    index={index}>
+                                    {(provided, snapshot) => (
+                                        <div
+                                            ref={provided.innerRef}
+                                            {...provided.draggableProps}
+                                            {...provided.dragHandleProps}
+                                            style={getItemStyle(
+                                                snapshot.isDragging,
+                                                provided.draggableProps.style
+                                            )}>
+                                        {(component.field_name === "textfield") ? <TextFieldComponent textFieldIndex={index}/> : 
+                                        (component.field_name === "textarea") ? <TextAreaComponent textAreaIndex={index}/> : 
+                                        (component.field_name === "number") ? <NumberComponent numberIndex={index} /> : 
+                                        (component.field_name === "range") ? <RangeComponent rangeIndex={index} /> :
+                                        (component.field_name === "email") ? <EmailComponent emailIndex={index} /> :
+                                        (component.field_name === "url") ? <UrlComponent urlIndex={index} /> :
+                                        (component.field_name === "password") ? <PasswordComponent passwordIndex={index} /> : 
+                                        (component.field_name === "image") ? <ImageComponent imageIndex={index}/> : 
+                                        (component.field_name === "file") ? <FileComponent fileIndex={index}/> : 
+                                        (component.field_name === "wysiwyg") ? <WysiwygComponent wysiwygIndex={index}/> : 
+                                        (component.field_name === "oEmbed") ? <OembedComponent oEmbedIndex={index}/> : 
+                                        (component.field_name === "select") ? <SelectComponent selectIndex={index}/> : 
+                                        (component.field_name === "checkbox") ? <CheckboxComponent checkboxIndex={index}/> : 
+                                        (component.field_name === "radiobutton") ? <RadioButtonComponent radioButtonIndex={index}/> : 
+                                        (component.field_name === "buttongroup") ? <ButtonGroupComponent buttonGroupIndex={index}/> : 
+                                        (component.field_name === "truefalse") ? <TrueFalseComponent trueFalseIndex={index}/> :
+                                        (component.field_name === "link") ? <LinkComponent linkIndex={index}/> : 
+                                        (component.field_name === "postobject") ? <PostObjectComponent postObjectIndex={index}/> : 
+                                        (component.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index}/> : 
+                                        (component.field_name === "relationship") ? <RelationshipComponent relationshipIndex={index}/> : 
+                                        (component.field_name === "taxonomy") ? <TaxonomyComponent taxonomyIndex={index}/> : 
+                                        (component.field_name === "user") ? <UserComponent userIndex={index}/> : 
+                                        (component.field_name === "googlemap") ? <GoogleMapComponent googleMapIndex={index}/> :
+                                        (component.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index}/> : 
+                                        (component.field_name === "datetimepicker") ? <DateTimePickerComponent dateTimePickerIndex={index}/> :
+                                        (component.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index}/> :
+                                        (component.field_name === "colorpicker") ? <ColorPickerComponent colorPickerIndex={index}/> : 
+                                        (component.field_name === "message") ? <MessageComponent messageIndex={index}/> : 
+                                        (component.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
+                                        (component.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
+                                        (component.field_name === "group") ? <GroupComponent groupIndex={index}/> : "" }
+
+                                        </div>
+                                    )}
+                                </Draggable>
+                            ))}
+                            {provided.placeholder}
                         </div>
-                    </Droppable> 
+                    )}
+                </Droppable>
+                
+                <Droppable droppableId="droppable2">
+                    {(provided, snapshot) => (
+                        <div
+                            className="w-25"
+                            ref={provided.innerRef}
+                            style={getListStyle(snapshot.isDraggingOver)}>
+                            {this.state.selected.map((item, index) => (
+                                <Draggable
+                                    key={item.content}
+                                    draggableId={item.content}
+                                    index={index}>
+                                    {(provided, snapshot) => (
+                                        <div
+                                            ref={provided.innerRef}
+                                            {...provided.draggableProps}
+                                            {...provided.dragHandleProps}
+                                            style={getItemStyle(
+                                                snapshot.isDragging,
+                                                provided.draggableProps.style
+                                            )}>
+                                            {item.content}
+                                        </div>
+                                    )}
+                                </Draggable>
+                            ))}
+                            {provided.placeholder}
+                        </div>
+                    )}
+                </Droppable>
+            </DragDropContext>
+
+            </div>
+            
+                        {/* <Draggable >
+                            <div className="text-center" 
+                                ref={provided.innerRef}
+                                {...provided.draggableProps}
+                                {...provided.dragHandleProps}
+                                style={getItemStyle(
+                                    snapshot.isDragging,
+                                    provided.draggableProps.style
+                                )}
+                                // style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "10px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} >
+                                // <svg className="float-left ml-3" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+                                >
+                                
+                                Text Field
+                            </div>
+                        </Draggable> */}
+
+                    
+                    
+                    {/* <div className="border rounded" style={{width: "27%", height: "auto", minHeight: "1000px", position: "relative"}}>
+                        <Draggable >
+                            <div className="text-center" 
+                                ref={provided.innerRef}
+                                {...provided.draggableProps}
+                                {...provided.dragHandleProps}
+                                style={getItemStyle(
+                                    snapshot.isDragging,
+                                    provided.draggableProps.style
+                                )}
+                                // style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "10px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} >
+                                // <svg className="float-left ml-3" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+                                >
+                                
+                                Text Field
+                            </div>
+                    </Draggable>
+                    </div> */}
+                    
+                            
+                            {/* <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "10px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} ><svg className="float-left ml-3" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>Text Field</div>                            
+                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "50px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}}><i className="fa fa-bars fa-sm float-left ml-3" aria-hidden="true"></i>Text Area</div>
+                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "90px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} ><i className="fa fa-tencent-weibo fa-sm float-left ml-3" aria-hidden="true"></i>Number</div>
+                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "130px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} ><i className="fa fa-tasks fa-sm float-left ml-3" aria-hidden="true"></i>Range</div>
+                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "170px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} >< i className="fa fa-envelope fa-sm float-left ml-3" aria-hidden="true"></i>Email</div>
+                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "210px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} ><i className="fa fa-globe fa-sm float-left ml-3" aria-hidden="true"></i>Url</div>
+                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "250px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} ><i className="fa fa-expeditedssl fa-sm float-left ml-3" aria-hidden="true"></i>Password</div> */}
+                            
+                    
+                           
+                    
+                    
+                    {/*<div className="d-flex">
+                    <DragDropContext onDragEnd={this.onDragEnd}>   
+                        <Droppable
+                            types={['basic', 'content', 'choice', 'relational', 'jquery', 'layout']} // <= allowed drop types
+                            onDrop={this.onDrop.bind(this)}> 
+                            <div id="droppable_area" className="border rounded text-center" style={{width: "800px", height: "auto", minHeight: "1000px", maxWidth: "98%"}}> 
+                                    ***** Drag a field to this area *****
+                                {this.context.displayComponents.map((components, index) => {
+                                    return(
+                                        (components.field_name === "textfield") ? <TextFieldComponent textFieldIndex={index}/> : 
+                                        (components.field_name === "textarea") ? <TextAreaComponent textAreaIndex={index}/> : 
+                                        (components.field_name === "number") ? <NumberComponent numberIndex={index} /> : 
+                                        (components.field_name === "range") ? <RangeComponent rangeIndex={index} /> :
+                                        (components.field_name === "email") ? <EmailComponent emailIndex={index} /> :
+                                        (components.field_name === "url") ? <UrlComponent urlIndex={index} /> :
+                                        (components.field_name === "password") ? <PasswordComponent passwordIndex={index} /> :
+                                        (components.field_name === "image") ? <ImageComponent imageIndex={index}/> : 
+                                        (components.field_name === "file") ? <FileComponent fileIndex={index}/> : 
+                                        (components.field_name === "wysiwyg") ? <WysiwygComponent wysiwygIndex={index}/> : 
+                                        (components.field_name === "oEmbed") ? <OembedComponent oEmbedIndex={index}/> : 
+                                        (components.field_name === "select") ? <SelectComponent selectIndex={index}/> : 
+                                        (components.field_name === "checkbox") ? <CheckboxComponent checkboxIndex={index}/> : 
+                                        (components.field_name === "radiobutton") ? <RadioButtonComponent radioButtonIndex={index}/> : 
+                                        (components.field_name === "buttongroup") ? <ButtonGroupComponent buttonGroupIndex={index}/> : 
+                                        (components.field_name === "truefalse") ? <TrueFalseComponent trueFalseIndex={index}/> :
+                                        (components.field_name === "link") ? <LinkComponent linkIndex={index}/> : 
+                                        (components.field_name === "postobject") ? <PostObjectComponent postObjectIndex={index}/> : 
+                                        (components.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index}/> : 
+                                        (components.field_name === "relationship") ? <RelationshipComponent relationshipIndex={index}/> : 
+                                        (components.field_name === "taxonomy") ? <TaxonomyComponent taxonomyIndex={index}/> : 
+                                        (components.field_name === "user") ? <UserComponent userIndex={index}/> : 
+                                        (components.field_name === "googlemap") ? <GoogleMapComponent googleMapIndex={index}/> :
+                                        (components.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index}/> : 
+                                        (components.field_name === "datetimepicker") ? <DateTimePickerComponent dateTimePickerIndex={index}/> :
+                                        (components.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index}/> :
+                                        (components.field_name === "colorpicker") ? <ColorPickerComponent colorPickerIndex={index}/> : 
+                                        (components.field_name === "message") ? <MessageComponent messageIndex={index}/> : 
+                                        (components.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
+                                        (components.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
+                                        (components.field_name === "group") ? <GroupComponent groupIndex={index}/> : ""
+                                    )
+                                }) }                       
+                                            
+                            </div>
+                        </Droppable> 
+                    </DragDropContext>
 
                     {(this.state.showBasicFields) ?
                         <div className="border rounded" style={{width: "27%", height: "auto", minHeight: "1000px", position: "relative"}}>
@@ -1426,30 +2058,7 @@ export default class Index extends Component {
                         </div> :
                         ""
                     }
-                    </div>
-
-                    {/* <table className="border">
-                        <tr style={this.styles.headerWrapper} >
-                            <th style={{width: "34%"}}>Order</th>
-                            <th style={{width: "34%"}}>Label</th>
-                            <th style={{width: "34%"}}>Name</th>
-                            <th style={{width: "34%"}}>Type</th>
-                        </tr>
-                    </table>
-                    
-                    {(!this.state.showFieldDetails) ?
-                    
-                        <table className="border">                        
-                            <tr>
-                                <td style={{width:"3%"}}>No fields. Click the + Add Field button to create your first field.</td>
-                            </tr>
-                            <tr>
-                                <button className="form-control" type="button" className="smack-btn smack-btn-primary btn-sm float-right" onClick={(event)=>{this.setState({showFieldDetails: true}); this.context.addedFieldsComponentArray.push(0); this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray)}}>Add Field</button>
-                            </tr>
-                        </table>
-                   
-                    : <AddFieldComponent/> 
-                    }              */}
+                </div>   */}                 
             </div>
             </>
 
