@@ -15,8 +15,8 @@ export default class TextComponent extends Component {
             textFieldInstructions: this.props.textFieldInstructions,             
             //textFieldRequired: this.props.textFieldRequired,
             //textFieldRequiredAlert: this.props.textFieldRequiredAlert,  
-            textFieldPrepend: this.props.textFieldPrepend,
-            textFieldAppend: this.props.textFieldAppend, 
+            textFieldPrepend: (this.props.textFieldPrepend == null || this.props.textFieldPrepend == '<empty string>') ? "" : this.props.textFieldPrepend,
+            textFieldAppend: (this.props.textFieldAppend == null || this.props.textFieldAppend == '<empty string>') ? "" : this.props.textFieldAppend, 
             textFieldPageType: this.props.textFieldPageType,              
         }    
     }
@@ -49,7 +49,7 @@ export default class TextComponent extends Component {
                 
                 <div className={this.getClassName()}>
                     
-                    {(this.state.textFieldPrepend) !== "" ?
+                    { (this.state.textFieldPrepend !== "")   ?
                         <div>
                             <input className="form-control" type="text" placeholder={this.state.textFieldPrepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
                         </div>
