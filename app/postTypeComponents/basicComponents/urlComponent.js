@@ -13,14 +13,14 @@ export default class UrlComponent extends Component {
             urlFieldValue: this.props.urlFieldValue,
             urlFieldPlaceholder: this.props.urlFieldPlaceholder,
             urlFieldInstructions: this.props.urlFieldInstructions, 
-            postType: "user"            
+            urlFieldPageType: this.props.urlFieldPageType,               
         }    
     }
 
     render() {
         {console.log("Inside URL Field")}
         return(
-            (this.state.postType === "post") ?
+            (this.state.urlFieldPageType === "post") ?
             <div className="wp-ultimate-custom-fields" id="url">
                 <label style={{fontWeight: "bold"}} for="url">{this.state.urlFieldLabel}</label><br></br>                
                 {(this.state.urlFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.urlFieldInstructions}</p> : ""}
@@ -35,6 +35,7 @@ export default class UrlComponent extends Component {
                 />                
             </div>
             :
+            (this.state.urlFieldPageType === "user") ?
             <table className="form-table">
                 <tr className="float-left">
                     <th style={{fontWeight: "bold"}} for="url">{this.state.urlFieldLabel}</th>                
@@ -51,6 +52,43 @@ export default class UrlComponent extends Component {
                     </td>
                 </tr>
             </table>
+            :
+            (this.state.urlFieldPageType === "taxonomy") ?
+            <div className="wp-ultimate-custom-fields" id="url">
+                <label style={{fontWeight: "bold"}} for="url">{this.state.urlFieldLabel}</label>               
+                {(this.state.urlFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.urlFieldInstructions}</p> : ""}
+                <input 
+                    size="35"
+                    type="url" 
+                    id="url" 
+                    name={this.state.urlFieldName} 
+                    value={this.state.urlFieldValue} 
+                    placeholder={this.state.urlFieldPlaceholder} 
+                    onChange={(event)=>{this.setState({urlFieldValue: event.target.value}); }} 
+                />                
+            </div>
+            :
+            (this.state.urlFieldPageType === "taxonomy-edit") ?
+            <table className="form-table">
+                <tr className="float-left">
+                    <th style={{fontWeight: "bold"}} for="url">{this.state.urlFieldLabel}</th>                
+                    {(this.state.urlFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.urlFieldInstructions}</p> : ""}
+                    <td>
+                        <input 
+                            size="65" 
+                            type="url" 
+                            id="url" 
+                            name={this.state.urlFieldName} 
+                            value={this.state.urlFieldValue} 
+                            onChange={(event)=>{this.setState({urlFieldValue: event.target.value}); }} 
+                        />     
+                    </td>
+                </tr>
+            </table>
+            :
+            <div>
+
+            </div>
         )
     }
 }

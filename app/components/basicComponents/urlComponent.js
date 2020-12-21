@@ -81,6 +81,13 @@ export default class UrlComponent extends Component {
                                         name="urlname" 
                                         placeholder="Field Name"
                                         value={this.context.displayComponents[this.props.urlIndex]["urlName"]}
+                                        onClick = {(event) => {
+                                            console.log("Text Name", this.context.displayComponents[this.props.urlIndex]["urlName"]);
+                                            if(this.context.displayComponents[this.props.urlIndex]["urlName"] === "" || this.context.displayComponents[this.props.urlIndex]["urlName"] === undefined) {
+                                                this.context.displayComponents[this.props.urlIndex]["urlName"] = this.context.displayComponents[this.props.urlIndex]["urlLabel"].toLowerCase().replace(/ /g,"_");
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                            }
+                                        }}
                                         onChange={(event) => { 
                                                                 this.context.displayComponents[this.props.urlIndex]["urlName"] = event.target.value;
                                                                 this.context.setDisplayComponents(this.context.displayComponents); 
@@ -150,7 +157,7 @@ export default class UrlComponent extends Component {
                                                 } 
                                     />
                                 </div>
-                                <div className="form-group col-md-12 d-flex pl-0">
+                                {/* <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto" for="urlconditional"><b>Conditional Logic</b></label><br></br>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch" for="urlconditionallogic">
@@ -228,7 +235,7 @@ export default class UrlComponent extends Component {
                                             ></input>
                                         </div>
                                     </div>
-                                </div>  
+                                </div>   */}
                                 <button 
                                     type="button" 
                                     style={{backgroundColor: "#00a699",color: "white"}}

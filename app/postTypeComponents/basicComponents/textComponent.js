@@ -17,7 +17,7 @@ export default class TextComponent extends Component {
             //textFieldRequiredAlert: this.props.textFieldRequiredAlert,  
             textFieldPrepend: this.props.textFieldPrepend,
             textFieldAppend: this.props.textFieldAppend, 
-            postType: "user",                 
+            textFieldPageType: this.props.textFieldPageType,              
         }    
     }
 
@@ -41,7 +41,7 @@ export default class TextComponent extends Component {
     render() {
         {console.log("Inside Text Field")}
         return(
-            (this.state.postType === "post") ?
+            (this.state.textFieldPageType === "post") ?
             <div className="wp-ultimate-custom-fields" id="text">
                 <label style={{fontWeight: "bold"}} for="text">{this.props.textFieldLabel}{(this.state.textFieldRequired) === 'true' ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>                
                 {/* {(this.state.textFieldRequiredAlert) === "true" ? <div style={{color: "red"}}>This field is required</div> : ""} */}
@@ -75,7 +75,23 @@ export default class TextComponent extends Component {
                 </div>                
             </div>
             :
-            (this.state.postType === "user") ?
+            (this.state.textFieldPageType === "taxonomy") ?
+            <div className="wp-ultimate-custom-fields" id="text">
+                <label style={{fontWeight: "bold"}} for="text">{this.props.textFieldLabel}</label>               
+                {(this.state.textFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textFieldInstructions}</p> : ""}
+                <input 
+                    size="35" 
+                    className="mb-2"
+                    type="text" 
+                    id="text" 
+                    name={this.state.textFieldName} 
+                    value={this.state.textFieldValue} 
+                    placeholder={this.state.textFieldPlaceholder} 
+                    onChange={(event)=>{this.setState({textFieldValue: event.target.value}); }} 
+                />                
+            </div>
+            :
+            (this.state.textFieldPageType === "user") ?
             <table className="form-table">
                 <tr className="float-left">
                     <th style={{fontWeight: "bold"}} for="text">{this.props.textFieldLabel}</th>                
@@ -94,7 +110,7 @@ export default class TextComponent extends Component {
                 </tr>
             </table>
             :
-            (this.state.postType === "category,tag edit") ?
+            (this.state.textFieldPageType === "taxonomy-edit") ?
             <table className="form-table">
                 <tr>
                 <th style={{fontWeight: "bold"}} for="text">{this.props.textFieldLabel}</th> 
@@ -113,39 +129,9 @@ export default class TextComponent extends Component {
                 </tr>
             </table>
             :
-            (this.state.postType === "category") ?
-            <div className="wp-ultimate-custom-fields" id="text">
-                <label style={{fontWeight: "bold"}} for="text">{this.props.textFieldLabel}</label>               
-                {(this.state.textFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textFieldInstructions}</p> : ""}
-                <input 
-                    size="35" 
-                    className="mb-2"
-                    type="text" 
-                    id="text" 
-                    name={this.state.textFieldName} 
-                    value={this.state.textFieldValue} 
-                    placeholder={this.state.textFieldPlaceholder} 
-                    onChange={(event)=>{this.setState({textFieldValue: event.target.value}); }} 
-                />                
+            <div>
+                
             </div>
-            :
-            <table className="form-table">
-                <tr>
-                <th style={{fontWeight: "bold"}} for="text">{this.props.textFieldLabel}</th> 
-                {(this.state.textFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textFieldInstructions}</p> : ""}
-                    <td>
-                        <input 
-                            size="65"
-                            type="text" 
-                            id="text" 
-                            name={this.state.textFieldName} 
-                            value={this.state.textFieldValue} 
-                            placeholder={this.state.textFieldPlaceholder} 
-                            onChange={(event)=>{this.setState({textFieldValue: event.target.value}); }} 
-                        /> 
-                    </td>
-                </tr>
-            </table>
         )
     }
 }

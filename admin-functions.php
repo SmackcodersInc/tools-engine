@@ -126,7 +126,7 @@ class Admin
 			'exclude_from_search'       => false,
 			'show_in_admin_all_list'    => true,
 			'show_in_admin_status_list' => true,
-			'label_count'               => _n_noop( 'Inactive <span class="count">(%s)</span>', 'Inactive <span class="count">(%s)</span>', 'acf' ),
+			'label_count'               => _n_noop( 'Inactive <span class="count">(%s)</span>', 'Inactive <span class="count">(%s)</span>', 'smack' ),
 		));
 	}
 
@@ -216,7 +216,6 @@ class Admin
 			return;
 		}
 		$screen = get_current_screen();
-		
 		$acceptable_screens = array('ultimate-field-group', 'edit-ultimate-field-group', 
 									'post', 'user', 'user-edit', 'profile', 'edit-category', 'edit-post_tag'	
 								);

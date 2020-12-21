@@ -145,6 +145,13 @@ export default class PageLinkComponent extends Component {
                                     id="pagelinkname" 
                                     name="pagelinkname" 
                                     value={this.context.displayComponents[this.props.pageLinkIndex]["pageLinkName"]}
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.pageLinkIndex]["pageLinkName"]);
+                                        if(this.context.displayComponents[this.props.pageLinkIndex]["pageLinkName"] === "" || this.context.displayComponents[this.props.pageLinkIndex]["pageLinkName"] === undefined) {
+                                            this.context.displayComponents[this.props.pageLinkIndex]["pageLinkName"] = this.context.displayComponents[this.props.pageLinkIndex]["pageLinkLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => {
                                                         this.context.displayComponents[this.props.pageLinkIndex]["pageLinkName"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -242,7 +249,7 @@ export default class PageLinkComponent extends Component {
                                     </label>
                                 </div>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Archives URLs</b></label>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch">
@@ -263,7 +270,7 @@ export default class PageLinkComponent extends Component {
                                         <span className="slider" style={{textAlign: (this.state.allowArchivesUrls == "yes") ? "left" : "right"}}>{this.state.allowArchivesUrls}</span>
                                     </label>
                                 </div>
-                            </div>
+                            </div> */}
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Select multiple values?</b></label>
                                 <div className="col-md-8 mx-auto my-auto">
@@ -287,7 +294,7 @@ export default class PageLinkComponent extends Component {
                                     </label>
                                 </div>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch">
@@ -380,7 +387,7 @@ export default class PageLinkComponent extends Component {
                                         </input>
                                     </div>
                                 </div>
-                            </div>
+                            </div> */}
                             <button 
                                 type="button" 
                                 className="btn btn-light btn-sm border float-right text-center" 

@@ -88,7 +88,7 @@ export default class TextFieldComponent extends Component {
                                     onClick = {(event) => {
                                         console.log("Text Name", this.context.displayComponents[this.props.textFieldIndex]["textName"]);
                                         if(this.context.displayComponents[this.props.textFieldIndex]["textName"] === "" || this.context.displayComponents[this.props.textFieldIndex]["textName"] === undefined) {
-                                            this.context.displayComponents[this.props.textFieldIndex]["textName"] = this.context.displayComponents[this.props.textFieldIndex]["textLabel"].toLowerCase().replace(' ', '_');
+                                            this.context.displayComponents[this.props.textFieldIndex]["textName"] = this.context.displayComponents[this.props.textFieldIndex]["textLabel"].toLowerCase().replace(/ /g,"_");
                                             this.context.setDisplayComponents(this.context.displayComponents);
                                         }
                                     }}
@@ -197,7 +197,7 @@ export default class TextFieldComponent extends Component {
                                             }
                                 /><br></br>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="textcharacterlimit"><b>Character Limit</b></label>
                                 <input 
                                     type="number" 
@@ -309,7 +309,7 @@ export default class TextFieldComponent extends Component {
                                         </input>
                                     </div>
                                 </div>
-                            </div> 
+                            </div>  */}
                             <button 
                                 style={{backgroundColor: "#00a699",color: "white"}}
                                 type="button" 

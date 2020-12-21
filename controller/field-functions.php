@@ -165,7 +165,7 @@ class UltimateFields
 					'cache_results'				=> true,
 					'update_post_meta_cache'	=> false,
 					'update_post_term_cache'	=> false,
-					"acf_field_$type"			=> $id
+					"smack_field_$type"			=> $id
 				));
 				
 				$post_id = $posts ? $posts[0]->ID : 0;
@@ -239,7 +239,8 @@ class UltimateFields
 		}
 		
 		// filter
-		$value = apply_filters( "acf/settings/{$name}", $value );
+		// $value = apply_filters( "acf/settings/{$name}", $value );
+		$value = apply_filters( "smack/settings/{$name}", $value );
 		
 		// return
 		return $value;
@@ -279,12 +280,12 @@ class UltimateFields
 			$value = $setting->post_value();	
 			
 			
-			// bail early if no acf
+			// bail early if no smack
 			if( !is_array($value) || !isset($value['smack-field']) ) continue;
 			
 			
 			// set data	
-			$setting->acf = $value['acf'];
+			$setting->smack = $value['smack'];
 			
 			
 			// append
@@ -305,7 +306,8 @@ class UltimateFields
 		return isset(self::$instance->settings[ $name ]) ? self::$instance->settings[ $name ] : null;
 	}
 	public static function validateSetting( $name = '' ) {
-		return apply_filters( "acf/validateSetting", $name );
+		// return apply_filters( "acf/validateSetting", $name );
+		return apply_filters( "smack/validateSetting", $name );
 	}
 	public static function isFilterEnabled( $name = '' ) {
 		return self::$instance->getStore( 'filters' )->get( $name );

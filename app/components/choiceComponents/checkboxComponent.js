@@ -84,6 +84,13 @@ export default class CheckboxComponent extends Component {
                                             name="checkboxname"
                                             placeholder="Field Name"
                                             value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxName"] } 
+                                            onClick = {(event) => {
+                                                console.log("Text Name", this.context.displayComponents[this.props.checkboxIndex]["checkboxName"]);
+                                                if(this.context.displayComponents[this.props.checkboxIndex]["checkboxName"] === "" || this.context.displayComponents[this.props.checkboxIndex]["checkboxName"] === undefined) {
+                                                    this.context.displayComponents[this.props.checkboxIndex]["checkboxName"] = this.context.displayComponents[this.props.checkboxIndex]["checkboxLabel"].toLowerCase().replace(/ /g,"_");
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                }
+                                            }}
                                             onChange={(event) =>    {
                                                                         this.context.displayComponents[this.props.checkboxIndex]["checkboxName"] = event.target.value; 
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -143,7 +150,7 @@ export default class CheckboxComponent extends Component {
                                                         }
                                     />
                                 </div>
-                                <div className="form-group col-md-12 d-flex pl-0">
+                                {/* <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Allow 'custom' values to be added</b></label>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch">
@@ -164,7 +171,7 @@ export default class CheckboxComponent extends Component {
                                             <span className="slider" style={{textAlign: (this.state.allowCustom == "yes") ? "left" : "right"}}>{this.state.allowCustom} </span>                                    
                                         </label> 
                                     </div> 
-                                </div>
+                                </div> */}
                                 <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
                                     <textarea 
@@ -322,7 +329,7 @@ export default class CheckboxComponent extends Component {
                                         />
                                         <label for="botharraycheckbox">Both (Array)</label>
                                 </div>
-                                <div className="form-group col-md-12 d-flex pl-0">
+                                {/* <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch">
@@ -410,7 +417,7 @@ export default class CheckboxComponent extends Component {
                                                     />
                                             </div>
                                         </div>
-                                </div>   
+                                </div>    */}
                                 <button 
                                         type="button" 
                                         style={{backgroundColor: "#00a699",color: "white"}}

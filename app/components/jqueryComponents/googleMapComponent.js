@@ -15,7 +15,7 @@ export default class GoogleMapComponent extends Component {
     render() {
         return(
             <div className="border rounded ml-5 mr-5 mt-5 mb-5" id="text" style={{boxShadow: "5px 10px #888888"}}>
-                <label for="googlemap">Google Map</label><br></br>
+                <label for="googlemap"><b>Google Map</b></label><br></br>
                 <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
                     aria-hidden="true" 
                     onClick={(event) => {
@@ -84,6 +84,13 @@ export default class GoogleMapComponent extends Component {
                                     name="googlemapname" 
                                     placeholder="Field Name"
                                     value={this.context.displayComponents[this.props.googleMapIndex]["googleMapName"]}
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.googleMapIndex]["googleMapName"]);
+                                        if(this.context.displayComponents[this.props.googleMapIndex]["googleMapName"] === "" || this.context.displayComponents[this.props.googleMapIndex]["googleMapName"] === undefined) {
+                                            this.context.displayComponents[this.props.googleMapIndex]["googleMapName"] = this.context.displayComponents[this.props.googleMapIndex]["googleMapLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.googleMapIndex]["googleMapName"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -202,7 +209,7 @@ export default class GoogleMapComponent extends Component {
                                 />
                                 <label className="border mb-0 ">px</label><br></br>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="googlemapconditional"><b>Conditional Logic</b></label><br></br>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch" for="googlemapconditionallogic">
@@ -298,7 +305,7 @@ export default class GoogleMapComponent extends Component {
                                         </input>
                                     </div>
                                 </div>
-                            </div>
+                            </div> */}
                             <button 
                                 type="button" 
                                 className="btn btn-light btn-sm border float-right text-center" 

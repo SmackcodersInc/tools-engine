@@ -84,6 +84,13 @@ export default class EmailComponent extends Component {
                                         placeholder="Field Name"
                                         name="emailname" 
                                         value={this.context.displayComponents[this.props.emailIndex]["emailName"]}
+                                        onClick = {(event) => {
+                                            console.log("Text Name", this.context.displayComponents[this.props.emailIndex]["emailName"]);
+                                            if(this.context.displayComponents[this.props.emailIndex]["emailName"] === "" || this.context.displayComponents[this.props.emailIndex]["emailName"] === undefined) {
+                                                this.context.displayComponents[this.props.emailIndex]["emailName"] = this.context.displayComponents[this.props.emailIndex]["emailLabel"].toLowerCase().replace(/ /g,"_");
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                            }
+                                        }}
                                         onChange={(event) => { 
                                                                 this.context.displayComponents[this.props.emailIndex]["emailName"] = event.target.value;
                                                                 this.context.setDisplayComponents(this.context.displayComponents); 
@@ -183,8 +190,8 @@ export default class EmailComponent extends Component {
                                                 }
                                     ></input>
                                 </div>
-                                <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto" for="rangeconditional"><b>Conditional Logic</b></label><br></br>
+                                {/* <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="emailconditionallogic"><b>Conditional Logic</b></label><br></br>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch" for="emailconditionallogic">
                                         <input 
@@ -262,7 +269,7 @@ export default class EmailComponent extends Component {
                                             ></input>
                                         </div>
                                     </div>
-                                </div>
+                                </div> */}
                                 <button 
                                     type="button" 
                                     style={{backgroundColor: "#00a699",color: "white"}}

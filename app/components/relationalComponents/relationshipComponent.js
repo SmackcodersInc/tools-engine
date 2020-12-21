@@ -144,6 +144,13 @@ export default class RelationshipComponent extends Component {
                                     id="relationshipname" 
                                     name="relationshipname" 
                                     value={this.context.displayComponents[this.props.relationshipIndex]["relationshipName"]}
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.relationshipIndex]["relationshipName"]);
+                                        if(this.context.displayComponents[this.props.relationshipIndex]["relationshipName"] === "" || this.context.displayComponents[this.props.relationshipIndex]["relationshipName"] === undefined) {
+                                            this.context.displayComponents[this.props.relationshipIndex]["relationshipName"] = this.context.displayComponents[this.props.relationshipIndex]["relationshipLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.relationshipIndex]["relationshipName"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -217,7 +224,7 @@ export default class RelationshipComponent extends Component {
                                             }
                                 />
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Filters</b></label><br></br>
                                     <input 
                                         type="checkbox" 
@@ -313,7 +320,7 @@ export default class RelationshipComponent extends Component {
                                             } 
                                 />
                                 <label for="search">Featured Image</label><br></br>
-                            </div>
+                            </div> */}
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum posts</b></label>
                                 <input 
@@ -391,7 +398,7 @@ export default class RelationshipComponent extends Component {
                                 />
                                 <label for="relationsshippostid">Post ID</label>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch">
@@ -484,7 +491,7 @@ export default class RelationshipComponent extends Component {
                                         </input>
                                     </div>
                                 </div>
-                            </div>
+                            </div> */}
                             <button 
                                 type="button" 
                                 className="btn btn-light btn-sm border float-right text-center" 

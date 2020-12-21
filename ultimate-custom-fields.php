@@ -38,20 +38,33 @@ add_action( 'admin_enqueue_scripts', 'Smackcoders\\ULTIMATECF\\specific_enqueue'
 require_once(__DIR__.'/admin-functions.php');
 require_once(__DIR__.'/plugin.php');
 
+require_once(__DIR__.'/smack-theme-functions.php');
+
 add_filter( 'page_row_actions', 'Smackcoders\\ULTIMATECF\\remove_row_actions', 10, 2 );
 add_action('wp_ajax_smack_duplicate','Smackcoders\\ULTIMATECF\\smack_duplicate');
 
-add_shortcode("smack-field", 'Smackcoders\\ULTIMATECF\\smack_field_shortcode_function');
+add_shortcode("smackucf", 'Smackcoders\\ULTIMATECF\\smack_field_shortcode_function');
 
-function smack_field_shortcode_function($atts, $content, $shortcode_tag){
+function smack_field_shortcode_function($atts){
+	// global $post;
+	// preg_match_all("/\\[(.*?)\\]/", $post->post_content, $matches); 
+	// $shortcode = $matches[1][0];	
+	// $attr = substr($shortcode, strpos($shortcode, "=") + 1);
+	// $attr = preg_match('/"([^"]+)"/', $attr, $m);
+	// $get_value = get_post_meta($post->ID, 'wp-smack-'.$m[1], true);
+
+	extract( shortcode_atts( array(
+		'field'			=> '',
+		'post_id'		=> false,
+		'format_value'	=> true
+	), $atts ) );
+
 	global $post;
-	preg_match_all("/\\[(.*?)\\]/", $post->post_content, $matches); 
-	$shortcode = $matches[1][0];	
-	$attr = substr($shortcode, strpos($shortcode, "=") + 1);
-	$attr = preg_match('/"([^"]+)"/', $attr, $m);
-	
-	$get_value = get_post_meta($post->ID, 'wp-smack-'.$m[1], true);
-	return $get_value;
+	global $wpdb;
+
+	$theme_obj = SmackThemeFunctions::getInstance();
+	$result = $theme_obj->returnFieldValues($post->ID, $field, 'string');
+	return $result;
 }
 
 function smack_duplicate(){

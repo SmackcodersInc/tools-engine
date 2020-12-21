@@ -28,7 +28,7 @@ export default class DatePickerComponent extends Component {
     render() {
         return(
             <div className="border rounded ml-5 mr-5 mt-5 mb-5" id="text" style={{boxShadow: "5px 10px #888888"}}>
-                <label for="datepicker">Date Picker</label><br></br>
+                <label for="datepicker"><b>Date Picker</b></label><br></br>
                 <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
                     aria-hidden="true" 
                     onClick={(event) => {
@@ -96,6 +96,13 @@ export default class DatePickerComponent extends Component {
                                     placeholder="Field Name"
                                     name="datepickername" 
                                     value={this.context.displayComponents[this.props.datePickerIndex]["datePickerName"]}
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.datePickerIndex]["datePickerName"]);
+                                        if(this.context.displayComponents[this.props.datePickerIndex]["datePickerName"] === "" || this.context.displayComponents[this.props.datePickerIndex]["datePickerName"] === undefined) {
+                                            this.context.displayComponents[this.props.datePickerIndex]["datePickerName"] = this.context.displayComponents[this.props.datePickerIndex]["datePickerLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.datePickerIndex]["datePickerName"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -381,7 +388,7 @@ export default class DatePickerComponent extends Component {
                                     </div>
                                 </div>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Week Starts On</b></label>
                                 <Select 
                                     className="col-md-8"
@@ -394,8 +401,8 @@ export default class DatePickerComponent extends Component {
                                                         }
                                             }>
                                 </Select>   
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            </div> */}
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="datepickerconditional"><b>Conditional Logic</b></label><br></br>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch" for="datepickerconditionallogic">
@@ -490,7 +497,7 @@ export default class DatePickerComponent extends Component {
                                         </input>
                                     </div>
                                 </div>
-                            </div>
+                            </div> */}
                             <button 
                                 type="button" 
                                 className="btn btn-light btn-sm border float-right text-center" 

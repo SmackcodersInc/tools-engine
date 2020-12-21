@@ -103,6 +103,13 @@ export default class WysiwygComponent extends Component {
                                     name="wysiwygname" 
                                     placeholder="Field Name"
                                     value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"]}
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"]);
+                                        if(this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"] === "" || this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"] === undefined) {
+                                            this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"] = this.context.displayComponents[this.props.wysiwygIndex]["wysiwygLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -212,7 +219,7 @@ export default class WysiwygComponent extends Component {
                                     </label>
                                 </div>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="wysiwygdelayinitialization"><b>Delay initialization?</b></label><br></br>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch" for="wysiwygdelayinitialization">
@@ -318,7 +325,7 @@ export default class WysiwygComponent extends Component {
                                         </input>
                                     </div>
                                 </div>
-                            </div>
+                            </div> */}
                             <button 
                                 type="button" 
                                 className="btn btn-light btn-sm border float-right text-center" 

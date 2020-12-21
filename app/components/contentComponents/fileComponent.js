@@ -95,6 +95,13 @@ export default class FileComponent extends Component {
                                     placeholder="Field Name"
                                     name="filename" 
                                     value={this.context.displayComponents[this.props.fileIndex]["fileName"]}
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.fileIndex]["fileName"]);
+                                        if(this.context.displayComponents[this.props.fileIndex]["fileName"] === "" || this.context.displayComponents[this.props.fileIndex]["fileName"] === undefined) {
+                                            this.context.displayComponents[this.props.fileIndex]["fileName"] = this.context.displayComponents[this.props.fileIndex]["fileLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.fileIndex]["fileName"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -145,9 +152,14 @@ export default class FileComponent extends Component {
                                         checked={this.context.displayComponents[this.props.fileIndex]["radiobuttonFileArray"]} 
                                         onClick={(event) => { 
                                                             if(event.target.checked){
-                                                                this.context.displayComponents[this.props.fileIndex]["radiobuttonFileArray"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.fileIndex]["radiobuttonFileArray"] = event.target.checked; 
                                                                 this.context.displayComponents[this.props.fileIndex]["radiobuttonFileUrl"] = false; 
                                                                 this.context.displayComponents[this.props.fileIndex]["radiobuttonFileId"] = false; 
+                                                                this.context.displayComponents[this.props.fileIndex]["fileReturnFormat"] = [
+                                                                    { "fileArray": this.context.displayComponents[this.props.fileIndex]["radiobuttonFileArray"] },
+                                                                    { "fileUrl": this.context.displayComponents[this.props.fileIndex]["radiobuttonFileUrl"] },
+                                                                    { "fileId": this.context.displayComponents[this.props.fileIndex]["radiobuttonFileId"] }
+                                                                ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
                                                             console.log("Display Components", this.context.displayComponents); 
@@ -164,9 +176,14 @@ export default class FileComponent extends Component {
                                     checked={this.context.displayComponents[this.props.fileIndex]["radiobuttonFileUrl"]}
                                     onClick={(event) => { 
                                                         if(event.target.checked) { 
-                                                            this.context.displayComponents[this.props.fileIndex]["radiobuttonFileUrl"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.fileIndex]["radiobuttonFileUrl"] = event.target.checked; 
                                                             this.context.displayComponents[this.props.fileIndex]["radiobuttonFileId"] = false; 
                                                             this.context.displayComponents[this.props.fileIndex]["radiobuttonFileArray"] = false; 
+                                                            this.context.displayComponents[this.props.fileIndex]["fileReturnFormat"] = [
+                                                                { "fileArray": this.context.displayComponents[this.props.fileIndex]["radiobuttonFileArray"] },
+                                                                { "fileUrl": this.context.displayComponents[this.props.fileIndex]["radiobuttonFileUrl"] },
+                                                                { "fileId": this.context.displayComponents[this.props.fileIndex]["radiobuttonFileId"] }
+                                                            ]
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                         }
                                                         console.log("Display Components", this.context.displayComponents); 
@@ -183,9 +200,14 @@ export default class FileComponent extends Component {
                                     checked={this.context.displayComponents[this.props.fileIndex]["radiobuttonFileId"]} 
                                     onClick={(event) => { 
                                                         if(event.target.checked){
-                                                        this.context.displayComponents[this.props.fileIndex]["radiobuttonFileId"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.fileIndex]["radiobuttonFileId"] = event.target.checked; 
                                                         this.context.displayComponents[this.props.fileIndex]["radiobuttonFileArray"] = false; 
                                                         this.context.displayComponents[this.props.fileIndex]["radiobuttonFileUrl"] = false;
+                                                        this.context.displayComponents[this.props.fileIndex]["fileReturnFormat"] = [
+                                                            { "fileArray": this.context.displayComponents[this.props.fileIndex]["radiobuttonFileArray"] },
+                                                            { "fileUrl": this.context.displayComponents[this.props.fileIndex]["radiobuttonFileUrl"] },
+                                                            { "fileId": this.context.displayComponents[this.props.fileIndex]["radiobuttonFileId"] }
+                                                        ]
                                                         this.context.setDisplayComponents(this.context.displayComponents); 
                                                         }
                                                         console.log("Display Components", this.context.displayComponents); 
@@ -194,7 +216,7 @@ export default class FileComponent extends Component {
                                 />
                                 <label for="fileidarrayreturnvalue">File id</label>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Library</b></label><br></br>
                                 <input 
                                     type="radio" 
@@ -269,7 +291,7 @@ export default class FileComponent extends Component {
                                     >
                                     </input>
                                     <label className="ml-1">MB</label><br></br>
-                            </div>
+                            </div> */}
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="filefiletype"><b>Allowed file types</b></label>
                                 {/* <input 
@@ -299,7 +321,7 @@ export default class FileComponent extends Component {
                                 </Select>
                                 <br></br>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="fileconditional"><b>Conditional Logic</b></label><br></br>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch" for="fileconditionallogic">
@@ -380,7 +402,7 @@ export default class FileComponent extends Component {
                                         </input>
                                     </div>
                                 </div>
-                            </div>
+                            </div> */}
                             <button 
                                 type="button" 
                                 className="btn btn-light btn-sm border float-right text-center" 

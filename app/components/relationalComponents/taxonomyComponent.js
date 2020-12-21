@@ -112,6 +112,13 @@ export default class TaxonomyComponent extends Component {
                                     id="taxonomyname" 
                                     name="taxonomyname" 
                                     value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyName"]}
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.taxonomyIndex]["taxonomyName"]);
+                                        if(this.context.displayComponents[this.props.taxonomyIndex]["taxonomyName"] === "" || this.context.displayComponents[this.props.taxonomyIndex]["taxonomyName"] === undefined) {
+                                            this.context.displayComponents[this.props.taxonomyIndex]["taxonomyName"] = this.context.displayComponents[this.props.taxonomyIndex]["taxonomyLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.taxonomyIndex]["taxonomyName"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -180,7 +187,7 @@ export default class TaxonomyComponent extends Component {
                                             }
                                 ></Select>   
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Create Terms</b></label>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch">
@@ -246,7 +253,7 @@ export default class TaxonomyComponent extends Component {
                                         <span className="slider" style={{textAlign: (this.state.loadTermsRelation == "yes") ? "left" : "right"}}>{this.state.loadTermsRelation}</span>
                                     </label>
                                 </div>
-                            </div>
+                            </div> */}
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
                                 <input 
@@ -292,7 +299,7 @@ export default class TaxonomyComponent extends Component {
                                 />
                                 <label for="taxonomytermid">Term ID</label>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch">
@@ -385,7 +392,7 @@ export default class TaxonomyComponent extends Component {
                                         </input>
                                     </div>
                                 </div>
-                            </div>
+                            </div> */}
                             <button 
                                 type="button" 
                                 className="btn btn-light btn-sm border float-right text-center" 

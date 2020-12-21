@@ -84,6 +84,13 @@ export default class RangeComponent extends Component {
                                         name="rangename"
                                         placeholder="Field Name" 
                                         value={this.context.displayComponents[this.props.rangeIndex]["rangeName"]}
+                                        onClick = {(event) => {
+                                            console.log("Text Name", this.context.displayComponents[this.props.rangeIndex]["rangeName"]);
+                                            if(this.context.displayComponents[this.props.rangeIndex]["rangeName"] === "" || this.context.displayComponents[this.props.rangeIndex]["rangeName"] === undefined) {
+                                                this.context.displayComponents[this.props.rangeIndex]["rangeName"] = this.context.displayComponents[this.props.rangeIndex]["rangeLabel"].toLowerCase().replace(/ /g,"_");
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                            }
+                                        }}
                                         onChange={(event) => { 
                                                             this.context.displayComponents[this.props.rangeIndex]["rangeName"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -138,7 +145,7 @@ export default class RangeComponent extends Component {
                                                 }
                                     ></input>
                                 </div>
-                                <div className="form-group col-md-12 d-flex pl-0">
+                                {/* <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum Value</b></label>
                                     <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
@@ -185,7 +192,7 @@ export default class RangeComponent extends Component {
                                                         }
                                                 } 
                                     />
-                                </div>
+                                </div> */}
                                 <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Prepend</b></label>
                                     <input 
@@ -216,7 +223,7 @@ export default class RangeComponent extends Component {
                                                 } 
                                     />
                                 </div>
-                                <div className="form-group col-md-12 d-flex pl-0">
+                                {/* <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto" for="rangeconditional"><b>Conditional Logic</b></label><br></br>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch" for="rangeconditionallogic">
@@ -294,7 +301,7 @@ export default class RangeComponent extends Component {
                                             ></input>
                                         </div>
                                     </div>
-                                </div>
+                                </div> */}
                                 <button 
                                     type="button" 
                                     style={{backgroundColor: "#00a699",color: "white"}}

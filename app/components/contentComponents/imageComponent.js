@@ -106,6 +106,13 @@ export default class ImageComponent extends Component {
                                     placeholder="Field Name"
                                     name="imagename" 
                                     value={this.context.displayComponents[this.props.imageIndex]["imageName"] } 
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.imageIndex]["imageName"]);
+                                        if(this.context.displayComponents[this.props.imageIndex]["imageName"] === "" || this.context.displayComponents[this.props.imageIndex]["imageName"] === undefined) {
+                                            this.context.displayComponents[this.props.imageIndex]["imageName"] = this.context.displayComponents[this.props.imageIndex]["imageLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.imageIndex]["imageName"] = event.target.value;
                                                             this.context.setDisplayComponents(this.context.displayComponents); 
@@ -204,7 +211,7 @@ export default class ImageComponent extends Component {
                                     checked={this.context.displayComponents[this.props.imageIndex]["radiobuttonImageId"]} 
                                     onClick={(event) => { 
                                                         if(event.target.checked){
-                                                            this.context.displayComponents[this.props.imageIndex]["radiobuttonImageId"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.imageIndex]["radiobuttonImageId"] = event.target.checked; 
                                                             this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"] = false; 
                                                             this.context.displayComponents[this.props.imageIndex]["radiobuttonImageUrl"] = false; 
                                                             this.context.displayComponents[this.props.imageIndex]["imageReturnFormat"] = [
@@ -232,7 +239,7 @@ export default class ImageComponent extends Component {
                                                         console.log("Display Components", this.context.displayComponents); }}>
                                 </Select>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Library</b></label><br></br>
                                 <input 
                                     type="radio" 
@@ -427,7 +434,7 @@ export default class ImageComponent extends Component {
                                         <label className="border mb-0 ">MB</label><br></br>
                                     </div>
                                 </div>
-                            </div>
+                            </div> */}
      
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="imagefiletype"><b>Allowed file types</b></label>
@@ -460,7 +467,7 @@ export default class ImageComponent extends Component {
 
                                 <br></br>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="imageconditional"><b>Conditional Logic</b></label><br></br>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch" for="imageconditionallogic">
@@ -556,7 +563,7 @@ export default class ImageComponent extends Component {
                                         </input>
                                     </div>
                                 </div>
-                            </div>
+                            </div> */}
                             <button 
                                 type="button" 
                                 className="btn btn-light btn-sm border float-right text-center" 
