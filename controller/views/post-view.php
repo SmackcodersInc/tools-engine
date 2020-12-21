@@ -925,17 +925,6 @@ class PostView
 		global $post;
 		$attributes_html = self::$instance->escAttrs( $wrapper );
 
-
-		// echo "<$element $attributes_html>" . "\n";
-		// if( $element !== 'td' ) {
-		// 	echo "<$inner_element class=\"smack-label\">" . "\n";
-		// 	self::$instance->renderFieldLabel( $field );
-				
-		// 	echo "</$inner_element>" . "\n";
-		// }
-		// echo "<$inner_element class=\"smack-input\">" . "\n";
-
-
 		$current_screen = get_current_screen();
 
 		if($current_screen->id == 'post'){
@@ -952,6 +941,17 @@ class PostView
 		}
 		elseif($current_screen->id == 'user' || $current_screen->id == 'user-edit' || $current_screen->id == 'profile'){
 			$page_type = 'user';
+		}
+
+		if($page_type == 'post' || $page_type == 'user'){
+			echo "<$element $attributes_html>" . "\n";
+			if( $element !== 'td' ) {
+				echo "<$inner_element class=\"smack-label\">" . "\n";
+				self::$instance->renderFieldLabel( $field );
+					
+				echo "</$inner_element>" . "\n";
+			}
+			echo "<$inner_element class=\"smack-input\">" . "\n";
 		}
 
 		$smack_field_label = $field['label'];
@@ -979,24 +979,24 @@ class PostView
 			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
 		}	
 	
-		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'Email' || $field['type'] == 'Url' || $field['type'] == 'Color Picker' || $field['type'] == 'range' || $field['type'] == 'Radio Button' || $field['type'] == 'truefalse' || $field['type'] == 'Wysiwyg Editor'){
+		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'Url' || $field['type'] == 'Color Picker' || $field['type'] == 'range' || $field['type'] == 'Radio Button' || $field['type'] == 'truefalse' || $field['type'] == 'Wysiwyg Editor'){
 			if($current_screen->action == 'add'){
 				$smack_field_value = $field['default_value'];
 			}
 		}
 
-		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'Email' || $field['type'] == 'Url' || $field['type'] == 'Password'){
+		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'Url' || $field['type'] == 'Password'){
 			$smack_field_placeholder = $field['placeholder'];
 		}
 
-		if($field['type'] == 'textfield' || $field['type'] == 'range' || $field['type'] =='number' || $field['type'] == 'Email' || $field['type'] == 'Password'){
-			$smack_field_prepend = $field['prepend'];
-			$smack_field_append = $field['append'];
+		if($field['type'] == 'textfield' || $field['type'] == 'range' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'Password'){
+			$smack_field_prepend = isset($field['prepend']) ? $field['prepend'] : " ";
+			$smack_field_append = isset($field['append']) ? $field['append'] : " ";
 		}
 
 		if($field['type'] == 'textfield'){
 			$text_id = "wp-ultimate-custom-fields-text-" . $field['key'];
-			   
+		
 			?><div 
 					id="<?php echo $text_id ?>" 
 					data-name="<?php echo $smack_field_name ?>" 
@@ -1478,8 +1478,28 @@ class PostView
 			global $wpdb;
 			if(!empty($smack_field_value)){
 				$get_image_url = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $smack_field_value");
+			
+				?>
+				<script>
+					jQuery(document).ready(function($){
+						$("#upload_image_button").hide();
+						$("#image_close_button").show();
+					});					
+				</script>
+			<?php
+
 			}else{
 				$get_image_url = '';
+
+				?>
+					<script>
+						jQuery(document).ready(function($){
+							$("#upload_image_button").show();
+							$("#image_close_button").hide();
+						});					
+					</script>
+				<?php
+
 			}
 
 			?>
@@ -1525,7 +1545,7 @@ class PostView
 			}
 		
 			?>
-				<label for="upload_image"><b><?php echo $smack_field_label ?></b></label>
+				<label for="upload_image"><b><?php echo $smack_field_label ?></b></label><br>
 			<?php
 
 			if(!empty($smack_field_instructions)){
@@ -1534,8 +1554,9 @@ class PostView
 				<?php
 			}
 
-			echo ' <div style="max-width: '.$image_width.';max-height: '.$image_height.';"><img type="image" id="upload_image" name="ad_image" src= "'.$get_image_url.'"/></div>';
+			echo ' <style="max-width: '.$image_width.';max-height: '.$image_height.';"><img type="image" id="upload_image" name="ad_image" src= "'.$get_image_url.'"/>';
 			echo ' <input id="upload_image_button" class="button" type="button" value="Add Image" />';
+			echo ' <input id="image_close_button" class="button" type="button" value="Clear Image" />';
 			echo' <br />';
 			echo '</label>';
 			// echo '<p id="image" value="'.wp_get_attachment_image_src($_POST['ad_image']).'">';
@@ -1574,11 +1595,22 @@ class PostView
 							console.log('custom uploader', custom_uploader.state().get('selection').toJSON());
 							attachment = custom_uploader.state().get('selection').first().toJSON();
 							console.log('attchments', attachment);
+							$("#upload_image").show();
 							$("#upload_image").attr("src", attachment.url).val(attachment.url);
 							$("#upload_image_hidden").val(attachment.id);
+							$("#upload_image_button").hide();
+							$("#image_close_button").show();
 						});
 						//Open the uploader dialog
 						custom_uploader.open();
+					});
+
+					$("#image_close_button").click(function(e) {
+						console.log('comessss');
+						$("#upload_image").hide();
+						$("#image_close_button").hide();
+						$("#upload_image_button").show();
+						$("#upload_image_hidden").val('');
 					});
 				});
 	
