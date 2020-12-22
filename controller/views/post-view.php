@@ -949,7 +949,7 @@ class PostView
 			$page_type = 'user';
 		}
 
-		if($page_type == 'post' || $page_type == 'user'){
+		if($page_type == 'post'){
 			echo "<$element $attributes_html>" . "\n";
 			if( $element !== 'td' ) {
 				echo "<$inner_element class=\"smack-label\">" . "\n";
@@ -1551,7 +1551,7 @@ class PostView
 			}
 		
 			?>
-				<label for="upload_image"><b><?php echo $smack_field_label ?></b></label><br>
+				<!-- <label for="upload_image"><b><?php echo $smack_field_label ?></b></label><br> -->
 			<?php
 
 			if(!empty($smack_field_instructions)){
@@ -1560,11 +1560,11 @@ class PostView
 				<?php
 			}
 
-			echo ' <style="max-width: '.$image_width.';max-height: '.$image_height.';"><img type="image" id="upload_image" name="ad_image" src= "'.$get_image_url.'"/>';
-			echo ' <input id="upload_image_button" class="button" type="button" value="Add Image" />';
-			echo ' <input id="image_close_button" class="button" type="button" value="Clear Image" />';
-			echo' <br />';
-			echo '</label>';
+			// echo ' <style="max-width: '.$image_width.';max-height: '.$image_height.';"><img type="image" id="upload_image" name="ad_image" src= "'.$get_image_url.'"/>';
+			//echo ' <input id="upload_image_button" class="button" type="button" value="Add Image" />';
+			//echo ' <input id="image_close_button" class="button" type="button" value="Clear Image" />';
+			// echo' <br />';
+			// echo '</label>';
 			// echo '<p id="image" value="'.wp_get_attachment_image_src($_POST['ad_image']).'">';
 
 			add_action('admin_enqueue_scripts', array(self::$instance,'my_admin_scripts'));
@@ -1603,6 +1603,8 @@ class PostView
 							console.log('attchments', attachment);
 							$("#upload_image").show();
 							$("#upload_image").attr("src", attachment.url).val(attachment.url);
+							$("#upload_image").attr("width", 300);
+							$("#upload_image").attr("height", 200);
 							$("#upload_image_hidden").val(attachment.id);
 							$("#upload_image_button").hide();
 							$("#image_close_button").show();
@@ -1621,6 +1623,39 @@ class PostView
 				});
 	
 			</script>
+			
+			<?php if($page_type == "post"){?>
+				<div>
+					<label for="upload_image"><b><?php echo $smack_field_label ?></b></label><br>
+					<?php echo ' <style="max-width: '.$image_width.';max-height: '.$image_height.';"><img type="image" id="upload_image" name="ad_image" src= "'.$get_image_url.'"/>';?>
+					<input id="upload_image_button" class="button" type="button" value="Add Image" />
+					<input id="image_close_button" class="button" type="button" value="Clear Image" />
+				</div>
+			<?php } ?>
+
+			<?php if($page_type == "user" || $page_type == "taxonomy-edit"){?>
+				<table class="form-table">
+					<tr>
+						<th>
+							<label for="upload_image"><b><?php echo $smack_field_label ?></b></label>
+						</th>
+						<td>	
+							<?php echo ' <style="max-width: '.$image_width.';max-height: '.$image_height.';"><img type="image" id="upload_image" name="ad_image" src= "'.$get_image_url.'"/>';?>
+							<input id="upload_image_button" class="button" type="button" value="Add Image" />
+							<input id="image_close_button" class="button" type="button" value="Clear Image" />
+						</td>
+					</tr>
+				</table>
+			<?php } ?>
+
+			<?php if($page_type == "taxonomy"){?>
+				<div>
+					<label for="upload_image"><b><?php echo $smack_field_label ?></b></label>
+					<?php echo ' <style="max-width: '.$image_width.';max-height: '.$image_height.';"><img type="image" id="upload_image" name="ad_image" src= "'.$get_image_url.'"/>';?>
+					<input id="upload_image_button" class="button" type="button" value="Add Image" />
+					<input id="image_close_button" class="button" type="button" value="Clear Image" />
+				</div>
+			<?php } ?>
 		
 			<input type="hidden" id="upload_image_hidden" name=<?php echo $smack_field_name?> />
 			<?php
@@ -1663,7 +1698,7 @@ class PostView
 				</style>
 			</head>
 
-			<label for="upload_file"><b><?php echo $smack_field_label ?></b></label><br>
+			<!-- <label for="upload_file"><b><?php echo $smack_field_label ?></b></label><br> -->
 			<?php
 
 			$file_types = '';
@@ -1678,9 +1713,9 @@ class PostView
 				<?php
 			}
 
-			echo ' <input id="upload_file_button" class="button" type="button" value="Add File" />';
-			echo' <br />';
-			
+			// echo ' <input id="upload_file_button" class="button" type="button" value="Add File" />';
+			// echo' <br />';
+			// echo '</label>';
 			
 			add_action('admin_enqueue_scripts', array(self::$instance,'my_admin_scripts'));
 			
@@ -1774,7 +1809,34 @@ class PostView
 				});		
 		
 			</script>
-
+			
+			<?php if($page_type == "post"){?>
+				<div>
+					<label for="upload_file"><b><?php echo $smack_field_label ?></b></label><br>
+					<input id="upload_file_button" class="button" type="button" value="Add File" />
+				</div>
+			<?php } ?>
+			
+			<?php if($page_type == "user" || $page_type == "taxonomy-edit"){?>
+				<table class="form-table">
+					<tr>
+						<th>
+							<label for="upload_file"><b><?php echo $smack_field_label ?></b></label>
+						</th>
+						<td>
+							<input id="upload_file_button" class="button" type="button" value="Add File" />
+						</td>
+					</tr>
+				</table>
+			<?php } ?>
+			
+			<?php if($page_type == "taxonomy"){?>
+				<div>
+					<label for="upload_file"><b><?php echo $smack_field_label ?></b></label>
+					<input id="upload_file_button" class="button" type="button" value="Add File" />
+				</div>
+			<?php } ?>
+			
 			<div class="file-wrap">
 				<button type="button" class="file-close" aria-label="Close" id="file-close-button" >
 					<span aria-hidden="true">&times;</span>
@@ -1803,7 +1865,7 @@ class PostView
 
 		if($field['type'] == 'wysiwyg'){
 			?>
-				<label for="wysiwyg"><b><?php echo $smack_field_label ?></b></label>
+				<!-- <label for="wysiwyg"><b><?php echo $smack_field_label ?></b></label> -->
 			<?php
 
 			if(!empty($smack_field_instructions)){
@@ -1812,6 +1874,38 @@ class PostView
 				<?php
 			}
 			
+			?>
+				<?php if($page_type == "post"){?>
+					<div>
+						<label for="wysiwyg"><b><?php echo $smack_field_label ?></b></label>
+						<?php wp_editor( $smack_field_value, $smack_field_name , $settings); ?>
+					</div>
+					<?php } 
+				?>
+				
+				<?php if($page_type == "user" || $page_type == "taxonomy-edit"){?>
+					<table class="form-table">
+						<tr>
+							<th>
+								<label for="wysiwyg"><b><?php echo $smack_field_label ?></b></label>
+							</th>
+							<td>
+								<?php wp_editor( $smack_field_value, $smack_field_name , $settings); ?>
+							</td>
+						</tr>
+					</table>
+					<?php } 
+				?>
+				
+				<?php if($page_type == "taxonomy"){?>
+					<div>
+						<label for="wysiwyg"><b><?php echo $smack_field_label ?></b></label>
+						<?php wp_editor( $smack_field_value, $smack_field_name , $settings); ?>
+					</div>
+					<?php } 
+				?>
+			<?php
+
 			if($field['show_media_upload_buttons']){
 				$show_media = true;
 			}
@@ -1825,7 +1919,7 @@ class PostView
 				'media_buttons' => $show_media,
 				//'quicktags' => false  // Has no visible effect if editor_height is set, default is 20
 			);
-			wp_editor( $smack_field_value, $smack_field_name , $settings);
+			//wp_editor( $smack_field_value, $smack_field_name , $settings);
 		}
 
 		if($field['type']=='oEmbed'){
