@@ -26,29 +26,24 @@ class Widgets {
 			self::$instance->doHooks();
 		}
 		return self::$instance;
-    }
+	}
+	
     public static function doHooks(){
         add_action('admin_enqueue_scripts',		array(self::$instance, 'admin_enqueue_scripts'));
 		add_action('in_widget_form', 			array(self::$instance, 'edit_widget'), 10, 3);
-    //	add_action('acf/validate_save_post',	array($this, 'acf_validate_save_post'), 5);
-    add_filter('widget_update_callback', 	array(self::$instance, 'save_widget'), 10, 4);
-		
+    	//	add_action('acf/validate_save_post',	array($this, 'acf_validate_save_post'), 5);
+    	add_filter('widget_update_callback', 	array(self::$instance, 'save_widget'), 10, 4);	
     }
 
     public static function admin_enqueue_scripts() {
-		
 		// validate screen
 		if( self::$userInst->isScreen('widgets') || self::$userInst->isScreen('customize') ) {
-		
-			// valid
-			
+			// valid	
 		} else {
-			
-			return;
-			
+			return;	
         }
-
 	}
+
     function edit_widget( $widget, $return, $instance ) {
 		
 		// vars
@@ -89,26 +84,28 @@ class Widgets {
 			// loop
 			foreach( $field_groups as $field_group ) { 
                 
-                $posttypes=$field_group['location']['group_0'][0]['rule_0'][0]['param'];
+                // $posttypes=$field_group['location']['group_0'][0]['rule_0'][0]['param'];
+				// $operator=$field_group['location']['group_0'][0]['rule_0'][1]['operator'];
+				// $posttype=$field_group['location']['group_0'][0]['rule_0'][2]['value']; 
 				
-				$operator=$field_group['location']['group_0'][0]['rule_0'][1]['operator'];
-				
-				$posttype=$field_group['location']['group_0'][0]['rule_0'][2]['value']; 
-				
-				// load fields
-				if($operator=='is equal to'){
-					if($posttypes=='Widget'){
-						$fields = self::$fieldInst->getFields( $field_group );
-						
-					if( empty($fields) ) continue;
-					// render
-					self::$postInst->renderFields( $fields, $post_id, 'div', 'label' );
-				   
-					
+				foreach($field_group['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
+
+					$posttypes = $fieldGroupValues[0]['param'];
+					$operator = $fieldGroupValues[1]['operator'];
+					$posttype = $fieldGroupValues[2]['value']; 
+
+					// load fields
+					if($operator=='is equal to'){
+						if($posttypes=='Widget'){
+							$fields = self::$fieldInst->getFields( $field_group );
+							
+							if( empty($fields) ) continue;
+							// render
+							self::$postInst->renderFields( $fields, $post_id, 'div', 'label' );
+						}
+					}
 				}
-				}
-				
-        }
+        	}
             echo '</div>';
             if( $widget->updated ): ?>
                 <script type="text/javascript">
@@ -121,22 +118,16 @@ class Widgets {
                 <?php endif;
                 
         }
-
-
-
-    }
+	}
+	
     public static function save_widget( $instance, $new_instance, $old_instance, $widget ) {
 		
 		// bail ealry if not valid (!customize + acf values + nonce)
 		if( isset($_POST['wp_customize']) || !isset($new_instance['smack'])  ) return $instance;
-		
-		
 		// save
 		//acf_save_post( "widget_{$widget->id}", $new_instance['acf'] );
-		
-		
+	
 		// return
-		return $instance;
-		
+		return $instance;	
 	}
 }
