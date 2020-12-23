@@ -14,23 +14,78 @@ class SmackThemeFunctions {
 
     public static function get_ucf_field($fieldname, $post_id = null){
 
+        $get_post_id_type = self::$instance->get_post_id_type($post_id);
+        $post_id = $get_post_id_type['post_id'];
+        $post_type = $get_post_id_type['post_type'];
+       
+        $result = self::$instance->returnFieldValues($post_id, $fieldname, 'array', $post_type);
+        return $result;
+    }
+
+    public function get_post_id_type($post_id){
+      
+        if(!empty($post_id)){
+            if(is_numeric($post_id)){
+                $post_type = 'post';
+            }
+            else{
+                //user_12, term_23, comment_67
+                $get_postType = explode('_', $post_id);
+                $post_type = $get_postType[0];
+                $post_id = $get_postType[1];
+            }
+        }
+        
         if(empty($post_id)){
             global $post;
             $post_id = $post->ID;
+            $post_type = 'post';
         }
 
-        $result = self::$instance->returnFieldValues($post_id, $fieldname, 'array');
+        if(empty($post_id)){
+            $post_id = get_queried_object();
+            if(is_object($post_id)){
+
+                // user
+                if( isset($post_id->roles, $post_id->ID) ) {
+                    $post_id = $post_id->ID;
+                    $post_type = 'user';
+                
+                // term
+                } elseif( isset($post_id->taxonomy, $post_id->term_id) ) {
+                    $post_id = $post_id->term_id ;
+                    $post_type = 'term';
+                
+                // comment
+                } elseif( isset($post_id->comment_ID) ) {
+                    $post_id = $post_id->comment_ID;
+                    $post_type = 'comment';
+                
+                // default
+                } else {   
+                    $post_id = 0;
+                }
+            }
+        }
+
+        $result['post_id'] = $post_id;
+        $result['post_type'] = $post_type;
+       
         return $result;
     }
 
     public static function the_ucf_field($fieldname, $post_id = null){
 
-        if(empty($post_id)){
-            global $post;
-            $post_id = $post->ID;
-        }
+        // if(empty($post_id)){
+        //     global $post;
+        //     $post_id = $post->ID;
+        // }
 
-        $result = self::$instance->returnFieldValues($post_id, $fieldname, 'string');
+        $get_post_id_type = self::$instance->get_post_id_type($post_id);
+        $post_id = $get_post_id_type['post_id'];
+        $post_type = $get_post_id_type['post_type'];
+       
+        $result = self::$instance->returnFieldValues($post_id, $fieldname, 'string', $post_type);
         if(is_array($result)){
             $result = implode(', ', $result);
         }
@@ -38,14 +93,30 @@ class SmackThemeFunctions {
     }
 
     public static function get_ucf_fields($post_id = null){
-        if(empty($post_id)){
-            global $post;
-            $post_id = $post->ID;
-        }
+        // if(empty($post_id)){
+        //     global $post;
+        //     $post_id = $post->ID;
+        // }
 
+        $get_post_id_type = self::$instance->get_post_id_type($post_id);
+        $post_id = $get_post_id_type['post_id'];
+        $post_type = $get_post_id_type['post_type'];
+    
         global $wpdb;
-        $get_all_ucf_metakeys = $wpdb->get_results("SELECT meta_key, meta_value FROM {$wpdb->prefix}postmeta WHERE meta_key LIKE '%wp-smack-%' AND post_id = $post_id ", ARRAY_A);
-       
+
+        if($post_type == 'post'){
+            $get_all_ucf_metakeys = $wpdb->get_results("SELECT meta_key, meta_value FROM {$wpdb->prefix}postmeta WHERE meta_key LIKE '%wp-smack-%' AND post_id = $post_id ", ARRAY_A);
+        }
+        elseif($post_type == 'user'){
+            $get_all_ucf_metakeys = $wpdb->get_results("SELECT meta_key, meta_value FROM {$wpdb->prefix}usermeta WHERE meta_key LIKE '%wp-smack-%' AND user_id = $post_id ", ARRAY_A);
+        }
+        elseif($post_type == 'term'){
+            $get_all_ucf_metakeys = $wpdb->get_results("SELECT meta_key, meta_value FROM {$wpdb->prefix}termmeta WHERE meta_key LIKE '%wp-smack-%' AND term_id = $post_id ", ARRAY_A);
+        }
+        elseif($post_type == 'comment'){
+            $get_all_ucf_metakeys = $wpdb->get_results("SELECT meta_key, meta_value FROM {$wpdb->prefix}commentmeta WHERE meta_key LIKE '%wp-smack-%' AND comment_id = $post_id ", ARRAY_A);
+        }
+        
         if(empty($get_all_ucf_metakeys)){
             return;
         }
@@ -53,15 +124,27 @@ class SmackThemeFunctions {
         $get_all_values = [];
         foreach($get_all_ucf_metakeys as $all_ucf_values){
             $get_ucf_metakey = explode('wp-smack-', $all_ucf_values['meta_key']);
-            $get_ucf_metavalue = self::$instance->returnFieldValues($post_id, $get_ucf_metakey[1], 'array');
+            $get_ucf_metavalue = self::$instance->returnFieldValues($post_id, $get_ucf_metakey[1], 'array', $post_type);
             $get_all_values[$get_ucf_metakey[1]] = $get_ucf_metavalue;
         } 
         return $get_all_values;
     }
 
-    public function returnFieldValues($post_id, $field, $return_type){
+    public function returnFieldValues($post_id, $field, $return_type, $post_type = null){
         global $wpdb;
-        $get_value = get_post_meta($post_id, 'wp-smack-'.$field, true);
+
+        if($post_type == 'term'){
+            $get_value = get_term_meta($post_id, 'wp-smack-'.$field, true);
+        }
+        elseif($post_type == 'user'){
+            $get_value = get_user_meta($post_id, 'wp-smack-'.$field, true);
+        }
+        elseif($post_type == 'comment'){
+            $get_value = get_comment_meta($post_id, 'wp-smack-'.$field, true);
+        }
+        else{
+            $get_value = get_post_meta($post_id, 'wp-smack-'.$field, true);
+        }
 
         if(empty($get_value)){
             return;

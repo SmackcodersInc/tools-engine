@@ -10,6 +10,7 @@ export default class AppProviderFields extends Component {
     url: "",
     fieldIdArray: [0],
     displayComponents: [],
+    inputValue: "",
 
     fieldLabelArray: [""],
     fieldNameArray: [""],
@@ -338,6 +339,9 @@ export default class AppProviderFields extends Component {
     },
     setDisplayComponents: (componentsDisplay) => {
       this.setState({displayComponents: componentsDisplay});
+    },
+    setInputValue: (valueInput) => {
+      this.setState({inputValue: valueInput});
     },
 
     

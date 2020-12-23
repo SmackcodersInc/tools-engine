@@ -112,7 +112,7 @@ export default class TextFieldComponent extends Component {
                                                         this.context.displayComponents[this.props.textFieldIndex]["textInstructions"] = event.target.value;
                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
-                                                        }
+                                                    }
                                             } 
                                 />                                    
                                 <br></br>
@@ -129,7 +129,7 @@ export default class TextFieldComponent extends Component {
                                                         this.context.displayComponents[this.props.textFieldIndex]["textRequired"] = event.target.checked;
                                                         this.context.setDisplayComponents(this.context.displayComponents); 
                                                         console.log("Display Components", this.context.displayComponents); 
-                                                      }
+                                                    }
                                             } 
                                 /><br></br>
                             </div>                            
@@ -175,7 +175,7 @@ export default class TextFieldComponent extends Component {
                                     value={this.context.displayComponents[this.props.textFieldIndex]["textPrepend"]}
                                     onChange={(event) => { 
                                                             this.context.displayComponents[this.props.textFieldIndex]["textPrepend"] = event.target.value;
-                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }

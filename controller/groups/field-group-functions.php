@@ -236,6 +236,7 @@ class FieldGroup
 	   
 	   	$result['location']=$grp['location'];
 		$result['url']=$url;
+
 		echo wp_json_encode($result);
 		wp_die();			
 	}

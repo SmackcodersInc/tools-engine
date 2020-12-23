@@ -487,6 +487,18 @@ export default class Index extends Component {
     
     componentDidMount() {
         
+
+        // var postBodyContent = document.getElementById('post-body-content');
+        // if (postBodyContent !== null) {
+        //     this.context.inputValue = document.createElement("input");
+        //     this.context.inputValue.type = "text";
+        //     this.context.inputValue.name = "wucfFields";
+        //     this.context.inputValue.id = "wucfFields";
+        //     this.context.inputValue.value = "";
+        //     this.context.setInputValue(this.context.inputValue);
+        //     postBodyContent.appendChild(this.context.inputValue); // put it into the DOM
+        // }
+
         // document.getElementsByClassName("wp-heading-inline").style.display = "block";
         // document.getElementsByClassName("page-title-action").style.display = "block";
         // document.getElementById("title").style.display = "block";
@@ -497,11 +509,15 @@ export default class Index extends Component {
         if((page.post !== "") && (page.action === "edit")) {
             this.sendPostIdAction(page.post, page.action);
         }
-        if(page.post_type === "ultimate-field-group") {
-            document.getElementById("postbox-container-1").style.display = "block";
-            document.getElementById("postbox-container-2").style.width = "135%";
-            document.getElementById("titlewrap").style.visibility = "hidden";
-        }
+
+        document.getElementById("postbox-container-1").style.display = "none";
+        document.getElementById("postbox-container-2").style.width = "135%";
+        document.getElementById("titlewrap").style.visibility = "hidden";
+        // if(page.post_type === "ultimate-field-group") {
+        //     document.getElementById("postbox-container-1").style.display = "none";
+        //     document.getElementById("postbox-container-2").style.width = "135%";
+        //     document.getElementById("titlewrap").style.visibility = "hidden";
+        // }
 
         // this.state.selected = getItems(0,this.state.basicComponents.length, this.state.basicComponents);
         
@@ -510,7 +526,8 @@ export default class Index extends Component {
         // console.log("Data Sent To Back End", this.context.fieldNameArray);
         // document.getElementById('publish').onclick = this.onPublish;
     }
-
+        
+        
     parseQueryString(splitOne, query) {
         var keys = query.split(splitOne);
         var vars = keys[1].split("&");
