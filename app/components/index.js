@@ -112,8 +112,8 @@ export default class Index extends Component {
             showLayoutFields: false,
             isPageRefresh: false,
             items: getItems(0),
-            selected: getItems(["Text", "TextArea", "Number", "Range", "Url", "Password"]),
-            basicComponents: ["Text", "TextArea", "Number", "Range", "Url", "Password"]
+            selected: getItems(["Text", "TextArea", "Number", "Range", "Url", "Password","Email"]),
+            basicComponents: ["Text", "TextArea", "Number", "Range", "Url", "Password","Email"]
         }
     }
         id2List = {
@@ -1792,7 +1792,7 @@ export default class Index extends Component {
                     <h1>Fields</h1>
                     <ul className="nav nav-pills nav-fill">
                         <li className="nav-item">
-                            <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showContentFields: false, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Text", "TextArea", "Number", "Range", "Url", "Password"]) }); }}>Basic</a>
+                            <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showContentFields: false, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Text", "TextArea", "Number", "Range", "Url", "Password","Email"]) }); }}>Basic</a>
                         </li>
                         <li className="nav-item" style={{backgroundColor: (this.state.showContentFields) ? "#00a699" : ""}}>
                             <a className={`nav-link ${(this.state.showContentFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: true, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Image", "File", "Wysiwyg Editor", "oEmbed"])}); }}>Content</a>

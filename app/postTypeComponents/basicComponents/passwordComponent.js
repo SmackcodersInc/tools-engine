@@ -13,8 +13,8 @@ export default class PasswordComponent extends Component {
             passwordFieldValue: this.props.passwordFieldValue,
             passwordFieldPlaceholder: this.props.passwordFieldPlaceholder,
             passwordFieldInstructions: this.props.passwordFieldInstructions,              
-            passwordFieldPrepend: this.props.passwordFieldPrepend,
-            passwordrFieldAppend: this.props.passwordrFieldAppend, 
+            passwordFieldPrepend: (this.props.passwordFieldPrepend == null || this.props.passwordFieldPrepend == '<empty string>') ? "" : this.props.passwordFieldPrepend, 
+            passwordFieldAppend: (this.props.passwordFieldAppend == null || this.props.passwordFieldAppend == '<empty string>') ? "" : this.props.passwordFieldAppend, 
             passwordFieldPageType: this.props.passwordFieldPageType,           
         }    
     }
@@ -24,11 +24,11 @@ export default class PasswordComponent extends Component {
     }
 
     calculateAppendWidth(){
-        return (this.state.passwordrFieldAppend.length + 1) * 14;
+        return (this.state.passwordFieldAppend.length + 1) * 14;
     }
 
     getClassName(){
-        if(this.state.passwordFieldPrepend !== "" || this.state.passwordrFieldAppend !== ""){
+        if(this.state.passwordFieldPrepend !== "" || this.state.passwordFieldAppend !== ""){
             return "d-flex";
         }
         else{
@@ -63,9 +63,9 @@ export default class PasswordComponent extends Component {
                         onChange={(event)=>{this.setState({passwordFieldValue: event.target.value}); }} 
                     />     
 
-                    {(this.state.passwordrFieldAppend) !== "" ?
+                    {(this.state.passwordFieldAppend) !== "" ?
                         <div>
-                            <input className="form-control" type="text" placeholder={this.state.passwordrFieldAppend} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
+                            <input className="form-control" type="text" placeholder={this.state.passwordFieldAppend} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
                         </div>
                     : ""
                     }
@@ -74,19 +74,32 @@ export default class PasswordComponent extends Component {
             :
             (this.state.passwordFieldPageType === "user") ?
             <table className="form-table">
-                <tr className="float-left">
+                <tr>
                     <th style={{fontWeight: "bold"}} for="password">{this.state.passwordFieldLabel}</th>                
                     {(this.state.passwordFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.passwordFieldInstructions}</p> : ""}
-                    <td>
+                    <td className={this.getClassName()}>
+                    
+                        {(this.state.passwordFieldPrepend) !== "" ?
+                            <div>
+                                <input className="form-control" type="text" placeholder={this.state.passwordFieldPrepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
+                            </div>
+                        : ""
+                        }
                         <input 
-                            className="regular-text" 
+                            size={(this.state.passwordFieldPrepend !== "" && this.state.passwordFieldAppend !== "") ? "27":(this.state.passwordFieldPrepend !== "" || this.state.passwordFieldAppend !== "")?"34": "40"} 
                             type="password" 
                             id="password" 
                             name={this.state.passwordFieldName} 
                             value={this.state.passwordFieldValue} 
                             placeholder={this.state.passwordFieldPlaceholder} 
                             onChange={(event)=>{this.setState({passwordFieldValue: event.target.value}); }} 
-                        />        
+                        />  
+                        {(this.state.passwordFieldAppend) !== "" ?
+                            <div>
+                                <input className="form-control" type="text" placeholder={this.state.passwordFieldAppend} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
+                            </div>
+                        : ""
+                        }        
                     </td>
                 </tr>
             </table>
@@ -95,32 +108,60 @@ export default class PasswordComponent extends Component {
             <div className="wp-ultimate-custom-fields" id="password">
                 <label style={{fontWeight: "bold"}} for="password">{this.state.passwordFieldLabel}</label>              
                 {(this.state.passwordFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.passwordFieldInstructions}</p> : ""}
-                <input 
-                    size="35"
-                    type="password" 
-                    id="password" 
-                    name={this.state.passwordFieldName} 
-                    value={this.state.passwordFieldValue} 
-                    placeholder={this.state.passwordFieldPlaceholder} 
-                    onChange={(event)=>{this.setState({passwordFieldValue: event.target.value}); }} 
-                />    
+                <div className={this.getClassName()}>
+                    
+                    {(this.state.passwordFieldPrepend) !== "" ?
+                        <div>
+                            <input className="form-control" type="text" placeholder={this.state.passwordFieldPrepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
+                        </div>
+                    : ""
+                    } 
+                    <input 
+                        size={(this.state.passwordFieldPrepend !== "" && this.state.passwordFieldAppend !== "") ? "23":(this.state.passwordFieldPrepend !== "" || this.state.passwordFieldAppend !== "")?"29": "35"} 
+                        type="password" 
+                        id="password" 
+                        name={this.state.passwordFieldName} 
+                        value={this.state.passwordFieldValue} 
+                        placeholder={this.state.passwordFieldPlaceholder} 
+                        onChange={(event)=>{this.setState({passwordFieldValue: event.target.value}); }} 
+                    />  
+                    {(this.state.passwordFieldAppend) !== "" ?
+                        <div>
+                            <input className="form-control" type="text" placeholder={this.state.passwordFieldAppend} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
+                        </div>
+                    : ""
+                    }
+                </div>                
             </div>
             :
             (this.state.passwordFieldPageType === "taxonomy-edit") ?
             <table className="form-table">
-                <tr className="float-left">
+                <tr>
                     <th style={{fontWeight: "bold"}} for="password">{this.state.passwordFieldLabel}</th>                
                     {(this.state.passwordFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.passwordFieldInstructions}</p> : ""}
-                    <td>
+                    <td className={this.getClassName()}>
+                    
+                        {(this.state.passwordFieldPrepend) !== "" ?
+                            <div>
+                                <input className="form-control" type="text" placeholder={this.state.passwordFieldPrepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
+                            </div>
+                        : ""
+                        }
                         <input 
-                            size="65" 
+                            size={(this.state.passwordFieldPrepend !== "" && this.state.passwordFieldAppend !== "") ? "52":(this.state.passwordFieldPrepend !== "" || this.state.passwordFieldAppend !== "")?"59": "65"} 
                             type="password" 
                             id="password" 
                             name={this.state.passwordFieldName} 
                             value={this.state.passwordFieldValue} 
                             placeholder={this.state.passwordFieldPlaceholder} 
                             onChange={(event)=>{this.setState({passwordFieldValue: event.target.value}); }} 
-                        />        
+                        />  
+                        {(this.state.passwordFieldAppend) !== "" ?
+                            <div>
+                                <input className="form-control" type="text" placeholder={this.state.passwordFieldAppend} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
+                            </div>
+                        : ""
+                        }      
                     </td>
                 </tr>
             </table>

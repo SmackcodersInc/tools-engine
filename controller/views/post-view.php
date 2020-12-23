@@ -985,11 +985,11 @@ class PostView
 			}
 		}
 
-		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'Url' || $field['type'] == 'Password'){
+		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'Url' || $field['type'] == 'password'){
 			$smack_field_placeholder = $field['placeholder'];
 		}
 
-		if($field['type'] == 'textfield' || $field['type'] == 'range' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'Password'){
+		if($field['type'] == 'textfield' || $field['type'] == 'range' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'password'){
 			$smack_field_prepend = isset($field['prepend']) ? $field['prepend'] : " ";
 			$smack_field_append = isset($field['append']) ? $field['append'] : " ";
 		}
