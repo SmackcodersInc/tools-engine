@@ -71,6 +71,11 @@ export default class SettingsIndex extends Component {
     componentDidMount() {
         
         this.state.firstData = this.context.addedFieldsComponentArray;
+        // document.getElementById("publish").click(this.sendFieldGroupIds())
+
+        // var publishElement = document.getElementById('publish'); // grab a reference to your element
+        // publishElement.addEventListener('click', this.publish()); // associate the function above with the click event
+
     }
 
     async sendFieldGroupIds() {
@@ -116,6 +121,7 @@ export default class SettingsIndex extends Component {
      
 
     async publish() {
+        console.log("Inside Settings Section");
         var ref = window.location.href;        
        // var page = this.parseQueryString("?", ref);
        // console.log("Reference1", ref);
@@ -1381,6 +1387,7 @@ export default class SettingsIndex extends Component {
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;
             }
+            
             if(this.context.displayComponents[i].field_name === "tab") {
                 var val = [
                     {"ID":(typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
