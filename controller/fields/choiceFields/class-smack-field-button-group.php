@@ -1,0 +1,75 @@
+<?php
+
+namespace Smackcoders\ULTIMATECF;
+// If this file is called directly, abort.
+if ( ! defined( 'ABSPATH' ) ) {
+	die;
+}
+
+class SmackFieldButtonGroup
+{
+	protected static $instance = null;
+
+	public static function getInstance() {
+		if ( null == self::$instance ) {
+			self::$instance = new self;
+		}
+		return self::$instance;
+	}
+
+	public function render_buttongroup_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
+		$buttongroup_id = "wp-ultimate-custom-fields-buttongroup-" . $field['key'];
+		$get_choices = explode("\n", $field['choices']);
+		$get_choice_arr = [];
+		$temp = 0;
+
+		if(empty($smack_field_value)){
+			if($current_screen->action == 'add'){
+				if(!empty($field['default_value'])){
+					foreach($get_choices as $get_choice){
+						$get_choice_arr[$temp]['label'] = $get_choice;
+						if($field['default_value'] == $get_choice){
+							$get_choice_arr[$temp]['selected'] = true;
+						}else{
+							$get_choice_arr[$temp]['selected'] = false;
+						}
+						$temp++;
+					}
+				}
+			}
+			else{
+				foreach($get_choices as $get_choice){
+					$get_choice_arr[$temp]['label'] = $get_choice;
+					if($temp == 0){
+						$get_choice_arr[$temp]['selected'] = true;
+					}else{
+						$get_choice_arr[$temp]['selected'] = false;
+					}
+					$temp++;
+				}
+			}
+		}
+		else{
+			foreach($get_choices as $get_choice){
+				$get_choice_arr[$temp]['label'] = $get_choice;
+				if($smack_field_value == $get_choice){
+					$get_choice_arr[$temp]['selected'] = true;
+				}else{
+					$get_choice_arr[$temp]['selected'] = false;
+				}
+				$temp++;
+			}
+		}
+
+		?><div 
+				id="<?php echo $buttongroup_id ?>" 
+				data-name="<?php echo $smack_field_name ?>" 
+				data-label="<?php echo $smack_field_label ?>" 
+				data-value="<?php echo $smack_field_value ?>" 
+				data-instructions="<?php echo $smack_field_instructions ?>"
+				data-params="<?php echo htmlspecialchars(json_encode($get_choice_arr), ENT_QUOTES, 'UTF-8'); ?>"
+				data-page-type="<?php echo $page_type ?>">
+			</div>
+		<?php
+	}
+}

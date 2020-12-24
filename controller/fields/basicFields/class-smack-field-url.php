@@ -1,0 +1,32 @@
+<?php
+
+namespace Smackcoders\ULTIMATECF;
+// If this file is called directly, abort.
+if ( ! defined( 'ABSPATH' ) ) {
+	die;
+}
+
+class SmackFieldUrl
+{
+	protected static $instance = null;
+
+	public static function getInstance() {
+		if ( null == self::$instance ) {
+			self::$instance = new self;
+		}
+		return self::$instance;
+	}
+
+	public function render_url_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
+		$url_id = "wp-ultimate-custom-fields-url-" . $field['key'];
+		?><div 
+				id="<?php echo $url_id ?>" 
+				data-name="<?php echo $smack_field_name ?>" 
+				data-label="<?php echo $smack_field_label ?>" 
+				data-value="<?php echo $smack_field_value ?>"
+				data-instructions="<?php echo $smack_field_instructions ?>"
+				data-page-type="<?php echo $page_type ?>">
+			</div>
+		<?php
+	}
+}
