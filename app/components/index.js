@@ -88,6 +88,20 @@ const getItemStyle = (isDragging, draggableStyle) => ({
     ...draggableStyle
 });
 
+const getItemStyle1 = (isDragging, draggableStyle) => ({
+    // some basic styles to make the items look a bit nicer
+    userSelect: 'none',
+    padding: grid * 2,
+    margin: `0 0 ${grid}px 0`,
+    fontSize: `18px`,
+
+    // change background colour if dragging
+    background: isDragging ? '#00a699' : '#cce2e0',
+
+    // styles we need to apply on draggables
+    ...draggableStyle
+});
+
 const getListStyle = isDraggingOver => ({
     background: isDraggingOver ? 'lightblue' : 'white',
     padding: grid,
@@ -510,9 +524,9 @@ export default class Index extends Component {
             this.sendPostIdAction(page.post, page.action);
         }
 
-        document.getElementById("postbox-container-1").style.display = "none";
-        document.getElementById("postbox-container-2").style.width = "135%";
-        document.getElementById("titlewrap").style.visibility = "hidden";
+        document.getElementById("postbox-container-1").style.display = "block";
+        // document.getElementById("postbox-container-2").style.width = "135%";
+        document.getElementById("titlewrap").style.visibility = "visible";
         // if(page.post_type === "ultimate-field-group") {
         //     document.getElementById("postbox-container-1").style.display = "none";
         //     document.getElementById("postbox-container-2").style.width = "135%";
@@ -1208,433 +1222,38 @@ export default class Index extends Component {
                         // document.getElementById("tab").click();
                     }
                 }
-                for(var i=0; i<response.data.fields.length; i++) {
-                    if(response.data.fields[i].type === "Text") {
-                        this.context.fieldIdArray[i] = response.data.fields[i].ID;
-                        this.context.setFieldIdArray(this.context.fieldIdArray);
-                        this.context.fieldLabelArray[i] = response.data.fields[i].label;
-                        this.context.setFieldLabelArray(this.context.fieldLabelArray);
-                        this.context.fieldNameArray[i] = response.data.fields[i].name;
-                        this.context.setFieldNameArray(this.context.fieldNameArray);
-                        var fieldType = {"label": response.data.fields[i].type, "value": response.data.fields[i].type};
-                        this.context.fieldTypeArray[i] = fieldType;
-                        this.context.setFieldTypeArray(this.context.fieldTypeArray);
-                        this.context.instructionsArray[i] = response.data.fields[i].instructions
-                        this.context.setInstructionsArray(this.context.instructionsArray);
-                        this.context.requiredArray[i] = response.data.fields[i].required;
-                        this.context.setRequiredArray(this.context.requiredArray);
-                        this.context.defaultValueArray[i] = response.data.fields[i].default_value;
-                        this.context.setDefaultValueArray(this.context.defaultValueArray);
-                        this.context.placeHolderTextArray[i] = response.data.fields[i].placeholder;
-                        this.context.setPlaceHolderTextArray(this.context.placeHolderTextArray);
-                        this.context.prependArray[i] = response.data.fields[i].prepend;
-                        this.context.setPrependArray(this.context.prependArray);
-                        this.context.appendArray[i] = response.data.fields[i].append;
-                        this.context.setAppendArray(this.context.appendArray);
-                        this.context.characterLimitArray[i] = response.data.fields[i].maxlength;
-                        this.context.setCharacterLimitArray(this.context.characterLimitArray);
-                        this.context.conditionalLogicArray[i] = response.data.fields[i].conditional_logic;
-                        this.context.setConditionalLogicArray(this.context.conditionalLogicArray);
-                        var wrapperAttributes = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];                         
-                        this.context.wrapperAttributesArray[i] = wrapperAttributes;
-                        this.context.setWrapperAttributesArray(this.context.wrapperAttributesArray);
-                        this.context.addedFieldsComponentArray.push(i);
-                        this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
-                        this.context.addFieldGroupName = response.data.post_title[0].post_title;
-                        this.context.setAddNewFieldGroupName(this.context.addFieldGroupName);
-                        this.context.fieldGroupNameStatus = true;
-                        this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
-                        this.setState({displayFieldGroupStatus: true});
-                        this.setState({showFieldDetails: true});
-                    }
-                    if(response.data.fields[i].type === "Text Area") {
-                        this.context.fieldIdArray[i] = response.data.fields[i].ID;
-                        this.context.setFieldIdArray(this.context.fieldIdArray);
-                        this.context.fieldLabelArray[i] = response.data.fields[i].label;
-                        this.context.setFieldLabelArray(this.context.fieldLabelArray);
-                        this.context.fieldNameArray[i] = response.data.fields[i].name;
-                        this.context.setFieldNameArray(this.context.fieldNameArray);
-                        var fieldType = {"label": response.data.fields[i].type, "value": response.data.fields[i].type};
-                        this.context.fieldTypeArray[i] = fieldType;
-                        this.context.setFieldTypeArray(this.context.fieldTypeArray);
-                        this.context.instructionsArray[i] = response.data.fields[i].instructions
-                        this.context.setInstructionsArray(this.context.instructionsArray);
-                        this.context.requiredArray[i] = response.data.fields[i].required;
-                        this.context.setRequiredArray(this.context.requiredArray);
-                        this.context.defaultValueTextAreaArray[i] = response.data.fields[i].default_value;
-                        this.context.setDefaultValueTextAreaArray(this.context.defaultValueTextAreaArray);
-                        this.context.placeHolderTextTextAreaArray[i] = response.data.fields[i].placeholder;
-                        this.context.setPlaceHolderTextTextAreaArray(this.context.placeHolderTextTextAreaArray);
-                        this.context.characterLimitTextAreaArray[i] = response.data.fields[i].character_limit;
-                        this.context.setCharacterLimitTextAreaArray(this.context.characterLimitTextAreaArray);
-                        this.context.rowsTextAreaArray[i] = response.data.fields[i].rows;
-                        this.context.setRowsTextAreaArray(this.context.rowsTextAreaArray); 
-                        var newLines = {"label": response.data.fields[i].newlines, "value": response.data.fields[i].newlines};
-                        this.context.newLinesTextAreaArray[i] = newLines;
-                        this.context.setNewLinesTextAreaArray(this.context.newLinesTextAreaArray);
-                        this.context.conditionalLogicTextAreaArray[i] = response.data.fields[i].conditional_logic;
-                        this.context.setConditionalLogicTextAreaArray(this.context.conditionalLogicTextAreaArray);
-                        var wrapperAttributes = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]]; 
-                        this.context.wrapperAttributesTextAreaArray[i] = wrapperAttributes;
-                        this.context.setWrapperAttributesTextAreaArray(this.context.wrapperAttributesTextAreaArray);
-                        this.context.addedFieldsComponentArray.push(i);
-                        this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
-                        this.context.addFieldGroupName = response.data.post_title[0].post_title;
-                        this.context.setAddNewFieldGroupName(this.context.addFieldGroupName);
-                        this.context.fieldGroupNameStatus = true;
-                        this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
-                        this.setState({displayFieldGroupStatus: true});
-                        this.setState({showFieldDetails: true}); 
-                    }
-                    if(response.data.fields[i].type === "Number") {
-                        this.context.fieldIdArray[i] = response.data.fields[i].ID;
-                        this.context.setFieldIdArray(this.context.fieldIdArray);
-                        this.context.fieldLabelArray[i] = response.data.fields[i].label;
-                        this.context.setFieldLabelArray(this.context.fieldLabelArray);
-                        this.context.fieldNameArray[i] = response.data.fields[i].name;
-                        this.context.setFieldNameArray(this.context.fieldNameArray);
-                        var fieldType = {"label": response.data.fields[i].type, "value": response.data.fields[i].type};
-                        this.context.fieldTypeArray[i] = fieldType;
-                        this.context.setFieldTypeArray(this.context.fieldTypeArray);
-                        this.context.instructionsArray[i] = response.data.fields[i].instructions
-                        this.context.setInstructionsArray(this.context.instructionsArray);
-                        this.context.requiredArray[i] = response.data.fields[i].required;
-                        this.context.setRequiredArray(this.context.requiredArray);
-                        this.context.defaultValueNumberArray[i] = response.data.fields[i].default_value;
-                        this.context.setDefaultValueNumberArray(this.context.defaultValueNumberArray);
-                        this.context.placeHolderTextNumberArray[i] = response.data.fields[i].placeholder;
-                        this.context.setPlaceHolderTextNumberArray(this.context.placeHolderTextNumberArray); 
-                        this.context.prependNumberArray[i] = response.data.fields[i].prepend;
-                        this.context.setPrependNumberArray(this.context.prependNumberArray);
-                        this.context.appendNumberArray[i] = response.data.fields[i].append;
-                        this.context.setAppendNumberArray(this.context.appendNumberArray);
-                        this.context.minimumValueNumberArray[i] = response.data.fields[i].minimum_value;
-                        this.context.setMinimumValueNumberArray(this.context.minimumValueNumberArray);
-                        this.context.maximumValueNumberArray[i] = response.data.fields[i].maximum_value;
-                        this.context.setMaximumValueNumberArray(this.context.maximumValueNumberArray);
-                        this.context.stepSizeNumberArray[i] = response.data.fields[i].step_size;
-                        this.context.setStepSizeNumberArray(this.context.stepSizeNumberArray);
-                        this.context.conditionalLogicNumberArray[i] = response.data.fields[i].conditional_logic;
-                        this.context.setConditionalLogicNumberArray(this.context.conditionalLogicNumberArray);
-                        var wrapperAttributes = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
-                        this.context.wrapperAttributesNumberArray[i] = wrapperAttributes;
-                        this.context.setWrapperAttributesNumberArray(this.context.wrapperAttributesNumberArray);
-                        this.context.addedFieldsComponentArray.push(i);
-                        this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
-                        this.context.addFieldGroupName = response.data.post_title[0].post_title;
-                        this.context.setAddNewFieldGroupName(this.context.addFieldGroupName);
-                        this.context.fieldGroupNameStatus = true;
-                        this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
-                        this.setState({displayFieldGroupStatus: true});
-                        this.setState({showFieldDetails: true}); 
-                    }
-                    if(response.data.fields[i].type === "Range") {
-                        this.context.fieldIdArray[i] = response.data.fields[i].ID;
-                        this.context.setFieldIdArray(this.context.fieldIdArray);
-                        this.context.fieldLabelArray[i] = response.data.fields[i].label;
-                        this.context.setFieldLabelArray(this.context.fieldLabelArray);
-                        this.context.fieldNameArray[i] = response.data.fields[i].name;
-                        this.context.setFieldNameArray(this.context.fieldNameArray);
-                        var fieldType = {"label": response.data.fields[i].type, "value": response.data.fields[i].type};
-                        this.context.fieldTypeArray[i] = fieldType;
-                        this.context.setFieldTypeArray(this.context.fieldTypeArray);
-                        this.context.instructionsArray[i] = response.data.fields[i].instructions
-                        this.context.setInstructionsArray(this.context.instructionsArray);
-                        this.context.requiredArray[i] = response.data.fields[i].required;
-                        this.context.setRequiredArray(this.context.requiredArray);
-                        this.context.defaultValueRangeArray[i] = response.data.fields[i].default_value;
-                        this.context.setDefaultValueRangeArray(this.context.defaultValueRangeArray);
-                        this.context.minimumValueRangeArray[i] = response.data.fields[i].minimum_value;
-                        this.context.setMinimumValueRangeArray(this.context.minimumValueRangeArray);
-                        this.context.maximumValueRangeArray[i] = response.data.fields[i].maximum_value;
-                        this.context.setMaximumValueRangeArray(this.context.maximumValueRangeArray);
-                        this.context.stepSizeRangeArray[i] = response.data.fields[i].step_size;
-                        this.context.setStepSizeRangeArray(this.context.stepSizeRangeArray);
-                        this.context.prependRangeArray[i] = response.data.fields[i].prepend;
-                        this.context.setPrependRangeArray(this.context.prependRangeArray);
-                        this.context.appendRangeArray[i] = response.data.fields[i].append;
-                        this.context.setAppendRangeArray(this.context.appendRangeArray);
-                        this.context.conditionalLogicRangeArray[i] = response.data.fields[i].conditional_logic;
-                        this.context.setConditionalLogicRangeArray(this.context.conditionalLogicRangeArray);
-                        var wrapperAttributes = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
-                        this.context.wrapperAttributesRangeArray[i] = wrapperAttributes;
-                        this.context.setWrapperAttributesRangeArray(this.context.wrapperAttributesRangeArray);
-                        this.context.addedFieldsComponentArray.push(i);
-                        this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
-                        this.context.addFieldGroupName = response.data.post_title[0].post_title;
-                        this.context.setAddNewFieldGroupName(this.context.addFieldGroupName);
-                        this.context.fieldGroupNameStatus = true;
-                        this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
-                        this.setState({displayFieldGroupStatus: true});
-                        this.setState({showFieldDetails: true}); 
-                    }
-                    if(response.data.fields[i].type === "Email") {
-                        this.context.fieldIdArray[i] = response.data.fields[i].ID;
-                        this.context.setFieldIdArray(this.context.fieldIdArray);
-                        this.context.fieldLabelArray[i] = response.data.fields[i].label;
-                        this.context.setFieldLabelArray(this.context.fieldLabelArray);
-                        this.context.fieldNameArray[i] = response.data.fields[i].name;
-                        this.context.setFieldNameArray(this.context.fieldNameArray);
-                        var fieldType = {"label": response.data.fields[i].type, "value": response.data.fields[i].type};
-                        this.context.fieldTypeArray[i] = fieldType;
-                        this.context.setFieldTypeArray(this.context.fieldTypeArray);
-                        this.context.instructionsArray[i] = response.data.fields[i].instructions
-                        this.context.setInstructionsArray(this.context.instructionsArray);
-                        this.context.requiredArray[i] = response.data.fields[i].required;
-                        this.context.setRequiredArray(this.context.requiredArray);
-                        this.context.defaultValueEmailArray[i] = response.data.fields[i].default_value;
-                        this.context.setDefaultValueEmailArray(this.context.defaultValueEmailArray);
-                        this.context.placeHolderTextEmailArray[i] = response.data.fields[i].placeholder;
-                        this.context.setPlaceHolderTextEmailArray(this.context.placeHolderTextEmailArray);
-                        this.context.prependEmailArray[i] = response.data.fields[i].prepend;
-                        this.context.setPrependEmailArray(this.context.prependEmailArray);
-                        this.context.appendEmailArray[i] = response.data.fields[i].append;
-                        this.context.setAppendEmailArray(this.context.appendEmailArray);
-                        this.context.conditionalLogicEmailArray[i] = response.data.fields[i].conditional_logic;
-                        this.context.setConditionalLogicEmailArray(this.context.conditionalLogicEmailArray);
-                        var wrapperAttributes = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
-                        this.context.wrapperAttributesEmailArray[i] = wrapperAttributes;
-                        this.context.setWrapperAttributesEmailArray(this.context.wrapperAttributesEmailArray);
-                        this.context.addedFieldsComponentArray.push(i);
-                        this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
-                        this.context.addFieldGroupName = response.data.post_title[0].post_title;
-                        this.context.setAddNewFieldGroupName(this.context.addFieldGroupName);
-                        this.context.fieldGroupNameStatus = true;
-                        this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
-                        this.setState({displayFieldGroupStatus: true});
-                        this.setState({showFieldDetails: true}); 
-                    }
-                    if(response.data.fields[i].type === "Url") {
-                        this.context.fieldIdArray[i] = response.data.fields[i].ID;
-                        this.context.setFieldIdArray(this.context.fieldIdArray);
-                        this.context.fieldLabelArray[i] = response.data.fields[i].label;
-                        this.context.setFieldLabelArray(this.context.fieldLabelArray);
-                        this.context.fieldNameArray[i] = response.data.fields[i].name;
-                        this.context.setFieldNameArray(this.context.fieldNameArray);
-                        var fieldType = {"label": response.data.fields[i].type, "value": response.data.fields[i].type};
-                        this.context.fieldTypeArray[i] = fieldType;
-                        this.context.setFieldTypeArray(this.context.fieldTypeArray);
-                        this.context.instructionsArray[i] = response.data.fields[i].instructions
-                        this.context.setInstructionsArray(this.context.instructionsArray);
-                        this.context.requiredArray[i] = response.data.fields[i].required;
-                        this.context.setRequiredArray(this.context.requiredArray);
-                        this.context.defaultValueUrlArray[i] = response.data.fields[i].default_value;
-                        this.context.setDefaultValueUrlArray(this.context.defaultValueUrlArray);
-                        this.context.placeHolderTextUrlArray[i] = response.data.fields[i].placeholder;
-                        this.context.setPlaceHolderTextUrlArray(this.context.placeHolderTextUrlArray);
-                        this.context.conditionalLogicUrlArray[i] = response.data.fields[i].conditional_logic;
-                        this.context.setConditionalLogicUrlArray(this.context.conditionalLogicUrlArray);
-                        var wrapperAttributes = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
-                        this.context.wrapperAttributesUrlArray[i] = wrapperAttributes;
-                        this.context.setWrapperAttributesUrlArray(this.context.wrapperAttributesUrlArray);
-                        this.context.addedFieldsComponentArray.push(i);
-                        this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
-                        this.context.addFieldGroupName = response.data.post_title[0].post_title;
-                        this.context.setAddNewFieldGroupName(this.context.addFieldGroupName);
-                        this.context.fieldGroupNameStatus = true;
-                        this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
-                        this.setState({displayFieldGroupStatus: true});
-                        this.setState({showFieldDetails: true}); 
-                    }
-                    if(response.data.fields[i].type === "Password") {
-                        this.context.fieldIdArray[i] = response.data.fields[i].ID;
-                        this.context.setFieldIdArray(this.context.fieldIdArray);
-                        this.context.fieldLabelArray[i] = response.data.fields[i].label;
-                        this.context.setFieldLabelArray(this.context.fieldLabelArray);
-                        this.context.fieldNameArray[i] = response.data.fields[i].name;
-                        this.context.setFieldNameArray(this.context.fieldNameArray);
-                        var fieldType = {"label": response.data.fields[i].type, "value": response.data.fields[i].type};
-                        this.context.fieldTypeArray[i] = fieldType;
-                        this.context.setFieldTypeArray(this.context.fieldTypeArray);
-                        this.context.instructionsArray[i] = response.data.fields[i].instructions
-                        this.context.setInstructionsArray(this.context.instructionsArray);
-                        this.context.requiredArray[i] = response.data.fields[i].required;
-                        this.context.setRequiredArray(this.context.requiredArray);
-                        this.context.placeHolderTextPasswordArray[i] = response.data.fields[i].placeholder;
-                        this.context.setPlaceHolderTextPasswordArray(this.context.placeHolderTextPasswordArray);
-                        this.context.prependPasswordArray[i] = response.data.fields[i].prepend;
-                        this.context.setPrependPasswordArray(this.context.prependPasswordArray);
-                        this.context.appendPasswordArray[i] = response.data.fields[i].append;
-                        this.context.setAppendPasswordArray(this.context.appendPasswordArray);
-                        this.context.conditionalLogicPasswordArray[i] = response.data.fields[i].conditional_logic;
-                        this.context.setConditionalLogicPasswordArray(this.context.conditionalLogicPasswordArray);
-                        var wrapperAttributes = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
-                        this.context.wrapperAttributesPasswordArray[i] = wrapperAttributes;
-                        this.context.setWrapperAttributesUrlArray(this.context.wrapperAttributesUrlArray);
-                        this.context.addedFieldsComponentArray.push(i);
-                        this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
-                        this.context.addFieldGroupName = response.data.post_title[0].post_title;
-                        this.context.setAddNewFieldGroupName(this.context.addFieldGroupName);
-                        this.context.fieldGroupNameStatus = true;
-                        this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
-                        this.setState({displayFieldGroupStatus: true});
-                        this.setState({showFieldDetails: true}); 
-                    }
-                    if(response.data.fields[i].type === "Image") {
-                        this.context.fieldIdArray[i] = response.data.fields[i].ID;
-                        this.context.setFieldIdArray(this.context.fieldIdArray);
-                        this.context.fieldLabelArray[i] = response.data.fields[i].label;
-                        this.context.setFieldLabelArray(this.context.fieldLabelArray);
-                        this.context.fieldNameArray[i] = response.data.fields[i].name;
-                        this.context.setFieldNameArray(this.context.fieldNameArray);
-                        var fieldType = {"label": response.data.fields[i].type, "value": response.data.fields[i].type};
-                        this.context.fieldTypeArray[i] = fieldType;
-                        this.context.setFieldTypeArray(this.context.fieldTypeArray);
-                        this.context.instructionsArray[i] = response.data.fields[i].instructions
-                        this.context.setInstructionsArray(this.context.instructionsArray);
-                        this.context.requiredArray[i] = response.data.fields[i].required;
-                        this.context.setRequiredArray(this.context.requiredArray);
-                        this.context.imageArrayImageArray[i] = response.data.fields[i].return_format[0].imageArray;
-                        this.context.setImageArrayImageArray(this.context.imageArrayImageArray);
-                        this.context.imageUrlImageArray[i] = response.data.fields[i].return_format[1].imageUrl;
-                        this.context.setImageUrlImageArray(this.context.imageUrlImageArray);
-                        this.context.imageIdImageArray[i] = response.data.fields[i].return_format[2].imageId;
-                        this.context.setImageIdImageArray(this.context.imageIdImageArray);
-                        this.context.previewSizeImageArray[i] = response.data.fields[i].preview_size;
-                        this.context.allImageArray[i] = response.data.fields[i].library[0].all;
-                        this.context.setAllImageArray(this.context.allImageArray);
-                        this.context.uploadedToPostImageArray[i] = response.data.fields[i].library[1].uploadedToPost;
-                        this.context.setUploadedToPostImageArray(this.context.uploadedToPostImageArray);
-                        this.context.minimumImageArray[i][0].width = response.data.fields[i].minimum[0].width;
-                        this.context.minimumImageArray[i][1].height = response.data.fields[i].minimum[1].height;
-                        this.context.minimumImageArray[i][2].filesize = response.data.fields[i].minimum[2].filesize;
-                        this.context.setMinimumImageArray(this.context.minimumImageArray);
-                        this.context.maximumImageArray[i][0].width = response.data.fields[i].maximum[0].width;
-                        this.context.maximumImageArray[i][1].height = response.data.fields[i].maximum[1].height;
-                        this.context.maximumImageArray[i][2].filesize = response.data.fields[i].maximum[2].filesize;
-                        this.context.setMaximumImageArray(this.context.maximumImageArray);
-                        this.context.allowedFileTypesImageArray[i] = response.data.fields[i].allowed_file_types;
-                        this.context.setAllowedFileTypesImageArray(this.context.allowedFileTypesImageArray);
-                        this.context.conditionalLogicImageArray[i] = response.data.fields[i].conditional_logic;
-                        this.context.setConditionalLogicImageArray(this.context.conditionalLogicImageArray);
-                        var wrapperAttributes = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
-                        this.context.wrapperAttributesImageArray[i] = wrapperAttributes;
-                        this.context.setWrapperAttributesUrlArray(this.context.wrapperAttributesUrlArray);
-                        this.context.addedFieldsComponentArray.push(i);
-                        this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
-                        this.context.addFieldGroupName = response.data.post_title[0].post_title;
-                        this.context.setAddNewFieldGroupName(this.context.addFieldGroupName);
-                        this.context.fieldGroupNameStatus = true;
-                        this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
-                        this.setState({displayFieldGroupStatus: true});
-                        this.setState({showFieldDetails: true}); 
-                    }
-                    if(response.data.fields[i].type === "File") {
-                        this.context.fieldIdArray[i] = response.data.fields[i].ID;
-                        this.context.setFieldIdArray(this.context.fieldIdArray);
-                        this.context.fieldLabelArray[i] = response.data.fields[i].label;
-                        this.context.setFieldLabelArray(this.context.fieldLabelArray);
-                        this.context.fieldNameArray[i] = response.data.fields[i].name;
-                        this.context.setFieldNameArray(this.context.fieldNameArray);
-                        var fieldType = {"label": response.data.fields[i].type, "value": response.data.fields[i].type};
-                        this.context.fieldTypeArray[i] = fieldType;
-                        this.context.setFieldTypeArray(this.context.fieldTypeArray);
-                        this.context.instructionsArray[i] = response.data.fields[i].instructions
-                        this.context.setInstructionsArray(this.context.instructionsArray);
-                        this.context.requiredArray[i] = response.data.fields[i].required;
-                        this.context.setRequiredArray(this.context.requiredArray);
-                        this.context.fileArrayFileArray[i] = response.data.fields[i].return_value[0].fileArray;
-                        this.context.setFileArrayFileArray(this.context.fileArrayFileArray);
-                        this.context.fileUrlFileArray[i] = response.data.fields[i].return_value[1].fileUrl;
-                        this.context.setFileUrlFileArray(this.context.fileUrlFileArray);
-                        this.context.fileIdFileArray[i] = response.data.fields[i].return_value[2].fileId;
-                        this.context.setFileIdFileArray(this.context.fileIdFileArray);
-                        this.context.allFileArray[i] = response.data.fields[i].library[0].all;
-                        this.context.setAllFileArray(this.context.allFileArray);
-                        this.context.uploadedToPostFileArray[i] = response.data.fields[i].library[1].uploadedToPost;
-                        this.context.setUploadedToPostFileArray(this.context.uploadedToPostFileArray);
-                        this.context.minimumFileArray[i] = response.data.fields[i].minimum;
-                        this.context.setMinimumFileArray(this.context.minimumFileArray);
-                        this.context.maximumFileArray[i] = response.data.fields[i].maximum;
-                        this.context.setMaximumFileArray(this.context.maximumFileArray);
-                        this.context.allowedFileTypesFileArray[i] = response.data.fields[i].allowed_file_types;
-                        this.context.setAllowedFileTypesFileArray(this.context.allowedFileTypesFileArray);
-                        this.context.conditionalLogicFileArray[i] = response.data.fields[i].conditional_logic;
-                        this.context.setConditionalLogicFileArray(this.context.conditionalLogicFileArray);
-                        var wrapperAttributes = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
-                        this.context.wrapperAttributesFileArray[i] = wrapperAttributes;
-                        this.context.setWrapperAttributesFileArray(this.context.wrapperAttributesFileArray);
-                        this.context.addedFieldsComponentArray.push(i);
-                        this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
-                        this.context.addFieldGroupName = response.data.post_title[0].post_title;
-                        this.context.setAddNewFieldGroupName(this.context.adddFieldGroupName);
-                        this.context.fieldGroupNameStatus = true;
-                        this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
-                        this.setState({displayFieldGroupStatus: true});
-                        this.setState({showFieldDetails: true}); 
-                    }
-                    if(response.data.fields[i].type === "Wysiwyg Editor") {
-                        this.context.fieldIdArray[i] = response.data.fields[i].ID;
-                        this.context.setFieldIdArray(this.context.fieldIdArray);
-                        this.context.fieldLabelArray[i] = response.data.fields[i].label;
-                        this.context.setFieldLabelArray(this.context.fieldLabelArray);
-                        this.context.fieldNameArray[i] = response.data.fields[i].name;
-                        this.context.setFieldNameArray(this.context.fieldNameArray);
-                        var fieldType = {"label": response.data.fields[i].type, "value": response.data.fields[i].type};
-                        this.context.fieldTypeArray[i] = fieldType;
-                        this.context.setFieldTypeArray(this.context.fieldTypeArray);
-                        this.context.instructionsArray[i] = response.data.fields[i].instructions
-                        this.context.setInstructionsArray(this.context.instructionsArray);
-                        this.context.requiredArray[i] = response.data.fields[i].required;
-                        this.context.setRequiredArray(this.context.requiredArray);
-                        this.context.defaultValueWysiwygArray[i] = response.data.fields[i].default_value;
-                        this.context.setDefaultValueWysiwygArray(this.context.defaultValueWysiwygArray);
-                        var tabs = {"label": response.data.fields[i].tabs, "value": response.data.fields[i].tabs}
-                        this.context.tabsWysiwygArray[i] = tabs;
-                        this.context.setTabsWysiwygArray(this.context.tabsWysiwygArray);
-                        var toolBar = {"label": response.data.fields[i].toolbar, "value": response.data.fields[i].toolbar}
-                        this.context.toolBarWysiwygArray[i] = toolBar;
-                        this.context.setToolBarWysiwygArray(this.context.toolBarWysiwygArray);
-                        this.context.showMediaUploadButtonsWysiwygArray[i] = response.data.fields[i].show_media_upload_buttons;
-                        this.context.setShowMediaUploadButtonsWysiwygArray(this.context.showMediaUploadButtonsWysiwygArray);
-                        this.context.delayInitializationWysiwygArray[i] = response.data.fields[i].delay_intialization;
-                        this.context.setDelayInitializationWysiwygArray(this.context.delayInitializationWysiwygArray);
-                        this.context.conditionalLogicWysiwygArray[i] = response.data.fields[i].conditional_logic;
-                        this.context.setConditionalLogicWysiwygArray(this.context.conditionalLogicWysiwygArray);
-                        var wrapperAttributes = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
-                        this.context.wrapperAttributesWysiwygArray[i] = wrapperAttributes;
-                        this.context.setWrapperAttributesWysiwygArray(this.context.wrapperAttributesWysiwygArray);
-                        this.context.addedFieldsComponentArray.push(i);
-                        this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
-                        this.context.addFieldGroupName = response.data.post_title[0].post_title;
-                        this.context.setAddNewFieldGroupName(this.context.addFieldGroupName);
-                        this.context.fieldGroupNameStatus = true;
-                        this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
-                        this.setState({displayFieldGroupStatus: true});
-                        this.setState({showFieldDetails: true}); 
-                    }
-                    if(response.data.fields[i].type === "oEmbed") {
-                        this.context.fieldIdArray[i] = response.data.fields[i].ID;
-                        this.context.setFieldIdArray(this.context.fieldIdArray);
-                        this.context.fieldLabelArray[i] = response.data.fields[i].label;
-                        this.context.setFieldLabelArray(this.context.fieldLabelArray);
-                        this.context.fieldNameArray[i] = response.data.fields[i].name;
-                        this.context.setFieldNameArray(this.context.fieldNameArray);
-                        var fieldType = {"label": response.data.fields[i].type, "value": response.data.fields[i].type};
-                        this.context.fieldTypeArray[i] = fieldType;
-                        this.context.setFieldTypeArray(this.context.fieldTypeArray);
-                        this.context.instructionsArray[i] = response.data.fields[i].instructions
-                        this.context.setInstructionsArray(this.context.instructionsArray);
-                        this.context.requiredArray[i] = response.data.fields[i].required;
-                        this.context.setRequiredArray(this.context.requiredArray);
-                        var embedSize = [response.data.fields[i].embed_size[0], response.data.fields[i].embed_size[1]];
-                        this.context.embedSizeOembedArray[i] = embedSize;
-                        this.context.setEmbedSizeOembedArray(this.context.embedSizeOembedArray);
-                        this.context.conditionalLogicOembedArray[i] = response.data.fields[i].conditional_logic;
-                        this.context.setConditionalLogicOembedArray(this.context.conditionalLogicOembedArray);
-                        var wrapperAttributes = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
-                        this.context.wrapperAttributesOembedArray[i] = wrapperAttributes;
-                        this.context.setWrapperAttributesOembedArray(this.context.wrapperAttributesOembedArray);
-                        this.context.addedFieldsComponentArray.push(i);
-                        this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
-                        this.context.addFieldGroupName = response.data.post_title[0].post_title;
-                        this.context.setAddNewFieldGroupName(this.context.addFieldGroupName);
-                        this.context.fieldGroupNameStatus = true;
-                        this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
-                        this.setState({displayFieldGroupStatus: true});
-                        this.setState({showFieldDetails: true});  
-                    }    
-                }
+                
+                    // if(response.data.fields[i].type === "oEmbed") {
+                    //     this.context.fieldIdArray[i] = response.data.fields[i].ID;
+                    //     this.context.setFieldIdArray(this.context.fieldIdArray);
+                    //     this.context.fieldLabelArray[i] = response.data.fields[i].label;
+                    //     this.context.setFieldLabelArray(this.context.fieldLabelArray);
+                    //     this.context.fieldNameArray[i] = response.data.fields[i].name;
+                    //     this.context.setFieldNameArray(this.context.fieldNameArray);
+                    //     var fieldType = {"label": response.data.fields[i].type, "value": response.data.fields[i].type};
+                    //     this.context.fieldTypeArray[i] = fieldType;
+                    //     this.context.setFieldTypeArray(this.context.fieldTypeArray);
+                    //     this.context.instructionsArray[i] = response.data.fields[i].instructions
+                    //     this.context.setInstructionsArray(this.context.instructionsArray);
+                    //     this.context.requiredArray[i] = response.data.fields[i].required;
+                    //     this.context.setRequiredArray(this.context.requiredArray);
+                    //     var embedSize = [response.data.fields[i].embed_size[0], response.data.fields[i].embed_size[1]];
+                    //     this.context.embedSizeOembedArray[i] = embedSize;
+                    //     this.context.setEmbedSizeOembedArray(this.context.embedSizeOembedArray);
+                    //     this.context.conditionalLogicOembedArray[i] = response.data.fields[i].conditional_logic;
+                    //     this.context.setConditionalLogicOembedArray(this.context.conditionalLogicOembedArray);
+                    //     var wrapperAttributes = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                    //     this.context.wrapperAttributesOembedArray[i] = wrapperAttributes;
+                    //     this.context.setWrapperAttributesOembedArray(this.context.wrapperAttributesOembedArray);
+                    //     this.context.addedFieldsComponentArray.push(i);
+                    //     this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
+                    //     this.context.addFieldGroupName = response.data.post_title[0].post_title;
+                    //     this.context.setAddNewFieldGroupName(this.context.addFieldGroupName);
+                    //     this.context.fieldGroupNameStatus = true;
+                    //     this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
+                    //     this.setState({displayFieldGroupStatus: true});
+                    //     this.setState({showFieldDetails: true});  
+                    // }    
             }
         }
         catch (e) {
@@ -1789,22 +1408,22 @@ export default class Index extends Component {
             <div className="container">
                     {(!this.context.fieldGroupNameStatus) ? 
                     <>
-                    <h1>Add New Field Group</h1>
-                    <div id="fieldgrouptitle">
-                        <input className="form-control" type="text" id="textnewfieldgroup" placeholder="Add title" onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
-                    </div>
+                        <h1>Add New Field Group</h1>
+                            <div id="fieldgrouptitle">
+                                <input className="form-control" type="text" id="textnewfieldgroup" placeholder="Add title" onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
+                            </div>
                     </> : 
                     <>
-                    <div>
-                        <p style={{display: (this.state.displayFieldGroupStatus) ? "none" : "block"}}>Field Group Published <i class="fa fa-times-circle-o" aria-hidden="true" onClick={(event)=>{ this.setState({displayFieldGroupStatus: true}); }}></i> </p>
-                    </div>
-                    <div className="d-flex">
-                    <h1>Edit Field Group</h1>
-                    <button type="button" className="btn btn-outline-primary btn-sm" onClick={(event) => {this.context.fieldGroupNameStatus = false; this.context.this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus); }}>Add New</button>
-                    </div>
-                    <div id="fieldgrouptitle">
-                        <input className="form-control" type="text" id="texteditfieldgroup" value={this.context.addNewFieldGroupName} onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
-                    </div> 
+                        <div>
+                            <p style={{display: (this.state.displayFieldGroupStatus) ? "none" : "block"}}>Field Group Published <i class="fa fa-times-circle-o" aria-hidden="true" onClick={(event)=>{ this.setState({displayFieldGroupStatus: true}); }}></i> </p>
+                        </div>
+                        <div className="d-flex">
+                            <h1>Edit Field Group</h1>
+                            <button type="button" className="btn btn-outline-primary btn-sm" onClick={(event) => {this.context.fieldGroupNameStatus = false; this.context.this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus); }}>Add New</button>
+                        </div>
+                        <div id="fieldgrouptitle">
+                            <input className="form-control" type="text" id="texteditfieldgroup" value={this.context.addNewFieldGroupName} onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
+                        </div> 
                     </> }
                     <h1>Fields</h1>
                     <ul className="nav nav-pills nav-fill">
@@ -1908,10 +1527,41 @@ export default class Index extends Component {
                                             ref={provided.innerRef}
                                             {...provided.draggableProps}
                                             {...provided.dragHandleProps}
-                                            style={getItemStyle(
+                                            style={getItemStyle1(
                                                 snapshot.isDragging,
                                                 provided.draggableProps.style
                                             )}>
+                                            {(item.content === "Text") ? <svg className="float-left ml-3 mr-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg> : ""}
+                                            {(item.content === "TextArea") ? <i className="fa fa-bars float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                            {(item.content === "Number") ? <i className="fa fa-tencent-weibo float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                            {(item.content === "Range") ? <i className="fa fa-tasks float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                            {(item.content === "Email") ? <i className="fa fa-envelope float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                            {(item.content === "Url") ? <i className="fa fa-globe float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                            {(item.content === "Password") ? <i className="fa fa-expeditedssl float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                            {(item.content === "Image") ? <i className="fa fa-picture-o float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                            {(item.content === "File") ? <i className="fa fa-file float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                            {(item.content === "Wysiwyg Editor") ? <i className="fa fa-xing-square float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                            {(item.content === "oEmbed") ? <i className="fa fa-anchor float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                            {(item.content === "Select") ? <i className="fa fa-check float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                            {(item.content === "Checkbox") ? <i className="fa fa-check-square float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""}
+                                            {(item.content === "Radio Button") ? <i className="fa fa-dot-circle-o float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""}
+                                            {(item.content === "Button Group") ? <i className="fa fa-square-o float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                            {(item.content === "True/False") ? <i className="fa fa-check-circle float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                            {(item.content === "Link") ? <svg className="float-left ml-3 mr-4 mt-1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> :""}
+                                            {(item.content === "Post Object") ? <i className="fa fa-modx float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                            {(item.content === "Page Link") ? <i className="fa fa-link float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                            {(item.content === "Relationship") ? <i className="fa fa-handshake-o float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""}
+                                            {(item.content === "Taxonomy") ? <i className="fa fa-share-alt float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                            {(item.content === "User") ? <i className="fa fa-user-circle float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                            {(item.content === "Google Map") ? <svg className="float-left ml-3 mr-4 mt-1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg> :""}
+                                            {(item.content === "Date Picker") ? <i className="fa fa-calendar float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                            {(item.content === "Date Time Picker") ? <i className="fa fa-clock-o float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                            {(item.content === "Time Picker") ? <i className="fa fa-hourglass-half float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""}
+                                            {(item.content === "Color Picker") ? <i className="fa fa-paint-brush float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                            {(item.content === "Message") ? <i className="fa fa-commenting float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                            {(item.content === "Accordion") ? <i className="fa fa-caret-square-o-down float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""}
+                                            {(item.content === "Tab") ? <i className="fa fa-window-restore float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                            {(item.content === "Group") ? <i className="fa fa-users float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} 
                                             {item.content}
                                         </div>
                                     )}
@@ -1925,157 +1575,7 @@ export default class Index extends Component {
 
             </div>
             
-                        {/* <Draggable >
-                            <div className="text-center" 
-                                ref={provided.innerRef}
-                                {...provided.draggableProps}
-                                {...provided.dragHandleProps}
-                                style={getItemStyle(
-                                    snapshot.isDragging,
-                                    provided.draggableProps.style
-                                )}
-                                // style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "10px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} >
-                                // <svg className="float-left ml-3" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
-                                >
-                                
-                                Text Field
-                            </div>
-                        </Draggable> */}
-
-                    
-                    
-                    {/* <div className="border rounded" style={{width: "27%", height: "auto", minHeight: "1000px", position: "relative"}}>
-                        <Draggable >
-                            <div className="text-center" 
-                                ref={provided.innerRef}
-                                {...provided.draggableProps}
-                                {...provided.dragHandleProps}
-                                style={getItemStyle(
-                                    snapshot.isDragging,
-                                    provided.draggableProps.style
-                                )}
-                                // style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "10px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} >
-                                // <svg className="float-left ml-3" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
-                                >
-                                
-                                Text Field
-                            </div>
-                    </Draggable>
-                    </div> */}
-                    
-                            
-                            {/* <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "10px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} ><svg className="float-left ml-3" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>Text Field</div>                            
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "50px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}}><i className="fa fa-bars fa-sm float-left ml-3" aria-hidden="true"></i>Text Area</div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "90px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} ><i className="fa fa-tencent-weibo fa-sm float-left ml-3" aria-hidden="true"></i>Number</div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "130px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} ><i className="fa fa-tasks fa-sm float-left ml-3" aria-hidden="true"></i>Range</div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "170px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} >< i className="fa fa-envelope fa-sm float-left ml-3" aria-hidden="true"></i>Email</div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "210px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} ><i className="fa fa-globe fa-sm float-left ml-3" aria-hidden="true"></i>Url</div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "250px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} ><i className="fa fa-expeditedssl fa-sm float-left ml-3" aria-hidden="true"></i>Password</div> */}
-                            
-                    
-                           
-                    
-                    
-                    {/*<div className="d-flex">
-                    <DragDropContext onDragEnd={this.onDragEnd}>   
-                        <Droppable
-                            types={['basic', 'content', 'choice', 'relational', 'jquery', 'layout']} // <= allowed drop types
-                            onDrop={this.onDrop.bind(this)}> 
-                            <div id="droppable_area" className="border rounded text-center" style={{width: "800px", height: "auto", minHeight: "1000px", maxWidth: "98%"}}> 
-                                    ***** Drag a field to this area *****
-                                {this.context.displayComponents.map((components, index) => {
-                                    return(
-                                        (components.field_name === "textfield") ? <TextFieldComponent textFieldIndex={index}/> : 
-                                        (components.field_name === "textarea") ? <TextAreaComponent textAreaIndex={index}/> : 
-                                        (components.field_name === "number") ? <NumberComponent numberIndex={index} /> : 
-                                        (components.field_name === "range") ? <RangeComponent rangeIndex={index} /> :
-                                        (components.field_name === "email") ? <EmailComponent emailIndex={index} /> :
-                                        (components.field_name === "url") ? <UrlComponent urlIndex={index} /> :
-                                        (components.field_name === "password") ? <PasswordComponent passwordIndex={index} /> :
-                                        (components.field_name === "image") ? <ImageComponent imageIndex={index}/> : 
-                                        (components.field_name === "file") ? <FileComponent fileIndex={index}/> : 
-                                        (components.field_name === "wysiwyg") ? <WysiwygComponent wysiwygIndex={index}/> : 
-                                        (components.field_name === "oEmbed") ? <OembedComponent oEmbedIndex={index}/> : 
-                                        (components.field_name === "select") ? <SelectComponent selectIndex={index}/> : 
-                                        (components.field_name === "checkbox") ? <CheckboxComponent checkboxIndex={index}/> : 
-                                        (components.field_name === "radiobutton") ? <RadioButtonComponent radioButtonIndex={index}/> : 
-                                        (components.field_name === "buttongroup") ? <ButtonGroupComponent buttonGroupIndex={index}/> : 
-                                        (components.field_name === "truefalse") ? <TrueFalseComponent trueFalseIndex={index}/> :
-                                        (components.field_name === "link") ? <LinkComponent linkIndex={index}/> : 
-                                        (components.field_name === "postobject") ? <PostObjectComponent postObjectIndex={index}/> : 
-                                        (components.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index}/> : 
-                                        (components.field_name === "relationship") ? <RelationshipComponent relationshipIndex={index}/> : 
-                                        (components.field_name === "taxonomy") ? <TaxonomyComponent taxonomyIndex={index}/> : 
-                                        (components.field_name === "user") ? <UserComponent userIndex={index}/> : 
-                                        (components.field_name === "googlemap") ? <GoogleMapComponent googleMapIndex={index}/> :
-                                        (components.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index}/> : 
-                                        (components.field_name === "datetimepicker") ? <DateTimePickerComponent dateTimePickerIndex={index}/> :
-                                        (components.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index}/> :
-                                        (components.field_name === "colorpicker") ? <ColorPickerComponent colorPickerIndex={index}/> : 
-                                        (components.field_name === "message") ? <MessageComponent messageIndex={index}/> : 
-                                        (components.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
-                                        (components.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
-                                        (components.field_name === "group") ? <GroupComponent groupIndex={index}/> : ""
-                                    )
-                                }) }                       
-                                            
-                            </div>
-                        </Droppable> 
-                    </DragDropContext>
-
-                    {(this.state.showBasicFields) ?
-                        <div className="border rounded" style={{width: "27%", height: "auto", minHeight: "1000px", position: "relative"}}>
-                            
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "10px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "textfield"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><svg className="float-left ml-3" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg><Draggable className="mx-auto my-auto px-auto py-auto" type="basic" id="textfield" data="textfield">Text Field</Draggable></div>                            
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "50px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "textarea"}); this.context.setDisplayComponents(this.context.displayComponents);} else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-bars fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="basic" id="textarea" data="textarea">Text Area</Draggable></div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "90px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "number"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-tencent-weibo fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="basic" id="number" data="number">Number</Draggable></div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "130px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "range"}); this.context.setDisplayComponents(this.context.displayComponents);} else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-tasks fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="basic" id="range" data="range">Range</Draggable></div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "170px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "email"}); this.context.setDisplayComponents(this.context.displayComponents);} else { this.setState({isPageRefresh: false}); } }}>< i className="fa fa-envelope fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="basic" id="email" data="email">Email</Draggable></div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "210px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "url"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-globe fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="basic" id="url" data="url">Url</Draggable></div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "250px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "password"}); this.context.setDisplayComponents(this.context.displayComponents);} else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-expeditedssl fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="basic" id="password" data="password">Password</Draggable></div>
-                        </div> :
-                        (this.state.showContentFields) ?
-                        <div className="border rounded" style={{width: "27%", height: "auto", minHeight: "1000px", position: "relative"}}>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "10px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "image"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-picture-o fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="content" id="image" data="image">Image</Draggable></div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "50px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "file"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-file fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="content" id="file" data="file">File</Draggable></div>
-                            <div className="text-center" style={{ width: "180px", height: "40px", left:"2px", right: "2px", top: "90px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px",backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "wysiwyg"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-xing-square fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="content" id="wysiwyg" data="wysiwyg">Wysiwyg Editor</Draggable></div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "135px", fontSize: "15px", padding: "6px", margin: "auto", color: "white", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "oEmbed"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-anchor fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="content" id="oEmbed" data="oEmbed">oEmbed</Draggable></div>
-                        </div> :
-                        (this.state.showChoiceFields) ?
-                        <div className="border rounded" style={{width: "27%", height: "auto", minHeight: "1000px", position: "relative"}}>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "10px", fontSize: "15px", padding: "6px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "select"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-check fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="choice" id="select" data="select">Select</Draggable></div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "50px", fontSize: "15px", padding: "6px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "checkbox"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-check-square fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="choice" id="checkbox" data="checkbox">Checkbox</Draggable></div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "90px", fontSize: "15px", padding: "6px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "radiobutton"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-dot-circle-o fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="choice" id="radiobutton" data="radiobutton">Radio Button</Draggable></div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "130px", fontSize: "15px", padding: "6px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "buttongroup"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-square-o fa-sm float-left ml-1 ml-3" aria-hidden="true"></i><Draggable type="choice" id="buttongroup" data="buttongroup">Button Group</Draggable></div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "170px", fontSize: "15px", padding: "6px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "truefalse"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-check-circle fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="choice" id="truefalse" data="truefalse">True/False</Draggable></div>
-                        </div> :
-                        (this.state.showRelationalFields) ?
-                        <div className="border rounded" style={{width: "27%", height: "auto", minHeight: "1000px", position: "relative"}}>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "10px", fontSize: "15px", padding: "6px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "link"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><svg className="float-left ml-3" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg><Draggable type="relational" id="link" data="link">Link</Draggable></div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "50px", fontSize: "15px", padding: "6px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "postobject"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-modx fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="relational" id="postobject" data="postobject">Post Object</Draggable></div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "90px", fontSize: "15px", padding: "6px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "pagelink"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-link fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="relational" id="pagelink" data="pagelink">Page Link</Draggable></div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "130px", fontSize: "15px", padding: "6px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "relationship"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-handshake-o fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="relational" id="relationship" data="relationship">Relationship</Draggable></div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "170px", fontSize: "15px", padding: "6px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "taxonomy"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-share-alt fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="relational" id="taxonomy" data="taxonomy">Taxonomy</Draggable></div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "210px", fontSize: "15px", padding: "6px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "user"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-user-circle fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="relational" id="user" data="user">User</Draggable></div>
-                        </div> :
-                        (this.state.showJqueryFields) ?
-                        <div className="border rounded" style={{width: "27%", height: "auto", minHeight: "1000px", position: "relative"}}>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "10px", fontSize: "15px", padding: "6px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "googlemap"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><svg className="float-left ml-3" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg><Draggable type="jquery" id="googlemap" data="googlemap">Google Map</Draggable></div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "50px", fontSize: "15px", padding: "6px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "datepicker"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-calendar fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="jquery" id="datepicker" data="datepicker">Date Picker</Draggable></div>
-                            <div className="text-center" style={{ width: "180px", height: "40px", left:"2px", right: "2px", top: "90px", fontSize: "15px", padding: "6px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "datetimepicker"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-clock-o fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="jquery" id="datetimepicker" data="datetimepicker">Date Time Picker</Draggable></div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "135px", fontSize: "15px", padding: "6px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "timepicker"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-hourglass-half fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="jquery" id="timepicker" data="timepicker">Time Picker</Draggable></div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "175px", fontSize: "15px", padding: "6px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "colorpicker"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); }}}><i className="fa fa-paint-brush fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="jquery" id="colorpicker" data="colorpicker">Color Picker</Draggable></div>
-                        </div> :
-                        (this.state.showLayoutFields) ?
-                        <div className="border rounded" style={{width: "27%", height: "auto", minHeight: "1000px", position: "relative"}}>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "10px", fontSize: "15px", padding: "6px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "message"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-commenting fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="layout" id="message" data="message">Message</Draggable></div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "50px", fontSize: "15px", padding: "6px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "accordion"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); }}}><i className="fa fa-caret-square-o-down fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="layout" id="accordion" data="accordion">Accordion</Draggable></div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "90px", fontSize: "15px", padding: "6px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "tab"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-window-restore fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="layout" id="tab" data="tab">Tab</Draggable></div>
-                            <div className="text-center" style={{ width: "180px", height: "35px", left:"2px", right: "2px", top: "130px", fontSize: "15px", padding: "6px", color: "white", margin: "auto", borderRadius: "5px", backgroundColor: "#00a699", position: "absolute"}} onClick={(event) => { if(!this.state.isPageRefresh) { this.context.displayComponents.push({"field_name": "group"}); this.context.setDisplayComponents(this.context.displayComponents); } else { this.setState({isPageRefresh: false}); } }}><i className="fa fa-users fa-sm float-left ml-3" aria-hidden="true"></i><Draggable type="layout" id="group" data="group">Group</Draggable></div>
-                        </div> :
-                        ""
-                    }
-                </div>   */}                 
+                        
             </div>
             </>
 
