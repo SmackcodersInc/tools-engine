@@ -38,7 +38,7 @@ class UltimateFields
 	}
    
 	
-	public static function updateField( $field, $specific = array(),$action ) {
+	public static function updateField( $field, $specific = array(),$action, $i = null ) {
 
 		$field = self::$instance->validateField( $field );
 		$field = wp_unslash( $field );        
@@ -60,7 +60,7 @@ class UltimateFields
 
 		$_field = $field;
 		self::$groupInst->extractVars( $_field, array( 'ID', 'key', 'label', 'name', 'prefix', 'value', 'menu_order', 'id', 'class', 'parent', '_name', '_prepare', '_valid' ) );
-
+	
 		$save = array(
 			'ID'			=> $field['ID'],
 			'post_status'	=> 'publish',
@@ -70,7 +70,8 @@ class UltimateFields
 			'post_excerpt'	=> $field['name'],
 			'post_content'	=> maybe_serialize( $_field ),
 			'post_parent'	=> $field['parent'],
-			'menu_order'	=> $field['menu_order'],
+			// 'menu_order'	=> $field['menu_order'],
+			'menu_order'	=> $i,
 		);
        
 		if( $specific ) {
