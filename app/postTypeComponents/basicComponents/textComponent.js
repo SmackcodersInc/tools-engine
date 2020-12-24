@@ -79,26 +79,47 @@ export default class TextComponent extends Component {
             <div className="wp-ultimate-custom-fields" id="text">
                 <label style={{fontWeight: "bold"}} for="text">{this.props.textFieldLabel}</label>               
                 {(this.state.textFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textFieldInstructions}</p> : ""}
-                <input 
-                    size="35" 
-                    className="mb-2"
-                    type="text" 
-                    id="text" 
-                    name={this.state.textFieldName} 
-                    value={this.state.textFieldValue} 
-                    placeholder={this.state.textFieldPlaceholder} 
-                    onChange={(event)=>{this.setState({textFieldValue: event.target.value}); }} 
-                />                
+                <div className={this.getClassName()}>
+                    
+                    { (this.state.textFieldPrepend !== "")   ?
+                        <div>
+                            <input className="form-control" type="text" placeholder={this.state.textFieldPrepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
+                        </div>
+                    : ""
+                    }
+                    <input 
+                        size={(this.state.textFieldPrepend !== "" && this.state.textFieldAppend !== "") ? "23":(this.state.textFieldPrepend !== "" || this.state.textFieldAppend !== "")?"29": "35"}
+                        className="mb-2"
+                        type="text" 
+                        id="text" 
+                        name={this.state.textFieldName} 
+                        value={this.state.textFieldValue} 
+                        placeholder={this.state.textFieldPlaceholder} 
+                        onChange={(event)=>{this.setState({textFieldValue: event.target.value}); }} 
+                    />  
+                    {(this.state.textFieldAppend) !== "" ?
+                        <div>
+                            <input className="form-control" type="text" placeholder={this.state.textFieldAppend} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
+                        </div>
+                    : ""
+                    }
+                </div>               
             </div>
             :
             (this.state.textFieldPageType === "user") ?
             <table className="form-table">
-                <tr className="float-left">
+                <tr>
                     <th style={{fontWeight: "bold"}} for="text">{this.props.textFieldLabel}</th>                
                     {(this.state.textFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textFieldInstructions}</p> : ""}
-                    <td>
+                    <td className={this.getClassName()}>
+                        { (this.state.textFieldPrepend !== "")   ?
+                            <div>
+                                <input className="form-control" type="text" placeholder={this.state.textFieldPrepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
+                            </div>
+                        : ""
+                        }
                         <input 
-                            className="regular-text" 
+                            size={(this.state.textFieldPrepend !== "" && this.state.textFieldAppend !== "") ? "27":(this.state.textFieldPrepend !== "" || this.state.textFieldAppend !== "")?"34": "40"}
                             type="text" 
                             id="text" 
                             name={this.state.textFieldName} 
@@ -106,6 +127,12 @@ export default class TextComponent extends Component {
                             placeholder={this.state.textFieldPlaceholder} 
                             onChange={(event)=>{this.setState({textFieldValue: event.target.value}); }} 
                         />   
+                        {(this.state.textFieldAppend) !== "" ?
+                            <div>
+                                <input className="form-control" type="text" placeholder={this.state.textFieldAppend} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
+                            </div>
+                        : ""
+                        }
                     </td>
                 </tr>
             </table>
@@ -115,9 +142,17 @@ export default class TextComponent extends Component {
                 <tr>
                 <th style={{fontWeight: "bold"}} for="text">{this.props.textFieldLabel}</th> 
                 {(this.state.textFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textFieldInstructions}</p> : ""}
-                    <td>
+                    <td className={this.getClassName()}>
+                        
+                        
+                        { (this.state.textFieldPrepend !== "")   ?
+                            <div>
+                                <input className="form-control" type="text" placeholder={this.state.textFieldPrepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
+                            </div>
+                        : ""
+                        } 
                         <input 
-                            size="65"
+                            size={(this.state.textFieldPrepend !== "" && this.state.textFieldAppend !== "") ? "52":(this.state.textFieldPrepend !== "" || this.state.textFieldAppend !== "")?"59": "65"}
                             type="text" 
                             id="text" 
                             name={this.state.textFieldName} 
@@ -125,6 +160,13 @@ export default class TextComponent extends Component {
                             placeholder={this.state.textFieldPlaceholder} 
                             onChange={(event)=>{this.setState({textFieldValue: event.target.value}); }} 
                         /> 
+                        {(this.state.textFieldAppend) !== "" ?
+                            <div>
+                                <input className="form-control" type="text" placeholder={this.state.textFieldAppend} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
+                            </div>
+                        : ""
+                        }
+                           
                     </td>
                 </tr>
             </table>

@@ -117,7 +117,6 @@ class FieldGroup
 			if(is_array($values)){
 				$locations=$values[0];
 				$posttypes=$values[0]['group_0'][0]['rule_0'][0]['param'];
-
 				$posttype=$values[0]['group_0'][0]['rule_0'][2]['value'];
 			}
 		}
@@ -166,7 +165,7 @@ class FieldGroup
 			$fields=$_POST['ultimate_smack_fields'];
 			$field = str_replace( "\\", "", $fields );
 			$field = json_decode( $field, true );
-
+		
 			$key=str_replace("\\","",$_POST['key']);
 			$key=json_decode($key,true);
 		
@@ -194,15 +193,13 @@ class FieldGroup
 						}*/
 						if( !$newArray['parent'] ) {
 							$newArray['parent'] = $Id;
-						
 						}
 					}
-					$field1=self::$fieldInst->updateField( $newArray, $specific ,$action);	
+					$field1=self::$fieldInst->updateField( $newArray, $specific ,$action, $i);	
 				
 					if(!empty($field1['required'])){
 						array_push($required_fields,  'wp-smack-'. $field1['_name']);
-					}
-					
+					}	
 				}
 			}	
 		}

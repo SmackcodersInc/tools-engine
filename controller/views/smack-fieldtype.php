@@ -26,16 +26,66 @@ class SmackFieldtype{
 		}
 		return self::$instance;
     }
+    
     public static function doHooks(){ 
         add_action('save_post',array(self::$instance, 'savePost'), 10, 2);
+        add_action('deleted_post',array(self::$instance, 'deletePost'), 10, 2);
+        add_action('trashed_post',array(self::$instance, 'trashPost'));
+        add_action('untrashed_post',array(self::$instance, 'untrashPost'));
+    }
+
+    public function deletePost( $post_id ) {
+		if( get_post_type($post_id) != 'ultimate-field-group' ) {
+			return;
+		}
+    
+        global $wpdb;
+        $check_for_fields = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE post_parent = $post_id AND post_type = 'smack-field' ", ARRAY_A);
+        if(!empty($check_for_fields)){
+            foreach($check_for_fields as $fields){
+                wp_delete_post($fields['ID']);
+            }
+        }
+
+        // check for groups with status - Auto Draft
+        $check_draft_groups = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'ultimate-field-group' AND post_status = 'auto-draft' ", ARRAY_A);
+        if(!empty($check_draft_groups)){
+            foreach($check_draft_groups as $drafts){
+                wp_delete_post($drafts['ID']);
+            }
+        }
+    }
+    
+    public function trashPost($post_id){
+        if( get_post_type($post_id) != 'ultimate-field-group' ) {
+			return;
+        }
+
+        global $wpdb;
+        $check_for_fields = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE post_parent = $post_id AND post_type = 'smack-field' ", ARRAY_A);
+        if(!empty($check_for_fields)){
+            foreach($check_for_fields as $fields){
+                wp_trash_post($fields['ID']);
+            }
+        }
+    }
+
+    public function untrashPost($post_id){
+        if( get_post_type($post_id) != 'ultimate-field-group' ) {
+			return;
+        }
+
+        global $wpdb;
+        $check_for_fields = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE post_parent = $post_id AND post_type = 'smack-field' ", ARRAY_A);
+        if(!empty($check_for_fields)){
+            foreach($check_for_fields as $fields){
+                wp_untrash_post($fields['ID']);
+            }
+        }
     }
 
     public static function renderField( $field ) {
-	
-       
         $field = self::$fieldInst->validateField( $field );
-       
-    
         $field = self::$postInst->prepareField( $field );
         
         if( !$field ) {
@@ -45,12 +95,12 @@ class SmackFieldtype{
             self::$instance->render_field1($field);
         }
         if($field['type']=='Text Area')
-       { 
-        self::$instance->render_field2($field);
-       }
-       /*if($field['type']=='Number'){
-           self::$instance->render_field3($field);
-       }*/
+        { 
+            self::$instance->render_field2($field);
+        }
+        /*if($field['type']=='Number'){
+            self::$instance->render_field3($field);
+        }*/
         do_action( "smack/render_field", $field );
         self::$instance->smack_add_action_variations( 'smack/render_field', array('type', 'name', 'key'), 0 );
     }
@@ -459,18 +509,11 @@ class SmackFieldtype{
         
     }
     public static function getPostLatestRevision( $post_id ) {
-	
-        // vars
         $revisions = wp_get_post_revisions( $post_id );
-        
         
         // shift off and return first revision (will return null if no revisions)
         $revision = array_shift($revisions);
-        
-        
-        // return
         return $revision;		
-        
     }
 
     public static function copyMetadata( $from_post_id = 0, $to_post_id = 0 ) {
@@ -519,6 +562,7 @@ class SmackFieldtype{
             return update_metadata( $type, $id, "{$prefix}{$name}", $value );
         }
     }
+
     public static function decodePostid( $post_id = 0 ) {
 	
         // Default data
@@ -552,12 +596,10 @@ class SmackFieldtype{
                 $data['id'] = $post_id;
             }
         }
-        
         return($data);
     }
+
     public static function smack_get_meta( $post_id = 0 ) {
-	
-       
         $null = apply_filters( "smack/pre_load_meta", null, $post_id );
         if( $null !== null ) {
             return ( $null === '__return_null' ) ? null : $null;
@@ -587,14 +629,11 @@ class SmackFieldtype{
         }
         
         $meta = array_map('maybe_unserialize', $meta);
-    
     }
+
     public static function getOptionmeta( $prefix = '' ) {
-	
-        // Globals.
         global $wpdb;
         
-        // Vars.
         $meta = array();
         $search = "{$prefix}_%";
         $_search = "_{$prefix}_%";
@@ -624,8 +663,3 @@ class SmackFieldtype{
     }
 
 }
-
-
-
-
-

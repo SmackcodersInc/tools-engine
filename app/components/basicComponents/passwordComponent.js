@@ -151,9 +151,9 @@ export default class PasswordComponent extends Component {
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                         type="text" 
                                         id="passwordprepend"  
-                                        value={this.context.displayComponents[this.props.passwordIndex]["passworrdPrepend"]}
+                                        value={this.context.displayComponents[this.props.passwordIndex]["passwordPrepend"]}
                                         onChange={(event)=>{ 
-                                                            this.context.displayComponents[this.props.passwordIndex]["passworrdPrepend"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.passwordIndex]["passwordPrepend"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
@@ -166,9 +166,9 @@ export default class PasswordComponent extends Component {
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                         type="text" 
                                         id="passwordappend" 
-                                        value={this.context.displayComponents[this.props.passwordIndex]["passworrdAppend"]}
+                                        value={this.context.displayComponents[this.props.passwordIndex]["passwordAppend"]}
                                         onChange={(event) => { 
-                                                                this.context.displayComponents[this.props.passwordIndex]["passworrdAppend"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.passwordIndex]["passwordAppend"] = event.target.value; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);  
                                                             }

@@ -14,8 +14,8 @@ export default class RangeComponent extends Component {
             minimumRange: 0,
             maximumRange: 100,
             rangeFieldInstructions: this.props.rangeFieldInstructions,                
-            rangeFieldPrepend: this.props.rangeFieldPrepend,
-            rangeFieldAppend: this.props.rangeFieldAppend,
+            rangeFieldPrepend: (this.props.rangeFieldPrepend == null || this.props.rangeFieldPrepend == '<empty string>') ? "" : this.props.rangeFieldPrepend,
+            rangeFieldAppend: (this.props.rangeFieldAppend == null || this.props.rangeFieldAppend == '<empty string>') ? "" : this.props.rangeFieldAppend, 
             rangeFieldPageType: this.props.rangeFieldPageType,               
         }    
     }
@@ -44,9 +44,13 @@ export default class RangeComponent extends Component {
             (this.state.rangeFieldPageType === "user") ?
             <table className="form-table">
                 <tr>
-                    <th style={{fontWeight: "bold"}} for="range">{this.state.rangeFieldLabel}</th><br></br>                
+                    <th style={{fontWeight: "bold"}} for="range">{this.state.rangeFieldLabel}</th>                
                     {(this.state.rangeFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.rangeFieldInstructions}</p> : ""}
-                    <td>
+                    <td className="d-flex">
+                        {(this.state.rangeFieldPrepend) !== "" ?
+                            <div className="mt-2 mr-2">{this.state.rangeFieldPrepend}</div>
+                        : ""
+                        }
                         <input 
                             size="45"
                             type="range" 
@@ -62,7 +66,12 @@ export default class RangeComponent extends Component {
                             className="ml-2"
                             type="number" 
                             value={this.state.rangeFieldValue} 
-                            onChange={(event)=>{this.setState({rangeFieldValue: event.target.value}); }}/>
+                            onChange={(event)=>{this.setState({rangeFieldValue: event.target.value}); }}
+                        />
+                        {(this.state.rangeFieldAppend) !== "" ?
+                            <div className="mt-2 ml-2">{this.state.rangeFieldAppend}</div>
+                        : ""
+                        } 
                    </td>
                 </tr>
             </table>
@@ -88,9 +97,13 @@ export default class RangeComponent extends Component {
             (this.state.rangeFieldPageType === "taxonomy-edit") ?
             <table className="form-table">
                 <tr>
-                    <th style={{fontWeight: "bold"}} for="range">{this.state.rangeFieldLabel}</th><br></br>                
+                    <th style={{fontWeight: "bold"}} for="range">{this.state.rangeFieldLabel}</th>                
                     {(this.state.rangeFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.rangeFieldInstructions}</p> : ""}
-                    <td>
+                    <td className="d-flex">
+                        {(this.state.rangeFieldPrepend) !== "" ?
+                            <div className="mt-2 mr-2">{this.state.rangeFieldPrepend}</div>
+                        : ""
+                        }
                         <input 
                             size="45"
                             type="range" 
@@ -108,7 +121,11 @@ export default class RangeComponent extends Component {
                             value={this.state.rangeFieldValue} 
                             onChange={(event)=>{this.setState({rangeFieldValue: event.target.value}); }}
                         />
-                   </td>
+                        {(this.state.rangeFieldAppend) !== "" ?
+                            <div className="mt-2 ml-2">{this.state.rangeFieldAppend}</div>
+                        : ""
+                        }         
+                   </td>   
                 </tr>
             </table>
             :
