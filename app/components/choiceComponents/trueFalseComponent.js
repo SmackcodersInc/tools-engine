@@ -14,7 +14,7 @@ export default class TrueFalseComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded ml-5 mr-5 mt-5 mb-5" id="text" style={{boxShadow: "5px 10px #888888"}}>
+            <div className="border rounded mx-auto my-auto" id="text" style={{boxShadow: "5px 10px #888888"}}>
                 <label for="truefalse"><b>True False</b></label><br></br>
                 <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1" 
                     aria-hidden="true" 
