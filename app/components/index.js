@@ -264,7 +264,7 @@ export default class Index extends Component {
                             console.log("Context Display Components", this.context.displayComponents); 
                         }
                         if(result.draggableId === "True/False") {
-                            this.context.displayComponents.push({"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                             console.log("Context Display Components", this.context.displayComponents); 
                         }
@@ -414,6 +414,11 @@ export default class Index extends Component {
                         }
                         if(result.draggableId === "Radio Button") {
                             this.context.displayComponents.splice(destination.index, 0, {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Button Group") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}` });
                             this.context.setDisplayComponents(this.context.displayComponents);
                             console.log("Context Display Components", this.context.displayComponents);
                         }
