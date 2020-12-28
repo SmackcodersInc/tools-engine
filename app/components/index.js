@@ -82,7 +82,7 @@ const getItemStyle = (isDragging, draggableStyle) => ({
     margin: `0 0 ${grid}px 0`,
 
     // change background colour if dragging
-    background: isDragging ? '#00a699' : '#cce2e0',
+    background: isDragging ? '#ffffff' : '#ffffff',
 
     // styles we need to apply on draggables
     ...draggableStyle
@@ -91,9 +91,9 @@ const getItemStyle = (isDragging, draggableStyle) => ({
 const getItemStyle1 = (isDragging, draggableStyle) => ({
     // some basic styles to make the items look a bit nicer
     userSelect: 'none',
-    padding: grid * 2,
+    padding: `8px`,
     margin: `0 0 ${grid}px 0`,
-    fontSize: `18px`,
+    fontSize: `15px`,
 
     // change background colour if dragging
     background: isDragging ? '#00a699' : '#cce2e0',
@@ -233,7 +233,7 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents); 
                             console.log("Context Display Components", this.context.displayComponents); 
                         }
-                        if(result.draggableId === "Wysiwyg Editior") {
+                        if(result.draggableId === "Wysiwyg Editor") {
                             this.context.displayComponents.push({"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                             console.log("Context Display Components", this.context.displayComponents); 
@@ -264,7 +264,7 @@ export default class Index extends Component {
                             console.log("Context Display Components", this.context.displayComponents); 
                         }
                         if(result.draggableId === "True/False") {
-                            this.context.displayComponents.push({"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                             console.log("Context Display Components", this.context.displayComponents); 
                         }
@@ -320,6 +320,26 @@ export default class Index extends Component {
                         }
                         if(result.draggableId === "Color Picker") {
                             this.context.displayComponents.push({"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Message") {
+                            this.context.displayComponents.push({"field_name": "message", "field_index": `message-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Accordion") {
+                            this.context.displayComponents.push({"field_name": "accordion", "field_index": `accordion-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Tab") {
+                            this.context.displayComponents.push({"field_name": "tab", "field_index": `tab-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Group") {
+                            this.context.displayComponents.push({"field_name": "group", "field_index": `group-${this.makeid(5)}`});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                             console.log("Context Display Components", this.context.displayComponents); 
                         }
@@ -394,6 +414,11 @@ export default class Index extends Component {
                         }
                         if(result.draggableId === "Radio Button") {
                             this.context.displayComponents.splice(destination.index, 0, {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Button Group") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}` });
                             this.context.setDisplayComponents(this.context.displayComponents);
                             console.log("Context Display Components", this.context.displayComponents);
                         }
@@ -473,7 +498,7 @@ export default class Index extends Component {
                             console.log("Context Display Components", this.context.displayComponents);
                         }
                         if(result.draggableId === "Group") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "tab", "field_index": `tab-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "group", "field_index": `group-${this.makeid(5)}` });
                             this.context.setDisplayComponents(this.context.displayComponents);
                             console.log("Context Display Components", this.context.displayComponents);
                         }
@@ -1466,6 +1491,7 @@ export default class Index extends Component {
                                             ref={provided.innerRef}
                                             {...provided.draggableProps}
                                             {...provided.dragHandleProps}
+                                            style={{width: "60%"}}
                                             style={getItemStyle(
                                                 snapshot.isDragging,
                                                 provided.draggableProps.style
@@ -1514,8 +1540,9 @@ export default class Index extends Component {
                 <Droppable droppableId="droppable2">
                     {(provided, snapshot) => (
                         <div
-                            className="w-25"
+                            //className="w-25"
                             ref={provided.innerRef}
+                            style={{width: "40%"}}
                             style={getListStyle(snapshot.isDraggingOver)}>
                             {this.state.selected.map((item, index) => (
                                 <Draggable
@@ -1524,6 +1551,7 @@ export default class Index extends Component {
                                     index={index}>
                                     {(provided, snapshot) => (
                                         <div
+                                            className = "px-auto py-auto"
                                             ref={provided.innerRef}
                                             {...provided.draggableProps}
                                             {...provided.dragHandleProps}
@@ -1531,7 +1559,7 @@ export default class Index extends Component {
                                                 snapshot.isDragging,
                                                 provided.draggableProps.style
                                             )}>
-                                            {(item.content === "Text") ? <svg className="float-left ml-3 mr-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg> : ""}
+                                            {(item.content === "Text") ? <svg className="float-left ml-3 mr-4" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg> : ""}
                                             {(item.content === "TextArea") ? <i className="fa fa-bars float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
                                             {(item.content === "Number") ? <i className="fa fa-tencent-weibo float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
                                             {(item.content === "Range") ? <i className="fa fa-tasks float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
@@ -1547,17 +1575,17 @@ export default class Index extends Component {
                                             {(item.content === "Radio Button") ? <i className="fa fa-dot-circle-o float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""}
                                             {(item.content === "Button Group") ? <i className="fa fa-square-o float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
                                             {(item.content === "True/False") ? <i className="fa fa-check-circle float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
-                                            {(item.content === "Link") ? <svg className="float-left ml-3 mr-4 mt-1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> :""}
+                                            {(item.content === "Link") ? <svg className="float-left ml-3 mr-4 mt-1" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> :""}
                                             {(item.content === "Post Object") ? <i className="fa fa-modx float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
                                             {(item.content === "Page Link") ? <i className="fa fa-link float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
-                                            {(item.content === "Relationship") ? <i className="fa fa-handshake-o float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""}
+                                            {(item.content === "Relationship") ? <i className="fa fa-handshake-o float-left ml-3 mt-1 mr-3" aria-hidden="true"></i> :""}
                                             {(item.content === "Taxonomy") ? <i className="fa fa-share-alt float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
                                             {(item.content === "User") ? <i className="fa fa-user-circle float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
-                                            {(item.content === "Google Map") ? <svg className="float-left ml-3 mr-4 mt-1" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg> :""}
-                                            {(item.content === "Date Picker") ? <i className="fa fa-calendar float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
-                                            {(item.content === "Date Time Picker") ? <i className="fa fa-clock-o float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
-                                            {(item.content === "Time Picker") ? <i className="fa fa-hourglass-half float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""}
-                                            {(item.content === "Color Picker") ? <i className="fa fa-paint-brush float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                            {(item.content === "Google Map") ? <svg className="float-left ml-2 mr-3" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg> :""}
+                                            {(item.content === "Date Picker") ? <i className="fa fa-calendar float-left mt-1 ml-2 mr-4" aria-hidden="true"></i> :""}
+                                            {(item.content === "Date Time Picker") ? <i className="fa fa-clock-o float-left ml-2 mt-1 mr-4" aria-hidden="true"></i> :""}
+                                            {(item.content === "Time Picker") ? <i className="fa fa-hourglass-half float-left ml-2 mt-1 mr-4" aria-hidden="true"></i> :""}
+                                            {(item.content === "Color Picker") ? <i className="fa fa-paint-brush float-left mr-4 ml-2 mt-1" aria-hidden="true"></i> :""}
                                             {(item.content === "Message") ? <i className="fa fa-commenting float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
                                             {(item.content === "Accordion") ? <i className="fa fa-caret-square-o-down float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""}
                                             {(item.content === "Tab") ? <i className="fa fa-window-restore float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
