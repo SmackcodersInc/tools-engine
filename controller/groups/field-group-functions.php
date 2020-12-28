@@ -233,8 +233,7 @@ class FieldGroup
 	  	// }  
 	   
 	   	$result['location']=$grp['location'];
-		$result['url']=$url;
-		
+		$result['url']=$url;	
 		$result['code'] = self::$themeCodeInst->smack_theme_code($grp['ID']);
 	
 		echo wp_json_encode($result);
@@ -316,6 +315,8 @@ class FieldGroup
 		$result['hide_on_screen']=$fieldGroup['hide_on_screen'];
 		$result['key']=$fieldGroup['key'];
 		//$result['url']=$url;
+		$result['code'] = self::$themeCodeInst->smack_theme_code($id);
+
 		echo wp_json_encode($result);
 		wp_die();
 		
