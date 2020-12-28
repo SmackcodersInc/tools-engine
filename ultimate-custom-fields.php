@@ -39,6 +39,7 @@ require_once(__DIR__.'/admin-functions.php');
 require_once(__DIR__.'/plugin.php');
 
 require_once(__DIR__.'/smack-theme-functions.php');
+require_once(__DIR__.'/smack-theme-code.php');
 
 add_filter( 'page_row_actions', 'Smackcoders\\ULTIMATECF\\remove_row_actions', 10, 2 );
 add_action('wp_ajax_smack_duplicate','Smackcoders\\ULTIMATECF\\smack_duplicate');
@@ -214,6 +215,7 @@ function pluginInit() {
 	UltimateHelper::getInstance();
 	UltimateFields::getInstance();
 	PostView::getInstance();
+	SmackThemeCode::getInstance();
 }
 
 function specific_enqueue($hook_suffix){
