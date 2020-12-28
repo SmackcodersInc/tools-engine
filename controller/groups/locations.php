@@ -354,8 +354,8 @@ class LocationRule
 		// $posttaxonomy = self::$instance->getPostLabel($choice1);
 		// $postTaxonomyList = self::$instance->labelNameFormat($posttaxonomy);
 		
-		$postViewInstance = PostView::getInstance();
-		$postTaxonomyList = $postViewInstance->smack_get_taxonomies();
+		$helperInstance = SmackFieldHelper::getInstance();
+		$postTaxonomyList = $helperInstance->smack_get_taxonomies();
 		echo wp_json_encode($postTaxonomyList);
 		wp_die();
 	}
