@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class FieldGroup
 {
-	protected static $instance = null,$plugin,$helperInst,$fieldInst,$postinst;
+	protected static $instance = null,$plugin,$helperInst,$fieldInst,$postinst, $themeCodeInst;
 
 	/**
 	 * FieldGroup constructor.
@@ -32,6 +32,7 @@ class FieldGroup
 			self::$helperInst = UltimateHelper::getInstance();
 			self::$fieldInst =  UltimateFields::getInstance();
 			self::$postinst=PostView::getInstance();
+			self::$themeCodeInst = SmackThemeCode::getInstance();
 			self::$instance->doHooks();
 		}
 		return self::$instance;
@@ -233,7 +234,9 @@ class FieldGroup
 	   
 	   	$result['location']=$grp['location'];
 		$result['url']=$url;
-
+		
+		$result['code'] = self::$themeCodeInst->smack_theme_code($grp['ID']);
+	
 		echo wp_json_encode($result);
 		wp_die();			
 	}
