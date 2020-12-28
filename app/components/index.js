@@ -124,6 +124,7 @@ export default class Index extends Component {
             showRelationalFields: false,
             showJqueryFields: false,
             showLayoutFields: false,
+            showThemeCodeFields: false,
             isPageRefresh: false,
             items: getItems(0),
             selected: getItems(["Text", "TextArea", "Number", "Range", "Url", "Password","Email"]),
@@ -1453,22 +1454,25 @@ export default class Index extends Component {
                     <h1>Fields</h1>
                     <ul className="nav nav-pills nav-fill">
                         <li className="nav-item">
-                            <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showContentFields: false, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Text", "TextArea", "Number", "Range", "Url", "Password","Email"]) }); }}>Basic</a>
+                            <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showContentFields: false, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false, showThemeCodeFields: false}); this.setState({selected: getItems(["Text", "TextArea", "Number", "Range", "Url", "Password","Email"]) }); }}>Basic</a>
                         </li>
                         <li className="nav-item" style={{backgroundColor: (this.state.showContentFields) ? "#00a699" : ""}}>
-                            <a className={`nav-link ${(this.state.showContentFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: true, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Image", "File", "Wysiwyg Editor", "oEmbed"])}); }}>Content</a>
+                            <a className={`nav-link ${(this.state.showContentFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: true, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false, showThemeCodeFields: false }); this.setState({selected: getItems(["Image", "File", "Wysiwyg Editor", "oEmbed"])}); }}>Content</a>
                         </li>
                         <li className="nav-item">
-                            <a className={`nav-link ${(this.state.showChoiceFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: true, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Select", "Checkbox", "Radio Button", "Button Group", "True/False"])}); }} >Choice</a>
+                            <a className={`nav-link ${(this.state.showChoiceFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: true, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false, showThemeCodeFields: false}); this.setState({selected: getItems(["Select", "Checkbox", "Radio Button", "Button Group", "True/False"])}); }} >Choice</a>
                         </li>
                         <li className="nav-item">
-                            <a className={`nav-link ${(this.state.showRelationalFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: false, showRelationalFields: true, showJqueryFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Link", "Post Object", "Page Link", "Relationship", "Taxonomy", "User"])}); }}>Relational</a>
+                            <a className={`nav-link ${(this.state.showRelationalFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: false, showRelationalFields: true, showJqueryFields: false, showLayoutFields: false, showThemeCodeFields: false}); this.setState({selected: getItems(["Link", "Post Object", "Page Link", "Relationship", "Taxonomy", "User"])}); }}>Relational</a>
                         </li>
                         <li className="nav-item">
-                            <a className={`nav-link ${(this.state.showJqueryFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: false, showRelationalFields: false, showJqueryFields: true, showLayoutFields: false}); this.setState({selected: getItems(["Google Map", "Date Picker", "Date Time Picker", "Time Picker", "Color Picker"])}); }}>JQUERY</a>
+                            <a className={`nav-link ${(this.state.showJqueryFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: false, showRelationalFields: false, showJqueryFields: true, showLayoutFields: false, showThemeCodeFields: false}); this.setState({selected: getItems(["Google Map", "Date Picker", "Date Time Picker", "Time Picker", "Color Picker"])}); }}>JQUERY</a>
                         </li>
                         <li className="nav-item">
-                            <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Accordion", "Tab", "Group"])}); }}>Layout</a>
+                            <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: true, showThemeCodeFields: false}); this.setState({selected: getItems(["Message", "Accordion", "Tab", "Group"])}); }}>Layout</a>
+                        </li>
+                        <li className="nav-item">
+                            <a className={`nav-link ${(this.state.showThemeCodeFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false, showThemeCodeFields: true});  this.setState({selected: getItems([ ])})}}>Theme Code</a>
                         </li>
                     </ul>
                     
