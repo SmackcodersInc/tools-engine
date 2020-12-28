@@ -28,42 +28,46 @@ export default class DatePickerComponent extends Component {
     render() {
         return(
             <div className="border rounded mx-auto my-auto" id="text" style={{boxShadow: "5px 10px #888888"}}>
-                <label for="datepicker"><b>Date Picker</b></label><br></br>
-                <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
-                    aria-hidden="true" 
-                    onClick={(event) => {
-                                        this.context.displayComponents.splice(this.props.datePickerIndex, 1); 
-                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                    }
-                            }
-                ></i>
-                <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
-                    aria-hidden="true" 
-                    onClick={(event) => { 
-                                        if(this.state.showCloseField) { 
-                                            this.setState({showCloseField: false}); 
-                                        } 
-                                        else { 
-                                            this.setState({showCloseField: true}); 
-                                        } 
-                                        (this.state.showDatePickerComponentFields) ? 
-                                            this.setState({showDatePickerComponentFields: false}) : 
-                                            this.setState({showDatePickerComponentFields: true})
-                                    }
-                            } 
-                ></i>
-                <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
-                    onClick={(event) => {
-                                        this.context.displayComponents.splice(this.props.datePickerIndex, 0, {"field_name": "datepicker"}); 
-                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                    }
-                            }
-                ></i>
+                <div className="float-left">
+                    <label className="px-2 py-2 mx-1 my-1" for="datepicker"><b>Date Picker</b></label><br></br>
+                </div>
+                <div className="float-right d-flex flex-row-reverse">
+                    <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
+                        aria-hidden="true" 
+                        onClick={(event) => {
+                                            this.context.displayComponents.splice(this.props.datePickerIndex, 1); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                }
+                    ></i>
+                    <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
+                        aria-hidden="true" 
+                        onClick={(event) => { 
+                                            if(this.state.showCloseField) { 
+                                                this.setState({showCloseField: false}); 
+                                            } 
+                                            else { 
+                                                this.setState({showCloseField: true}); 
+                                            } 
+                                            (this.state.showDatePickerComponentFields) ? 
+                                                this.setState({showDatePickerComponentFields: false}) : 
+                                                this.setState({showDatePickerComponentFields: true})
+                                        }
+                                } 
+                    ></i>
+                    <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
+                        onClick={(event) => {
+                                            this.context.displayComponents.splice(this.props.datePickerIndex, 0, {"field_name": "datepicker"}); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                }
+                    ></i>
+                </div>
                 <input 
                     type="text" 
                     className="form-control" 
-                    id="link" 
-                    name="link" 
+                    id="datepicker" 
+                    name="datepicker" 
                     style={{display: (this.state.showDatePickerComponentFields) ? "none" : "block"}} 
                 />
                 {(this.state.showDatePickerComponentFields) ?
@@ -165,10 +169,10 @@ export default class DatePickerComponent extends Component {
                                                             }               
                                                     }
                                         />
-                                        <label for="datepickerdmy">21/03/2020</label>
-                                        <input type="text" id="datemonthyeardisplayformat" value="d/m/y" disabled={true}/>
+                                        <label className="mr-1 ml-1" for="datepickerdmy">21/03/2020</label>
+                                        <input type="text" size="10" id="datemonthyeardisplayformat" value="d/m/y" disabled={true}/>
                                     </div>
-                                    <div className="d-flex">
+                                    <div className="d-flex mt-1">
                                         <input 
                                             type="radio" 
                                             className="mt-1"
@@ -188,10 +192,10 @@ export default class DatePickerComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <label for="female">03/21/2020</label>
-                                        <input type="text" id="monthdateyeardisplayformat" value="m/d/y" disabled={true}/>
+                                        <label className="mr-1 ml-1" for="female">03/21/2020</label>
+                                        <input type="text" size="10" id="monthdateyeardisplayformat" value="m/d/y" disabled={true}/>
                                     </div>
-                                    <div className="d-flex">
+                                    <div className="d-flex mt-1">
                                         <input 
                                             type="radio" 
                                             className="mt-1"
@@ -211,10 +215,10 @@ export default class DatePickerComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <label for="other">March 21, 2020</label>
-                                        <input type="text" id="fullmonthdayyeardisplayformat" value="F j, Y" disabled={true}/>
+                                        <label className="mr-1 ml-1" for="other">March 21, 2020</label>
+                                        <input type="text" size="10" id="fullmonthdayyeardisplayformat" value="F j, Y" disabled={true}/>
                                     </div>
-                                    <div className="d-flex">
+                                    <div className="d-flex mt-1">
                                         <input 
                                             type="radio" 
                                             className="mt-1"
@@ -233,9 +237,10 @@ export default class DatePickerComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <label for="datepickercustomdisplayformat">Custom</label>
+                                        <label className="mr-1 ml-1" for="datepickercustomdisplayformat">Custom</label>
                                         <input 
                                             type="text" 
+                                            size="15"
                                             id="datemonthyearcustomdisplayformat" 
                                             placeholder={this.context.displayComponents[this.props.datePickerIndex]["datePickerDateMonthYearDisplayFormat"]} 
                                             value={(this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"]) ? this.context.displayComponents[this.props.datePickerIndex]["datePickerDateMonthYearDisplayFormat"] : ""} 
@@ -275,10 +280,10 @@ export default class DatePickerComponent extends Component {
                                                         }   
                                                     }
                                         />
-                                        <label for="datepickerdmyreturnformat">21/03/2020</label>
-                                        <input type="text" id="datemonthyearreturnformat" value="d/m/y" disabled={true} />
+                                        <label className="mr-1 ml-1" for="datepickerdmyreturnformat">21/03/2020</label>
+                                        <input type="text" size="10" id="datemonthyearreturnformat" value="d/m/y" disabled={true} />
                                     </div>
-                                    <div className="d-flex">
+                                    <div className="d-flex mt-1">
                                         <input 
                                             type="radio" 
                                             className="mt-1"
@@ -299,10 +304,10 @@ export default class DatePickerComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <label for="datepickermdyreturnformat">03/21/2020</label>
-                                        <input type="text" id="monthdateyearreturnformat" value="m/d/y" disabled={true} />
+                                        <label className="mr-1 ml-1" for="datepickermdyreturnformat">03/21/2020</label>
+                                        <input type="text" size="10" id="monthdateyearreturnformat" value="m/d/y" disabled={true} />
                                     </div>
-                                    <div className="d-flex">
+                                    <div className="d-flex mt-1">
                                         <input 
                                             type="radio" 
                                             className="mt-1"
@@ -323,10 +328,10 @@ export default class DatePickerComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <label for="datepickerfjyreturnformat">March 21, 2020</label>
-                                        <input type="text" id="fullmonthdayyearreturnformat" value="F j, Y" disabled={true} />
+                                        <label className="mr-1 ml-1" for="datepickerfjyreturnformat">March 21, 2020</label>
+                                        <input type="text" size="10" id="fullmonthdayyearreturnformat" value="F j, Y" disabled={true} />
                                     </div>
-                                    <div className="d-flex">
+                                    <div className="d-flex mt-1">
                                         <input 
                                             type="radio" 
                                             className="mt-1"
@@ -347,10 +352,10 @@ export default class DatePickerComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <label for="datepickerymdreturnformat">20200321</label>
-                                        <input type="text" id="yearmonthdatereturnformat" value="Ymd" disabled={true} />
+                                        <label className="mr-1 ml-1" for="datepickerymdreturnformat">20200321</label>
+                                        <input type="text" size="10" id="yearmonthdatereturnformat" value="Ymd" disabled={true} />
                                     </div>
-                                    <div className="d-flex">
+                                    <div className="d-flex mt-1">
                                         <input 
                                             type="radio" 
                                             className="mt-1"
@@ -370,9 +375,10 @@ export default class DatePickerComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <label for="datepickercustomreturnformat">Custom</label>
+                                        <label className="mr-1 ml-1" for="datepickercustomreturnformat">Custom</label>
                                         <input 
                                             type="text" 
+                                            size="15"
                                             id="datemonthyearcustomreturnformat" 
                                             placeholder={ this.context.displayComponents[this.props.datePickerIndex]["datePickerDateMonthYearReturnFormat"] } 
                                             value={ (this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearReturnFormat"]) ? this.context.displayComponents[this.props.datePickerIndex]["datePickerDateMonthYearReturnFormat"] : ""} 

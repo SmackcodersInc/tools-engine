@@ -15,42 +15,47 @@ export default class TimePickerComponent extends Component {
     render() {
         return(
             <div className="border rounded mx-auto my-auto" id="text" style={{boxShadow: "5px 10px #888888"}}>
-                <label for="timepicker"><b>Time Picker</b></label><br></br>
-                <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
-                    aria-hidden="true" 
-                    onClick={(event) => {
-                                            this.context.displayComponents.splice(this.props.timePickerIndex, 1); 
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                        }
-                            }
-                />
-                <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
-                    aria-hidden="true" 
-                    onClick={(event) => { 
-                                            if(this.state.showCloseField) { 
-                                                this.setState({showCloseField: false}); 
-                                            } 
-                                            else { 
-                                                this.setState({showCloseField: true}); 
-                                            } 
-                                            (this.state.showTimePickerComponentFields) ? 
-                                                this.setState({showTimePickerComponentFields: false}) : 
-                                                this.setState({showTimePickerComponentFields: true})
-                                        }
-                            } 
-                />
-                <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
-                    onClick={(event) => {
-                                            this.context.displayComponents.splice(this.props.timePickerIndex, 0, {"field_name": "timepicker"}); 
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                        }
-                            }
-                />
+                <div className="float-left">
+                    <label className="px-2 py-2 mx-1 my-1" for="timepicker"><b>Time Picker</b></label><br></br>
+                </div>
+                <div className="float-right d-flex flex-row-reverse">
+                    <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
+                        aria-hidden="true" 
+                        onClick={(event) => {
+                                                this.context.displayComponents.splice(this.props.timePickerIndex, 1); 
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                            }
+                                }
+                    />
+                    <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
+                        aria-hidden="true" 
+                        onClick={(event) => { 
+                                                if(this.state.showCloseField) { 
+                                                    this.setState({showCloseField: false}); 
+                                                } 
+                                                else { 
+                                                    this.setState({showCloseField: true}); 
+                                                } 
+                                                (this.state.showTimePickerComponentFields) ? 
+                                                    this.setState({showTimePickerComponentFields: false}) : 
+                                                    this.setState({showTimePickerComponentFields: true})
+                                            }
+                                } 
+                    />
+                    <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
+                        onClick={(event) => {
+                                                this.context.displayComponents.splice(this.props.timePickerIndex, 0, {"field_name": "timepicker"}); 
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                            }
+                                }
+                    />
+                </div>
                 
                 <input 
                     className="form-control" 
                     type="text" 
-                    id="link" name="link" 
+                    id="timepicker" 
+                    name="timepicker" 
                     style={{display: (this.state.showTimePickerComponentFields) ? "none" : "block"}} 
                 />
                 {(this.state.showTimePickerComponentFields) ?
@@ -151,10 +156,10 @@ export default class TimePickerComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <label for="timepickergiadisplayformat">4:27 pm</label>
-                                        <input type="text" id="hourminutetimepickerdisplayformat" value="g:i a" disabled={true} />
+                                        <label className="ml-1 mr-1" for="timepickergiadisplayformat">4:27 pm</label>
+                                        <input type="text" size="10" id="hourminutetimepickerdisplayformat" value="g:i a" disabled={true} />
                                     </div>
-                                    <div className="d-flex">
+                                    <div className="d-flex mt-1">
                                         <input 
                                             type="radio" 
                                             className="mt-1"
@@ -173,10 +178,10 @@ export default class TimePickerComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <label for="timepickerhisdisplayformat">16:27:21</label>
-                                        <input type="text" id="hourminutesecondtimepickerdisplayformat" value="H:i:s" disabled={true} />
+                                        <label className="ml-1 mr-1" for="timepickerhisdisplayformat">16:27:21</label>
+                                        <input type="text" size="10" id="hourminutesecondtimepickerdisplayformat" value="H:i:s" disabled={true} />
                                     </div>
-                                    <div className="d-flex">
+                                    <div className="d-flex mt-1">
                                         <input 
                                             type="radio" 
                                             className="mt-1"
@@ -194,9 +199,10 @@ export default class TimePickerComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <label for="timepickercustomdisplayformat">Custom</label>
+                                        <label className="ml-1 mr-1" for="timepickercustomdisplayformat">Custom</label>
                                         <input 
                                             type="text" 
+                                            size="15"
                                             id="hourminutecustomdisplayformat" 
                                             placeholder={this.context.displayComponents[this.props.timePickerIndex]["timePickerHourMinuteDisplayFormat"]} 
                                             value={(this.context.displayComponents[this.props.timePickerIndex]["timePickerCheckedCustomHourMinuteDisplayFormat"]) ? this.context.displayComponents[this.props.timePickerIndex]["timePickerHourMinuteDisplayFormat"] : ""} 
@@ -234,10 +240,10 @@ export default class TimePickerComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <label for="timepickergiareturnformat">4:27 pm</label>
-                                        <input type="text" id="hourminutetimepickerdisplayformat" value="g:i a" disabled={true} />
+                                        <label className="ml-1 mr-1" for="timepickergiareturnformat">4:27 pm</label>
+                                        <input type="text" size="10" id="hourminutetimepickerdisplayformat" value="g:i a" disabled={true} />
                                     </div>
-                                    <div className="d-flex">
+                                    <div className="d-flex mt-1">
                                         <input 
                                             type="radio" 
                                             className="mt-1"
@@ -256,10 +262,10 @@ export default class TimePickerComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <label for="timepickerhisreturnformat">16:27:21</label>
-                                        <input type="text" id="hourminutesecondtimepickerreturnformat" value="H:i:s" disabled={true} />
+                                        <label className="ml-1 mr-1" for="timepickerhisreturnformat">16:27:21</label>
+                                        <input type="text" size="10" id="hourminutesecondtimepickerreturnformat" value="H:i:s" disabled={true} />
                                     </div>
-                                    <div className="d-flex">
+                                    <div className="d-flex mt-1">
                                         <input 
                                             type="radio" 
                                             className="mt-1"
@@ -277,10 +283,11 @@ export default class TimePickerComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <label for="timepickercustomreturnformat">Custom</label>
+                                        <label className="ml-1 mr-1" for="timepickercustomreturnformat">Custom</label>
                                         <input 
                                             type="text" 
                                             id="hourminutecustomreturnformat" 
+                                            size="15"
                                             placeholder={this.context.displayComponents[this.props.timePickerIndex]["timePickerHourMinuteReturnFormat"]} 
                                             value={(this.context.displayComponents[this.props.timePickerIndex]["timePickerCheckedCustomHourMinuteReturnFormat"]) ? this.context.displayComponents[this.props.timePickerIndex]["timePickerHourMinuteReturnFormat"] : ""} 
                                             onChange={(event) => { 

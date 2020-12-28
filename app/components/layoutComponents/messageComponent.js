@@ -25,37 +25,41 @@ export default class MessageComponent extends Component {
     render() {
         return(
             <div className="border rounded mx-auto my-auto" id="text" style={{boxShadow: "5px 10px #888888"}}>
-                <label for="message"><b>Message</b></label><br></br>
-                <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
-                    aria-hidden="true" 
-                    onClick={(event) => {
-                                        this.context.displayComponents.splice(this.props.messageIndex, 1); 
-                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                    }
-                            }
-                ></i>
-                <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
-                    aria-hidden="true" 
-                    onClick={(event) => { 
-                                        if(this.state.showCloseField) { 
-                                            this.setState({showCloseField: false}); 
-                                        } 
-                                        else { 
-                                            this.setState({showCloseField: true}); 
-                                        } 
-                                        (this.state.showMessageComponentFields) ? 
-                                            this.setState({showMessageComponentFields: false}) : 
-                                            this.setState({showMessageComponentFields: true})
-                                    }
-                            } 
-                ></i>
-                <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
-                    onClick={(event) => {
-                                        this.context.displayComponents.splice(this.props.messageIndex, 0, {"field_name": "message"}); 
-                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                    }
-                            }
-                ></i>
+                <div className="float-left">
+                    <label className="px-2 py-2 mx-1 my-1" for="message"><b>Message</b></label><br></br>
+                </div>
+                <div className="float-right d-flex flex-row-reverse">
+                    <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
+                        aria-hidden="true" 
+                        onClick={(event) => {
+                                            this.context.displayComponents.splice(this.props.messageIndex, 1); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                }
+                    ></i>
+                    <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
+                        aria-hidden="true" 
+                        onClick={(event) => { 
+                                            if(this.state.showCloseField) { 
+                                                this.setState({showCloseField: false}); 
+                                            } 
+                                            else { 
+                                                this.setState({showCloseField: true}); 
+                                            } 
+                                            (this.state.showMessageComponentFields) ? 
+                                                this.setState({showMessageComponentFields: false}) : 
+                                                this.setState({showMessageComponentFields: true})
+                                        }
+                                } 
+                    ></i>
+                    <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
+                        onClick={(event) => {
+                                            this.context.displayComponents.splice(this.props.messageIndex, 0, {"field_name": "message"}); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                }
+                    ></i>
+                </div>
                 <input 
                     className="form-control" 
                     type="text" 
