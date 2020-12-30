@@ -21,7 +21,10 @@ class SmackThemeCode {
             $get_content = $get_field['post_content'];
             $get_content_details = unserialize($get_content);
 
-            if($get_content_details['type'] == 'textfield' || $get_content_details['type'] == 'textarea' || $get_content_details['type'] == 'number' || $get_content_details['type'] == 'email' || $get_content_details['type'] == 'url' || $get_content_details['type'] == 'range'){
+            if($get_content_details['type'] == 'textfield' || $get_content_details['type'] == 'textarea' || $get_content_details['type'] == 'number' || $get_content_details['type'] == 'email' || $get_content_details['type'] == 'url' || $get_content_details['type'] == 'range' 
+                || $get_content_details['type'] == 'wysiwyg' || $get_content_details['type'] == 'oEmbed' || $get_content_details['type'] == 'radiobutton' || $get_content_details['type'] == 'buttongroup' || $get_content_details['type'] == 'datepicker' 
+                || $get_content_details['type'] == 'datetimepicker' || $get_content_details['type'] == 'timepicker' || $get_content_details['type'] == 'colorpicker'){
+
                 $field_code[$get_field['post_title']] = "<?php \Smackcoders\ULTIMATECF\SmackThemeFunctions::the_ucf_field" . "( '" . $get_field['post_excerpt'] . "' ); ?>";
             }
 
@@ -71,6 +74,88 @@ class SmackThemeCode {
                     $file_code .= "<?php endif; ?>";
                 }
                 $field_code[$get_field['post_title']] = $file_code;
+            }
+
+            if($get_content_details['type'] == 'select' || $get_content_details['type'] == 'checkbox'){
+                $choice_code .= "<?php $" . $get_field['post_excerpt'] . "_values = \Smackcoders\ULTIMATECF\SmackThemeFunctions::get_ucf_field" . "( '" . $get_field['post_excerpt'] . "' ); ?>\n";
+                $choice_code .= "<?php if ( $".$get_field['post_excerpt']."_values ) : ?>\n";
+                $choice_code .= " <?php foreach ( $".$get_field['post_excerpt']."_values as $". $get_field['post_excerpt']."_value ) : ?>\n";
+                $choice_code .= "  <?php echo esc_html( $".$get_field['post_excerpt']."_value ); ?>\n";
+                $choice_code .= " <?php endforeach; ?>\n";
+                $choice_code .= "<?php endif; ?>";
+
+                $field_code[$get_field['post_title']] = $choice_code;
+            }
+
+            if($get_content_details['type'] == 'truefalse'){
+                $truefalse_code .= "<?php if ( \Smackcoders\ULTIMATECF\SmackThemeFunctions::get_ucf_field ( '" . $get_field['post_excerpt'] . "' ); == 1 ) : ?>\n";
+                $truefalse_code .= " <?php // echo 'true'; ?>\n";
+                $truefalse_code .= "<?php else : ?>\n";
+                $truefalse_code .= " <?php // echo 'false'; ?>\n"; 
+                $truefalse_code .= "<?php endif; ?>";
+
+                $field_code[$get_field['post_title']] = $truefalse_code;
+            }
+
+            if($get_content_details['type'] == 'link'){
+                $link_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\ULTIMATECF\SmackThemeFunctions::get_ucf_field( '" . $get_field['post_excerpt'] . "' ); ?>\n";
+                $link_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
+                $link_code .= " <a href=\"<?php echo esc_url( ". $get_field['post_excerpt'] ."['url'] ); ?>\" target=\"<?php echo esc_attr( ". $get_field['post_excerpt'] ."['target'] ); ?>\"><?php echo esc_html( ". $get_field['post_excerpt'] ."['title'] ); ?></a>\n";
+                $link_code .= "<?php endif; ?>";
+
+                $field_code[$get_field['post_title']] = $link_code;
+            }
+
+            if($get_content_details['type'] == 'pagelink'){
+                $pagelink_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\ULTIMATECF\SmackThemeFunctions::get_ucf_field( '" . $get_field['post_excerpt'] . "' ); ?>\n";
+                $pagelink_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
+                $pagelink_code .= " <a href=\"<?php echo esc_url( ". $get_field['post_excerpt'] ."); ?>\"><?php echo esc_html( ". $get_field['post_excerpt'] ." ); ?></a>\n";
+                $pagelink_code .= "<?php endif; ?>";
+
+                $field_code[$get_field['post_title']] = $pagelink_code;
+            }
+
+            if($get_content_details['type'] == 'user'){
+                $user_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\ULTIMATECF\SmackThemeFunctions::get_ucf_field( '" . $get_field['post_excerpt'] . "' ); ?>\n";
+                $user_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
+                $user_code .= " <?php foreach ( $".$get_field['post_excerpt']." as $". $get_field['post_excerpt']."_value ) : ?>\n";
+                $user_code .= "   <a href=\"<?php echo get_author_posts_url( ". $get_field['post_excerpt'] ."_value['ID'] ); ?>\"><?php echo esc_html( ". $get_field['post_excerpt'] ."_value['display_name'] ); ?></a>\n";
+                $user_code .= " <?php endforeach; ?>\n";
+                $user_code .= "<?php endif; ?>";
+
+                $field_code[$get_field['post_title']] = $user_code;
+            }
+
+            if($get_content_details['type'] == 'relationship'){
+                $relation_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\ULTIMATECF\SmackThemeFunctions::get_ucf_field( '" . $get_field['post_excerpt'] . "' ); ?>\n";
+                $relation_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
+                $relation_code .= " <?php foreach ( $".$get_field['post_excerpt']." as $". $get_field['post_excerpt']."_value ) : ?>\n";
+                $relation_code .= "     <?php setup_postdata ( $". $get_field['post_excerpt']."_value ); ?>\n";
+                $relation_code .= "     <a href=\"<?php the_permalink(); ?>\"><?php the_title(); ?></a>\n";
+                $relation_code .= " <?php endforeach; ?>\n";
+                $relation_code .= "<?php wp_reset_postdata(); ?>";
+                $relation_code .= "<?php endif; ?>";
+
+                $field_code[$get_field['post_title']] = $relation_code;
+            }
+
+            if($get_content_details['type'] == 'taxonomy'){
+                $taxonomy_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\ULTIMATECF\SmackThemeFunctions::get_ucf_field( '" . $get_field['post_excerpt'] . "' ); ?>\n";
+                $taxonomy_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
+                $taxonomy_code .= " <?php $"."get_terms_args = array(\n";
+                $taxonomy_code .= "   'taxonomy' => 'category',\n";
+                $taxonomy_code .= "   'hide_empty' => 0,\n";
+                $taxonomy_code .= "   'include' => $" . $get_field['post_excerpt'] . ",\n";
+                $taxonomy_code .= "  ); ?>\n";
+                $taxonomy_code .= "   <?php $". "terms = get_terms( $"."get_terms_args ); ?>\n";
+                $taxonomy_code .= "     <?php if ( $"."terms ) : ?>\n";
+                $taxonomy_code .= "         <?php foreach ( $"."terms as $". "term ) : ?>\n";
+                $taxonomy_code .= "                <a href=\"<?php echo esc_url( get_term_link( $"."term ) ); ?>\"><?php echo esc_html( $". "term->name ); ?></a>\n";
+                $taxonomy_code .= "         <?php endforeach; ?>\n";
+                $taxonomy_code .= "     <?php endif; ?>";
+                $taxonomy_code .= "<?php endif; ?>";
+
+                $field_code[$get_field['post_title']] = $taxonomy_code;
             }
         }
         return $field_code;
