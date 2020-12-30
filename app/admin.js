@@ -185,6 +185,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         textFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         textFieldRequired={document.getElementById(divTagNames[i].id).getAttribute('data-required')}
                         textFieldRequiredAlert={document.getElementById(divTagNames[i].id).getAttribute('data-required-alert')}
+                        textFieldLimit={document.getElementById(divTagNames[i].id).getAttribute('data-limit')}
                         />
                     </AppProvider>
                             
@@ -217,6 +218,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         textareaFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
                         textareaFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         textareaFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                        textareaFieldLimit={document.getElementById(divTagNames[i].id).getAttribute('data-limit')}
+                        textareaFieldRows={document.getElementById(divTagNames[i].id).getAttribute('data-rows')}
                         />
                     </AppProvider>
                             

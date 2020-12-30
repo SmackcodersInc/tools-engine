@@ -175,7 +175,7 @@ export default class TextAreaComponent extends Component {
                                                     } 
                                         />                                   
                                     </div>
-                                    {/* <div className="form-group col-md-12 d-flex pl-0">
+                                    <div className="form-group col-md-12 d-flex pl-0">
                                         <label className="col-md-4 text-left ml-3 my-auto"><b>Character Limit</b></label>
                                         <input 
                                             className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
@@ -206,7 +206,7 @@ export default class TextAreaComponent extends Component {
                                                     } 
                                             id="rows"
                                         />
-                                    </div> */}
+                                    </div>
                                     {/* <div className="form-group col-md-12 d-flex pl-0">
                                         <label className="col-md-4 text-left ml-3 my-auto"><b>New Lines</b></label>
                                         <Select 

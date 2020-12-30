@@ -19,6 +19,7 @@ class SmackFieldText
 
 	public function render_text_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $is_required, $required_message, $smack_field_prepend, $smack_field_append, $page_type ){
 		$text_id = "wp-ultimate-custom-fields-text-" . $field['key'];
+		$character_limit = $field['maxlength'];
 		
 		?><div 
 				id="<?php echo $text_id ?>" 
@@ -30,7 +31,8 @@ class SmackFieldText
 				data-required-alert="<?php echo $required_message ?>"
 				data-prepend="<?php echo $smack_field_prepend ?>"
 				data-append="<?php echo $smack_field_append ?>"
-				data-page-type="<?php echo $page_type ?>">
+				data-page-type="<?php echo $page_type ?>"
+				data-limit="<?php echo $character_limit ?>">
 			</div>
 		<?php
 	}

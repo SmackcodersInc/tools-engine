@@ -19,13 +19,18 @@ class SmackFieldTextarea
 
 	public function render_textarea_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type ){
 		$textarea_id = "wp-ultimate-custom-fields-textarea-" . $field['key'];
+		$character_limit = $field['character_limit'];
+		$rows = $field['rows'];
+
 		?><div 
 				id="<?php echo $textarea_id ?>" 
 				data-name="<?php echo $smack_field_name ?>" 
 				data-label="<?php echo $smack_field_label ?>" 
 				data-value="<?php echo $smack_field_value ?>"
 				data-instructions="<?php echo $smack_field_instructions ?>"
-				data-page-type="<?php echo $page_type ?>">
+				data-page-type="<?php echo $page_type ?>"
+				data-limit="<?php echo $character_limit ?>"
+				data-rows="<?php echo $rows ?>">
 			</div>
 		<?php
 	}

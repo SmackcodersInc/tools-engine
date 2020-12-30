@@ -629,7 +629,7 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["textPlaceholderText"] = response.data.fields[i].placeholder;
                         this.context.displayComponents[i]["textPrepend"] = response.data.fields[i].prepend;
                         this.context.displayComponents[i]["textAppend"] = response.data.fields[i].append;
-                        // this.context.displayComponents[i]["textCharacterLimit"] = response.data.fields[i].maxlength;
+                        this.context.displayComponents[i]["textCharacterLimit"] = response.data.fields[i].maxlength;
                         // this.context.displayComponents[i]["textConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["textWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -651,8 +651,8 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["textAreaPlaceholderText"] = response.data.fields[i].placeholder;
                         this.context.displayComponents[i]["textAreaPrepend"] = response.data.fields[i].prepend;
                         this.context.displayComponents[i]["textAreaAppend"] = response.data.fields[i].append;
-                        // this.context.displayComponents[i]["textAreaCharacterLimit"] = response.data.fields[i].maxlength;                        
-                        // this.context.displayComponents[i]["textAreaRows"] = response.data.fields[i].rows;
+                        this.context.displayComponents[i]["textAreaCharacterLimit"] = response.data.fields[i].character_limit;                        
+                        this.context.displayComponents[i]["textAreaRows"] = response.data.fields[i].rows;
                         // this.context.displayComponents[i]["textAreaNewLines"] = {"label": response.data.fields[i].newlines, "value": response.data.fields[i].newlines};
                         // this.context.displayComponents[i]["textAreaConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["textareaWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
