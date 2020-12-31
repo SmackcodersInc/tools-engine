@@ -13,6 +13,7 @@ import EmailComponent from './basicComponents/emailComponent.js';
 import UrlComponent from './basicComponents/urlComponent.js';
 import PasswordComponent from './basicComponents/passwordComponent.js';
 import ImageComponent from './contentComponents/imageComponent.js';
+import GalleryComponent from './contentComponents/galleryComponent.js';
 import FileComponent from './contentComponents/fileComponent.js';
 import WysiwygComponent from './contentComponents/wysiwygComponent.js';
 import OembedComponent from './contentComponents/oEmbedComponent.js';
@@ -229,6 +230,11 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents); 
                             console.log("Context Display Components", this.context.displayComponents); 
                         }
+                        if(result.draggableId === "Gallery") {
+                            this.context.displayComponents.push({"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
                         if(result.draggableId === "File") {
                             this.context.displayComponents.push({"field_name": "file", "field_index": `file-${this.makeid(5)}`});
                             this.context.setDisplayComponents(this.context.displayComponents); 
@@ -385,6 +391,11 @@ export default class Index extends Component {
                         }
                         if(result.draggableId === "Image") {
                             this.context.displayComponents.splice(destination.index, 0, {"field_name": "image", "field_index": `image-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Gallery") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}` });
                             this.context.setDisplayComponents(this.context.displayComponents);
                             console.log("Context Display Components", this.context.displayComponents);
                         }
@@ -786,6 +797,27 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["imageFileType"] = response.data.fields[i].allowed_file_types;
                         // this.context.displayComponents[i]["imageConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("image").click();
+                    }
+                    if(response.data.fields[i].type === "gallery") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["galleryLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["galleryName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["galleryInstructions"] = response.data.fields[i].instructions;
+                        this.context.displayComponents[i]["galleryRequired"] = response.data.fields[i].required;
+                        this.context.displayComponents[i]["galleryReturnFormat"] = response.data.fields[i].return_format;
+                        this.context.displayComponents[i]["galleryPreviewSize"] = response.data.fields[i].preview_size;
+                        // this.context.displayComponents[i]["galleryLibrary"] = response.data.fields[i].library;                        
+                        // this.context.displayComponents[i]["galleryMinimum"] = response.data.fields[i].minimum;
+                        // this.context.displayComponents[i]["galleryMaximum"] = response.data.fields[i].maximum;
+                        this.context.displayComponents[i]["galleryFileType"] = response.data.fields[i].allowed_file_types;
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
                         // this.setState({isPageRefresh: true});
@@ -1457,7 +1489,7 @@ export default class Index extends Component {
                             <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showContentFields: false, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false, showThemeCodeFields: false}); this.setState({selected: getItems(["Text", "TextArea", "Number", "Range", "Url", "Password","Email"]) }); }}>Basic</a>
                         </li>
                         <li className="nav-item" style={{backgroundColor: (this.state.showContentFields) ? "#00a699" : ""}}>
-                            <a className={`nav-link ${(this.state.showContentFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: true, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false, showThemeCodeFields: false }); this.setState({selected: getItems(["Image", "File", "Wysiwyg Editor", "oEmbed"])}); }}>Content</a>
+                            <a className={`nav-link ${(this.state.showContentFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: true, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false, showThemeCodeFields: false }); this.setState({selected: getItems(["Image", "Gallery", "File", "Wysiwyg Editor", "oEmbed"])}); }}>Content</a>
                         </li>
                         <li className="nav-item">
                             <a className={`nav-link ${(this.state.showChoiceFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: true, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false, showThemeCodeFields: false}); this.setState({selected: getItems(["Select", "Checkbox", "Radio Button", "Button Group", "True/False"])}); }} >Choice</a>
@@ -1508,6 +1540,7 @@ export default class Index extends Component {
                                         (component.field_name === "url") ? <UrlComponent urlIndex={index} /> :
                                         (component.field_name === "password") ? <PasswordComponent passwordIndex={index} /> : 
                                         (component.field_name === "image") ? <ImageComponent imageIndex={index}/> : 
+                                        (component.field_name === "gallery") ? <GalleryComponent galleryIndex={index}/> : 
                                         (component.field_name === "file") ? <FileComponent fileIndex={index}/> : 
                                         (component.field_name === "wysiwyg") ? <WysiwygComponent wysiwygIndex={index}/> : 
                                         (component.field_name === "oEmbed") ? <OembedComponent oEmbedIndex={index}/> : 
@@ -1571,6 +1604,7 @@ export default class Index extends Component {
                                             {(item.content === "Url") ? <i className="fa fa-globe float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
                                             {(item.content === "Password") ? <i className="fa fa-expeditedssl float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
                                             {(item.content === "Image") ? <i className="fa fa-picture-o float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                            {(item.content === "Gallery") ? <i className="fa fa-picture-o float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
                                             {(item.content === "File") ? <i className="fa fa-file float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
                                             {(item.content === "Wysiwyg Editor") ? <i className="fa fa-xing-square float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
                                             {(item.content === "oEmbed") ? <i className="fa fa-anchor float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}

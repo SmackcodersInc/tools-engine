@@ -14,7 +14,7 @@ class PostView
 {
 	protected static $instance = null,$widgetInst,$smacktypeInst,$attachInst,$comInst,$plugin,$helperInst,$groupInst,$formTaxInst,$fieldInst,$formmenuInst,$ultimatefield,$userInst;
 	protected static $smackTextInst = null, $smackTextareaInst, $smackNumberInst, $smackRangeInst, $smackUrlInst, $smackPasswordInst, $smackEmailInst, 
-									$smackImageInst, $smackFileInst, $smackSiwygInst, $smackEmbedInst,
+									$smackImageInst, $smackGalleryInst, $smackFileInst, $smackSiwygInst, $smackEmbedInst,
 									$smackSelectInst, $smackCheckboxInst, $smackRadioButtonInst, $smackButtonGroupInst, $smackTrueFalseInst, 
 									$smackLinkInst, $smackPostObjectInst, $smackPageLinkInst, $smackRelationshipInst, $smackTaxonomyInst, $smackUserInst, 
 									$smackGoogleMapInst, $smackDateInst, $smackDateTimeInst, $smackTimeInst, $smackColorInst, 
@@ -60,6 +60,7 @@ class PostView
 			self::$smackPasswordInst = SmackFieldPassword::getInstance();
 			self::$smackEmailInst = SmackFieldEmail::getInstance();
 			self::$smackImageInst = SmackFieldImage::getInstance();
+			self::$smackGalleryInst = SmackFieldGallery::getInstance();
 			self::$smackFileInst = SmackFieldFile::getInstance();
 			self::$smackSiwygInst = SmackFieldSiwyg::getInstance();
 			self::$smackEmbedInst = SmackFieldEmbed::getInstance();
@@ -1120,6 +1121,9 @@ class PostView
 		if($field['type']== 'image'){
 			self::$smackImageInst->render_image_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
 		}
+		if($field['type']== 'gallery'){
+			self::$smackGalleryInst->render_gallery_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
+		}
 		if($field['type'] == 'file'){
 			self::$smackFileInst->render_file_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
 		}
@@ -1261,7 +1265,7 @@ class PostView
 	}
 
 	public static function save_field_data( $post_id ) {
-	
+
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
 		if ( $parent_id = wp_is_post_revision( $post_id ) ) {
 			$post_id = $parent_id;
