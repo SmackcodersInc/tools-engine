@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
-
+ 
 export default class TextFieldComponent extends Component {
     static contextType = AppContext;
     constructor(props) {
@@ -8,7 +8,9 @@ export default class TextFieldComponent extends Component {
 		this.state = {
             showTextComponentFields: false,
             toggleDisplay: "no",
-            showCloseField: false
+            showCloseField: false,
+            showSmartView: false,
+            showAdvancedView: false,
         }
     }
 
@@ -19,6 +21,23 @@ export default class TextFieldComponent extends Component {
                     <label className="px-2 py-2 mx-1 my-1" for="textfield"><b>Text Field</b></label><br></br>
                 </div>
                 <div className="float-right d-flex flex-row-reverse">
+                    {(!this.state.showSmartView) ?
+                    <i class="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1"
+                        aria-hidden="true" 
+                        onClick={(event) => {
+                                                this.setState({showSmartView: true});
+                                            }
+                                }
+                    ></i> :
+                    (this.state.showSmartView) ?
+                    <i class="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1"
+                        aria-hidden="true" 
+                        onClick={(event) => {
+                                               this.setState({showSmartView: false, showAdvancedView: false});
+                                            }
+                                }
+                    ></i>
+                    : "" }
                     <i className="fa fa-times-circle fa-lg px-2 py-2 mx-1 my-1"  
                         aria-hidden="true" 
                         onClick={(event) => {
@@ -59,85 +78,101 @@ export default class TextFieldComponent extends Component {
                     style={{display: (this.state.showTextComponentFields) ? "none" : "block"}} 
                 />
                 
-                {(this.state.showTextComponentFields) ?
+                
                 <div className="container bg-light mt-5 pt-3">
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="textfieldlabel"><b>Field Label</b></label>
-                                <input 
-                                    type="text" 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
-                                    id="textfieldlabel" 
-                                    name="textlabel"
-                                    placeholder="Field Label"
-                                    value={ this.context.displayComponents[this.props.textFieldIndex]["textLabel"] }
-                                    onChange={(event) => { 
-                                                            this.context.displayComponents[this.props.textFieldIndex]["textLabel"] = event.target.value; 
+                            {(this.state.showSmartView) ?
+                            <>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="textfieldlabel"><b>Field Label</b></label>
+                                    <input 
+                                        type="text" 
+                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
+                                        id="textfieldlabel" 
+                                        name="textlabel"
+                                        placeholder="Field Label"
+                                        value={ this.context.displayComponents[this.props.textFieldIndex]["textLabel"] }
+                                        onChange={(event) => { 
+                                                                this.context.displayComponents[this.props.textFieldIndex]["textLabel"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                                console.log("Display Components", this.context.displayComponents); 
+                                                            }
+                                                }
+                                    />
+                                    <br></br>
+                                </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="textfieldname"><b>Field Name</b></label>
+                                    <input 
+                                        type="text" 
+                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
+                                        id="textfieldname" 
+                                        name="textname"
+                                        placeholder="Field Name"                           
+                                        value={ this.context.displayComponents[this.props.textFieldIndex]["textName"]}
+                                        onClick = {(event) => {
+                                            console.log("Text Name", this.context.displayComponents[this.props.textFieldIndex]["textName"]);
+                                            if(this.context.displayComponents[this.props.textFieldIndex]["textName"] === "" || this.context.displayComponents[this.props.textFieldIndex]["textName"] === undefined) {
+                                                this.context.displayComponents[this.props.textFieldIndex]["textName"] = this.context.displayComponents[this.props.textFieldIndex]["textLabel"].toLowerCase().replace(/ /g,"_");
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                            }
+                                        }}
+                                        onChange={(event) => {                                                          
+                                                                this.context.displayComponents[this.props.textFieldIndex]["textName"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                                console.log("Display Components", this.context.displayComponents); 
+                                                            }
+                                                }
+                                    />
+                                    <br></br>
+                                </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label for="textinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                    <textarea 
+                                        className="form-control float-left col-md-8"
+                                        id="textinstructions" 
+                                        name="textinstructions" rows="4" cols="25" 
+                                        value={this.context.displayComponents[this.props.textFieldIndex]["textInstructions"]}
+                                        onChange={(event)=>{ 
+                                                            this.context.displayComponents[this.props.textFieldIndex]["textInstructions"] = event.target.value;
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
-                                            }
-                                />
-                                <br></br>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="textfieldname"><b>Field Name</b></label>
-                                <input 
-                                    type="text" 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
-                                    id="textfieldname" 
-                                    name="textname"
-                                    placeholder="Field Name"                           
-                                    value={ this.context.displayComponents[this.props.textFieldIndex]["textName"]}
-                                    onClick = {(event) => {
-                                        console.log("Text Name", this.context.displayComponents[this.props.textFieldIndex]["textName"]);
-                                        if(this.context.displayComponents[this.props.textFieldIndex]["textName"] === "" || this.context.displayComponents[this.props.textFieldIndex]["textName"] === undefined) {
-                                            this.context.displayComponents[this.props.textFieldIndex]["textName"] = this.context.displayComponents[this.props.textFieldIndex]["textLabel"].toLowerCase().replace(/ /g,"_");
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                        }
-                                    }}
-                                    onChange={(event) => {                                                          
-                                                            this.context.displayComponents[this.props.textFieldIndex]["textName"] = event.target.value; 
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                } 
+                                    />                                    
+                                    <br></br>
+                                </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label for="textrequired" className="col-md-4 text-left ml-3 my-auto"><b>Required</b></label>
+                                    <input 
+                                        type="checkbox" 
+                                        className="mt-1 ml-2"
+                                        id="textrequired" 
+                                        name="textrequired" 
+                                        value={this.context.displayComponents[this.props.textFieldIndex]["textRequired"]}
+                                        onClick={(event)=>{ 
+                                                            this.context.displayComponents[this.props.textFieldIndex]["textRequired"] = event.target.checked;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
-                                            }
-                                />
-                                <br></br>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="textinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
-                                <textarea 
-                                    className="form-control float-left col-md-8"
-                                    id="textinstructions" 
-                                    name="textinstructions" rows="4" cols="25" 
-                                    value={this.context.displayComponents[this.props.textFieldIndex]["textInstructions"]}
-                                    onChange={(event)=>{ 
-                                                        this.context.displayComponents[this.props.textFieldIndex]["textInstructions"] = event.target.value;
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
-                                                    }
-                                            } 
-                                />                                    
-                                <br></br>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="textrequired" className="col-md-4 text-left ml-3 my-auto"><b>Required</b></label>
-                                <input 
-                                    type="checkbox" 
-                                    className="mt-1 ml-2"
-                                    id="textrequired" 
-                                    name="textrequired" 
-                                    value={this.context.displayComponents[this.props.textFieldIndex]["textRequired"]}
-                                    onClick={(event)=>{ 
-                                                        this.context.displayComponents[this.props.textFieldIndex]["textRequired"] = event.target.checked;
-                                                        this.context.setDisplayComponents(this.context.displayComponents); 
-                                                        console.log("Display Components", this.context.displayComponents); 
-                                                    }
-                                            } 
-                                /><br></br>
-                            </div>                            
+                                                } 
+                                    /><br></br>
+                                </div>
+                                
+                                <span>------------------Advanced </span>
+                                    {(!this.state.showAdvancedView) ?
+                                        <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                    : (this.state.showAdvancedView) ?
+                                        <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                                    : ""}
+                                <span>--------------------</span>
+                                
+                            </> 
+                            : "" }
+
+                            {(this.state.showAdvancedView) ? 
+                            <>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="textdefaultvalue"><b>Default Value</b></label>
                                 <input 
@@ -202,6 +237,7 @@ export default class TextFieldComponent extends Component {
                                             }
                                 /><br></br>
                             </div>
+                            
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="textcharacterlimit"><b>Character Limit</b></label>
                                 <input 
@@ -328,12 +364,18 @@ export default class TextFieldComponent extends Component {
                                         } 
                             >
                                 Close Field
-                            </button>                       
+                            </button>
+
+                            </> : "" }
+                        
+                                                  
                         </div>
+                        
                     </div>
+                    
                 </div>
-                : "" }
-            </div> 
+               
+            </div>
         );
     }
 }

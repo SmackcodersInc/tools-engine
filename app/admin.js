@@ -158,6 +158,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // if(tagId.includes("wp-ultimate-custom-fields-")) {
         //     console.log("Div Tag Names Starts with WP Ultimate Custom Fields", divTagNames[i])
         // }
+        
         if(divTagNames[i].id.includes("wp-ultimate-custom-fields-text")) {
             ReactDOM.render(
                 <div className='text-container'>

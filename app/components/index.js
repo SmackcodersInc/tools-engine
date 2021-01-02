@@ -1,5 +1,7 @@
 import React, { Component, useContext, useEffect } from 'react';
 import { AppContext } from '../context.js';
+import { Accordion, AccordionItem, AccordionItemButton, AccordionItemHeading, AccordionItemPanel, } from 'react-accessible-accordion';
+import 'react-accessible-accordion/dist/fancy-example.css';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import ReactDOM from 'react-dom';
 // import { Draggable, Droppable } from 'react-drag-and-drop';
@@ -91,7 +93,8 @@ const getItemStyle = (isDragging, draggableStyle) => ({
 const getListStyle = isDraggingOver => ({
     background: isDraggingOver ? 'lightblue' : 'white',
     padding: grid,
-    width: 250
+    width: 250,
+
 });
 
 export default class Index extends Component {
@@ -105,7 +108,7 @@ export default class Index extends Component {
             showFieldDetails: false,
             displayFieldGroupStatus: false,
             showBasicFields: true,
-            showContentFields: false,
+            showAdvancedFields: false,
             showChoiceFields: false,
             showRelationalFields: false,
             showJqueryFields: false,
@@ -113,7 +116,6 @@ export default class Index extends Component {
             isPageRefresh: false,
             items: getItems(0),
             selected: getItems(["Text", "TextArea", "Number", "Range", "Url", "Password","Email"]),
-            basicComponents: ["Text", "TextArea", "Number", "Range", "Url", "Password","Email"]
         }
     }
         id2List = {
@@ -219,7 +221,7 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents); 
                             console.log("Context Display Components", this.context.displayComponents); 
                         }
-                        if(result.draggableId === "Wysiwyg Editior") {
+                        if(result.draggableId === "Wysiwyg Editor") {
                             this.context.displayComponents.push({"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                             console.log("Context Display Components", this.context.displayComponents); 
@@ -487,7 +489,6 @@ export default class Index extends Component {
     
     componentDidMount() {
         
-
         // var postBodyContent = document.getElementById('post-body-content');
         // if (postBodyContent !== null) {
         //     this.context.inputValue = document.createElement("input");
@@ -498,10 +499,8 @@ export default class Index extends Component {
         //     this.context.setInputValue(this.context.inputValue);
         //     postBodyContent.appendChild(this.context.inputValue); // put it into the DOM
         // }
-
-        // document.getElementsByClassName("wp-heading-inline").style.display = "block";
-        // document.getElementsByClassName("page-title-action").style.display = "block";
-        // document.getElementById("title").style.display = "block";
+        
+        
         
         var ref = window.location.href;        
         var page = this.parseQueryString("?", ref);
@@ -509,10 +508,18 @@ export default class Index extends Component {
         if((page.post !== "") && (page.action === "edit")) {
             this.sendPostIdAction(page.post, page.action);
         }
-
-        document.getElementById("postbox-container-1").style.display = "block";
-        // document.getElementById("postbox-container-2").style.width = "135%";
-        document.getElementById("titlewrap").style.visibility = "visible";
+        if(page.post_type === "ultimate-field-group") {
+            if(document.getElementsByClassName("wp-heading-inline")){
+                // document.getElementsByClassName[0].style.visibility = "visible";
+            }
+            if(document.getElementsByClassName("page-title-action")) {
+                // document.getElementsByClassName[0].style.visibility = "visible";
+            }
+            // document.getElementById("titlediv").style.visibility = "visible";
+        }
+        document.getElementById("postbox-container-1").style.display = "none";
+        document.getElementById("postbox-container-2").style.width = "135%";
+        // document.getElementById("titlewrap").style.display = "block";
         // if(page.post_type === "ultimate-field-group") {
         //     document.getElementById("postbox-container-1").style.display = "none";
         //     document.getElementById("postbox-container-2").style.width = "135%";
@@ -1247,152 +1254,11 @@ export default class Index extends Component {
         }           
     }
 
-    onPublish() {
-        // window.alert("Clicked Publish");
-        // console.log('publish clicked');
-        console.log("Data Sent To Bacck End", this.context.fieldLabelArray);
-        console.log("Data Sent To Back End", this.context.fieldNameArray);
-    }
-
-    onDrop(data) {
-        console.log(data);
-        if(data.basic === "textfield") {
-            this.context.displayComponents.push({"field_name": "textfield"});
-            this.context.setDisplayComponents(this.context.displayComponents);            
-        }
-        if(data.basic === "textarea") {
-            this.context.displayComponents.push({"field_name": "textarea"});
-            this.context.setDisplayComponents(this.context.displayComponents);
-        }
-        if(data.basic === "number") {
-            this.context.displayComponents.push({"field_name": "number"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        }
-        if(data.basic === "range") {
-            this.context.displayComponents.push({"field_name": "range"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        }
-        if(data.basic === "email") {
-            this.context.displayComponents.push({"field_name": "email"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        }
-        if(data.basic === "url") {
-            this.context.displayComponents.push({"field_name": "url"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        }
-        if(data.basic === "password") {
-            this.context.displayComponents.push({"field_name": "password"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        }
-        if(data.content === "image") {
-            this.context.displayComponents.push({"field_name": "image"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        }
-        if(data.content === "file") {
-            this.context.displayComponents.push({"field_name": "file"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        }
-        if(data.content === "wysiwyg") {
-            this.context.displayComponents.push({"field_name": "wysiwyg"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        }
-        if(data.content === "oEmbed") {
-            this.context.displayComponents.push({"field_name": "oEmbed"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        }
-        if(data.choice === "select") {
-            this.context.displayComponents.push({"field_name": "select"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        }
-        if(data.choice === "checkbox") {
-            this.context.displayComponents.push({"field_name": "checkbox"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        } 
-        if(data.choice === "radiobutton") {
-            this.context.displayComponents.push({"field_name": "radiobutton"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        } 
-        if(data.choice === "buttongroup") {
-            this.context.displayComponents.push({"field_name": "buttongroup"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        }  
-        if(data.choice === "truefalse") {
-            this.context.displayComponents.push({"field_name": "truefalse"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        } 
-        if(data.relational === "link") {
-            this.context.displayComponents.push({"field_name": "link"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        }  
-        if(data.relational === "postobject") {
-            this.context.displayComponents.push({"field_name": "postobject"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        }  
-        if(data.relational === "pagelink") {
-            this.context.displayComponents.push({"field_name": "pagelink"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        }  
-        if(data.relational === "relationship") {
-            this.context.displayComponents.push({"field_name": "relationship"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        }     
-        if(data.relational === "taxonomy") {
-            this.context.displayComponents.push({"field_name": "taxonomy"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        }   
-        if(data.relational === "user") {
-            this.context.displayComponents.push({"field_name": "user"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        } 
-        if(data.jquery === "googlemap") {
-            this.context.displayComponents.push({"field_name": "googlemap"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        }  
-        if(data.jquery === "datepicker") {
-            this.context.displayComponents.push({"field_name": "datepicker"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        }     
-        if(data.jquery === "datetimepicker") {
-            this.context.displayComponents.push({"field_name": "datetimepicker"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        }      
-        if(data.jquery === "timepicker") {
-            this.context.displayComponents.push({"field_name": "timepicker"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        }
-        if(data.jquery === "colorpicker") {
-            this.context.displayComponents.push({"field_name": "colorpicker"});
-            this.context.setDisplayComponents(this.context.displayComponents);  
-        }
-        if(data.layout === "message") {
-            this.context.displayComponents.push({"field_name": "message"});
-            this.context.setDisplayComponents(this.context.displayComponents);
-        }     
-        if(data.layout === "accordion") {
-            this.context.displayComponents.push({"field_name": "accordion"});
-            this.context.setDisplayComponents(this.context.displayComponents);
-        }   
-        if(data.layout === "tab") {
-            this.context.displayComponents.push({"field_name": "tab"});
-            this.context.setDisplayComponents(this.context.displayComponents);
-        } 
-        if(data.layout === "group") {
-            this.context.displayComponents.push({"field_name": "group"});
-            this.context.setDisplayComponents(this.context.displayComponents);
-        }                                                       
-        // => banana 
-    }
-
-       
     render() {
         // const Type = ({size=24, color="#000000"}) => (<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>);           
-        
         return( 
-            
-            <>
-            
             <div className="container">
-                    {(!this.context.fieldGroupNameStatus) ? 
+                {(!this.context.fieldGroupNameStatus) ? 
                     <>
                         <h1>Add New Field Group</h1>
                             <div id="fieldgrouptitle">
@@ -1411,128 +1277,127 @@ export default class Index extends Component {
                             <input className="form-control" type="text" id="texteditfieldgroup" value={this.context.addNewFieldGroupName} onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
                         </div> 
                     </> }
-                    <h1>Fields</h1>
-                    <ul className="nav nav-pills nav-fill">
-                        <li className="nav-item">
-                            <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showContentFields: false, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Text", "TextArea", "Number", "Range", "Url", "Password","Email"]) }); }}>Basic</a>
-                        </li>
-                        <li className="nav-item" style={{backgroundColor: (this.state.showContentFields) ? "#00a699" : ""}}>
-                            <a className={`nav-link ${(this.state.showContentFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: true, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Image", "File", "Wysiwyg Editor", "oEmbed"])}); }}>Content</a>
-                        </li>
-                        <li className="nav-item">
-                            <a className={`nav-link ${(this.state.showChoiceFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: true, showRelationalFields: false, showJqueryFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Select", "Checkbox", "Radio Button", "Button Group", "True/False"])}); }} >Choice</a>
-                        </li>
-                        <li className="nav-item">
-                            <a className={`nav-link ${(this.state.showRelationalFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: false, showRelationalFields: true, showJqueryFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Link", "Post Object", "Page Link", "Relationship", "Taxonomy", "User"])}); }}>Relational</a>
-                        </li>
-                        <li className="nav-item">
-                            <a className={`nav-link ${(this.state.showJqueryFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: false, showRelationalFields: false, showJqueryFields: true, showLayoutFields: false}); this.setState({selected: getItems(["Google Map", "Date Picker", "Date Time Picker", "Time Picker", "Color Picker"])}); }}>JQUERY</a>
-                        </li>
-                        <li className="nav-item">
-                            <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showContentFields: false, showChoiceFields: false, showRelationalFields: false, showJqueryFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Accordion", "Tab", "Group"])}); }}>Layout</a>
-                        </li>
-                    </ul>
-                    
-                    
-                <div className="d-flex w-100">  
-                <DragDropContext onDragEnd={this.onDragEnd}>
-                <Droppable droppableId="droppable">
-                    {(provided, snapshot) => (
-                        <div
-                            className = "w-75"
-                            ref={provided.innerRef}
-                            style={getListStyle(snapshot.isDraggingOver)}>
-                            {this.context.displayComponents.map((component, index) => (
-                                <Draggable
-                                    key={component.field_index}
-                                    draggableId={component.field_index}
-                                    index={index}>
+                <div className="row">
+                    <DragDropContext onDragEnd={this.onDragEnd}>
+                        <div className="col-md-6 d-flex">
+                            <div className="col-md-4">
+                                <ul className="nav nav-pills flex-column">
+                                    <li class="nav-item">
+                                        <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false }); this.setState({ selected: getItems(["Text", "TextArea", "Wysiwyg", "Number", "Email", "Image"]) }); }}>Basic</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a className={`nav-link ${(this.state.showAdvancedFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: true, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Google Map", "File", "oEmbed", "Color Picker", "Date Time Picker", "Range", "Password"])}); }}>Advanced</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a className={`nav-link ${(this.state.showOptionsFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: true, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Select", "Checkbox", "Radio Button", "Button Group", "True/False"])}); }} >Options</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a className={`nav-link ${(this.state.showRelationshipFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: true, showLayoutFields: false}); this.setState({selected: getItems(["Link", "Post Object", "Url", "Relationship", "Taxonomy", "User"])}); }}>Relationship</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Accordion", "Tab", "Group"])}); }}>Layout</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div className="col-md-8">
+                                <Droppable droppableId="droppable2">
                                     {(provided, snapshot) => (
                                         <div
+                                            className="w-100"
                                             ref={provided.innerRef}
-                                            {...provided.draggableProps}
-                                            {...provided.dragHandleProps}
-                                            style={getItemStyle(
-                                                snapshot.isDragging,
-                                                provided.draggableProps.style
-                                            )}>
-                                        {(component.field_name === "textfield") ? <TextFieldComponent textFieldIndex={index}/> : 
-                                        (component.field_name === "textarea") ? <TextAreaComponent textAreaIndex={index}/> : 
-                                        (component.field_name === "number") ? <NumberComponent numberIndex={index} /> : 
-                                        (component.field_name === "range") ? <RangeComponent rangeIndex={index} /> :
-                                        (component.field_name === "email") ? <EmailComponent emailIndex={index} /> :
-                                        (component.field_name === "url") ? <UrlComponent urlIndex={index} /> :
-                                        (component.field_name === "password") ? <PasswordComponent passwordIndex={index} /> : 
-                                        (component.field_name === "image") ? <ImageComponent imageIndex={index}/> : 
-                                        (component.field_name === "file") ? <FileComponent fileIndex={index}/> : 
-                                        (component.field_name === "wysiwyg") ? <WysiwygComponent wysiwygIndex={index}/> : 
-                                        (component.field_name === "oEmbed") ? <OembedComponent oEmbedIndex={index}/> : 
-                                        (component.field_name === "select") ? <SelectComponent selectIndex={index}/> : 
-                                        (component.field_name === "checkbox") ? <CheckboxComponent checkboxIndex={index}/> : 
-                                        (component.field_name === "radiobutton") ? <RadioButtonComponent radioButtonIndex={index}/> : 
-                                        (component.field_name === "buttongroup") ? <ButtonGroupComponent buttonGroupIndex={index}/> : 
-                                        (component.field_name === "truefalse") ? <TrueFalseComponent trueFalseIndex={index}/> :
-                                        (component.field_name === "link") ? <LinkComponent linkIndex={index}/> : 
-                                        (component.field_name === "postobject") ? <PostObjectComponent postObjectIndex={index}/> : 
-                                        (component.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index}/> : 
-                                        (component.field_name === "relationship") ? <RelationshipComponent relationshipIndex={index}/> : 
-                                        (component.field_name === "taxonomy") ? <TaxonomyComponent taxonomyIndex={index}/> : 
-                                        (component.field_name === "user") ? <UserComponent userIndex={index}/> : 
-                                        (component.field_name === "googlemap") ? <GoogleMapComponent googleMapIndex={index}/> :
-                                        (component.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index}/> : 
-                                        (component.field_name === "datetimepicker") ? <DateTimePickerComponent dateTimePickerIndex={index}/> :
-                                        (component.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index}/> :
-                                        (component.field_name === "colorpicker") ? <ColorPickerComponent colorPickerIndex={index}/> : 
-                                        (component.field_name === "message") ? <MessageComponent messageIndex={index}/> : 
-                                        (component.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
-                                        (component.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
-                                        (component.field_name === "group") ? <GroupComponent groupIndex={index}/> : "" }
-
+                                            style={getListStyle(snapshot.isDraggingOver)}>
+                                            {this.state.selected.map((item, index) => (
+                                                <Draggable
+                                                    key={item.content}
+                                                    draggableId={item.content}
+                                                    index={index}>
+                                                    {(provided, snapshot) => (
+                                                        <div
+                                                            ref={provided.innerRef}
+                                                            {...provided.draggableProps}
+                                                            {...provided.dragHandleProps}
+                                                            style={getItemStyle(
+                                                                snapshot.isDragging,
+                                                                provided.draggableProps.style
+                                                            )}>
+                                                            {item.content}
+                                                        </div>
+                                                    )}
+                                                </Draggable>
+                                            ))}
+                                            {provided.placeholder}
                                         </div>
                                     )}
-                                </Draggable>
-                            ))}
-                            {provided.placeholder}
+                                </Droppable>
+                            </div> 
+                          
                         </div>
-                    )}
-                </Droppable>
-                
-                <Droppable droppableId="droppable2">
-                    {(provided, snapshot) => (
-                        <div
-                            className="w-25"
-                            ref={provided.innerRef}
-                            style={getListStyle(snapshot.isDraggingOver)}>
-                            {this.state.selected.map((item, index) => (
-                                <Draggable
-                                    key={item.content}
-                                    draggableId={item.content}
-                                    index={index}>
-                                    {(provided, snapshot) => (
-                                        <div
-                                            ref={provided.innerRef}
-                                            {...provided.draggableProps}
-                                            {...provided.dragHandleProps}
-                                            style={getItemStyle(
-                                                snapshot.isDragging,
-                                                provided.draggableProps.style
-                                            )}>
-                                            {item.content}
-                                        </div>
-                                    )}
-                                </Draggable>
-                            ))}
-                            {provided.placeholder}
-                        </div>
-                    )}
-                </Droppable>
-            </DragDropContext>
+                        <div className="col-md-6 ">
+                            <Droppable droppableId="droppable">
+                                {(provided, snapshot) => (
+                                    <div
+                                        className="col-md-12 w-100 h-100 overflow-scroll"
+                                        ref={provided.innerRef}
+                                        style={{overflowY: "scroll", height: "300px"}}
+                                        style={getListStyle(snapshot.isDraggingOver)}>
+                                        {this.context.displayComponents.map((component, index) => (
+                                            <Draggable
+                                                key={component.field_index}
+                                                draggableId={component.field_index}
+                                                index={index}>
+                                                {(provided, snapshot) => (
+                                                    <div
+                                                        ref={provided.innerRef}
+                                                        {...provided.draggableProps}
+                                                        {...provided.dragHandleProps}
+                                                        style={getItemStyle(
+                                                            snapshot.isDragging,
+                                                            provided.draggableProps.style
+                                                        )}>
+                                                        {(component.field_name === "textfield") ? <TextFieldComponent textFieldIndex={index}/> : 
+                                                        (component.field_name === "textarea") ? <TextAreaComponent textAreaIndex={index}/> : 
+                                                        (component.field_name === "number") ? <NumberComponent numberIndex={index} /> : 
+                                                        (component.field_name === "range") ? <RangeComponent rangeIndex={index} /> :
+                                                        (component.field_name === "email") ? <EmailComponent emailIndex={index} /> :
+                                                        (component.field_name === "url") ? <UrlComponent urlIndex={index} /> :
+                                                        (component.field_name === "password") ? <PasswordComponent passwordIndex={index} /> : 
+                                                        (component.field_name === "image") ? <ImageComponent imageIndex={index}/> : 
+                                                        (component.field_name === "file") ? <FileComponent fileIndex={index}/> : 
+                                                        (component.field_name === "wysiwyg") ? <WysiwygComponent wysiwygIndex={index}/> : 
+                                                        (component.field_name === "oEmbed") ? <OembedComponent oEmbedIndex={index}/> : 
+                                                        (component.field_name === "select") ? <SelectComponent selectIndex={index}/> : 
+                                                        (component.field_name === "checkbox") ? <CheckboxComponent checkboxIndex={index}/> : 
+                                                        (component.field_name === "radiobutton") ? <RadioButtonComponent radioButtonIndex={index}/> : 
+                                                        (component.field_name === "buttongroup") ? <ButtonGroupComponent buttonGroupIndex={index}/> : 
+                                                        (component.field_name === "truefalse") ? <TrueFalseComponent trueFalseIndex={index}/> :
+                                                        (component.field_name === "link") ? <LinkComponent linkIndex={index}/> : 
+                                                        (component.field_name === "postobject") ? <PostObjectComponent postObjectIndex={index}/> : 
+                                                        (component.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index}/> : 
+                                                        (component.field_name === "relationship") ? <RelationshipComponent relationshipIndex={index}/> : 
+                                                        (component.field_name === "taxonomy") ? <TaxonomyComponent taxonomyIndex={index}/> : 
+                                                        (component.field_name === "user") ? <UserComponent userIndex={index}/> : 
+                                                        (component.field_name === "googlemap") ? <GoogleMapComponent googleMapIndex={index}/> :
+                                                        (component.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index}/> : 
+                                                        (component.field_name === "datetimepicker") ? <DateTimePickerComponent dateTimePickerIndex={index}/> :
+                                                        (component.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index}/> :
+                                                        (component.field_name === "colorpicker") ? <ColorPickerComponent colorPickerIndex={index}/> : 
+                                                        (component.field_name === "message") ? <MessageComponent messageIndex={index}/> : 
+                                                        (component.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
+                                                        (component.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
+                                                        (component.field_name === "group") ? <GroupComponent groupIndex={index}/> : "" }
 
-            </div>
-            
-                        
-            </div>
-            </>
+                                                    </div>
+                                                )}
+                                            </Draggable>
+                                        ))}
+                                        {provided.placeholder}
+                                    </div>
+                                )}
+                            </Droppable>
+                        </div>
+                    </DragDropContext>
+                </div>                
+            </div>                                         
 
         )
     }
