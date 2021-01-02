@@ -8,6 +8,8 @@ export default class SelectComponent extends Component {
         super(props);
 		this.state = {
             showSelectComponentFields: false,
+            showSmartView: false,
+            showAdvancedView: false,
             allowNull: "no",
             selectMultipleValues: "no",
             conditionalLogic: "no",
@@ -32,6 +34,23 @@ export default class SelectComponent extends Component {
                     <label className="px-2 py-2 mx-1 my-1" for="select"><b>Select</b></label><br></br>
                 </div>
                 <div className="float-right d-flex flex-row-reverse">
+                    {(!this.state.showSmartView) ?
+                        <i class="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1"
+                            aria-hidden="true" 
+                            onClick={(event) => {
+                                                    this.setState({showSmartView: true});
+                                                }
+                                    }
+                        ></i> :
+                        (this.state.showSmartView) ?
+                        <i class="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1"
+                            aria-hidden="true" 
+                            onClick={(event) => {
+                                                this.setState({showSmartView: false, showAdvancedView: false});
+                                                }
+                                    }
+                        ></i>
+                    : "" }
                     <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1" 
                         aria-hidden="true" 
                         onClick={(event) => {
@@ -40,7 +59,7 @@ export default class SelectComponent extends Component {
                                             }
                                 }
                     />
-                    <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1"
+                    {/* <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1"
                         aria-hidden="true" 
                         onClick={(event) => { 
                                                 if(this.state.showCloseField) { 
@@ -54,7 +73,7 @@ export default class SelectComponent extends Component {
                                                     this.setState({showSelectComponentFields: true})
                                             }
                                 } 
-                    />
+                    /> */}
                     <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
                         onClick={(event) => {
                                                 this.context.displayComponents.splice(this.props.selectIndex, 0, {"field_name": "select"}); 
@@ -63,16 +82,18 @@ export default class SelectComponent extends Component {
                                 }
                     />
                 </div>
-                <input type="text" 
+                {/* <input type="text" 
                         className="form-control" 
                         id="select" 
                         name="select" 
                         style={{display: (this.state.showSelectComponentFields) ? "none" : "block"}} 
                 />
-                {(this.state.showSelectComponentFields) ?
+                {(this.state.showSelectComponentFields) ? */}
                 <div className="container bg-light mt-5 pt-3">
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
+                        {(this.state.showSmartView) ?
+                            <>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="selectlabel"><b>Field Label</b></label>
                                 <input 
@@ -151,6 +172,18 @@ export default class SelectComponent extends Component {
                                 />
                                 <br></br>
                             </div>
+                            <span>------------------Advanced </span>
+                                {(!this.state.showAdvancedView) ?
+                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                : (this.state.showAdvancedView) ?
+                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                                : ""}
+                                <span>--------------------</span>
+                                    
+                            </> 
+                            : "" }
+                                {(this.state.showAdvancedView) ? 
+                            <>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Choices</b></label>
                                 <textarea 
@@ -364,10 +397,10 @@ export default class SelectComponent extends Component {
                             >
                                 Close Field
                             </button>  
+                            </> : "" }             
                         </div>
                     </div>
                 </div>
-                : "" }
             </div> 
         );
     }

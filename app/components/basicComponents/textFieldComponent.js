@@ -46,7 +46,7 @@ export default class TextFieldComponent extends Component {
                                         }
                                 }
                     ></i>
-                    <i className="fa fa-pencil-square fa-lg px-2 py-2 mx-1 my-1" 
+                    {/* <i className="fa fa-pencil-square fa-lg px-2 py-2 mx-1 my-1" 
                         aria-hidden="true" 
                         onClick={(event) => { 
                                                 if(this.state.showCloseField) { 
@@ -60,7 +60,7 @@ export default class TextFieldComponent extends Component {
                                                     this.setState({showTextComponentFields: true})
                                             }
                                 } 
-                    ></i>
+                    ></i> */}
                     <i className="fa fa-clone fa-lg px-2 py-2 mx-1 my-1" 
                         onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.textFieldIndex, 0, {"field_name": "textfield"}); 
@@ -70,16 +70,16 @@ export default class TextFieldComponent extends Component {
                     ></i>
                 </div>                
                 <br></br>
-                <input 
+                {/* <input 
                     type="text" 
                     className="form-control" 
                     id="textfield" 
                     name="textfield" 
                     style={{display: (this.state.showTextComponentFields) ? "none" : "block"}} 
-                />
+                /> */}
                 
                 
-                <div className="container bg-light mt-5 pt-3">
+                <div className="container bg-light mt-4 pt-3">
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             {(this.state.showSmartView) ?

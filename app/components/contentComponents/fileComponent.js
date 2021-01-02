@@ -8,6 +8,8 @@ export default class FileComponent extends Component {
         super(props);
 		this.state = {
             showFileComponentFields: false,
+            showSmartView: false,
+            showAdvancedView: false,
             toggleDisplay: "no",
             showCloseField: false
         }
@@ -30,6 +32,23 @@ export default class FileComponent extends Component {
                     <label className="px-2 py-2 mx-1 my-1" for="file"><b>File</b></label><br></br>
                 </div>
                 <div className="float-right d-flex flex-row-reverse">
+                    {(!this.state.showSmartView) ?
+                        <i class="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1"
+                            aria-hidden="true" 
+                            onClick={(event) => {
+                                                    this.setState({showSmartView: true});
+                                                }
+                                    }
+                        ></i> :
+                        (this.state.showSmartView) ?
+                        <i class="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1"
+                            aria-hidden="true" 
+                            onClick={(event) => {
+                                                this.setState({showSmartView: false, showAdvancedView: false});
+                                                }
+                                    }
+                        ></i>
+                    : "" }
                     <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
                         aria-hidden="true" 
                         onClick={(event) => {
@@ -38,7 +57,7 @@ export default class FileComponent extends Component {
                                         }
                                 }
                     ></i>
-                    <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
+                    {/* <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
                         aria-hidden="true" 
                         onClick={(event) => { 
                                                 if(this.state.showCloseField) { 
@@ -52,7 +71,7 @@ export default class FileComponent extends Component {
                                                     this.setState({showFileComponentFields: true})
                                             }
                                 } 
-                    ></i>
+                    ></i> */}
                     <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
                         onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.fileIndex, 0, {"field_name": "file"}); 
@@ -61,7 +80,7 @@ export default class FileComponent extends Component {
                                 }
                     ></i>
                 </div>
-                <input 
+                {/* <input 
                     className="form-control" 
                     type="text" 
                     id="file" 
@@ -69,10 +88,12 @@ export default class FileComponent extends Component {
                     style={{display: (this.state.showFileComponentFields) ? "none" : "block"}} 
                 />
                 
-                {(this.state.showFileComponentFields) ?
+                {(this.state.showFileComponentFields) ? */}
                 <div className="container bg-light mt-5 pt-3">
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
+                        {(this.state.showSmartView) ?
+                            <>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="filelabel"><b>Field Label</b></label>
                                 <input 
@@ -145,6 +166,18 @@ export default class FileComponent extends Component {
                                             } 
                                 /><br></br>
                             </div> 
+                            <span>------------------Advanced </span>
+                                {(!this.state.showAdvancedView) ?
+                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                : (this.state.showAdvancedView) ?
+                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                                : ""}
+                                <span>--------------------</span>
+                                    
+                            </> 
+                            : "" }
+                                {(this.state.showAdvancedView) ? 
+                            <>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
                                 
@@ -421,10 +454,10 @@ export default class FileComponent extends Component {
                             >
                                 Close Field
                             </button>
+                            </> : "" }  
                         </div>
                     </div>
                 </div> 
-                : "" }
             </div> 
         );
     }
