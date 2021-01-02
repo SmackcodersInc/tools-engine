@@ -1993,7 +1993,7 @@ export default class ModalComponent extends Component {
                         contentLabel="Minimal Modal Example"
                         style={customStyles}  
                     >
-                        <div className="row d-flex">
+                        <div className="d-flex justify-content-between">
                             <h2 className="float-left">{this.state.groupName}</h2>
                             <i className="fa fa-times float-right fa-lg p-1" aria-hidden="true" onClick={this.handleCloseModal}></i>
                         </div>
