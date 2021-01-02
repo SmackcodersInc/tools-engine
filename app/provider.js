@@ -297,8 +297,151 @@ export default class AppProviderFields extends Component {
     endPointTabArray: [0],
     conditionalLogicTabArray: [0],
 
-    locationRuleArray: [],
-
+    rules: {
+      locationTableArray: [0],
+      locationRule: [{ label: "Post Type", value: "Post Type" }],
+      equateRule: [{ label: "is equal to", value: "is equal to"}],
+      typeRule: [{ label: "All", value: "All"}],
+      locationRuleOptions: [
+          {
+            label: "Post",
+            options: [
+              { label: "Post Type", value: "Post Type" },
+              { label: "Post Template", value: "Post Template" },
+              { label: "Post Status", value: "Post Status" },
+              { label: "Post Format", value: "Post Format" },
+              { label: "Post Category", value: "Post Category" },
+              { label: "Post Taxonomy", value: "Post Taxonomy" },
+              { label: "Post", value: "Post" },
+          ]
+          },
+          {
+              label: "Page",
+              options: [                
+                { label: "Page Template", value: "Page Template" },
+                { label: "Page Type", value: "Page Type" },
+                { label: "Page Parent", value: "Page Parent" },
+                { label: "Page", value: "Page" }
+              
+              ]
+          },
+          {
+              label: "User",
+              options: [                
+                { label: "Current User", value: "Current User" },
+                { label: "Current User Role", value: "Current User Role" },
+                { label: "User Form,", value: "User Form" },
+                { label: "User Role", value: "User Role" }
+              
+              ]
+          }, 
+          {
+              label: "Forms",
+              options: [                
+                { label: "Taxonomy", value: "Taxonomy" },
+                { label: "Attachment", value: "Attachment" },
+                { label: "Comment", value: "Comment" },
+                { label: "Widget", value: "Widget" },
+                { label: "Menu", value: "Menu" },
+                { label: "Menu Item", value: "Menu Item" }                
+              ]
+          },
+      ],
+      equateOptions: [
+          {
+              options: [
+                  { label: "is equal to", value: "is equal to"},
+                  {label: "is not equal to", value: "is not equal to"}
+              ]
+          },
+      ],
+      typeOptions: [
+          {
+              options: [
+                  { label: "All", value: "All"},
+                  {label: "Post", value: "Post"},
+                  {label: "Page", value: "Page"},
+                  {label: "Media", value: "Media"},
+                  {label: "Field Group", value: "Field Group"},
+                  {label: "Field", value: "Field"}
+              ]
+          },
+      ],
+  },    
+  locationRuleArray: [
+      {
+          locationTableArray: [0],
+          locationRule: [{ label: "Post Type", value: "Post Type" }],
+          equateRule: [{ label: "is equal to", value: "is equal to"}],
+          typeRule: [{ label: "All", value: "All"}],
+          locationRuleOptions: [
+              {
+                label: "Post",
+                options: [
+                  { label: "Post Type", value: "Post Type" },
+                  { label: "Post Template", value: "Post Template" },
+                  { label: "Post Status", value: "Post Status" },
+                  { label: "Post Format", value: "Post Format" },
+                  { label: "Post Category", value: "Post Category" },
+                  { label: "Post Taxonomy", value: "Post Taxonomy" },
+                  { label: "Post", value: "Post" },
+               ]
+              },
+              {
+                  label: "Page",
+                  options: [                
+                    { label: "Page Template", value: "Page Template" },
+                    { label: "Page Type", value: "Page Type" },
+                    { label: "Page Parent", value: "Page Parent" },
+                    { label: "Page", value: "Page" }
+                  
+                  ]
+              },
+              {
+                  label: "User",
+                  options: [                
+                    { label: "Current User", value: "Current User" },
+                    { label: "Current User Role", value: "Current User Role" },
+                    { label: "User Form,", value: "User Form" },
+                    { label: "User Role", value: "User Role" }
+                  
+                  ]
+              }, 
+              {
+                  label: "Forms",
+                  options: [                
+                    { label: "Taxonomy", value: "Taxonomy" },
+                    { label: "Attachment", value: "Attachment" },
+                    { label: "Comment", value: "Comment" },
+                    { label: "Widget", value: "Widget" },
+                    { label: "Menu", value: "Menu" },
+                    { label: "Menu Item", value: "Menu Item" }                
+                  ]
+              },
+          ],
+          equateOptions: [
+              {
+                  options: [
+                      { label: "is equal to", value: "is equal to"},
+                      {label: "is not equal to", value: "is not equal to"}
+                  ]
+              },
+          ],
+          typeOptions: [
+              {
+                  options: [
+                      { label: "All", value: "All"},
+                      {label: "Post", value: "Post"},
+                      {label: "Page", value: "Page"},
+                      {label: "Media", value: "Media"},
+                      {label: "Field Group", value: "Field Group"},
+                      {label: "Field", value: "Field"}
+                  ]
+              },
+          ],
+      },
+    ],
+      
     activeField: 1,
     styleField: { label: "Standard (WP metabox)", value: "Standard (WP metabox)" },
     positionField: {label: "Normal (after content)", value: "Normal (after content)"},
@@ -1165,7 +1308,10 @@ export default class AppProviderFields extends Component {
     
     setLocationRuleArray: (locationArray) => {
       this.setState({locationRuleArray: locationArray});
-    },    
+    }, 
+    setRules: (rulesSet) => {
+      this.setState({rules: rulesSet});
+    }, 
     
     setActiveField: (active) => {
       this.setState({activeField: active});
