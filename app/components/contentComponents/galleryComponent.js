@@ -109,7 +109,7 @@ export default class GalleryComponent extends Component {
                                     id="galleryname" 
                                     placeholder="Field Name"
                                     name="galleryname" 
-                                    value={this.context.displayComponents[this.props.galleryIndex]["galleryname"] } 
+                                    value={this.context.displayComponents[this.props.galleryIndex]["galleryName"] } 
                                     onClick = {(event) => {
                                         console.log("Text Name", this.context.displayComponents[this.props.galleryIndex]["galleryName"]);
                                         if(this.context.displayComponents[this.props.galleryIndex]["galleryName"] === "" || this.context.displayComponents[this.props.galleryIndex]["galleryName"] === undefined) {
