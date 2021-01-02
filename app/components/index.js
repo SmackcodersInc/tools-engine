@@ -131,7 +131,7 @@ export default class Index extends Component {
             showThemeCodeFields: false,
             isPageRefresh: false,
             items: getItems(0),
-            selected: getItems(["Text", "TextArea", "Number", "Range", "Url", "Password","Email"]),
+            selected: getItems(["Text", "TextArea", "Wysiwyg", "Number", "Email", "Image","Gallery"]),
         }
     }
         id2List = {
@@ -1355,7 +1355,7 @@ export default class Index extends Component {
                             <div className="col-md-4">
                                 <ul className="nav nav-pills flex-column">
                                     <li class="nav-item">
-                                        <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false }); this.setState({ selected: getItems(["Text", "TextArea", "Wysiwyg", "Number", "Email", "Image"]) }); }}>Basic</a>
+                                        <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false }); this.setState({ selected: getItems(["Text", "TextArea", "Wysiwyg", "Number", "Email", "Image", "Gallery"]) }); }}>Basic</a>
                                     </li>
                                     <li class="nav-item">
                                         <a className={`nav-link ${(this.state.showAdvancedFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: true, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Google Map", "File", "oEmbed", "Color Picker", "Date Time Picker", "Range", "Password"])}); }}>Advanced</a>
@@ -1434,6 +1434,7 @@ export default class Index extends Component {
                                                         (component.field_name === "url") ? <UrlComponent urlIndex={index} /> :
                                                         (component.field_name === "password") ? <PasswordComponent passwordIndex={index} /> : 
                                                         (component.field_name === "image") ? <ImageComponent imageIndex={index}/> : 
+                                                        (component.field_name === "gallery") ? <GalleryComponent galleryIndex={index} /> :
                                                         (component.field_name === "file") ? <FileComponent fileIndex={index}/> : 
                                                         (component.field_name === "wysiwyg") ? <WysiwygComponent wysiwygIndex={index}/> : 
                                                         (component.field_name === "oEmbed") ? <OembedComponent oEmbedIndex={index}/> : 
