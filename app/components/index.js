@@ -242,7 +242,7 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents); 
                             console.log("Context Display Components", this.context.displayComponents); 
                         }
-                        if(result.draggableId === "Wysiwyg Editor") {
+                        if(result.draggableId === "Wysiwyg") {
                             this.context.displayComponents.push({"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                             console.log("Context Display Components", this.context.displayComponents); 
@@ -406,7 +406,7 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents);
                             console.log("Context Display Components", this.context.displayComponents);
                         }
-                        if(result.draggableId === "Wysiwyg Editor") {
+                        if(result.draggableId === "Wysiwyg") {
                             this.context.displayComponents.splice(destination.index, 0, {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}` });
                             this.context.setDisplayComponents(this.context.displayComponents);
                             console.log("Context Display Components", this.context.displayComponents);
@@ -559,15 +559,24 @@ export default class Index extends Component {
         if((page.post !== "") && (page.action === "edit")) {
             this.sendPostIdAction(page.post, page.action);
         }
-        if(page.post_type === "ultimate-field-group") {
-            if(document.getElementsByClassName("wp-heading-inline")){
-                // document.getElementsByClassName[0].style.visibility = "visible";
-            }
-            if(document.getElementsByClassName("page-title-action")) {
-                // document.getElementsByClassName[0].style.visibility = "visible";
-            }
-            // document.getElementById("titlediv").style.visibility = "visible";
-        }
+
+        // if(document.getElementsByClassName("wp-heading-inline")){
+        //     console.log("Inside Heding Inline");
+        //     if(document.getElementsByClassName("wp-heading-inline").style.visibility === "visible") {
+        //         document.getElementsByClassName("wp-heading-inline")[0].style.visibility = "hidden";
+        //     }
+        // }
+        // if(document.getElementsByClassName("page-title-action")) {
+        //     if(document.getElementsByClassName("page-title-action").style.visibility === "visible") {
+        //         document.getElementsByClassName("page-title-action")[0].style.visibility = "hidden";
+        //     }
+        // }
+        // if(document.getElementById("title")) {
+        //     console.log("Inside Title");
+        //     if(document.getElementById("title").style.visibility = "hidden")
+        //     document.getElementById("title").style.visibility = "hidden";
+        // }
+        
         document.getElementById("postbox-container-1").style.display = "none";
         document.getElementById("postbox-container-2").style.width = "135%";
         // document.getElementById("titlewrap").style.display = "block";
