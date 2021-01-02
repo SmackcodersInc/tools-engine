@@ -39,10 +39,10 @@ class FieldGroup
 	}
 
 	public static function doHooks(){
-	
 		add_action('save_post', array(self::$instance, 'save_post'), 10, 2);
 		add_action('wp_ajax_saveFields',array(self::$instance, 'postSave'), 10, 2);
-	    add_action('wp_ajax_sendIdAction',array(self::$instance,'editAction'),10,2);
+		add_action('wp_ajax_sendIdAction',array(self::$instance,'editAction'),10,2);
+		add_action('wp_ajax_smack_group_add_fields',array(self::$instance,'smack_group_add_fields'));
 	}
 
 	public static function save_post($post_id,$post){
@@ -471,5 +471,17 @@ class FieldGroup
 		}
 		return false;	
 	}
-}
 
+	public function smack_group_add_fields(){
+		$group_id = $_POST['group_id'];
+
+		$fieldGroup=self::$instance->getFieldGroup($group_id);
+		$fields=self::$fieldInst->getFields($fieldGroup);
+		
+		$result['success']=true;
+		$result['fields']=$fields;
+
+		echo wp_json_encode($result);
+		wp_die();
+	}
+}

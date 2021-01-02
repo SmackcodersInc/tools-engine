@@ -887,7 +887,13 @@ class PostView
 		//$fields = array_filter( $fields );
 		
 		if( $fields ) {
-			?><div id="wp-ultimate-test-add-field"></div><?php
+			$group_div = "wp-ultimate-custom-group-fields-" . $fields[0]['parent'];
+			$group_id = $fields[0]['parent'];
+			?><div 
+				id="<?php echo $group_div ?>" 
+				data-id="<?php echo $group_id ?>" >
+			</div>
+			<?php
 			foreach( $fields as $field ) { 
 				/*if( $field['value'] === null ) {
 					$field['value'] = self::$instance->getValue( $post_id, $field );
