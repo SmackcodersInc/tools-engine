@@ -1,0 +1,20 @@
+<?php
+
+namespace Smackcoders\ULTIMATECF;
+// If this file is called directly, abort.
+if ( ! defined( 'ABSPATH' ) ) {
+	die;
+}
+
+class SmackFieldTab
+{
+	protected static $instance = null;
+
+	public static function getInstance() {
+		if ( null == self::$instance ) {
+			self::$instance = new self;
+		}
+		return self::$instance;
+	}
+
+}

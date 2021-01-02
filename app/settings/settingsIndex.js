@@ -185,7 +185,7 @@ export default class SettingsIndex extends Component {
                     {"placeholder": (typeof this.context.displayComponents[i].textPlaceholderText !== "undefined") ? this.context.displayComponents[i].textPlaceholderText : "" },
                     {"prepend": (typeof this.context.displayComponents[i].textPrepend !== "undefined") ? this.context.displayComponents[i].textPrepend : "" },
                     {"append": (typeof this.context.displayComponents[i].textAppend !== "undefined") ? this.context.displayComponents[i].textAppend : "" },
-                    //{"maxlength": (typeof this.context.displayComponents[i].textCharacterLimit !== "undefined") ? this.context.displayComponents[i].textCharacterLimit : ""},
+                    {"maxlength": (typeof this.context.displayComponents[i].textCharacterLimit !== "undefined") ? this.context.displayComponents[i].textCharacterLimit : ""},
                     // {"conditional_logic": (typeof this.context.displayComponents[i].textConditionalLogic !== "undefined") ? this.context.displayComponents[i].textConditionalLogic : ""},
                     // {"wrapper": (typeof this.context.displayComponents[i].textWrapperAttributes !== "undefined") ? this.context.displayComponents[i].textWrapperAttributes : ""}
                 ] 
@@ -209,9 +209,9 @@ export default class SettingsIndex extends Component {
                     {"required": (typeof this.context.displayComponents[i].textAreaRequired !== "undefined") ? this.context.displayComponents[i].textAreaRequired : "" },
                     {"default_value": (typeof this.context.displayComponents[i].textAreaDefaultValue !== "undefined") ? this.context.displayComponents[i].textAreaDefaultValue : "" },
                     {"placeholder": (typeof this.context.displayComponents[i].textAreaPlaceholderText !== "undefined") ? this.context.displayComponents[i].textAreaPlaceholderText : "" },
-                    //{"character_limit": (typeof this.context.displayComponents[i].textAreaCharacterLimit !== "undefined") ? this.context.displayComponents[i].textAreaCharacterLimit : "" },
-                    //{"rows": (typeof this.context.displayComponents[i].textAreaRows !== "undefined") ? this.context.displayComponents[i].textAreaRows : "" },
-                    {"newlines": (typeof this.context.displayComponents[i].textAreaNewLines !== "undefined") ? this.context.displayComponents[i].textAreaNewLines : "" },
+                    {"character_limit": (typeof this.context.displayComponents[i].textAreaCharacterLimit !== "undefined") ? this.context.displayComponents[i].textAreaCharacterLimit : "" },
+                    {"rows": (typeof this.context.displayComponents[i].textAreaRows !== "undefined") ? this.context.displayComponents[i].textAreaRows : "" },
+                    //{"newlines": (typeof this.context.displayComponents[i].textAreaNewLines !== "undefined") ? this.context.displayComponents[i].textAreaNewLines : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i].textAreaConditionalLogic !== "undefined") ? this.context.displayComponents[i].textAreaConditionalLogic : "" },
                     // {"wrapper": this.context.wrapperAttributesTextAreaArray[i]},
                 ]
@@ -353,6 +353,29 @@ export default class SettingsIndex extends Component {
                     {"allowed_file_types": (typeof this.context.displayComponents[i].imageFileType !== "undefined") ? this.context.displayComponents[i].imageFileType : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i].imageConditionalLogic !== "undefined") ? this.context.displayComponents[i].imageConditionalLogic : "" },
                     //{"wrapper": (typeof this.context.displayComponents[i].imageWrapperAttributes!== "undefined") ? this.context.displayComponents[i].imageWrapperAttributes : "" },
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+
+            }
+            if(this.context.displayComponents[i].field_name === "gallery") {
+                var val = [
+                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
+                    {"label":(typeof this.context.displayComponents[i].galleryLabel !== "undefined") ? this.context.displayComponents[i].galleryLabel : "" },
+                    {"name": (typeof this.context.displayComponents[i].galleryName !== "undefined") ? this.context.displayComponents[i].galleryName: "" },
+                    {"type": "gallery"},
+                    {"instructions": (typeof this.context.displayComponents[i].galleryInstructions !== "undefined") ? this.context.displayComponents[i].galleryInstructions : "" },
+                    {"required": (typeof this.context.displayComponents[i].galleryRequired !== "undefined") ? this.context.displayComponents[i].galleryRequired : "" },
+                    {"return_format": (typeof this.context.displayComponents[i].galleryReturnFormat !== "undefined") ? this.context.displayComponents[i].galleryReturnFormat : "" },
+                    {"preview_size": (typeof this.context.displayComponents[i].galleryPreviewSize !== "undefined") ? this.context.displayComponents[i].galleryPreviewSize : ""},
+                    //{"library": (typeof this.context.displayComponents[i].galleryLibrary !== "undefined") ? this.context.displayComponents[i].galleryLibrary : "" },
+                    //{"minimum": (typeof this.context.displayComponents[i].galleryMinimum !== "undefined") ? this.context.displayComponents[i].galleryMinimum : "" },
+                    //{"maximum": (typeof this.context.displayComponents[i].galleryMaximum !== "undefined") ? this.context.displayComponents[i].galleryMaximum : "" },
+                    {"allowed_file_types": (typeof this.context.displayComponents[i].galleryFileType !== "undefined") ? this.context.displayComponents[i].galleryFileType : "" },
                 ]
                 var obj = {};
                 var createdID = this.makeid(5);

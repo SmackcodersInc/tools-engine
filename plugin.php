@@ -29,13 +29,13 @@ class Plugin
 		return $this->pluginVersion;
 	}
 
-	public function activate() {
+	public static function activate() {
 
 	}
 
 	/**
 	 * The code that runs during plugin deactivation.
 	 */
-	public function deactivate() {
+	public static function deactivate() {
 	}
 }

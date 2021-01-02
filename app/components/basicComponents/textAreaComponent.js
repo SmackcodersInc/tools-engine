@@ -25,7 +25,10 @@ export default class TextAreaComponent extends Component {
     render() {
         return(
             <div className="border rounded mx-auto my-auto" id="text" style={{boxShadow: "5px 10px #888888"}}>
-                <label for="textarea"><b>Text Area</b></label><br></br>
+                <div className="float-left">
+                    <label className="px-2 py-2 mx-1 my-1" for="textarea"><b>Text Area</b></label><br></br>
+                </div>
+                <div className="float-right d-flex flex-row-reverse">
                     <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1" 
                         aria-hidden="true" 
                         onClick={(event)=>{
@@ -56,6 +59,7 @@ export default class TextAreaComponent extends Component {
                                             }
                                 }
                     ></i>
+                </div>
                     <input 
                         type="text" 
                         id="textarea" 
@@ -171,7 +175,7 @@ export default class TextAreaComponent extends Component {
                                                     } 
                                         />                                   
                                     </div>
-                                    {/* <div className="form-group col-md-12 d-flex pl-0">
+                                    <div className="form-group col-md-12 d-flex pl-0">
                                         <label className="col-md-4 text-left ml-3 my-auto"><b>Character Limit</b></label>
                                         <input 
                                             className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
@@ -202,8 +206,8 @@ export default class TextAreaComponent extends Component {
                                                     } 
                                             id="rows"
                                         />
-                                    </div> */}
-                                    <div className="form-group col-md-12 d-flex pl-0">
+                                    </div>
+                                    {/* <div className="form-group col-md-12 d-flex pl-0">
                                         <label className="col-md-4 text-left ml-3 my-auto"><b>New Lines</b></label>
                                         <Select 
                                             options={this.optionsNewLine} 
@@ -217,7 +221,7 @@ export default class TextAreaComponent extends Component {
                                                     }
                                         >
                                         </Select>
-                                    </div>
+                                    </div> */}
                                     {/* <div className="form-group col-md-12 d-flex pl-0">
                                         <label className="col-md-4 text-left ml-3 my-auto" for="textareaconditional"><b>Conditional Logic</b></label><br></br>
                                         <div className="col-md-8 mx-auto my-auto">

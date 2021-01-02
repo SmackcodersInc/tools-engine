@@ -74,6 +74,7 @@ export default class AddFieldComponent extends Component {
                 label: "Content",
                 options: [                
                   { label: "Image", value: "Image" },
+                  { label: "Gallery", value: "Gallery" },
                   { label: "File", value: "File" },
                   { label: "Wysiwyg Editor", value: "Wysiwyg Editor" },
                   { label: "oEmbed", value: "oEmbed" }
@@ -637,6 +638,16 @@ export default class AddFieldComponent extends Component {
                 return true;
             }
             if(this.context.conditionalLogicImageArray[index] == 0) {
+                this.state.conditionalLogic = "no"
+                return false;
+            }
+        }
+        if(this.context.fieldTypeArray[index].label === "Gallery") {
+            if(this.context.conditionalLogicGalleryArray[index] == 1) {
+                this.state.conditionalLogic = "yes"
+                return true;
+            }
+            if(this.context.conditionalLogicGalleryArray[index] == 0) {
                 this.state.conditionalLogic = "no"
                 return false;
             }

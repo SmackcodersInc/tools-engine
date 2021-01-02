@@ -38,6 +38,7 @@ import ColorPickerComponent  from './postTypeComponents/jqueryComponents/colorPi
 import WysiwygComponent  from './postTypeComponents/contentComponents/wysiwygComponent.js'
 import ImageComponent  from './postTypeComponents/contentComponents/imageComponent.js'
 import MessageComponent  from './postTypeComponents/layoutComponents/messageComponent.js'
+import ModalComponent  from './components/modalComponents/modalComponent.js'
 
 document.addEventListener('DOMContentLoaded', function() {
 //     ReactDOM.render(
@@ -158,7 +159,33 @@ document.addEventListener('DOMContentLoaded', function() {
         // if(tagId.includes("wp-ultimate-custom-fields-")) {
         //     console.log("Div Tag Names Starts with WP Ultimate Custom Fields", divTagNames[i])
         // }
-        
+
+        if(divTagNames[i].id.includes("wp-ultimate-test-add-field")) {
+            ReactDOM.render(
+                <div className='text-container'>
+                    <ToastContainer
+                        position='top-right'
+                        autoClose={4000}
+                        hideProgressBar
+                        newestOnTop
+                        closeOnClick
+                        rtl={false}
+                        pauseOnVisibilityChange
+                        draggable
+                        pauseOnHover
+                    />  
+                            
+                    <AppProvider>
+                        <ModalComponent 
+                        />
+                    </AppProvider>
+                            
+                </div>,
+    
+                document.getElementById(divTagNames[i].id) 
+            )     
+        }
+
         if(divTagNames[i].id.includes("wp-ultimate-custom-fields-text")) {
             ReactDOM.render(
                 <div className='text-container'>
@@ -186,6 +213,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         textFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         textFieldRequired={document.getElementById(divTagNames[i].id).getAttribute('data-required')}
                         textFieldRequiredAlert={document.getElementById(divTagNames[i].id).getAttribute('data-required-alert')}
+                        textFieldLimit={document.getElementById(divTagNames[i].id).getAttribute('data-limit')}
                         />
                     </AppProvider>
                             
@@ -218,6 +246,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         textareaFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
                         textareaFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         textareaFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                        textareaFieldLimit={document.getElementById(divTagNames[i].id).getAttribute('data-limit')}
+                        textareaFieldRows={document.getElementById(divTagNames[i].id).getAttribute('data-rows')}
                         />
                     </AppProvider>
                             

@@ -13,7 +13,9 @@ export default class TextAreaComponent extends Component {
             textareaFieldValue: this.props.textareaFieldValue,
             textareaFieldPlaceholder: this.props.textareaFieldPlaceholder,
             textareaFieldInstructions: this.props.textareaFieldInstructions, 
-            textareaFieldPageType: this.props.textareaFieldPageType,                    
+            textareaFieldPageType: this.props.textareaFieldPageType,  
+            textareaFieldLimit: this.props.textareaFieldLimit, 
+            textareaFieldRows: this.props.textareaFieldRows,                    
         }    
     }
 
@@ -26,12 +28,14 @@ export default class TextAreaComponent extends Component {
                 {(this.state.textareaFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldInstructions}</p> : ""}
                 <textarea 
                     className="form-control" 
-                    rows="10" 
+                    //rows="10"
+                    rows={(this.state.textareaFieldRows) !== "" ? this.state.textareaFieldRows : "8"} 
                     cols="50"  
                     id="textarea" 
                     name={this.state.textareaFieldName} 
                     value={this.state.textareaFieldValue} 
                     placeholder={this.state.textareaFieldPlaceholder}
+                    maxLength={this.state.textareaFieldLimit}
                     onChange={(event)=>{this.setState({textareaFieldValue: event.target.value}); }} 
                 />                
             </div>
@@ -43,12 +47,14 @@ export default class TextAreaComponent extends Component {
                     {(this.state.textareaFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldInstructions}</p> : ""}
                     <td>
                         <textarea 
-                            rows="5" 
+                            //rows="5" 
+                            rows={(this.state.textareaFieldRows) !== "" ? this.state.textareaFieldRows : "5"} 
                             cols="30"  
                             id="textarea" 
                             name={this.state.textareaFieldName} 
                             value={this.state.textareaFieldValue} 
                             placeholder={this.state.textareaFieldPlaceholder}
+                            maxLength={this.state.textareaFieldLimit}
                             onChange={(event)=>{this.setState({textareaFieldValue: event.target.value}); }} 
                         />
                     </td>
@@ -60,12 +66,14 @@ export default class TextAreaComponent extends Component {
                 <label style={{fontWeight: "bold"}} for="textarea">{this.props.textareaFieldLabel}</label>               
                 {(this.state.textareaFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldInstructions}</p> : ""}
                 <textarea 
-                    rows="3" 
+                    //rows="3" 
+                    rows={(this.state.textareaFieldRows) !== "" ? this.state.textareaFieldRows : "3"} 
                     cols="35"  
                     id="textarea" 
                     name={this.state.textareaFieldName} 
                     value={this.state.textareaFieldValue} 
                     placeholder={this.state.textareaFieldPlaceholder}
+                    maxLength={this.state.textareaFieldLimit}
                     onChange={(event)=>{this.setState({textareaFieldValue: event.target.value}); }} 
                 />                
             </div> 
@@ -77,12 +85,14 @@ export default class TextAreaComponent extends Component {
                     {(this.state.textareaFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldInstructions}</p> : ""}
                     <td>
                         <textarea 
-                            rows="5" 
+                            //rows="5"
+                            rows={(this.state.textareaFieldRows) !== "" ? this.state.textareaFieldRows : "5"}  
                             cols="65"  
                             id="textarea" 
                             name={this.state.textareaFieldName} 
                             value={this.state.textareaFieldValue} 
                             placeholder={this.state.textareaFieldPlaceholder}
+                            maxLength={this.state.textareaFieldLimit}
                             onChange={(event)=>{this.setState({textareaFieldValue: event.target.value}); }} 
                         />
                     </td>

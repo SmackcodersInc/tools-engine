@@ -15,6 +15,7 @@ import EmailComponent from './basicComponents/emailComponent.js';
 import UrlComponent from './basicComponents/urlComponent.js';
 import PasswordComponent from './basicComponents/passwordComponent.js';
 import ImageComponent from './contentComponents/imageComponent.js';
+import GalleryComponent from './contentComponents/galleryComponent.js';
 import FileComponent from './contentComponents/fileComponent.js';
 import WysiwygComponent from './contentComponents/wysiwygComponent.js';
 import OembedComponent from './contentComponents/oEmbedComponent.js';
@@ -77,11 +78,25 @@ const move = (source, destination, droppableSource, droppableDestination) => {
 
 const grid = 8;
 
+// const getItemStyle = (isDragging, draggableStyle) => ({
+//     // some basic styles to make the items look a bit nicer
+//     userSelect: 'none',
+//     padding: grid * 2,
+//     margin: `0 0 ${grid}px 0`,
+
+//     // change background colour if dragging
+//     background: isDragging ? '#ffffff' : '#ffffff',
+
+//     // styles we need to apply on draggables
+//     ...draggableStyle
+// });
+
 const getItemStyle = (isDragging, draggableStyle) => ({
     // some basic styles to make the items look a bit nicer
     userSelect: 'none',
-    padding: grid * 2,
+    padding: `8px`,
     margin: `0 0 ${grid}px 0`,
+    fontSize: `15px`,
 
     // change background colour if dragging
     background: isDragging ? '#00a699' : '#cce2e0',
@@ -113,6 +128,7 @@ export default class Index extends Component {
             showRelationalFields: false,
             showJqueryFields: false,
             showLayoutFields: false,
+            showThemeCodeFields: false,
             isPageRefresh: false,
             items: getItems(0),
             selected: getItems(["Text", "TextArea", "Number", "Range", "Url", "Password","Email"]),
@@ -216,6 +232,11 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents); 
                             console.log("Context Display Components", this.context.displayComponents); 
                         }
+                        if(result.draggableId === "Gallery") {
+                            this.context.displayComponents.push({"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
                         if(result.draggableId === "File") {
                             this.context.displayComponents.push({"field_name": "file", "field_index": `file-${this.makeid(5)}`});
                             this.context.setDisplayComponents(this.context.displayComponents); 
@@ -252,7 +273,7 @@ export default class Index extends Component {
                             console.log("Context Display Components", this.context.displayComponents); 
                         }
                         if(result.draggableId === "True/False") {
-                            this.context.displayComponents.push({"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                             console.log("Context Display Components", this.context.displayComponents); 
                         }
@@ -311,6 +332,26 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents); 
                             console.log("Context Display Components", this.context.displayComponents); 
                         }
+                        if(result.draggableId === "Message") {
+                            this.context.displayComponents.push({"field_name": "message", "field_index": `message-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Accordion") {
+                            this.context.displayComponents.push({"field_name": "accordion", "field_index": `accordion-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Tab") {
+                            this.context.displayComponents.push({"field_name": "tab", "field_index": `tab-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
+                        if(result.draggableId === "Group") {
+                            this.context.displayComponents.push({"field_name": "group", "field_index": `group-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                            console.log("Context Display Components", this.context.displayComponents); 
+                        }
                     }
 
                     else {
@@ -355,6 +396,11 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents);
                             console.log("Context Display Components", this.context.displayComponents);
                         }
+                        if(result.draggableId === "Gallery") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
                         if(result.draggableId === "File") {
                             this.context.displayComponents.splice(destination.index, 0, {"field_name": "file", "field_index": `file-${this.makeid(5)}` });
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -382,6 +428,11 @@ export default class Index extends Component {
                         }
                         if(result.draggableId === "Radio Button") {
                             this.context.displayComponents.splice(destination.index, 0, {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                            console.log("Context Display Components", this.context.displayComponents);
+                        }
+                        if(result.draggableId === "Button Group") {
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}` });
                             this.context.setDisplayComponents(this.context.displayComponents);
                             console.log("Context Display Components", this.context.displayComponents);
                         }
@@ -461,7 +512,7 @@ export default class Index extends Component {
                             console.log("Context Display Components", this.context.displayComponents);
                         }
                         if(result.draggableId === "Group") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "tab", "field_index": `tab-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "group", "field_index": `group-${this.makeid(5)}` });
                             this.context.setDisplayComponents(this.context.displayComponents);
                             console.log("Context Display Components", this.context.displayComponents);
                         }
@@ -596,7 +647,7 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["textPlaceholderText"] = response.data.fields[i].placeholder;
                         this.context.displayComponents[i]["textPrepend"] = response.data.fields[i].prepend;
                         this.context.displayComponents[i]["textAppend"] = response.data.fields[i].append;
-                        // this.context.displayComponents[i]["textCharacterLimit"] = response.data.fields[i].maxlength;
+                        this.context.displayComponents[i]["textCharacterLimit"] = response.data.fields[i].maxlength;
                         // this.context.displayComponents[i]["textConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["textWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -618,9 +669,9 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["textAreaPlaceholderText"] = response.data.fields[i].placeholder;
                         this.context.displayComponents[i]["textAreaPrepend"] = response.data.fields[i].prepend;
                         this.context.displayComponents[i]["textAreaAppend"] = response.data.fields[i].append;
-                        // this.context.displayComponents[i]["textAreaCharacterLimit"] = response.data.fields[i].maxlength;                        
-                        // this.context.displayComponents[i]["textAreaRows"] = response.data.fields[i].rows;
-                        this.context.displayComponents[i]["textAreaNewLines"] = {"label": response.data.fields[i].newlines, "value": response.data.fields[i].newlines};
+                        this.context.displayComponents[i]["textAreaCharacterLimit"] = response.data.fields[i].character_limit;                        
+                        this.context.displayComponents[i]["textAreaRows"] = response.data.fields[i].rows;
+                        // this.context.displayComponents[i]["textAreaNewLines"] = {"label": response.data.fields[i].newlines, "value": response.data.fields[i].newlines};
                         // this.context.displayComponents[i]["textAreaConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["textareaWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -753,6 +804,27 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["imageFileType"] = response.data.fields[i].allowed_file_types;
                         // this.context.displayComponents[i]["imageConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("image").click();
+                    }
+                    if(response.data.fields[i].type === "gallery") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["galleryLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["galleryName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["galleryInstructions"] = response.data.fields[i].instructions;
+                        this.context.displayComponents[i]["galleryRequired"] = response.data.fields[i].required;
+                        this.context.displayComponents[i]["galleryReturnFormat"] = response.data.fields[i].return_format;
+                        this.context.displayComponents[i]["galleryPreviewSize"] = response.data.fields[i].preview_size;
+                        // this.context.displayComponents[i]["galleryLibrary"] = response.data.fields[i].library;                        
+                        // this.context.displayComponents[i]["galleryMinimum"] = response.data.fields[i].minimum;
+                        // this.context.displayComponents[i]["galleryMaximum"] = response.data.fields[i].maximum;
+                        this.context.displayComponents[i]["galleryFileType"] = response.data.fields[i].allowed_file_types;
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
                         // this.setState({isPageRefresh: true});

@@ -1,0 +1,283 @@
+import React, { Component } from 'react';
+import Select from 'react-select';
+import { AppContext } from '../../context.js';
+
+export default class GalleryComponent extends Component {
+    static contextType = AppContext;
+    constructor(props) {
+        super(props);
+		this.state = {
+            showGalleryComponentFields: false,
+            toggleDisplay: "no",
+            showCloseField: false
+        },
+        this.optionsGalleryPreviewSize = [
+            {
+                options: [  
+                    { label: "Thumbnail (150 x 150)", value: "thumbnail" },              
+                    { label: "Medium (300 x 300)", value: "medium" },                    
+                    { label: "Large (1024 X 1024)", value: "large" },
+                    { label: "Medium_large", value: "medium_large" },
+                    { label: "Post Thumbnail(1200 x 9999)", value: "post_thumbnail" },
+                    { label: "Full Size", value: "full_size" },
+                ]
+            },
+        ];
+
+        this.optionsGalleryAllowedFileTypes = [
+            {
+                options: [  
+                    { label: "jpeg/jpg", value: "image/jpeg" },                                  
+                    { label: "png", value: "image/png" },
+                    { label: "gif", value: "image/gif" },
+                ]
+            },
+        ];
+    }
+
+    render() {
+        return(
+            <div className="border rounded mx-auto my-auto" id="text" style={{boxShadow: "5px 10px #888888"}}>
+                <div className="float-left">
+                    <label className="px-2 py-2 mx-1 my-1" for="gallery"><b>Gallery</b></label><br></br>
+                </div>
+                <div className="float-right d-flex flex-row-reverse">
+                    <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
+                        aria-hidden="true" 
+                        onClick={(event) => {
+                                            this.context.displayComponents.splice(this.props.galleryIndex, 1); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                }
+                    ></i>
+                    <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
+                        aria-hidden="true" 
+                        onClick={(event) => { 
+                                                if(this.state.showCloseField) { 
+                                                    this.setState({showCloseField: false}); 
+                                                } 
+                                                else { 
+                                                    this.setState({showCloseField: true}); 
+                                                } 
+                                                (this.state.showGalleryComponentFields) ? 
+                                                    this.setState({showGalleryComponentFields: false}) : 
+                                                    this.setState({showGalleryComponentFields: true})
+                                            }
+                                } 
+                    ></i>
+                    <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
+                        onClick={(event) => {
+                                            this.context.displayComponents.splice(this.props.galleryIndex, 0, {"field_name": "gallery"}); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                }
+                    ></i>
+                </div>
+                <input 
+                    className="form-control" 
+                    type="text" 
+                    id="gallery" 
+                    name="gallery" 
+                    style={{display: (this.state.showGalleryComponentFields) ? "none" : "block"}} 
+                />
+                {(this.state.showGalleryComponentFields) ?
+                <div className="container bg-light mt-5 pt-3">
+                    <div className="row justify-content-md-center">
+                        <div className="col-md-12 text-center">
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="gallerylabel"><b>Field Label</b></label>
+                                <input 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                    type="text" 
+                                    id="gallerylabel" 
+                                    name="gallerylabel"
+                                    placeholder="Field Label"
+                                    value={this.context.displayComponents[this.props.galleryIndex]["galleryLabel"] } 
+                                    onChange={(event) => {
+                                                            this.context.displayComponents[this.props.galleryIndex]["galleryLabel"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                        }
+                                            }
+                                /><br></br>
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="galleryname"><b>Field Name</b></label>
+                                <input 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                    type="text" 
+                                    id="galleryname" 
+                                    placeholder="Field Name"
+                                    name="galleryname" 
+                                    value={this.context.displayComponents[this.props.galleryIndex]["galleryname"] } 
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.galleryIndex]["galleryName"]);
+                                        if(this.context.displayComponents[this.props.galleryIndex]["galleryName"] === "" || this.context.displayComponents[this.props.galleryIndex]["galleryName"] === undefined) {
+                                            this.context.displayComponents[this.props.galleryIndex]["galleryName"] = this.context.displayComponents[this.props.galleryIndex]["galleryLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
+                                    onChange={(event) => {
+                                                            this.context.displayComponents[this.props.galleryIndex]["galleryName"] = event.target.value;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                        }
+                                            }
+                                /><br></br>
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="galleryrequired"><b>Required</b></label>
+                                <input 
+                                    type="checkbox" 
+                                    className="mt-1 ml-2"
+                                    id="galleryrequired" 
+                                    name="galleryrequired" 
+                                    value={this.context.displayComponents[this.props.galleryIndex]["galleryRequired"] } 
+                                    onClick={(event)=>{ 
+                                                        this.context.displayComponents[this.props.galleryIndex]["galleryRequired"] = event.target.checked; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents);
+                                                    }
+                                            } 
+                                /><br></br>
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label for="galleryinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <textarea 
+                                    className="form-control text-center" 
+                                    id="galleryinstructions" 
+                                    name="galleryinstructions" rows="4" cols="25"
+                                    value={this.context.displayComponents[this.props.galleryIndex]["galleryInstructions"] } 
+                                    onChange={(event)=>{ 
+                                                        this.context.displayComponents[this.props.galleryIndex]["galleryInstructions"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                            } 
+                                /><br></br>
+                            </div> 
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
+                                
+                                    <input 
+                                        type="radio" 
+                                        className="mt-1"
+                                        id="galleryarrayreturnvalue" 
+                                        value="galleryarrayreturnvalue" 
+                                        checked={this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryArray"]} 
+                                        onClick={(event) => { 
+                                                            if(event.target.checked){
+                                                                this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryArray"] = event.target.checked; 
+                                                                this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryUrl"] = false; 
+                                                                this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryId"] = false; 
+                                                                this.context.displayComponents[this.props.galleryIndex]["galleryReturnFormat"] = [
+                                                                    { "galleryArray": this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryArray"] },
+                                                                    { "galleryUrl": this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryUrl"] },
+                                                                    { "galleryId": this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryId"] }
+                                                                ]
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                            }
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                        }
+                                                }
+                                    />
+                                <label for="galleryarrayreturnvalue">Gallery Array</label>
+                                
+                                <input 
+                                    type="radio" 
+                                    className="mt-1 ml-"
+                                    id="galleryurlreturnvalue" 
+                                    value="galleryurlreturnvalue"
+                                    checked={this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryUrl"]}
+                                    onClick={(event) => { 
+                                                            if(event.target.checked) { 
+                                                                this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryUrl"] = event.target.checked; 
+                                                                this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryId"] = false; 
+                                                                this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryArray"] = false; 
+                                                                this.context.displayComponents[this.props.galleryIndex]["galleryReturnFormat"] = [
+                                                                    { "galleryArray": this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryArray"] },
+                                                                    { "galleryUrl": this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryUrl"] },
+                                                                    { "galleryId": this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryId"] }
+                                                                ]
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                            }
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                        }
+                                            } 
+                                />
+                                <label for="galleryurlreturnvalue">Gallery url</label>
+                            
+                                <input 
+                                    type="radio" 
+                                    className="mt-1 ml-1"
+                                    id="galleryidarrayreturnvalue" 
+                                    value="galleryidarrayreturnvalue"
+                                    checked={this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryId"]} 
+                                    onClick={(event) => { 
+                                                        if(event.target.checked){
+                                                            this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryId"] = event.target.checked; 
+                                                            this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryArray"] = false; 
+                                                            this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryUrl"] = false; 
+                                                            this.context.displayComponents[this.props.galleryIndex]["galleryReturnFormat"] = [
+                                                                { "galleryArray": this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryArray"] },
+                                                                { "galleryUrl": this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryUrl"] },
+                                                                { "galleryId": this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryId"] }
+                                                            ]
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                        }
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                            } 
+                                />
+                                <label for="galleryidarrayreturnvalue">Gallery id</label>
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Preview Size</b></label>
+                                <Select 
+                                    className="col-md-8"
+                                    options={this.optionsGalleryPreviewSize} 
+                                    value={this.context.displayComponents[this.props.galleryIndex]["galleryPreviewSize"] }
+                                    onChange={(value) => { 
+                                                        this.context.displayComponents[this.props.galleryIndex]["galleryPreviewSize"] = value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); }}>
+                                </Select>
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="galleryfiletype"><b>Allowed file types</b></label>
+                                <Select 
+                                    className="col-md-8"
+                                    options={this.optionsGalleryAllowedFileTypes} 
+                                    value={this.context.displayComponents[this.props.galleryIndex]["galleryFileType"] }
+                                    isMulti={true}
+                                    onChange={(value) => { 
+                                                        this.context.displayComponents[this.props.galleryIndex]["galleryFileType"] = value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                        }}>
+                                </Select>
+                                <br></br>
+                            </div>
+                            <button 
+                                type="button" 
+                                className="btn btn-light btn-sm border float-right text-center" 
+                                style={{backgroundColor: "#00a699",color: "white"}}
+                                onClick={(event)=>{ 
+                                                    this.setState({ showCloseField: false}); 
+                                                    (this.state.showGalleryComponentFields) ? 
+                                                        this.setState({showGalleryComponentFields: false}) : 
+                                                        this.setState({showGalleryComponentFields: true}); 
+                                                }
+                                        } 
+                            >
+                                Close Field
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                : "" 
+                }
+            </div> 
+        );
+    }
+}

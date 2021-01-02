@@ -17,7 +17,8 @@ export default class TextComponent extends Component {
             //textFieldRequiredAlert: this.props.textFieldRequiredAlert,  
             textFieldPrepend: (this.props.textFieldPrepend == null || this.props.textFieldPrepend == '<empty string>') ? "" : this.props.textFieldPrepend,
             textFieldAppend: (this.props.textFieldAppend == null || this.props.textFieldAppend == '<empty string>') ? "" : this.props.textFieldAppend, 
-            textFieldPageType: this.props.textFieldPageType,              
+            textFieldPageType: this.props.textFieldPageType,    
+            textFieldLimit: this.props.textFieldLimit,              
         }    
     }
 
@@ -63,6 +64,7 @@ export default class TextComponent extends Component {
                         name={this.state.textFieldName} 
                         value={this.state.textFieldValue} 
                         placeholder={this.state.textFieldPlaceholder} 
+                        maxLength={this.state.textFieldLimit}
                         onChange={(event)=>{this.setState({textFieldValue: event.target.value}); }} 
                     />  
 
@@ -95,6 +97,7 @@ export default class TextComponent extends Component {
                         name={this.state.textFieldName} 
                         value={this.state.textFieldValue} 
                         placeholder={this.state.textFieldPlaceholder} 
+                        maxLength={this.state.textFieldLimit}
                         onChange={(event)=>{this.setState({textFieldValue: event.target.value}); }} 
                     />  
                     {(this.state.textFieldAppend) !== "" ?
@@ -125,6 +128,7 @@ export default class TextComponent extends Component {
                             name={this.state.textFieldName} 
                             value={this.state.textFieldValue} 
                             placeholder={this.state.textFieldPlaceholder} 
+                            maxLength={this.state.textFieldLimit}
                             onChange={(event)=>{this.setState({textFieldValue: event.target.value}); }} 
                         />   
                         {(this.state.textFieldAppend) !== "" ?
@@ -158,6 +162,7 @@ export default class TextComponent extends Component {
                             name={this.state.textFieldName} 
                             value={this.state.textFieldValue} 
                             placeholder={this.state.textFieldPlaceholder} 
+                            maxLength={this.state.textFieldLimit}
                             onChange={(event)=>{this.setState({textFieldValue: event.target.value}); }} 
                         /> 
                         {(this.state.textFieldAppend) !== "" ?

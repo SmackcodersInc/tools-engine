@@ -28,42 +28,46 @@ export default class DateTimePickerComponent extends Component {
     render() {
         return(
             <div className="border rounded mx-auto my-auto" id="text" style={{boxShadow: "5px 10px #888888"}}>
-                <label for="datetimepicker"><b>Date Time Picker</b></label><br></br>
-                <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
-                    aria-hidden="true" 
-                    onClick={(event) => {
-                                        this.context.displayComponents.splice(this.props.dateTimePickerIndex, 1); 
-                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                    }
-                            }
-                ></i>
-                <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
-                    aria-hidden="true" 
-                    onClick={(event) => { 
-                                        if(this.state.showCloseField) { 
-                                            this.setState({showCloseField: false}); 
-                                        } 
-                                        else { 
-                                            this.setState({showCloseField: true}); 
-                                        } 
-                                        (this.state.showDateTimePickerComponentFields) ? 
-                                            this.setState({showDateTimePickerComponentFields: false}) : 
-                                            this.setState({showDateTimePickerComponentFields: true})
-                                    }
-                            } 
-                ></i>
-                <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
-                    onClick={(event) => {
-                                        this.context.displayComponents.splice(this.props.dateTimePickerIndex, 0, {"field_name": "datetimepicker"}); 
-                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                    }
-                            }
-                ></i>
+                <div className="float-left">
+                    <label className="px-2 py-2 mx-1 my-1" for="datetimepicker"><b>Date Time Picker</b></label><br></br>
+                </div>
+                <div className="float-right d-flex flex-row-reverse">
+                    <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
+                        aria-hidden="true" 
+                        onClick={(event) => {
+                                            this.context.displayComponents.splice(this.props.dateTimePickerIndex, 1); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                }
+                    ></i>
+                    <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
+                        aria-hidden="true" 
+                        onClick={(event) => { 
+                                            if(this.state.showCloseField) { 
+                                                this.setState({showCloseField: false}); 
+                                            } 
+                                            else { 
+                                                this.setState({showCloseField: true}); 
+                                            } 
+                                            (this.state.showDateTimePickerComponentFields) ? 
+                                                this.setState({showDateTimePickerComponentFields: false}) : 
+                                                this.setState({showDateTimePickerComponentFields: true})
+                                        }
+                                } 
+                    ></i>
+                    <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
+                        onClick={(event) => {
+                                            this.context.displayComponents.splice(this.props.dateTimePickerIndex, 0, {"field_name": "datetimepicker"}); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                }
+                    ></i>
+                </div>
                 <input 
                     className="form-control" 
                     type="text" 
-                    id="link" 
-                    name="link" 
+                    id="datetimepicker" 
+                    name="datetimepicker" 
                     style={{display: (this.state.showDateTimePickerComponentFields) ? "none" : "block"}} 
                 />
                 
@@ -167,10 +171,10 @@ export default class DateTimePickerComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <label for="datetimepickerdmydisplayformat">21/03/2020 1:51 pm</label>
-                                        <input type="text" id="datemonthyeardatetimepickerdisplayformat" value="d/m/y g:i a" disabled={true} />
+                                        <label className="mr-1 ml-1" for="datetimepickerdmydisplayformat">21/03/2020 1:51 pm</label>
+                                        <input type="text" size="10" id="datemonthyeardatetimepickerdisplayformat" value="d/m/y g:i a" disabled={true} />
                                     </div>
-                                    <div className="d-flex">
+                                    <div className="d-flex mt-1">
                                         <input 
                                             type="radio" 
                                             className="mt-1"
@@ -191,10 +195,10 @@ export default class DateTimePickerComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <label for="datetimepickermdydisplayformat">03/21/2020 1:51pm</label>
-                                        <input type="text" id="monthdateyeardatetimepickerdisplayformat" value="m/d/y g:i a" disabled={true} />
+                                        <label className="mr-1 ml-1" for="datetimepickermdydisplayformat">03/21/2020 1:51pm</label>
+                                        <input type="text" size="10" id="monthdateyeardatetimepickerdisplayformat" value="m/d/y g:i a" disabled={true} />
                                     </div>
-                                    <div className="d-flex">
+                                    <div className="d-flex mt-1">
                                         <input 
                                             type="radio" 
                                             className="mt-1"
@@ -215,10 +219,10 @@ export default class DateTimePickerComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <label for="datetimepickerfjydisplayformat">March 21, 2020 1:51pm</label>
-                                        <input type="text" id="fullmonthdayyeardatetimepickerdisplayformat" value="F j, Y g:i a" disabled={true} />
+                                        <label className="mr-1 ml-1" for="datetimepickerfjydisplayformat">March 21, 2020 1:51pm</label>
+                                        <input type="text" size="10" id="fullmonthdayyeardatetimepickerdisplayformat" value="F j, Y g:i a" disabled={true} />
                                     </div>
-                                    <div className="d-flex">
+                                    <div className="d-flex mt-1">
                                         <input 
                                             type="radio" 
                                             className="mt-1"
@@ -239,10 +243,10 @@ export default class DateTimePickerComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <label for="datetimepickerymddisplayformat">2020-03-21 13:51:48</label>
-                                        <input type="text" id="yearmonthdaydatetimepickerdisplayformat" value="Y-m-d H:i s" disabled={true} />
+                                        <label className="mr-1 ml-1" for="datetimepickerymddisplayformat">2020-03-21 13:51:48</label>
+                                        <input type="text" size="10" id="yearmonthdaydatetimepickerdisplayformat" value="Y-m-d H:i s" disabled={true} />
                                     </div>
-                                    <div className="d-flex">
+                                    <div className="d-flex mt-1">
                                         <input 
                                             type="radio" 
                                             className="mt-1"
@@ -262,10 +266,11 @@ export default class DateTimePickerComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <label for="datetimepickercustomdisplayformat">custom</label>
+                                        <label className="mr-1 ml-1" for="datetimepickercustomdisplayformat">custom</label>
                                         <input 
                                             type="text" 
                                             id="datemonthyearcustomdisplayformat" 
+                                            size="15"
                                             placeholder={this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerDateMonthYearDisplayFormat"]} 
                                             value={(this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerCheckedCustomDateMonthYearDisplayFormat"]) ? this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerDateMonthYearDisplayFormat"] : ""} 
                                             onChange={(event) => { 
@@ -304,10 +309,10 @@ export default class DateTimePickerComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <label for="datetimepickerdmyreturnformat">21/03/2020 1:51 pm</label>
-                                        <input type="text" id="datemonthyeardatetimepickereturnformat" value="d/m/y g:i a" disabled={true} />
+                                        <label className="mr-1 ml-1" for="datetimepickerdmyreturnformat">21/03/2020 1:51 pm</label>
+                                        <input type="text" size="10" id="datemonthyeardatetimepickereturnformat" value="d/m/y g:i a" disabled={true} />
                                     </div>
-                                    <div className="d-flex">
+                                    <div className="d-flex mt-1">
                                         <input 
                                             type="radio" 
                                             className="mt-1"
@@ -328,10 +333,10 @@ export default class DateTimePickerComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <label for="datetimepickermdyreturnformat">03/21/2020 1:51pm</label>
-                                        <input type="text" id="monthdateyeardatetimepickerreturnformat" value="m/d/y g:i a" disabled={true} />
+                                        <label className="ml-1 mr-1" for="datetimepickermdyreturnformat">03/21/2020 1:51pm</label>
+                                        <input type="text" size="10" id="monthdateyeardatetimepickerreturnformat" value="m/d/y g:i a" disabled={true} />
                                     </div>
-                                    <div className="d-flex">
+                                    <div className="d-flex mt-1">
                                         <input 
                                             type="radio" 
                                             className="mt-1"
@@ -352,10 +357,10 @@ export default class DateTimePickerComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <label for="datetimepickerfjyreturnformat">March 21, 2020 1:51pm</label>
-                                        <input type="text" id="fullmonthdayyeardatetimepickerreturnformat" value="F j, Y g:i a" disabled={true} />
+                                        <label className="ml-1 mr-1" for="datetimepickerfjyreturnformat">March 21, 2020 1:51pm</label>
+                                        <input type="text" size="10" id="fullmonthdayyeardatetimepickerreturnformat" value="F j, Y g:i a" disabled={true} />
                                     </div>
-                                    <div className="d-flex">
+                                    <div className="d-flex mt-1">
                                         <input 
                                             type="radio" 
                                             className="mt-1"
@@ -376,10 +381,10 @@ export default class DateTimePickerComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <label for="datetimepickerymdreturnformat">2020-03-21 13:51:48</label>
-                                        <input type="text" id="yearmonthdaydatetimepickerreturnformat" value="Y-m-d H:i s" disabled={true} />
+                                        <label className="ml-1 mr-1" for="datetimepickerymdreturnformat">2020-03-21 13:51:48</label>
+                                        <input type="text" size="10" id="yearmonthdaydatetimepickerreturnformat" value="Y-m-d H:i s" disabled={true} />
                                     </div>
-                                    <div className="d-flex">
+                                    <div className="d-flex mt-1">
                                         <input 
                                             type="radio" 
                                             className="mt-1"
@@ -399,10 +404,11 @@ export default class DateTimePickerComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <label for="datetimepickercustomreturnformat">custom</label>
+                                        <label className="ml-1 mr-1" for="datetimepickercustomreturnformat">custom</label>
                                         <input 
                                             type="text" 
                                             id="datemonthyearcustomreturnformat" 
+                                            size="15"
                                             placeholder={this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerDateMonthYearReturnFormat"]} 
                                             value={(this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerCheckedCustomDateMonthYearReturnFormat"]) ? this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerDateMonthYearReturnFormat"] : ""} 
                                             onChange={(event) => { 

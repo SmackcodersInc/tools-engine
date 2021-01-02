@@ -16,37 +16,41 @@ export default class CheckboxComponent extends Component {
     render() {
         return(
             <div className="border rounded mx-auto my-auto" id="text" style={{boxShadow: "5px 10px #888888"}}>
-                <label for="checkbox"><b>Checkbox</b></label><br></br>
-                <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1" 
-                    aria-hidden="true" 
-                    onClick={(event) => {
-                                            this.context.displayComponents.splice(this.props.checkboxIndex, 1); 
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                        }
-                            }
-                />
-                <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1"
-                    aria-hidden="true" 
-                    onClick={(event) => { 
-                                            if(this.state.showCloseField) { 
-                                                this.setState({showCloseField: false}); 
-                                            } 
-                                            else { 
-                                                this.setState({showCloseField: true}); 
-                                            } 
-                                            (this.state.showCheckboxComponentFields) ? 
-                                                this.setState({showCheckboxComponentFields: false}) : 
-                                                this.setState({showCheckboxComponentFields: true})
-                                        }
-                            } 
-                />
-                <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
-                    onClick={(event) => {
-                                            this.context.displayComponents.splice(this.props.checkboxIndex, 0, {"field_name": "checkbox"}); 
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                        }
-                            }
-                />
+                <div className="float-left">
+                    <label className="px-2 py-2 mx-1 my-1" for="checkbox"><b>Checkbox</b></label><br></br>
+                </div>
+                <div className="float-right d-flex flex-row-reverse">
+                    <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1" 
+                        aria-hidden="true" 
+                        onClick={(event) => {
+                                                this.context.displayComponents.splice(this.props.checkboxIndex, 1); 
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                            }
+                                }
+                    />
+                    <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1"
+                        aria-hidden="true" 
+                        onClick={(event) => { 
+                                                if(this.state.showCloseField) { 
+                                                    this.setState({showCloseField: false}); 
+                                                } 
+                                                else { 
+                                                    this.setState({showCloseField: true}); 
+                                                } 
+                                                (this.state.showCheckboxComponentFields) ? 
+                                                    this.setState({showCheckboxComponentFields: false}) : 
+                                                    this.setState({showCheckboxComponentFields: true})
+                                            }
+                                } 
+                    />
+                    <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
+                        onClick={(event) => {
+                                                this.context.displayComponents.splice(this.props.checkboxIndex, 0, {"field_name": "checkbox"}); 
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                            }
+                                }
+                    />
+                </div>
                 <input type="text" 
                         className="form-control" 
                         id="checkbox" 

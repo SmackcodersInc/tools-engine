@@ -26,37 +26,41 @@ export default class FileComponent extends Component {
     render() {
         return(
             <div className="border rounded mx-auto my-auto" id="text" style={{boxShadow: "5px 10px #888888"}}>
-                <label for="file"><b>File</b></label><br></br>
-                <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
-                    aria-hidden="true" 
-                    onClick={(event) => {
-                                        this.context.displayComponents.splice(this.props.fileIndex, 1); 
-                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                    }
-                            }
-                ></i>
-                <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
-                    aria-hidden="true" 
-                    onClick={(event) => { 
-                                            if(this.state.showCloseField) { 
-                                                this.setState({showCloseField: false}); 
-                                            } 
-                                            else { 
-                                                this.setState({showCloseField: true}); 
-                                            }
-                                            (this.state.showFileComponentFields) ? 
-                                                this.setState({showFileComponentFields: false}) : 
-                                                this.setState({showFileComponentFields: true})
+                <div className="float-left">
+                    <label className="px-2 py-2 mx-1 my-1" for="file"><b>File</b></label><br></br>
+                </div>
+                <div className="float-right d-flex flex-row-reverse">
+                    <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
+                        aria-hidden="true" 
+                        onClick={(event) => {
+                                            this.context.displayComponents.splice(this.props.fileIndex, 1); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
                                         }
-                            } 
-                ></i>
-                <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
-                    onClick={(event) => {
-                                        this.context.displayComponents.splice(this.props.fileIndex, 0, {"field_name": "file"}); 
-                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                    }
-                            }
-                ></i>
+                                }
+                    ></i>
+                    <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
+                        aria-hidden="true" 
+                        onClick={(event) => { 
+                                                if(this.state.showCloseField) { 
+                                                    this.setState({showCloseField: false}); 
+                                                } 
+                                                else { 
+                                                    this.setState({showCloseField: true}); 
+                                                }
+                                                (this.state.showFileComponentFields) ? 
+                                                    this.setState({showFileComponentFields: false}) : 
+                                                    this.setState({showFileComponentFields: true})
+                                            }
+                                } 
+                    ></i>
+                    <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
+                        onClick={(event) => {
+                                            this.context.displayComponents.splice(this.props.fileIndex, 0, {"field_name": "file"}); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                }
+                    ></i>
+                </div>
                 <input 
                     className="form-control" 
                     type="text" 
@@ -166,7 +170,7 @@ export default class FileComponent extends Component {
                                                         }
                                                 }
                                     />
-                                <label for="filearrayreturnvalue">File Array</label>
+                                <label className="mt-1" for="filearrayreturnvalue">File Array</label>
                                 
                                 <input 
                                     type="radio" 
@@ -190,7 +194,7 @@ export default class FileComponent extends Component {
                                                     }
                                             } 
                                 />
-                                <label for="fileurlreturnvalue">File url</label>
+                                <label className="mt-1" for="fileurlreturnvalue">File url</label>
                             
                                 <input 
                                     type="radio" 
@@ -214,7 +218,7 @@ export default class FileComponent extends Component {
                                                     }
                                             } 
                                 />
-                                <label for="fileidarrayreturnvalue">File id</label>
+                                <label className="mt-1" for="fileidarrayreturnvalue">File id</label>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Library</b></label><br></br>

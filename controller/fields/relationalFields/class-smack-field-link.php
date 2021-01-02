@@ -1,0 +1,43 @@
+<?php
+
+namespace Smackcoders\ULTIMATECF;
+// If this file is called directly, abort.
+if ( ! defined( 'ABSPATH' ) ) {
+	die;
+}
+
+class SmackFieldLink
+{
+	protected static $instance = null;
+	protected static $helperInst = null;
+
+	public static function getInstance() {
+		if ( null == self::$instance ) {
+			self::$instance = new self;
+			self::$helperInst = SmackFieldHelper::getInstance();
+		}
+		return self::$instance;
+	}
+
+	public function render_link_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
+		$link_id = "wp-ultimate-custom-fields-link-" . $field['key'];
+		if(empty($smack_field_value)){
+			$smack_field_value = array(array('url' => ''),
+								array('title' => ''),
+								array('target' => '')
+							);
+		}
+
+		$get_titles = self::$helperInst->get_all_post_titles('link');
+		?><div 
+				id="<?php echo $link_id ?>" 
+				data-name="<?php echo $smack_field_name ?>" 
+				data-label="<?php echo $smack_field_label ?>" 
+				data-value="<?php echo htmlspecialchars(json_encode($smack_field_value), ENT_QUOTES, 'UTF-8'); ?>" 
+				data-instructions="<?php echo $smack_field_instructions ?>"
+				data-params="<?php echo htmlspecialchars(json_encode($get_titles), ENT_QUOTES, 'UTF-8'); ?>"
+				data-page-type="<?php echo $page_type ?>">
+			</div>
+		<?php	
+	}
+}

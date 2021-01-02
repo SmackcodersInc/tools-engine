@@ -39,6 +39,7 @@ require_once(__DIR__.'/admin-functions.php');
 require_once(__DIR__.'/plugin.php');
 
 require_once(__DIR__.'/smack-theme-functions.php');
+require_once(__DIR__.'/smack-theme-code.php');
 
 add_filter( 'page_row_actions', 'Smackcoders\\ULTIMATECF\\remove_row_actions', 10, 2 );
 add_action('wp_ajax_smack_duplicate','Smackcoders\\ULTIMATECF\\smack_duplicate');
@@ -170,6 +171,38 @@ foreach ($ctrlViewExtensions as $ctrlViewExtensionVal) {
 	require_once $ctrlViewExtensionVal;
 }
 
+require_once(__DIR__ . '/controller/fields/class-smack-helper.php');
+
+$basicFieldsViewExtensions = glob(__DIR__ . '/controller/fields/basicFields/*.php');
+foreach ($basicFieldsViewExtensions as $basicFielViewExtensionVal) {
+	require_once $basicFielViewExtensionVal;
+}
+
+$choiceFieldsViewExtensions = glob(__DIR__ . '/controller/fields/choiceFields/*.php');
+foreach ($choiceFieldsViewExtensions as $choiceFielViewExtensionVal) {
+	require_once $choiceFielViewExtensionVal;
+}
+
+$contentFieldsViewExtensions = glob(__DIR__ . '/controller/fields/contentFields/*.php');
+foreach ($contentFieldsViewExtensions as $contentFielViewExtensionVal) {
+	require_once $contentFielViewExtensionVal;
+}
+
+$jqueryFieldsViewExtensions = glob(__DIR__ . '/controller/fields/jqueryFields/*.php');
+foreach ($jqueryFieldsViewExtensions as $jqueryFielViewExtensionVal) {
+	require_once $jqueryFielViewExtensionVal;
+}
+
+$layoutFieldsViewExtensions = glob(__DIR__ . '/controller/fields/layoutFields/*.php');
+foreach ($layoutFieldsViewExtensions as $layoutFielViewExtensionVal) {
+	require_once $layoutFielViewExtensionVal;
+}
+
+$relationalFieldsViewExtensions = glob(__DIR__ . '/controller/fields/relationalFields/*.php');
+foreach ($relationalFieldsViewExtensions as $relationalFielViewExtensionVal) {
+	require_once $relationalFielViewExtensionVal;
+}
+
 /**
  * Plugin Init Function 
  */
@@ -182,6 +215,7 @@ function pluginInit() {
 	UltimateHelper::getInstance();
 	UltimateFields::getInstance();
 	PostView::getInstance();
+	SmackThemeCode::getInstance();
 }
 
 function specific_enqueue($hook_suffix){
