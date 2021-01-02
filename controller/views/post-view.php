@@ -887,6 +887,7 @@ class PostView
 		//$fields = array_filter( $fields );
 		
 		if( $fields ) {
+			?><div id="wp-ultimate-test-add-field"></div><?php
 			foreach( $fields as $field ) { 
 				/*if( $field['value'] === null ) {
 					$field['value'] = self::$instance->getValue( $post_id, $field );
