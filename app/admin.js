@@ -177,6 +177,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <ModalComponent 
+                            groupId={document.getElementById(divTagNames[i].id).getAttribute('data-id')}
                         />
                     </AppProvider>
                             

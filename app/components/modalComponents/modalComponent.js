@@ -1,5 +1,6 @@
 import React, { useState, Component } from 'react';
 import { AppContext } from '../../context.js';
+import axios from 'axios';
 import Select from "react-select";
 import Modal from 'react-modal';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
@@ -121,6 +122,7 @@ export default class ModalComponent extends Component {
     constructor(props) {
         super(props);
 	    	this.state = {
+                groupId: this.props.groupId,
                 showModal: false,
                 showBasicFields: true,
                 showAdvancedFields: false,
@@ -133,6 +135,10 @@ export default class ModalComponent extends Component {
 
             this.handleOpenModal = this.handleOpenModal.bind(this);
             this.handleCloseModal = this.handleCloseModal.bind(this);
+    }
+
+    componentDidMount() {
+        console.log("Group ID", this.state.groupId);
     }
 
     id2List = {
@@ -532,7 +538,7 @@ export default class ModalComponent extends Component {
 
             }
 
-            }
+        }
         
     };
 
@@ -544,6 +550,688 @@ export default class ModalComponent extends Component {
         this.setState({ showModal: false });
     }
 
+    async getGroupCustomFields(groupID) {
+        console.log("GroupID", groupID)
+        var formData = new FormData();
+        formData.set('action', 'smack_group_add_fields');
+        formData.set('group_id', groupID);
+
+        try {
+            const response = await axios({
+                method: 'post',
+                url: ajaxurl,
+                data: formData,
+                config: { headers: { 'Content-Type': 'multipart/form-data' } }
+            });
+
+            if(response.status === 200) {
+                console.log("Ajax Response", response.data);
+                for(var i=0; i<response.data.fields.length; i++) {
+                    console.log('data type', response.data.fields[i].type);
+                    if(response.data.fields[i].type === "textfield") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["textLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["textName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["textInstructions"] = response.data.fields[i].instructions;
+                        this.context.displayComponents[i]["textRequired"] = response.data.fields[i].required;
+                        this.context.displayComponents[i]["textDefaultValue"] = response.data.fields[i].default_value;
+                        this.context.displayComponents[i]["textPlaceholderText"] = response.data.fields[i].placeholder;
+                        this.context.displayComponents[i]["textPrepend"] = response.data.fields[i].prepend;
+                        this.context.displayComponents[i]["textAppend"] = response.data.fields[i].append;
+                        this.context.displayComponents[i]["textCharacterLimit"] = response.data.fields[i].maxlength;
+                        // this.context.displayComponents[i]["textConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["textWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("textfield").click();
+                    }
+                    if(response.data.fields[i].type === "textarea") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["textAreaLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["textAreaName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["textAreaInstructions"] = response.data.fields[i].instructions;
+                        this.context.displayComponents[i]["textAreaRequired"] = response.data.fields[i].required;
+                        this.context.displayComponents[i]["textAreaDefaultValue"] = response.data.fields[i].default_value;
+                        this.context.displayComponents[i]["textAreaPlaceholderText"] = response.data.fields[i].placeholder;
+                        this.context.displayComponents[i]["textAreaPrepend"] = response.data.fields[i].prepend;
+                        this.context.displayComponents[i]["textAreaAppend"] = response.data.fields[i].append;
+                        this.context.displayComponents[i]["textAreaCharacterLimit"] = response.data.fields[i].character_limit;                        
+                        this.context.displayComponents[i]["textAreaRows"] = response.data.fields[i].rows;
+                        // this.context.displayComponents[i]["textAreaNewLines"] = {"label": response.data.fields[i].newlines, "value": response.data.fields[i].newlines};
+                        // this.context.displayComponents[i]["textAreaConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["textareaWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("textarea").click();
+                    }
+                    if(response.data.fields[i].type === "number") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["numberLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["numberName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["numberInstructions"] = response.data.fields[i].instructions;
+                        this.context.displayComponents[i]["numberRequired"] = response.data.fields[i].required;
+                        this.context.displayComponents[i]["numberDefaultValue"] = response.data.fields[i].default_value;
+                        this.context.displayComponents[i]["numberPlaceholderText"] = response.data.fields[i].placeholder;
+                        this.context.displayComponents[i]["numberPrepend"] = response.data.fields[i].prepend;
+                        this.context.displayComponents[i]["numberAppend"] = response.data.fields[i].append;
+                        // this.context.displayComponents[i]["numberMinimumValue"] = response.data.fields[i].minimum_value; 
+                        // this.context.displayComponents[i]["numberMaximumValue"] = response.data.fields[i].maximum_value;
+                        // this.context.displayComponents[i]["numberStepSize"] = response.data.fields[i].step_size;                    
+                        // this.context.displayComponents[i]["numberConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["numberWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("number").click();
+                    }
+                    if(response.data.fields[i].type === "range") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["rangeLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["rangeName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["rangeInstructions"] = response.data.fields[i].instructions;
+                        this.context.displayComponents[i]["rangeRequired"] = response.data.fields[i].required;
+                        this.context.displayComponents[i]["rangeDefaultValue"] = response.data.fields[i].default_value;
+                        // this.context.displayComponents[i]["rangeMinimumValue"] = response.data.fields[i].minimum_value; 
+                        // this.context.displayComponents[i]["rangeMaximumValue"] = response.data.fields[i].maximum_value;
+                        // this.context.displayComponents[i]["rangeStepSize"] = response.data.fields[i].step_size; 
+                        this.context.displayComponents[i]["rangePrepend"] = response.data.fields[i].prepend;
+                        this.context.displayComponents[i]["rangeAppend"] = response.data.fields[i].append;            
+                        // this.context.displayComponents[i]["rangeConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["rangeWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("range").click();
+                    }
+                    if(response.data.fields[i].type === "email") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["emailLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["emailName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["emailInstructions"] = response.data.fields[i].instructions;
+                        this.context.displayComponents[i]["emailRequired"] = response.data.fields[i].required;
+                        this.context.displayComponents[i]["emailDefaultValue"] = response.data.fields[i].default_value;
+                        this.context.displayComponents[i]["emailPlaceholderText"] = response.data.fields[i].placeholder;
+                        this.context.displayComponents[i]["emailPrepend"] = response.data.fields[i].prepend;
+                        this.context.displayComponents[i]["emailAppend"] = response.data.fields[i].append;
+                        // this.context.displayComponents[i]["emailConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["emailWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("email").click();
+                    }
+                    if(response.data.fields[i].type === "url") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["urlLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["urlName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["urlInstructions"] = response.data.fields[i].instructions;
+                        this.context.displayComponents[i]["urlRequired"] = response.data.fields[i].required;
+                        this.context.displayComponents[i]["urlDefaultValue"] = response.data.fields[i].default_value;
+                        this.context.displayComponents[i]["urlPlaceholderText"] = response.data.fields[i].placeholder;
+                        // this.context.displayComponents[i]["urlConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["urlWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("url").click();
+                    }
+                    if(response.data.fields[i].type === "password") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["passwordLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["passwordName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["passwordInstructions"] = response.data.fields[i].instructions;
+                        this.context.displayComponents[i]["passwordRequired"] = response.data.fields[i].required;
+                        this.context.displayComponents[i]["passwordPlaceholderText"] = response.data.fields[i].placeholder;
+                        this.context.displayComponents[i]["passwordPrepend"] = response.data.fields[i].prepend;
+                        this.context.displayComponents[i]["passwordAppend"] = response.data.fields[i].append;                        
+                        // this.context.displayComponents[i]["passwwordConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["passwordWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("password").click();
+                    }
+                    if(response.data.fields[i].type === "image") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["imageLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["imageName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["imageInstructions"] = response.data.fields[i].instructions;
+                        this.context.displayComponents[i]["imageRequired"] = response.data.fields[i].required;
+                        this.context.displayComponents[i]["imageReturnFormat"] = response.data.fields[i].return_format;
+                        this.context.displayComponents[i]["imagePreviewSize"] = response.data.fields[i].preview_size;
+                        // this.context.displayComponents[i]["imageLibrary"] = response.data.fields[i].library;                        
+                        // this.context.displayComponents[i]["imageMinimum"] = response.data.fields[i].minimum;
+                        // this.context.displayComponents[i]["imageMaximum"] = response.data.fields[i].maximum;
+                        this.context.displayComponents[i]["imageFileType"] = response.data.fields[i].allowed_file_types;
+                        // this.context.displayComponents[i]["imageConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("image").click();
+                    }
+                    if(response.data.fields[i].type === "gallery") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["galleryLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["galleryName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["galleryInstructions"] = response.data.fields[i].instructions;
+                        this.context.displayComponents[i]["galleryRequired"] = response.data.fields[i].required;
+                        this.context.displayComponents[i]["galleryReturnFormat"] = response.data.fields[i].return_format;
+                        this.context.displayComponents[i]["galleryPreviewSize"] = response.data.fields[i].preview_size;
+                        // this.context.displayComponents[i]["galleryLibrary"] = response.data.fields[i].library;                        
+                        // this.context.displayComponents[i]["galleryMinimum"] = response.data.fields[i].minimum;
+                        // this.context.displayComponents[i]["galleryMaximum"] = response.data.fields[i].maximum;
+                        this.context.displayComponents[i]["galleryFileType"] = response.data.fields[i].allowed_file_types;
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("image").click();
+                    }
+                    if(response.data.fields[i].type === "file") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["fileLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["fileName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["fileInstructions"] = response.data.fields[i].instructions;
+                        this.context.displayComponents[i]["fileRequired"] = response.data.fields[i].required;
+                        this.context.displayComponents[i]["fileReturnFormat"] = response.data.fields[i].return_format;
+                        this.context.displayComponents[i]["imagePreviewSize"] = response.data.fields[i].preview_size;
+                        // this.context.displayComponents[i]["imageLibrary"] = response.data.fields[i].library;                        
+                        // this.context.displayComponents[i]["imageMinimum"] = response.data.fields[i].minimum;
+                        // this.context.displayComponents[i]["imageMaximum"] = response.data.fields[i].maximum;
+                        this.context.displayComponents[i]["imageFileType"] = response.data.fields[i].allowed_file_types;
+                        // this.context.displayComponents[i]["imageConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("file").click();
+                    }
+                    if(response.data.fields[i].type === "oEmbed") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["oEmbedLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["oEmbedName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["oembedInstructions"] = response.data.fields[i].instructions;
+                        this.context.displayComponents[i]["oEmbedRequired"] = response.data.fields[i].required;
+                        this.context.displayComponents[i]["embedSize"] = response.data.fields[i].embed_size;
+                        // this.context.displayComponents[i]["oembedConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("oEmbed").click();
+                    }
+                    if(response.data.fields[i].type === "wysiwyg") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["wysiwygLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["wysiwygName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["wysiwygInstructions"] = response.data.fields[i].instructions;
+                        this.context.displayComponents[i]["wysiwygRequired"] = response.data.fields[i].required;
+                        this.context.displayComponents[i]["wysiwygDefaultValue"] = response.data.fields[i].default_value;
+                        this.context.displayComponents[i]["wysiwygToolbar"] = response.data.fields[i].toolbar;
+                        this.context.displayComponents[i]["wysiwygTabs"] = response.data.fields[i].tabs;                        
+                        this.context.displayComponents[i]["wysiwygShowMediaUploadButtons"] = response.data.fields[i].show_media_upload_buttons;
+                        // this.context.displayComponents[i]["wysiwygDelayInitialization"] = response.data.fields[i].delay_intialization;
+                        // this.context.displayComponents[i]["wysiwygConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("wysiwyg").click();
+                    }
+                    if(response.data.fields[i].type === "select") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["selectLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["selectName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["selectRequired"] = response.data.fields[i].required; 
+                        this.context.displayComponents[i]["selectInstructions"] = response.data.fields[i].instructions; 
+                        this.context.displayComponents[i]["selectChoices"] = response.data.fields[i].choices;
+                        this.context.displayComponents[i]["selectDefaultValue"] = response.data.fields[i].default_value; 
+                        this.context.displayComponents[i]["selectAllowNull"] = response.data.fields[i].allow_null;
+                        this.context.displayComponents[i]["selectMultipleValues"] = response.data.fields[i].select_multiple_values; 
+                        // this.context.displayComponents[i]["selectStylisedUI"] = response.data.fields[i].stylish_ui;
+                        this.context.displayComponents[i]["selectReturnFormat"] = response.data.fields[i].return_format;
+                        // this.context.displayComponents[i]["selectConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["selectWrapperAttributes"] = response.data.fields[i].wrapper;
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("select").click();
+                    }
+                    if(response.data.fields[i].type === "checkbox") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["checkboxLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["checkboxName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["checkboxRequired"] = response.data.fields[i].required; 
+                        this.context.displayComponents[i]["checkboxInstructions"] = response.data.fields[i].instructions; 
+                        this.context.displayComponents[i]["checkboxChoices"] = response.data.fields[i].choices;
+                        // this.context.displayComponents[i]["checkboxAllowCustom"] = response.data.fields[i].allow_custom; 
+                        this.context.displayComponents[i]["checkboxDefaultValue"] = response.data.fields[i].default_value;
+                        this.context.displayComponents[i]["checkboxLayout"] = response.data.fields[i].layout; 
+                        this.context.displayComponents[i]["checkboxToggle"] = response.data.fields[i].toggle;
+                        this.context.displayComponents[i]["checkboxReturnFormat"] = response.data.fields[i].return_value;
+                        // this.context.displayComponents[i]["checkboxConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["checkboxWrapperAttributes"] = response.data.fields[i].wrapper;
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("checkbox").click();
+                    }
+                    if(response.data.fields[i].type === "radiobutton") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["radiobuttonLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["radiobuttonName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["radiobuttonRequired"] = response.data.fields[i].required; 
+                        this.context.displayComponents[i]["radiobuttonInstructions"] = response.data.fields[i].instructions; 
+                        this.context.displayComponents[i]["radiobuttonChoices"] = response.data.fields[i].choices;
+                        this.context.displayComponents[i]["radiobuttonAllownull"] = response.data.fields[i].allow_null; 
+                        this.context.displayComponents[i]["radiobuttonDefault"] = response.data.fields[i].default_value;
+                        this.context.displayComponents[i]["radiobuttonLayout"] = response.data.fields[i].layout; 
+                        // this.context.displayComponents[i]["radiobuttonOther"] = response.data.fields[i].other;
+                        this.context.displayComponents[i]["radiobuttonReturnFormat"] = response.data.fields[i].return_value;
+                        // this.context.displayComponents[i]["radiobuttonConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["radiobuttonWrapperAttributes"] = response.data.fields[i].wrapper;
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("radiobutton").click();
+                    }
+                    if(response.data.fields[i].type === "buttongroup") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["buttonGroupLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["buttonGroupName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["buttonGroupRequired"] = response.data.fields[i].required; 
+                        this.context.displayComponents[i]["buttonGroupInstructions"] = response.data.fields[i].instructions; 
+                        this.context.displayComponents[i]["buttonGroupChoices"] = response.data.fields[i].choices;
+                        this.context.displayComponents[i]["buttonGroupAllowNull"] = response.data.fields[i].allow_null; 
+                        this.context.displayComponents[i]["buttonGroupDefaultValue"] = response.data.fields[i].default_value;
+                        this.context.displayComponents[i]["buttonGroupLayout"] = response.data.fields[i].layout; 
+                        this.context.displayComponents[i]["buttonGroupReturnValue"] = response.data.fields[i].return_value;
+                        // this.context.displayComponents[i]["buttonGroupConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["buttonGroupWrapperAttributes"] = response.data.fields[i].wrapper;
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("buttongroup").click();
+                    }
+                    if(response.data.fields[i].type === "truefalse") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["trueFalseLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["trueFalseName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["trueFalseRequired"] = response.data.fields[i].required; 
+                        this.context.displayComponents[i]["trueFalseInstructions"] = response.data.fields[i].instructions; 
+                        this.context.displayComponents[i]["trueFalseMessage"] = response.data.fields[i].message;
+                        this.context.displayComponents[i]["trueFalseDefault"] = response.data.fields[i].default; 
+                        // this.context.displayComponents[i]["trueFalseStylisedUi"] = response.data.fields[i].stylised_ui;
+                        // this.context.displayComponents[i]["trueFalseConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["trueFalseWrapperAttributes"] = response.data.fields[i].wrapper;
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("truefalse").click();
+                    }
+                    if(response.data.fields[i].type === "link") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["linkLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["linkName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["linkRequired"] = response.data.fields[i].required; 
+                        this.context.displayComponents[i]["linkInstructions"] = response.data.fields[i].instructions; 
+                        this.context.displayComponents[i]["linkReturnValue"] = response.data.fields[i].return_value;
+                        // this.context.displayComponents[i]["linkConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["linkWrapperAttributes"] = response.data.fields[i].wrapper;
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("link").click();
+                    }
+                    if(response.data.fields[i].type === "postobject") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["postObjectLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["postObjectName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["postObjectRequired"] = response.data.fields[i].required; 
+                        this.context.displayComponents[i]["postObjectInstructions"] = response.data.fields[i].instructions; 
+                        this.context.displayComponents[i]["postObjectFilterByPostType"] = response.data.fields[i].filter_by_post_type;
+                        this.context.displayComponents[i]["postObjectAllowNull"] = response.data.fields[i].allow_null; 
+                        this.context.displayComponents[i]["postObjectFilterByTaxonomy"] = response.data.fields[i].filter_by_taxonomy;
+                        this.context.displayComponents[i]["postObjectSelectMultipleValues"] = response.data.fields[i].select_multiple_values; 
+                        this.context.displayComponents[i]["postObjectReturnFormat"] = response.data.fields[i].return_format;
+                        // this.context.displayComponents[i]["postObjectConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["postObjectAreaWrapperAttributes"] = response.data.fields[i].wrapper;
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("postobject").click();
+                    }
+                    if(response.data.fields[i].type === "pagelink") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["pageLinkLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["pageLinkName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["pageLinkRequired"] = response.data.fields[i].required; 
+                        this.context.displayComponents[i]["pageLinkInstructions"] = response.data.fields[i].instructions; 
+                        this.context.displayComponents[i]["pageLinkFilterByPostType"] = response.data.fields[i].filter_by_post_type;
+                        this.context.displayComponents[i]["pageLinkAllowNull"] = response.data.fields[i].allow_null; 
+                        this.context.displayComponents[i]["pageLinkFilterByTaxonomy"] = response.data.fields[i].filter_by_taxonomy;
+                        this.context.displayComponents[i]["pageLinkSelectMultipleValues"] = response.data.fields[i].select_multiple_values; 
+                        // this.context.displayComponents[i]["pageLinkAllowArchives"] = response.data.fields[i].allow_archives_urls;
+                        // this.context.displayComponents[i]["pageLinkConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["pageLinkareaWrapperAttributes"] = response.data.fields[i].wrapper;
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("pagelink").click();
+                    }
+                    if(response.data.fields[i].type === "relationship") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["relationshipLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["relationshipName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["relationshipRequired"] = response.data.fields[i].required; 
+                        this.context.displayComponents[i]["relationshipInstructions"] = response.data.fields[i].instructions; 
+                        this.context.displayComponents[i]["relationshipFilterByPostType"] = response.data.fields[i].filter_by_post_type;
+                        this.context.displayComponents[i]["relationshipFilterByTaxonomy"] = response.data.fields[i].filter_by_taxonomy; 
+                        // this.context.displayComponents[i]["relationshipFilters"] = response.data.fields[i].filters;
+                        // this.context.displayComponents[i]["relationshipElements"] = response.data.fields[i].elements; 
+                        this.context.displayComponents[i]["relationshipMinimumPosts"] = response.data.fields[i].minimum_posts;
+                        this.context.displayComponents[i]["relationshipMaximumPosts"] = response.data.fields[i].maximum_posts;
+                        this.context.displayComponents[i]["relationshipReturnFormat"] = response.data.fields[i].return_format;
+                        // this.context.displayComponents[i]["relationshipConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["relationshipAreaWrapperAttributes"] = response.data.fields[i].wrapper;
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("relationship").click();
+                    }
+                    if(response.data.fields[i].type === "taxonomy") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["taxonomyLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["taxonomyName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["taxonomyRequired"] = response.data.fields[i].required; 
+                        this.context.displayComponents[i]["taxonomyInstructions"] = response.data.fields[i].instructions; 
+                        this.context.displayComponents[i]["taxonomyTaxonomy"] = response.data.fields[i].taxonomy; 
+                        this.context.displayComponents[i]["taxonomyAppearance"] = response.data.fields[i].appearance;
+                        // this.context.displayComponents[i]["taxonomyCreateTerms"] = response.data.fields[i].create_terms; 
+                        // this.context.displayComponents[i]["taxonomySaveTerms"] = response.data.fields[i].save_terms;
+                        // this.context.displayComponents[i]["taxonomyLoadTerms"] = response.data.fields[i].load_terms;
+                        this.context.displayComponents[i]["taxonomyObject"] = response.data.fields[i].return_value;
+                        // this.context.displayComponents[i]["taxonomyConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["taxonomyAreaWrapperAttributes"] = response.data.fields[i].wrapper;
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("taxonomy").click();
+                    }
+                    if(response.data.fields[i].type === "user") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["userLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["userName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["userRequired"] = response.data.fields[i].required; 
+                        this.context.displayComponents[i]["userInstructions"] = response.data.fields[i].instructions; 
+                        this.context.displayComponents[i]["userAreaNewLines"] = response.data.fields[i].filter_by_role; 
+                        this.context.displayComponents[i]["userAllowNull"] = response.data.fields[i].allow_null;
+                        this.context.displayComponents[i]["userSelectMultipleValues"] = response.data.fields[i].select_multiple_values;
+                        this.context.displayComponents[i]["userRadioButtonReturnFormat"] = response.data.fields[i].return_format;
+                        // this.context.displayComponents[i]["userAreaConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["userAreaWrapperAttributes"] = response.data.fields[i].wrapper;
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("user").click();
+                    }
+                    if(response.data.fields[i].type === "googlemap") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["googleMapLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["googleMapName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["googleMapRequired"] = response.data.fields[i].required; 
+                        this.context.displayComponents[i]["googleMapInstructions"] = response.data.fields[i].instructions; 
+                        this.context.displayComponents[i]["googleMapCenter"] = response.data.fields[i].center;
+                        this.context.displayComponents[i]["googleMapZoom"] = response.data.fields[i].zoom;
+                        this.context.displayComponents[i]["googleMapHeight"] = response.data.fields[i].height;
+                        // this.context.displayComponents[i]["googleMapConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["googleMapWrapperAttiributes"] = response.data.fields[i].wrapper;
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("googlemap").click();
+                    }
+                    if(response.data.fields[i].type === "datepicker") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["datePickerLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["datePickerName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["datePickerRequired"] = response.data.fields[i].required; 
+                        this.context.displayComponents[i]["datePickerInstructions"] = response.data.fields[i].instructions; 
+                        this.context.displayComponents[i]["datePickerDateMonthYearDisplayFormat"] = response.data.fields[i].display_format;
+                        this.context.displayComponents[i]["datePickerDateMonthYearReturnFormat"] = response.data.fields[i].return_format;
+                        // this.context.displayComponents[i]["datePickerWeekStartsOn"] = response.data.fields[i].week_starts_on;
+                        // this.context.displayComponents[i]["datePickerConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["datePickerWrapperAttributes"] = response.data.fields[i].wrapper;
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("datepicker").click();
+                    }
+                    if(response.data.fields[i].type === "datetimepicker") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["dateTimePickerLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["dateTimePickerName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["dateTimePickerRequired"] = response.data.fields[i].required; 
+                        this.context.displayComponents[i]["dateTimePickerInstructions"] = response.data.fields[i].instructions; 
+                        this.context.displayComponents[i]["dateTimePickerDateMonthYearDisplayFormat"] = response.data.fields[i].display_format;
+                        this.context.displayComponents[i]["dateTimePickerDateMonthYearReturnFormat"] = response.data.fields[i].return_format;
+                        // this.context.displayComponents[i]["dateTimePickerWeekStartsOn"] = response.data.fields[i].week_starts_on;
+                        // this.context.displayComponents[i]["dateTimePickerConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["dateTimePickerWrapperAttiributes"] = response.data.fields[i].wrapper;
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("datetimepicker").click();
+                    }
+                    if(response.data.fields[i].type === "timepicker") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["timePickerLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["timePickerName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["timePickerRequired"] = response.data.fields[i].required; 
+                        this.context.displayComponents[i]["timePickerInstructions"] = response.data.fields[i].instructions; 
+                        this.context.displayComponents[i]["timePickerHourMinuteDisplayFormat"] = response.data.fields[i].display_format;
+                        this.context.displayComponents[i]["timePickerHourMinuteReturnFormat"] = response.data.fields[i].return_format;
+                        // this.context.displayComponents[i]["timePickerConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["timePickerWrapperAttiributes"] = response.data.fields[i].wrapper;
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("timepicker").click();
+                    }
+                    if(response.data.fields[i].type === "colorpicker") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["colorPickerLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["colorPickerName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["colorPickerRequired"] = response.data.fields[i].required; 
+                        this.context.displayComponents[i]["colorPickerInstructions"] = response.data.fields[i].instructions; 
+                        this.context.displayComponents[i]["colorPickerDefaultValue"] = response.data.fields[i].default_value; 
+                        // this.context.displayComponents[i]["colorPickerConditional"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["colorPickerWrapperAttributes"] = response.data.fields[i].wrapper;
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("colorpicker").click();
+                    }
+                    if(response.data.fields[i].type === "message") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["messageLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["messageName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["messageRequired"] = response.data.fields[i].required; 
+                        this.context.displayComponents[i]["messageNewLines"] = response.data.fields[i].new_lines; 
+                        this.context.displayComponents[i]["messageArea"] = response.data.fields[i].message;
+                        this.context.displayComponents[i]["messageAreaEscapeHtml"] = response.data.fields[i].escape_html;
+                        // this.context.displayComponents[i]["messageAreaConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        // this.context.displayComponents[i]["messageAreaWrapperAttributes"] = response.data.fields[i].wrapper;
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("message").click();
+                    }
+                    if(response.data.fields[i].type === "accordion") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["accordionLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["accordionName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["accordionRequired"] = response.data.fields[i].required; 
+                        this.context.displayComponents[i]["accordionInstructions"] = response.data.fields[i].instructions; 
+                        this.context.displayComponents[i]["accordionOpen"] = response.data.fields[i].open;
+                        this.context.displayComponents[i]["accordionMultiExpand"] = response.data.fields[i].multi_expand;
+                        //this.context.displayComponents[i]["accordionConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        this.context.displayComponents[i]["accordionEndPoint"] = response.data.fields[i].endpoint;
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("accordion").click();
+                    }
+                    if(response.data.fields[i].type === "tab") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["tabLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["tabName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                        this.context.displayComponents[i]["tabRequired"] = response.data.fields[i].required; 
+                        this.context.displayComponents[i]["tabPlacement"] = response.data.fields[i].placement; 
+                        this.context.displayComponents[i]["tabEndPoint"] = response.data.fields[i].endpoint;
+                        //this.context.displayComponents[i]["tabConditionalLogic"] = response.data.fields[i].conditional_logic;
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("tab").click();
+                    }
+                }
+                this.setState({showModal: true});
+            }
+        }
+        catch(e) {
+            console.log("Exception",e)
+        }
+    }
+
+    
+
     render() {
         {console.log("Inside modal Field")}
         
@@ -554,10 +1242,7 @@ export default class ModalComponent extends Component {
                     type="button" 
                     style={{backgroundColor: "#00a699",color: "white"}}
                     className="btn btn-light btn-sm border float-right text-center" 
-                    onClick={(event)=>{ 
-                                        this.setState({ showModal: true}); 
-                                    }
-                            } 
+                    onClick={(event)=>{ this.getGroupCustomFields(this.state.groupId); } }
                 >
                     Add Field
                 </button>
@@ -566,10 +1251,7 @@ export default class ModalComponent extends Component {
                     type="button" 
                     style={{backgroundColor: "#00a699",color: "white"}}
                     className="btn btn-light btn-sm border float-right text-center" 
-                    onClick={(event)=>{ 
-                                
-                                    }
-                            } 
+                    // onClick={(event)=>{ this.getGroupCustomFields(this.state.groupId)  } } 
                 >
                     Add Group
                 </button>
