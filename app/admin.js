@@ -5,13 +5,9 @@ if (!global._babelPolyfill && !window._babelPolyfill) {
 import React from 'react';
 import ReactDOM from 'react-dom';
 import AppProvider from './provider'
-// import AppProviderFields from './providerFields';
-// import AppProviderLocation from './providerLocation';
-// import AppProviderSettings from './providerSettings';
 import Index from './components/index';
 import LocationIndex from './location/locationIndex';
 import SettingsIndex from './settings/settingsIndex';
-import PublishIndex from './publish/publishIndex';
 import { ToastContainer } from 'react-toastify';
 import TextComponent from './postTypeComponents/basicComponents/textComponent.js';
 import TextAreaComponent from './postTypeComponents/basicComponents/textareaComponent.js';
@@ -142,7 +138,6 @@ document.addEventListener('DOMContentLoaded', function() {
                         <Index />
                         <LocationIndex />
                         <SettingsIndex />
-                        {/* <PublishIndex /> */}
                     </AppProvider>
                             
                 </div>,
@@ -160,7 +155,7 @@ document.addEventListener('DOMContentLoaded', function() {
         //     console.log("Div Tag Names Starts with WP Ultimate Custom Fields", divTagNames[i])
         // }
 
-        if(divTagNames[i].id.includes("wp-ultimate-test-add-field")) {
+        if(divTagNames[i].id.includes("wp-ultimate-custom-group-fields")) {
             ReactDOM.render(
                 <div className='text-container'>
                     <ToastContainer
@@ -177,6 +172,8 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <ModalComponent 
+                            groupId={document.getElementById(divTagNames[i].id).getAttribute('data-id')}
+                            groupName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
                         />
                     </AppProvider>
                             

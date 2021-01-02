@@ -158,17 +158,17 @@ export default class RadioButtonComponent extends Component {
                                 <br></br>
                             </div>
                             <span>------------------Advanced </span>
-                                    {(!this.state.showAdvancedView) ?
-                                        <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                    : (this.state.showAdvancedView) ?
-                                        <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                    : ""}
-                                    <span>--------------------</span>
-                                        
-                                </> 
-                                : "" }
-                                 {(this.state.showAdvancedView) ? 
-                                <>
+                                {(!this.state.showAdvancedView) ?
+                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                : (this.state.showAdvancedView) ?
+                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                                : ""}
+                                <span>--------------------</span>
+                                    
+                            </> 
+                            : "" }
+                                {(this.state.showAdvancedView) ? 
+                            <>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Choices</b></label>
                                 <textarea 

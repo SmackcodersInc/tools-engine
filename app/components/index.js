@@ -131,7 +131,7 @@ export default class Index extends Component {
             showThemeCodeFields: false,
             isPageRefresh: false,
             items: getItems(0),
-            selected: getItems(["Text", "TextArea", "Number", "Range", "Url", "Password","Email"]),
+            selected: getItems(["Text", "TextArea", "Wysiwyg", "Number", "Email", "Image","Gallery"]),
         }
     }
         id2List = {
@@ -242,7 +242,7 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents); 
                             console.log("Context Display Components", this.context.displayComponents); 
                         }
-                        if(result.draggableId === "Wysiwyg Editor") {
+                        if(result.draggableId === "Wysiwyg") {
                             this.context.displayComponents.push({"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                             console.log("Context Display Components", this.context.displayComponents); 
@@ -406,7 +406,7 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents);
                             console.log("Context Display Components", this.context.displayComponents);
                         }
-                        if(result.draggableId === "Wysiwyg Editor") {
+                        if(result.draggableId === "Wysiwyg") {
                             this.context.displayComponents.splice(destination.index, 0, {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}` });
                             this.context.setDisplayComponents(this.context.displayComponents);
                             console.log("Context Display Components", this.context.displayComponents);
@@ -559,15 +559,24 @@ export default class Index extends Component {
         if((page.post !== "") && (page.action === "edit")) {
             this.sendPostIdAction(page.post, page.action);
         }
-        if(page.post_type === "ultimate-field-group") {
-            if(document.getElementsByClassName("wp-heading-inline")){
-                // document.getElementsByClassName[0].style.visibility = "visible";
-            }
-            if(document.getElementsByClassName("page-title-action")) {
-                // document.getElementsByClassName[0].style.visibility = "visible";
-            }
-            // document.getElementById("titlediv").style.visibility = "visible";
-        }
+
+        // if(document.getElementsByClassName("wp-heading-inline")){
+        //     console.log("Inside Heding Inline");
+        //     if(document.getElementsByClassName("wp-heading-inline").style.visibility === "visible") {
+        //         document.getElementsByClassName("wp-heading-inline")[0].style.visibility = "hidden";
+        //     }
+        // }
+        // if(document.getElementsByClassName("page-title-action")) {
+        //     if(document.getElementsByClassName("page-title-action").style.visibility === "visible") {
+        //         document.getElementsByClassName("page-title-action")[0].style.visibility = "hidden";
+        //     }
+        // }
+        // if(document.getElementById("title")) {
+        //     console.log("Inside Title");
+        //     if(document.getElementById("title").style.visibility = "hidden")
+        //     document.getElementById("title").style.visibility = "hidden";
+        // }
+        
         document.getElementById("postbox-container-1").style.display = "none";
         document.getElementById("postbox-container-2").style.width = "135%";
         // document.getElementById("titlewrap").style.display = "block";
@@ -1355,7 +1364,7 @@ export default class Index extends Component {
                             <div className="col-md-4">
                                 <ul className="nav nav-pills flex-column mt-2">
                                     <li class="nav-item">
-                                        <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false }); this.setState({ selected: getItems(["Text", "TextArea", "Wysiwyg", "Number", "Email", "Image"]) }); }}>Basic</a>
+                                        <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false }); this.setState({ selected: getItems(["Text", "TextArea", "Wysiwyg", "Number", "Email", "Image", "Gallery"]) }); }}>Basic</a>
                                     </li>
                                     <li class="nav-item">
                                         <a className={`nav-link ${(this.state.showAdvancedFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: true, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Google Map", "File", "oEmbed", "Color Picker", "Date Time Picker", "Range", "Password"])}); }}>Advanced</a>
@@ -1434,6 +1443,7 @@ export default class Index extends Component {
                                                         (component.field_name === "url") ? <UrlComponent urlIndex={index} /> :
                                                         (component.field_name === "password") ? <PasswordComponent passwordIndex={index} /> : 
                                                         (component.field_name === "image") ? <ImageComponent imageIndex={index}/> : 
+                                                        (component.field_name === "gallery") ? <GalleryComponent galleryIndex={index} /> :
                                                         (component.field_name === "file") ? <FileComponent fileIndex={index}/> : 
                                                         (component.field_name === "wysiwyg") ? <WysiwygComponent wysiwygIndex={index}/> : 
                                                         (component.field_name === "oEmbed") ? <OembedComponent oEmbedIndex={index}/> : 
