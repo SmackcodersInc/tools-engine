@@ -1938,7 +1938,7 @@ export default class ModalComponent extends Component {
         }
       
        
-        formData.set('ultimate_group_field', this.state.firstData);
+        formData.set('ultimate_smack_fields', JSON.stringify(this.state.firstData));
 
         try {
             const response = await axios({
@@ -2004,7 +2004,7 @@ export default class ModalComponent extends Component {
                                         <div className="col-md-4">
                                             <ul className="nav nav-pills flex-column">
                                                 <li class="nav-item">
-                                                    <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false }); this.setState({ selected: getItems(["Text", "TextArea", "Wysiwyg", "Number", "Email", "Image"]) }); }}>Basic</a>
+                                                    <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false }); this.setState({ selected: getItems(["Text", "TextArea", "Wysiwyg", "Number", "Email", "Image", "Gallery"]) }); }}>Basic</a>
                                                 </li>
                                                 <li class="nav-item">
                                                     <a className={`nav-link ${(this.state.showAdvancedFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: true, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Google Map", "File", "oEmbed", "Color Picker", "Date Time Picker", "Range", "Password"])}); }}>Advanced</a>
@@ -2083,6 +2083,7 @@ export default class ModalComponent extends Component {
                                                                     (component.field_name === "url") ? <UrlComponent urlIndex={index} /> :
                                                                     (component.field_name === "password") ? <PasswordComponent passwordIndex={index} /> : 
                                                                     (component.field_name === "image") ? <ImageComponent imageIndex={index}/> : 
+                                                                    (component.field_name === "gallery") ? <GalleryComponent galleryIndex={index}/> : 
                                                                     (component.field_name === "file") ? <FileComponent fileIndex={index}/> : 
                                                                     (component.field_name === "wysiwyg") ? <WysiwygComponent wysiwygIndex={index}/> : 
                                                                     (component.field_name === "oEmbed") ? <OembedComponent oEmbedIndex={index}/> : 
