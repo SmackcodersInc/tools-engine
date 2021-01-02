@@ -160,7 +160,7 @@ document.addEventListener('DOMContentLoaded', function() {
         //     console.log("Div Tag Names Starts with WP Ultimate Custom Fields", divTagNames[i])
         // }
 
-        if(divTagNames[i].id.includes("wp-ultimate-test-add-field")) {
+        if(divTagNames[i].id.includes("wp-ultimate-custom-group-fields")) {
             ReactDOM.render(
                 <div className='text-container'>
                     <ToastContainer

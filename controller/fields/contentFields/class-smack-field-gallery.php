@@ -34,11 +34,6 @@ class SmackFieldGallery
 					overflow-x: hidden; */
 					height: 300px;
 					border: #EEEEEE solid 1px;
-
-					/* position: relative;
-					margin: 0;
-					padding: 15px 12px;
-					border-top: #EEEEEE solid 1px; */
 				}
 
 				.show-image {
@@ -54,7 +49,7 @@ class SmackFieldGallery
 					display: block;
 				}
 				.delete {
-					color: red;
+					color: white;
 					cursor: pointer;
 					font-size: 30px;
 					position:absolute;
@@ -68,6 +63,33 @@ class SmackFieldGallery
 		</head>
 		<?php
 		global $wpdb;
+
+		if(!empty($field['preview_size']['value'])){
+			if($field['preview_size']['value'] == 'thumbnail'){
+				$image_width = $image_height = '150px';
+			}
+			elseif($field['preview_size']['value'] == 'medium'){
+				$image_width = $image_height = '300px';
+			}
+			elseif($field['preview_size']['value'] == 'large'){
+				$image_width = $image_height = '1024px';
+			}
+			elseif($field['preview_size']['value'] == 'medium_large'){
+				$image_width = '768px';
+				$image_height = 'none';
+			}
+			elseif($field['preview_size']['value'] == 'post_thumbnail'){
+				$image_width = '1200px';
+				$image_height = '9999px';
+			}
+			elseif($field['preview_size']['value'] == 'full_size'){
+				$image_width = $image_height = 'none';
+			}
+		}
+		else{
+			$image_width = $image_height = '150px';
+		}
+
 		if(!empty($smack_field_value)){
 			$smack_field_values = explode(',', $smack_field_value);
 		
@@ -87,13 +109,15 @@ class SmackFieldGallery
 						
 						var imageUrl = "<?php echo $get_image_url; ?>";
 						var imageId = "<?php echo $field_value; ?>";
+						var imageHeight = "<?php echo $image_height; ?>";
+						var imageWidth = "<?php echo $image_width; ?>";
 
 						var elem = document.createElement("img");
 						elem.setAttribute("src", imageUrl);
 						elem.setAttribute("id", 'img'+ imageId);
 						elem.style.paddingLeft = "10px";
-						elem.style.height = "150px";
-						elem.style.width = "150px";
+						elem.style.height = imageHeight;
+						elem.style.width = imageWidth;
 
 						var imgdiv = document.createElement("div");
 						imgdiv.setAttribute('class','show-image');
@@ -124,7 +148,7 @@ class SmackFieldGallery
 								return value != event.srcElement.id;
 							});
 							$("#upload_image_hidden").val(attachmentIds);
-							console.log('attachmenst after', attachmentIds);
+							console.log('attachmenst afternoww', attachmentIds);
 							document.getElementById('img'+event.srcElement.id).style.display = "none";
 						});
 						
@@ -135,7 +159,7 @@ class SmackFieldGallery
 
 		}else{
 			$get_image_url = '';
-
+		
 			?>
 				<script>
 					jQuery(document).ready(function($){
@@ -143,32 +167,6 @@ class SmackFieldGallery
 					});					
 				</script>
 			<?php
-		}
-
-		if(!empty($field['preview_size']['value'])){
-			if($field['preview_size']['value'] == 'thumbnail'){
-				$image_width = $image_height = '150px';
-			}
-			elseif($field['preview_size']['value'] == 'medium'){
-				$image_width = $image_height = '300px';
-			}
-			elseif($field['preview_size']['value'] == 'large'){
-				$image_width = $image_height = '1024px';
-			}
-			elseif($field['preview_size']['value'] == 'medium_large'){
-				$image_width = '768px';
-				$image_height = 'none';
-			}
-			elseif($field['preview_size']['value'] == 'post_thumbnail'){
-				$image_width = '1200px';
-				$image_height = '9999px';
-			}
-			elseif($field['preview_size']['value'] == 'full_size'){
-				$image_width = $image_height = 'none';
-			}
-		}
-		else{
-			$image_width = $image_height = '150px';
 		}
 		
 		$image_file_types = '';
@@ -219,16 +217,22 @@ class SmackFieldGallery
 
 						);
 
-                        var attachmentIds = [];
+						var attachmentIds = [];
 						for (i = 0; i < attachments.length; ++i) {
 				
+							var imageHeight = "<?php echo $image_height; ?>";
+							var imageWidth = "<?php echo $image_width; ?>";
+
 							var elem = document.createElement("img");
 							elem.setAttribute("src", attachments[i].attributes.url);
 							elem.setAttribute('id','img'+ attachments[i].attributes.id);
 							elem.style.paddingLeft = "10px";
-							elem.style.height = "150px";
-							elem.style.width = "150px";
+							//elem.style.height = "150px";
+							//elem.style.width = "150px";
 							// elem.setAttribute("alt", "Flower");
+
+							elem.style.height = imageHeight;
+							elem.style.width = imageWidth;
 
 							var imgdiv = document.createElement("div");
 							imgdiv.setAttribute('class','show-image');
@@ -242,9 +246,19 @@ class SmackFieldGallery
 							imgspan.innerHTML = "×";
 							imgdiv.append(imgspan);
 
-                            attachmentIds.push(attachments[i].attributes.id);
+							attachmentIds.push(attachments[i].attributes.id);
+							
+							// if(attachmentIds.indexOf(attachments[i].attributes.id) === -1) {
+                			// 	attachmentIds.push(attachments[i].attributes.id);
+							// }
+			
+
 							// $("#upload_image_hidden").val(attachments[i].attributes.id);
-                        }
+						}
+						// attachmentIds = jQuery.grep(attachmentIds, function(value, i) {
+						// 	return attachmentIds.indexOf(value) == i;
+						// });
+
 						$("#upload_image_hidden").val(attachmentIds);
 						console.log('attachmenst', attachmentIds);
 						
@@ -268,7 +282,7 @@ class SmackFieldGallery
 			<div>
 				<label for="upload_image"><b><?php echo $smack_field_label ?></b></label><br>
 				<div class="galleryAppend" id="galleryId"></div>
-				<input id="upload_image_button" class="button" type="button" value="Add Image" />
+				<input id="upload_image_button" class="button" type="button" value="Add Gallery" />
 			</div>
 		<?php } ?>
 
@@ -279,8 +293,8 @@ class SmackFieldGallery
 						<label for="upload_image"><b><?php echo $smack_field_label ?></b></label>
 					</th>
 					<td>	
-						<?php echo ' <style="max-width: '.$image_width.';max-height: '.$image_height.';"><img type="image" id="upload_image" name="ad_image" src= "'.$get_image_url.'"/>';?>
-						<input id="upload_image_button" class="button" type="button" value="Add Image" />
+					<div class="galleryAppend" id="galleryId"></div>
+						<input id="upload_image_button" class="button" type="button" value="Add Gallery" />
 					</td>
 				</tr>
 			</table>
@@ -289,14 +303,14 @@ class SmackFieldGallery
 		<?php if($page_type == "taxonomy"){?>
 			<div>
 				<label for="upload_image"><b><?php echo $smack_field_label ?></b></label>
-				<?php echo ' <style="max-width: '.$image_width.';max-height: '.$image_height.';"><img type="image" id="upload_image" name="ad_image" src= "'.$get_image_url.'"/>';?>
-				<input id="upload_image_button" class="button" type="button" value="Add Image" />
+				<div class="galleryAppend" id="galleryId"></div>
+				<input id="upload_image_button" class="button" type="button" value="Add Gallery" />
 			</div>
 		<?php } ?>
 	
 		<input type="hidden" id="upload_image_hidden" name="<?php echo $smack_field_name?>" />
 		<?php
-		add_filter( 'wp_get_attachment_image_src', array(self::$instance,'my_get_attachment_image_src'), 10, 4);
+		//add_filter( 'wp_get_attachment_image_src', array(self::$instance,'my_get_attachment_image_src'), 10, 4);
 	}
 
 	public static function my_get_attachment_image_src($image, $attachment_id, $size, $icon){

@@ -67,7 +67,7 @@ export default class LinkComponent extends Component {
                     <Modal 
                         isOpen={this.state.showModal}
                         contentLabel="Minimal Modal Example"
-                        style={customStyles}
+                        style={customStyles}  
                     >
                     <i class="fa fa-times float-right fa-lg p-1" aria-hidden="true" onClick={this.handleCloseModal}></i>
                     </Modal>
