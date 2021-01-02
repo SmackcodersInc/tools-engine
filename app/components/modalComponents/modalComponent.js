@@ -1233,9 +1233,10 @@ export default class ModalComponent extends Component {
     }
 
     async publishModalCustomFields() {
+        console.log("Group Name", this.state.groupName);
         var formData = new FormData();
-        formData.set('action', 'update_group_field');
-        formData.set('field_group_name', this.state.groupID);
+        formData.set('action', 'ultimate_group_field');
+        formData.set('field_group_name', this.state.groupName);
 
         for(var i=0; i<this.context.displayComponents.length; i++) {
             if(this.context.displayComponents[i].field_name === "textfield") {
@@ -1947,8 +1948,10 @@ export default class ModalComponent extends Component {
                 config: { headers: { 'Content-Type': 'multipart/form-data' } }
             });
             
-            if(response.status === 200) {
+            if(response.status === 200 && response.data.success) {
                 console.log("Response of Modal Publish", response);
+                this.setState({showModal: false});
+                window.location.reload();
             }
         }
         catch(e) {
@@ -1990,7 +1993,10 @@ export default class ModalComponent extends Component {
                         contentLabel="Minimal Modal Example"
                         style={customStyles}  
                     >
-                        <i class="fa fa-times float-right fa-lg p-1" aria-hidden="true" onClick={this.handleCloseModal}></i>
+                        <div className="row d-flex">
+                            <h2 className="float-left">{this.state.groupName}</h2>
+                            <i className="fa fa-times float-right fa-lg p-1" aria-hidden="true" onClick={this.handleCloseModal}></i>
+                        </div>
                         <div className="container">
                             <div className="row">
                                 <DragDropContext onDragEnd={this.onDragEnd}>
