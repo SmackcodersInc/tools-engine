@@ -43,6 +43,7 @@ class FieldGroup
 		add_action('wp_ajax_saveFields',array(self::$instance, 'postSave'), 10, 2);
 		add_action('wp_ajax_sendIdAction',array(self::$instance,'editAction'),10,2);
 		add_action('wp_ajax_smack_group_add_fields',array(self::$instance,'smack_group_add_fields'));
+		add_action('wp_ajax_ultimate_group_field',array(self::$instance,'ultimate_group_field'));
 	}
 
 	public static function save_post($post_id,$post){
@@ -483,5 +484,59 @@ class FieldGroup
 
 		echo wp_json_encode($result);
 		wp_die();
+	}
+
+	public function ultimate_group_field(){
+		global $wpdb;
+
+		$group_name = $_POST['field_group_name'];
+		$Id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = '$group_name' ");
+		// $Id=$grp['ID'];
+	
+		if( !empty($_POST['ultimate_smack_fields']) ) {
+			
+			$fields=$_POST['ultimate_smack_fields'];
+			$field = str_replace( "\\", "", $fields );
+			$field = json_decode( $field, true );
+		
+			$key=str_replace("\\","",$_POST['key']);
+			$key=json_decode($key,true);
+		
+			for($i=0;$i<count($field);$i++){
+			
+				foreach ($field[$i] as $fieldkey1){
+					$newArray = array();
+					foreach($fieldkey1 as $key => $value) {
+								
+						foreach($value as $key2 => $value2) {	
+							$newArray[$key2] = $value2;		 
+						}
+						
+						$specific = false;
+						$save = self::$helperInst->formattedVar( $newArray, 'save' );							
+					
+						if( $save == 'meta' ) {
+							$specific = array(
+								'menu_order',
+								'post_parent',
+							);
+						}
+						/* if(!$newArray['ID']){
+							$newArray['ID']=$_POST['field_id'];
+						}*/
+						if( !$newArray['parent'] ) {
+							$newArray['parent'] = $Id;
+						}
+					}
+					$field1=self::$fieldInst->updateField( $newArray, $specific ,'edit', $i);	
+				
+				}
+			}	
+		}
+		
+		$result['success']= true;
+
+		echo wp_json_encode($result);
+		wp_die();		
 	}
 }
