@@ -43,6 +43,7 @@ class FieldGroup
 		add_action('wp_ajax_saveFields',array(self::$instance, 'postSave'), 10, 2);
 		add_action('wp_ajax_sendIdAction',array(self::$instance,'editAction'),10,2);
 		add_action('wp_ajax_smack_group_add_fields',array(self::$instance,'smack_group_add_fields'));
+		add_action('wp_ajax_smack_add_groups',array(self::$instance,'smack_add_groups'));
 		add_action('wp_ajax_ultimate_group_field',array(self::$instance,'ultimate_group_field'));
 	}
 
@@ -538,5 +539,12 @@ class FieldGroup
 
 		echo wp_json_encode($result);
 		wp_die();		
+	}
+
+	public function smack_add_groups(){
+		$result['success'] = true;
+		$result['url'] = admin_url(). 'post-new.php?post_type=ultimate-field-group';
+		echo wp_json_encode($result);
+		wp_die();
 	}
 }
