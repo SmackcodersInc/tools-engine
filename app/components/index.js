@@ -1409,7 +1409,6 @@ export default class Index extends Component {
                                                                 {(item.content === "Url") ? <i className="fa fa-globe float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
                                                                 {(item.content === "Password") ? <i className="fa fa-expeditedssl float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
                                                                 {(item.content === "Image") ? <i className="fa fa-picture-o float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
-                                                                {(item.content === "Gallery") ? <i className="fa fa-picture-o float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
                                                                 {(item.content === "File") ? <i className="fa fa-file float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
                                                                 {(item.content === "Wysiwyg") ? <i className="fa fa-xing-square float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
                                                                 {(item.content === "oEmbed") ? <i className="fa fa-anchor float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
