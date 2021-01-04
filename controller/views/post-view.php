@@ -155,7 +155,6 @@ class PostView
 						'edit'		=> self::$instance->getFieldGroupEditLink( $fieldGroup['ID'] )
 					);
 					
-
 					if($operator=='is equal to'){
 						if($posttypes=='Post Type'){
 							if($posttype=='Post'){
@@ -164,6 +163,16 @@ class PostView
 							}
 							else if($posttype=='Page'){
 								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),'page', $context, $priority, array('field_group' => $fieldGroup) );
+							}
+
+							else if($posttype=='product'){
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),'post', $context, $priority, array('field_group' => $fieldGroup) );
+							}
+							else if($posttype=='All'){
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+							}
+							else{
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$posttype, $context, $priority, array('field_group' => $fieldGroup) );
 							}
 						
 						}
@@ -976,8 +985,9 @@ class PostView
 		$attributes_html = self::$instance->escAttrs( $wrapper );
 
 		$current_screen = get_current_screen();
-
-		if($current_screen->id == 'post'){
+	
+		//if($current_screen->id == 'post'){
+		if($current_screen->base == 'post'){
 			$page_type = 'post';
 		}
 		elseif($current_screen->base == 'edit-tags'){
@@ -986,13 +996,13 @@ class PostView
 		elseif($current_screen->base == 'term'){
 			$page_type = 'taxonomy-edit';
 		}
-		elseif($current_screen->id == 'product'){
-			$page_type = 'product';
-		}
+		// elseif($current_screen->id == 'product'){
+		// 	$page_type = 'product';
+		// }
 		elseif($current_screen->id == 'user' || $current_screen->id == 'user-edit' || $current_screen->id == 'profile'){
 			$page_type = 'user';
 		}
-
+	
 		if($page_type == 'post'){
 			echo "<$element $attributes_html>" . "\n";
 			if( $element !== 'td' ) {
