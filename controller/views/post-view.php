@@ -156,25 +156,24 @@ class PostView
 					);
 					
 					if($operator=='is equal to'){
-						if($posttypes=='Post Type'){
-							if($posttype=='Post'){
+						if($posttypes == 'Post Type'){
+							if($posttype == 'Post'){
 								//self::$instance->groupinpost($id,$title,$post_type,$context,$priority,$fieldGroup);
 								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),'post', $context, $priority, array('field_group' => $fieldGroup) );
 							}
-							else if($posttype=='Page'){
+							else if($posttype == 'Page'){
 								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),'page', $context, $priority, array('field_group' => $fieldGroup) );
 							}
 
-							else if($posttype=='product'){
+							else if($posttype == 'Product'){
 								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),'post', $context, $priority, array('field_group' => $fieldGroup) );
 							}
-							else if($posttype=='All'){
+							else if($posttype == 'All'){
 								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 							}
 							else{
 								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$posttype, $context, $priority, array('field_group' => $fieldGroup) );
 							}
-						
 						}
 						if($posttypes=='Post Template'){ 
 							global $pagenow;

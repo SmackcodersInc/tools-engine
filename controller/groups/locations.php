@@ -58,6 +58,7 @@ class LocationRule
 		add_action('wp_ajax_getComment', array(self::$instance,'getComment'));
 		add_action('wp_ajax_getAttachmentRules', array(self::$instance,'getAttachmentRules'));
 		add_action('wp_ajax_getPageTemplate', array(self::$instance,'getPageTemplate'));	
+		add_action('wp_ajax_getAllFieldNames', array(self::$instance,'getAllFieldNames'));	
 
 	}
 
@@ -121,7 +122,7 @@ class LocationRule
 	
 		$result = array_diff_key($postTypes,  
 			array_flip((array) ['attachment']));
-				
+
 		$postTypeLabel = self::$instance->getPostLabel($postTypes);
 		
 		$postTypeList = self::$instance->labelNameFormat($postTypeLabel);
@@ -160,10 +161,8 @@ class LocationRule
 			}
 
 		}
-     
 		echo wp_json_encode($postStatuses);
 		wp_die();
-
 	}
 
 	public static function getPostFormatRule() {
@@ -171,12 +170,10 @@ class LocationRule
 		$postFormat = self::$instance->labelNameFormat($formatChoices);
 		echo wp_json_encode($postFormat);
 		wp_die();
-
 	}
 
 	public static function getPostCategoryRule(){
 		$postCategory = get_categories('hide_empty=0');
-		
 		$i = 0;
 
 		foreach ($postCategory as $pKey => $pValues){
@@ -189,6 +186,7 @@ class LocationRule
 		echo wp_json_encode($formatChoicess);
 		wp_die();
 	}
+
 	public static function getPageTemplate(){
 		$choices = array(
 			'Default Template' => apply_filters( 'default_page_template_title',  __('Default Template', 'ultimate-custom-fields') )
@@ -199,12 +197,10 @@ class LocationRule
 		$postTemplateList = self::$instance->labelNameFormat($posttem);
 	
 		echo wp_json_encode($postTemplateList);
-		wp_die();
-
-		
+		wp_die();	
 	}
-	public function getPostLabel($postTypes){
 
+	public function getPostLabel($postTypes){
 		$ref = array();
 		$r = array();
 
@@ -219,34 +215,25 @@ class LocationRule
 		}
 
 		foreach( array_keys($r) as $i ) {
-
 			$post_type = $r[ $i ];
 
 			if( $ref[ $post_type ] > 1 ) {
 				$r[ $i ] .= ' (' . $i . ')';
 			}
-
 		}
-
-
-		// return
 		return $r;
-
 	}
 
 	public static function getPostTypeLabels( $post_type ) {
 		$label = $post_type;
 
 		if( post_type_exists($post_type) ) {
-
 			$obj = get_post_type_object($post_type);
 			$label = $obj->labels->singular_name;
-
 		}
-
 		return $label;
-
 	}
+
     public static function getPages(){
 		$args=array('post_type'=>'page',
 		'post_status' => 'publish');
@@ -255,8 +242,8 @@ class LocationRule
 		$pages = self::$instance->labelNameFormat($pageLabel);
 		 echo wp_json_encode($pages);
 		 wp_die();
-		
 	}
+
 	public static function getparentPages(){
 		$arg=array('post_parent'=>0,'post_type'=>'page');
 		$parentpage=get_posts($arg);
@@ -266,8 +253,8 @@ class LocationRule
 		$parents = self::$instance->labelNameFormat($parentLabel);
 		echo wp_json_encode($parents);
 		 wp_die();
-		
 	}
+
     public static function getallPosts(){
 		$args=array('post_type'=>'post');
 		$posts=get_posts($args);
@@ -275,8 +262,7 @@ class LocationRule
 		$pageLabel = self::$instance->getPostLabel($post);
 		$posts1 = self::$instance->labelNameFormat($pageLabel);
 		echo wp_json_encode($posts1);
-		wp_die();
-		
+		wp_die();	
 	}
 	
 	public static function getPageTypeRule($post_type){
@@ -298,7 +284,6 @@ class LocationRule
 		$currentUserRole = self::$instance->labelNameFormat($currentUser);		
 		echo wp_json_encode($currentUserRole);
 		wp_die();
-
 	}
 
 	public static function getUserRole( ) {
@@ -309,12 +294,8 @@ class LocationRule
 		$currentUserRole = self::$instance->labelNameFormat($currentUsers);		
 		echo wp_json_encode($currentUserRole);
 		wp_die();
-		
-		
-
 	}
 	
-
 	public static function getCurrentUsers( $post_type ) {
 
 		$currentUser = array(
@@ -443,8 +424,6 @@ class LocationRule
 
 	}
 
-	
-
     public static function getMenuItem(){
 		$choices = array(
 			'all' => 'All',
@@ -475,7 +454,6 @@ class LocationRule
 
 	}
 
-	
 	public static function getAttachmentRules(){
 		$mimes = get_allowed_mime_types();
 		$choices = array(
@@ -496,6 +474,7 @@ class LocationRule
 		echo wp_json_encode($attachmentlist);
 		wp_die();
 	}
+
     public static function getComment($args=array()){
 		$comments=array('All'=>'all');
 		$exclude = self::$fieldGrpInstance->extractVar( $args, 'exclude', array() );
@@ -515,28 +494,53 @@ class LocationRule
 		echo wp_json_encode($commentlist);
 		wp_die();
 	}
-	public static function getPostTypes( $args = array() ) {
 
+	public static function getPostTypes( $args = array() ) {
 		$post_types = array();
+		$postTypes = array();
 		$exclude = self::$fieldGrpInstance->extractVar( $args, 'exclude', array() );
 		
 		$exclude[] = 'smack-field';
 		$exclude[] = 'ultimate-field-group';
 		$exclude[] ='attachment';
 		$objects = get_post_types( $args, 'objects' );
-		foreach( $objects as $i => $object ) {
+		$other_posttypes = array('attachment','revision','wpsc-product-file','mp_order','shop_webhook','custom_css','customize_changeset','oembed_cache','user_request','_pods_template','wpmem_product','wp-types-group','wp-types-user-group','wp-types-term-group','gal_display_source','display_type','displayed_gallery','wpsc_log','lightbox_library','scheduled-action','cfs','_pods_pod','_pods_field','acf-field','acf-field-group','wp_block','ngg_album','ngg_gallery','nf_sub','wpcf7_contact_form','iv_payment', 'product_variation', 'shop_order_refund');
+		
+		foreach( $objects as $i => $object ) {	
 			if( in_array($i, $exclude) ) continue;
 			if( $object->_builtin && !$object->public ) continue;
 			$post_types[] = $i;
+			$postTypes[$i] = $object->labels->singular_name;
 		}
-		
-		$posttypelabel=self::$instance->getPostLabel($post_types);
-		
+
+		$post_types = array_diff($post_types, $other_posttypes);
+
+		$final_post_types = [];
+		foreach($post_types as $post_type){
+			$final_post_types[] = $postTypes[$post_type];
+		}
+		array_unshift($final_post_types, 'All');
+	
+		$posttypelabel=self::$instance->getPostLabel($final_post_types);
 		$posttypelist=self::$instance->labelNameFormat($posttypelabel);
 		echo wp_json_encode($posttypelist);
 		wp_die();
-		
-
 	}
 
+	public function getAllFieldNames(){
+		global $wpdb;
+
+		$get_all_group_names = $wpdb->get_results("SELECT post_title FROM {$wpdb->prefix}posts WHERE post_type = 'ultimate-field-group' AND post_status = 'publish' ", ARRAY_A);
+		$get_group_names = array_column($get_all_group_names, 'post_title');
+
+		$get_all_field_names = $wpdb->get_results("SELECT post_title FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_status = 'publish' ", ARRAY_A);
+		$get_field_names = array_column($get_all_field_names, 'post_title');
+
+		$result['success']= true;
+		$result['group_names'] = $get_group_names;
+		$result['field_names'] = $get_field_names;
+
+		echo wp_json_encode($result);
+		wp_die();
+	}
 }
