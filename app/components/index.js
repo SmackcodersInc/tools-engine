@@ -1433,7 +1433,7 @@ export default class Index extends Component {
                                                                 {(item.content === "Tab") ? <i className="fa fa-window-restore float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
                                                                 {(item.content === "Group") ? <i className="fa fa-users float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} 
                                                                 {(item.content === "Gallery") ? <i className="fa fa-camera float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} 
-                                                            {item.content}
+                                                                {item.content}
                                                         </div>
                                                     )}
                                                 </Draggable>
