@@ -734,6 +734,11 @@ export default class ModalComponent extends Component {
                         this.context.displayComponents[i]["imageInstructions"] = response.data.fields[i].instructions;
                         this.context.displayComponents[i]["imageRequired"] = response.data.fields[i].required;
                         this.context.displayComponents[i]["imageReturnFormat"] = response.data.fields[i].return_format;
+
+                        this.context.displayComponents[i]["radiobuttonImageArray"] = response.data.fields[i].return_format[0].imageArray;
+                        this.context.displayComponents[i]["radiobuttonImageUrl"] = response.data.fields[i].return_format[1].imageUrl;
+                        this.context.displayComponents[i]["radiobuttonImageId"] = response.data.fields[i].return_format[2].imageId;
+  
                         this.context.displayComponents[i]["imagePreviewSize"] = response.data.fields[i].preview_size;
                         // this.context.displayComponents[i]["imageLibrary"] = response.data.fields[i].library;                        
                         // this.context.displayComponents[i]["imageMinimum"] = response.data.fields[i].minimum;
@@ -778,11 +783,16 @@ export default class ModalComponent extends Component {
                         this.context.displayComponents[i]["fileInstructions"] = response.data.fields[i].instructions;
                         this.context.displayComponents[i]["fileRequired"] = response.data.fields[i].required;
                         this.context.displayComponents[i]["fileReturnFormat"] = response.data.fields[i].return_format;
-                        this.context.displayComponents[i]["imagePreviewSize"] = response.data.fields[i].preview_size;
+
+                        this.context.displayComponents[i]["radiobuttonFileArray"] = response.data.fields[i].return_format[0].fileArray;
+                        this.context.displayComponents[i]["radiobuttonFileUrl"] = response.data.fields[i].return_format[1].fileUrl;
+                        this.context.displayComponents[i]["radiobuttonFileId"] = response.data.fields[i].return_format[2].fileId;
+  
+                        //this.context.displayComponents[i]["imagePreviewSize"] = response.data.fields[i].preview_size;
                         // this.context.displayComponents[i]["imageLibrary"] = response.data.fields[i].library;                        
                         // this.context.displayComponents[i]["imageMinimum"] = response.data.fields[i].minimum;
                         // this.context.displayComponents[i]["imageMaximum"] = response.data.fields[i].maximum;
-                        this.context.displayComponents[i]["imageFileType"] = response.data.fields[i].allowed_file_types;
+                        this.context.displayComponents[i]["fileFileType"] = response.data.fields[i].allowed_file_types;
                         // this.context.displayComponents[i]["imageConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1121,6 +1131,12 @@ export default class ModalComponent extends Component {
                         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
                         this.context.displayComponents[i]["dateTimePickerRequired"] = response.data.fields[i].required; 
                         this.context.displayComponents[i]["dateTimePickerInstructions"] = response.data.fields[i].instructions; 
+                        this.context.displayComponents[i]["dateTimePickerDisplayType"] = response.data.fields[i].display_type; 
+
+                        this.context.displayComponents[i]["dateTimeValueDate"] = response.data.fields[i].display_type[0].date; 
+                        this.context.displayComponents[i]["dateTimeValueTime"] = response.data.fields[i].display_type[1].time; 
+                        this.context.displayComponents[i]["dateTimeValueBoth"] = response.data.fields[i].display_type[2].both; 
+
                         this.context.displayComponents[i]["dateTimePickerDateMonthYearDisplayFormat"] = response.data.fields[i].display_format;
                         this.context.displayComponents[i]["dateTimePickerDateMonthYearReturnFormat"] = response.data.fields[i].return_format;
                         // this.context.displayComponents[i]["dateTimePickerWeekStartsOn"] = response.data.fields[i].week_starts_on;
@@ -1826,6 +1842,7 @@ export default class ModalComponent extends Component {
                     {"type": "datetimepicker"},
                     {"instructions": (typeof this.context.displayComponents[i].dateTimePickerInstructions !== "undefined") ? this.context.displayComponents[i].dateTimePickerInstructions : "" },
                     {"required": (typeof this.context.displayComponents[i].dateTimePickerRequired !== "undefined") ? this.context.displayComponents[i].dateTimePickerRequired : "" },
+                    {"display_type": (typeof this.context.displayComponents[i].dateTimePickerDisplayType !== "undefined") ? this.context.displayComponents[i].dateTimePickerDisplayType : "" },
                     {"display_format": (typeof this.context.displayComponents[i].dateTimePickerDateMonthYearDisplayFormat !== "undefined") ? this.context.displayComponents[i].dateTimePickerDateMonthYearDisplayFormat : "" },
                     {"return_format":(typeof this.context.displayComponents[i].dateTimePickerDateMonthYearReturnFormat !== "undefined") ? this.context.displayComponents[i].dateTimePickerDateMonthYearReturnFormat : "" },
                     //{"week_starts_on": (typeof this.context.displayComponents[i].dateTimePickerWeekStartsOn !== "undefined") ? this.context.displayComponents[i].dateTimePickerWeekStartsOn : "" },

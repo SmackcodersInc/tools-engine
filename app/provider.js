@@ -266,6 +266,9 @@ export default class AppProviderFields extends Component {
     weekStartsOnDateTimePickerArray: [{ label: "Monday", value: "Monday" }],
     conditionalLogicDateTimePickerArray: [0],
     wrapperAttributesDateTimePickerArray: [""],
+    showTimePicker: false,
+    showDateTimePicker: true,
+    showDatePicker: false,
 
     hourMinuteSecondDisplayFormatTimePickerArray: ["g:i a"],
     checkedHourMinuteMeridiemDisplayFormatTimePickerArray: [false],
@@ -1221,6 +1224,15 @@ export default class AppProviderFields extends Component {
     },
     setWrapperAttributesDateTimePickerArray: (wrapperAttributesDateTimePicker) => {
       this.setState({wrapperAttributesDateTimePickerArray: wrapperAttributesDateTimePicker});
+    },
+    setDateTimePicker: (pickerDateTime) => {
+      this.setState({showDateTimePicker: pickerDateTime});
+    },
+    setDatePicker: (pickerDate) => {
+      this.setState({showDatePicker: pickerDate});
+    },
+    setTimePicker: (pickerTime) => {
+      this.setState({showTimePicker: pickerTime});
     },
 
 

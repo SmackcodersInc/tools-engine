@@ -835,6 +835,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             dateTimeFieldDisplayTime={document.getElementById(divTagNames[i].id).getAttribute('data-display-format-time')}
                             dateTimeFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                             dateTimeFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                            dateTimeFieldDisplayType={document.getElementById(divTagNames[i].id).getAttribute('data-display-type')}
                         />
                     </AppProvider>
                             

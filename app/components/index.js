@@ -806,6 +806,11 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["imageInstructions"] = response.data.fields[i].instructions;
                         this.context.displayComponents[i]["imageRequired"] = response.data.fields[i].required;
                         this.context.displayComponents[i]["imageReturnFormat"] = response.data.fields[i].return_format;
+
+                        this.context.displayComponents[i]["radiobuttonImageArray"] = response.data.fields[i].return_format[0].imageArray;
+                        this.context.displayComponents[i]["radiobuttonImageUrl"] = response.data.fields[i].return_format[1].imageUrl;
+                        this.context.displayComponents[i]["radiobuttonImageId"] = response.data.fields[i].return_format[2].imageId;
+  
                         this.context.displayComponents[i]["imagePreviewSize"] = response.data.fields[i].preview_size;
                         // this.context.displayComponents[i]["imageLibrary"] = response.data.fields[i].library;                        
                         // this.context.displayComponents[i]["imageMinimum"] = response.data.fields[i].minimum;
@@ -850,6 +855,11 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["fileInstructions"] = response.data.fields[i].instructions;
                         this.context.displayComponents[i]["fileRequired"] = response.data.fields[i].required;
                         this.context.displayComponents[i]["fileReturnFormat"] = response.data.fields[i].return_format;
+
+                        this.context.displayComponents[i]["radiobuttonFileArray"] = response.data.fields[i].return_format[0].fileArray;
+                        this.context.displayComponents[i]["radiobuttonFileUrl"] = response.data.fields[i].return_format[1].fileUrl;
+                        this.context.displayComponents[i]["radiobuttonFileId"] = response.data.fields[i].return_format[2].fileId;
+  
                         this.context.displayComponents[i]["imagePreviewSize"] = response.data.fields[i].preview_size;
                         // this.context.displayComponents[i]["imageLibrary"] = response.data.fields[i].library;                        
                         // this.context.displayComponents[i]["imageMinimum"] = response.data.fields[i].minimum;
@@ -1193,6 +1203,16 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
                         this.context.displayComponents[i]["dateTimePickerRequired"] = response.data.fields[i].required; 
                         this.context.displayComponents[i]["dateTimePickerInstructions"] = response.data.fields[i].instructions; 
+                        this.context.displayComponents[i]["dateTimePickerDisplayType"] = response.data.fields[i].display_type; 
+                        
+                        this.context.setDatePicker(response.data.fields[i].display_type[0].date);
+                        this.context.setTimePicker(response.data.fields[i].display_type[1].time);
+                        this.context.setDateTimePicker(response.data.fields[i].display_type[2].both);
+
+                        this.context.displayComponents[i]["dateTimeValueDate"] = response.data.fields[i].display_type[0].date; 
+                        this.context.displayComponents[i]["dateTimeValueTime"] = response.data.fields[i].display_type[1].time; 
+                        this.context.displayComponents[i]["dateTimeValueBoth"] = response.data.fields[i].display_type[2].both; 
+
                         this.context.displayComponents[i]["dateTimePickerDateMonthYearDisplayFormat"] = response.data.fields[i].display_format;
                         this.context.displayComponents[i]["dateTimePickerDateMonthYearReturnFormat"] = response.data.fields[i].return_format;
                         // this.context.displayComponents[i]["dateTimePickerWeekStartsOn"] = response.data.fields[i].week_starts_on;
