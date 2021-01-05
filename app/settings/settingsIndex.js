@@ -924,7 +924,7 @@ export default class SettingsIndex extends Component {
             <>
                 <div className="container">
                     <h1>Settings</h1>
-                    <div className="border rounded">
+                    <div>
                         <div className="row justify-content-sm-end">                    
                             <div className="col-md-12 d-flex mt-3">
                                 <div className="col-md-3 offset-md-1 my-auto"> <label><b>Active</b></label></div>
@@ -1047,10 +1047,11 @@ export default class SettingsIndex extends Component {
                                 </div>
                             </div>
                             <button type="button" class="smack-btn smack-btn-primary btn-sm float-right mr-3" onClick={(event)=>{ this.publish(); }}>{(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}</button>  */}
-                            <button type="button" class="smack-btn smack-btn-primary btn-sm float-right mr-3" onClick={(event)=>{ this.publish(); }}>{(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}</button> 
+                            
                         </div>
                         
                     </div>
+                        <button type="button" class="smack-btn smack-btn-primary btn-sm float-right mr-3" onClick={(event)=>{ this.publish(); }}>{(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}</button> 
                 </div>
             </>
                             

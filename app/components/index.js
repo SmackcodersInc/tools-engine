@@ -97,7 +97,7 @@ const getItemStyle = (isDragging, draggableStyle) => ({
     padding: `8px`,
     margin: `0 0 ${grid}px 0`,
     fontSize: `15px`,
-
+    
     // change background colour if dragging
     background: isDragging ? '#00a699' : '#cce2e0',
 
@@ -109,7 +109,6 @@ const getListStyle = isDraggingOver => ({
     background: isDraggingOver ? 'lightblue' : 'white',
     padding: grid,
     width: 250,
-
 });
 
 export default class Index extends Component {
@@ -131,7 +130,8 @@ export default class Index extends Component {
             showThemeCodeFields: false,
             isPageRefresh: false,
             items: getItems(0),
-            selected: getItems(["Text", "TextArea", "Wysiwyg", "Number", "Email", "Image","Gallery"]),
+            selected: getItems(["Text", "TextArea", "Wysiwyg", "Number"]),
+            selected1: getItems(["Email", "Image","Gallery"])
         }
     }
         id2List = {
@@ -412,7 +412,7 @@ export default class Index extends Component {
                             console.log("Context Display Components", this.context.displayComponents);
                         }
                         if(result.draggableId === "oEmbed") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "oembed", "field_index": `oembed-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}` });
                             this.context.setDisplayComponents(this.context.displayComponents);
                             console.log("Context Display Components", this.context.displayComponents);
                         }
@@ -526,7 +526,8 @@ export default class Index extends Component {
                     this.setState({
                         items: result.droppable,
                         // selected: result.droppable2
-                        selected: this.state.selected
+                        selected: this.state.selected,
+                        selected1: this.state.selected1
                     });
 
                 }
@@ -639,7 +640,8 @@ export default class Index extends Component {
                 this.context.fieldGroupNameStatus = response.data.success;                
                 this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
                 this.context.addNewFieldGroupName = response.data.post_title[0].post_title;
-                this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName);    
+                this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName);
+                this.context.setThemeCode(response.data.code);  
                 for(var i=0; i<response.data.fields.length; i++) {
                     console.log('data type', response.data.fields[i].type);
                     if(response.data.fields[i].type === "textfield") {
@@ -1378,49 +1380,51 @@ export default class Index extends Component {
                             <input className="form-control" type="text" id="texteditfieldgroup" value={this.context.addNewFieldGroupName} onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
                         </div> 
                     </> }
-                <div className="row">
+                <div className="row d-flex">
                     <DragDropContext onDragEnd={this.onDragEnd}>
-                        <div className="col-md-6 d-flex">
-                            <div className="col-md-4">
-                                <ul className="nav nav-pills flex-column mt-2">
-                                    <li class="nav-item">
-                                        <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false }); this.setState({ selected: getItems(["Text", "TextArea", "Wysiwyg", "Number", "Email", "Image", "Gallery"]) }); }}>Basic</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a className={`nav-link ${(this.state.showAdvancedFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: true, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Google Map", "File", "oEmbed", "Color Picker", "Date Time Picker", "Range", "Password"])}); }}>Advanced</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a className={`nav-link ${(this.state.showOptionsFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: true, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Select", "Checkbox", "Radio Button", "Button Group", "True/False"])}); }} >Options</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a className={`nav-link ${(this.state.showRelationshipFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: true, showLayoutFields: false}); this.setState({selected: getItems(["Link", "Post Object", "Url", "Relationship", "Taxonomy", "User"])}); }}>Relationship</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Accordion", "Tab", "Group"])}); }}>Layout</a>
-                                    </li>
-                                </ul>
-                            </div>
-                            <div className="col-md-8">
-                                <Droppable droppableId="droppable2">
-                                    {(provided, snapshot) => (
-                                        <div
-                                            className="w-100"
-                                            ref={provided.innerRef}
-                                            style={getListStyle(snapshot.isDraggingOver)}>
-                                            {this.state.selected.map((item, index) => (
-                                                <Draggable
-                                                    key={item.content}
-                                                    draggableId={item.content}
-                                                    index={index}>
-                                                    {(provided, snapshot) => (
-                                                        <div
-                                                            ref={provided.innerRef}
-                                                            {...provided.draggableProps}
-                                                            {...provided.dragHandleProps}
-                                                            style={getItemStyle(
-                                                                snapshot.isDragging,
-                                                                provided.draggableProps.style
-                                                            )}>
+                        <div className="col-md-6">
+                            <div className ="row flex-column">
+                            <div className="row d-flex">
+                                <div className="col-md-4">
+                                    <ul className="nav nav-pills flex-column">
+                                        <li class="nav-item">
+                                            <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false }); this.setState({ selected: getItems(["Text", "TextArea", "Wysiwyg", "Number"]), selected1:  getItems(["Email", "Image", "Gallery"]) }); }}>Basic</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a className={`nav-link ${(this.state.showAdvancedFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: true, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Google Map", "File", "oEmbed", "Color Picker"]), selected1: getItems(["Date Time Picker", "Range", "Password"]) }); }}>Advanced</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a className={`nav-link ${(this.state.showOptionsFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: true, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Select", "Checkbox", "Radio Button"]), selected1: getItems(["Button Group", "True/False"]) }); }} >Options</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a className={`nav-link ${(this.state.showRelationshipFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: true, showLayoutFields: false}); this.setState({selected: getItems(["Link", "Post Object", "Url"]), selected1: getItems(["Relationship", "Taxonomy", "User"]) }); }}>Relationship</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Accordion"]), selected1: getItems(["Group", "Tab"]) }); }}>Layout</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div className="col-md-4">
+                                    <Droppable droppableId="droppable2">
+                                        {(provided, snapshot) => (
+                                            <div
+                                                className="w-100"
+                                                ref={provided.innerRef}
+                                                style={getListStyle(snapshot.isDraggingOver)}>
+                                                {this.state.selected.map((item, index) => (
+                                                    <Draggable
+                                                        key={item.content}
+                                                        draggableId={item.content}
+                                                        index={index}>
+                                                        {(provided, snapshot) => (
+                                                            <div
+                                                                ref={provided.innerRef}
+                                                                {...provided.draggableProps}
+                                                                {...provided.dragHandleProps}
+                                                                style={getItemStyle(
+                                                                    snapshot.isDragging,
+                                                                    provided.draggableProps.style
+                                                                )}>
                                                                 {(item.content === "Text") ? <svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg> : ""}
                                                                 {(item.content === "TextArea") ? <i className="fa fa-bars float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
                                                                 {(item.content === "Number") ? <i className="fa fa-tencent-weibo float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
@@ -1454,24 +1458,108 @@ export default class Index extends Component {
                                                                 {(item.content === "Group") ? <i className="fa fa-users float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} 
                                                                 {(item.content === "Gallery") ? <i className="fa fa-camera float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} 
                                                                 {item.content}
-                                                        </div>
-                                                    )}
-                                                </Draggable>
-                                            ))}
-                                            {provided.placeholder}
-                                        </div>
-                                    )}
-                                </Droppable>
-                            </div> 
-                          
+                                                            </div>
+                                                        )}
+                                                    </Draggable>
+                                                ))}
+                                                {provided.placeholder}
+                                            </div>
+                                        )}
+                                    </Droppable>
+                                </div>
+                                <div className="col-md-4">
+                                    <Droppable droppableId="droppable2">
+                                        {(provided, snapshot) => (
+                                            <div
+                                                className="w-100"
+                                                ref={provided.innerRef}
+                                                style={getListStyle(snapshot.isDraggingOver)}>
+                                                {this.state.selected1.map((item, index) => (
+                                                    <Draggable
+                                                        key={item.content}
+                                                        draggableId={item.content}
+                                                        index={index}>
+                                                        {(provided, snapshot) => (
+                                                            <div
+                                                                ref={provided.innerRef}
+                                                                {...provided.draggableProps}
+                                                                {...provided.dragHandleProps}
+                                                                style={getItemStyle(
+                                                                    snapshot.isDragging,
+                                                                    provided.draggableProps.style
+                                                                )}>
+                                                                {(item.content === "Text") ? <svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg> : ""}
+                                                                {(item.content === "TextArea") ? <i className="fa fa-bars float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Number") ? <i className="fa fa-tencent-weibo float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Range") ? <i className="fa fa-tasks float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Email") ? <i className="fa fa-envelope float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Url") ? <i className="fa fa-globe float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Password") ? <i className="fa fa-expeditedssl float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Image") ? <i className="fa fa-picture-o float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "File") ? <i className="fa fa-file float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Wysiwyg") ? <i className="fa fa-xing-square float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "oEmbed") ? <i className="fa fa-anchor float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Select") ? <i className="fa fa-check float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Checkbox") ? <i className="fa fa-check-square float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Radio Button") ? <i className="fa fa-dot-circle-o float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Button Group") ? <i className="fa fa-square-o float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "True/False") ? <i className="fa fa-check-circle float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Link") ? <svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> :""}
+                                                                {(item.content === "Post Object") ? <i className="fa fa-modx float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Page Link") ? <i className="fa fa-link float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Relationship") ? <i className="fa fa-handshake-o float-left ml-3 mt-1 mr-3" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Taxonomy") ? <i className="fa fa-share-alt float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "User") ? <i className="fa fa-user-circle float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Google Map") ? <svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg> :""}
+                                                                {(item.content === "Date Picker") ? <i className="fa fa-calendar float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Date Time Picker") ? <i className="fa fa-clock-o float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Time Picker") ? <i className="fa fa-hourglass-half float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Color Picker") ? <i className="fa fa-paint-brush float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Message") ? <i className="fa fa-commenting float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Accordion") ? <i className="fa fa-caret-square-o-down float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Tab") ? <i className="fa fa-window-restore float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Group") ? <i className="fa fa-users float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} 
+                                                                {(item.content === "Gallery") ? <i className="fa fa-camera float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} 
+                                                                {item.content}
+                                                            </div>
+                                                        )}
+                                                    </Draggable>
+                                                ))}
+                                                {provided.placeholder}
+                                            </div>
+                                        )}
+                                    </Droppable>
+                                </div>                                                        
+                            </div>
+                            <div className="row">                               
+                                <div className="card col-md-11 ml-2" style={{backgroundColor: "#f6f6f6"}}>
+                                <h3>Theme Code</h3>
+                                <hr/>
+                                {Object.keys(this.context.themeCode).map((themeCode) => {
+                                    return(
+                                        <div className="row mx-auto my-auto">
+                                            <div className="col-md-12 d-flex justify-content-between">
+                                                <h5 className="float-left">{themeCode}</h5>
+                                                <i className="fa fa-clone fa-lg px-2 py-2 mx-1 my-1 float-right" 
+                                                    style={{cursor: "pointer"}}
+                                                    onClick={(event) => { navigator.clipboard.writeText(this.context.themeCode[themeCode]) }}
+                                                ></i> 
+                                            </div>
+                                            {this.context.themeCode[themeCode]}
+                                            <br></br>
+                                        </div>                                                                                          
+                                    )                                    
+                                })}
+                                </div>
+                            </div>
+                            </div>
                         </div>
                         <div className="col-md-6 ">
                             <Droppable droppableId="droppable">
                                 {(provided, snapshot) => (
                                     <div
-                                        className="col-md-12 w-100 h-100 overflow-scroll"
+                                        className="col-md-12 w-100 h-100"
                                         ref={provided.innerRef}
-                                        style={{overflowY: "scroll", height: "300px"}}
                                         style={getListStyle(snapshot.isDraggingOver)}>
                                         {this.context.displayComponents.map((component, index) => (
                                             <Draggable
