@@ -479,7 +479,7 @@ export default class LocationIndex extends Component {
                                                             className="smack-btn smack-btn-primary btn-sm border" 
                                                             onClick={(event)=>{
                                                                     console.log("And Click Location Rule Array", this.context.locationRuleArray);
-                                                                    this.context.setLocationRuleArray(this.state.locationRuleArray);
+                                                                    // this.context.setLocationRuleArray(this.state.locationRuleArray);
                                                                     this.context.locationRuleArray[indexRuleArray].locationTableArray.push(0); 
                                                                     this.context.locationRuleArray[indexRuleArray].equateOptions.push(this.context.locationRuleArray[indexRuleArray].equateOptions[0]); 
                                                                     this.context.locationRuleArray[indexRuleArray].typeOptions.push(this.context.locationRuleArray[indexRuleArray].typeOptions[0]); 

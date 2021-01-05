@@ -217,18 +217,27 @@ class Admin
 		}
 		$screen = get_current_screen();
 		$acceptable_screens = array('ultimate-field-group', 'edit-ultimate-field-group', 
-									'post', 'user', 'user-edit', 'profile', 'edit-category', 'edit-post_tag'	
+									'post', 'user', 'user-edit', 'profile', 'edit-category', 'edit-post_tag', 'product'	
 								);
 		// echo $screen->id;
-
+	
 		$groupInst = FieldGroup::getInstance();
 		$fieldGroups = $groupInst->getFieldGroupsView(array());
+		
 		$posttype = [];
 		if(!empty($fieldGroups)){
-			$posttype[] = 'edit-'.$fieldGroups[0]['location']['group_0'][0]['rule_0'][2]['value']; 
+			//$posttype[] = 'edit-'.$fieldGroups[0]['location']['group_0'][0]['rule_0'][2]['value'];
+			foreach($fieldGroups as $fieldGroup){
+				if($fieldGroup['location']['group_0'][0]['rule_0'][0]['param'] == 'Post Type'){
+					$posttype[] = $fieldGroup['location']['group_0'][0]['rule_0'][2]['value'];
+				}else{
+					$posttype[] = 'edit-'.$fieldGroup['location']['group_0'][0]['rule_0'][2]['value'];
+				}  
+			}
 		}
+		
 		$acceptable_screens_arr = array_merge($acceptable_screens, $posttype);
-
+		
 		// if($this->pluginScreenHookSuffix == $screen->id || $screen->id == 'ultimate-field-group' || $screen->id == 'edit-ultimate-field-group' || $screen->id == 'post' || $screen->id == 'user' || $screen->id == 'user-edit' || $screen->id == 'profile' || $screen->id == 'edit-category' ){
 		if($this->pluginScreenHookSuffix == $screen->id || in_array($screen->id, $acceptable_screens_arr) ){
 			wp_register_script(self::$plugin->getPluginSlug() . 'jquery-ui-js', plugins_url('assets/js/deps/jquery-ui.min.js', __FILE__), array('jquery'));
