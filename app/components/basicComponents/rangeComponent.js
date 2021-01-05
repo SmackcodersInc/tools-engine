@@ -16,7 +16,7 @@ export default class RangeComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded mx-auto my-auto" id="text" style={{boxShadow: "5px 10px #888888"}}>  
+            <div className="border rounded mx-auto my-auto" id="text">  
                 <div className="float-left">
                     <label className="px-2 py-2 mx-1 my-1" for="range"><b>Range</b></label><br></br>
                 </div>
@@ -69,6 +69,7 @@ export default class RangeComponent extends Component {
                                 }
                     ></i>
                 </div>
+                <br></br>
                 {/* <input 
                     className="form-control" 
                     type="text" 
@@ -78,10 +79,10 @@ export default class RangeComponent extends Component {
                 />
                 
                 {(this.state.showRangeComponentFields) ? */}
-                    <div className="container bg-light mt-5 pt-3">
+                    <div className="container mt-3 pt-3">
                         <div className="row justify-content-md-center">
-                            <div className="col-md-12 text-center">
                             {(this.state.showSmartView) ?
+                            <div className="col-md-12 text-center bg-light">
                             <>
                                 <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto" for="rangelabel"><b>Field Label</b></label>
@@ -161,11 +162,12 @@ export default class RangeComponent extends Component {
                                     : (this.state.showAdvancedView) ?
                                         <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
                                     : ""}
-                                    <span>--------------------</span>
+                                <span>--------------------</span>
                                         
                                 </> 
-                                : "" }
-                                 {(this.state.showAdvancedView) ? 
+                                </div>: "" }
+                                {(this.state.showAdvancedView) ? 
+                                <div className="col-md-12 text-center bg-light">
                                 <>
                                 <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
@@ -353,11 +355,10 @@ export default class RangeComponent extends Component {
                                 >
                                     Close Field
                                 </button>
-                                </>: ""}
+                                </></div>: ""}
                             </div>
                         </div>
                     </div>   
-            </div> 
         );
     }
 }

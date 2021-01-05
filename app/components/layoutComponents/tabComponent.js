@@ -25,7 +25,7 @@ export default class MessageComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded mx-auto my-auto" id="text" style={{boxShadow: "5px 10px #888888"}}>
+            <div className="border rounded mx-auto my-auto" id="text">
                 <div className="float-left">
                     <label className="px-2 py-2 mx-1 my-1" for="tab"><b>Tab</b></label><br></br>
                 </div>
@@ -78,6 +78,7 @@ export default class MessageComponent extends Component {
                                 }
                     ></i>
                 </div>
+                <br></br>
                 {/* <input className="form-control" 
                     type="text" 
                     id="tab" 
@@ -86,10 +87,11 @@ export default class MessageComponent extends Component {
                 />
                 
                 {(this.state.showTabComponentFields) ? */}
-                <div className="container bg-light mt-5 pt-3">
+                <div className="container mt-3 pt-3">
                     <div className="row justify-content-md-center">
-                        <div className="col-md-12 text-center">
+                        
                         {(this.state.showSmartView) ?
+                        <div className="col-md-12 text-center bg-light">
                             <>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="tablabel">Field Label</label>
@@ -157,8 +159,10 @@ export default class MessageComponent extends Component {
                                 <span>--------------------</span>
                                     
                             </> 
+                            </div>
                             : "" }
-                                {(this.state.showAdvancedView) ? 
+                            {(this.state.showAdvancedView) ? 
+                            <div className="col-md-12 text-center bg-light">
                             <>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Placement</b></label>
@@ -239,11 +243,12 @@ export default class MessageComponent extends Component {
                             >
                                 Close Field
                             </button>
-                            </> : "" } 
+                            </> 
+                            </div>: "" } 
                         </div>
                     </div>
                 </div>
-            </div> 
+            
         );
     }
 }
