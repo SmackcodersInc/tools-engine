@@ -58,6 +58,16 @@ class SmackFieldGallery
 					right:0;
 					margin: 10px;
 				}
+
+				/* .attachment.save-ready{
+					box-shadow:0 0 0 3px #fff inset, 0 0 0 7px #0073aa inset !important;
+					opacity:0.25 !important
+				} */
+
+				/* .galleryyy.save-ready{
+					box-shadow:0 0 0 3px #fff inset, 0 0 0 7px #0073aa inset !important;
+					opacity:0.25 !important
+				} */
 				
 			</style>
 		</head>
@@ -215,6 +225,18 @@ class SmackFieldGallery
 	
 						var attachments = custom_uploader.state().get('selection').map( 
 
+							function( attachment ) {
+								
+								attachment.toJSON();
+								
+								// var imagee = document.createElement("div");
+								// imagee.setAttribute('class','galleryyy');
+								// document.body.append(imagee);
+								// imagee.append(attachment);
+								console.log('chandiniii', attachment.attributes.url);
+								return attachment;
+							}
+
 						);
 
 						var attachmentIds = [];
@@ -227,9 +249,6 @@ class SmackFieldGallery
 							elem.setAttribute("src", attachments[i].attributes.url);
 							elem.setAttribute('id','img'+ attachments[i].attributes.id);
 							elem.style.paddingLeft = "10px";
-							//elem.style.height = "150px";
-							//elem.style.width = "150px";
-							// elem.setAttribute("alt", "Flower");
 
 							elem.style.height = galleryHeight;
 							elem.style.width = galleryWidth;
