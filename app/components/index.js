@@ -641,7 +641,45 @@ export default class Index extends Component {
                 this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
                 this.context.addNewFieldGroupName = response.data.post_title[0].post_title;
                 this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName);
-                this.context.setThemeCode(response.data.code);  
+                this.context.setThemeCode(response.data.code); 
+                (Object.keys(response.data.location)).map((groups, groupIndex) => {
+                    if(groupIndex == 1) {
+                        let tempRulesObj = JSON.parse(JSON.stringify(this.context.rules)); 
+                        this.context.locationRuleArray.push(tempRulesObj); 
+                    }
+                    response.data.location[groups].map((groupArray, groupArrayIndex) => {
+                           (Object.keys(groupArray)).map((rules, rulesIndex) => {
+                                if(rulesIndex >= 1) {
+                                    console.log("Rules Index", rulesIndex);
+                                        this.context.locationRuleArray[groupIndex].locationTableArray.push(0); 
+                                        this.context.locationRuleArray[groupIndex].equateOptions.push(this.context.locationRuleArray[groupIndex].equateOptions[0]); 
+                                        this.context.locationRuleArray[groupIndex].typeOptions.push(this.context.locationRuleArray[groupIndex].typeOptions[0]); 
+                                        this.context.locationRuleArray[groupIndex].locationRule.push(this.context.locationRuleArray[groupIndex].locationRule[0]); 
+                                        this.context.locationRuleArray[groupIndex].equateRule.push(this.context.locationRuleArray[groupIndex].equateRule[0]); 
+                                        this.context.locationRuleArray[groupIndex].typeRule.push(this.context.locationRuleArray[groupIndex].typeRule[0]); 
+                                }
+                                groupArray[rules].map((rule, ruleIndex) => {
+                                    if(ruleIndex == 0) {
+                                        this.context.locationRuleArray[groupIndex].locationRule[rulesIndex] = {"label": rule.param, "value": rule.param}; 
+                                        console.log("Location Rule Array Inside Rule Param", this.context.locationRuleArray);
+                                        console.log("Rule Param", rule.param)
+                                    } 
+                                    if(ruleIndex == 1) {
+                                        this.context.locationRuleArray[groupIndex].equateRule[rulesIndex] = {"label": rule.operator, "value": rule.operator};
+                                        console.log("Rule Operator", rule.operator)
+                                    }
+                                    if(ruleIndex == 2) {
+                                        this.context.locationRuleArray[groupIndex].typeRule[rulesIndex] = {"label": rule.value, "value": rule.value};    
+                                        console.log("Rule Value", rule.value);
+                                    }
+                                })
+                           })
+                    })
+                })
+                
+                this.context.setLocationRuleArray(this.context.locationRuleArray);
+
+                
                 for(var i=0; i<response.data.fields.length; i++) {
                     console.log('data type', response.data.fields[i].type);
                     if(response.data.fields[i].type === "textfield") {
@@ -1349,8 +1387,9 @@ export default class Index extends Component {
                     //     this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
                     //     this.setState({displayFieldGroupStatus: true});
                     //     this.setState({showFieldDetails: true});  
-                    // }    
-            }
+                    // }  
+            }  
+            
         }
         catch (e) {
             console.log(e)
@@ -1541,9 +1580,9 @@ export default class Index extends Component {
                                             <div className="col-md-12 d-flex justify-content-between">
                                                 <h5 className="float-left">{themeCode}</h5>
                                                 <i className="fa fa-clone fa-lg px-2 py-2 mx-1 my-1 float-right" 
-                                                    style={{cursor: "pointer"}}
-                                                    onClick={(event) => { navigator.clipboard.writeText(this.context.themeCode[themeCode]) }}
-                                                ></i> 
+                                                    style={{cursor: "pointer", color: "##d4492a"}}
+                                                    onClick={(event) => { this.setState({copied: true}); navigator.clipboard.writeText(this.context.themeCode[themeCode]) }}
+                                                ></i>
                                             </div>
                                             {this.context.themeCode[themeCode]}
                                             <br></br>

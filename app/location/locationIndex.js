@@ -245,7 +245,7 @@ export default class LocationIndex extends Component {
     componentDidMount() {
         // console.log('test', document.getElementById('publish'));
         // document.getElementById('publish').onclick = this.onPublish();
-        this.getLocationTypes(0, 0);
+        // this.getLocationTypes(0, 0);
     }
 
     async getLocationTypes() {
@@ -477,13 +477,16 @@ export default class LocationIndex extends Component {
                                                 <div className="col-md-2 mx-auto my-auto">
                                                     <button type="button"   
                                                             className="smack-btn smack-btn-primary btn-sm border" 
-                                                            onClick={(event)=>{this.context.locationRuleArray[indexRuleArray].locationTableArray.push(0); 
+                                                            onClick={(event)=>{
+                                                                    console.log("And Click Location Rule Array", this.context.locationRuleArray);
+                                                                    this.context.setLocationRuleArray(this.state.locationRuleArray);
+                                                                    this.context.locationRuleArray[indexRuleArray].locationTableArray.push(0); 
                                                                     this.context.locationRuleArray[indexRuleArray].equateOptions.push(this.context.locationRuleArray[indexRuleArray].equateOptions[0]); 
                                                                     this.context.locationRuleArray[indexRuleArray].typeOptions.push(this.context.locationRuleArray[indexRuleArray].typeOptions[0]); 
                                                                     this.context.locationRuleArray[indexRuleArray].locationRule.push(this.context.locationRuleArray[indexRuleArray].locationRule[0]); 
                                                                     this.context.locationRuleArray[indexRuleArray].equateRule.push(this.context.locationRuleArray[indexRuleArray].equateRule[0]); 
                                                                     this.context.locationRuleArray[indexRuleArray].typeRule.push(this.context.locationRuleArray[indexRuleArray].typeRule[0]); 
-                                                                    this.setState({locationTableArray: this.state.locationTableArray}); 
+                                                                    // this.setState({locationTableArray: this.state.locationTableArray}); 
                                                                     this.context.setLocationRuleArray(this.state.locationRuleArray);
                                                             }}
                                                     >  
@@ -507,7 +510,7 @@ export default class LocationIndex extends Component {
                                                                 if(this.context.locationRuleArray[indexRuleArray].locationTableArray.length == 0) {
                                                                     this.context.locationRuleArray.splice(indexRuleArray,1)
                                                                 }
-                                                                this.setState({locationTableArray: this.state.locationTableArray}); 
+                                                                // this.setState({locationTableArray: this.state.locationTableArray}); 
                                                                 this.context.setLocationRuleArray(this.context.locationRuleArray);
                                                             }}
                                                         >
@@ -523,8 +526,17 @@ export default class LocationIndex extends Component {
                                     
                                     
                                     )})}
-                                        <button type="button" className="btn btn-light btn-sm border mb-2" colspan="2" 
-                                        onClick={(event)=>{let tempRulesObj = JSON.parse(JSON.stringify(this.context.rules)); this.context.locationRuleArray.push(tempRulesObj); this.context.setLocationRuleArray(this.context.locationRuleArray);  }}>Add rule group</button>                   
+                                        <button type="button" 
+                                                className="btn btn-light btn-sm border mb-2" 
+                                                colspan="2" 
+                                                onClick={(event)=>{
+                                                    let tempRulesObj = JSON.parse(JSON.stringify(this.context.rules)); 
+                                                    this.context.locationRuleArray.push(tempRulesObj); 
+                                                    this.context.setLocationRuleArray(this.context.locationRuleArray);  
+                                                }}
+                                        >
+                                            Add rule group
+                                        </button>                   
                                 </div>
                             </div>
                         </div>
