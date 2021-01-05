@@ -136,8 +136,8 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <Index />
-                        <LocationIndex />
-                        {/* <SettingsIndex /> */}
+                        {/* <LocationIndex /> */}
+                        <SettingsIndex />
                     </AppProvider>
                             
                 </div>,
