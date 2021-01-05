@@ -808,6 +808,11 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["imageInstructions"] = response.data.fields[i].instructions;
                         this.context.displayComponents[i]["imageRequired"] = response.data.fields[i].required;
                         this.context.displayComponents[i]["imageReturnFormat"] = response.data.fields[i].return_format;
+
+                        this.context.displayComponents[i]["radiobuttonImageArray"] = response.data.fields[i].return_format[0].imageArray;
+                        this.context.displayComponents[i]["radiobuttonImageUrl"] = response.data.fields[i].return_format[1].imageUrl;
+                        this.context.displayComponents[i]["radiobuttonImageId"] = response.data.fields[i].return_format[2].imageId;
+  
                         this.context.displayComponents[i]["imagePreviewSize"] = response.data.fields[i].preview_size;
                         // this.context.displayComponents[i]["imageLibrary"] = response.data.fields[i].library;                        
                         // this.context.displayComponents[i]["imageMinimum"] = response.data.fields[i].minimum;
@@ -852,6 +857,11 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["fileInstructions"] = response.data.fields[i].instructions;
                         this.context.displayComponents[i]["fileRequired"] = response.data.fields[i].required;
                         this.context.displayComponents[i]["fileReturnFormat"] = response.data.fields[i].return_format;
+
+                        this.context.displayComponents[i]["radiobuttonFileArray"] = response.data.fields[i].return_format[0].fileArray;
+                        this.context.displayComponents[i]["radiobuttonFileUrl"] = response.data.fields[i].return_format[1].fileUrl;
+                        this.context.displayComponents[i]["radiobuttonFileId"] = response.data.fields[i].return_format[2].fileId;
+  
                         this.context.displayComponents[i]["imagePreviewSize"] = response.data.fields[i].preview_size;
                         // this.context.displayComponents[i]["imageLibrary"] = response.data.fields[i].library;                        
                         // this.context.displayComponents[i]["imageMinimum"] = response.data.fields[i].minimum;
@@ -1195,6 +1205,16 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
                         this.context.displayComponents[i]["dateTimePickerRequired"] = response.data.fields[i].required; 
                         this.context.displayComponents[i]["dateTimePickerInstructions"] = response.data.fields[i].instructions; 
+                        this.context.displayComponents[i]["dateTimePickerDisplayType"] = response.data.fields[i].display_type; 
+                        
+                        this.context.setDatePicker(response.data.fields[i].display_type[0].date);
+                        this.context.setTimePicker(response.data.fields[i].display_type[1].time);
+                        this.context.setDateTimePicker(response.data.fields[i].display_type[2].both);
+
+                        this.context.displayComponents[i]["dateTimeValueDate"] = response.data.fields[i].display_type[0].date; 
+                        this.context.displayComponents[i]["dateTimeValueTime"] = response.data.fields[i].display_type[1].time; 
+                        this.context.displayComponents[i]["dateTimeValueBoth"] = response.data.fields[i].display_type[2].both; 
+
                         this.context.displayComponents[i]["dateTimePickerDateMonthYearDisplayFormat"] = response.data.fields[i].display_format;
                         this.context.displayComponents[i]["dateTimePickerDateMonthYearReturnFormat"] = response.data.fields[i].return_format;
                         // this.context.displayComponents[i]["dateTimePickerWeekStartsOn"] = response.data.fields[i].week_starts_on;
@@ -1405,6 +1425,38 @@ export default class Index extends Component {
                                                                     snapshot.isDragging,
                                                                     provided.draggableProps.style
                                                                 )}>
+                                                                {(item.content === "Text") ? <svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg> : ""}
+                                                                {(item.content === "TextArea") ? <i className="fa fa-bars float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Number") ? <i className="fa fa-tencent-weibo float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Range") ? <i className="fa fa-tasks float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Email") ? <i className="fa fa-envelope float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Url") ? <i className="fa fa-globe float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Password") ? <i className="fa fa-expeditedssl float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Image") ? <i className="fa fa-picture-o float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "File") ? <i className="fa fa-file float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Wysiwyg") ? <i className="fa fa-xing-square float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "oEmbed") ? <i className="fa fa-anchor float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Select") ? <i className="fa fa-check float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Checkbox") ? <i className="fa fa-check-square float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Radio Button") ? <i className="fa fa-dot-circle-o float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Button Group") ? <i className="fa fa-square-o float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "True/False") ? <i className="fa fa-check-circle float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Link") ? <svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> :""}
+                                                                {(item.content === "Post Object") ? <i className="fa fa-modx float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Page Link") ? <i className="fa fa-link float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Relationship") ? <i className="fa fa-handshake-o float-left ml-3 mt-1 mr-3" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Taxonomy") ? <i className="fa fa-share-alt float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "User") ? <i className="fa fa-user-circle float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Google Map") ? <svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg> :""}
+                                                                {(item.content === "Date Picker") ? <i className="fa fa-calendar float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Date Time Picker") ? <i className="fa fa-clock-o float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Time Picker") ? <i className="fa fa-hourglass-half float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Color Picker") ? <i className="fa fa-paint-brush float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Message") ? <i className="fa fa-commenting float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Accordion") ? <i className="fa fa-caret-square-o-down float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Tab") ? <i className="fa fa-window-restore float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Group") ? <i className="fa fa-users float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} 
+                                                                {(item.content === "Gallery") ? <i className="fa fa-camera float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} 
                                                                 {item.content}
                                                             </div>
                                                         )}
@@ -1436,6 +1488,38 @@ export default class Index extends Component {
                                                                     snapshot.isDragging,
                                                                     provided.draggableProps.style
                                                                 )}>
+                                                                {(item.content === "Text") ? <svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg> : ""}
+                                                                {(item.content === "TextArea") ? <i className="fa fa-bars float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Number") ? <i className="fa fa-tencent-weibo float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Range") ? <i className="fa fa-tasks float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Email") ? <i className="fa fa-envelope float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Url") ? <i className="fa fa-globe float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Password") ? <i className="fa fa-expeditedssl float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Image") ? <i className="fa fa-picture-o float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "File") ? <i className="fa fa-file float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Wysiwyg") ? <i className="fa fa-xing-square float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "oEmbed") ? <i className="fa fa-anchor float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Select") ? <i className="fa fa-check float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Checkbox") ? <i className="fa fa-check-square float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Radio Button") ? <i className="fa fa-dot-circle-o float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Button Group") ? <i className="fa fa-square-o float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "True/False") ? <i className="fa fa-check-circle float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Link") ? <svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> :""}
+                                                                {(item.content === "Post Object") ? <i className="fa fa-modx float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Page Link") ? <i className="fa fa-link float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Relationship") ? <i className="fa fa-handshake-o float-left ml-3 mt-1 mr-3" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Taxonomy") ? <i className="fa fa-share-alt float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "User") ? <i className="fa fa-user-circle float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Google Map") ? <svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg> :""}
+                                                                {(item.content === "Date Picker") ? <i className="fa fa-calendar float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Date Time Picker") ? <i className="fa fa-clock-o float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Time Picker") ? <i className="fa fa-hourglass-half float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Color Picker") ? <i className="fa fa-paint-brush float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Message") ? <i className="fa fa-commenting float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Accordion") ? <i className="fa fa-caret-square-o-down float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Tab") ? <i className="fa fa-window-restore float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                {(item.content === "Group") ? <i className="fa fa-users float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} 
+                                                                {(item.content === "Gallery") ? <i className="fa fa-camera float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} 
                                                                 {item.content}
                                                             </div>
                                                         )}

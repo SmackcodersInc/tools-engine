@@ -7,6 +7,8 @@ export default class CheckboxComponent extends Component {
         super(props);
 		this.state = {
             showCheckboxComponentFields: false,
+            showSmartView: false,
+            showAdvancedView: false,
             allowCustom: "no",
             toggle: "no",
             showCloseField: false
@@ -20,6 +22,23 @@ export default class CheckboxComponent extends Component {
                     <label className="px-2 py-2 mx-1 my-1" for="checkbox"><b>Checkbox</b></label><br></br>
                 </div>
                 <div className="float-right d-flex flex-row-reverse">
+                    {(!this.state.showSmartView) ?
+                        <i class="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1"
+                            aria-hidden="true" 
+                            onClick={(event) => {
+                                                    this.setState({showSmartView: true});
+                                                }
+                                    }
+                        ></i> :
+                        (this.state.showSmartView) ?
+                        <i class="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1"
+                            aria-hidden="true" 
+                            onClick={(event) => {
+                                                this.setState({showSmartView: false, showAdvancedView: false});
+                                                }
+                                    }
+                        ></i>
+                    : "" }
                     <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1" 
                         aria-hidden="true" 
                         onClick={(event) => {
@@ -28,7 +47,7 @@ export default class CheckboxComponent extends Component {
                                             }
                                 }
                     />
-                    <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1"
+                    {/* <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1"
                         aria-hidden="true" 
                         onClick={(event) => { 
                                                 if(this.state.showCloseField) { 
@@ -42,7 +61,7 @@ export default class CheckboxComponent extends Component {
                                                     this.setState({showCheckboxComponentFields: true})
                                             }
                                 } 
-                    />
+                    /> */}
                     <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
                         onClick={(event) => {
                                                 this.context.displayComponents.splice(this.props.checkboxIndex, 0, {"field_name": "checkbox"}); 
@@ -51,16 +70,18 @@ export default class CheckboxComponent extends Component {
                                 }
                     />
                 </div>
-                <input type="text" 
+                {/* <input type="text" 
                         className="form-control" 
                         id="checkbox" 
                         name="checkbox" 
                         style={{display: (this.state.showCheckboxComponentFields) ? "none" : "block"}} 
                 />
-                {(this.state.showCheckboxComponentFields) ?
+                {(this.state.showCheckboxComponentFields) ? */}
                     <div className="container bg-light mt-5 pt-3">
                         <div className="row justify-content-md-center">
                             <div className="col-md-12 text-center">
+                            {(this.state.showSmartView) ?
+                                <>
                                 <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto" for="checkboxlabel"><b>Field Label</b></label>
                                     <input 
@@ -139,6 +160,18 @@ export default class CheckboxComponent extends Component {
                                     />
                                     <br></br>
                                 </div> 
+                                <span>------------------Advanced </span>
+                                    {(!this.state.showAdvancedView) ?
+                                        <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                    : (this.state.showAdvancedView) ?
+                                        <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                                    : ""}
+                                    <span>--------------------</span>
+                                        
+                                </> 
+                                : "" }
+                                 {(this.state.showAdvancedView) ? 
+                                <>
                                 <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Choices</b></label>
                                     <textarea 
@@ -435,12 +468,11 @@ export default class CheckboxComponent extends Component {
                                                 } 
                                 >
                                     Close Field
-                                </button>         
+                                </button>   
+                                </> :"" }       
                             </div>
                         </div>
                 </div>
-               
-                : "" }
             </div> 
             
         );
