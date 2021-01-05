@@ -97,7 +97,7 @@ const getItemStyle = (isDragging, draggableStyle) => ({
     padding: `8px`,
     margin: `0 0 ${grid}px 0`,
     fontSize: `15px`,
-
+    
     // change background colour if dragging
     background: isDragging ? '#00a699' : '#cce2e0',
 
@@ -109,7 +109,6 @@ const getListStyle = isDraggingOver => ({
     background: isDraggingOver ? 'lightblue' : 'white',
     padding: grid,
     width: 250,
-
 });
 
 export default class Index extends Component {
@@ -131,7 +130,8 @@ export default class Index extends Component {
             showThemeCodeFields: false,
             isPageRefresh: false,
             items: getItems(0),
-            selected: getItems(["Text", "TextArea", "Wysiwyg", "Number", "Email", "Image","Gallery"]),
+            selected: getItems(["Text", "TextArea", "Wysiwyg", "Number"]),
+            selected1: getItems(["Email", "Image","Gallery"])
         }
     }
         id2List = {
@@ -526,7 +526,8 @@ export default class Index extends Component {
                     this.setState({
                         items: result.droppable,
                         // selected: result.droppable2
-                        selected: this.state.selected
+                        selected: this.state.selected,
+                        selected1: this.state.selected1
                     });
 
                 }
@@ -639,7 +640,8 @@ export default class Index extends Component {
                 this.context.fieldGroupNameStatus = response.data.success;                
                 this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
                 this.context.addNewFieldGroupName = response.data.post_title[0].post_title;
-                this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName);    
+                this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName);
+                this.context.setThemeCode(response.data.code);  
                 for(var i=0; i<response.data.fields.length; i++) {
                     console.log('data type', response.data.fields[i].type);
                     if(response.data.fields[i].type === "textfield") {
@@ -1358,68 +1360,122 @@ export default class Index extends Component {
                             <input className="form-control" type="text" id="texteditfieldgroup" value={this.context.addNewFieldGroupName} onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
                         </div> 
                     </> }
-                <div className="row">
+                <div className="row d-flex">
                     <DragDropContext onDragEnd={this.onDragEnd}>
-                        <div className="col-md-6 d-flex">
-                            <div className="col-md-4">
-                                <ul className="nav nav-pills flex-column">
-                                    <li class="nav-item">
-                                        <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false }); this.setState({ selected: getItems(["Text", "TextArea", "Wysiwyg", "Number", "Email", "Image", "Gallery"]) }); }}>Basic</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a className={`nav-link ${(this.state.showAdvancedFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: true, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Google Map", "File", "oEmbed", "Color Picker", "Date Time Picker", "Range", "Password"])}); }}>Advanced</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a className={`nav-link ${(this.state.showOptionsFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: true, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Select", "Checkbox", "Radio Button", "Button Group", "True/False"])}); }} >Options</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a className={`nav-link ${(this.state.showRelationshipFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: true, showLayoutFields: false}); this.setState({selected: getItems(["Link", "Post Object", "Url", "Relationship", "Taxonomy", "User"])}); }}>Relationship</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Accordion", "Tab", "Group"])}); }}>Layout</a>
-                                    </li>
-                                </ul>
+                        <div className="col-md-6">
+                            <div className ="row flex-column">
+                            <div className="row d-flex">
+                                <div className="col-md-4">
+                                    <ul className="nav nav-pills flex-column">
+                                        <li class="nav-item">
+                                            <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false }); this.setState({ selected: getItems(["Text", "TextArea", "Wysiwyg", "Number"]), selected1:  getItems(["Email", "Image", "Gallery"]) }); }}>Basic</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a className={`nav-link ${(this.state.showAdvancedFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: true, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Google Map", "File", "oEmbed", "Color Picker"]), selected1: getItems(["Date Time Picker", "Range", "Password"]) }); }}>Advanced</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a className={`nav-link ${(this.state.showOptionsFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: true, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Select", "Checkbox", "Radio Button"]), selected1: getItems(["Button Group", "True/False"]) }); }} >Options</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a className={`nav-link ${(this.state.showRelationshipFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: true, showLayoutFields: false}); this.setState({selected: getItems(["Link", "Post Object", "Url"]), selected1: getItems(["Relationship", "Taxonomy", "User"]) }); }}>Relationship</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Accordion"]), selected1: getItems(["Group", "Tab"]) }); }}>Layout</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div className="col-md-4">
+                                    <Droppable droppableId="droppable2">
+                                        {(provided, snapshot) => (
+                                            <div
+                                                className="w-100"
+                                                ref={provided.innerRef}
+                                                style={getListStyle(snapshot.isDraggingOver)}>
+                                                {this.state.selected.map((item, index) => (
+                                                    <Draggable
+                                                        key={item.content}
+                                                        draggableId={item.content}
+                                                        index={index}>
+                                                        {(provided, snapshot) => (
+                                                            <div
+                                                                ref={provided.innerRef}
+                                                                {...provided.draggableProps}
+                                                                {...provided.dragHandleProps}
+                                                                style={getItemStyle(
+                                                                    snapshot.isDragging,
+                                                                    provided.draggableProps.style
+                                                                )}>
+                                                                {item.content}
+                                                            </div>
+                                                        )}
+                                                    </Draggable>
+                                                ))}
+                                                {provided.placeholder}
+                                            </div>
+                                        )}
+                                    </Droppable>
+                                </div>
+                                <div className="col-md-4">
+                                    <Droppable droppableId="droppable2">
+                                        {(provided, snapshot) => (
+                                            <div
+                                                className="w-100"
+                                                ref={provided.innerRef}
+                                                style={getListStyle(snapshot.isDraggingOver)}>
+                                                {this.state.selected1.map((item, index) => (
+                                                    <Draggable
+                                                        key={item.content}
+                                                        draggableId={item.content}
+                                                        index={index}>
+                                                        {(provided, snapshot) => (
+                                                            <div
+                                                                ref={provided.innerRef}
+                                                                {...provided.draggableProps}
+                                                                {...provided.dragHandleProps}
+                                                                style={getItemStyle(
+                                                                    snapshot.isDragging,
+                                                                    provided.draggableProps.style
+                                                                )}>
+                                                                {item.content}
+                                                            </div>
+                                                        )}
+                                                    </Draggable>
+                                                ))}
+                                                {provided.placeholder}
+                                            </div>
+                                        )}
+                                    </Droppable>
+                                </div>                                                        
                             </div>
-                            <div className="col-md-8">
-                                <Droppable droppableId="droppable2">
-                                    {(provided, snapshot) => (
-                                        <div
-                                            className="w-100"
-                                            ref={provided.innerRef}
-                                            style={getListStyle(snapshot.isDraggingOver)}>
-                                            {this.state.selected.map((item, index) => (
-                                                <Draggable
-                                                    key={item.content}
-                                                    draggableId={item.content}
-                                                    index={index}>
-                                                    {(provided, snapshot) => (
-                                                        <div
-                                                            ref={provided.innerRef}
-                                                            {...provided.draggableProps}
-                                                            {...provided.dragHandleProps}
-                                                            style={getItemStyle(
-                                                                snapshot.isDragging,
-                                                                provided.draggableProps.style
-                                                            )}>
-                                                            {item.content}
-                                                        </div>
-                                                    )}
-                                                </Draggable>
-                                            ))}
-                                            {provided.placeholder}
-                                        </div>
-                                    )}
-                                </Droppable>
-                            </div> 
-                          
+                            <div className="row">                               
+                                <div className="card col-md-11 ml-2" style={{backgroundColor: "#f6f6f6"}}>
+                                <h3>Theme Code</h3>
+                                <hr/>
+                                {Object.keys(this.context.themeCode).map((themeCode) => {
+                                    return(
+                                        <div className="row mx-auto my-auto">
+                                            <div className="col-md-12 d-flex justify-content-between">
+                                                <h5 className="float-left">{themeCode}</h5>
+                                                <i className="fa fa-clone fa-lg px-2 py-2 mx-1 my-1 float-right" 
+                                                    style={{cursor: "pointer"}}
+                                                    onClick={(event) => { navigator.clipboard.writeText(this.context.themeCode[themeCode]) }}
+                                                ></i> 
+                                            </div>
+                                            {this.context.themeCode[themeCode]}
+                                            <br></br>
+                                        </div>                                                                                          
+                                    )                                    
+                                })}
+                                </div>
+                            </div>
+                            </div>
                         </div>
                         <div className="col-md-6 ">
                             <Droppable droppableId="droppable">
                                 {(provided, snapshot) => (
                                     <div
-                                        className="col-md-12 w-100 h-100 overflow-scroll"
+                                        className="col-md-12 w-100 h-100"
                                         ref={provided.innerRef}
-                                        style={{overflowY: "scroll", height: "300px"}}
                                         style={getListStyle(snapshot.isDraggingOver)}>
                                         {this.context.displayComponents.map((component, index) => (
                                             <Draggable
