@@ -19,7 +19,7 @@ export default class CheckboxComponent extends Component {
         return(
             <div className="border rounded mx-auto my-auto" id="text">
                 <div className="float-left">
-                    <label className="px-2 py-2 mx-1 my-1" for="checkbox"><b>Checkbox</b></label><br></br>
+                    <label className="px-2 py-2 mx-1 my-1" for="checkbox"><i className="fa fa-check-square float-left ml-3 mt-1 mr-4" aria-hidden="true"></i><b>Checkbox</b></label><br></br>
                 </div>
                 <div className="float-right d-flex flex-row-reverse">
                     {(!this.state.showSmartView) ?

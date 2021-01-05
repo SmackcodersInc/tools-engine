@@ -41,7 +41,7 @@ export default class ImageComponent extends Component {
         return(
             <div className="border rounded mx-auto my-auto" id="text">
                 <div className="float-left">
-                    <label className="px-2 py-2 mx-1 my-1" for="image"><b>Image</b></label><br></br>
+                    <label className="px-2 py-2 mx-1 my-1" for="image"><i className="fa fa-picture-o float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> <b>Image</b></label><br></br>
                 </div>
                 <div className="float-right d-flex flex-row-reverse">
                     {(!this.state.showSmartView) ?

@@ -31,7 +31,7 @@ export default class DatePickerComponent extends Component {
         return(
             <div className="border rounded mx-auto my-auto" id="text">
                 <div className="float-left">
-                    <label className="px-2 py-2 mx-1 my-1" for="datepicker"><b>Date Picker</b></label><br></br>
+                    <label className="px-2 py-2 mx-1 my-1" for="datepicker"><i className="fa fa-calendar float-left mt-1 ml-3 mr-4" aria-hidden="true"></i><b>Date Picker</b></label><br></br>
                 </div>
                 <div className="float-right d-flex flex-row-reverse">
                     {(!this.state.showSmartView) ?
