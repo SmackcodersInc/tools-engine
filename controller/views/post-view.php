@@ -154,21 +154,20 @@ class PostView
 						'label'		=> $fieldGroup['label_placement'],
 						'edit'		=> self::$instance->getFieldGroupEditLink( $fieldGroup['ID'] )
 					);
-					
+				
 					if($operator=='is equal to'){
 						if($posttypes == 'Post Type'){
 							if($posttype == 'Post'){
 								//self::$instance->groupinpost($id,$title,$post_type,$context,$priority,$fieldGroup);
 								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),'post', $context, $priority, array('field_group' => $fieldGroup) );
 							}
-							else if($posttype == 'Page'){
+							if($posttype == 'Page'){
 								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),'page', $context, $priority, array('field_group' => $fieldGroup) );
 							}
-
-							else if($posttype == 'Product'){
-								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),'post', $context, $priority, array('field_group' => $fieldGroup) );
+							if($posttype == 'Product'){
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),'product', $context, $priority, array('field_group' => $fieldGroup) );
 							}
-							else if($posttype == 'All'){
+							if($posttype == 'All'){
 								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 							}
 							else{
