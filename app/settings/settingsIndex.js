@@ -867,10 +867,11 @@ export default class SettingsIndex extends Component {
                 this.state.firstData[i] = obj;
             }
         }
-      
+        
         console.log("First Data", this.state.firstData);
         console.log("LOCation",this.locationObj);
         console.log("Toggle All", this.context.toggleAllField);
+        console.log("Add New Field Group", this.context.addNewFieldGroupName);
         var formData = new FormData();
         formData.set('action', 'saveFields');
         formData.set('field_group_name', this.context.addNewFieldGroupName);
