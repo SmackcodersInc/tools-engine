@@ -666,6 +666,7 @@ export default class Index extends Component {
                                 }
                                 groupArray[rules].map((rule, ruleIndex) => {
                                     if(ruleIndex == 0) {
+                                        this.getOptionsTypeRule(groupIndex, rulesIndex, rule.param);
                                         this.context.locationRuleArray[groupIndex].locationRule[rulesIndex] = {"label": rule.param, "value": rule.param}; 
                                         console.log("Location Rule Array Inside Rule Param", this.context.locationRuleArray);
                                         console.log("Rule Param", rule.param)
@@ -1402,6 +1403,52 @@ export default class Index extends Component {
         }           
     }
 
+    async getOptionsTypeRule(groupIndex, rulesIndex, selectedOption) {
+        var formData = new FormData();
+        
+        formData.set('action', (this.selectedOption === "Post Type") ? 'getPostTypeRule' :
+        (selectedOption === "Post Template") ? 'getPostTemplateRule' :
+        (selectedOption === 'Post Status') ? 'getPostStatusRule' :
+        (selectedOption === 'Post Format') ? 'getPostFormatRule' :
+        (selectedOption === 'Post') ? 'getallPosts' :
+        (selectedOption === 'Post Category') ? 'getPostCategoryRule' :
+        (selectedOption === 'Post Taxonomy') ? 'getPostTaxonomy' : 
+        (selectedOption === 'Page Template') ? 'getPageTemplate' : 
+        (selectedOption === 'Page Type') ? 'getPageTypeRule' : 
+        (selectedOption === 'Page Parent') ? 'getparentPages' : 
+        (selectedOption === 'Page') ? 'getPages' : 
+        (selectedOption === 'Current User') ? 'getCurrentUsers' :
+        (selectedOption === 'Current User Role') ? 'getCurrentUserRole' :
+        (selectedOption === 'User Form') ? 'getUserForm' :
+        (selectedOption === 'User Role') ?  'getUserRole' :
+        (selectedOption === 'Taxonomy') ?  'getTaxonomy' :
+        (selectedOption === 'Attachment') ? 'getAttachmentRules' : 
+        (selectedOption === 'Widget') ? 'getWidget' :
+        (selectedOption === 'Menu') ? 'getMenu' :
+        (selectedOption === 'Comment') ? 'getComment' : 
+        (selectedOption === 'Menu Item') ? 'getMenuItem' : "");
+             
+        try {
+            const response = await axios({
+                method: 'post',
+                url: ajaxurl,
+                data: formData,
+                config: { headers: { 'Content-Type': 'multipart/form-data' } }
+            });
+            
+            if(response.status === 200) {
+                console.log("Location Response", response.data);
+                    this.context.locationRuleArray[groupIndex].typeOptions[rulesIndex].options = response.data;
+                    // this.context.locationRuleArray[indexRuleArray].typeRule[indexTableArray] = response.data[0];
+                    this.context.setLocationRuleArray(this.context.locationRuleArray);
+                // this.setState({typeOptions: response.data, typeRule: response.data[0]});
+            }
+        }        
+        catch (e) {
+            console.log(e)
+        }
+    }    
+
     render() {
         // const Type = ({size=24, color="#000000"}) => (<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>);           
         return( 
@@ -1617,7 +1664,9 @@ export default class Index extends Component {
                                                 </div>
                                                  <div className="col-md-8">
                                                     {(this.state.showThemeCode[index]) ?
-                                                        this.context.themeCode[themeCode] : ""                                                    
+                                                        this.context.themeCode[themeCode].split("\n").map((codeLine,key) => {
+                                                            return <div key={key}>{codeLine}</div>;
+                                                        }) : ""                                                  
                                                     }
                                                 </div>
                                                 <br></br>
