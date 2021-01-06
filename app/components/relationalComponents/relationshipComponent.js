@@ -77,9 +77,9 @@ export default class RelationshipComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded mx-auto my-auto" id="text" style={{boxShadow: "5px 10px #888888"}}>
+            <div className="border rounded mx-auto my-auto" id="text">
                 <div className="float-left">
-                    <label className="px-2 py-2 mx-1 my-1" for="relationship"><b>Relationship</b></label><br></br>
+                    <label className="px-2 py-2 mx-1 my-1" for="relationship"> <i className="fa fa-handshake-o float-left ml-3 mt-1 mr-3" aria-hidden="true"></i><b>Relationship</b></label><br></br>
                 </div>
                 <div className="float-right d-flex flex-row-reverse">
                     {(!this.state.showSmartView) ?
@@ -130,6 +130,7 @@ export default class RelationshipComponent extends Component {
                                 }
                     ></i>
                 </div>
+                <br></br>
                 {/* <input 
                     type="text" 
                     className="form-control" 
@@ -139,10 +140,10 @@ export default class RelationshipComponent extends Component {
                 />
                 
                 {(this.state.showRelationshipComponentFields) ? */}
-                <div className="container bg-light mt-5 pt-3">
+                <div className="container mt-3 pt-3">
                     <div className="row justify-content-md-center">
-                        <div className="col-md-12 text-center">
                         {(this.state.showSmartView) ?
+                        <div className="col-md-12 text-center bg-light">
                             <>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="relationshiplabel"><b>Field Label</b></label>
@@ -223,8 +224,9 @@ export default class RelationshipComponent extends Component {
                                 <span>--------------------</span>
                                     
                             </> 
-                            : "" }
-                                {(this.state.showAdvancedView) ? 
+                            </div>: "" }
+                            {(this.state.showAdvancedView) ? 
+                            <div className="col-md-12 text-center bg-light">
                             <>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Filter by Post Type</b></label>
@@ -542,11 +544,11 @@ export default class RelationshipComponent extends Component {
                             >
                                 Close Field
                             </button>
-                            </> : "" } 
+                            </> 
+                            </div>: "" } 
                         </div>
                     </div>
                 </div>
-            </div> 
         );
     }
 }

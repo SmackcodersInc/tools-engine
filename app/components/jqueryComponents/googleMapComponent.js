@@ -16,9 +16,9 @@ export default class GoogleMapComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded mx-auto my-auto" id="text" style={{boxShadow: "5px 10px #888888"}}>
+            <div className="border rounded mx-auto my-auto" id="text">
                 <div className="float-left">
-                    <label className="px-2 py-2 mx-1 my-1" for="googlemap"><b>Google map</b></label><br></br>
+                    <label className="px-2 py-2 mx-1 my-1" for="googlemap"><svg className="float-left ml-3 mr-4 mt-1" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg><b>Google map</b></label><br></br>
                 </div>
                 <div className="float-right d-flex flex-row-reverse">
                     {(!this.state.showSmartView) ?
@@ -69,6 +69,7 @@ export default class GoogleMapComponent extends Component {
                                 }
                     ></i>
                 </div>
+                <br></br>
                 {/* <input 
                     className="form-control" 
                     type="text" 
@@ -78,10 +79,10 @@ export default class GoogleMapComponent extends Component {
                 />
                 
                 {(this.state.showGoogleMapComponentFields) ? */}
-                <div className="container bg-light mt-5 pt-3">
+                <div className="container mt-3 pt-3">
                     <div className="row justify-content-md-center">
-                        <div className="col-md-12 text-center">
                         {(this.state.showSmartView) ?
+                        <div className="col-md-12 text-center bg-light">
                             <>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="googlemaplabel">Field Label</label>
@@ -165,8 +166,10 @@ export default class GoogleMapComponent extends Component {
                                 <span>--------------------</span>
                                     
                             </> 
+                            </div>
                             : "" }
-                                {(this.state.showAdvancedView) ? 
+                            {(this.state.showAdvancedView) ? 
+                            <div className="col-md-12 text-center bg-light">
                             <>
                             <div className="form-group col-md-12 d-flex pl-0"> 
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Center</b></label><br></br>
@@ -176,7 +179,7 @@ export default class GoogleMapComponent extends Component {
                                         <input 
                                             type="text" 
                                             id="googlemaplat" 
-                                            size="14"
+                                            size="12"
                                             name="googlemaplat"
                                             value={this.context.displayComponents[this.props.googleMapIndex]["googleMapLat"]} 
                                             onChange={(event)=>{ 
@@ -192,11 +195,11 @@ export default class GoogleMapComponent extends Component {
                                         >
                                         </input>
                                     </div>
-                                    <div className="ml-1">
+                                    <div className="ml-2">
                                         <label className="border mb-0">lng</label>
                                         <input 
                                             type="text" 
-                                            size="14"
+                                            size="12"
                                             id="googlemaplng" 
                                             name="googlemaplng" 
                                             value={this.context.displayComponents[this.props.googleMapIndex]["googleMapLng"]}
@@ -359,11 +362,10 @@ export default class GoogleMapComponent extends Component {
                             >
                                 Close Field
                             </button>
-                            </> : "" }  
+                            </> </div>: "" }  
                         </div>
                     </div>
                 </div>
-            </div> 
         );
     }
 }

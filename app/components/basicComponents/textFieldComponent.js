@@ -16,9 +16,9 @@ export default class TextFieldComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded mx-auto my-auto" id="text" style={{boxShadow: "5px 10px #888888"}}>
+            <div className="border rounded mx-auto my-auto" id="text">
                 <div className="float-left">
-                    <label className="px-2 py-2 mx-1 my-1" for="textfield"><b>Text Field</b></label><br></br>
+                    <label className="px-2 py-2 mx-1 my-1" for="textfield"> <svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg><b>Text Field</b></label><br></br>
                 </div>
                 <div className="float-right d-flex flex-row-reverse">
                     {(!this.state.showSmartView) ?
@@ -79,10 +79,10 @@ export default class TextFieldComponent extends Component {
                 /> */}
                 
                 
-                <div className="container bg-light mt-4 pt-3">
+                <div className="container mt-3 pt-3">
                     <div className="row justify-content-md-center">
-                        <div className="col-md-12 text-center">
-                            {(this.state.showSmartView) ?
+                        {(this.state.showSmartView) ?
+                        <div className="col-md-12 text-center bg-light">
                             <>
                                 <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto" for="textfieldlabel"><b>Field Label</b></label>
@@ -169,9 +169,10 @@ export default class TextFieldComponent extends Component {
                                 <span>--------------------</span>
                                 
                             </> 
-                            : "" }
+                            </div>: "" }
 
                             {(this.state.showAdvancedView) ? 
+                            <div className="col-md-12 text-center bg-light">
                             <>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="textdefaultvalue"><b>Default Value</b></label>
@@ -368,7 +369,7 @@ export default class TextFieldComponent extends Component {
                                 Close Field
                             </button>
 
-                            </> : "" }
+                            </> </div>: "" }
                         
                                                   
                         </div>
@@ -376,8 +377,6 @@ export default class TextFieldComponent extends Component {
                     </div>
                     
                 </div>
-               
-            </div>
         );
     }
 }
