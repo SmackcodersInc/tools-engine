@@ -20,6 +20,11 @@ class SmackFieldImage
 	}
 
 	public function render_image_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
+	
+		$add_image_id = 'upload_image_button' . $field['key'];
+		$close_image_id = 'image_close_button' . $field['key'];
+		$upload_image_id = 'upload_image' . $field['key'];
+		$upload_image_hidden_id = 'upload_image_hidden' . $field['key'];
 
 		global $wpdb;
 		if(!empty($smack_field_value)){
@@ -28,8 +33,10 @@ class SmackFieldImage
 			?>
 			<script>
 				jQuery(document).ready(function($){
-					$("#upload_image_button").hide();
-					$("#image_close_button").show();
+					var imageButtonId = "<?php echo $add_image_id; ?>";
+					var closeButtonId = "<?php echo $close_image_id; ?>";
+					$('#'+imageButtonId+' ').hide();
+					$('#'+closeButtonId+' ').show();
 				});					
 			</script>
 		<?php
@@ -40,8 +47,10 @@ class SmackFieldImage
 			?>
 				<script>
 					jQuery(document).ready(function($){
-						$("#upload_image_button").show();
-						$("#image_close_button").hide();
+						var imageButtonId = "<?php echo $add_image_id; ?>";
+						var closeButtonId = "<?php echo $close_image_id; ?>";
+						$('#'+imageButtonId+' ').show();
+						$('#'+closeButtonId+' ').hide();
 					});					
 				</script>
 			<?php
@@ -50,8 +59,9 @@ class SmackFieldImage
 		?>
 			<script>
 				var imageId = "<?php echo $smack_field_value; ?>";
+				var imageHiddenId = "<?php echo $upload_image_hidden_id; ?>";
 				jQuery(document).ready(function($){
-					$("#upload_image_hidden").val(imageId);
+					$('#'+imageHiddenId+' ').val(imageId);
 				});					
 			</script>
 		<?php
@@ -82,41 +92,34 @@ class SmackFieldImage
 			$image_width = $image_height = '150px';
 		}
 		
-
 		$image_file_types = '';
 		if(!empty($field['allowed_file_types'])){
 			$image_file_types = array_column($field['allowed_file_types'], 'value');
 			$image_file_types = implode(',', $image_file_types); 
 		}
 	
-		?>
-			<!-- <label for="upload_image"><b><?php echo $smack_field_label ?></b></label><br> -->
-		<?php
-
 		if(!empty($smack_field_instructions)){
 			?>
 				<p style="color:gray;"><?php echo $smack_field_instructions ?></p>
 			<?php
 		}
-
-		// echo ' <style="max-width: '.$image_width.';max-height: '.$image_height.';"><img type="image" id="upload_image" name="ad_image" src= "'.$get_image_url.'"/>';
-		//echo ' <input id="upload_image_button" class="button" type="button" value="Add Image" />';
-		//echo ' <input id="image_close_button" class="button" type="button" value="Clear Image" />';
-		// echo' <br />';
-		// echo '</label>';
-		// echo '<p id="image" value="'.wp_get_attachment_image_src($_POST['ad_image']).'">';
-
 		add_action('admin_enqueue_scripts', array(self::$helperInst,'my_admin_scripts'));
 		
 		?>
 
 		<script>
-		
 			jQuery(document).ready(function($){
 				var custom_uploader;
 				var allowedFileType = "<?php echo $image_file_types; ?>";
+				var imageWidth = "<?php echo $image_width; ?>";
+				var imageHeight = "<?php echo $image_height; ?>";
 
-				$('#upload_image_button').click(function(e) {
+				var imageButtonId = "<?php echo $add_image_id; ?>";
+				var closeButtonId = "<?php echo $close_image_id; ?>";
+				var updateImageId = "<?php echo $upload_image_id; ?>";
+				var imageHiddenId = "<?php echo $upload_image_hidden_id; ?>";
+
+				$('#'+imageButtonId+' ').click(function(e) {
 					e.preventDefault();
 
 					//If the uploader object has already been created, reopen the dialog
@@ -139,25 +142,26 @@ class SmackFieldImage
 					custom_uploader.on('select', function() {
 						console.log('custom uploader', custom_uploader.state().get('selection').toJSON());
 						attachment = custom_uploader.state().get('selection').first().toJSON();
-						console.log('attchments', attachment);
-						$("#upload_image").show();
-						$("#upload_image").attr("src", attachment.url).val(attachment.url);
-						$("#upload_image").attr("width", 300);
-						$("#upload_image").attr("height", 200);
-						$("#upload_image_hidden").val(attachment.id);
-						$("#upload_image_button").hide();
-						$("#image_close_button").show();
+						
+						$('#'+updateImageId+' ').show();
+						// $("#upload_image").attr("src", attachment.url).val(attachment.url);
+						$('#'+updateImageId+' ').attr("src", attachment.url);
+						$('#'+updateImageId+' ').attr("width", imageWidth);
+						$('#'+updateImageId+' ').attr("height", imageHeight);
+						$('#'+imageHiddenId+' ').val(attachment.id);
+						
+						$('#'+imageButtonId+' ').hide();
+						$('#'+closeButtonId+' ').show();
 					});
 					//Open the uploader dialog
 					custom_uploader.open();
 				});
 
-				$("#image_close_button").click(function(e) {
-					console.log('comessss');
-					$("#upload_image").hide();
-					$("#image_close_button").hide();
-					$("#upload_image_button").show();
-					$("#upload_image_hidden").val('');
+				$('#'+closeButtonId+' ').click(function(e) {
+					$('#'+updateImageId+' ').hide();
+					$('#'+closeButtonId+' ').hide();
+					$('#'+imageButtonId+' ').show();
+					$('#'+imageHiddenId+' ').val('');
 				});
 			});
 
@@ -165,10 +169,10 @@ class SmackFieldImage
 		
 		<?php if($page_type == "post"){?>
 			<div>
-				<label for="upload_image"><b><?php echo $smack_field_label ?></b></label><br>
-				<?php echo ' <style="max-width: '.$image_width.';max-height: '.$image_height.';"><img type="image" id="upload_image" name="ad_image" src= "'.$get_image_url.'"/>';?>
-				<input id="upload_image_button" class="button" type="button" value="Add Image" />
-				<input id="image_close_button" class="button" type="button" value="Clear Image" />
+				<label><b><?php echo $smack_field_label ?></b></label><br>
+				<?php echo '<img type="image" id="'.$upload_image_id.'" name="ad_image" src= "'.$get_image_url.'" width="'.$image_width.'" height="'.$image_height.'"/>';?>
+				<input id="<?php echo $add_image_id ?>" class="button" type="button" value="Add Image" />
+				<input id="<?php echo $close_image_id ?>" class="button" type="button" value="Clear Image" />
 			</div>
 		<?php } ?>
 
@@ -176,12 +180,12 @@ class SmackFieldImage
 			<table class="form-table">
 				<tr>
 					<th>
-						<label for="upload_image"><b><?php echo $smack_field_label ?></b></label>
+						<label><b><?php echo $smack_field_label ?></b></label>
 					</th>
 					<td>	
-						<?php echo ' <style="max-width: '.$image_width.';max-height: '.$image_height.';"><img type="image" id="upload_image" name="ad_image" src= "'.$get_image_url.'"/>';?>
-						<input id="upload_image_button" class="button" type="button" value="Add Image" />
-						<input id="image_close_button" class="button" type="button" value="Clear Image" />
+						<?php echo '<img type="image" id="'.$upload_image_id.'" name="ad_image" src= "'.$get_image_url.'" width="'.$image_width.'" height="'.$image_height.'"/>';?>
+						<input id="<?php echo $add_image_id ?>" class="button" type="button" value="Add Image" />
+						<input id="<?php echo $close_image_id ?>" class="button" type="button" value="Clear Image" />
 					</td>
 				</tr>
 			</table>
@@ -189,16 +193,16 @@ class SmackFieldImage
 
 		<?php if($page_type == "taxonomy"){?>
 			<div>
-				<label for="upload_image"><b><?php echo $smack_field_label ?></b></label>
-				<?php echo ' <style="max-width: '.$image_width.';max-height: '.$image_height.';"><img type="image" id="upload_image" name="ad_image" src= "'.$get_image_url.'"/>';?>
-				<input id="upload_image_button" class="button" type="button" value="Add Image" />
-				<input id="image_close_button" class="button" type="button" value="Clear Image" />
+				<label><b><?php echo $smack_field_label ?></b></label>
+				<?php echo '<img type="image" id="'.$upload_image_id.'" name="ad_image" src= "'.$get_image_url.'" width="'.$image_width.'" height="'.$image_height.'"/>';?>
+				<input id="<?php echo $add_image_id ?>" class="button" type="button" value="Add Image" />
+				<input id="<?php echo $close_image_id ?>" class="button" type="button" value="Clear Image" />
 			</div>
 		<?php } ?>
 	
-		<input type="hidden" id="upload_image_hidden" name=<?php echo $smack_field_name?> />
+		<input type="hidden" id="<?php echo $upload_image_hidden_id ?>" name=<?php echo $smack_field_name?> />
 		<?php
-		add_filter( 'wp_get_attachment_image_src', array(self::$instance,'my_get_attachment_image_src'), 10, 4);
+		//add_filter( 'wp_get_attachment_image_src', array(self::$instance,'my_get_attachment_image_src'), 10, 4);
 	}
 
 	public static function my_get_attachment_image_src($image, $attachment_id, $size, $icon){

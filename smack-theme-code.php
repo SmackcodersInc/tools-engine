@@ -48,7 +48,7 @@ class SmackThemeCode {
                 else{
                     $image_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\ULTIMATECF\SmackThemeFunctions::get_ucf_field" . "( '" . $get_field['post_excerpt'] . "' ); ?>\n";
                     $image_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
-                    $image_code .= " <img src=\"<?php echo esc_url(". $get_field['post_excerpt']. "['url']); ?>\" alt=\"<?php echo esc_attr(". $get_field['post_excerpt']."['alt']); ?>\" />\n";
+                    $image_code .= "  <img src=\"<?php echo esc_url(". $get_field['post_excerpt']. "['url']); ?>\" alt=\"<?php echo esc_attr(". $get_field['post_excerpt']."['alt']); ?>\" />\n";
                     $image_code .= "<?php endif; ?>";
                 }
                 $field_code[$get_field['post_title']] = $image_code;

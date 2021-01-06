@@ -24,14 +24,6 @@ class SmackFieldGallery
 		<head>
 			<style>
 				.galleryAppend {
-					/* position: absolute;
-					top: 0; */
-					/* right: 0;
-					bottom: 48px; */
-					/* left: 0;
-					padding: 5px; */
-					/* overflow: auto;
-					overflow-x: hidden; */
 					height: 300px;
 					border: #EEEEEE solid 1px;
 				}
@@ -59,14 +51,9 @@ class SmackFieldGallery
 					margin: 10px;
 				}
 
-				/* .attachment.save-ready{
+				/* .galleryyy{
 					box-shadow:0 0 0 3px #fff inset, 0 0 0 7px #0073aa inset !important;
-					opacity:0.25 !important
-				} */
-
-				/* .galleryyy.save-ready{
-					box-shadow:0 0 0 3px #fff inset, 0 0 0 7px #0073aa inset !important;
-					opacity:0.25 !important
+					opacity:0.25 !important;
 				} */
 				
 			</style>
@@ -101,18 +88,20 @@ class SmackFieldGallery
 		}
 
 		if(!empty($smack_field_value)){
+			$smack_gallery_src = [];
 			$smack_field_values = explode(',', $smack_field_value);
-		
+
 			?>
 				<script>
 					jQuery(document).ready(function($){
-						var attachmentIds = <?php echo json_encode($smack_field_values); ?>;	
+						var attachmentIds = <?php echo json_encode($smack_field_values); ?>;
+						var attachmentUrl = <?php echo json_encode($smack_field_values); ?>;
 					});
 				</script>
 			<?php
 			foreach($smack_field_values as $field_value){
 				$get_gallery_url = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $field_value");
-	
+				$smack_gallery_src[] = $get_gallery_url;
 				?>
 				<script>
 					jQuery(document).ready(function($){
@@ -150,7 +139,6 @@ class SmackFieldGallery
 			<script>
 				jQuery(document).ready(function($){
 					var attachmentIds = <?php echo json_encode($smack_field_values); ?>;
-						console.log('whatttt', attachmentIds );
 					$("#upload_gallery_hidden").val(attachmentIds);
 						
 						$('.delete').click(function() {
@@ -158,7 +146,6 @@ class SmackFieldGallery
 								return value != event.srcElement.id;
 							});
 							$("#upload_gallery_hidden").val(attachmentIds);
-							console.log('attachmenst afternoww', attachmentIds);
 							document.getElementById('img'+event.srcElement.id).style.display = "none";
 						});
 						
@@ -169,10 +156,12 @@ class SmackFieldGallery
 
 		}else{
 			$get_gallery_url = '';
-		
+			$smack_field_valuess = [];
 			?>
 				<script>
 					jQuery(document).ready(function($){
+						var attachmentUrl = [];
+						var attachmentIds = [];
 						$("#upload_gallery_button").show();
 					});					
 				</script>
@@ -197,13 +186,25 @@ class SmackFieldGallery
 		
 		<script>
 		
+			var attachmentUrl = <?php echo json_encode($smack_field_values); ?>;
+			if (attachmentUrl == null){
+				var attachmentUrl = [];
+			}
+		
+			var attachmentIds = <?php echo json_encode($smack_field_values); ?>;
+			if (attachmentIds == null){
+				var attachmentIds = [];
+			}
+			var attachmentSrc = <?php echo json_encode($smack_gallery_src); ?>;
+			
 			jQuery(document).ready(function($){
+				
 				var custom_uploader;
 				var allowedFileType = "<?php echo $gallery_file_types; ?>";
 
 				$('#upload_gallery_button').click(function(e) {
 					e.preventDefault();
-
+					
 					//If the uploader object has already been created, reopen the dialog
 					if (custom_uploader) {
 						custom_uploader.open();
@@ -221,25 +222,28 @@ class SmackFieldGallery
 							type: allowedFileType
 						},
 					});
+
 					custom_uploader.on('select', function() {
 	
 						var attachments = custom_uploader.state().get('selection').map( 
-
-							function( attachment ) {
-								
+							function( attachment ) {	
 								attachment.toJSON();
-								
-								// var imagee = document.createElement("div");
-								// imagee.setAttribute('class','galleryyy');
-								// document.body.append(imagee);
-								// imagee.append(attachment);
-								console.log('chandiniii', attachment.attributes.url);
+								attachmentUrl.push(attachment.attributes.id);
 								return attachment;
 							}
-
 						);
-
-						var attachmentIds = [];
+						
+						if(attachmentUrl.length > 0){
+							var arr = document.querySelectorAll('li');
+							arr.forEach((a) => {
+								for(i=0;i<attachmentUrl.length;i++){
+									if(a.getAttribute('data-id') == attachmentUrl[i]){
+										a.style.display = "none";
+									}
+								}
+							})
+						}
+					
 						for (i = 0; i < attachments.length; ++i) {
 				
 							var galleryHeight = "<?php echo $gallery_height; ?>";
@@ -248,6 +252,7 @@ class SmackFieldGallery
 							var elem = document.createElement("img");
 							elem.setAttribute("src", attachments[i].attributes.url);
 							elem.setAttribute('id','img'+ attachments[i].attributes.id);
+							elem.setAttribute('class','smackImg');
 							elem.style.paddingLeft = "10px";
 
 							elem.style.height = galleryHeight;
@@ -266,27 +271,27 @@ class SmackFieldGallery
 							imgdiv.append(imgspan);
 
 							attachmentIds.push(attachments[i].attributes.id);
-							
-							// if(attachmentIds.indexOf(attachments[i].attributes.id) === -1) {
-                			// 	attachmentIds.push(attachments[i].attributes.id);
-							// }
-			
-
-							// $("#upload_gallery_hidden").val(attachments[i].attributes.id);
 						}
-						// attachmentIds = jQuery.grep(attachmentIds, function(value, i) {
-						// 	return attachmentIds.indexOf(value) == i;
-						// });
-
+						
 						$("#upload_gallery_hidden").val(attachmentIds);
-						console.log('attachmenst', attachmentIds);
 						
 						$('.delete').click(function() {
 							attachmentIds = jQuery.grep(attachmentIds, function(value) {
 								return value != event.srcElement.id;
 							});
+
+							attachmentUrl = jQuery.grep(attachmentUrl, function(value) {
+								return value != event.srcElement.id;
+							});
+
+							var arr = document.querySelectorAll('li');
+							arr.forEach((a) => {
+								if(a.getAttribute('data-id') == event.srcElement.id){
+									a.style.display = "block";
+								}
+							})
+
 							$("#upload_gallery_hidden").val(attachmentIds);
-							console.log('attachmenst after', attachmentIds);
 							document.getElementById('img'+event.srcElement.id).style.display = "none";
 						});
 					});
@@ -295,7 +300,7 @@ class SmackFieldGallery
 			});
 
 		</script>
-		
+
 		<?php if($page_type == "post"){
 			?>
 			<div>

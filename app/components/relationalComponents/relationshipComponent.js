@@ -67,8 +67,7 @@ export default class RelationshipComponent extends Component {
                 var optionsKey = "options";                
                 options[optionsKey] = response.data;
                 postTaxonomyArray.push(options);
-                this.optionsFilterByTaxonomyPostObject = postTaxonomyArray;
-                this.optionsFilterByTaxonomyRelationship = postTaxonomyArray;
+                this.optionsFilterByTaxonomyRelationship = response.data;
             }
         }        
         catch (e) {
