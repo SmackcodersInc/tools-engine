@@ -332,20 +332,10 @@ export default class LocationIndex extends Component {
                     <div className="row col-md-12 justify-content-center ml-1">
                         <h1>Location</h1>
                     </div>
-                    <div className="row d-flex">
-                        <div className="col-md-3 mt-2"> 
-                            <label><b>Rules</b></label> 
-                                <p>
-                                    <i>Create a set of rules to determine which edit screens will use these advanced custom fields</i>
-                                </p>
-                        </div>
-                        <div className="col-md-9 mt-2">
-                                <h6>Show this field group if</h6>
+                        <h6>Show this field group if</h6>
                             {this.context.locationRuleArray.map((locationrulearray, indexRuleArray) => {
                             return(
-                            <div>
-                                
-                        
+                            <div className="row col-md-12">
                                     {locationrulearray.locationTableArray.map((locationTableArray, indexTableArray) => {
                                     return(
                                     <div className="col-md-12 d-flex">
@@ -442,8 +432,7 @@ export default class LocationIndex extends Component {
                                 >
                                     Add rule group
                                 </button>                   
-                        </div>
-                    </div>
+                        
                 </div>
             </div>                 
         )
