@@ -243,8 +243,6 @@ export default class LocationIndex extends Component {
     }
 
     componentDidMount() {
-        // console.log('test', document.getElementById('publish'));
-        // document.getElementById('publish').onclick = this.onPublish();
         this.getLocationTypes(0, 0);
     }
 
@@ -271,95 +269,8 @@ export default class LocationIndex extends Component {
         catch (e) {
             console.log(e)
         }
-    }    
-
-
-    
-
-    onPublish() {
-        // console.log("Data Sent To Bacck End", this.state.dataFirst);
-        var myHeaders = new Headers();
-        myHeaders.append("Content-Type", "multipart/form-data");
-
-        var formdata = new FormData();
-        formdata.set("action", "save_post");
-        formdata.set("ultimate_smack_fields", this.state.dataFirst);
-        formdata.set("ultimate_field_group", this.state.dataSecond);
-        formdata.set("post_name", "jj");
-        formdata.set("post_mime_type", "jj");
-        formdata.set("ID", 1314);
-        formdata.set("comment_status", "closed");
-        formdata.set("ping_status", "closed");
-        var requestOptions = {
-        method: 'POST',
-        headers: myHeaders,
-        body: formdata,
-        redirect: 'follow'
-        };
-
-        fetch("http://192.168.1.3/wordpresstest1/wp-admin/admin-ajax.php", requestOptions)
-        .then(response => response.text())
-        .then(result => console.log("Result", result))
-        .catch(error => console.log('error', error));
     }
 
-    // onPublish() {
-        
-    //     console.log("Publish");
-    //     var formData = new FormData();
-    //     formData.append('action', 'save_post');
-    //     formData.append('ultimate_field_group', this.data);
-
-    //     fetch("http://192.168.1.47/wordpresstest1/wp-admin/admin-ajax.php",{
-    //             method: 'POST',
-    //             body: formData,
-    //         })
-    //         .then(result => {
-    //             console.log("Result", result);
-
-    //         })
-    //         .catch((error) => {
-    //             console.error('Error:', error);
-    //         });            
-    // }
-
-    // onPublish() {
-    //     // var XMLHttpRequest=require('xmlhttprequest').XMLHttpRequest ;
-    //     // var FormData = require('form-data');
-    //     var xhr = new XMLHttpRequest();
-    //     var formData = new FormData();
-    //     formData.set('action', 'save_post');
-    //     formData.set('ultimate_field_group', this.data);
-    //     // var options = {
-    //     //                 method: 'POST',
-    //     //                 url: ajaxurl,
-    //     //                 state: false,
-    //     // }; 
-        
-    //     xhr.open("POST", "http://192.168.1.47/wordpresstest1/wp-admin/admin-ajax.php", false);
-    //     xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-    //     xhr.send(formData);
-    // }
-
-    // onPublish() {
-        
-    //     console.log("Publish");
-    //     var formData = new FormData();
-    //     formData.append('action', 'save_post');
-    //     formData.append('ultimate_field_group', this.data);
-    //     try {
-    //         const response = axios({
-    //             method: 'post',
-    //             url: ajaxurl,
-    //             data: formData,
-    //             config: { headers: { 'Content-Type': 'multipart/form-data' } }
-    //         });
-    //         console.log(response);
-    //     }
-    //     catch (e) {
-    //         console.log(e);
-    //     }
-    // }
     handleLocationRule(selectedValue, indexRuleArray, indexTableArray) {
         // console.log("selected value", selectedValue);
         this.setState({locationRule: selectedValue});
@@ -416,123 +327,125 @@ export default class LocationIndex extends Component {
     
     render() {
         return(
-            <div className="container"> 
-                                                 
-                    <div className="border rounded row d-flex">          
-                        <div className="row border rounded col-md-8 ">
-                            <div className="row ml-1">
-                                <h1>Location</h1>
-                            </div>
-                            <div className="row d-flex">
-                                <div className="col-md-3 mt-2"> 
-                                    <label><b>Rules</b></label> 
-                                        <p>
-                                            <i>Create a set of rules to determine which edit screens will use these advanced custom fields</i>
-                                        </p>
-                                </div>
-                                <div className="col-md-9 mt-2">
-                                        <h6>Show this field group if</h6>
-                                    {this.context.locationRuleArray.map((locationrulearray, indexRuleArray) => {
-                                    return(
-                                    <div>
-                                        
-                                
-                                            {locationrulearray.locationTableArray.map((locationTableArray, indexTableArray) => {
-                                            return(
-                                            <div className="col-md-12 d-flex">
-                                                <div className="col-md-3">
-                                                    <Select className="mt-2 mb-2" 
-                                                            Style={{borderRadius: "20px"}} 
-                                                            value={this.context.locationRuleArray[indexRuleArray].locationRule[indexTableArray]} 
-                                                            options={this.context.locationRuleArray[indexRuleArray].locationRuleOptions} 
-                                                            onChange={(event)=>{    
-                                                                console.log(event); 
-                                                                this.handleLocationRule(event.value, indexRuleArray, indexTableArray); 
-                                                                this.context.locationRuleArray[indexRuleArray].locationRule[indexTableArray]=event; 
-                                                                this.context.setLocationRuleArray(this.state.locationRuleArray);
-                                                            }}
-                                                    ></Select>
-                                                </div>
-                                                <div className="col-md-3">
-                                                    <Select className="mt-2 mb-2" 
-                                                            value={this.context.locationRuleArray[indexRuleArray].equateRule[indexTableArray]} 
-                                                            options={this.context.locationRuleArray[indexRuleArray].equateOptions[indexTableArray].options} 
-                                                            onChange={(event) => {  
-                                                                console.log(event); 
-                                                                this.context.locationRuleArray[indexRuleArray].equateRule[indexTableArray]=event; 
-                                                                this.context.setLocationRuleArray(this.context.locationRuleArray); 
-                                                            }}
-                                                    ></Select>
-                                                </div>
-                                                <div className="col-md-3">
-                                                    <Select className="mt-2 mb-2" 
-                                                            value={this.context.locationRuleArray[indexRuleArray].typeRule[indexTableArray]} 
-                                                            options={this.context.locationRuleArray[indexRuleArray].typeOptions[indexTableArray].options} 
-                                                            onChange={(event) => {  
-                                                                this.context.locationRuleArray[indexRuleArray].typeRule[indexTableArray]=event; 
-                                                                this.context.setLocationRuleArray(this.context.locationRuleArray);
-                                                            }}
-                                                    ></Select>
-                                                </div>
-                                                <div className="col-md-2 mx-auto my-auto">
-                                                    <button type="button"   
-                                                            className="smack-btn smack-btn-primary btn-sm border" 
-                                                            onClick={(event)=>{this.context.locationRuleArray[indexRuleArray].locationTableArray.push(0); 
-                                                                    this.context.locationRuleArray[indexRuleArray].equateOptions.push(this.context.locationRuleArray[indexRuleArray].equateOptions[0]); 
-                                                                    this.context.locationRuleArray[indexRuleArray].typeOptions.push(this.context.locationRuleArray[indexRuleArray].typeOptions[0]); 
-                                                                    this.context.locationRuleArray[indexRuleArray].locationRule.push(this.context.locationRuleArray[indexRuleArray].locationRule[0]); 
-                                                                    this.context.locationRuleArray[indexRuleArray].equateRule.push(this.context.locationRuleArray[indexRuleArray].equateRule[0]); 
-                                                                    this.context.locationRuleArray[indexRuleArray].typeRule.push(this.context.locationRuleArray[indexRuleArray].typeRule[0]); 
-                                                                    this.setState({locationTableArray: this.state.locationTableArray}); 
-                                                                    this.context.setLocationRuleArray(this.state.locationRuleArray);
-                                                            }}
-                                                    >  
-                                                        and
-                                                    </button>
-                                                </div>
-                                                {(indexRuleArray == 0 && indexTableArray == 0) ? 
-                                                    <div className="col-md-1"></div> 
-                                                    : 
-                                                    <div className="col-md-1 mx-auto my-auto">
-                                                        <i  className="fa fa-trash-o fa-lg" 
-                                                            aria-hidden="true" 
-                                                            onClick={(event)=>{
-                                                                this.context.locationRuleArray[indexRuleArray].locationTableArray.splice(indexTableArray,1); 
-                                                                this.context.locationRuleArray[indexRuleArray].locationRuleOptions.splice(indexTableArray,1); 
-                                                                this.context.locationRuleArray[indexRuleArray].equateOptions.splice(indexTableArray,1); 
-                                                                this.context.locationRuleArray[indexRuleArray].typeOptions.splice(indexTableArray,1); 
-                                                                this.context.locationRuleArray[indexRuleArray].locationRule.splice(indexTableArray,1); 
-                                                                this.context.locationRuleArray[indexRuleArray].equateRule.splice(indexTableArray,1); 
-                                                                this.context.locationRuleArray[indexRuleArray].typeRule.splice(indexTableArray,1); 
-                                                                if(this.context.locationRuleArray[indexRuleArray].locationTableArray.length == 0) {
-                                                                    this.context.locationRuleArray.splice(indexRuleArray,1)
-                                                                }
-                                                                this.setState({locationTableArray: this.state.locationTableArray}); 
-                                                                this.context.setLocationRuleArray(this.context.locationRuleArray);
-                                                            }}
-                                                        >
-                                                        </i>
-                                                    </div>}
-                                            </div>                                
-                                            )})}                                                          
-                                                                
-                                        
-                                        <h6>or</h6>                               
-                                    
-                                    </div>
-                                    
-                                    
-                                    )})}
-                                        <button type="button" className="btn btn-light btn-sm border mb-2" colspan="2" 
-                                        onClick={(event)=>{let tempRulesObj = JSON.parse(JSON.stringify(this.context.rules)); this.context.locationRuleArray.push(tempRulesObj); this.context.setLocationRuleArray(this.context.locationRuleArray);  }}>Add rule group</button>                   
-                                </div>
-                            </div>
+            <div className="container">                                                 
+                <div className="border rounded row d-flex">          
+                    <div className="row col-md-12 justify-content-center ml-1">
+                        <h1>Location</h1>
+                    </div>
+                    <div className="row d-flex">
+                        <div className="col-md-3 mt-2"> 
+                            <label><b>Rules</b></label> 
+                                <p>
+                                    <i>Create a set of rules to determine which edit screens will use these advanced custom fields</i>
+                                </p>
                         </div>
-                        <div className="col-md-4">
-                            <SettingsIndex />
+                        <div className="col-md-9 mt-2">
+                                <h6>Show this field group if</h6>
+                            {this.context.locationRuleArray.map((locationrulearray, indexRuleArray) => {
+                            return(
+                            <div>
+                                
+                        
+                                    {locationrulearray.locationTableArray.map((locationTableArray, indexTableArray) => {
+                                    return(
+                                    <div className="col-md-12 d-flex">
+                                        <div className="col-md-3">
+                                            <Select className="mt-2 mb-2" 
+                                                    Style={{borderRadius: "20px"}} 
+                                                    value={this.context.locationRuleArray[indexRuleArray].locationRule[indexTableArray]} 
+                                                    options={this.context.locationRuleArray[indexRuleArray].locationRuleOptions} 
+                                                    onChange={(event)=>{    
+                                                        console.log(event); 
+                                                        this.handleLocationRule(event.value, indexRuleArray, indexTableArray); 
+                                                        this.context.locationRuleArray[indexRuleArray].locationRule[indexTableArray]=event; 
+                                                        this.context.setLocationRuleArray(this.state.locationRuleArray);
+                                                    }}
+                                            ></Select>
+                                        </div>
+                                        <div className="col-md-3">
+                                            <Select className="mt-2 mb-2" 
+                                                    value={this.context.locationRuleArray[indexRuleArray].equateRule[indexTableArray]} 
+                                                    options={this.context.locationRuleArray[indexRuleArray].equateOptions[indexTableArray].options} 
+                                                    onChange={(event) => {  
+                                                        console.log(event); 
+                                                        this.context.locationRuleArray[indexRuleArray].equateRule[indexTableArray]=event; 
+                                                        this.context.setLocationRuleArray(this.context.locationRuleArray); 
+                                                    }}
+                                            ></Select>
+                                        </div>
+                                        <div className="col-md-3">
+                                            <Select className="mt-2 mb-2" 
+                                                    value={this.context.locationRuleArray[indexRuleArray].typeRule[indexTableArray]} 
+                                                    options={this.context.locationRuleArray[indexRuleArray].typeOptions[indexTableArray].options} 
+                                                    onChange={(event) => {  
+                                                        this.context.locationRuleArray[indexRuleArray].typeRule[indexTableArray]=event; 
+                                                        this.context.setLocationRuleArray(this.context.locationRuleArray);
+                                                    }}
+                                            ></Select>
+                                        </div>
+                                        <div className="col-md-2 mx-auto my-auto">
+                                            <button type="button"   
+                                                    className="smack-btn smack-btn-primary btn-sm border" 
+                                                    onClick={(event)=>{
+                                                            this.context.locationRuleArray[indexRuleArray].locationTableArray.push(0); 
+                                                            this.context.locationRuleArray[indexRuleArray].equateOptions.push(this.context.locationRuleArray[indexRuleArray].equateOptions[0]); 
+                                                            this.context.locationRuleArray[indexRuleArray].typeOptions.push(this.context.locationRuleArray[indexRuleArray].typeOptions[0]); 
+                                                            this.context.locationRuleArray[indexRuleArray].locationRule.push(this.context.locationRuleArray[indexRuleArray].locationRule[0]); 
+                                                            this.context.locationRuleArray[indexRuleArray].equateRule.push(this.context.locationRuleArray[indexRuleArray].equateRule[0]); 
+                                                            this.context.locationRuleArray[indexRuleArray].typeRule.push(this.context.locationRuleArray[indexRuleArray].typeRule[0]); 
+                                                            this.context.setLocationRuleArray(this.context.locationRuleArray);
+                                                    }}
+                                            >  
+                                                and
+                                            </button>
+                                        </div>
+                                        {(indexRuleArray == 0 && indexTableArray == 0) ? 
+                                            <div className="col-md-1"></div> 
+                                            : 
+                                            <div className="col-md-1 mx-auto my-auto">
+                                                <i  className="fa fa-trash-o fa-lg" 
+                                                    aria-hidden="true" 
+                                                    onClick={(event)=>{
+                                                        this.context.locationRuleArray[indexRuleArray].locationTableArray.splice(indexTableArray,1); 
+                                                        this.context.locationRuleArray[indexRuleArray].locationRuleOptions.splice(indexTableArray,1); 
+                                                        this.context.locationRuleArray[indexRuleArray].equateOptions.splice(indexTableArray,1); 
+                                                        this.context.locationRuleArray[indexRuleArray].typeOptions.splice(indexTableArray,1); 
+                                                        this.context.locationRuleArray[indexRuleArray].locationRule.splice(indexTableArray,1); 
+                                                        this.context.locationRuleArray[indexRuleArray].equateRule.splice(indexTableArray,1); 
+                                                        this.context.locationRuleArray[indexRuleArray].typeRule.splice(indexTableArray,1); 
+                                                        if(this.context.locationRuleArray[indexRuleArray].locationTableArray.length == 0) {
+                                                            this.context.locationRuleArray.splice(indexRuleArray,1)
+                                                        }
+                                                        this.context.setLocationRuleArray(this.context.locationRuleArray);
+                                                    }}
+                                                >
+                                                </i>
+                                            </div>}
+                                    </div>                                
+                                    )})}                                                          
+                                                        
+                                
+                                <h6>or</h6>                               
+                            
+                            </div>
+                            
+                            
+                            )})}
+                                <button type="button" 
+                                        className="btn btn-light btn-sm border mb-2" 
+                                        colspan="2" 
+                                        onClick={(event)=>{
+                                            let tempRulesObj = JSON.parse(JSON.stringify(this.context.rules)); 
+                                            this.context.locationRuleArray.push(tempRulesObj); 
+                                            this.context.setLocationRuleArray(this.context.locationRuleArray);  
+                                        }}
+                                >
+                                    Add rule group
+                                </button>                   
                         </div>
                     </div>
-                </div>                 
+                </div>
+            </div>                 
         )
     }
 }
