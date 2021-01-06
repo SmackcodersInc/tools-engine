@@ -13,6 +13,7 @@ export default class SettingsIndex extends Component {
         super(props);
 
         this.state = {
+            hideActiveInactiveButton: this.props.hideActiveInactive,
             loading: false,
             showFieldDetails: false,
             active: "yes",
@@ -920,8 +921,9 @@ export default class SettingsIndex extends Component {
 
     render() {
         return(
+            (this.state.hideActiveInactiveButton === true) ?
             <>
-                <div className="container">
+                {/* <div className="container">
                     <h1>Settings</h1>
                     <div>
                         <div className="row justify-content-sm-end">                    
@@ -950,7 +952,7 @@ export default class SettingsIndex extends Component {
                                         
                                     </label>
                                 </div>
-                            </div>
+                            </div> */}
                             {/* <div className="col-md-12 d-flex mt-3">
                                 <div className="col-md-3 offset-md-1 my-auto"> <label><b>Style</b></label></div>
                                 <div className="col-md-6 my-auto mx-auto">
@@ -1045,15 +1047,48 @@ export default class SettingsIndex extends Component {
                                     </div>
                                 </div>
                             </div>
-                            <button type="button" class="smack-btn smack-btn-primary btn-sm float-right mr-3" onClick={(event)=>{ this.publish(); }}>{(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}</button>  */}
+                            <button type="button" class="smack-btn smack-btn-primary btn-sm float-right mr-3" onClick={(event)=>{ this.publish(); }}>{(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}</button>  */}                           
                             <button type="button" class="smack-btn smack-btn-primary btn-sm float-right mr-3" onClick={(event)=>{ this.publish(); }}>{(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}</button> 
-                        </div>
+                            
+                        {/* </div>
                         
                     </div>
                         
-                </div>
-            </>
-                            
+                </div> */}
+            </>  
+            :
+            <div>
+                <button 
+                style={{backgroundColor: "#00a699",color: "white"}}
+                type="button" 
+                className="btn btn-light btn-sm border float-right text-center" 
+                onClick={(event)=>{
+                        this.setState({active: "yes"}); 
+                        this.context.activeField = 1; 
+                        this.context.setActiveField(this.context.activeField);
+                        console.log("Display inside active", this.context.activeField);
+                    } 
+                    
+                }
+            >
+                Inactive
+            </button>
+            <button 
+                style={{backgroundColor: "#00a699",color: "white"}}
+                type="button" 
+                className="btn btn-light btn-sm border float-right text-center" 
+                onClick={(event)=>{
+                    this.setState({active: "no"}); 
+                    this.context.activeField = 0; 
+                    this.context.setActiveField(this.context.activeField);
+                    console.log("Display inside active", this.context.activeField);
+                } 
+                
+            } 
+            >
+                Active
+            </button>
+        </div>                  
         )
     }
 }
