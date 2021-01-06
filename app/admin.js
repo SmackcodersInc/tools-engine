@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <AppProvider>
                         <Index />
                         {/* <LocationIndex /> */}
-                        <SettingsIndex />
+                        {/* <SettingsIndex /> */}
                     </AppProvider>
                             
                 </div>,

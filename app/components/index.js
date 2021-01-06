@@ -39,6 +39,7 @@ import AccordionComponent from './layoutComponents/accordionComponent.js';
 import TabComponent from './layoutComponents/tabComponent.js';
 import GroupComponent from './layoutComponents/groupComponent.js';
 import LocationIndex from '../location/locationIndex.js';
+import SettingsIndex from '../settings/settingsIndex.js';
 
 const getItems = (count, offset = 0) =>
     Array.from({ length: count.length }, (v, k) => k).map(k => ({
@@ -1440,8 +1441,9 @@ export default class Index extends Component {
 
     render() {
         // const Type = ({size=24, color="#000000"}) => (<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>);           
-        return( 
+        return(             
             <div className="container">
+                <SettingsIndex hideAcitveInactive={false} />
                 {(!this.context.fieldGroupNameStatus) ? 
                     <>
                         <h1>Add New Field Group</h1>
@@ -1611,23 +1613,21 @@ export default class Index extends Component {
                                     </div>                                                        
                                 </div>
                                 <div className="row">
-                                    <div className="col-md-12">
+                                    <div className="col-md-12 border rounded">
                                         <LocationIndex/>
                                     </div>
                                 </div>
-                                <div className="row">                               
-                                    <div className="col-md-12 ml-2" style={{backgroundColor: "#f6f6f6"}}>
+                                <div className="row mt-3">                               
+                                    <div className="col-md-12 border rounded">
                                     <h1 className="text-center">Theme Code</h1>
                                     <hr/>
                                     {Object.keys(this.context.themeCode).map((themeCode, index) => {
                                         return(
-                                            <div className="row mx-auto justify-content-between my-auto">
-                                                <h5 className="float-left">{themeCode}</h5>
-                                                <div className="row col-md-12 flex-row-reverse"> 
-                                                                                                                                                   
-                                                    {(!this.state.showThemeCode[index]) ?
-                                                     
-                                                    <i class="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1"
+                                            <div className="row mx-auto my-auto">
+                                                <div className="col-md-12 justify-content-between">
+                                                    <h2 className="float-left">{themeCode}</h2>                                                                                              
+                                                    {(!this.state.showThemeCode[index]) ? 
+                                                    <i class="fa fa-caret-down float-right fa-lg px-2 py-2 mx-1 my-1"
                                                         aria-hidden="true" 
                                                         onClick={(event) => {
                                                                                 this.state.showThemeCode[index] = true;
@@ -1637,7 +1637,7 @@ export default class Index extends Component {
                                                     ></i> 
                                                     : "" }
                                                     {(this.state.showThemeCode[index]) ?
-                                                    <i class="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1"
+                                                    <i class="fa fa-caret-up float-right fa-lg px-2 py-2 mx-1 my-1"
                                                         aria-hidden="true" 
                                                         onClick={(event) => {
                                                                                 this.state.showThemeCode[index] = false;
@@ -1646,15 +1646,24 @@ export default class Index extends Component {
                                                                 }
                                                     ></i> 
                                                     : "" } 
-                                                    <i className="fa fa-clone fa-lg px-2 py-2 mx-1 my-1 float-right" 
+                                                    <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1 float-right" 
                                                         style={{cursor: "pointer", color: "##d4492a"}}
                                                         onClick={(event) => { this.setState({copied: true}); navigator.clipboard.writeText(this.context.themeCode[themeCode]) }}
                                                     ></i>    
-                                                </div>                                 
-                                                <div className="col-md-8">
+                                                </div>
+                                                 <div className="col-md-12" style={{backgroundColor: "#f6f6f6"}}>
                                                     {(this.state.showThemeCode[index]) ?
                                                         this.context.themeCode[themeCode].split("\n").map((codeLine,key) => {
-                                                            return <div key={key}>{codeLine}</div>;
+                                                            return(                                                                
+                                                                <div className="row col-md-12"key={key}>
+                                                                    <div className="col-md-1 border-right">
+                                                                        {key+1}
+                                                                    </div>
+                                                                    <div className="col-md-11">
+                                                                    {codeLine}
+                                                                    </div>
+                                                                </div>
+                                                            )
                                                         }) : ""                                                  
                                                     }
                                                 </div>
@@ -1730,7 +1739,8 @@ export default class Index extends Component {
                             </Droppable>
                         </div>
                     </DragDropContext>
-                </div>                
+                </div>  
+                <SettingsIndex hideActiveInactive={true} /> 
             </div>                                         
 
         )

@@ -35,6 +35,7 @@ class SmackFieldHelper
 		}
 
 		foreach($get_all_post_types as $post_types){
+			$post_types = strtolower($post_types);
 			if(!in_array($post_types, $other_taxo)){
 				if($post_types == 'attachment'){
 					$all_post_titles = $wpdb->get_results("SELECT post_title, ID FROM {$wpdb->prefix}posts WHERE post_type = '$post_types' AND post_status = 'inherit' ", ARRAY_A);
@@ -132,6 +133,7 @@ class SmackFieldHelper
 			$final_array = [];
 			$temp = 0;
 			foreach($postTypes as $postType){
+				$postType = strtolower($postType);
 				$get_all_posts = $wpdb->get_results("SELECT post_title, ID FROM {$wpdb->prefix}posts WHERE post_type = '$postType' AND post_status = 'publish' ", ARRAY_A);
 			
 				$get_all_post_title = array_column($get_all_posts, 'post_title');
