@@ -1632,12 +1632,12 @@ export default class Index extends Component {
                                     <hr/>
                                     {Object.keys(this.context.themeCode).map((themeCode, index) => {
                                         return(
-                                            <div className="row mx-auto my-auto">
-                                                <div className="col-md-12 justify-content-between">
-                                                    <h5 className="float-left">{themeCode}</h5>
-                                                </div>
-                                                <div className="row col-md-12 flex-row-reverse">                                                                                                
-                                                    {(!this.state.showThemeCode[index]) ? 
+                                            <div className="row mx-auto justify-content-between my-auto">
+                                                <h5 className="float-left">{themeCode}</h5>
+                                                <div className="row col-md-12 flex-row-reverse"> 
+                                                                                                                                                   
+                                                    {(!this.state.showThemeCode[index]) ?
+                                                     
                                                     <i class="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1"
                                                         aria-hidden="true" 
                                                         onClick={(event) => {
@@ -1661,8 +1661,8 @@ export default class Index extends Component {
                                                         style={{cursor: "pointer", color: "##d4492a"}}
                                                         onClick={(event) => { this.setState({copied: true}); navigator.clipboard.writeText(this.context.themeCode[themeCode]) }}
                                                     ></i>    
-                                                </div>
-                                                 <div className="col-md-8">
+                                                </div>                                 
+                                                <div className="col-md-8">
                                                     {(this.state.showThemeCode[index]) ?
                                                         this.context.themeCode[themeCode].split("\n").map((codeLine,key) => {
                                                             return <div key={key}>{codeLine}</div>;
