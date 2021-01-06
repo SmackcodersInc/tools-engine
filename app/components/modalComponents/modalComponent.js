@@ -421,7 +421,7 @@ export default class ModalComponent extends Component {
                         console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "oEmbed") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "oembed", "field_index": `oembed-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Context Display Components", this.context.displayComponents);
                     }
