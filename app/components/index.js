@@ -5,7 +5,6 @@ import 'react-accessible-accordion/dist/fancy-example.css';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import ReactDOM from 'react-dom';
 // import { Draggable, Droppable } from 'react-drag-and-drop';
-import AddFieldComponent from './addFieldComponent.js';
 import axios from 'axios';
 import TextFieldComponent from './basicComponents/textFieldComponent.js';
 import TextAreaComponent from './basicComponents/textAreaComponent.js';
@@ -125,6 +124,7 @@ const getListStyle = isDraggingOver => ({
     background: isDraggingOver ? 'lightblue' : 'white',
     padding: grid,
     width: 177,
+    
 });
 
 export default class Index extends Component {
@@ -558,19 +558,6 @@ export default class Index extends Component {
     
     componentDidMount() {
         
-        // var postBodyContent = document.getElementById('post-body-content');
-        // if (postBodyContent !== null) {
-        //     this.context.inputValue = document.createElement("input");
-        //     this.context.inputValue.type = "text";
-        //     this.context.inputValue.name = "wucfFields";
-        //     this.context.inputValue.id = "wucfFields";
-        //     this.context.inputValue.value = "";
-        //     this.context.setInputValue(this.context.inputValue);
-        //     postBodyContent.appendChild(this.context.inputValue); // put it into the DOM
-        // }
-        
-        
-        
         var ref = window.location.href;        
         var page = this.parseQueryString("?", ref);
         console.log("Reference", page);
@@ -578,6 +565,13 @@ export default class Index extends Component {
             this.sendPostIdAction(page.post, page.action);
         }
 
+        var groupNameInput = document.getElementById('title');
+        console.log("Group Name", groupNameInput.value);
+        this.context.setAddNewFieldGroupName(groupNameInput.value);
+        groupNameInput.addEventListener('change', function() {
+            this.context.setAddNewFieldGroupName(groupNameInput.value);
+        });
+        // this.context.setAddNewFieldGroupName(groupNameInput.value);
         // if(document.getElementsByClassName("wp-heading-inline")){
         //     console.log("Inside Heding Inline");
         //     if(document.getElementsByClassName("wp-heading-inline").style.visibility === "visible") {
@@ -604,12 +598,7 @@ export default class Index extends Component {
         //     document.getElementById("titlewrap").style.visibility = "hidden";
         // }
 
-        // this.state.selected = getItems(0,this.state.basicComponents.length, this.state.basicComponents);
         
-        // console.log('test', document.getElementById('publish'));
-        // console.log("Data Sent To Bacck End", this.context.fieldLabelArray);
-        // console.log("Data Sent To Back End", this.context.fieldNameArray);
-        // document.getElementById('publish').onclick = this.onPublish;
     }
         
         

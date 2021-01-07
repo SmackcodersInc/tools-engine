@@ -68,7 +68,6 @@ export default class SettingsIndex extends Component {
     }
 
     componentDidMount() {        
-        this.state.firstData = this.context.addedFieldsComponentArray;
         var publishElement = document.getElementById('publish'); // grab a reference to your element       
         publishElement.addEventListener("click", this.handleDocumentClick);        
     }
@@ -128,7 +127,7 @@ export default class SettingsIndex extends Component {
        // var page = this.parseQueryString("?", ref);
        // console.log("Reference1", ref);
       //  console.log("Reference1", page.action);
-       // console.log(this.context.locationRuleArray);
+    //    console.log("Location Rule Array", this.context.locationRuleArray);
         // console.log(this.context.addedFieldsComponentArray);
         
         // console.log(this.makeid(5));
@@ -153,6 +152,7 @@ export default class SettingsIndex extends Component {
         for(var i=0; i<this.context.locationRuleArray.length; i++) {
             this.groupKey = "group_"+i;
             for(var j=0; j<this.context.locationRuleArray[i].locationTableArray.length; j++) {
+                console.log("index j", j)
                 var val =[
                     {"param": this.context.locationRuleArray[i].locationRule[j].value},
                     {"operator": this.context.locationRuleArray[i].equateRule[j].value},
@@ -165,14 +165,15 @@ export default class SettingsIndex extends Component {
             val.push(this.ruleObj);            
             this.groupObj[this.groupKey] = val;
             this.ruleObj={};
-        }
+        }       
+
         var val=[];
         val.push(this.groupObj);
         this.locationObj[this.locationKey] = val;
-        
+                
         for(var i=0; i<this.context.displayComponents.length; i++) {
             if(this.context.displayComponents[i].field_name === "textfield") {
-                console.log("Display Components during publish", this.context.displayComponents.textName);
+                // console.log("Display Components during publish", this.context.displayComponents.textName);
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
@@ -868,10 +869,11 @@ export default class SettingsIndex extends Component {
                 this.state.firstData[i] = obj;
             }
         }
-      
+        
         console.log("First Data", this.state.firstData);
         console.log("LOCation",this.locationObj);
         console.log("Toggle All", this.context.toggleAllField);
+        console.log("Add New Field Group", this.context.addNewFieldGroupName);
         var formData = new FormData();
         formData.set('action', 'saveFields');
         formData.set('field_group_name', this.context.addNewFieldGroupName);

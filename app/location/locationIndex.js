@@ -347,7 +347,7 @@ export default class LocationIndex extends Component {
                                                 console.log(event); 
                                                 this.handleLocationRule(event.value, indexRuleArray, indexTableArray); 
                                                 this.context.locationRuleArray[indexRuleArray].locationRule[indexTableArray]=event; 
-                                                this.context.setLocationRuleArray(this.state.locationRuleArray);
+                                                this.context.setLocationRuleArray(this.context.locationRuleArray);
                                             }}
                                     ></Select>
                                 </div>
