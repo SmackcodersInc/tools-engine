@@ -69,7 +69,7 @@ export default class SettingsIndex extends Component {
 
     componentDidMount() {        
         var publishElement = document.getElementById('publish'); // grab a reference to your element       
-        publishElement.addEventListener("click", this.handleDocumentClick);        
+        publishElement.addEventListener("click", this.handleDocumentClick);
     }
 
     handleDocumentClick = e =>  {
@@ -1059,37 +1059,40 @@ export default class SettingsIndex extends Component {
                 </div> */}
             </>  
             :
-            <div>
-                <button 
-                style={{backgroundColor: "#00a699",color: "white"}}
-                type="button" 
-                className="btn btn-light btn-sm border float-right text-center" 
-                onClick={(event)=>{
-                        this.setState({active: "yes"}); 
-                        this.context.activeField = 1; 
-                        this.context.setActiveField(this.context.activeField);
-                        console.log("Display inside active", this.context.activeField);
+            <div className="col-md-2">
+                <div class="col-md-12 text-right">
+                    <button 
+                        style={{backgroundColor: (this.state.active === "no") ? "#00a699" : "lightgray",color: "white"}}
+                        type="button" 
+                        className="btn btn-light btn-sm border float-right text-center" 
+                        onClick={(event)=>{
+                            this.setState({active: "no"}); 
+                            this.context.activeField = 0; 
+                            this.context.setActiveField(this.context.activeField);
+                            console.log("Display inside active", this.context.activeField);
+                        } 
+                        
                     } 
-                    
-                }
-            >
-                Inactive
-            </button>
-            <button 
-                style={{backgroundColor: "#00a699",color: "white"}}
-                type="button" 
-                className="btn btn-light btn-sm border float-right text-center" 
-                onClick={(event)=>{
-                    this.setState({active: "no"}); 
-                    this.context.activeField = 0; 
-                    this.context.setActiveField(this.context.activeField);
-                    console.log("Display inside active", this.context.activeField);
-                } 
-                
-            } 
-            >
-                Active
-            </button>
+                    >
+                        Inactive
+                    </button>
+                    <button 
+                        style={{backgroundColor: (this.state.active === "yes") ? "#00a699" : "lightgray",color: "white"}}
+                        type="button" 
+                        className="btn btn-light btn-sm border float-right text-center" 
+                        onClick={(event)=>{
+                                this.setState({active: "yes"}); 
+                                this.context.activeField = 1; 
+                                this.context.setActiveField(this.context.activeField);
+                                console.log("Display inside active", this.context.activeField);
+                            } 
+                            
+                        }
+                    >
+                        Active
+                    </button>
+            </div>
+           
         </div>                  
         )
     }

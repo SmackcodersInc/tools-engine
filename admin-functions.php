@@ -162,7 +162,7 @@ class Admin
 		/*add_meta_box('ultimate-field-group-fields',"Fields", array(self::$instance, 'fieldDisplay'), 'ultimate-field-group', 'normal', 'high');
 		add_meta_box('ultimate-field-group-locations', "Location", array(self::$instance, 'locationDisplay'), 'ultimate-field-group', 'normal', 'high');
 		add_meta_box('ultimate-field-group-options', "Settings", array(self::$instance, 'settingsDisplay'), 'ultimate-field-group', 'normal', 'high');*/
-		add_meta_box('ultimate-field-group-options', "Root", array(self::$instance, 'rootDiv'), 'ultimate-field-group', 'normal', 'high');
+		add_meta_box('ultimate-field-group-options', "Custom Fields", array(self::$instance, 'rootDiv'), 'ultimate-field-group', 'normal', 'high');
 		remove_meta_box( 'metabox_id', 'post_type', 'default_position' );
 		//remove_meta_box( 'submitdiv',  'post',      'side'             );	
 		//add_action( 'do_meta_boxes', array(self::$instance, 'hide_publish_metabox') );
