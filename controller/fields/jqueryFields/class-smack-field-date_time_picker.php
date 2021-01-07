@@ -35,11 +35,17 @@ class SmackFieldDateTime
 		if($display_type == 'datetime'){
 			$datetimepicker_id = "wp-ultimate-custom-fields-datetimepicker-" . $field['key'];
 
+			if(empty($smack_field_value)){
+				$currentDate = date("Y-m-d");
+				$currentTime = date("H:i:s");
+				$smack_field_value =  date("Y-m-d H:i:s", strtotime($currentDate . $currentTime));
+			}
+
 			if(!empty($field['display_format']) && !empty($smack_field_value)){ 
 				$date_timestamp = strtotime($smack_field_value);
 				$smack_field_value = date($field['display_format'], $date_timestamp);
 			}
-
+		
 			if(!empty($field['display_format'])){
 				if($field['display_format'] == 'd/m/y g:i a'){
 					$datetimepicker_display_date = 'DD/MM/YY';

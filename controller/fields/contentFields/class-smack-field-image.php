@@ -170,7 +170,14 @@ class SmackFieldImage
 		<?php if($page_type == "post"){?>
 			<div>
 				<label><b><?php echo $smack_field_label ?></b></label><br>
-				<?php echo '<img type="image" id="'.$upload_image_id.'" name="ad_image" src= "'.$get_image_url.'" width="'.$image_width.'" height="'.$image_height.'"/>';?>
+				<?php
+					if(!empty($get_image_url)){
+						echo '<img type="image" id="'.$upload_image_id.'" name="ad_image" src= "'.$get_image_url.'" width="'.$image_width.'" height="'.$image_height.'"/>';
+					}
+					else{
+						echo '<img type="image" id="'.$upload_image_id.'" name="ad_image" src= "'.$get_image_url.'"/>';
+					}
+				?>
 				<input id="<?php echo $add_image_id ?>" class="button" type="button" value="Add Image" />
 				<input id="<?php echo $close_image_id ?>" class="button" type="button" value="Clear Image" />
 			</div>
@@ -182,8 +189,15 @@ class SmackFieldImage
 					<th>
 						<label><b><?php echo $smack_field_label ?></b></label>
 					</th>
-					<td>	
-						<?php echo '<img type="image" id="'.$upload_image_id.'" name="ad_image" src= "'.$get_image_url.'" width="'.$image_width.'" height="'.$image_height.'"/>';?>
+					<td>
+					<?php
+						if(!empty($get_image_url)){
+							echo '<img type="image" id="'.$upload_image_id.'" name="ad_image" src= "'.$get_image_url.'" width="'.$image_width.'" height="'.$image_height.'"/>';
+						}
+						else{
+							echo '<img type="image" id="'.$upload_image_id.'" name="ad_image" src= "'.$get_image_url.'"/>';
+						}
+					?>
 						<input id="<?php echo $add_image_id ?>" class="button" type="button" value="Add Image" />
 						<input id="<?php echo $close_image_id ?>" class="button" type="button" value="Clear Image" />
 					</td>
@@ -194,7 +208,14 @@ class SmackFieldImage
 		<?php if($page_type == "taxonomy"){?>
 			<div>
 				<label><b><?php echo $smack_field_label ?></b></label>
-				<?php echo '<img type="image" id="'.$upload_image_id.'" name="ad_image" src= "'.$get_image_url.'" width="'.$image_width.'" height="'.$image_height.'"/>';?>
+				<?php
+					if(!empty($get_image_url)){
+						echo '<img type="image" id="'.$upload_image_id.'" name="ad_image" src= "'.$get_image_url.'" width="'.$image_width.'" height="'.$image_height.'"/>';
+					}
+					else{
+						echo '<img type="image" id="'.$upload_image_id.'" name="ad_image" src= "'.$get_image_url.'"/>';
+					}
+				?>
 				<input id="<?php echo $add_image_id ?>" class="button" type="button" value="Add Image" />
 				<input id="<?php echo $close_image_id ?>" class="button" type="button" value="Clear Image" />
 			</div>
