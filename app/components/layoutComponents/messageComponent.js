@@ -28,11 +28,11 @@ export default class MessageComponent extends Component {
         return(
             <div className="border rounded mx-auto my-auto" id="text">
                 <div className="float-left">
-                    <label className="px-2 py-2 mx-1 my-1" for="message"><i className="fa fa-commenting float-left ml-3 mr-4 mt-1" aria-hidden="true"></i><b>Message</b></label><br></br>
+                    <label className="px-2" for="message"><i className="fa fa-commenting float-left ml-3 mr-3" aria-hidden="true"></i><b>Message</b></label><br></br>
                 </div>
                 <div className="float-right d-flex flex-row-reverse">
                     {(!this.state.showSmartView) ?
-                        <i class="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1"
+                        <i class="fa fa-caret-down px-2"
                             aria-hidden="true" 
                             onClick={(event) => {
                                                     this.setState({showSmartView: true});
@@ -40,7 +40,7 @@ export default class MessageComponent extends Component {
                                     }
                         ></i> :
                         (this.state.showSmartView) ?
-                        <i class="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1"
+                        <i class="fa fa-caret-up px-2"
                             aria-hidden="true" 
                             onClick={(event) => {
                                                 this.setState({showSmartView: false, showAdvancedView: false});
@@ -48,7 +48,7 @@ export default class MessageComponent extends Component {
                                     }
                         ></i>
                     : "" }
-                    <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
+                    <i className="fa fa-times-circle px-2"  
                         aria-hidden="true" 
                         onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.messageIndex, 1); 
@@ -71,7 +71,7 @@ export default class MessageComponent extends Component {
                                         }
                                 } 
                     ></i> */}
-                    <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
+                    <i className="fa fa-clone px-2" 
                         onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.messageIndex, 0, {"field_name": "message"}); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -89,90 +89,87 @@ export default class MessageComponent extends Component {
                 />
                 
                 {(this.state.showMessageComponentFields) ? */}
-                <div className="container mt-3 pt-3">
+                {(this.state.showSmartView) ?
+                <div className="container justify-content-md-center bg-light mt-2 pt-3">
+                    <div className="text-center ">
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="messagelabel"><b>Field Label</b></label>
+                            <input 
+                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                type="text" 
+                                id="messagelabel" 
+                                placeholder="Field Label"
+                                name="messagelabel" 
+                                value={ this.context.displayComponents[this.props.messageIndex]["messageLabel"] }
+                                onChange={(event) => { 
+                                                        this.context.displayComponents[this.props.messageIndex]["messageLabel"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                        }
+                            /><br></br>
+                        </div>
+                        {/* <div className="form-group">
+                            <label for="messagename">Field Name</label>
+                            <input 
+                                className="form-control" 
+                                type="text" 
+                                id="messagename" 
+                                name="messagename" 
+                                value={ this.context.displayComponents[this.props.messageIndex]["messageName"] }
+                                onChange={(event) => { 
+                                                        this.context.displayComponents[this.props.messageIndex]["messageName"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                        }
+                            /><br></br>
+                        </div> */}
+                        {/* <div className="form-group">
+                            <label for="messagerequired">Required</label>
+                            <input 
+                                className="form-control" 
+                                type="checkbox" 
+                                id="messagerequired" 
+                                name="messagerequired" 
+                                value={ this.context.displayComponents[this.props.messageIndex]["messageRequired"] }
+                                onClick={(event)=>{ 
+                                                    this.context.displayComponents[this.props.messageIndex]["messageRequired"] = event.target.checked; 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents); 
+                                                }
+                                        } 
+                            /><br></br>
+                        </div> */}
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label for="messagearea" className="col-md-4 text-left ml-3 my-auto"><b>Message</b></label>
+                            <textarea 
+                                className="form-control col-md-8"
+                                id="messagearea" 
+                                name="messagearea" rows="4" cols="25"
+                                value={ this.context.displayComponents[this.props.messageIndex]["messageArea"] }
+                                onChange={(event)=>{ 
+                                                    this.context.displayComponents[this.props.messageIndex]["messageArea"] = event.target.value; 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents); 
+                                                }
+                                        } 
+                            /><br></br>
+                        </div> 
+                        <span>------------------Advanced </span>
+                            {(!this.state.showAdvancedView) ?
+                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                            : (this.state.showAdvancedView) ?
+                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            : ""}
+                        <span>--------------------</span>
+                    </div>
+                </div>
+                : "" }
+                {(this.state.showAdvancedView) ? 
+                <div className="container bg-light">
                     <div className="row justify-content-md-center">
-                        
-                        {(this.state.showSmartView) ?
-                        <div className="col-md-12 text-center bg-light">
-                            <>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="messagelabel"><b>Field Label</b></label>
-                                <input 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                    type="text" 
-                                    id="messagelabel" 
-                                    placeholder="Field Label"
-                                    name="messagelabel" 
-                                    value={ this.context.displayComponents[this.props.messageIndex]["messageLabel"] }
-                                    onChange={(event) => { 
-                                                            this.context.displayComponents[this.props.messageIndex]["messageLabel"] = event.target.value; 
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
-                                                        }
-                                            }
-                                /><br></br>
-                            </div>
-                            {/* <div className="form-group">
-                                <label for="messagename">Field Name</label>
-                                <input 
-                                    className="form-control" 
-                                    type="text" 
-                                    id="messagename" 
-                                    name="messagename" 
-                                    value={ this.context.displayComponents[this.props.messageIndex]["messageName"] }
-                                    onChange={(event) => { 
-                                                            this.context.displayComponents[this.props.messageIndex]["messageName"] = event.target.value; 
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
-                                                        }
-                                            }
-                                /><br></br>
-                            </div> */}
-                            {/* <div className="form-group">
-                                <label for="messagerequired">Required</label>
-                                <input 
-                                    className="form-control" 
-                                    type="checkbox" 
-                                    id="messagerequired" 
-                                    name="messagerequired" 
-                                    value={ this.context.displayComponents[this.props.messageIndex]["messageRequired"] }
-                                    onClick={(event)=>{ 
-                                                        this.context.displayComponents[this.props.messageIndex]["messageRequired"] = event.target.checked; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
-                                                    }
-                                            } 
-                                /><br></br>
-                            </div> */}
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="messagearea" className="col-md-4 text-left ml-3 my-auto"><b>Message</b></label>
-                                <textarea 
-                                    className="form-control col-md-8"
-                                    id="messagearea" 
-                                    name="messagearea" rows="4" cols="25"
-                                    value={ this.context.displayComponents[this.props.messageIndex]["messageArea"] }
-                                    onChange={(event)=>{ 
-                                                        this.context.displayComponents[this.props.messageIndex]["messageArea"] = event.target.value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
-                                                    }
-                                            } 
-                                /><br></br>
-                            </div> 
-                            <span>------------------Advanced </span>
-                                {(!this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                : (this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                : ""}
-                                <span>--------------------</span>
-                                    
-                            </> 
-                            </div>
-                            : "" }
-                            {(this.state.showAdvancedView) ? 
-                            <div className="col-md-12 text-center bg-light">
-                            <>
+                        <div className="col-md-12 text-center ">
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>New Lines</b></label>
                                 <Select
@@ -310,7 +307,7 @@ export default class MessageComponent extends Component {
                                         </div>
                                     </div>
                             </div> */}
-                            <button 
+                            {/* <button 
                                 type="button" 
                                 className="btn btn-light btn-sm border float-right text-center" 
                                 style={{backgroundColor: "#00a699",color: "white"}}
@@ -323,11 +320,11 @@ export default class MessageComponent extends Component {
                                         } 
                             >
                                 Close Field
-                            </button>
-                            </> 
-                            </div>: "" } 
+                            </button>  */}
                         </div>
                     </div>
+                </div>
+                : "" } 
             </div> 
         );
     }

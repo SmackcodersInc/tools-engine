@@ -106,6 +106,20 @@ const getItemStyle = (isDragging, draggableStyle) => ({
     ...draggableStyle
 });
 
+const getItemStyle1 = (isDragging, draggableStyle) => ({
+    // some basic styles to make the items look a bit nicer
+    userSelect: 'none',
+    padding: `8px`,
+    margin: `0 0 ${grid}px 0`,
+    fontSize: `13px`,
+    
+    // change background colour if dragging
+    background: isDragging ? '#00a699' : '#cce2e0',
+
+    // styles we need to apply on draggables
+    ...draggableStyle
+});
+
 const getListStyle = isDraggingOver => ({
     background: isDraggingOver ? 'lightblue' : 'white',
     padding: grid,
@@ -1695,7 +1709,7 @@ export default class Index extends Component {
                                                         ref={provided.innerRef}
                                                         {...provided.draggableProps}
                                                         {...provided.dragHandleProps}
-                                                        style={getItemStyle(
+                                                        style={getItemStyle1(
                                                             snapshot.isDragging,
                                                             provided.draggableProps.style
                                                         )}>

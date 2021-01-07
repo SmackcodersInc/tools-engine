@@ -79,11 +79,11 @@ export default class RelationshipComponent extends Component {
         return(
             <div className="border rounded mx-auto my-auto" id="text">
                 <div className="float-left">
-                    <label className="px-2 py-2 mx-1 my-1" for="relationship"> <i className="fa fa-handshake-o float-left ml-3 mt-1 mr-3" aria-hidden="true"></i><b>Relationship</b></label><br></br>
+                    <label className="px-2" for="relationship"> <i className="fa fa-handshake-o float-left ml-3 mr-3" aria-hidden="true"></i><b>Relationship</b></label><br></br>
                 </div>
                 <div className="float-right d-flex flex-row-reverse">
                     {(!this.state.showSmartView) ?
-                        <i class="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1"
+                        <i class="fa fa-caret-down px-2"
                             aria-hidden="true" 
                             onClick={(event) => {
                                                     this.setState({showSmartView: true});
@@ -91,7 +91,7 @@ export default class RelationshipComponent extends Component {
                                     }
                         ></i> :
                         (this.state.showSmartView) ?
-                        <i class="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1"
+                        <i class="fa fa-caret-up px-2"
                             aria-hidden="true" 
                             onClick={(event) => {
                                                 this.setState({showSmartView: false, showAdvancedView: false});
@@ -99,7 +99,7 @@ export default class RelationshipComponent extends Component {
                                     }
                         ></i>
                     : "" }
-                    <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
+                    <i className="fa fa-times-circle px-2"  
                         aria-hidden="true" 
                         onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.relationshipIndex, 1); 
@@ -122,7 +122,7 @@ export default class RelationshipComponent extends Component {
                                             }
                                 } 
                     ></i> */}
-                    <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
+                    <i className="fa fa-clone px-2" 
                         onClick={(event) => {
                                                 this.context.displayComponents.splice(this.props.relationshipIndex, 0, {"field_name": "relationship"}); 
                                                 this.context.setDisplayComponents(this.context.displayComponents);
@@ -140,50 +140,78 @@ export default class RelationshipComponent extends Component {
                 />
                 
                 {(this.state.showRelationshipComponentFields) ? */}
-                <div className="container mt-3 pt-3">
-                    <div className="row justify-content-md-center">
-                        {(this.state.showSmartView) ?
-                        <div className="col-md-12 text-center bg-light">
-                            <>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="relationshiplabel"><b>Field Label</b></label>
-                                <input 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
-                                    type="text" 
-                                    id="relationshiplabel" 
-                                    name="relationshiplabel" 
-                                    value={this.context.displayComponents[this.props.relationshipIndex]["relationshipLabel"]}
-                                    onChange={(event) => {
-                                                            this.context.displayComponents[this.props.relationshipIndex]["relationshipLabel"] = event.target.value; 
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
-                                                        }
-                                            }
-                                /><br></br>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="relationshipname"><b>Field Name</b></label>
-                                <input 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
-                                    type="text" 
-                                    id="relationshipname" 
-                                    name="relationshipname" 
-                                    value={this.context.displayComponents[this.props.relationshipIndex]["relationshipName"]}
-                                    onClick = {(event) => {
-                                        console.log("Text Name", this.context.displayComponents[this.props.relationshipIndex]["relationshipName"]);
-                                        if(this.context.displayComponents[this.props.relationshipIndex]["relationshipName"] === "" || this.context.displayComponents[this.props.relationshipIndex]["relationshipName"] === undefined) {
-                                            this.context.displayComponents[this.props.relationshipIndex]["relationshipName"] = this.context.displayComponents[this.props.relationshipIndex]["relationshipLabel"].toLowerCase().replace(/ /g,"_");
-                                            this.context.setDisplayComponents(this.context.displayComponents);
+                {(this.state.showSmartView) ?
+                <div className="container bg-light justify-content-md-center mt-2 pt-3">
+                    <div className="text-center ">
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="relationshiplabel"><b>Field Label</b></label>
+                            <input 
+                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
+                                type="text" 
+                                id="relationshiplabel" 
+                                name="relationshiplabel" 
+                                value={this.context.displayComponents[this.props.relationshipIndex]["relationshipLabel"]}
+                                onChange={(event) => {
+                                                        this.context.displayComponents[this.props.relationshipIndex]["relationshipLabel"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
                                         }
-                                    }}
-                                    onChange={(event) => {
-                                                            this.context.displayComponents[this.props.relationshipIndex]["relationshipName"] = event.target.value; 
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
-                                                        }
-                                            }
-                                /><br></br>
-                            </div>
+                            /><br></br>
+                        </div>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="relationshipname"><b>Field Name</b></label>
+                            <input 
+                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
+                                type="text" 
+                                id="relationshipname" 
+                                name="relationshipname" 
+                                value={this.context.displayComponents[this.props.relationshipIndex]["relationshipName"]}
+                                onClick = {(event) => {
+                                    console.log("Text Name", this.context.displayComponents[this.props.relationshipIndex]["relationshipName"]);
+                                    if(this.context.displayComponents[this.props.relationshipIndex]["relationshipName"] === "" || this.context.displayComponents[this.props.relationshipIndex]["relationshipName"] === undefined) {
+                                        this.context.displayComponents[this.props.relationshipIndex]["relationshipName"] = this.context.displayComponents[this.props.relationshipIndex]["relationshipLabel"].toLowerCase().replace(/ /g,"_");
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                                }}
+                                onChange={(event) => {
+                                                        this.context.displayComponents[this.props.relationshipIndex]["relationshipName"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                        }
+                            /><br></br>
+                        </div>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label for="relationshiprequired" className="col-md-4 text-left ml-3 my-auto"><b>Mandatory</b></label>
+                            <input 
+                                className="ml-1 mt-2" 
+                                type="checkbox" 
+                                id="relationshiprequired" 
+                                name="relationshiprequired" 
+                                value={this.context.displayComponents[this.props.relationshipIndex]["relationshipRequired"]}
+                                onClick={(event)=>{ 
+                                                    this.context.displayComponents[this.props.relationshipIndex]["relationshipRequired"] = event.target.checked; 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
+                                                }
+                                        } 
+                            /><br></br>
+                        </div>
+                        <span>------------------Advanced </span>
+                            {(!this.state.showAdvancedView) ?
+                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                            : (this.state.showAdvancedView) ?
+                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            : ""}
+                        <span>--------------------</span> 
+                    </div>
+                </div>
+                : "" }
+                {(this.state.showAdvancedView) ? 
+                <div className="container bg-light">
+                    <div className="row justify-content-md-center">
+                        <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="relationshipinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
@@ -199,35 +227,6 @@ export default class RelationshipComponent extends Component {
                                             } 
                                 /><br></br>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="relationshiprequired" className="col-md-4 text-left ml-3 my-auto"><b>Required</b></label>
-                                <input 
-                                    className="ml-1 mt-2" 
-                                    type="checkbox" 
-                                    id="relationshiprequired" 
-                                    name="relationshiprequired" 
-                                    value={this.context.displayComponents[this.props.relationshipIndex]["relationshipRequired"]}
-                                    onClick={(event)=>{ 
-                                                        this.context.displayComponents[this.props.relationshipIndex]["relationshipRequired"] = event.target.checked; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents);
-                                                    }
-                                            } 
-                                /><br></br>
-                            </div>
-                            <span>------------------Advanced </span>
-                                {(!this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                : (this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                : ""}
-                                <span>--------------------</span>
-                                    
-                            </> 
-                            </div>: "" }
-                            {(this.state.showAdvancedView) ? 
-                            <div className="col-md-12 text-center bg-light">
-                            <>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Filter by Post Type</b></label>
                                 <Select
@@ -530,7 +529,7 @@ export default class RelationshipComponent extends Component {
                                     </div>
                                 </div>
                             </div> */}
-                            <button 
+                            {/* <button 
                                 type="button" 
                                 className="btn btn-light btn-sm border float-right text-center" 
                                 style={{backgroundColor: "#00a699",color: "white"}}
@@ -543,12 +542,12 @@ export default class RelationshipComponent extends Component {
                                         } 
                             >
                                 Close Field
-                            </button>
-                            </> 
-                            </div>: "" } 
+                            </button> */}
                         </div>
                     </div>
                 </div>
+                : "" } 
+            </div>
         );
     }
 }

@@ -31,11 +31,11 @@ export default class DatePickerComponent extends Component {
         return(
             <div className="border rounded mx-auto my-auto" id="text">
                 <div className="float-left">
-                    <label className="px-2 py-2 mx-1 my-1" for="datepicker"><i className="fa fa-calendar float-left mt-1 ml-3 mr-4" aria-hidden="true"></i><b>Date Picker</b></label><br></br>
+                    <label className="px-2" for="datepicker"><i className="fa fa-calendar float-left ml-3 mr-3" aria-hidden="true"></i><b>Date Picker</b></label><br></br>
                 </div>
                 <div className="float-right d-flex flex-row-reverse">
                     {(!this.state.showSmartView) ?
-                        <i class="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1"
+                        <i class="fa fa-caret-down px-2"
                             aria-hidden="true" 
                             onClick={(event) => {
                                                     this.setState({showSmartView: true});
@@ -43,7 +43,7 @@ export default class DatePickerComponent extends Component {
                                     }
                         ></i> :
                         (this.state.showSmartView) ?
-                        <i class="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1"
+                        <i class="fa fa-caret-up px-2"
                             aria-hidden="true" 
                             onClick={(event) => {
                                                 this.setState({showSmartView: false, showAdvancedView: false});
@@ -51,7 +51,7 @@ export default class DatePickerComponent extends Component {
                                     }
                         ></i>
                     : "" }
-                    <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
+                    <i className="fa fa-times-circle px-2"  
                         aria-hidden="true" 
                         onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.datePickerIndex, 1); 
@@ -74,7 +74,7 @@ export default class DatePickerComponent extends Component {
                                         }
                                 } 
                     ></i> */}
-                    <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
+                    <i className="fa fa-clone px-2" 
                         onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.datePickerIndex, 0, {"field_name": "datepicker"}); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -91,52 +91,80 @@ export default class DatePickerComponent extends Component {
                     style={{display: (this.state.showDatePickerComponentFields) ? "none" : "block"}} 
                 />
                 {(this.state.showDatePickerComponentFields) ? */}
-                <div className="container mt-3 pt-3">
-                    <div className="row justify-content-md-center">
-                        {(this.state.showSmartView) ?
-                         <div className="col-md-12 text-center bg-light">
-                            <>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="datepickerlabel"><b>Field Label</b></label>
-                                <input 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                    type="text" 
-                                    id="datepickerlabel" 
-                                    placeholder="Field Label"
-                                    name="datepickerlabel" 
-                                    value={this.context.displayComponents[this.props.datePickerIndex]["datePickerLabel"]}
-                                    onChange={(event) => {
-                                                            this.context.displayComponents[this.props.datePickerIndex]["datePickerLabel"] = event.target.value; 
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
-                                                        }
-                                            }
-                                /><br></br>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="datepickername"><b>Field Name</b></label>
-                                <input 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                    type="text" 
-                                    id="datepickername" 
-                                    placeholder="Field Name"
-                                    name="datepickername" 
-                                    value={this.context.displayComponents[this.props.datePickerIndex]["datePickerName"]}
-                                    onClick = {(event) => {
-                                        console.log("Text Name", this.context.displayComponents[this.props.datePickerIndex]["datePickerName"]);
-                                        if(this.context.displayComponents[this.props.datePickerIndex]["datePickerName"] === "" || this.context.displayComponents[this.props.datePickerIndex]["datePickerName"] === undefined) {
-                                            this.context.displayComponents[this.props.datePickerIndex]["datePickerName"] = this.context.displayComponents[this.props.datePickerIndex]["datePickerLabel"].toLowerCase().replace(/ /g,"_");
-                                            this.context.setDisplayComponents(this.context.displayComponents);
+                {(this.state.showSmartView) ?
+                <div className="container bg-light justify-content-md-center mt-3 pt-3">
+                    <div className="text-center">
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="datepickerlabel"><b>Field Label</b></label>
+                            <input 
+                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                type="text" 
+                                id="datepickerlabel" 
+                                placeholder="Field Label"
+                                name="datepickerlabel" 
+                                value={this.context.displayComponents[this.props.datePickerIndex]["datePickerLabel"]}
+                                onChange={(event) => {
+                                                        this.context.displayComponents[this.props.datePickerIndex]["datePickerLabel"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
                                         }
-                                    }}
-                                    onChange={(event) => {
-                                                            this.context.displayComponents[this.props.datePickerIndex]["datePickerName"] = event.target.value; 
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
-                                                        }
-                                            }
-                                /><br></br>
-                            </div>
+                            /><br></br>
+                        </div>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="datepickername"><b>Field Name</b></label>
+                            <input 
+                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                type="text" 
+                                id="datepickername" 
+                                placeholder="Field Name"
+                                name="datepickername" 
+                                value={this.context.displayComponents[this.props.datePickerIndex]["datePickerName"]}
+                                onClick = {(event) => {
+                                    console.log("Text Name", this.context.displayComponents[this.props.datePickerIndex]["datePickerName"]);
+                                    if(this.context.displayComponents[this.props.datePickerIndex]["datePickerName"] === "" || this.context.displayComponents[this.props.datePickerIndex]["datePickerName"] === undefined) {
+                                        this.context.displayComponents[this.props.datePickerIndex]["datePickerName"] = this.context.displayComponents[this.props.datePickerIndex]["datePickerLabel"].toLowerCase().replace(/ /g,"_");
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                                }}
+                                onChange={(event) => {
+                                                        this.context.displayComponents[this.props.datePickerIndex]["datePickerName"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                        }
+                            /><br></br>
+                        </div>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label for="datepickerrequired" className="col-md-4 text-left ml-3 my-auto"><b>Mandatory</b></label>
+                            <input 
+                                className="form-control" 
+                                type="checkbox" 
+                                id="datepickerrequired" 
+                                name="datepickerrequired" 
+                                value={this.context.displayComponents[this.props.datePickerIndex]["datePickerRequired"]}
+                                onClick={(event)=>{ 
+                                                    this.context.displayComponents[this.props.datePickerIndex]["datePickerRequired"] = event.target.checked; 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
+                                                }
+                                        } 
+                            /><br></br>
+                        </div>
+                        <span>------------------Advanced </span>
+                            {(!this.state.showAdvancedView) ?
+                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                            : (this.state.showAdvancedView) ?
+                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            : ""}
+                        <span>--------------------</span>
+                    </div>
+                </div>
+                : "" }
+                {(this.state.showAdvancedView) ? 
+                <div className="container bg-light">
+                    <div className="row justify-content-md-center">
+                        <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="datepickerinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
@@ -152,35 +180,6 @@ export default class DatePickerComponent extends Component {
                                             } 
                                 /><br></br>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="datepickerrequired" className="col-md-4 text-left ml-3 my-auto"><b>Required</b></label>
-                                <input 
-                                    className="form-control" 
-                                    type="checkbox" 
-                                    id="datepickerrequired" 
-                                    name="datepickerrequired" 
-                                    value={this.context.displayComponents[this.props.datePickerIndex]["datePickerRequired"]}
-                                    onClick={(event)=>{ 
-                                                        this.context.displayComponents[this.props.datePickerIndex]["datePickerRequired"] = event.target.checked; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents);
-                                                    }
-                                            } 
-                                /><br></br>
-                            </div>
-                            <span>------------------Advanced </span>
-                                {(!this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                : (this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                : ""}
-                                <span>--------------------</span>
-                                    
-                            </> 
-                            </div>: "" }
-                            {(this.state.showAdvancedView) ? 
-                            <div className="col-md-12 text-center bg-light">
-                            <>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Display Format</b></label>
                                 <div className="col-md-8">
@@ -539,7 +538,7 @@ export default class DatePickerComponent extends Component {
                                     </div>
                                 </div>
                             </div> */}
-                            <button 
+                            {/* <button 
                                 type="button" 
                                 className="btn btn-light btn-sm border float-right text-center" 
                                 style={{backgroundColor: "#00a699",color: "white"}}
@@ -552,11 +551,12 @@ export default class DatePickerComponent extends Component {
                                         } 
                             >
                                 Close Field
-                            </button>
-                            </> </div>: "" }  
+                            </button> */}
                         </div>
                     </div>
                 </div>
+                : "" }  
+            </div>
         );
     }
 }

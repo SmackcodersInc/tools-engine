@@ -29,11 +29,11 @@ export default class FileComponent extends Component {
         return(
             <div className="border rounded mx-auto my-auto" id="text">
                 <div className="float-left">
-                    <label className="px-2 py-2 mx-1 my-1" for="file"><i className="fa fa-file float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> <b>File</b></label><br></br>
+                    <label className="px-2" for="file"><i className="fa fa-file float-left ml-3 mr-3" aria-hidden="true"></i> <b>File</b></label><br></br>
                 </div>
                 <div className="float-right d-flex flex-row-reverse">
                     {(!this.state.showSmartView) ?
-                        <i class="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1"
+                        <i class="fa fa-caret-down px-2"
                             aria-hidden="true" 
                             onClick={(event) => {
                                                     this.setState({showSmartView: true});
@@ -41,7 +41,7 @@ export default class FileComponent extends Component {
                                     }
                         ></i> :
                         (this.state.showSmartView) ?
-                        <i class="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1"
+                        <i class="fa fa-caret-up px-2"
                             aria-hidden="true" 
                             onClick={(event) => {
                                                 this.setState({showSmartView: false, showAdvancedView: false});
@@ -49,7 +49,7 @@ export default class FileComponent extends Component {
                                     }
                         ></i>
                     : "" }
-                    <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
+                    <i className="fa fa-times-circle px-2"  
                         aria-hidden="true" 
                         onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.fileIndex, 1); 
@@ -72,7 +72,7 @@ export default class FileComponent extends Component {
                                             }
                                 } 
                     ></i> */}
-                    <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
+                    <i className="fa fa-clone px-2" 
                         onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.fileIndex, 0, {"field_name": "file"}); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -90,68 +90,80 @@ export default class FileComponent extends Component {
                 />
                 
                 {(this.state.showFileComponentFields) ? */}
-                <div className="container mt-3 pt-3">
-                    <div className="row justify-content-md-center">
-                        {(this.state.showSmartView) ?
-                        <div className="col-md-12 text-center  bg-light">
-                            <>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="filelabel"><b>Field Label</b></label>
-                                <input 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                    type="text" 
-                                    id="filelabel" 
-                                    name="filelabel"
-                                    placeholder="Field Label"
-                                    value={this.context.displayComponents[this.props.fileIndex]["fileLabel"]} 
-                                    onChange={(event) => {
-                                                            this.context.displayComponents[this.props.fileIndex]["fileLabel"] = event.target.value; 
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
-                                                        }
-                                            }
-                                /><br></br>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"for="filename"><b>Field Name</b></label>
-                                <input 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                    type="text" 
-                                    id="filename" 
-                                    placeholder="Field Name"
-                                    name="filename" 
-                                    value={this.context.displayComponents[this.props.fileIndex]["fileName"]}
-                                    onClick = {(event) => {
-                                        console.log("Text Name", this.context.displayComponents[this.props.fileIndex]["fileName"]);
-                                        if(this.context.displayComponents[this.props.fileIndex]["fileName"] === "" || this.context.displayComponents[this.props.fileIndex]["fileName"] === undefined) {
-                                            this.context.displayComponents[this.props.fileIndex]["fileName"] = this.context.displayComponents[this.props.fileIndex]["fileLabel"].toLowerCase().replace(/ /g,"_");
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                        }
-                                    }}
-                                    onChange={(event) => {
-                                                            this.context.displayComponents[this.props.fileIndex]["fileName"] = event.target.value; 
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
-                                                        }
-                                            }
-                                /><br></br>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="filerequired"><b>Required</b></label>
-                                <input 
-                                    className="mt-1 ml-2"
-                                    type="checkbox" 
-                                    id="filerequired" 
-                                    name="filerequired" 
-                                    value={this.context.displayComponents[this.props.fileIndex]["fileRequired"]}
-                                    onClick={(event)=>{ 
-                                                        this.context.displayComponents[this.props.fileIndex]["fileRequired"] = event.target.checked; 
+                {(this.state.showSmartView) ?
+                <div className="container bg-light justify-content-md-center mt-2 pt-3">
+                    <div className="text-center">
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="filelabel"><b>Field Label</b></label>
+                            <input 
+                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                type="text" 
+                                id="filelabel" 
+                                name="filelabel"
+                                placeholder="Field Label"
+                                value={this.context.displayComponents[this.props.fileIndex]["fileLabel"]} 
+                                onChange={(event) => {
+                                                        this.context.displayComponents[this.props.fileIndex]["fileLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
-                                            } 
-                                /><br></br>
-                            </div>
+                                        }
+                            /><br></br>
+                        </div>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto"for="filename"><b>Field Name</b></label>
+                            <input 
+                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                type="text" 
+                                id="filename" 
+                                placeholder="Field Name"
+                                name="filename" 
+                                value={this.context.displayComponents[this.props.fileIndex]["fileName"]}
+                                onClick = {(event) => {
+                                    console.log("Text Name", this.context.displayComponents[this.props.fileIndex]["fileName"]);
+                                    if(this.context.displayComponents[this.props.fileIndex]["fileName"] === "" || this.context.displayComponents[this.props.fileIndex]["fileName"] === undefined) {
+                                        this.context.displayComponents[this.props.fileIndex]["fileName"] = this.context.displayComponents[this.props.fileIndex]["fileLabel"].toLowerCase().replace(/ /g,"_");
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                                }}
+                                onChange={(event) => {
+                                                        this.context.displayComponents[this.props.fileIndex]["fileName"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                        }
+                            /><br></br>
+                        </div>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="filerequired"><b>Mandatory</b></label>
+                            <input 
+                                className="mt-1 ml-2"
+                                type="checkbox" 
+                                id="filerequired" 
+                                name="filerequired" 
+                                value={this.context.displayComponents[this.props.fileIndex]["fileRequired"]}
+                                onClick={(event)=>{ 
+                                                    this.context.displayComponents[this.props.fileIndex]["fileRequired"] = event.target.checked; 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
+                                                }
+                                        } 
+                            /><br></br>
+                        </div>
+                        <span>------------------Advanced </span>
+                            {(!this.state.showAdvancedView) ?
+                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                            : (this.state.showAdvancedView) ?
+                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            : ""}
+                        <span>--------------------</span>
+                    </div>
+                </div>
+                : "" }
+                {(this.state.showAdvancedView) ? 
+                <div className="container bg-light">
+                    <div className="row justify-content-md-center">
+                        <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="fileinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
@@ -167,22 +179,8 @@ export default class FileComponent extends Component {
                                             } 
                                 /><br></br>
                             </div> 
-                            <span>------------------Advanced </span>
-                                {(!this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                : (this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                : ""}
-                                <span>--------------------</span>
-                                    
-                            </> 
-                            </div>: "" }
-                            {(this.state.showAdvancedView) ? 
-                            <div className="col-md-12 text-center  bg-light">
-                            <>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
-                                
                                     <input 
                                         type="radio" 
                                         className="mt-1 ml-2"
@@ -442,7 +440,7 @@ export default class FileComponent extends Component {
                                     </div>
                                 </div>
                             </div> */}
-                            <button 
+                            {/* <button 
                                 type="button" 
                                 className="btn btn-light btn-sm border float-right text-center" 
                                 style={{backgroundColor: "#00a699",color: "white"}}
@@ -455,10 +453,11 @@ export default class FileComponent extends Component {
                                         } 
                             >
                                 Close Field
-                            </button>
-                            </> </div>: "" }  
+                            </button> */}
                         </div>
+                    </div>
                 </div> 
+                : "" }  
             </div> 
         );
     }

@@ -18,11 +18,11 @@ export default class NumberComponent extends Component {
         return(
             <div className="border rounded mx-auto my-auto" id="text">
                 <div className="float-left">
-                    <label className="px-2 py-2 mx-1 my-1" for="number"><i className="fa fa-tencent-weibo float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> <b>Number</b></label><br></br>
+                    <label className="px-2" for="number"><i className="fa fa-tencent-weibo float-left ml-3 mr-3" aria-hidden="true"></i> <b>Number</b></label><br></br>
                 </div>
                 <div className="float-right d-flex flex-row-reverse">
                     {(!this.state.showSmartView) ?
-                        <i class="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1"
+                        <i class="fa fa-caret-down px-2"
                             aria-hidden="true" 
                             onClick={(event) => {
                                                     this.setState({showSmartView: true});
@@ -30,7 +30,7 @@ export default class NumberComponent extends Component {
                                     }
                         ></i> :
                         (this.state.showSmartView) ?
-                        <i class="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1"
+                        <i class="fa fa-caret-up px-2"
                             aria-hidden="true" 
                             onClick={(event) => {
                                                 this.setState({showSmartView: false, showAdvancedView: false});
@@ -38,7 +38,7 @@ export default class NumberComponent extends Component {
                                     }
                         ></i>
                     : "" }
-                    <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1" 
+                    <i className="fa fa-times-circle px-2" 
                         aria-hidden="true" 
                         onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.numberIndex, 1); 
@@ -61,7 +61,7 @@ export default class NumberComponent extends Component {
                                             }
                                 } 
                     ></i> */}
-                    <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
+                    <i className="fa fa-clone px-2" 
                         onClick={(event) => {
                                                 this.context.displayComponents.splice(this.props.numberIndex, 0, {"field_name": "number"});
                                                 this.context.setDisplayComponents(this.context.displayComponents);
@@ -78,52 +78,80 @@ export default class NumberComponent extends Component {
                     style={{display: (this.state.showNumberComponentFields) ? "none" : "block"}} 
                 />
                 {(this.state.showNumberComponentFields) ? */}
-                <div className="container mt-3 pt-3">
-                    <div className="row justify-content-md-center">
-                        {(this.state.showSmartView) ?
-                        <div className="col-md-12 text-center bg-light">
-                            <>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="numberfieldlabel"><b>Field Label</b></label>
-                                <input 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                    type="text" 
-                                    placeholder="Field Label"
-                                    id="numberfieldlabel" 
-                                    name="numberlabel" 
-                                    value={this.context.displayComponents[this.props.numberIndex]["numberLabel"]}
-                                    onChange={(event) => {
-                                                            this.context.displayComponents[this.props.numberIndex]["numberLabel"] = event.target.value; 
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
-                                                        }
-                                            }
-                                /><br></br>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="numberfieldname"><b>Field Name</b></label>
-                                <input 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                    type="text" 
-                                    id="numberfieldname" 
-                                    placeholder="Field Name"
-                                    name="numberfieldname"
-                                    value={ this.context.displayComponents[this.props.numberIndex]["numberName"]} 
-                                    onClick = {(event) => {
-                                        console.log("Text Name", this.context.displayComponents[this.props.numberIndex]["numberName"]);
-                                        if(this.context.displayComponents[this.props.numberIndex]["numberName"] === "" || this.context.displayComponents[this.props.numberIndex]["numberName"] === undefined) {
-                                            this.context.displayComponents[this.props.numberIndex]["numberName"] = this.context.displayComponents[this.props.numberIndex]["numberLabel"].toLowerCase().replace(/ /g,"_");
-                                            this.context.setDisplayComponents(this.context.displayComponents);
+                {(this.state.showSmartView) ?
+                <div className="container bg-light mt-2 pt-3 justify-content-md-center">
+                    <div className="text-center ">
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="numberfieldlabel"><b>Field Label</b></label>
+                            <input 
+                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                type="text" 
+                                placeholder="Field Label"
+                                id="numberfieldlabel" 
+                                name="numberlabel" 
+                                value={this.context.displayComponents[this.props.numberIndex]["numberLabel"]}
+                                onChange={(event) => {
+                                                        this.context.displayComponents[this.props.numberIndex]["numberLabel"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
                                         }
-                                    }}
-                                    onChange={(event) => {
-                                                            this.context.displayComponents[this.props.numberIndex]["numberName"] = event.target.value; 
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
-                                                        }
-                                            }
-                                /><br></br>
-                            </div>
+                            /><br></br>
+                        </div>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="numberfieldname"><b>Field Name</b></label>
+                            <input 
+                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                type="text" 
+                                id="numberfieldname" 
+                                placeholder="Field Name"
+                                name="numberfieldname"
+                                value={ this.context.displayComponents[this.props.numberIndex]["numberName"]} 
+                                onClick = {(event) => {
+                                    console.log("Text Name", this.context.displayComponents[this.props.numberIndex]["numberName"]);
+                                    if(this.context.displayComponents[this.props.numberIndex]["numberName"] === "" || this.context.displayComponents[this.props.numberIndex]["numberName"] === undefined) {
+                                        this.context.displayComponents[this.props.numberIndex]["numberName"] = this.context.displayComponents[this.props.numberIndex]["numberLabel"].toLowerCase().replace(/ /g,"_");
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                                }}
+                                onChange={(event) => {
+                                                        this.context.displayComponents[this.props.numberIndex]["numberName"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                        }
+                            /><br></br>
+                        </div>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="numberrequired"><b>Mandatory</b></label>
+                            <input 
+                                type="checkbox" 
+                                className="mt-1 ml-2"
+                                id="numberrequired" 
+                                name="numberrequired" 
+                                value={this.context.displayComponents[this.props.numberIndex]["numberRequired"]}
+                                onClick={(event)=>{ 
+                                                    this.context.displayComponents[this.props.numberIndex]["numberRequired"] = event.target.checked;
+                                                    this.context.setDisplayComponents(this.context.displayComponents); 
+                                                    console.log("Display Components", this.context.displayComponents);
+                                                }
+                                        }
+                            /><br></br>
+                        </div>
+                        <span>------------------Advanced </span>
+                            {(!this.state.showAdvancedView) ?
+                            <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                            : (this.state.showAdvancedView) ?
+                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            : ""}
+                        <span>--------------------</span>
+                    </div>
+                </div>
+                : "" }
+                {(this.state.showAdvancedView) ? 
+                <div className="container bg-light">
+                    <div className="row justify-content-md-center">
+                        <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="numberinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
@@ -140,35 +168,6 @@ export default class NumberComponent extends Component {
                                 />                                    
                                 <br></br>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="numberrequired"><b>Required</b></label>
-                                <input 
-                                    type="checkbox" 
-                                    className="mt-1 ml-2"
-                                    id="numberrequired" 
-                                    name="numberrequired" 
-                                    value={this.context.displayComponents[this.props.numberIndex]["numberRequired"]}
-                                    onClick={(event)=>{ 
-                                                        this.context.displayComponents[this.props.numberIndex]["numberRequired"] = event.target.checked;
-                                                        this.context.setDisplayComponents(this.context.displayComponents); 
-                                                        console.log("Display Components", this.context.displayComponents);
-                                                    }
-                                            }
-                                /><br></br>
-                            </div>
-                            <span>------------------Advanced </span>
-                                {(!this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                : (this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                : ""}
-                            <span>--------------------</span>
-                                        
-                            </> 
-                            </div>: "" }
-                            {(this.state.showAdvancedView) ? 
-                            <div className="col-md-12 text-center bg-light">
-                            <>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="numberdefaultvalue"><b>Default Value</b></label>
                                 <input 
@@ -353,7 +352,7 @@ export default class NumberComponent extends Component {
                                     </div>
                                 </div>
                             </div> */}
-                            <button 
+                            {/* <button 
                                 type="button" 
                                 style={{backgroundColor: "#00a699",color: "white"}}
                                 className="btn btn-light btn-sm border float-right text-center" 
@@ -366,11 +365,12 @@ export default class NumberComponent extends Component {
                                         } 
                             >
                                 Close Field
-                            </button>
-                            </></div>: ""}
+                            </button> */}
                         </div>
                     </div>
                 </div>
+                : ""}
+            </div>
         );
     }
 }
