@@ -18,11 +18,11 @@ export default class ColorPickerComponent extends Component {
         return(
             <div className="border rounded mx-auto my-auto" id="text">
                 <div className="float-left">
-                    <label className="px-2 py-2 mx-1 my-1" for="colorpicker"><i className="fa fa-paint-brush float-left ml-3 mr-4 mt-1" aria-hidden="true"></i><b>Color Picker</b></label><br></br>
+                    <label className="px-2" for="colorpicker"><i className="fa fa-paint-brush float-left ml-3 mr-3" aria-hidden="true"></i><b>Color Picker</b></label><br></br>
                 </div>
                 <div className="float-right d-flex flex-row-reverse">
                     {(!this.state.showSmartView) ?
-                        <i class="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1"
+                        <i class="fa fa-caret-down px-2"
                             aria-hidden="true" 
                             onClick={(event) => {
                                                     this.setState({showSmartView: true});
@@ -30,7 +30,7 @@ export default class ColorPickerComponent extends Component {
                                     }
                         ></i> :
                         (this.state.showSmartView) ?
-                        <i class="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1"
+                        <i class="fa fa-caret-up px-2"
                             aria-hidden="true" 
                             onClick={(event) => {
                                                 this.setState({showSmartView: false, showAdvancedView: false});
@@ -38,7 +38,7 @@ export default class ColorPickerComponent extends Component {
                                     }
                         ></i>
                     : "" }
-                    <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
+                    <i className="fa fa-times-circle px-2"  
                         aria-hidden="true" 
                         onClick={(event) => {
                                                 this.context.displayComponents.splice(this.props.colorPickerIndex, 1); 
@@ -61,7 +61,7 @@ export default class ColorPickerComponent extends Component {
                                         }
                                 } 
                     ></i> */}
-                    <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
+                    <i className="fa fa-clone px-2" 
                         onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.colorPickerIndex, 0, {"field_name": "colorpicker"}); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -78,68 +78,80 @@ export default class ColorPickerComponent extends Component {
                     style={{display: (this.state.showColorPickerComponentFields) ? "none" : "block"}} 
                 />
                 {(this.state.showColorPickerComponentFields) ? */}
-                <div className="container mt-3 pt-3">
-                    <div className="row justify-content-md-center">
-                        {(this.state.showSmartView) ?
-                         <div className="col-md-12 text-center bg-light">
-                            <>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="colorpickerlabel"><b>Field Label</b></label>
-                                <input 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                    type="text" 
-                                    id="colorpickerlabel" 
-                                    name="colorpickerlabel" 
-                                    placeholder="Field Label"
-                                    value={this.context.displayComponents[this.props.colorPickerIndex]["colorPickerLabel"]}
-                                    onChange={(event) => {
-                                                            this.context.displayComponents[this.props.colorPickerIndex]["colorPickerLabel"] = event.target.value; 
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
-                                                        }
-                                            }
-                                /><br></br>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="colorpickername"><b>Field Name</b></label>
-                                <input 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                    type="text" 
-                                    id="colorpickername" 
-                                    name="colorpickername" 
-                                    placeholder="Field Name"
-                                    value={this.context.displayComponents[this.props.colorPickerIndex]["colorPickerName"]}
-                                    onClick = {(event) => {
-                                        console.log("Text Name", this.context.displayComponents[this.props.colorPickerIndex]["colorPickerName"]);
-                                        if(this.context.displayComponents[this.props.colorPickerIndex]["colorPickerName"] === "" || this.context.displayComponents[this.props.colorPickerIndex]["colorPickerName"] === undefined) {
-                                            this.context.displayComponents[this.props.colorPickerIndex]["colorPickerName"] = this.context.displayComponents[this.props.colorPickerIndex]["colorPickerLabel"].toLowerCase().replace(/ /g,"_");
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                        }
-                                    }}
-                                    onChange={(event) => {
-                                                            this.context.displayComponents[this.props.colorPickerIndex]["colorPickerName"] = event.target.value; 
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
-                                                        }
-                                            }
-                                /><br></br>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="colorpickerrequired"><b>Required</b></label>
-                                <input 
-                                    className="form-control" 
-                                    type="checkbox" 
-                                    id="colorpickerrequired" 
-                                    name="colorpickerrequired" 
-                                    value={this.context.displayComponents[this.props.colorPickerIndex]["colorPickerRequired"]}
-                                    onClick={(event)=>{ 
-                                                        this.context.displayComponents[this.props.colorPickerIndex]["colorPickerRequired"] = event.target.checked; 
+                {(this.state.showSmartView) ?
+                <div className="container bg-light justify-content-md-center mt-2 pt-3">
+                    <div className="text-center">
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="colorpickerlabel"><b>Field Label</b></label>
+                            <input 
+                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                type="text" 
+                                id="colorpickerlabel" 
+                                name="colorpickerlabel" 
+                                placeholder="Field Label"
+                                value={this.context.displayComponents[this.props.colorPickerIndex]["colorPickerLabel"]}
+                                onChange={(event) => {
+                                                        this.context.displayComponents[this.props.colorPickerIndex]["colorPickerLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
-                                            } 
-                                /><br></br>
-                            </div>
+                                        }
+                            /><br></br>
+                        </div>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="colorpickername"><b>Field Name</b></label>
+                            <input 
+                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                type="text" 
+                                id="colorpickername" 
+                                name="colorpickername" 
+                                placeholder="Field Name"
+                                value={this.context.displayComponents[this.props.colorPickerIndex]["colorPickerName"]}
+                                onClick = {(event) => {
+                                    console.log("Text Name", this.context.displayComponents[this.props.colorPickerIndex]["colorPickerName"]);
+                                    if(this.context.displayComponents[this.props.colorPickerIndex]["colorPickerName"] === "" || this.context.displayComponents[this.props.colorPickerIndex]["colorPickerName"] === undefined) {
+                                        this.context.displayComponents[this.props.colorPickerIndex]["colorPickerName"] = this.context.displayComponents[this.props.colorPickerIndex]["colorPickerLabel"].toLowerCase().replace(/ /g,"_");
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                                }}
+                                onChange={(event) => {
+                                                        this.context.displayComponents[this.props.colorPickerIndex]["colorPickerName"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                        }
+                            /><br></br>
+                        </div>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="colorpickerrequired"><b>Mandatory</b></label>
+                            <input 
+                                className="form-control" 
+                                type="checkbox" 
+                                id="colorpickerrequired" 
+                                name="colorpickerrequired" 
+                                value={this.context.displayComponents[this.props.colorPickerIndex]["colorPickerRequired"]}
+                                onClick={(event)=>{ 
+                                                    this.context.displayComponents[this.props.colorPickerIndex]["colorPickerRequired"] = event.target.checked; 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
+                                                }
+                                        } 
+                            /><br></br>
+                        </div> 
+                        <span>------------------Advanced </span>
+                            {(!this.state.showAdvancedView) ?
+                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                            : (this.state.showAdvancedView) ?
+                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            : ""}
+                        <span>--------------------</span>
+                    </div>
+                </div>
+                : "" }
+                {(this.state.showAdvancedView) ? 
+                <div className="container bg-light">
+                    <div className="row justify-content-md-center">
+                        <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="colorpickerinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
@@ -154,20 +166,7 @@ export default class ColorPickerComponent extends Component {
                                                     }
                                             } 
                                 /><br></br>
-                            </div> 
-                            <span>------------------Advanced </span>
-                                {(!this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                : (this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                : ""}
-                                <span>--------------------</span>
-                                    
-                            </> 
-                            </div>: "" }
-                            {(this.state.showAdvancedView) ? 
-                            <div className="col-md-12 text-center bg-light">
-                            <>
+                            </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="colorpickerdefaultvalue"><b>Default value</b></label>
                                 <input 
@@ -242,7 +241,21 @@ export default class ColorPickerComponent extends Component {
                                                     className="form-control" 
                                                     type="text" 
                                                     id="colorpickerwrapperattributesclass" 
-                                                    name="colorpickerwrapperattributesclass" 
+                                    <div className="form-group col-md-12 d-flex pl-0">
+                                <label for="colorpickerinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <textarea 
+                                    className="form-control text-center" 
+                                    id="colorpickerinstructions" 
+                                    name="colorpickerinstructions" rows="4" cols="25"
+                                    value={this.context.displayComponents[this.props.colorPickerIndex]["colorPickerInstructions"]}
+                                    onChange={(event)=>{ 
+                                                        this.context.displayComponents[this.props.colorPickerIndex]["colorPickerInstructions"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                            } 
+                                /><br></br>
+                            </div>                         name="colorpickerwrapperattributesclass" 
                                                     value={this.context.displayComponents[this.props.colorPickerIndex]["colorPickerWrapperAttributesClass"]}
                                                     onChange={(event)=>{ 
                                                                         this.context.displayComponents[this.props.colorPickerIndex]["colorPickerWrapperAttributesClass"] = event.target.value; 
@@ -296,10 +309,11 @@ export default class ColorPickerComponent extends Component {
                             >
                                 Close Field
                             </button>
-                            </> </div>: "" }  
                         </div>
                     </div>
                 </div>
+                : "" }  
+            </div>
         );
     }
 }

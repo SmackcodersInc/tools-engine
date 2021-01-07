@@ -37,11 +37,11 @@ export default class WysiwygComponent extends Component {
         return(
             <div className="border rounded mx-auto my-auto" id="text">
                 <div className="float-left">
-                    <label className="px-2 py-2 mx-1 my-1" for="wysiwyg"><i className="fa fa-xing-square float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> <b>Wysiwyg</b></label><br></br>
+                    <label className="px-2" for="wysiwyg"><i className="fa fa-xing-square float-left ml-3 mr-3" aria-hidden="true"></i> <b>Wysiwyg</b></label><br></br>
                 </div>
                 <div className="float-right d-flex flex-row-reverse">
                     {(!this.state.showSmartView) ?
-                        <i class="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1"
+                        <i class="fa fa-caret-down px-2"
                             aria-hidden="true" 
                             onClick={(event) => {
                                                     this.setState({showSmartView: true});
@@ -49,7 +49,7 @@ export default class WysiwygComponent extends Component {
                                     }
                         ></i> :
                         (this.state.showSmartView) ?
-                        <i class="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1"
+                        <i class="fa fa-caret-up px-2"
                             aria-hidden="true" 
                             onClick={(event) => {
                                                 this.setState({showSmartView: false, showAdvancedView: false});
@@ -57,7 +57,7 @@ export default class WysiwygComponent extends Component {
                                     }
                         ></i>
                     : "" }
-                    <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
+                    <i className="fa fa-times-circle px-2"  
                         aria-hidden="true" 
                         onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.wysiwygIndex, 1); 
@@ -80,7 +80,7 @@ export default class WysiwygComponent extends Component {
                                             }
                                 } 
                     ></i> */}
-                    <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
+                    <i className="fa fa-clone px-2" 
                         onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.wysiwygIndex, 0, {"field_name": "wysiwyg"}); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -98,68 +98,80 @@ export default class WysiwygComponent extends Component {
                 />
                 
                 {(this.state.showWysiwygComponentFields) ? */}
-                <div className="container mt-3 pt-3">
-                    <div className="row justify-content-md-center">
-                        {(this.state.showSmartView) ?
-                         <div className="col-md-12 text-center bg-light">
-                            <>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="wysiwyglabel"><b>Field Label</b></label>
-                                <input 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                    type="text" 
-                                    id="wysiwyglabel" 
-                                    name="wysiwyglabel" 
-                                    placeholder="Field Label"
-                                    value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygLabel"]}
-                                    onChange={(event) => {
-                                                            this.context.displayComponents[this.props.wysiwygIndex]["wysiwygLabel"] = event.target.value; 
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
-                                                        }
-                                            }
-                                /><br></br>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="wysiwygname"><b>Field Name</b></label>
-                                <input 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                    type="text" 
-                                    id="wysiwygname" 
-                                    name="wysiwygname" 
-                                    placeholder="Field Name"
-                                    value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"]}
-                                    onClick = {(event) => {
-                                        console.log("Text Name", this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"]);
-                                        if(this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"] === "" || this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"] === undefined) {
-                                            this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"] = this.context.displayComponents[this.props.wysiwygIndex]["wysiwygLabel"].toLowerCase().replace(/ /g,"_");
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                        }
-                                    }}
-                                    onChange={(event) => {
-                                                            this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"] = event.target.value; 
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
-                                                        }
-                                            }
-                                /><br></br>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="wysiwygrequired"><b>Required</b></label>
-                                <input 
-                                    type="checkbox" 
-                                    className="mt-1 ml-2"
-                                    id="wysiwygrequired" 
-                                    name="wysiwygrequired"
-                                    value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygRequired"]} 
-                                    onClick={(event)=>{ 
-                                                        this.context.displayComponents[this.props.wysiwygIndex]["wysiwygRequired"] = event.target.checked; 
+                {(this.state.showSmartView) ?
+                <div className="container bg-light justify-content-md-center mt-2 pt-3">
+                    <div className="text-center">
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="wysiwyglabel"><b>Field Label</b></label>
+                            <input 
+                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                type="text" 
+                                id="wysiwyglabel" 
+                                name="wysiwyglabel" 
+                                placeholder="Field Label"
+                                value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygLabel"]}
+                                onChange={(event) => {
+                                                        this.context.displayComponents[this.props.wysiwygIndex]["wysiwygLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
-                                            } 
-                                /><br></br>
-                            </div>
+                                        }
+                            /><br></br>
+                        </div>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="wysiwygname"><b>Field Name</b></label>
+                            <input 
+                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                type="text" 
+                                id="wysiwygname" 
+                                name="wysiwygname" 
+                                placeholder="Field Name"
+                                value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"]}
+                                onClick = {(event) => {
+                                    console.log("Text Name", this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"]);
+                                    if(this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"] === "" || this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"] === undefined) {
+                                        this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"] = this.context.displayComponents[this.props.wysiwygIndex]["wysiwygLabel"].toLowerCase().replace(/ /g,"_");
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                                }}
+                                onChange={(event) => {
+                                                        this.context.displayComponents[this.props.wysiwygIndex]["wysiwygName"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                        }
+                            /><br></br>
+                        </div>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="wysiwygrequired"><b>Mandatory</b></label>
+                            <input 
+                                type="checkbox" 
+                                className="mt-1 ml-2"
+                                id="wysiwygrequired" 
+                                name="wysiwygrequired"
+                                value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygRequired"]} 
+                                onClick={(event)=>{ 
+                                                    this.context.displayComponents[this.props.wysiwygIndex]["wysiwygRequired"] = event.target.checked; 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
+                                                }
+                                        } 
+                            /><br></br>
+                        </div>
+                        <span>------------------Advanced </span>
+                            {(!this.state.showAdvancedView) ?
+                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                            : (this.state.showAdvancedView) ?
+                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            : ""}
+                        <span>--------------------</span>
+                    </div> 
+                </div>
+                : "" }
+                {(this.state.showAdvancedView) ? 
+                <div className="container bg-light">
+                    <div className="row justify-content-md-center">
+                        <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="wysiwyginstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
@@ -175,19 +187,6 @@ export default class WysiwygComponent extends Component {
                                             } 
                                 /><br></br>
                             </div> 
-                            <span>------------------Advanced </span>
-                                {(!this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                : (this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                : ""}
-                                <span>--------------------</span>
-                                    
-                            </></div> 
-                            : "" }
-                            {(this.state.showAdvancedView) ? 
-                             <div className="col-md-12 text-center bg-light">
-                            <>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="wysiwygdefaultvalue"><b>Default Value</b></label>
                                 <textarea 
@@ -379,10 +378,11 @@ export default class WysiwygComponent extends Component {
                             >
                                 Close Field
                             </button>
-                            </></div> : "" }    
-                        </div>
+                        </div> 
                     </div>
                 </div>
+                : "" }    
+            </div>
         );
     }
 }

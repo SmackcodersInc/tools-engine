@@ -19,11 +19,11 @@ export default class RadioButtonComponent extends Component {
         return(
             <div className="border rounded mx-auto my-auto" id="text">
                 <div className="float-left">
-                    <label className="px-2 py-2 mx-1 my-1" for="radiobutton"> <i className="fa fa-dot-circle-o float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> <b>Radio Button</b></label><br></br>
+                    <label className="px-2" for="radiobutton"> <i className="fa fa-dot-circle-o float-left ml-3 mr-3" aria-hidden="true"></i> <b>Radio Button</b></label><br></br>
                 </div>
                 <div className="float-right d-flex flex-row-reverse">
                     {(!this.state.showSmartView) ?
-                        <i class="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1"
+                        <i class="fa fa-caret-down px-2"
                             aria-hidden="true" 
                             onClick={(event) => {
                                                     this.setState({showSmartView: true});
@@ -31,7 +31,7 @@ export default class RadioButtonComponent extends Component {
                                     }
                         ></i> :
                         (this.state.showSmartView) ?
-                        <i class="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1"
+                        <i class="fa fa-caret-up px-2"
                             aria-hidden="true" 
                             onClick={(event) => {
                                                 this.setState({showSmartView: false, showAdvancedView: false});
@@ -39,7 +39,7 @@ export default class RadioButtonComponent extends Component {
                                     }
                         ></i>
                     : "" }
-                    <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1" 
+                    <i className="fa fa-times-circle px-2" 
                         aria-hidden="true" 
                         onClick={(event) => {
                                                 this.context.displayComponents.splice(this.props.radioButtonIndex, 1); 
@@ -61,7 +61,7 @@ export default class RadioButtonComponent extends Component {
                                             }
                                 } 
                     /> */}
-                    <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
+                    <i className="fa fa-clone px-2" 
                         onClick={(event) => {
                                                 this.context.displayComponents.splice(this.props.radioButtonIndex, 0, {"field_name": "radiobutton"}); 
                                                 this.context.setDisplayComponents(this.context.displayComponents);
@@ -77,54 +77,83 @@ export default class RadioButtonComponent extends Component {
                         style={{display: (this.state.showRadioButtonComponentFields) ? "none" : "block"}} 
                 />
                 {(this.state.showRadioButtonComponentFields) ? */}
-                <div className="container mt-3 pt-3">
-                    <div className="row justify-content-md-center">
-                        {(this.state.showSmartView) ?
-                        <div className="col-md-12 text-center bg-light">
-                            <>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonlabel"><b>Field Label</b></label>
-                                <input 
-                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                        type="text" 
-                                        id="radiobuttonlabel" 
-                                        placeholder="Field Label"
-                                        name="radiobuttonlabel"
-                                        value={ this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonLabel"] } 
-                                        onChange={(event) =>    {
-                                                                    this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonLabel"] = event.target.value;
-                                                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents); 
-                                                                }
-                                                }
-                                />
-                                <br></br>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonname"><b>Field Name</b></label>
-                                <input 
-                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                        type="text" 
-                                        id="radiobuttonname" 
-                                        placeholder="Field Name"
-                                        name="radiobuttonname"
-                                        value={ this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonName"] } 
-                                        onClick = {(event) => {
-                                            console.log("Text Name", this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonName"]);
-                                            if(this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonName"] === "" || this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonName"] === undefined) {
-                                                this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonName"] = this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonLabel"].toLowerCase().replace(/ /g,"_");
-                                                this.context.setDisplayComponents(this.context.displayComponents);
+                {(this.state.showSmartView) ?
+                <div className="container bg-light justify-content-md-center mt-3 pt-3">
+                    <div className="text-center">
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonlabel"><b>Field Label</b></label>
+                            <input 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                    type="text" 
+                                    id="radiobuttonlabel" 
+                                    placeholder="Field Label"
+                                    name="radiobuttonlabel"
+                                    value={ this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonLabel"] } 
+                                    onChange={(event) =>    {
+                                                                this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonLabel"] = event.target.value;
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                                console.log("Display Components", this.context.displayComponents); 
+                                                            }
                                             }
-                                        }}
-                                        onChange={(event) =>    {
-                                                                    this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonName"] = event.target.value; 
-                                                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents); 
-                                                                }
-                                                }
-                                />
-                                <br></br>
-                            </div>
+                            />
+                            <br></br>
+                        </div>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonname"><b>Field Name</b></label>
+                            <input 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                    type="text" 
+                                    id="radiobuttonname" 
+                                    placeholder="Field Name"
+                                    name="radiobuttonname"
+                                    value={ this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonName"] } 
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonName"]);
+                                        if(this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonName"] === "" || this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonName"] === undefined) {
+                                            this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonName"] = this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
+                                    onChange={(event) =>    {
+                                                                this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonName"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                                console.log("Display Components", this.context.displayComponents); 
+                                                            }
+                                            }
+                            />
+                            <br></br>
+                        </div>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonrequired"><b>Mandatory</b></label>
+                            <input 
+                                    className="mt-1 ml-2"
+                                    type="checkbox" 
+                                    id="radiobuttonrequired" 
+                                    name="radiobuttonrequired" 
+                                    checked={ this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonRequired"] }
+                                    onClick={(event)=>  { 
+                                                            this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonRequired"] = event.target.checked; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents);
+                                                        }
+                                            } 
+                            />
+                            <br></br>
+                        </div>
+                        <span>------------------Advanced </span>
+                            {(!this.state.showAdvancedView) ?
+                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                            : (this.state.showAdvancedView) ?
+                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            : ""}
+                        <span>--------------------</span>
+                    </div>
+                </div>
+                : "" }
+                {(this.state.showAdvancedView) ? 
+                <div className="container bg-light">
+                    <div className="row justify-content-md-center">
+                        <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="radiobuttoninstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea className="form-control text-center" 
@@ -141,36 +170,6 @@ export default class RadioButtonComponent extends Component {
                                 />
                                 <br></br>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonrequired"><b>Required</b></label>
-                                <input 
-                                        className="mt-1 ml-2"
-                                        type="checkbox" 
-                                        id="radiobuttonrequired" 
-                                        name="radiobuttonrequired" 
-                                        checked={ this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonRequired"] }
-                                        onClick={(event)=>  { 
-                                                                this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonRequired"] = event.target.checked; 
-                                                                this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
-                                                            }
-                                                } 
-                                />
-                                <br></br>
-                            </div>
-                            <span>------------------Advanced </span>
-                                {(!this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                : (this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                : ""}
-                                <span>--------------------</span>
-                                    
-                            </> 
-                            </div>: "" }
-                            {(this.state.showAdvancedView) ? 
-                            <div className="col-md-12 text-center bg-light">
-                            <>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Choices</b></label>
                                 <textarea 
@@ -469,10 +468,11 @@ export default class RadioButtonComponent extends Component {
                                             } 
                             >   Close Field
                             </button>   
-                            </> </div>: "" }    
-                        </div>
+                        </div>   
                     </div>
                 </div>
+                : "" } 
+            </div>
         );
     }
 }																																																																																																																																																																																																																																																																							
