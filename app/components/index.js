@@ -565,29 +565,32 @@ export default class Index extends Component {
             this.sendPostIdAction(page.post, page.action);
         }
 
-        var groupNameInput = document.getElementById('title');
-        console.log("Group Name", groupNameInput.value);
-        this.context.setAddNewFieldGroupName(groupNameInput.value);
-        groupNameInput.addEventListener('change', function() {
-            this.context.setAddNewFieldGroupName(groupNameInput.value);
-        });
-        // this.context.setAddNewFieldGroupName(groupNameInput.value);
-        // if(document.getElementsByClassName("wp-heading-inline")){
-        //     console.log("Inside Heding Inline");
-        //     if(document.getElementsByClassName("wp-heading-inline").style.visibility === "visible") {
-        //         document.getElementsByClassName("wp-heading-inline")[0].style.visibility = "hidden";
-        //     }
+       
+            var headingLine = document.getElementsByClassName("wp-heading-inline");
+            console.log("Head Line", headingLine);
+        // if(headingLine[0].getAttribute("style") == null || groupName[0].getAttribute("style") == "") {
+        //     headingLine[0].setAttribute("style", "display: none;");
         // }
-        // if(document.getElementsByClassName("page-title-action")) {
-        //     if(document.getElementsByClassName("page-title-action").style.visibility === "visible") {
-        //         document.getElementsByClassName("page-title-action")[0].style.visibility = "hidden";
-        //     }
+        // else {
+        //     headingLine[0].style.display = "none";
         // }
-        // if(document.getElementById("title")) {
-        //     console.log("Inside Title");
-        //     if(document.getElementById("title").style.visibility = "hidden")
-        //     document.getElementById("title").style.visibility = "hidden";
+        
+        // var pageTitleAction = document.getElementsByClassName("page-title-action")   
+        // if(pageTitleAction[0].getAttribute("style") == null || pageTitleAction[0].getAttribute("style") == "") {
+        //     pageTitleAction[0].setAttribute("style", "display: none;");
         // }
+        // else {
+        //     pageTitleAction[0].style.display = "none";
+        // }
+        
+        var groupName = document.getElementById("titlewrap");
+        if(groupName.getAttribute("style") == null || groupName.getAttribute("style") == "") {
+            groupName.setAttribute("style", "display: none;");
+        }
+        else {
+            groupName.style.display = "none";
+        }
+        
         
         document.getElementById("postbox-container-1").style.display = "none";
         document.getElementById("postbox-container-2").style.width = "135%";
@@ -660,28 +663,23 @@ export default class Index extends Component {
                     response.data.location[groups].map((groupArray, groupArrayIndex) => {
                            (Object.keys(groupArray)).map((rules, rulesIndex) => {
                                 if(rulesIndex >= 1) {
-                                    console.log("Rules Index", rulesIndex);
-                                        this.context.locationRuleArray[groupIndex].locationTableArray.push(0); 
-                                        this.context.locationRuleArray[groupIndex].equateOptions.push(this.context.locationRuleArray[groupIndex].equateOptions[0]); 
-                                        this.context.locationRuleArray[groupIndex].typeOptions.push(this.context.locationRuleArray[groupIndex].typeOptions[0]); 
-                                        this.context.locationRuleArray[groupIndex].locationRule.push(this.context.locationRuleArray[groupIndex].locationRule[0]); 
-                                        this.context.locationRuleArray[groupIndex].equateRule.push(this.context.locationRuleArray[groupIndex].equateRule[0]); 
-                                        this.context.locationRuleArray[groupIndex].typeRule.push(this.context.locationRuleArray[groupIndex].typeRule[0]); 
+                                    this.context.locationRuleArray[groupIndex].locationTableArray.push(0); 
+                                    this.context.locationRuleArray[groupIndex].equateOptions.push(this.context.locationRuleArray[groupIndex].equateOptions[0]); 
+                                    this.context.locationRuleArray[groupIndex].typeOptions.push(this.context.locationRuleArray[groupIndex].typeOptions[0]); 
+                                    this.context.locationRuleArray[groupIndex].locationRule.push(this.context.locationRuleArray[groupIndex].locationRule[0]); 
+                                    this.context.locationRuleArray[groupIndex].equateRule.push(this.context.locationRuleArray[groupIndex].equateRule[0]); 
+                                    this.context.locationRuleArray[groupIndex].typeRule.push(this.context.locationRuleArray[groupIndex].typeRule[0]); 
                                 }
                                 groupArray[rules].map((rule, ruleIndex) => {
                                     if(ruleIndex == 0) {
                                         this.getOptionsTypeRule(groupIndex, rulesIndex, rule.param);
                                         this.context.locationRuleArray[groupIndex].locationRule[rulesIndex] = {"label": rule.param, "value": rule.param}; 
-                                        console.log("Location Rule Array Inside Rule Param", this.context.locationRuleArray);
-                                        console.log("Rule Param", rule.param)
                                     } 
                                     if(ruleIndex == 1) {
                                         this.context.locationRuleArray[groupIndex].equateRule[rulesIndex] = {"label": rule.operator, "value": rule.operator};
-                                        console.log("Rule Operator", rule.operator)
                                     }
                                     if(ruleIndex == 2) {
                                         this.context.locationRuleArray[groupIndex].typeRule[rulesIndex] = {"label": rule.value, "value": rule.value};    
-                                        console.log("Rule Value", rule.value);
                                     }
                                 })
                            })
@@ -1457,26 +1455,31 @@ export default class Index extends Component {
         // const Type = ({size=24, color="#000000"}) => (<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>);           
         return(             
             <div className="container">
-                <SettingsIndex hideAcitveInactive={false} />
-                {(!this.context.fieldGroupNameStatus) ? 
-                    <>
-                        <h1>Add New Field Group</h1>
-                            <div id="fieldgrouptitle">
-                                <input className="form-control" type="text" id="textnewfieldgroup" placeholder="Add title" onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
+                
+                {/* {(!this.context.fieldGroupNameStatus) ? 
+                    
+                         <h1>Add New Field Group</h1>  */}
+                            <div className="row d-flex" id="fieldgrouptitle">
+                                
+                                <div className="col-md-10">
+                                    <input className="form-control" type="text" id="textnewfieldgroup" placeholder="Add title" onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
+                                    {/* <p className="float-right col-md-3" style={{display: (this.context.fieldGroupNameStatus) ? "block" : "none"}}>Field Group Published <i class="fa fa-times-circle-o" aria-hidden="true" onClick={(event)=>{ this.context.setFieldGroupNameStatus(false); }}></i> </p> */}
+                                </div> 
+                                <SettingsIndex hideAcitveInactive={false} />                               
                             </div>
-                    </> : 
-                    <>
-                        <div>
-                            <p style={{display: (this.state.displayFieldGroupStatus) ? "none" : "block"}}>Field Group Published <i class="fa fa-times-circle-o" aria-hidden="true" onClick={(event)=>{ this.setState({displayFieldGroupStatus: true}); }}></i> </p>
+                   
+                     
+                         {/* <div>
+                            <p style={{display: (this.context.fieldGroupNameStatus) ? "block" : "none"}}>Field Group Published <i class="fa fa-times-circle-o" aria-hidden="true" onClick={(event)=>{ this.context.setFieldGroupNameStatus(false); }}></i> </p>
                         </div>
                         <div className="d-flex">
-                            <h1>Edit Field Group</h1>
+                             <h1>Edit Field Group</h1>
                             <button type="button" className="btn btn-outline-primary btn-sm" onClick={(event) => {this.context.fieldGroupNameStatus = false; this.context.this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus); }}>Add New</button>
                         </div>
                         <div id="fieldgrouptitle">
                             <input className="form-control" type="text" id="texteditfieldgroup" value={this.context.addNewFieldGroupName} onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
                         </div> 
-                    </> }
+                     </> */}
                 <div className="row d-flex">
                     <DragDropContext onDragEnd={this.onDragEnd}>
                         <div className="col-md-6">
