@@ -13,6 +13,7 @@ export default class SettingsIndex extends Component {
         super(props);
 
         this.state = {
+            hideActiveInactiveButton: this.props.hideActiveInactive,
             loading: false,
             showFieldDetails: false,
             active: "yes",
@@ -67,7 +68,6 @@ export default class SettingsIndex extends Component {
     }
 
     componentDidMount() {        
-        this.state.firstData = this.context.addedFieldsComponentArray;
         var publishElement = document.getElementById('publish'); // grab a reference to your element       
         publishElement.addEventListener("click", this.handleDocumentClick);        
     }
@@ -127,7 +127,7 @@ export default class SettingsIndex extends Component {
        // var page = this.parseQueryString("?", ref);
        // console.log("Reference1", ref);
       //  console.log("Reference1", page.action);
-       // console.log(this.context.locationRuleArray);
+    //    console.log("Location Rule Array", this.context.locationRuleArray);
         // console.log(this.context.addedFieldsComponentArray);
         
         // console.log(this.makeid(5));
@@ -152,6 +152,7 @@ export default class SettingsIndex extends Component {
         for(var i=0; i<this.context.locationRuleArray.length; i++) {
             this.groupKey = "group_"+i;
             for(var j=0; j<this.context.locationRuleArray[i].locationTableArray.length; j++) {
+                console.log("index j", j)
                 var val =[
                     {"param": this.context.locationRuleArray[i].locationRule[j].value},
                     {"operator": this.context.locationRuleArray[i].equateRule[j].value},
@@ -164,14 +165,15 @@ export default class SettingsIndex extends Component {
             val.push(this.ruleObj);            
             this.groupObj[this.groupKey] = val;
             this.ruleObj={};
-        }
+        }       
+
         var val=[];
         val.push(this.groupObj);
         this.locationObj[this.locationKey] = val;
-        
+                
         for(var i=0; i<this.context.displayComponents.length; i++) {
             if(this.context.displayComponents[i].field_name === "textfield") {
-                console.log("Display Components during publish", this.context.displayComponents.textName);
+                // console.log("Display Components during publish", this.context.displayComponents.textName);
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
@@ -867,10 +869,11 @@ export default class SettingsIndex extends Component {
                 this.state.firstData[i] = obj;
             }
         }
-      
+        
         console.log("First Data", this.state.firstData);
         console.log("LOCation",this.locationObj);
         console.log("Toggle All", this.context.toggleAllField);
+        console.log("Add New Field Group", this.context.addNewFieldGroupName);
         var formData = new FormData();
         formData.set('action', 'saveFields');
         formData.set('field_group_name', this.context.addNewFieldGroupName);
@@ -920,8 +923,9 @@ export default class SettingsIndex extends Component {
 
     render() {
         return(
+            (this.state.hideActiveInactiveButton === true) ?
             <>
-                <div className="container">
+                {/* <div className="container">
                     <h1>Settings</h1>
                     <div>
                         <div className="row justify-content-sm-end">                    
@@ -950,7 +954,7 @@ export default class SettingsIndex extends Component {
                                         
                                     </label>
                                 </div>
-                            </div>
+                            </div> */}
                             {/* <div className="col-md-12 d-flex mt-3">
                                 <div className="col-md-3 offset-md-1 my-auto"> <label><b>Style</b></label></div>
                                 <div className="col-md-6 my-auto mx-auto">
@@ -1045,15 +1049,48 @@ export default class SettingsIndex extends Component {
                                     </div>
                                 </div>
                             </div>
-                            <button type="button" class="smack-btn smack-btn-primary btn-sm float-right mr-3" onClick={(event)=>{ this.publish(); }}>{(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}</button>  */}
+                            <button type="button" class="smack-btn smack-btn-primary btn-sm float-right mr-3" onClick={(event)=>{ this.publish(); }}>{(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}</button>  */}                           
                             <button type="button" class="smack-btn smack-btn-primary btn-sm float-right mr-3" onClick={(event)=>{ this.publish(); }}>{(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}</button> 
-                        </div>
+                            
+                        {/* </div>
                         
                     </div>
                         
-                </div>
-            </>
-                            
+                </div> */}
+            </>  
+            :
+            <div>
+                <button 
+                style={{backgroundColor: "#00a699",color: "white"}}
+                type="button" 
+                className="btn btn-light btn-sm border float-right text-center" 
+                onClick={(event)=>{
+                        this.setState({active: "yes"}); 
+                        this.context.activeField = 1; 
+                        this.context.setActiveField(this.context.activeField);
+                        console.log("Display inside active", this.context.activeField);
+                    } 
+                    
+                }
+            >
+                Inactive
+            </button>
+            <button 
+                style={{backgroundColor: "#00a699",color: "white"}}
+                type="button" 
+                className="btn btn-light btn-sm border float-right text-center" 
+                onClick={(event)=>{
+                    this.setState({active: "no"}); 
+                    this.context.activeField = 0; 
+                    this.context.setActiveField(this.context.activeField);
+                    console.log("Display inside active", this.context.activeField);
+                } 
+                
+            } 
+            >
+                Active
+            </button>
+        </div>                  
         )
     }
 }

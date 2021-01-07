@@ -18,11 +18,11 @@ export default class GoogleMapComponent extends Component {
         return(
             <div className="border rounded mx-auto my-auto" id="text">
                 <div className="float-left">
-                    <label className="px-2 py-2 mx-1 my-1" for="googlemap"><svg className="float-left ml-3 mr-4 mt-1" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg><b>Google map</b></label><br></br>
+                    <label className="px-2" for="googlemap"><svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg><b>Google map</b></label><br></br>
                 </div>
                 <div className="float-right d-flex flex-row-reverse">
                     {(!this.state.showSmartView) ?
-                        <i class="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1"
+                        <i class="fa fa-caret-down px-2"
                             aria-hidden="true" 
                             onClick={(event) => {
                                                     this.setState({showSmartView: true});
@@ -30,7 +30,7 @@ export default class GoogleMapComponent extends Component {
                                     }
                         ></i> :
                         (this.state.showSmartView) ?
-                        <i class="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1"
+                        <i class="fa fa-caret-up px-2"
                             aria-hidden="true" 
                             onClick={(event) => {
                                                 this.setState({showSmartView: false, showAdvancedView: false});
@@ -38,7 +38,7 @@ export default class GoogleMapComponent extends Component {
                                     }
                         ></i>
                     : "" }
-                    <i className="fa fa-times-circle float-right fa-lg px-2 py-2 mx-1 my-1"  
+                    <i className="fa fa-times-circle px-2"  
                         aria-hidden="true" 
                         onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.googleMapIndex, 1); 
@@ -61,7 +61,7 @@ export default class GoogleMapComponent extends Component {
                                         }
                                 } 
                     ></i> */}
-                    <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1" 
+                    <i className="fa fa-clone px-2" 
                         onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.googleMapIndex, 0, {"field_name": "googlemap"}); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -79,69 +79,81 @@ export default class GoogleMapComponent extends Component {
                 />
                 
                 {(this.state.showGoogleMapComponentFields) ? */}
-                <div className="container mt-3 pt-3">
-                    <div className="row justify-content-md-center">
-                        {(this.state.showSmartView) ?
-                        <div className="col-md-12 text-center bg-light">
-                            <>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="googlemaplabel">Field Label</label>
-                                <input 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                    type="text" 
-                                    id="googlemaplabel" 
-                                    placeholder="Field Label"
-                                    name="googlemaplabel" 
-                                    value={this.context.displayComponents[this.props.googleMapIndex]["googleMapLabel"]}
-                                    onChange={(event) => {
-                                                            this.context.displayComponents[this.props.googleMapIndex]["googleMapLabel"] = event.target.value; 
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
-                                                        }
-                                            }
-                                /><br></br>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">   
-                                <label className="col-md-4 text-left ml-3 my-auto" for="googlemapname">Field Name</label>
-                                <input 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                    type="text" 
-                                    id="googlemapname" 
-                                    name="googlemapname" 
-                                    placeholder="Field Name"
-                                    value={this.context.displayComponents[this.props.googleMapIndex]["googleMapName"]}
-                                    onClick = {(event) => {
-                                        console.log("Text Name", this.context.displayComponents[this.props.googleMapIndex]["googleMapName"]);
-                                        if(this.context.displayComponents[this.props.googleMapIndex]["googleMapName"] === "" || this.context.displayComponents[this.props.googleMapIndex]["googleMapName"] === undefined) {
-                                            this.context.displayComponents[this.props.googleMapIndex]["googleMapName"] = this.context.displayComponents[this.props.googleMapIndex]["googleMapLabel"].toLowerCase().replace(/ /g,"_");
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                        }
-                                    }}
-                                    onChange={(event) => {
-                                                            this.context.displayComponents[this.props.googleMapIndex]["googleMapName"] = event.target.value; 
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
-                                                        }
-                                            }
-                                /><br></br>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="googlemaprequired">Required</label>
-                                <input 
-                                    className="form-control" 
-                                    type="checkbox" 
-                                    id="googlemaprequired" 
-                                    name="googlemaprequired" 
-                                    value={this.context.displayComponents[this.props.googleMapIndex]["googleMapRequired"]}
-                                    onClick={(event)=>{ 
-                                                        this.context.displayComponents[this.props.googleMapIndex]["googleMapRequired"] = event.target.checked; 
+                {(this.state.showSmartView) ?
+                <div className="container bg-light justify-content-md-center mt-2 pt-3">
+                    <div className="text-center">
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="googlemaplabel">Field Label</label>
+                            <input 
+                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                type="text" 
+                                id="googlemaplabel" 
+                                placeholder="Field Label"
+                                name="googlemaplabel" 
+                                value={this.context.displayComponents[this.props.googleMapIndex]["googleMapLabel"]}
+                                onChange={(event) => {
+                                                        this.context.displayComponents[this.props.googleMapIndex]["googleMapLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
-                                            } 
-                                />
-                                <br></br>
-                            </div>
+                                        }
+                            /><br></br>
+                        </div>
+                        <div className="form-group col-md-12 d-flex pl-0">   
+                            <label className="col-md-4 text-left ml-3 my-auto" for="googlemapname">Field Name</label>
+                            <input 
+                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                type="text" 
+                                id="googlemapname" 
+                                name="googlemapname" 
+                                placeholder="Field Name"
+                                value={this.context.displayComponents[this.props.googleMapIndex]["googleMapName"]}
+                                onClick = {(event) => {
+                                    console.log("Text Name", this.context.displayComponents[this.props.googleMapIndex]["googleMapName"]);
+                                    if(this.context.displayComponents[this.props.googleMapIndex]["googleMapName"] === "" || this.context.displayComponents[this.props.googleMapIndex]["googleMapName"] === undefined) {
+                                        this.context.displayComponents[this.props.googleMapIndex]["googleMapName"] = this.context.displayComponents[this.props.googleMapIndex]["googleMapLabel"].toLowerCase().replace(/ /g,"_");
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                                }}
+                                onChange={(event) => {
+                                                        this.context.displayComponents[this.props.googleMapIndex]["googleMapName"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                        }
+                            /><br></br>
+                        </div>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="googlemaprequired">Mandatory</label>
+                            <input 
+                                className="form-control" 
+                                type="checkbox" 
+                                id="googlemaprequired" 
+                                name="googlemaprequired" 
+                                value={this.context.displayComponents[this.props.googleMapIndex]["googleMapRequired"]}
+                                onClick={(event)=>{ 
+                                                    this.context.displayComponents[this.props.googleMapIndex]["googleMapRequired"] = event.target.checked; 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
+                                                }
+                                        } 
+                            />
+                            <br></br>
+                        </div>
+                        <span>------------------Advanced </span>
+                            {(!this.state.showAdvancedView) ?
+                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                            : (this.state.showAdvancedView) ?
+                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            : ""}
+                        <span>--------------------</span>
+                    </div>
+                </div>
+                : "" }
+                {(this.state.showAdvancedView) ? 
+                <div className="container bg-light">
+                    <div className="row justify-content-md-center">
+                        <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="googlemapinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
@@ -157,20 +169,6 @@ export default class GoogleMapComponent extends Component {
                                             } 
                                 /><br></br>
                             </div> 
-                            <span>------------------Advanced </span>
-                                {(!this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                : (this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                : ""}
-                                <span>--------------------</span>
-                                    
-                            </> 
-                            </div>
-                            : "" }
-                            {(this.state.showAdvancedView) ? 
-                            <div className="col-md-12 text-center bg-light">
-                            <>
                             <div className="form-group col-md-12 d-flex pl-0"> 
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Center</b></label><br></br>
                                 <div className="d-flex">
@@ -348,7 +346,7 @@ export default class GoogleMapComponent extends Component {
                                     </div>
                                 </div>
                             </div> */}
-                            <button 
+                            {/* <button 
                                 type="button" 
                                 className="btn btn-light btn-sm border float-right text-center" 
                                 style={{backgroundColor: "#00a699",color: "white"}}
@@ -361,11 +359,12 @@ export default class GoogleMapComponent extends Component {
                                         } 
                             >
                                 Close Field
-                            </button>
-                            </> </div>: "" }  
+                            </button> */}
                         </div>
                     </div>
                 </div>
+                : "" }  
+            </div>
         );
     }
 }

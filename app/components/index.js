@@ -5,7 +5,6 @@ import 'react-accessible-accordion/dist/fancy-example.css';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import ReactDOM from 'react-dom';
 // import { Draggable, Droppable } from 'react-drag-and-drop';
-import AddFieldComponent from './addFieldComponent.js';
 import axios from 'axios';
 import TextFieldComponent from './basicComponents/textFieldComponent.js';
 import TextAreaComponent from './basicComponents/textAreaComponent.js';
@@ -40,6 +39,7 @@ import AccordionComponent from './layoutComponents/accordionComponent.js';
 import TabComponent from './layoutComponents/tabComponent.js';
 import GroupComponent from './layoutComponents/groupComponent.js';
 import LocationIndex from '../location/locationIndex.js';
+import SettingsIndex from '../settings/settingsIndex.js';
 
 const getItems = (count, offset = 0) =>
     Array.from({ length: count.length }, (v, k) => k).map(k => ({
@@ -106,10 +106,25 @@ const getItemStyle = (isDragging, draggableStyle) => ({
     ...draggableStyle
 });
 
+const getItemStyle1 = (isDragging, draggableStyle) => ({
+    // some basic styles to make the items look a bit nicer
+    userSelect: 'none',
+    padding: `8px`,
+    margin: `0 0 ${grid}px 0`,
+    fontSize: `13px`,
+    
+    // change background colour if dragging
+    background: isDragging ? '#00a699' : '#cce2e0',
+
+    // styles we need to apply on draggables
+    ...draggableStyle
+});
+
 const getListStyle = isDraggingOver => ({
     background: isDraggingOver ? 'lightblue' : 'white',
     padding: grid,
     width: 177,
+    
 });
 
 export default class Index extends Component {
@@ -543,19 +558,6 @@ export default class Index extends Component {
     
     componentDidMount() {
         
-        // var postBodyContent = document.getElementById('post-body-content');
-        // if (postBodyContent !== null) {
-        //     this.context.inputValue = document.createElement("input");
-        //     this.context.inputValue.type = "text";
-        //     this.context.inputValue.name = "wucfFields";
-        //     this.context.inputValue.id = "wucfFields";
-        //     this.context.inputValue.value = "";
-        //     this.context.setInputValue(this.context.inputValue);
-        //     postBodyContent.appendChild(this.context.inputValue); // put it into the DOM
-        // }
-        
-        
-        
         var ref = window.location.href;        
         var page = this.parseQueryString("?", ref);
         console.log("Reference", page);
@@ -563,6 +565,13 @@ export default class Index extends Component {
             this.sendPostIdAction(page.post, page.action);
         }
 
+        var groupNameInput = document.getElementById('title');
+        console.log("Group Name", groupNameInput.value);
+        this.context.setAddNewFieldGroupName(groupNameInput.value);
+        groupNameInput.addEventListener('change', function() {
+            this.context.setAddNewFieldGroupName(groupNameInput.value);
+        });
+        // this.context.setAddNewFieldGroupName(groupNameInput.value);
         // if(document.getElementsByClassName("wp-heading-inline")){
         //     console.log("Inside Heding Inline");
         //     if(document.getElementsByClassName("wp-heading-inline").style.visibility === "visible") {
@@ -589,12 +598,7 @@ export default class Index extends Component {
         //     document.getElementById("titlewrap").style.visibility = "hidden";
         // }
 
-        // this.state.selected = getItems(0,this.state.basicComponents.length, this.state.basicComponents);
         
-        // console.log('test', document.getElementById('publish'));
-        // console.log("Data Sent To Bacck End", this.context.fieldLabelArray);
-        // console.log("Data Sent To Back End", this.context.fieldNameArray);
-        // document.getElementById('publish').onclick = this.onPublish;
     }
         
         
@@ -1451,8 +1455,9 @@ export default class Index extends Component {
 
     render() {
         // const Type = ({size=24, color="#000000"}) => (<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>);           
-        return( 
+        return(             
             <div className="container">
+                <SettingsIndex hideAcitveInactive={false} />
                 {(!this.context.fieldGroupNameStatus) ? 
                     <>
                         <h1>Add New Field Group</h1>
@@ -1622,23 +1627,21 @@ export default class Index extends Component {
                                     </div>                                                        
                                 </div>
                                 <div className="row">
-                                    <div className="col-md-12">
+                                    <div className="col-md-12 border rounded">
                                         <LocationIndex/>
                                     </div>
                                 </div>
-                                <div className="row">                               
-                                    <div className="col-md-12 ml-2" style={{backgroundColor: "#f6f6f6"}}>
+                                <div className="row mt-3">                               
+                                    <div className="col-md-12 border rounded">
                                     <h1 className="text-center">Theme Code</h1>
                                     <hr/>
                                     {Object.keys(this.context.themeCode).map((themeCode, index) => {
                                         return(
-                                            <div className="row mx-auto justify-content-between my-auto">
-                                                <h5 className="float-left">{themeCode}</h5>
-                                                <div className="row col-md-12 flex-row-reverse"> 
-                                                                                                                                                   
-                                                    {(!this.state.showThemeCode[index]) ?
-                                                     
-                                                    <i class="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1"
+                                            <div className="row mx-auto my-auto">
+                                                <div className="col-md-12 justify-content-between">
+                                                    <h2 className="float-left">{themeCode}</h2>                                                                                              
+                                                    {(!this.state.showThemeCode[index]) ? 
+                                                    <i class="fa fa-caret-down float-right fa-lg px-2 py-2 mx-1 my-1"
                                                         aria-hidden="true" 
                                                         onClick={(event) => {
                                                                                 this.state.showThemeCode[index] = true;
@@ -1648,7 +1651,7 @@ export default class Index extends Component {
                                                     ></i> 
                                                     : "" }
                                                     {(this.state.showThemeCode[index]) ?
-                                                    <i class="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1"
+                                                    <i class="fa fa-caret-up float-right fa-lg px-2 py-2 mx-1 my-1"
                                                         aria-hidden="true" 
                                                         onClick={(event) => {
                                                                                 this.state.showThemeCode[index] = false;
@@ -1657,15 +1660,24 @@ export default class Index extends Component {
                                                                 }
                                                     ></i> 
                                                     : "" } 
-                                                    <i className="fa fa-clone fa-lg px-2 py-2 mx-1 my-1 float-right" 
+                                                    <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1 float-right" 
                                                         style={{cursor: "pointer", color: "##d4492a"}}
                                                         onClick={(event) => { this.setState({copied: true}); navigator.clipboard.writeText(this.context.themeCode[themeCode]) }}
                                                     ></i>    
-                                                </div>                                 
-                                                <div className="col-md-8">
+                                                </div>
+                                                 <div className="col-md-12" style={{backgroundColor: "#f6f6f6"}}>
                                                     {(this.state.showThemeCode[index]) ?
                                                         this.context.themeCode[themeCode].split("\n").map((codeLine,key) => {
-                                                            return <div key={key}>{codeLine}</div>;
+                                                            return(                                                                
+                                                                <div className="row col-md-12"key={key}>
+                                                                    <div className="col-md-1 border-right">
+                                                                        {key+1}
+                                                                    </div>
+                                                                    <div className="col-md-11">
+                                                                    {codeLine}
+                                                                    </div>
+                                                                </div>
+                                                            )
                                                         }) : ""                                                  
                                                     }
                                                 </div>
@@ -1694,7 +1706,7 @@ export default class Index extends Component {
                                                         ref={provided.innerRef}
                                                         {...provided.draggableProps}
                                                         {...provided.dragHandleProps}
-                                                        style={getItemStyle(
+                                                        style={getItemStyle1(
                                                             snapshot.isDragging,
                                                             provided.draggableProps.style
                                                         )}>
@@ -1741,7 +1753,8 @@ export default class Index extends Component {
                             </Droppable>
                         </div>
                     </DragDropContext>
-                </div>                
+                </div>  
+                <SettingsIndex hideActiveInactive={true} /> 
             </div>                                         
 
         )

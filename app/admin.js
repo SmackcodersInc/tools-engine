@@ -37,88 +37,6 @@ import MessageComponent  from './postTypeComponents/layoutComponents/messageComp
 import ModalComponent  from './components/modalComponents/modalComponent.js'
 
 document.addEventListener('DOMContentLoaded', function() {
-//     ReactDOM.render(
-//         <div className='leads-builder-app-container'>
-//             <ToastContainer
-//                 position='top-right'
-//                 autoClose={4000}
-//                 hideProgressBar
-//                 newestOnTop
-//                 closeOnClick
-//                 rtl={false}
-//                 pauseOnVisibilityChange
-//                 draggable
-//                 pauseOnHover
-//             />
-
-//             <AppProviderFields>
-//                 <AppProviderLocation>
-//                     <AppProviderSettings>
-//                         <Index />
-//                     </AppProviderSettings>
-//                 </AppProviderLocation>
-//             </AppProviderFields>
-
-            
-//         </div>,
-
-//         document.getElementById('wp-ultimate-field-display')
-//     );
-
-//     ReactDOM.render(
-//         <div className='leads-builder-app-container'>
-//             <ToastContainer
-//                 position='top-right'
-//                 autoClose={4000}
-//                 hideProgressBar
-//                 newestOnTop
-//                 closeOnClick
-//                 rtl={false}
-//                 pauseOnVisibilityChange
-//                 draggable
-//                 pauseOnHover
-//             />
-            
-//             <AppProviderFields>
-//                 <AppProviderLocation>
-//                     <AppProviderSettings>
-//                         <LocationIndex />
-//                     </AppProviderSettings>
-//                 </AppProviderLocation>
-//             </AppProviderFields>
-
-//         </div>,
-
-//         document.getElementById('wp-ultimate-location-display')
-//     );
-
-//     ReactDOM.render(
-//         <div className='leads-builder-app-container'>
-//             <ToastContainer
-//                 position='top-right'
-//                 autoClose={4000}
-//                 hideProgressBar
-//                 newestOnTop
-//                 closeOnClick
-//                 rtl={false}
-//                 pauseOnVisibilityChange
-//                 draggable
-//                 pauseOnHover
-//             />  
-                      
-//             <AppProviderFields>
-//                 <AppProviderLocation>
-//                     <AppProviderSettings>
-//                         <SettingsIndex />
-//                     </AppProviderSettings>
-//                 </AppProviderLocation>
-//             </AppProviderFields>
-                    
-//         </div>,
-
-//         document.getElementById('wp-ultimate-setting-display')
-//     )
-
     if((document.getElementById('root') !== null) && (document.getElementById('root').getAttribute("id") === "root"))  {
         ReactDOM.render(
                 <div className='leads-builder-app-container'>
@@ -137,7 +55,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <AppProvider>
                         <Index />
                         {/* <LocationIndex /> */}
-                        <SettingsIndex />
+                        {/* <SettingsIndex /> */}
                     </AppProvider>
                             
                 </div>,
