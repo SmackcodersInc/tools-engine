@@ -1104,7 +1104,7 @@ export default class DateTimePickerComponent extends Component {
                                     </div>
                                 </div>
                             </div> */}
-                            <button 
+                            {/* <button 
                                 type="button" 
                                 className="btn btn-light btn-sm border float-right text-center" 
                                 style={{backgroundColor: "#00a699",color: "white"}}
@@ -1117,7 +1117,7 @@ export default class DateTimePickerComponent extends Component {
                                         } 
                             >
                                 Close Field
-                            </button>
+                            </button> */}
                         </div>
                     </div>
                 </div>

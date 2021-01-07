@@ -308,7 +308,7 @@ export default class EmailComponent extends Component {
                                     </div>
                                 </div>
                             </div> */}
-                            <button 
+                            {/* <button 
                                 type="button" 
                                 style={{backgroundColor: "#00a699",color: "white"}}
                                 className="btn btn-light btn-sm border float-right text-center" 
@@ -321,7 +321,7 @@ export default class EmailComponent extends Component {
                                         } 
                             >
                                 Close Field
-                            </button>
+                            </button> */}
                         </div>
                      </div>
                 </div>
