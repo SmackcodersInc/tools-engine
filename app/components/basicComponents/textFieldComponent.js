@@ -16,7 +16,17 @@ export default class TextFieldComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded mx-auto my-auto" id="text">
+            <div className="border rounded mx-auto my-auto" id="text" 
+                onClick={(event)=>{ 
+                                if(this.state.showSmartView) {
+                                    this.setState({showSmartView: false})
+                                }
+                                else {
+                                    this.setState({showSmartView: true})
+                                }
+                            }
+                        }
+            >
                 <div className="float-left">
                     <label className="px-2" for="textfield"> <svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg><b>Text Field</b></label><br></br>
                 </div>
