@@ -7,7 +7,7 @@ export default class AppProviderFields extends Component {
     addNewFieldGroupName: "",
     fieldGroupNameStatus: false,
     editFieldGroupName: "",
-    themeCode: {},
+    themeCode: "",
     url: "",
     fieldIdArray: [0],
     displayComponents: [],
