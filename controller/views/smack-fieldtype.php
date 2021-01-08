@@ -32,6 +32,7 @@ class SmackFieldtype{
         add_action('deleted_post',array(self::$instance, 'deletePost'), 10, 2);
         add_action('trashed_post',array(self::$instance, 'trashPost'));
         add_action('untrashed_post',array(self::$instance, 'untrashPost'));
+        add_action('wp_ajax_getPostTaxonomies', array(self::$instance,'getPostTaxonomies'));
     }
 
     public function deletePost( $post_id ) {
@@ -660,6 +661,26 @@ class SmackFieldtype{
         
         // Return results.
         return $meta;
+    }
+
+    public function getPostTaxonomies(){
+        $taxo = get_taxonomies();
+        $unset_tax = array('nav_menu', 'link_category');
+        $temp = 0;
+        $get_related_terms = [];
+        foreach($taxo as $tax){ 
+            if(!in_array($tax, $unset_tax)){
+                $get_related_terms[$temp]['label'] = $tax;
+                $get_related_terms[$temp]['value'] = $tax;
+                $temp++;
+            }
+        }
+        
+        $taxo_arr[0]['label'] = 'taxonomies';
+        $taxo_arr[0]['options'] = $get_related_terms;
+            
+        echo wp_json_encode($taxo_arr);
+        wp_die();
     }
 
 }

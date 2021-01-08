@@ -852,10 +852,10 @@ export default class ModalComponent extends Component {
                         this.context.displayComponents[i]["selectInstructions"] = response.data.fields[i].instructions; 
                         this.context.displayComponents[i]["selectChoices"] = response.data.fields[i].choices;
                         this.context.displayComponents[i]["selectDefaultValue"] = response.data.fields[i].default_value; 
-                        this.context.displayComponents[i]["selectAllowNull"] = response.data.fields[i].allow_null;
-                        this.context.displayComponents[i]["selectMultipleValues"] = response.data.fields[i].select_multiple_values; 
+                        //this.context.displayComponents[i]["selectAllowNull"] = response.data.fields[i].allow_null;
+                        //this.context.displayComponents[i]["selectMultipleValues"] = response.data.fields[i].select_multiple_values; 
                         // this.context.displayComponents[i]["selectStylisedUI"] = response.data.fields[i].stylish_ui;
-                        this.context.displayComponents[i]["selectReturnFormat"] = response.data.fields[i].return_format;
+                        //this.context.displayComponents[i]["selectReturnFormat"] = response.data.fields[i].return_format;
                         // this.context.displayComponents[i]["selectConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["selectWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -877,8 +877,8 @@ export default class ModalComponent extends Component {
                         // this.context.displayComponents[i]["checkboxAllowCustom"] = response.data.fields[i].allow_custom; 
                         this.context.displayComponents[i]["checkboxDefaultValue"] = response.data.fields[i].default_value;
                         this.context.displayComponents[i]["checkboxLayout"] = response.data.fields[i].layout; 
-                        this.context.displayComponents[i]["checkboxToggle"] = response.data.fields[i].toggle;
-                        this.context.displayComponents[i]["checkboxReturnFormat"] = response.data.fields[i].return_value;
+                        //this.context.displayComponents[i]["checkboxToggle"] = response.data.fields[i].toggle;
+                        //this.context.displayComponents[i]["checkboxReturnFormat"] = response.data.fields[i].return_value;
                         // this.context.displayComponents[i]["checkboxConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["checkboxWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -897,11 +897,11 @@ export default class ModalComponent extends Component {
                         this.context.displayComponents[i]["radiobuttonRequired"] = response.data.fields[i].required; 
                         this.context.displayComponents[i]["radiobuttonInstructions"] = response.data.fields[i].instructions; 
                         this.context.displayComponents[i]["radiobuttonChoices"] = response.data.fields[i].choices;
-                        this.context.displayComponents[i]["radiobuttonAllownull"] = response.data.fields[i].allow_null; 
+                        //this.context.displayComponents[i]["radiobuttonAllownull"] = response.data.fields[i].allow_null; 
                         this.context.displayComponents[i]["radiobuttonDefault"] = response.data.fields[i].default_value;
                         this.context.displayComponents[i]["radiobuttonLayout"] = response.data.fields[i].layout; 
                         // this.context.displayComponents[i]["radiobuttonOther"] = response.data.fields[i].other;
-                        this.context.displayComponents[i]["radiobuttonReturnFormat"] = response.data.fields[i].return_value;
+                        //this.context.displayComponents[i]["radiobuttonReturnFormat"] = response.data.fields[i].return_value;
                         // this.context.displayComponents[i]["radiobuttonConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["radiobuttonWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -920,10 +920,10 @@ export default class ModalComponent extends Component {
                         this.context.displayComponents[i]["buttonGroupRequired"] = response.data.fields[i].required; 
                         this.context.displayComponents[i]["buttonGroupInstructions"] = response.data.fields[i].instructions; 
                         this.context.displayComponents[i]["buttonGroupChoices"] = response.data.fields[i].choices;
-                        this.context.displayComponents[i]["buttonGroupAllowNull"] = response.data.fields[i].allow_null; 
+                        //this.context.displayComponents[i]["buttonGroupAllowNull"] = response.data.fields[i].allow_null; 
                         this.context.displayComponents[i]["buttonGroupDefaultValue"] = response.data.fields[i].default_value;
-                        this.context.displayComponents[i]["buttonGroupLayout"] = response.data.fields[i].layout; 
-                        this.context.displayComponents[i]["buttonGroupReturnValue"] = response.data.fields[i].return_value;
+                        //this.context.displayComponents[i]["buttonGroupLayout"] = response.data.fields[i].layout; 
+                        //this.context.displayComponents[i]["buttonGroupReturnValue"] = response.data.fields[i].return_value;
                         // this.context.displayComponents[i]["buttonGroupConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["buttonGroupWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -980,10 +980,10 @@ export default class ModalComponent extends Component {
                         this.context.displayComponents[i]["postObjectRequired"] = response.data.fields[i].required; 
                         this.context.displayComponents[i]["postObjectInstructions"] = response.data.fields[i].instructions; 
                         this.context.displayComponents[i]["postObjectFilterByPostType"] = response.data.fields[i].filter_by_post_type;
-                        this.context.displayComponents[i]["postObjectAllowNull"] = response.data.fields[i].allow_null; 
+                        //this.context.displayComponents[i]["postObjectAllowNull"] = response.data.fields[i].allow_null; 
                         this.context.displayComponents[i]["postObjectFilterByTaxonomy"] = response.data.fields[i].filter_by_taxonomy;
-                        this.context.displayComponents[i]["postObjectSelectMultipleValues"] = response.data.fields[i].select_multiple_values; 
-                        this.context.displayComponents[i]["postObjectReturnFormat"] = response.data.fields[i].return_format;
+                        //this.context.displayComponents[i]["postObjectSelectMultipleValues"] = response.data.fields[i].select_multiple_values; 
+                        //this.context.displayComponents[i]["postObjectReturnFormat"] = response.data.fields[i].return_format;
                         // this.context.displayComponents[i]["postObjectConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["postObjectAreaWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1029,7 +1029,7 @@ export default class ModalComponent extends Component {
                         // this.context.displayComponents[i]["relationshipElements"] = response.data.fields[i].elements; 
                         this.context.displayComponents[i]["relationshipMinimumPosts"] = response.data.fields[i].minimum_posts;
                         this.context.displayComponents[i]["relationshipMaximumPosts"] = response.data.fields[i].maximum_posts;
-                        this.context.displayComponents[i]["relationshipReturnFormat"] = response.data.fields[i].return_format;
+                        //this.context.displayComponents[i]["relationshipReturnFormat"] = response.data.fields[i].return_format;
                         // this.context.displayComponents[i]["relationshipConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["relationshipAreaWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1048,11 +1048,11 @@ export default class ModalComponent extends Component {
                         this.context.displayComponents[i]["taxonomyRequired"] = response.data.fields[i].required; 
                         this.context.displayComponents[i]["taxonomyInstructions"] = response.data.fields[i].instructions; 
                         this.context.displayComponents[i]["taxonomyTaxonomy"] = response.data.fields[i].taxonomy; 
-                        this.context.displayComponents[i]["taxonomyAppearance"] = response.data.fields[i].appearance;
+                        // this.context.displayComponents[i]["taxonomyAppearance"] = response.data.fields[i].appearance;
                         // this.context.displayComponents[i]["taxonomyCreateTerms"] = response.data.fields[i].create_terms; 
                         // this.context.displayComponents[i]["taxonomySaveTerms"] = response.data.fields[i].save_terms;
                         // this.context.displayComponents[i]["taxonomyLoadTerms"] = response.data.fields[i].load_terms;
-                        this.context.displayComponents[i]["taxonomyObject"] = response.data.fields[i].return_value;
+                        //this.context.displayComponents[i]["taxonomyObject"] = response.data.fields[i].return_value;
                         // this.context.displayComponents[i]["taxonomyConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["taxonomyAreaWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1071,8 +1071,8 @@ export default class ModalComponent extends Component {
                         this.context.displayComponents[i]["userRequired"] = response.data.fields[i].required; 
                         this.context.displayComponents[i]["userInstructions"] = response.data.fields[i].instructions; 
                         this.context.displayComponents[i]["userAreaNewLines"] = response.data.fields[i].filter_by_role; 
-                        this.context.displayComponents[i]["userAllowNull"] = response.data.fields[i].allow_null;
-                        this.context.displayComponents[i]["userSelectMultipleValues"] = response.data.fields[i].select_multiple_values;
+                        //this.context.displayComponents[i]["userAllowNull"] = response.data.fields[i].allow_null;
+                        //this.context.displayComponents[i]["userSelectMultipleValues"] = response.data.fields[i].select_multiple_values;
                         this.context.displayComponents[i]["userRadioButtonReturnFormat"] = response.data.fields[i].return_format;
                         // this.context.displayComponents[i]["userAreaConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["userAreaWrapperAttributes"] = response.data.fields[i].wrapper;
@@ -1576,8 +1576,8 @@ export default class ModalComponent extends Component {
                     //{"allow_custom": (typeof this.context.displayComponents[i].checkboxAllowCustom !== "undefined") ? this.context.displayComponents[i].checkboxAllowCustom : "" },
                     {"default_value": (typeof this.context.displayComponents[i].checkboxDefaultValue !== "undefined") ? this.context.displayComponents[i].checkboxDefaultValue : "" },
                     {"layout": (typeof this.context.displayComponents[i].checkboxLayout !== "undefined") ? this.context.displayComponents[i].checkboxLayout : "" },
-                    {"toggle": (typeof this.context.displayComponents[i].checkboxToggle !== "undefined") ? this.context.displayComponents[i].checkboxToggle : "" },
-                    {"return_value": (typeof this.context.displayComponents[i].checkboxReturnFormat !== "undefined") ? this.context.displayComponents[i].checkboxReturnFormat : "" },
+                    //{"toggle": (typeof this.context.displayComponents[i].checkboxToggle !== "undefined") ? this.context.displayComponents[i].checkboxToggle : "" },
+                    //{"return_value": (typeof this.context.displayComponents[i].checkboxReturnFormat !== "undefined") ? this.context.displayComponents[i].checkboxReturnFormat : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i].checkboxConditionalLogic !== "undefined") ? this.context.displayComponents[i].checkboxConditionalLogic : "" },
                     //{"wrapper": (typeof this.context.displayComponents[i].checkboxWrapperAttributes !== "undefined") ? this.context.displayComponents[i].checkboxWrapperAttributes : "" },           
                 ]
@@ -1598,11 +1598,11 @@ export default class ModalComponent extends Component {
                     {"required": (typeof this.context.displayComponents[i].radiobuttonRequired !== "undefined") ? this.context.displayComponents[i].radiobuttonRequired : "" },
                    //{"choices": (typeof this.context.displayComponents[i].radiobuttonChoices !== "undefined") ? this.context.displayComponents[i].radiobuttonChoices : "" },
                     {"choices": (typeof this.context.displayComponents[i].radiobuttonChoices !== "undefined") ? this.context.displayComponents[i].radiobuttonChoices.replace(/\n/g, "<br />") : "" },
-                    {"allow_null": (typeof this.context.displayComponents[i].radiobuttonAllownull !== "undefined") ? this.context.displayComponents[i].radiobuttonAllownull : "" },
+                    //{"allow_null": (typeof this.context.displayComponents[i].radiobuttonAllownull !== "undefined") ? this.context.displayComponents[i].radiobuttonAllownull : "" },
                     //{"other": (typeof this.context.displayComponents[i].radiobuttonOther !== "undefined") ? this.context.displayComponents[i].radiobuttonOther : "" },
                     {"default_value": (typeof this.context.displayComponents[i].radiobuttonDefault !== "undefined") ? this.context.displayComponents[i].radiobuttonDefault : "" },
                     {"layout": (typeof this.context.displayComponents[i].radiobuttonLayout !== "undefined") ? this.context.displayComponents[i].radiobuttonLayout : "" },
-                    {"return_value": (typeof this.context.displayComponents[i].radiobuttonReturnFormat !== "undefined") ? this.context.displayComponents[i].radiobuttonReturnFormat : "" },
+                    //{"return_value": (typeof this.context.displayComponents[i].radiobuttonReturnFormat !== "undefined") ? this.context.displayComponents[i].radiobuttonReturnFormat : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i].radiobuttonConditionalLogic !== "undefined") ? this.context.displayComponents[i].radiobuttonConditionalLogic : "" },
                     //{"wrapper": (typeof this.context.displayComponents[i].radiobuttonWrapperAttributes !== "undefined") ? this.context.displayComponents[i].radiobuttonWrapperAttributes : "" },             
                 ]
@@ -1623,10 +1623,10 @@ export default class ModalComponent extends Component {
                     {"required": (typeof this.context.displayComponents[i].buttonGroupRequired !== "undefined") ? this.context.displayComponents[i].buttonGroupRequired : "" },
                     //{"choices": (typeof this.context.displayComponents[i].buttonGroupChoices !== "undefined") ? this.context.displayComponents[i].buttonGroupChoices : "" },
                     {"choices": (typeof this.context.displayComponents[i].buttonGroupChoices !== "undefined") ? this.context.displayComponents[i].buttonGroupChoices.replace(/\n/g, "<br />") : "" },
-                    {"allow_null": (typeof this.context.displayComponents[i].buttonGroupAllowNull !== "undefined") ? this.context.displayComponents[i].buttonGroupAllowNull : "" },
+                    //{"allow_null": (typeof this.context.displayComponents[i].buttonGroupAllowNull !== "undefined") ? this.context.displayComponents[i].buttonGroupAllowNull : "" },
                     {"default_value": (typeof this.context.displayComponents[i].buttonGroupDefaultValue !== "undefined") ? this.context.displayComponents[i].buttonGroupDefaultValue : "" },
-                    {"layout": (typeof this.context.displayComponents[i].buttonGroupLayout !== "undefined") ? this.context.displayComponents[i].buttonGroupLayout : "" },
-                    {"return_value": (typeof this.context.displayComponents[i].buttonGroupReturnValue !== "undefined") ? this.context.displayComponents[i].buttonGroupReturnValue : "" },
+                    //{"layout": (typeof this.context.displayComponents[i].buttonGroupLayout !== "undefined") ? this.context.displayComponents[i].buttonGroupLayout : "" },
+                    //{"return_value": (typeof this.context.displayComponents[i].buttonGroupReturnValue !== "undefined") ? this.context.displayComponents[i].buttonGroupReturnValue : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i].buttonGroupConditionalLogic !== "undefined") ? this.context.displayComponents[i].buttonGroupConditionalLogic : "" },
                     //{"wrapper": (typeof this.context.displayComponents[i].buttonGroupWrapperAttributes !== "undefined") ? this.context.displayComponents[i].buttonGroupWrapperAttributes : "" },            
                 ]
@@ -1685,9 +1685,9 @@ export default class ModalComponent extends Component {
                     {"required":(typeof this.context.displayComponents[i].postObjectRequired !== "undefined") ? this.context.displayComponents[i].postObjectRequired : "" },
                     {"filter_by_post_type":(typeof this.context.displayComponents[i].postObjectFilterByPostType !== "undefined") ? this.context.displayComponents[i].postObjectFilterByPostType : "" },
                     {"filter_by_taxonomy":(typeof this.context.displayComponents[i].postObjectFilterByTaxonomy !== "undefined") ? this.context.displayComponents[i].postObjectFilterByTaxonomy : "" },
-                    {"allow_null": (typeof this.context.displayComponents[i].postObjectAllowNull !== "undefined") ? this.context.displayComponents[i].postObjectAllowNull : "" },
-                    {"select_multiple_values": (typeof this.context.displayComponents[i].postObjectSelectMultipleValues !== "undefined") ? this.context.displayComponents[i].postObjectSelectMultipleValues : "" },
-                    {"return_format": (typeof this.context.displayComponents[i].postObjectReturnFormat !== "undefined") ? this.context.displayComponents[i].postObjectReturnFormat : "" },
+                    //{"allow_null": (typeof this.context.displayComponents[i].postObjectAllowNull !== "undefined") ? this.context.displayComponents[i].postObjectAllowNull : "" },
+                    //{"select_multiple_values": (typeof this.context.displayComponents[i].postObjectSelectMultipleValues !== "undefined") ? this.context.displayComponents[i].postObjectSelectMultipleValues : "" },
+                    //{"return_format": (typeof this.context.displayComponents[i].postObjectReturnFormat !== "undefined") ? this.context.displayComponents[i].postObjectReturnFormat : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i].postObjectConditionalLogic !== "undefined") ? this.context.displayComponents[i].postObjectConditionalLogic : "" },
                     //{"wrapper": (typeof this.context.displayComponents[i].postObjectAreaWrapperAttributes !== "undefined") ? this.context.displayComponents[i].postObjectAreaWrapperAttributes : "" },           
                 ]
@@ -1735,7 +1735,7 @@ export default class ModalComponent extends Component {
                     //{"elements": (typeof this.context.displayComponents[i].relationshipElements !== "undefined") ? this.context.displayComponents[i].relationshipElements : "" },
                     {"minimum_posts":(typeof this.context.displayComponents[i].relationshipMinimumPosts !== "undefined") ? this.context.displayComponents[i].relationshipMinimumPosts : "" },
                     {"maximum_posts": (typeof this.context.displayComponents[i].relationshipMaximumPosts !== "undefined") ? this.context.displayComponents[i].relationshipMaximumPosts : "" },
-                    {"return_format": (typeof this.context.displayComponents[i].relationshipReturnFormat !== "undefined") ? this.context.displayComponents[i].relationshipReturnFormat : "" },
+                    //{"return_format": (typeof this.context.displayComponents[i].relationshipReturnFormat !== "undefined") ? this.context.displayComponents[i].relationshipReturnFormat : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i].relationshipConditionalLogic !== "undefined") ? this.context.displayComponents[i].relationshipConditionalLogic : "" },
                     //{"wrapper":(typeof this.context.displayComponents[i].relationshipAreaWrapperAttributes !== "undefined") ? this.context.displayComponents[i].relationshipAreaWrapperAttributes : "" },             
                 ]
@@ -1755,11 +1755,11 @@ export default class ModalComponent extends Component {
                     {"instructions": (typeof this.context.displayComponents[i].taxonomyInstructions !== "undefined") ? this.context.displayComponents[i].taxonomyInstructions : "" },
                     {"required": (typeof this.context.displayComponents[i].taxonomyRequired !== "undefined") ? this.context.displayComponents[i].taxonomyRequired : "" },
                     {"taxonomy":(typeof this.context.displayComponents[i].taxonomyTaxonomy !== "undefined") ? this.context.displayComponents[i].taxonomyTaxonomy : "" },
-                    {"appearance":(typeof this.context.displayComponents[i].taxonomyAppearance !== "undefined") ? this.context.displayComponents[i].taxonomyAppearance : "" },
+                    //{"appearance":(typeof this.context.displayComponents[i].taxonomyAppearance !== "undefined") ? this.context.displayComponents[i].taxonomyAppearance : "" },
                     //{"create_terms": (typeof this.context.displayComponents[i].taxonomyCreateTerms !== "undefined") ? this.context.displayComponents[i].taxonomyCreateTerms : "" },
                     //{"save_terms": (typeof this.context.displayComponents[i].taxonomySaveTerms !== "undefined") ? this.context.displayComponents[i].taxonomySaveTerms : "" },
                     //{"load_terms": (typeof this.context.displayComponents[i].taxonomyLoadTerms !== "undefined") ? this.context.displayComponents[i].taxonomyLoadTerms : "" },
-                    {"return_value": (typeof this.context.displayComponents[i].taxonomyObject !== "undefined") ? this.context.displayComponents[i].taxonomyObject : "" },
+                    //{"return_value": (typeof this.context.displayComponents[i].taxonomyObject !== "undefined") ? this.context.displayComponents[i].taxonomyObject : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i].taxonomyConditionalLogic !== "undefined") ? this.context.displayComponents[i].taxonomyConditionalLogic : "" },
                     //{"wrapper": (typeof this.context.displayComponents[i].taxonomyAreaWrapperAttributes !== "undefined") ? this.context.displayComponents[i].taxonomyAreaWrapperAttributes : "" },           
                 ]
@@ -1779,8 +1779,8 @@ export default class ModalComponent extends Component {
                         {"instructions": (typeof this.context.displayComponents[i].userInstructions !== "undefined") ? this.context.displayComponents[i].userInstructions : "" },
                         {"required": (typeof this.context.displayComponents[i].userRequired !== "undefined") ? this.context.displayComponents[i].userRequired : "" },
                         {"filter_by_role": (typeof this.context.displayComponents[i].userAreaNewLines !== "undefined") ? this.context.displayComponents[i].userAreaNewLines : "" },
-                        {"allow_null": (typeof this.context.displayComponents[i].userAllowNull !== "undefined") ? this.context.displayComponents[i].userAllowNull : "" },
-                        {"select_multiple_values": (typeof this.context.displayComponents[i].userSelectMultipleValues !== "undefined") ? this.context.displayComponents[i].userSelectMultipleValues : "" },
+                        //{"allow_null": (typeof this.context.displayComponents[i].userAllowNull !== "undefined") ? this.context.displayComponents[i].userAllowNull : "" },
+                        //{"select_multiple_values": (typeof this.context.displayComponents[i].userSelectMultipleValues !== "undefined") ? this.context.displayComponents[i].userSelectMultipleValues : "" },
                         {"return_format": (typeof this.context.displayComponents[i].userRadioButtonReturnFormat !== "undefined") ? this.context.displayComponents[i].userRadioButtonReturnFormat : "" },
                         //{"conditional_logic": (typeof this.context.displayComponents[i].userAreaConditionalLogic !== "undefined") ? this.context.displayComponents[i].userAreaConditionalLogic : "" },
                         //{"wrapper": (typeof this.context.displayComponents[i].userAreaWrapperAttributes !== "undefined") ? this.context.displayComponents[i].userAreaWrapperAttributes : "" },             

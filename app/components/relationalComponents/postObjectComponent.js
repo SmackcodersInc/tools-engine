@@ -263,7 +263,7 @@ export default class PostObjectComponent extends Component {
                                                 }
                                 />
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null?</b></label>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch">
@@ -285,8 +285,8 @@ export default class PostObjectComponent extends Component {
                                         <span className="slider" style={{textAlign: (this.state.allowNullPostObject == "yes") ? "left" : "right"}}>{this.state.allowNullPostObject}</span>
                                     </label>
                                 </div>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            </div> */}
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Select multiple values?</b></label>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch">
@@ -308,8 +308,8 @@ export default class PostObjectComponent extends Component {
                                         <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "yes") ? "left" : "right"}}>{this.state.selectMultipleValues}</span>
                                     </label>
                                 </div>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            </div> */}
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
                                 <input 
                                     type="radio" 
@@ -353,7 +353,7 @@ export default class PostObjectComponent extends Component {
                                             } 
                                 />
                                 <label for="postobjectpostid">Post ID</label>
-                            </div>
+                            </div> */}
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
                                 <div className="col-md-8 mx-auto my-auto">
