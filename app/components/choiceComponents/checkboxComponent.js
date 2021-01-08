@@ -269,7 +269,7 @@ export default class CheckboxComponent extends Component {
                                     />
                                     <label for="horizontalcheckbox">Horizontal</label>                                   
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Toggle</b></label>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch">
@@ -291,8 +291,8 @@ export default class CheckboxComponent extends Component {
                                         <span className="slider" style={{textAlign: (this.state.toggle == "yes") ? "left" : "right"}}>{this.state.toggle}</span>     
                                     </label>
                                 </div>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            </div> */}
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
                                     <input 
                                         type="radio" 
@@ -366,7 +366,7 @@ export default class CheckboxComponent extends Component {
                                                     } 
                                     />
                                     <label for="botharraycheckbox">Both (Array)</label>
-                            </div>
+                            </div> */}
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
                                 <div className="col-md-8 mx-auto my-auto">

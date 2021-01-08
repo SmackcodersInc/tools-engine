@@ -79,7 +79,7 @@ export default class TrueFalseComponent extends Component {
                 {(this.state.showTrueFalseComponentFields) ? */}
                 {(this.state.showSmartView) ?
                 <div className="container bg-light justify-content-md-center mt-2 pt-3">
-                    <div className="col-md-12 text-center ">
+                    <div className="text-center ">
                         <div className="form-group col-md-12 d-flex pl-0">
                             <label className="col-md-4 text-left ml-3 my-auto" for="truefalselabel"><b>Field Label</b></label>
                             <input 

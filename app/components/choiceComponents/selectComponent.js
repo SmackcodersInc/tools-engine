@@ -215,7 +215,7 @@ export default class SelectComponent extends Component {
                                                     }
                                 />
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null?</b></label>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch">
@@ -236,8 +236,8 @@ export default class SelectComponent extends Component {
                                         <span className="slider" style={{textAlign: (this.state.allowNull == "yes") ? "left" : "right"}}>{this.state.allowNull}</span>
                                     </label>
                                 </div>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            </div> */}
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Select multiple values?</b></label>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch">
@@ -258,7 +258,7 @@ export default class SelectComponent extends Component {
                                         <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "yes") ? "left" : "right"}}>{this.state.selectMultipleValues}</span>
                                     </label>
                                 </div>
-                            </div>
+                            </div> */}
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Stylised UI</b></label>
                                 <div className="col-md-8 mx-auto my-auto">
@@ -281,7 +281,7 @@ export default class SelectComponent extends Component {
                                     </label>
                                 </div>
                             </div> */}
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label>
                                 <Select 
                                         className="col-md-8"
@@ -293,7 +293,7 @@ export default class SelectComponent extends Component {
                                                                 }
                                                 }
                                 />                  
-                            </div>
+                            </div> */}
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
                                 <div className="col-md-8 mx-auto my-auto">

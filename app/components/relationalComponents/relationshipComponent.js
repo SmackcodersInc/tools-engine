@@ -390,7 +390,7 @@ export default class RelationshipComponent extends Component {
                                 > 
                                 </input>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
                                 <input 
                                     type="radio" 
@@ -434,7 +434,7 @@ export default class RelationshipComponent extends Component {
                                             } 
                                 />
                                 <label for="relationsshippostid">Post ID</label>
-                            </div>
+                            </div> */}
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
                                 <div className="col-md-8 mx-auto my-auto">

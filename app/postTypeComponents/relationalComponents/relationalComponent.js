@@ -95,21 +95,23 @@ export default class RelationalComponent extends Component {
                     <input type="hidden" id="relational-hidden" name={this.state.relationalFieldName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input>   
                        
                         <Select
-                           // name={this.state.relationalFieldName}
-                            value={this.state.relationalFieldTaxoValue}
-                            options={this.state.relationalFieldTaxos}
-                            className="col-4"
-                            classNamePrefix="select"
-                            onChange={(value)=>{this.setState({relationalFieldTaxoValue: value}); this.selectedTaxoType(value)}}
-                        />
-                        <Select
                             //name={this.state.relationalFieldName}
                             value={this.state.relationalFieldPostValue}
                             options={this.state.relationalFieldOptions}
                             className="col-4" 
                             classNamePrefix="select"
+                            placeholder="Select Post Type"
                             // onChange={(value)=>{this.setState({relationalFieldPostValue: value}); }}
                             onChange={(value)=> {this.setState({relationalFieldPostValue: value}); this.selectedPostType(value)}}
+                        />
+                        <Select
+                           // name={this.state.relationalFieldName}
+                            value={this.state.relationalFieldTaxoValue}
+                            options={this.state.relationalFieldTaxos}
+                            className="col-4"
+                            classNamePrefix="select"
+                            placeholder="Select Taxonomy"
+                            onChange={(value)=>{this.setState({relationalFieldTaxoValue: value}); this.selectedTaxoType(value)}}
                         />
                         
                         <Select
@@ -154,27 +156,26 @@ export default class RelationalComponent extends Component {
                             <input type="hidden" id="relational-hidden" name={this.state.relationalFieldName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input>   
                                 
                                 <td className="align-top pl-0">
-                                <Select
-                                // name={this.state.relationalFieldName}
-                                    value={this.state.relationalFieldTaxoValue}
-                                    options={this.state.relationalFieldTaxos}
-                                    
-                                    classNamePrefix="select"
-                                    onChange={(value)=>{this.setState({relationalFieldTaxoValue: value}); this.selectedTaxoType(value)}}
-                                />
+                                    <Select
+                                        //name={this.state.relationalFieldName}
+                                        value={this.state.relationalFieldPostValue}
+                                        options={this.state.relationalFieldOptions}    
+                                        classNamePrefix="select"
+                                        placeholder="Select Post Type"
+                                        // onChange={(value)=>{this.setState({relationalFieldPostValue: value}); }}
+                                        onChange={(value)=> {this.setState({relationalFieldPostValue: value}); this.selectedPostType(value)}}
+                                    />
                                 </td>
                                 <td className="align-top pl-0 pr-0">
-                                <Select
-                                    //name={this.state.relationalFieldName}
-                                    value={this.state.relationalFieldPostValue}
-                                    options={this.state.relationalFieldOptions}
-                                    
-                                    classNamePrefix="select"
-                                    // onChange={(value)=>{this.setState({relationalFieldPostValue: value}); }}
-                                    onChange={(value)=> {this.setState({relationalFieldPostValue: value}); this.selectedPostType(value)}}
-                                />
+                                    <Select
+                                    // name={this.state.relationalFieldName}
+                                        value={this.state.relationalFieldTaxoValue}
+                                        options={this.state.relationalFieldTaxos} 
+                                        classNamePrefix="select"
+                                        placeholder="Select Taxonomy"
+                                        onChange={(value)=>{this.setState({relationalFieldTaxoValue: value}); this.selectedTaxoType(value)}}
+                                    />
                                 </td>
-                
                                 <td className="align-top pr-0">
                                 <Select
                                     //name={this.state.relationalFieldName}
@@ -220,23 +221,26 @@ export default class RelationalComponent extends Component {
                     <input type="hidden" id="relational-hidden" name={this.state.relationalFieldName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input>   
                        
                         <Select
-                           // name={this.state.relationalFieldName}
-                            value={this.state.relationalFieldTaxoValue}
-                            options={this.state.relationalFieldTaxos}
-                            className="col-4"
-                            classNamePrefix="select"
-                            onChange={(value)=>{this.setState({relationalFieldTaxoValue: value}); this.selectedTaxoType(value)}}
-                        />
-                        <Select
                             //name={this.state.relationalFieldName}
                             value={this.state.relationalFieldPostValue}
                             options={this.state.relationalFieldOptions}
                             className="col-4" 
                             classNamePrefix="select"
+                            placeholder="Select Post Type"
                             // onChange={(value)=>{this.setState({relationalFieldPostValue: value}); }}
                             onChange={(value)=> {this.setState({relationalFieldPostValue: value}); this.selectedPostType(value)}}
                         />
-                        
+
+                        <Select
+                           // name={this.state.relationalFieldName}
+                            value={this.state.relationalFieldTaxoValue}
+                            options={this.state.relationalFieldTaxos}
+                            className="col-4"
+                            classNamePrefix="select"
+                            placeholder="Select Taxonomy"
+                            onChange={(value)=>{this.setState({relationalFieldTaxoValue: value}); this.selectedTaxoType(value)}}
+                        />
+                         
                         <Select
                             //name={this.state.relationalFieldName}
                             //value={this.state.relationalFieldFilterValue}

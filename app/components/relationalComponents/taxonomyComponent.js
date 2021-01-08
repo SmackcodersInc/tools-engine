@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
 import Select from 'react-select';
+import axios from 'axios';
 
 export default class TaxonomyComponent extends Component {
     static contextType = AppContext;
@@ -16,15 +17,17 @@ export default class TaxonomyComponent extends Component {
             loadTermsRelation: "no",
             conditionalLogic: "no",
         }
-        this.optionsRelationTaxonomy = [
-            {
-                options: [
-                    { label: "Category", value: "Category"},
-                    { label: "Tag", value: "Tag"},
-                    { label: "Format", value: "Format"}
-                ]
-            }
-        ];
+        // this.optionsRelationTaxonomy = [
+        //     {
+        //         options: [
+        //             { label: "Category", value: "Category"},
+        //             { label: "Tag", value: "Tag"},
+        //             { label: "Format", value: "Format"}
+        //         ]
+        //     }
+        // ];
+        this.optionsRelationTaxonomy = [];
+
         this.optionsRelationAppearance = [
             {
                 label: "Multiple Values",
@@ -44,7 +47,32 @@ export default class TaxonomyComponent extends Component {
         ]; 
     }
 
+    componentDidMount () {
+        this.getTaxonomyType();
+    }
+
+    async getTaxonomyType() {
+        var formData = new FormData();  
+        formData.set('action', 'getPostTaxonomies');     
+        try {
+            const response = await axios({
+                method: 'post',
+                url: ajaxurl,
+                data: formData,
+                config: { headers: { 'Content-Type': 'multipart/form-data' } }
+            });
+            
+            if(response.status === 200) {
+                this.optionsRelationTaxonomy = response.data;
+            }
+        }        
+        catch (e) {
+            console.log(e)
+        }
+    }
+
     render() {
+        console.log('what is this', this.optionsRelationTaxonomy);
         return(
             <div className="border rounded mx-auto my-auto" id="text">
                 <div className="float-left">
@@ -211,7 +239,7 @@ export default class TaxonomyComponent extends Component {
                                 >
                                 </Select>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Appearance</b></label>
                                 <Select 
                                     className="col-md-8"
@@ -224,7 +252,7 @@ export default class TaxonomyComponent extends Component {
                                                         }
                                             }
                                 ></Select>   
-                            </div>
+                            </div> */}
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Create Terms</b></label>
                                 <div className="col-md-8 mx-auto my-auto">
@@ -292,7 +320,7 @@ export default class TaxonomyComponent extends Component {
                                     </label>
                                 </div>
                             </div> */}
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
                                 <input 
                                     type="radio" 
@@ -336,7 +364,7 @@ export default class TaxonomyComponent extends Component {
                                             }
                                 />
                                 <label for="taxonomytermid">Term ID</label>
-                            </div>
+                            </div> */}
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
                                 <div className="col-md-8 mx-auto my-auto">
