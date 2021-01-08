@@ -126,19 +126,6 @@ class SmackThemeCode {
                 $field_code[$get_field['post_title']] = $user_code;
             }
 
-            if($get_content_details['type'] == 'relationship'){
-                $relation_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\ULTIMATECF\SmackThemeFunctions::get_ucf_field( '" . $get_field['post_excerpt'] . "' ); ?>\n";
-                $relation_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
-                $relation_code .= " <?php foreach ( $".$get_field['post_excerpt']." as $". $get_field['post_excerpt']."_value ) : ?>\n";
-                $relation_code .= "     <?php setup_postdata ( $". $get_field['post_excerpt']."_value ); ?>\n";
-                $relation_code .= "     <a href=\"<?php the_permalink(); ?>\"><?php the_title(); ?></a>\n";
-                $relation_code .= " <?php endforeach; ?>\n";
-                $relation_code .= "<?php wp_reset_postdata(); ?>";
-                $relation_code .= "<?php endif; ?>";
-
-                $field_code[$get_field['post_title']] = $relation_code;
-            }
-
             if($get_content_details['type'] == 'taxonomy'){
                 $taxonomy_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\ULTIMATECF\SmackThemeFunctions::get_ucf_field( '" . $get_field['post_excerpt'] . "' ); ?>\n";
                 $taxonomy_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
@@ -156,6 +143,60 @@ class SmackThemeCode {
                 $taxonomy_code .= "<?php endif; ?>";
 
                 $field_code[$get_field['post_title']] = $taxonomy_code;
+            }
+
+            if($get_content_details['type'] == 'gallery'){
+                if($get_content_details['return_format'][0]['galleryArray']){
+                    $gallery_code .= "<?php $" . $get_field['post_excerpt'] . "_images = \Smackcoders\ULTIMATECF\SmackThemeFunctions::get_ucf_field" . "( '" . $get_field['post_excerpt'] . "' ); ?>\n";
+                    $gallery_code .= "<?php if ( $".$get_field['post_excerpt']."_images ) : ?>\n";
+                    $gallery_code .= "  <?php foreach ( $".$get_field['post_excerpt']."_images as $". $get_field['post_excerpt']."_image ) : ?>\n";
+                    $gallery_code .= "      <a href=\"<?php echo esc_url(". $get_field['post_excerpt']. "_image['url']); ?>\">\n";
+                    $gallery_code .= "          <img src=\"<?php echo esc_url(". $get_field['post_excerpt']. "_image['url']); ?>\" alt=\"<?php echo esc_attr(". $get_field['post_excerpt']."_image['alt']); ?>\" />\n";
+                    $gallery_code .= "      </a>\n";
+                    $gallery_code .= "      <p><?php echo esc_html( $".$get_field['post_excerpt']."_image['caption'] ); ?></p>\n";
+                    $gallery_code .= "  <?php endforeach; ?>\n";
+                    $gallery_code .= "<?php endif; ?>";
+                }
+                elseif($get_content_details['return_format'][1]['galleryUrl']){
+                    $gallery_code .= "<?php $" . $get_field['post_excerpt'] . "_urls = \Smackcoders\ULTIMATECF\SmackThemeFunctions::get_ucf_field" . "( '" . $get_field['post_excerpt'] . "' ); ?>\n";
+                    $gallery_code .= "<?php if ( $".$get_field['post_excerpt']."_urls ) : ?>\n";
+                    $gallery_code .= "  <?php foreach ( $".$get_field['post_excerpt']."_urls as $". $get_field['post_excerpt']."_url ) : ?>\n";
+                    $gallery_code .= "      <img src=\"<?php echo esc_url(". $get_field['post_excerpt']. "_url); ?>\" />\n";
+                    $gallery_code .= "  <?php endforeach; ?>\n";
+                    $gallery_code .= "<?php endif; ?>";
+                }
+                else{
+                    $gallery_code .= "<?php $" . $get_field['post_excerpt'] . "_ids = \Smackcoders\ULTIMATECF\SmackThemeFunctions::get_ucf_field" . "( '" . $get_field['post_excerpt'] . "' ); ?>\n";
+                    $gallery_code .= "<?php $"."size = 'thumbnail'; ?>\n";
+                    $gallery_code .= "<?php if ( $".$get_field['post_excerpt']."_ids ) : ?>\n";
+                    $gallery_code .= "  <?php foreach ( $".$get_field['post_excerpt']."_ids as $". $get_field['post_excerpt']."_id ) : ?>\n";
+                    $gallery_code .= "      <?php echo wp_get_attachment_image( $". $get_field['post_excerpt']. "_id, $" ."size ); ?>\n";
+                    $gallery_code .= "  <?php endforeach; ?>\n";
+                    $gallery_code .= "<?php endif; ?>";
+                }
+                $field_code[$get_field['post_title']] = $gallery_code;
+            }
+
+            if($get_content_details['type'] == 'postobject' || $get_content_details['type'] == 'relationship'){
+                if($get_content_details['return_format'][0]['postobject']){
+                    $postobject_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\ULTIMATECF\SmackThemeFunctions::get_ucf_field( '" . $get_field['post_excerpt'] . "' ); ?>\n";
+                    $postobject_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
+                    $postobject_code .= "   <?php foreach ( $".$get_field['post_excerpt']." as $"."post ) : ?>\n";
+                    $postobject_code .= "       <?php setup_postdata ( $". "post ); ?>\n";
+                    $postobject_code .= "       <a href=\"<?php the_permalink(); ?>\"><?php the_title(); ?></a>\n";
+                    $postobject_code .= "   <?php endforeach; ?>\n";
+                    $postobject_code .= "   <?php wp_reset_postdata(); ?>";
+                    $postobject_code .= "<?php endif; ?>";
+                }
+                else{
+                    $postobject_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\ULTIMATECF\SmackThemeFunctions::get_ucf_field( '" . $get_field['post_excerpt'] . "' ); ?>\n";
+                    $postobject_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
+                    $postobject_code .= "   <?php foreach ( $".$get_field['post_excerpt']." as $"."post_ids ) : ?>\n";
+                    $postobject_code .= "       <a href=\"<?php echo get_permalink($"."post_ids); ?>\"><?php get_the_title($"."post_ids); ?></a>\n";
+                    $postobject_code .= "   <?php endforeach; ?>\n";
+                    $postobject_code .= "<?php endif; ?>";
+                }
+                $field_code[$get_field['post_title']] = $postobject_code;
             }
         }
         return $field_code;
