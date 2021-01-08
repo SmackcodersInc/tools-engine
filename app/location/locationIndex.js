@@ -327,11 +327,11 @@ export default class LocationIndex extends Component {
     
     render() {
         return(                                                
-            <div className="col-md-12">           
+            <div className="col-md-12 border rounded">           
                 {/* <div className="row justify-content-center">
                     <h1>Location</h1>
                 </div> */}
-                <h6>Assign to</h6>
+                <h6 className="mt-2">Assign to</h6>
                     {this.context.locationRuleArray.map((locationrulearray, indexRuleArray) => {
                     return(
                     <div className="row flex-column">
