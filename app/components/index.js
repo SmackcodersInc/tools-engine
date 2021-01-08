@@ -1626,15 +1626,15 @@ export default class Index extends Component {
                                         </Droppable>
                                     </div>                                                        
                                 </div>
-                                <div className="row">
-                                    <div className="col-md-12 border rounded">
+                                <div className="row flex-column">
+                                    <div className="border rounded">
                                         <LocationIndex/>
                                     </div>
                                 </div>
-                                <div className="row mt-3">                               
-                                    <div className="col-md-12 border rounded">
-                                    <h1 className="text-center">Theme Code</h1>
-                                    <hr/>
+                                <div className="row flex-column mt-3">                               
+                                    <div className="border rounded">
+                                    <h6 className="mt-2 ml-4">Theme Code</h6>
+                                    {/* <hr/> */}
                                     {Object.keys(this.context.themeCode).map((themeCode, index) => {
                                         return(
                                             <div className="row mx-auto my-auto">
@@ -1665,15 +1665,16 @@ export default class Index extends Component {
                                                         onClick={(event) => { this.setState({copied: true}); navigator.clipboard.writeText(this.context.themeCode[themeCode]) }}
                                                     ></i>    
                                                 </div>
-                                                 <div className="col-md-12" style={{backgroundColor: "#f6f6f6"}}>
+                                                 <div className="w-100 ml-1" style={{backgroundColor: "#f6f6f6"}}>
                                                     {(this.state.showThemeCode[index]) ?
                                                         this.context.themeCode[themeCode].split("\n").map((codeLine,key) => {
                                                             return(                                                                
-                                                                <div className="row col-md-12"key={key}>
-                                                                    <div className="col-md-1 border-right">
+                                                                <div className="ml-2 d-flex"key={key}>
+                                                                    <div className="ml-2 mr-2">
                                                                         {key+1}
                                                                     </div>
-                                                                    <div className="col-md-11">
+                                                                    <div className="border-right border-dark"></div>
+                                                                    <div className="ml-2" style={{fontWeight:"500"}}>
                                                                     {codeLine}
                                                                     </div>
                                                                 </div>
