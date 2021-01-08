@@ -1452,22 +1452,24 @@ export default class Index extends Component {
     }    
 
     render() {
-        // const Type = ({size=24, color="#000000"}) => (<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>);           
         return(             
             <div className="container">
+                <div className="row">
+                    <SettingsIndex showUpdateButtonTop={true} />             
+                </div>
+                <div className="row d-flex" id="fieldgrouptitle">                    
+                    <div className="col-md-10">
+                        <input className="form-control" type="text" id="textnewfieldgroup" placeholder="Add title" value={this.context.addNewFieldGroupName} onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
+                        {/* <p className="float-right col-md-3" style={{display: (this.context.fieldGroupNameStatus) ? "block" : "none"}}>Field Group Published <i class="fa fa-times-circle-o" aria-hidden="true" onClick={(event)=>{ this.context.setFieldGroupNameStatus(false); }}></i> </p> */}
+                    </div>                     
+                    <SettingsIndex showActiveInactiveButton={true} />                             
+                </div>
+        
                 
                 {/* {(!this.context.fieldGroupNameStatus) ? 
                     
                          <h1>Add New Field Group</h1>  */}
-                            <div className="row d-flex" id="fieldgrouptitle">
-                                
-                                <div className="col-md-10">
-                                    <input className="form-control" type="text" id="textnewfieldgroup" placeholder="Add title" onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
-                                    {/* <p className="float-right col-md-3" style={{display: (this.context.fieldGroupNameStatus) ? "block" : "none"}}>Field Group Published <i class="fa fa-times-circle-o" aria-hidden="true" onClick={(event)=>{ this.context.setFieldGroupNameStatus(false); }}></i> </p> */}
-                                </div> 
-                                <SettingsIndex hideAcitveInactive={false} />                               
-                            </div>
-                   
+                            
                      
                          {/* <div>
                             <p style={{display: (this.context.fieldGroupNameStatus) ? "block" : "none"}}>Field Group Published <i class="fa fa-times-circle-o" aria-hidden="true" onClick={(event)=>{ this.context.setFieldGroupNameStatus(false); }}></i> </p>
@@ -1757,8 +1759,10 @@ export default class Index extends Component {
                             </Droppable>
                         </div>
                     </DragDropContext>
-                </div>  
-                <SettingsIndex hideActiveInactive={true} /> 
+                </div>
+                <div className="row"> 
+                    <SettingsIndex showUpdateButtonBottom={true} /> 
+                </div>
             </div>                                         
 
         )
