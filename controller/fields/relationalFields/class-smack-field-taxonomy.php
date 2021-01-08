@@ -29,7 +29,14 @@ class SmackFieldTaxonomy
 			}
 		}
 		
-		$get_choices = self::$instance->get_all_terms();
+		if(!empty($field['taxonomy']['value'])){
+			$filter_taxonomy = $field['taxonomy']['value'];
+		}
+		else{
+			$filter_taxonomy = 'category';
+		}
+
+		$get_choices = self::$instance->get_all_terms($filter_taxonomy);
 
 		?><div 
 				id="<?php echo $taxonomys_id ?>" 
@@ -43,9 +50,9 @@ class SmackFieldTaxonomy
 		<?php
 	}
 
-	public function get_all_terms(){
+	public function get_all_terms($filter_taxonomy){
 		global $wpdb;
-		$terms_arg = array('taxonomy' => 'category',
+		$terms_arg = array('taxonomy' => $filter_taxonomy,
 						'hide_empty' => false,
 		);
 		$get_all_terms = get_terms($terms_arg);
