@@ -93,11 +93,7 @@ class SmackThemeFunctions {
     }
 
     public static function get_ucf_fields($post_id = null){
-        // if(empty($post_id)){
-        //     global $post;
-        //     $post_id = $post->ID;
-        // }
-
+    
         $get_post_id_type = self::$instance->get_post_id_type($post_id);
         $post_id = $get_post_id_type['post_id'];
         $post_type = $get_post_id_type['post_type'];
@@ -202,7 +198,21 @@ class SmackThemeFunctions {
                     }
                     $get_value = $user_arr;
                 }
-                elseif($get_content['return_format'][2]['userid']){
+                elseif($get_content['return_format'][1]['userobject']){
+                    $temp = 0;
+                    foreach($get_value as $user_id){
+                        $user_details = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}users WHERE ID = $user_id",ARRAY_A);
+            
+                        $user_arr[$temp]->user_login = $user_details[0]['user_login'];
+                        $user_arr[$temp]->user_nicename = $user_details[0]['user_nicename'];
+                        $user_arr[$temp]->user_email = $user_details[0]['user_email'];
+                        $user_arr[$temp]->display_name = $user_details[0]['display_name'];
+                        $user_arr[$temp]->id = $user_details[0]['ID'];
+                        $temp++;
+                    }
+                    $get_value = $user_arr;
+                }
+                else{
                     if($return_type == 'string'){
                         $get_value = implode(', ', $get_value);
                     }
@@ -219,6 +229,38 @@ class SmackThemeFunctions {
                 }
                 elseif($get_content['return_value'][1]['linkurl']){
                     $get_value = $get_value[0]['url'];
+                }
+            }
+        }
+        elseif($get_type == 'gallery'){
+            if(!empty($get_content['return_format'])){
+                if($get_content['return_format'][0]['galleryArray']){ 
+                    $get_gallery_ids = explode(',', $get_value);
+
+                    $temp = 0;
+                    foreach($get_gallery_ids as $gallery_id){
+                        $gallery_arr[$temp]['url'] = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $gallery_id AND post_type = 'attachment' ");
+                        $gallery_arr[$temp]['alt'] = get_post_meta($gallery_id, '_wp_attachment_image_alt', true);
+                        $gallery_arr[$temp]['caption'] = $wpdb->get_var("SELECT post_excerpt FROM {$wpdb->prefix}posts WHERE ID = $gallery_id AND post_type = 'attachment' ");
+                        $gallery_arr[$temp]['description'] = $wpdb->get_var("SELECT post_content FROM {$wpdb->prefix}posts WHERE ID = $gallery_id AND post_type = 'attachment' ");
+                        $gallery_arr[$temp]['id'] = $gallery_id; 
+                        $temp++;
+                    }
+                    $get_value = $gallery_arr;
+
+                }
+                elseif($get_content['return_format'][1]['galleryUrl']){
+                    $get_gallery_ids = explode(',', $get_value);
+
+                    $temp = 0;
+                    foreach($get_gallery_ids as $gallery_id){
+                        $gallery_url[$temp] = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $gallery_id AND post_type = 'attachment' ");
+                        $temp++;
+                    }
+                    $get_value = $gallery_url;
+                }
+                else{
+                    $get_value = explode(',', $get_value);
                 }
             }
         }

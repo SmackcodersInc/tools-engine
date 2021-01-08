@@ -1487,7 +1487,7 @@ export default class Index extends Component {
                         <div className="col-md-6">
                             <div className ="row flex-column">
                                 <div className="d-flex">
-                                    <div className="col-md-4">
+                                    <div className="col-md-4 mt-2">
                                         <ul className="nav nav-pills flex-column">
                                             <li class="nav-item">
                                                 <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false }); this.setState({ selected: getItems(["Text", "TextArea", "Wysiwyg", "Number"]), selected1:  getItems(["Email", "Image", "Gallery"]) }); }}>Basic</a>
@@ -1635,9 +1635,10 @@ export default class Index extends Component {
                                 <div className="row">
                                     <LocationIndex/>
                                 </div>
-                                <div className="row flex-column">                               
+                                {(this.context.themeCode !== "") ?
+                                <div className="row flex-column border rounded mt-2">                               
                                     <div className="col-md-12">
-                                    <h6>Theme Code</h6>
+                                    <h6 className="mt-2">Theme Code</h6>
                                     {/* <hr/> */}
                                     {Object.keys(this.context.themeCode).map((themeCode, index) => {
                                         return(
@@ -1669,7 +1670,7 @@ export default class Index extends Component {
                                                         onClick={(event) => { this.setState({copied: true}); navigator.clipboard.writeText(this.context.themeCode[themeCode]) }}
                                                     ></i>    
                                                 </div>
-                                                 <div className="col-md-12" style={{backgroundColor: "#f6f6f6"}}>
+                                                <div className="col-md-12" style={{backgroundColor: "#f6f6f6"}}>
                                                     {(this.state.showThemeCode[index]) ?
                                                         this.context.themeCode[themeCode].split("\n").map((codeLine,key) => {
                                                             return(                                                                
@@ -1692,6 +1693,7 @@ export default class Index extends Component {
                                     })}
                                     </div>
                                 </div>
+                                : "" }
                         </div>
                         <div className="col-md-6 ">
                             <Droppable droppableId="droppable">
