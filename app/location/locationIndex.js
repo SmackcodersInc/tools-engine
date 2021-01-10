@@ -327,17 +327,17 @@ export default class LocationIndex extends Component {
     
     render() {
         return(                                                
-            <div className="col-md-12 border rounded">           
+            <div className="col-md-12 border rounded nopadding">           
                 {/* <div className="row justify-content-center">
                     <h1>Location</h1>
                 </div> */}
-                <h6 className="mt-2">Assign to</h6>
+                <h6 className="mt-2 ml-2">Assign to</h6>
                     {this.context.locationRuleArray.map((locationrulearray, indexRuleArray) => {
                     return(
-                    <div className="row flex-column">
+                    <div className="row flex-column mt-2">
                             {locationrulearray.locationTableArray.map((locationTableArray, indexTableArray) => {
                             return(
-                            <div className="row col-md-12 mt-2 d-flex">
+                            <div className="row col-md-12 d-flex mt-2 mb-2 ml-2 mr-2">
                                 <div className="col-md-3">
                                     <Select  
                                             Style={{borderRadius: "20px"}} 
@@ -421,7 +421,7 @@ export default class LocationIndex extends Component {
                     
                     )})}
                     <button type="button" 
-                            className="btn btn-light btn-sm border mb-2" 
+                            className="btn btn-light btn-sm border mb-2 ml-4" 
                             colspan="2" 
                             onClick={(event)=>{
                                 let tempRulesObj = JSON.parse(JSON.stringify(this.context.rules)); 

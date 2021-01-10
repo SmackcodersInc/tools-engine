@@ -1453,13 +1453,13 @@ export default class Index extends Component {
 
     render() {
         return(             
-            <div className="container">
-                <div className="row">
+            <div className="container body-container">
+                <div className="row nopadding">
                     <SettingsIndex showUpdateButtonTop={true} />             
                 </div>
                 <div className="row d-flex" id="fieldgrouptitle">                    
                     <div className="col-md-10">
-                        <input className="form-control" type="text" id="textnewfieldgroup" placeholder="Add title" value={this.context.addNewFieldGroupName} onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
+                        <input className="form-control ml-2" type="text" id="textnewfieldgroup" placeholder="Add title" value={this.context.addNewFieldGroupName} onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
                         {/* <p className="float-right col-md-3" style={{display: (this.context.fieldGroupNameStatus) ? "block" : "none"}}>Field Group Published <i class="fa fa-times-circle-o" aria-hidden="true" onClick={(event)=>{ this.context.setFieldGroupNameStatus(false); }}></i> </p> */}
                     </div>                     
                     <SettingsIndex showActiveInactiveButton={true} />                             
@@ -1482,13 +1482,13 @@ export default class Index extends Component {
                             <input className="form-control" type="text" id="texteditfieldgroup" value={this.context.addNewFieldGroupName} onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
                         </div> 
                      </> */}
-                <div className="d-flex">
+                <div className="row d-flex nopadding">
                     <DragDropContext onDragEnd={this.onDragEnd}>
-                        <div className="col-md-6">
+                        <div className="col-md-6 mt-2">
                             <div className ="row flex-column">
                                 <div className="d-flex">
-                                    <div className="col-md-4 mt-2">
-                                        <ul className="nav nav-pills flex-column">
+                                    <div className="col-md-4">
+                                        <ul className="nav nav-pills flex-column mt-2">
                                             <li class="nav-item">
                                                 <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false }); this.setState({ selected: getItems(["Text", "TextArea", "Wysiwyg", "Number"]), selected1:  getItems(["Email", "Image", "Gallery"]) }); }}>Basic</a>
                                             </li>
@@ -1637,12 +1637,12 @@ export default class Index extends Component {
                                 </div>
                                 {(this.context.themeCode !== "") ?
                                 <div className="row flex-column border rounded mt-2">                               
-                                    <div className="col-md-12">
-                                    <h6 className="mt-2">Theme Code</h6>
+                                    <div className="col-md-12 nopadding">
+                                    <h6 className="mt-2 ml-2">Theme Code</h6>
                                     {/* <hr/> */}
                                     {Object.keys(this.context.themeCode).map((themeCode, index) => {
                                         return(
-                                            <div className="row col-md-12">
+                                            <div className="row col-md-12 nopadding">
                                                 <div className="col-md-12 justify-content-between">
                                                     <h2 className="float-left">{themeCode}</h2>                                                                                              
                                                     {(!this.state.showThemeCode[index]) ? 
@@ -1670,9 +1670,10 @@ export default class Index extends Component {
                                                         onClick={(event) => { this.setState({copied: true}); navigator.clipboard.writeText(this.context.themeCode[themeCode]) }}
                                                     ></i>    
                                                 </div>
+                                                {(this.state.showThemeCode[index]) ?
                                                 <div className="col-md-12" style={{backgroundColor: "#f6f6f6"}}>
-                                                    {(this.state.showThemeCode[index]) ?
-                                                        this.context.themeCode[themeCode].split("\n").map((codeLine,key) => {
+                                                    
+                                                    {this.context.themeCode[themeCode].split("\n").map((codeLine,key) => {
                                                             return(                                                                
                                                                 <div className="ml-2 d-flex"key={key}>
                                                                     <div className="ml-2 mr-2">
@@ -1684,9 +1685,10 @@ export default class Index extends Component {
                                                                     </div>
                                                                 </div>
                                                             )
-                                                        }) : ""                                                  
+                                                        })                                                  
                                                     }
                                                 </div>
+                                                : "" }
                                                 <br></br>
                                             </div>                                                                                          
                                         )                                    
@@ -1695,11 +1697,11 @@ export default class Index extends Component {
                                 </div>
                                 : "" }
                         </div>
-                        <div className="col-md-6 ">
+                        <div className="col-md-6 mt-2">
                             <Droppable droppableId="droppable">
                                 {(provided, snapshot) => (
                                     <div
-                                        className="col-md-12 w-100 h-100"
+                                        className="col-md-12 scroll w-100"
                                         ref={provided.innerRef}
                                         style={getListStyle(snapshot.isDraggingOver)}>
                                         {this.context.displayComponents.map((component, index) => (

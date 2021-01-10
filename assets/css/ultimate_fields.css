@@ -245,3 +245,23 @@ Author: Jebakumar Gomer Rajadurai
   height: 310px;
   align-content: center;
 }
+
+.scroll{
+  overflow: auto;
+  height: 475px !important;
+}
+
+.container.body-container{
+  padding: 0px;
+  /* background-color: #FF0000; */
+}
+
+.nopadding {
+  padding: 0px !important;
+  margin: 0px !important;
+}
+
+.fivepadding {
+  padding: 5px !important;
+  margin: 5px !important;
+}
