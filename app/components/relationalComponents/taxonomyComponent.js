@@ -72,9 +72,17 @@ export default class TaxonomyComponent extends Component {
     }
 
     render() {
-        console.log('what is this', this.optionsRelationTaxonomy);
         return(
-            <div className="border rounded mx-auto my-auto" id="text">
+            <div className="border rounded mx-auto my-auto" id="text"
+                onClick={(event)=>{ 
+                    if(this.state.showSmartView) {
+                        this.setState({showSmartView: false})
+                    }
+                    else {
+                        this.setState({showSmartView: true})
+                    }
+                }
+            }>
                 <div className="float-left">
                     <label className="px-2" for="taxonomy"><i className="fa fa-share-alt float-left ml-3 mr-3" aria-hidden="true"></i><b>Taxonomy</b></label><br></br>
                 </div>

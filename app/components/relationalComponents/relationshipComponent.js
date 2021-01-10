@@ -77,7 +77,16 @@ export default class RelationshipComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded mx-auto my-auto" id="text">
+            <div className="border rounded mx-auto my-auto" id="text"
+                onClick={(event)=>{ 
+                    if(this.state.showSmartView) {
+                        this.setState({showSmartView: false})
+                    }
+                    else {
+                        this.setState({showSmartView: true})
+                    }
+                }
+            }>
                 <div className="float-left">
                     <label className="px-2" for="relationship"> <i className="fa fa-handshake-o float-left ml-3 mr-3" aria-hidden="true"></i><b>Relationship</b></label><br></br>
                 </div>
