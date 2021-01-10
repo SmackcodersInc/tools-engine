@@ -16,7 +16,16 @@ export default class LinkComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded mx-auto my-auto" id="text">
+            <div className="border rounded mx-auto my-auto" id="text"
+                onClick={(event)=>{ 
+                    if(this.state.showSmartView) {
+                        this.setState({showSmartView: false})
+                    }
+                    else {
+                        this.setState({showSmartView: true})
+                    }
+                }
+            }>
                 <div className="float-left">
                     <label className="px-2" for="link"><svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> <b>Link</b></label><br></br>
                 </div>
