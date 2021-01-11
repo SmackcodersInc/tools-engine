@@ -109,7 +109,7 @@ const getItemStyle = (isDragging, draggableStyle) => ({
 const getItemStyle1 = (isDragging, draggableStyle) => ({
     // some basic styles to make the items look a bit nicer
     userSelect: 'none',
-    padding: `8px`,
+    padding: `7px`,
     margin: `0 0 ${grid}px 0`,
     fontSize: `13px`,
     

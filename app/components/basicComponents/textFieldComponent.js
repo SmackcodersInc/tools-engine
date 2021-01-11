@@ -22,6 +22,7 @@ export default class TextFieldComponent extends Component {
                         onClick={(event)=>{ 
                             if(this.state.showSmartView) {
                                 this.setState({showSmartView: false})
+                                this.setState({showAdvancedView: false})
                             }
                             else {
                                 this.setState({showSmartView: true})

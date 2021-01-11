@@ -16,23 +16,26 @@ export default class LinkComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded mx-auto my-auto" id="text"
-                onClick={(event)=>{ 
-                    if(this.state.showSmartView) {
-                        this.setState({showSmartView: false})
+            <div className="row border rounded mx-auto my-auto" id="text">
+                <div className="col-md-10 float-left nopadding"
+                    style={{cursor: "pointer"}}
+                    onClick={(event)=>{ 
+                        if(this.state.showSmartView) {
+                            this.setState({showSmartView: false})
+                            this.setState({showAdvancedView: false})
+                        }
+                        else {
+                            this.setState({showSmartView: true})
+                        }
                     }
-                    else {
-                        this.setState({showSmartView: true})
-                    }
-                }
-            }>
-                <div className="float-left">
-                    <label className="px-2" for="link"><svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> <b>Link</b></label><br></br>
+                }>
+                    <label className="nopadding" for="link"><svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> <b>Link</b></label><br></br>
                 </div>
-                <div className="float-right d-flex flex-row-reverse">
+                <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
                         <i class="fa fa-caret-down px-2"
                             aria-hidden="true" 
+                            style={{cursor: "pointer"}}
                             onClick={(event) => {
                                                     this.setState({showSmartView: true});
                                                 }
@@ -41,6 +44,7 @@ export default class LinkComponent extends Component {
                         (this.state.showSmartView) ?
                         <i class="fa fa-caret-up px-2"
                             aria-hidden="true" 
+                            style={{cursor: "pointer"}}
                             onClick={(event) => {
                                                 this.setState({showSmartView: false, showAdvancedView: false});
                                                 }
@@ -49,6 +53,7 @@ export default class LinkComponent extends Component {
                     : "" }
                     <i className="fa fa-times-circle px-2"  
                         aria-hidden="true" 
+                        style={{cursor: "pointer"}}
                         onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.linkIndex, 1); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -71,6 +76,7 @@ export default class LinkComponent extends Component {
                                 } 
                     ></i> */}
                     <i className="fa fa-clone px-2" 
+                        style={{cursor: "pointer"}}
                         onClick={(event) => {
                                                 this.context.displayComponents.splice(this.props.linkIndex, 0, {"field_name": "link"}); 
                                                 this.context.setDisplayComponents(this.context.displayComponents);
