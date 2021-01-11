@@ -16,14 +16,26 @@ export default class GoogleMapComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded mx-auto my-auto" id="text">
-                <div className="float-left">
-                    <label className="px-2" for="googlemap"><svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg><b>Google map</b></label><br></br>
+            <div className="row border rounded mx-auto my-auto" id="text">
+                 <div className="col-md-10 float-left nopadding"
+                    style={{cursor: "pointer"}}
+                    onClick={(event)=>{ 
+                        if(this.state.showSmartView) {
+                            this.setState({showSmartView: false})
+                            this.setState({showAdvancedView: false})
+                        }
+                        else {
+                            this.setState({showSmartView: true})
+                        }
+                    }
+                }>
+                    <label className="nopadding" for="googlemap"><svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg><b>Google map</b></label><br></br>
                 </div>
-                <div className="float-right d-flex flex-row-reverse">
+                <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
                         <i class="fa fa-caret-down px-2"
                             aria-hidden="true" 
+                            style={{cursor: "pointer"}}
                             onClick={(event) => {
                                                     this.setState({showSmartView: true});
                                                 }
@@ -31,7 +43,8 @@ export default class GoogleMapComponent extends Component {
                         ></i> :
                         (this.state.showSmartView) ?
                         <i class="fa fa-caret-up px-2"
-                            aria-hidden="true" 
+                            aria-hidden="true"
+                            style={{cursor: "pointer"}} 
                             onClick={(event) => {
                                                 this.setState({showSmartView: false, showAdvancedView: false});
                                                 }
@@ -40,6 +53,7 @@ export default class GoogleMapComponent extends Component {
                     : "" }
                     <i className="fa fa-times-circle px-2"  
                         aria-hidden="true" 
+                        style={{cursor: "pointer"}}
                         onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.googleMapIndex, 1); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -62,6 +76,7 @@ export default class GoogleMapComponent extends Component {
                                 } 
                     ></i> */}
                     <i className="fa fa-clone px-2" 
+                        style={{cursor: "pointer"}}
                         onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.googleMapIndex, 0, {"field_name": "googlemap"}); 
                                             this.context.setDisplayComponents(this.context.displayComponents);

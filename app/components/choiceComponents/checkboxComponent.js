@@ -17,14 +17,27 @@ export default class CheckboxComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded mx-auto my-auto" id="text">
-                <div className="float-left">
-                    <label className="px-2" for="checkbox"><i className="fa fa-check-square float-left ml-3 mr-3" aria-hidden="true"></i><b>Checkbox</b></label><br></br>
+            <div className="row border rounded mx-auto my-auto" id="text">
+                <div className="col-md-10 float-left nopadding"
+                    style={{cursor: "pointer"}}
+                    onClick={(event)=>{ 
+                        if(this.state.showSmartView) {
+                                this.setState({showSmartView: false})
+                                this.setState({showAdvancedView: false})
+                            }
+                            else {
+                                this.setState({showSmartView: true})
+                            }
+                        }
+                    }
+                >                
+                    <label className="nopadding" for="checkbox"><i className="fa fa-check-square float-left ml-3 mr-3" aria-hidden="true"></i><b>Checkbox</b></label><br></br>
                 </div>
-                <div className="float-right d-flex flex-row-reverse">
+                <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
                         <i class="fa fa-caret-down px-2"
                             aria-hidden="true" 
+                            style={{cursor: "pointer"}}
                             onClick={(event) => {
                                                     this.setState({showSmartView: true});
                                                 }
@@ -33,6 +46,7 @@ export default class CheckboxComponent extends Component {
                         (this.state.showSmartView) ?
                         <i class="fa fa-caret-up px-2"
                             aria-hidden="true" 
+                            style={{cursor: "pointer"}}
                             onClick={(event) => {
                                                 this.setState({showSmartView: false, showAdvancedView: false});
                                                 }
@@ -41,6 +55,7 @@ export default class CheckboxComponent extends Component {
                     : "" }
                     <i className="fa fa-times-circle px-2" 
                         aria-hidden="true" 
+                        style={{cursor: "pointer"}}
                         onClick={(event) => {
                                                 this.context.displayComponents.splice(this.props.checkboxIndex, 1); 
                                                 this.context.setDisplayComponents(this.context.displayComponents);
@@ -63,6 +78,7 @@ export default class CheckboxComponent extends Component {
                                 } 
                     /> */}
                     <i className="fa fa-clone px-2" 
+                        style={{cursor: "pointer"}}
                         onClick={(event) => {
                                                 this.context.displayComponents.splice(this.props.checkboxIndex, 0, {"field_name": "checkbox"}); 
                                                 this.context.setDisplayComponents(this.context.displayComponents);

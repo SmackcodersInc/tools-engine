@@ -16,13 +16,27 @@ export default class TextFieldComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded mx-auto my-auto" id="text">
-                <div className="float-left">
-                    <label className="px-2" for="textfield"> <svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg><b>Text Field</b></label><br></br>
+            <div className="row border rounded mx-auto my-auto nopadding" id="text">
+                <div className="col-md-10 float-left nopadding"
+                        style={{cursor: "pointer"}}
+                        onClick={(event)=>{ 
+                            if(this.state.showSmartView) {
+                                this.setState({showSmartView: false});
+                                this.setState({showAdvancedView: false});
+                            }
+                            else {
+                                this.setState({showSmartView: true});                                
+                            }
+                        }
+                    }
+                >        
+                    <label className="nopadding" for="textfield"> <svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg><b>Text Field</b></label><br></br>
                 </div>
-                <div className="float-right d-flex flex-row-reverse">
+                
+                <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
                     <i class="fa fa-caret-down px-2"
+                        style={{cursor: "pointer"}}
                         aria-hidden="true" 
                         onClick={(event) => {
                                                 this.setState({showSmartView: true});
@@ -31,14 +45,17 @@ export default class TextFieldComponent extends Component {
                     ></i> :
                     (this.state.showSmartView) ?
                     <i class="fa fa-caret-up px-2"
+                        style={{cursor: "pointer"}}
                         aria-hidden="true" 
                         onClick={(event) => {
-                                               this.setState({showSmartView: false, showAdvancedView: false});
+                                            this.setState({showSmartView: false, showAdvancedView: false});
                                             }
                                 }
                     ></i>
                     : "" }
-                    <i className="fa fa-times-circle px-2"  
+            
+                    <i className="fa fa-times-circle px-2" 
+                        style={{cursor: "pointer"}} 
                         aria-hidden="true" 
                         onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.textFieldIndex, 1); 
@@ -61,14 +78,16 @@ export default class TextFieldComponent extends Component {
                                             }
                                 } 
                     ></i> */}
-                    <i className="fa fa-clone px-2" 
+                    <i className="fa fa-clone px-2"
+                        style={{cursor: "pointer"}} 
                         onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.textFieldIndex, 0, {"field_name": "textfield"}); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
                                         }
                                 }
                     ></i>
-                </div>                
+                </div> 
+                               
                 <br></br>
                 {/* <input 
                     type="text" 
@@ -139,7 +158,6 @@ export default class TextFieldComponent extends Component {
                                         } 
                             /><br></br>
                         </div>
-                        
                         <span>------------------Advanced </span>
                             {(!this.state.showAdvancedView) ?
                                 <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>

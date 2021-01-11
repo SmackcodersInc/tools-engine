@@ -26,13 +26,26 @@ export default class TextAreaComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded mx-auto my-auto" id="text">
-                <div className="float-left">
-                    <label className="px-2" for="textarea"><i className="fa fa-bars float-left ml-3 mr-3" aria-hidden="true"></i><b>Text Area</b></label><br></br>
+            <div className="row border rounded mx-auto my-auto" id="text">
+                <div className="col-md-10 float-left nopadding"
+                    style={{cursor: "pointer"}}
+                    onClick={(event)=>{ 
+                            if(this.state.showSmartView) {
+                                this.setState({showSmartView: false})
+                                this.setState({showAdvancedView: false})
+                            }
+                            else {
+                                this.setState({showSmartView: true})
+                            }
+                        }
+                    }
+                >
+                <label className="nopadding" for="textarea"><i className="fa fa-bars float-left ml-3 mr-3" aria-hidden="true"></i><b>Text Area</b></label><br></br>
                 </div>
-                <div className="float-right d-flex flex-row-reverse">
+                <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
                         <i class="fa fa-caret-down px-2"
+                            style={{cursor: "pointer"}}
                             aria-hidden="true" 
                             onClick={(event) => {
                                                     this.setState({showSmartView: true});
@@ -41,6 +54,7 @@ export default class TextAreaComponent extends Component {
                         ></i> :
                         (this.state.showSmartView) ?
                         <i class="fa fa-caret-up px-2"
+                            style={{cursor: "pointer"}}
                             aria-hidden="true" 
                             onClick={(event) => {
                                                 this.setState({showSmartView: false, showAdvancedView: false});
@@ -49,7 +63,8 @@ export default class TextAreaComponent extends Component {
                         ></i>
                     : "" }
                     <i className="fa fa-times-circle float-right px-2" 
-                        aria-hidden="true" 
+                        aria-hidden="true"
+                        style={{cursor: "pointer"}} 
                         onClick={(event)=>{
                                             this.context.displayComponents.splice(this.props.textAreaIndex, 1); 
                                             this.context.setDisplayComponents(this.context.displayComponents); 
@@ -71,7 +86,8 @@ export default class TextAreaComponent extends Component {
                                             }
                                 }
                     ></i> */}
-                    <i className="fa fa-clone float-right px-2" 
+                    <i className="fa fa-clone float-right px-2"
+                        style={{cursor: "pointer"}} 
                         onClick={(event) => {
                                                 this.context.displayComponents.splice(this.props.textAreaIndex, 0, {"field_name": "textarea"}); 
                                                 this.context.setDisplayComponents(this.context.displayComponents); 
