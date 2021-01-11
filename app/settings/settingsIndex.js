@@ -955,7 +955,7 @@ export default class SettingsIndex extends Component {
                     <button 
                         type="button" 
                         class="btn btn-secondary"
-                        style={{backgroundColor: (this.state.active === "yes") ? "#00a699" : "lightgray",color: "white"}}
+                        style={{backgroundColor: (this.state.active === "yes") ? "rgb(185, 15, 15)" : "lightgray",color: "white"}}
                         onClick={(event)=>{
                                         this.setState({active: "yes"}); 
                                         this.context.activeField = 1; 
@@ -969,7 +969,7 @@ export default class SettingsIndex extends Component {
                     <button 
                         type="button" 
                         className="btn btn-secondary"
-                        style={{backgroundColor: (this.state.active === "no") ? "#00a699" : "lightgray",color: "white"}}
+                        style={{backgroundColor: (this.state.active === "no") ? "rgb(185, 15, 15)" : "lightgray",color: "white"}}
                         onClick={(event)=>{
                                         this.setState({active: "no"}); 
                                         this.context.activeField = 0; 

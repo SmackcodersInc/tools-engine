@@ -1638,7 +1638,7 @@ export default class Index extends Component {
                                 {(this.context.themeCode !== "") ?
                                 <div className="row flex-column border rounded mt-2" style={{width:"508px"}}>                               
                                     <div className="col-md-12 nopadding">
-                                    <h6 className="mt-2 ml-2">Theme Code</h6>
+                                    <h5 className="text-center" style={{backgroundColor:"#00a699",color:"white"}}>Theme Code</h5>
                                     {/* <hr/> */}
                                     {Object.keys(this.context.themeCode).map((themeCode, index) => {
                                         return(
