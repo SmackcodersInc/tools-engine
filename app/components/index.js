@@ -1636,7 +1636,7 @@ export default class Index extends Component {
                                     <LocationIndex/>
                                 </div>
                                 {(this.context.themeCode !== "") ?
-                                <div className="row flex-column border rounded mt-2">                               
+                                <div className="row flex-column border rounded mt-2 scroll-theme-code">                               
                                     <div className="col-md-12 nopadding">
                                     <h6 className="mt-2 ml-2">Theme Code</h6>
                                     {/* <hr/> */}

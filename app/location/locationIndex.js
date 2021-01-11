@@ -339,8 +339,11 @@ export default class LocationIndex extends Component {
                             return(
                             <div className="row col-md-12 d-flex mt-2 mb-2 ml-2 mr-2">
                                 <div className="col-md-3">
-                                    <Select  
+                                    <Select
                                             Style={{borderRadius: "20px"}} 
+                                            // components={{
+                                            //     IndicatorSeparator: () => null
+                                            // }}
                                             value={this.context.locationRuleArray[indexRuleArray].locationRule[indexTableArray]} 
                                             options={this.context.locationRuleArray[indexRuleArray].locationRuleOptions} 
                                             onChange={(event)=>{    
