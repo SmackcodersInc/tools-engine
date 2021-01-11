@@ -25,6 +25,20 @@ export default class FileComponent extends Component {
         ];
     }
 
+    componentDidMount(){
+        if(this.context.displayComponents[this.props.fileIndex]["radiobuttonFileArray"] == undefined){
+            this.context.displayComponents[this.props.fileIndex]["radiobuttonFileArray"] = true; 
+            this.context.displayComponents[this.props.fileIndex]["radiobuttonFileUrl"] = false; 
+            this.context.displayComponents[this.props.fileIndex]["radiobuttonFileId"] = false; 
+            this.context.displayComponents[this.props.fileIndex]["fileReturnFormat"] = [
+                { "fileArray": this.context.displayComponents[this.props.fileIndex]["radiobuttonFileArray"] },
+                { "fileUrl": this.context.displayComponents[this.props.fileIndex]["radiobuttonFileUrl"] },
+                { "fileId": this.context.displayComponents[this.props.fileIndex]["radiobuttonFileId"] }
+            ]
+            this.context.setDisplayComponents(this.context.displayComponents);
+        }
+    }
+
     render() {
         return(
             <div className="border rounded mx-auto my-auto" id="text">
@@ -186,7 +200,8 @@ export default class FileComponent extends Component {
                                         className="mt-1 ml-2"
                                         id="filearrayreturnvalue" 
                                         value="fileidarrayreturnvalue"
-                                        checked={this.context.displayComponents[this.props.fileIndex]["radiobuttonFileArray"]} 
+                                        //checked={this.context.displayComponents[this.props.fileIndex]["radiobuttonFileArray"]} 
+                                        checked={(this.context.displayComponents[this.props.fileIndex]["radiobuttonFileArray"] == undefined) ? true : this.context.displayComponents[this.props.fileIndex]["radiobuttonFileArray"] } 
                                         onClick={(event) => { 
                                                             if(event.target.checked){
                                                                 this.context.displayComponents[this.props.fileIndex]["radiobuttonFileArray"] = event.target.checked; 

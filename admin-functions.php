@@ -45,6 +45,8 @@ class Admin
 		add_action('current_screen',array(self::$instance, 'current_screen'));
 		add_action('admin_enqueue_scripts',array($this,'enqueueAdminScripts'));
 
+		add_filter('manage_edit-ultimate-field-group_columns',			array(self::$instance, 'smack_group_columns'), 10, 1);
+		add_action('manage_ultimate-field-group_posts_custom_column',	array(self::$instance, 'smack_group_columns_html'), 10, 2);
 	}
 
 	/**
@@ -139,20 +141,38 @@ class Admin
 			'Ultimate Custom Fields', 
 			'manage_options', 
 			'ultimate-custom-fields-admin-menu',
-			array($this,'display_plugin_admin_page'));
+			array($this,'display_plugin_admin_page')	
+		);
 		add_submenu_page('ultimate-custom-fields-admin-menu', 'Field Groups','Field Groups', "administrator", 'edit.php?post_type=ultimate-field-group' );
 		add_submenu_page('ultimate-custom-fields-admin-menu', 'Add New','Add New', "administrator", 'post-new.php?post_type=ultimate-field-group' );		
 	}
 
 
 	public function display_plugin_admin_page(){
-		?><div id='wp-ultimate-custom-fields'>custom fields</div><?php
+		wp_redirect(admin_url(). 'edit.php?post_type=ultimate-field-group');
 	}
 
 	public function current_screen() {
 		self::$instance->admin_head();
 		global $wp_post_statuses;
 		$wp_post_statuses['publish']->label_count = _n_noop( 'Active <span class="count">(%s)</span>', 'Active <span class="count">(%s)</span>', 'smack-custom-fields' );
+	}
+
+	public function smack_group_columns( $columns ) {
+		return array(
+			'cb'	 				=> '<input type="checkbox" />',
+			'title' 				=> __('Title', 'smack'),
+			'smack-fg-count' 		=> __('Fields', 'smack'),
+			'date'					=> __('Date', 'smack'),
+		);	
+	}
+
+	public function smack_group_columns_html( $column, $post_id ) {
+		if( $column == 'smack-fg-count' ) {	
+			global $wpdb;
+			$count = $wpdb->get_var("SELECT count(*) FROM {$wpdb->prefix}posts WHERE post_parent = $post_id AND post_type = 'smack-field' ");
+			echo esc_html( $count );
+        }
 	}
 
 	/**

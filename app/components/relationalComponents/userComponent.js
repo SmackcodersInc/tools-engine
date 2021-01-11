@@ -28,6 +28,20 @@ export default class UserComponent extends Component {
         ];
     }
 
+    componentDidMount(){
+        if(this.context.displayComponents[this.props.userIndex]["radiobuttonUserArray"] == undefined){
+            this.context.displayComponents[this.props.userIndex]["radiobuttonUserArray"] = true; 
+            this.context.displayComponents[this.props.userIndex]["radiobuttonUserObject"] = false; 
+            this.context.displayComponents[this.props.userIndex]["radiobuttonUserId"] = false;
+            this.context.displayComponents[this.props.userIndex]["userRadioButtonReturnFormat"]=[
+                {"userarray": this.context.displayComponents[this.props.userIndex]["radiobuttonUserArray"]},
+                {"userobject": this.context.displayComponents[this.props.userIndex]["radiobuttonUserObject"]},
+                {"userid": this.context.displayComponents[this.props.userIndex]["radiobuttonUserId"]},
+            ];  
+            this.context.setDisplayComponents(this.context.displayComponents);
+        }
+    }
+
     render() {
         return(
             <div className="border rounded mx-auto my-auto" id="text">
@@ -248,7 +262,8 @@ export default class UserComponent extends Component {
                                     className="ml-1 mt-1" 
                                     id="valuereturnvalue" 
                                     value="valuereturnvalue"
-                                    checked={this.context.displayComponents[this.props.userIndex]["radiobuttonUserArray"]} 
+                                    //checked={this.context.displayComponents[this.props.userIndex]["radiobuttonUserArray"]} 
+                                    checked={(this.context.displayComponents[this.props.userIndex]["radiobuttonUserArray"] == undefined) ? true : this.context.displayComponents[this.props.userIndex]["radiobuttonUserArray"] } 
                                     onClick={(event) => { 
                                                             if(event.target.checked){
                                                                 this.context.displayComponents[this.props.userIndex]["radiobuttonUserArray"] = event.target.checked; 

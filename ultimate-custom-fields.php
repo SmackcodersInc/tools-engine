@@ -63,7 +63,7 @@ function smack_field_shortcode_function($atts){
 	global $post;
 	global $wpdb;
 
-	$theme_obj = SmackThemeFunctions::getInstance();
+	$theme_obj = UCFFunctions::getInstance();
 	$result = $theme_obj->returnFieldValues($post->ID, $field, 'string');
 	return $result;
 }
