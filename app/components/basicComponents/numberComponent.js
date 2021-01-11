@@ -16,18 +16,21 @@ export default class NumberComponent extends Component {
 
     render() {
         return(
-            <div className="border rounded mx-auto my-auto" id="text"
-                onClick={(event)=>{ 
-                    if(this.state.showSmartView) {
-                        this.setState({showSmartView: false})
+            <div className="border rounded mx-auto my-auto" id="text">
+                <div
+                    onClick={(event)=>{ 
+                            if(this.state.showSmartView) {
+                                this.setState({showSmartView: false})
+                            }
+                            else {
+                                this.setState({showSmartView: true})
+                            }
+                        }
                     }
-                    else {
-                        this.setState({showSmartView: true})
-                    }
-                }
-            }>
-                <div className="float-left">
-                    <label className="px-2" for="number"><i className="fa fa-tencent-weibo float-left ml-3 mr-3" aria-hidden="true"></i> <b>Number</b></label><br></br>
+                >                
+                    <div className="float-left">
+                        <label className="px-2" for="number"><i className="fa fa-tencent-weibo float-left ml-3 mr-3" aria-hidden="true"></i> <b>Number</b></label><br></br>
+                    </div>
                 </div>
                 <div className="float-right d-flex flex-row-reverse">
                     {(!this.state.showSmartView) ?
