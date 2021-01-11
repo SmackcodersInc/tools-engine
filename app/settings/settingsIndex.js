@@ -936,12 +936,12 @@ export default class SettingsIndex extends Component {
                         }}>
                             {(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}
                     </button> 
-                    <p className="float-right mt-2 mb-2 pt-1 pb-1"
+                    <p className="float-right mt-2 mb-2 pt-1 pb-1 mr-3"
                         id="update-top" 
                         style={{display: (this.context.fieldGroupNameStatus) ? "block" : "none"}}
                     >
                         Field Group Published 
-                        <i class="fa fa-times-circle-o" 
+                        <i class="fa fa-times-circle-o ml-2" 
                             aria-hidden="true"
                             id="update-top" 
                             onClick={(event)=>{ this.context.setFieldGroupNameStatus(false); }}>
