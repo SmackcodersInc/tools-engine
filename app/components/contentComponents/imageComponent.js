@@ -37,6 +37,20 @@ export default class ImageComponent extends Component {
         ];
     }
 
+    componentDidMount(){
+        if(this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"] == undefined){
+            this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"] = true; 
+            this.context.displayComponents[this.props.imageIndex]["radiobuttonImageUrl"] = false; 
+            this.context.displayComponents[this.props.imageIndex]["radiobuttonImageId"] = false; 
+            this.context.displayComponents[this.props.imageIndex]["imageReturnFormat"] = [
+                { "imageArray": this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"] },
+                { "imageUrl": this.context.displayComponents[this.props.imageIndex]["radiobuttonImageUrl"] },
+                { "imageId": this.context.displayComponents[this.props.imageIndex]["radiobuttonImageId"] }
+            ]
+            this.context.setDisplayComponents(this.context.displayComponents);
+        }
+    }
+
     render() {
         return(
             <div className="row border rounded mx-auto my-auto" id="text">
@@ -213,7 +227,7 @@ export default class ImageComponent extends Component {
                                         className="mt-1"
                                         id="imagearrayreturnvalue" 
                                         value="imagearrayreturnvalue" 
-                                        checked={this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"]} 
+                                        checked={(this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"] == undefined) ? true : this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"] } 
                                         onClick={(event) => { 
                                                             if(event.target.checked){
                                                                 this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"] = event.target.checked; 

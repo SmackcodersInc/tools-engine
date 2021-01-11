@@ -49,6 +49,16 @@ export default class TaxonomyComponent extends Component {
 
     componentDidMount () {
         this.getTaxonomyType();
+
+        if(this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermObject"] == undefined){
+            this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermObject"] = true; 
+            this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermId"] = false; 
+            this.context.displayComponents[this.props.taxonomyIndex]["taxonomyObject"] = [
+                {"termobject": this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermObject"] }, 
+                {"termid": this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermId"]} 
+            ];
+            this.context.setDisplayComponents(this.context.displayComponents);
+        }
     }
 
     async getTaxonomyType() {
@@ -334,14 +344,15 @@ export default class TaxonomyComponent extends Component {
                                     </label>
                                 </div>
                             </div> */}
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
+                            <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
                                 <input 
                                     type="radio" 
                                     className="ml-1 mt-1" 
                                     id="taxonomytermobject" 
                                     value="taxonomytermobject"
-                                    checked={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermObject"]} 
+                                    //checked={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermObject"]} 
+                                    checked={(this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermObject"] == undefined) ? true : this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermObject"] } 
                                     onClick={(event) => { 
                                                             if(event.target.checked){ 
                                                                 this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermObject"] = event.target.checked; 
@@ -378,7 +389,7 @@ export default class TaxonomyComponent extends Component {
                                             }
                                 />
                                 <label for="taxonomytermid">Term ID</label>
-                            </div> */}
+                            </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
                                 <div className="col-md-8 mx-auto my-auto">

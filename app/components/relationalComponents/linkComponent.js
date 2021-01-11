@@ -14,6 +14,18 @@ export default class LinkComponent extends Component {
         }
     }
 
+    componentDidMount(){
+        if(this.context.displayComponents[this.props.linkIndex]["linkLinkArray"] == undefined){
+            this.context.displayComponents[this.props.linkIndex]["linkLinkArray"] = true; 
+            this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"] = false; 
+            this.context.displayComponents[this.props.linkIndex]["linkReturnValue"] = [ 
+                {"linkarray": this.context.displayComponents[this.props.linkIndex]["linkLinkArray"]}, 
+                {"linkurl": this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"]} 
+            ]; 
+            this.context.setDisplayComponents(this.context.displayComponents);
+        }
+    }
+
     render() {
         return(
             <div className="row border rounded mx-auto my-auto" id="text">
@@ -189,18 +201,18 @@ export default class LinkComponent extends Component {
                                         className="mt-1 ml-2"
                                         id="linkarray"  
                                         value="linkarray"
-                                        checked={ this.context.displayComponents[this.props.linkIndex]["linkLinkArray"] } 
+                                       // checked={ this.context.displayComponents[this.props.linkIndex]["linkLinkArray"] } 
+                                        checked={(this.context.displayComponents[this.props.linkIndex]["linkLinkArray"] == undefined) ? true : this.context.displayComponents[this.props.linkIndex]["linkLinkArray"] } 
                                         onClick={(event) => {
                                                                 if(event.target.checked){ 
                                                                     this.context.displayComponents[this.props.linkIndex]["linkLinkArray"] = event.target.checked; 
                                                                     this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"] = false; 
-                                                                    this.context.setDisplayComponents(this.context.displayComponents);
                                                                     this.context.displayComponents[this.props.linkIndex]["linkReturnValue"] = [ 
                                                                         {"linkarray": this.context.displayComponents[this.props.linkIndex]["linkLinkArray"]}, 
                                                                         {"linkurl": this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"]} 
                                                                     ]; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
                                                                     console.log("Display Components", this.context.displayComponents);
-                                                                    
                                                                 } 
                                                             }
                                                 } 
@@ -216,14 +228,13 @@ export default class LinkComponent extends Component {
                                         checked={ this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"] } 
                                         onClick={(event) => {
                                                                 if(event.target.checked) { 
-                                                                     
                                                                     this.context.displayComponents[this.props.linkIndex]["linkLinkArray"] = false;
                                                                     this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"] = event.target.checked; 
-                                                                    this.context.setDisplayComponents(this.context.displayComponents);
                                                                     this.context.displayComponents[this.props.linkIndex]["linkReturnValue"] = [ 
                                                                         {"linkarray": this.context.displayComponents[this.props.linkIndex]["linkLinkArray"]}, 
                                                                         {"linkurl": this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"]} 
                                                                     ]; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
                                                                     console.log("Display Components", this.context.displayComponents);
                                                                 } 
                                                             }

@@ -21,11 +21,11 @@ export default class TextFieldComponent extends Component {
                         style={{cursor: "pointer"}}
                         onClick={(event)=>{ 
                             if(this.state.showSmartView) {
-                                this.setState({showSmartView: false})
-                                this.setState({showAdvancedView: false})
+                                this.setState({showSmartView: false});
+                                this.setState({showAdvancedView: false});
                             }
                             else {
-                                this.setState({showSmartView: true})
+                                this.setState({showSmartView: true});                                
                             }
                         }
                     }
@@ -158,7 +158,6 @@ export default class TextFieldComponent extends Component {
                                         } 
                             /><br></br>
                         </div>
-                        
                         <span>------------------Advanced </span>
                             {(!this.state.showAdvancedView) ?
                                 <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>

@@ -2,7 +2,7 @@
 
 namespace Smackcoders\ULTIMATECF;
 
-class SmackThemeFunctions {
+class UCFFunctions {
     private static $instance = null;
 
     public static function getInstance() {
@@ -199,16 +199,9 @@ class SmackThemeFunctions {
                     $get_value = $user_arr;
                 }
                 elseif($get_content['return_format'][1]['userobject']){
-                    $temp = 0;
+                    $user_arr = [];
                     foreach($get_value as $user_id){
-                        $user_details = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}users WHERE ID = $user_id",ARRAY_A);
-            
-                        $user_arr[$temp]->user_login = $user_details[0]['user_login'];
-                        $user_arr[$temp]->user_nicename = $user_details[0]['user_nicename'];
-                        $user_arr[$temp]->user_email = $user_details[0]['user_email'];
-                        $user_arr[$temp]->display_name = $user_details[0]['display_name'];
-                        $user_arr[$temp]->id = $user_details[0]['ID'];
-                        $temp++;
+                        $user_arr[] = get_user_by('ID',$user_id);
                     }
                     $get_value = $user_arr;
                 }
@@ -229,6 +222,20 @@ class SmackThemeFunctions {
                 }
                 elseif($get_content['return_value'][1]['linkurl']){
                     $get_value = $get_value[0]['url'];
+                }
+            }
+        }
+        elseif($get_type == 'taxonomy'){
+            if(!empty($get_content['return_value'])){
+                if($get_content['return_value'][0]['termobject']){
+                    $term_arr = [];
+                    foreach($get_value as $term_id){
+                        $term_arr[] = get_term($term_id);
+                    }
+                    $get_value = $term_arr;
+                }
+                elseif($get_content['return_value'][1]['termid']){
+                    $get_value = $get_value;
                 }
             }
         }
@@ -275,4 +282,4 @@ class SmackThemeFunctions {
     }
 }
 
-SmackThemeFunctions::getInstance();
+UCFFunctions::getInstance();
