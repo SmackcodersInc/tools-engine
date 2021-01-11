@@ -414,7 +414,7 @@ export default class LocationIndex extends Component {
                             )})}                                                          
                                                 
                         
-                        <h6 className="ml-3">or</h6>                               
+                        <h6 className="ml-4">or</h6>                               
                     
                     </div>
                     

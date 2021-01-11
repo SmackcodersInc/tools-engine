@@ -1489,19 +1489,19 @@ export default class Index extends Component {
                                 <div className="d-flex">
                                     <div className="col-md-4 nopadding">
                                         <ul className="nav nav-pills flex-column mt-2">
-                                            <li class="nav-item mr-3">
+                                            <li class="nav-item mr-2">
                                                 <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false }); this.setState({ selected: getItems(["Text", "TextArea", "Wysiwyg", "Number"]), selected1:  getItems(["Email", "Image", "Gallery"]) }); }}>Basic</a>
                                             </li>
-                                            <li class="nav-item mr-3">
+                                            <li class="nav-item mr-2">
                                                 <a className={`nav-link ${(this.state.showAdvancedFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: true, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Google Map", "File", "oEmbed", "Color Picker"]), selected1: getItems(["DateTime Picker", "Range", "Password"]) }); }}>Advanced</a>
                                             </li>
-                                            <li class="nav-item mr-3">
+                                            <li class="nav-item mr-2">
                                                 <a className={`nav-link ${(this.state.showOptionsFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: true, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Select", "Checkbox", "Radio Button"]), selected1: getItems(["Button Group", "True/False"]) }); }} >Options</a>
                                             </li>
-                                            <li class="nav-item mr-3">
+                                            <li class="nav-item mr-2">
                                                 <a className={`nav-link ${(this.state.showRelationshipFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: true, showLayoutFields: false}); this.setState({selected: getItems(["Link", "Post Object", "Url"]), selected1: getItems(["Relationship", "Taxonomy", "User"]) }); }}>Relationship</a>
                                             </li>
-                                            <li class="nav-item mr-3">
+                                            <li class="nav-item mr-2">
                                                 <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Accordion"]), selected1: getItems(["Group", "Tab"]) }); }}>Layout</a>
                                             </li>
                                         </ul>
@@ -1632,18 +1632,18 @@ export default class Index extends Component {
                                     </div>                                                        
                                 </div>
                             </div>
-                                <div className="row">
+                                <div className="row" style={{width:"508px"}}>
                                     <LocationIndex/>
                                 </div>
                                 {(this.context.themeCode !== "") ?
-                                <div className="row flex-column border rounded mt-2">                               
+                                <div className="row flex-column border rounded mt-2" style={{width:"508px"}}>                               
                                     <div className="col-md-12 nopadding">
                                     <h6 className="mt-2 ml-2">Theme Code</h6>
                                     {/* <hr/> */}
                                     {Object.keys(this.context.themeCode).map((themeCode, index) => {
                                         return(
                                             <div className="row col-md-12 nopadding">
-                                                <div className="col-md-12 justify-content-between">
+                                                <div className="col-md-12 justify-content-between" style={{backgroundColor: (index % 2 == 0) ? "white" : "#cce2e0"}}>
                                                     <h2 className="float-left">{themeCode}</h2>                                                                                              
                                                     {(!this.state.showThemeCode[index]) ? 
                                                     <i class="fa fa-caret-down float-right fa-lg px-2 py-2 mx-1 my-1"
