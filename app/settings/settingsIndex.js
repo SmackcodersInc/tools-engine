@@ -951,7 +951,7 @@ export default class SettingsIndex extends Component {
             : 
             (this.state.showActiveInactiveButton) ?            
             <div className="col-md-2 nopadding">
-                <div className="btn-group ml-3" role="group" aria-label="Basic example">
+                <div className="btn-group ml-3" role="group" aria-label="Basic example" style={{height: "34px"}}>
                     <button 
                         type="button" 
                         class="btn btn-secondary"
