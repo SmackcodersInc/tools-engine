@@ -281,16 +281,20 @@ export default class ImageComponent extends Component {
                                 <label for="imageidarrayreturnvalue">Image id</label>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Preview Size</b></label>
-                                <Select 
-                                    className="col-md-8"
-                                    options={this.optionsImagePreviewSize} 
-                                    value={this.context.displayComponents[this.props.imageIndex]["imagePreviewSize"] }
-                                    onChange={(value) => { 
-                                                        this.context.displayComponents[this.props.imageIndex]["imagePreviewSize"] = value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); }}>
-                                </Select>
+                                <div className="col-md-4">
+                                    <label className="text-left ml-3 my-auto"><b>Preview Size</b></label>
+                                </div>
+                                <div className="col-md-8">
+                                    <Select 
+                                        className="text-align-left"
+                                        options={this.optionsImagePreviewSize} 
+                                        value={this.context.displayComponents[this.props.imageIndex]["imagePreviewSize"] }
+                                        onChange={(value) => { 
+                                                            this.context.displayComponents[this.props.imageIndex]["imagePreviewSize"] = value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents); }}>
+                                    </Select>
+                                </div>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Library</b></label><br></br>

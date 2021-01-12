@@ -11,233 +11,7 @@ export default class LocationIndex extends Component {
         super(props);
 
         this.state = {
-            loading: false,
-            showFieldDetails: false,
-            rules: {
-                locationTableArray: [0],
-                locationRule: [{ label: "Post Type", value: "Post Type" }],
-                equateRule: [{ label: "is equal to", value: "is equal to"}],
-                typeRule: [{ label: "All", value: "All"}],
-                locationRuleOptions: [
-                    {
-                      label: "Post",
-                      options: [
-                        { label: "Post Type", value: "Post Type" },
-                        { label: "Post Template", value: "Post Template" },
-                        { label: "Post Status", value: "Post Status" },
-                        { label: "Post Format", value: "Post Format" },
-                        { label: "Post Category", value: "Post Category" },
-                        { label: "Post Taxonomy", value: "Post Taxonomy" },
-                        { label: "Post", value: "Post" },
-                     ]
-                    },
-                    {
-                        label: "Page",
-                        options: [                
-                          { label: "Page Template", value: "Page Template" },
-                          { label: "Page Type", value: "Page Type" },
-                          { label: "Page Parent", value: "Page Parent" },
-                          { label: "Page", value: "Page" }
-                        
-                        ]
-                    },
-                    {
-                        label: "User",
-                        options: [                
-                          { label: "Current User", value: "Current User" },
-                          { label: "Current User Role", value: "Current User Role" },
-                          { label: "User Form,", value: "User Form" },
-                          { label: "User Role", value: "User Role" }
-                        
-                        ]
-                    }, 
-                    {
-                        label: "Forms",
-                        options: [                
-                          { label: "Taxonomy", value: "Taxonomy" },
-                          { label: "Attachment", value: "Attachment" },
-                          { label: "Comment", value: "Comment" },
-                          { label: "Widget", value: "Widget" },
-                          { label: "Menu", value: "Menu" },
-                          { label: "Menu Item", value: "Menu Item" }                
-                        ]
-                    },
-                ],
-                equateOptions: [
-                    {
-                        options: [
-                            { label: "is equal to", value: "is equal to"},
-                            {label: "is not equal to", value: "is not equal to"}
-                        ]
-                    },
-                ],
-                typeOptions: [
-                    {
-                        options: [
-                            { label: "All", value: "All"},
-                            {label: "Post", value: "Post"},
-                            {label: "Page", value: "Page"},
-                            {label: "Media", value: "Media"},
-                            {label: "Field Group", value: "Field Group"},
-                            {label: "Field", value: "Field"}
-                        ]
-                    },
-                ],
-            },
-            
-            locationRuleArray: [
-                {
-                    locationTableArray: [0],
-                    locationRule: [{ label: "Post Type", value: "Post Type" }],
-                    equateRule: [{ label: "is equal to", value: "is equal to"}],
-                    typeRule: [{ label: "All", value: "All"}],
-                    locationRuleOptions: [
-                        {
-                          label: "Post",
-                          options: [
-                            { label: "Post Type", value: "Post Type" },
-                            { label: "Post Template", value: "Post Template" },
-                            { label: "Post Status", value: "Post Status" },
-                            { label: "Post Format", value: "Post Format" },
-                            { label: "Post Category", value: "Post Category" },
-                            { label: "Post Taxonomy", value: "Post Taxonomy" },
-                            { label: "Post", value: "Post" },
-                         ]
-                        },
-                        {
-                            label: "Page",
-                            options: [                
-                              { label: "Page Template", value: "Page Template" },
-                              { label: "Page Type", value: "Page Type" },
-                              { label: "Page Parent", value: "Page Parent" },
-                              { label: "Page", value: "Page" }
-                            
-                            ]
-                        },
-                        {
-                            label: "User",
-                            options: [                
-                              { label: "Current User", value: "Current User" },
-                              { label: "Current User Role", value: "Current User Role" },
-                              { label: "User Form,", value: "User Form" },
-                              { label: "User Role", value: "User Role" }
-                            
-                            ]
-                        }, 
-                        {
-                            label: "Forms",
-                            options: [                
-                              { label: "Taxonomy", value: "Taxonomy" },
-                              { label: "Attachment", value: "Attachment" },
-                              { label: "Comment", value: "Comment" },
-                              { label: "Widget", value: "Widget" },
-                              { label: "Menu", value: "Menu" },
-                              { label: "Menu Item", value: "Menu Item" }                
-                            ]
-                        },
-                    ],
-                    equateOptions: [
-                        {
-                            options: [
-                                { label: "is equal to", value: "is equal to"},
-                                {label: "is not equal to", value: "is not equal to"}
-                            ]
-                        },
-                    ],
-                    typeOptions: [
-                        {
-                            options: [
-                                { label: "All", value: "All"},
-                                {label: "Post", value: "Post"},
-                                {label: "Page", value: "Page"},
-                                {label: "Media", value: "Media"},
-                                {label: "Field Group", value: "Field Group"},
-                                {label: "Field", value: "Field"}
-                            ]
-                        },
-                    ],
-                },
-            ],
-            dataFirst: [
-                {
-                    "field_5e4f661c5c590": [
-                        {"ID": 0},
-                        {"key":  "field_5e4f661c5c590"},
-                        {"parent": 18534},
-                        {"menu_order": 0},
-                        {"save": "settings"},
-                        {"label": "new field texts"},
-                        {"name": "new_field_texts"},
-                        {"type": "text"},
-                        {"instructions": "instructions"},
-                        {"required": 1},
-                        {"default_value": "textdefaultvalue"},
-                        {"placeholder": "textPlaceholder"},
-                        {"prepend": "textPrepend"},
-                        {"append": "textAppend"},
-                        {"maxlength": 44},
-                        {"conditional_logic": 0},
-                        {"wrapper": [
-                                        {"width": 90},
-                                        {"class": 10},
-                                        {"id": 10},
-                                    ]
-                        }
-                    ]
-                },
-                {
-                    "field_5e4f661c5c591": [
-                        {"ID": 0},
-                        {"key":  "field_5e4f661c5c591"},
-                        {"parent": 18534},
-                        {"menu_order": 0},
-                        {"save": "settings"},
-                        {"label": "new field texts"},
-                        {"name": "new_field_texts"},
-                        {"type": "text"},
-                        {"instructions": "instructions"},
-                        {"required": 1},
-                        {"default_value": "textdefaultvalue"},
-                        {"placeholder": "textPlaceholder"},
-                        {"prepend": "textPrepend"},
-                        {"append": "textAppend"},
-                        {"maxlength": 44},
-                        {"conditional_logic": 0},
-                        {"wrapper": [
-                                        {"width": 90},
-                                        {"class": 10},
-                                        {"id": 10},
-                                    ]
-                        }
-                    ]
-                },
-            ],    
-            dataSecond: [
-                { "location" : [
-                        {"group_0" : [
-                            {"rule_0" : [
-                                {"param" : "post_type"},
-                                {"operator" : "=="},
-                                {"value": "post"}
-                            ]
-                            }
-                        ]
-                        },
-                    ]
-                },
-    
-                {"active": 1},
-                {"style": "default"},
-                {"position": "smack_after_title"},
-                {"label_placement": "top"},
-                {"instruction_placement": "label"},
-                {"menu_order": 0},
-                {"description": "settingsDescription"},
-                {"hide_on_screen": "yes"},               
-                {"key": "group_5e4f661093610"}
-            ],
-            
-            
+            loading: false,        
         }  
         this.selectedOption = "";      
     }
@@ -340,10 +114,11 @@ export default class LocationIndex extends Component {
                             <div className="row col-md-12 d-flex mt-2 mb-2 ml-2 mr-2">
                                 <div className="col-md-3">
                                     <Select
-                                            Style={{borderRadius: "20px"}} 
+                                            // style={{borderRadius: "5px", backgroundColor: "white"}} 
                                             // components={{
                                             //     IndicatorSeparator: () => null
                                             // }}
+                                            className="select"
                                             value={this.context.locationRuleArray[indexRuleArray].locationRule[indexTableArray]} 
                                             options={this.context.locationRuleArray[indexRuleArray].locationRuleOptions} 
                                             onChange={(event)=>{    
@@ -355,7 +130,8 @@ export default class LocationIndex extends Component {
                                     ></Select>
                                 </div>
                                 <div className="col-md-3">
-                                    <Select  
+                                    <Select 
+                                            className="select" 
                                             value={this.context.locationRuleArray[indexRuleArray].equateRule[indexTableArray]} 
                                             options={this.context.locationRuleArray[indexRuleArray].equateOptions[indexTableArray].options} 
                                             onChange={(event) => {  
@@ -367,6 +143,7 @@ export default class LocationIndex extends Component {
                                 </div>
                                 <div className="col-md-3">
                                     <Select 
+                                            className="select"
                                             value={this.context.locationRuleArray[indexRuleArray].typeRule[indexTableArray]} 
                                             options={this.context.locationRuleArray[indexRuleArray].typeOptions[indexTableArray].options} 
                                             onChange={(event) => {  
