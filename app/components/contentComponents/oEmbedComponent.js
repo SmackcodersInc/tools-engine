@@ -185,12 +185,12 @@ export default class OembedComponent extends Component {
                             </div> 
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Embed Size</b></label><br></br>
-                                <div className="d-flex">
+                                <div className="flex-column">
                                     <div>
-                                        <label className="border mb-0">width</label>
+                                        <label className="mx-auto my-auto">width</label>
                                         <input 
                                             type="number" 
-                                            size="12"
+                                            className="mr-2 ml-2"
                                             id="embedwidth" 
                                             name="embedwidth" 
                                             value={this.context.displayComponents[this.props.oEmbedIndex]["embedWidth"]}
@@ -206,13 +206,13 @@ export default class OembedComponent extends Component {
                                                     }
                                         >
                                         </input>
-                                        <label className="border mb-0 ">px</label><br></br>
+                                        <label className="mx-auto my-auto">px</label><br></br>
                                     </div>
-                                    <div className="ml-2">
-                                        <label className="border mb-0">Height</label>
+                                    <div className="mt-2">
+                                        <label className="mx-auto my-auto">Height</label>
                                         <input 
                                             type="number" 
-                                            size="12"
+                                            className="mr-2 ml-2"
                                             id="embedheight" 
                                             name="embedheight" 
                                             value={this.context.displayComponents[this.props.oEmbedIndex]["embedHeight"]}
@@ -228,7 +228,7 @@ export default class OembedComponent extends Component {
                                                     }
                                         >
                                         </input>
-                                        <label className="border mb-0 ">px</label><br></br>
+                                        <label className="mx-auto my-auto">px</label><br></br>
                                     </div>
                                 </div>
                             </div>

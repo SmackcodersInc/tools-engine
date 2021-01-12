@@ -278,7 +278,7 @@ export default class RadioButtonComponent extends Component {
                                         type="radio" 
                                         id="verticalradiobutton" 
                                         value="vericalradiobutton" 
-                                        className="mt-1 ml-2"
+                                        className="mr-2 my-auto"
                                         //checked={ this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonVertical"] } 
                                         checked={(this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonVertical"] == undefined) ? true : this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonVertical"] } 
                                         onClick={(event)=>  {
@@ -296,10 +296,10 @@ export default class RadioButtonComponent extends Component {
                                                             }
                                                 } 
                                     />
-                                    <label for="verticalradiobutton">Vertical</label>
+                                    <label className="my-auto" for="verticalradiobutton">Vertical</label>
                                     <input 
                                             type="radio" 
-                                            className="mt-1 ml-2"
+                                            className="mr-2 ml-2 my-auto"
                                             id="horizontalradiobutton" 
                                             value="horizontalradiobutton" 
                                             checked={ this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonHorizontal"] } 
@@ -318,7 +318,7 @@ export default class RadioButtonComponent extends Component {
                                                                 }
                                                     } 
                                     />
-                                    <label for="horizontalradiobutton">Horizontal</label>
+                                    <label className="my-auto" for="horizontalradiobutton">Horizontal</label>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>

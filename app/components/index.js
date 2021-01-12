@@ -688,6 +688,7 @@ export default class Index extends Component {
                 })
                 
                 this.context.setLocationRuleArray(this.context.locationRuleArray);
+                this.context.setFieldGroupFields(response.data.fields);
 
                 
                 for(var i=0; i<response.data.fields.length; i++) {
@@ -1490,8 +1491,8 @@ export default class Index extends Component {
                 <div className="row nopadding">
                     <SettingsIndex showUpdateButtonTop={true} />             
                 </div>
-                <div className="row d-flex" id="fieldgrouptitle">                    
-                    <div className="col-md-10">
+                <div className="row d-flex nopadding" id="fieldgrouptitle">                    
+                    <div className="col-md-10 nopadding">
                         <input className="form-control ml-2" type="text" id="textnewfieldgroup" placeholder="Add title" value={this.context.addNewFieldGroupName} onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
                         {/* <p className="float-right col-md-3" style={{display: (this.context.fieldGroupNameStatus) ? "block" : "none"}}>Field Group Published <i class="fa fa-times-circle-o" aria-hidden="true" onClick={(event)=>{ this.context.setFieldGroupNameStatus(false); }}></i> </p> */}
                     </div>                     

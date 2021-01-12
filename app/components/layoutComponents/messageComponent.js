@@ -187,8 +187,9 @@ export default class MessageComponent extends Component {
                         <div className="col-md-12 text-center ">
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>New Lines</b></label>
-                                <Select
-                                    className="col-md-8" 
+                                <div className="col-md-8 nopadding">
+                                    <Select 
+                                    className="text-align-left"
                                     value={ this.context.displayComponents[this.props.messageIndex]["messageNewLines"] }
                                     options={this.optionsNewLine} 
                                     onChange={(value) => { 
@@ -197,8 +198,9 @@ export default class MessageComponent extends Component {
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
-                                >
-                                </Select>
+                                    >
+                                    </Select>
+                                </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="messageescapehtml"><b>Escape HTML</b></label><br></br>

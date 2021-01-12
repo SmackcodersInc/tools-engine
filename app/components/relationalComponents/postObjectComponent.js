@@ -256,25 +256,28 @@ export default class PostObjectComponent extends Component {
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Filter by Post Type</b></label>
-                                <Select
-                                    className="col-md-8"
-                                    closeMenuOnSelect={false}
-                                    placeholder="All post types"
-                                    // defaultValue={this.optionsFilterByPostType.options[0]}
-                                    isMulti
-                                    options={this.optionsFilterByPostTypePostObject}
-                                    onChange={(options) => { 
-                                                            this.context.displayComponents[this.props.postObjectIndex]["postObjectFilterByPostType"] = options; 
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents);
-                                                        }
-                                            }
-                                />
+                                <div className="col-md-8 nopadding">
+                                    <Select 
+                                        className="text-align-left"
+                                        closeMenuOnSelect={false}
+                                        placeholder="All post types"
+                                        // defaultValue={this.optionsFilterByPostType.options[0]}
+                                        isMulti
+                                        options={this.optionsFilterByPostTypePostObject}
+                                        onChange={(options) => { 
+                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectFilterByPostType"] = options; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                            }
+                                                }
+                                    />
+                                </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Filter by Taxonomy</b></label>
-                                <Select
-                                        className="col-md-8"
+                                <div className="col-md-8 nopadding">
+                                    <Select 
+                                        className="text-align-left"
                                         closeMenuOnSelect={false}
                                         placeholder="All taxonomies"
                                         // defaultValue={this.optionsFilterByPostType.options[0]}
@@ -286,7 +289,8 @@ export default class PostObjectComponent extends Component {
                                                                 console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 }
-                                />
+                                    />
+                                </div>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null?</b></label>
@@ -338,7 +342,7 @@ export default class PostObjectComponent extends Component {
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
                                 <input 
                                     type="radio" 
-                                    className="mt-1 ml-2"
+                                    className="mr-2 my-auto"
                                     id="postobjectpostobject" 
                                     value="postobjectpostobject"
                                     //checked={this.context.displayComponents[this.props.postObjectIndex]["postObjectPostObject"]} 
@@ -357,10 +361,10 @@ export default class PostObjectComponent extends Component {
                                                         }
                                             } 
                                 />
-                                <label for="postobjectpostobject">Post Object</label>
+                                <label className="my-auto" for="postobjectpostobject">Post Object</label>
                                 <input 
                                     type="radio" 
-                                    className="mt-1 ml-2"
+                                    className="mr-2 my-auto ml-2"
                                     id="postobjectpostid" 
                                     value="postobjectpostid"
                                     checked={this.context.displayComponents[this.props.postObjectIndex]["postObjectPostId"]} 
@@ -378,7 +382,7 @@ export default class PostObjectComponent extends Component {
                                                         }
                                             } 
                                 />
-                                <label for="postobjectpostid">Post ID</label>
+                                <label className="my-auto" for="postobjectpostid">Post ID</label>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>

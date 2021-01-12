@@ -250,8 +250,9 @@ export default class TaxonomyComponent extends Component {
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Taxonomy</b></label>
-                                <Select 
-                                    className="col-md-8"
+                                <div className="col-md-8 nopadding">
+                                    <Select 
+                                    className="text-align-left"
                                     value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTaxonomy"]} 
                                     options={this.optionsRelationTaxonomy} 
                                     onChange={(value) => {
@@ -260,8 +261,9 @@ export default class TaxonomyComponent extends Component {
                                                             console.log("Display Components", this.context.displayComponents);
                                                         }
                                             }
-                                >
-                                </Select>
+                                    >
+                                    </Select>
+                                </div>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Appearance</b></label>
@@ -348,7 +350,7 @@ export default class TaxonomyComponent extends Component {
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
                                 <input 
                                     type="radio" 
-                                    className="ml-1 mt-1" 
+                                    className="mr-2 my-auto" 
                                     id="taxonomytermobject" 
                                     value="taxonomytermobject"
                                     //checked={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermObject"]} 
@@ -367,10 +369,10 @@ export default class TaxonomyComponent extends Component {
                                                         }
                                             }
                                 />
-                                <label for="taxonomytermobject">Term Object</label>
+                                <label className="my-auto" for="taxonomytermobject">Term Object</label>
                                 <input 
                                     type="radio" 
-                                    className="ml-1 mt-1" 
+                                    className="ml-2 mr-2 my-auto" 
                                     id="taxonomytermid" 
                                     value="taxonomytermid"
                                     checked={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermId"]} 
@@ -388,7 +390,7 @@ export default class TaxonomyComponent extends Component {
                                                         }
                                             }
                                 />
-                                <label for="taxonomytermid">Term ID</label>
+                                <label className="my-auto" for="taxonomytermid">Term ID</label>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>

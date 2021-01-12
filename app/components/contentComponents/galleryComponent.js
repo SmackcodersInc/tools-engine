@@ -223,7 +223,7 @@ export default class GalleryComponent extends Component {
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
                                     <input 
                                         type="radio" 
-                                        className="mt-1"
+                                        className="mx-auto my-auto"
                                         id="galleryarrayreturnvalue" 
                                         value="galleryarrayreturnvalue" 
                                         //checked={this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryArray"]} 
@@ -244,11 +244,11 @@ export default class GalleryComponent extends Component {
                                                         }
                                                 }
                                     />
-                                <label for="galleryarrayreturnvalue">Gallery Array</label>
+                                <label for="galleryarrayreturnvalue" className="mx-auto my-auto">Gallery Array</label>
                                 
                                 <input 
                                     type="radio" 
-                                    className="mt-1 ml-"
+                                    className="mx-auto my-auto"
                                     id="galleryurlreturnvalue" 
                                     value="galleryurlreturnvalue"
                                     checked={this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryUrl"]}
@@ -268,11 +268,11 @@ export default class GalleryComponent extends Component {
                                                         }
                                             } 
                                 />
-                                <label for="galleryurlreturnvalue">Gallery url</label>
+                                <label for="galleryurlreturnvalue" className="mx-auto my-auto">Gallery url</label>
                             
                                 <input 
                                     type="radio" 
-                                    className="mt-1 ml-1"
+                                    className="mx-auto my-auto"
                                     id="galleryidarrayreturnvalue" 
                                     value="galleryidarrayreturnvalue"
                                     checked={this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryId"]} 
@@ -292,33 +292,37 @@ export default class GalleryComponent extends Component {
                                                     }
                                             } 
                                 />
-                                <label for="galleryidarrayreturnvalue">Gallery id</label>
+                                <label for="galleryidarrayreturnvalue" className="mx-auto my-auto">Gallery id</label>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Preview Size</b></label>
-                                <Select 
-                                    className="col-md-8"
-                                    options={this.optionsGalleryPreviewSize} 
-                                    value={this.context.displayComponents[this.props.galleryIndex]["galleryPreviewSize"] }
-                                    onChange={(value) => { 
-                                                        this.context.displayComponents[this.props.galleryIndex]["galleryPreviewSize"] = value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); }}>
-                                </Select>
+                                <div className="col-md-8 nopadding">
+                                    <Select 
+                                        className="text-align-left"
+                                        options={this.optionsGalleryPreviewSize} 
+                                        value={this.context.displayComponents[this.props.galleryIndex]["galleryPreviewSize"] }
+                                        onChange={(value) => { 
+                                                            this.context.displayComponents[this.props.galleryIndex]["galleryPreviewSize"] = value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents); }}>
+                                    </Select>
+                                </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="galleryfiletype"><b>Allowed file types</b></label>
-                                <Select 
-                                    className="col-md-8"
-                                    options={this.optionsGalleryAllowedFileTypes} 
-                                    value={this.context.displayComponents[this.props.galleryIndex]["galleryFileType"] }
-                                    isMulti={true}
-                                    onChange={(value) => { 
-                                                        this.context.displayComponents[this.props.galleryIndex]["galleryFileType"] = value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
-                                                        }}>
-                                </Select>
+                                <div className="col-md-8 nopadding">
+                                    <Select 
+                                        className="text-align-left"
+                                        options={this.optionsGalleryAllowedFileTypes} 
+                                        value={this.context.displayComponents[this.props.galleryIndex]["galleryFileType"] }
+                                        isMulti={true}
+                                        onChange={(value) => { 
+                                                            this.context.displayComponents[this.props.galleryIndex]["galleryFileType"] = value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                            }}>
+                                    </Select>
+                                </div>
                                 <br></br>
                             </div>
                             {/* <button 
