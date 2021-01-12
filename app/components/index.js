@@ -688,6 +688,7 @@ export default class Index extends Component {
                 })
                 
                 this.context.setLocationRuleArray(this.context.locationRuleArray);
+                this.context.setFieldGroupFields(response.data.fields);
 
                 
                 for(var i=0; i<response.data.fields.length; i++) {
