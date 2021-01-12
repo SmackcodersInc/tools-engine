@@ -44,6 +44,7 @@ class FieldGroup
 		add_action('wp_ajax_sendIdAction',array(self::$instance,'editAction'),10,2);
 		add_action('wp_ajax_smack_group_add_fields',array(self::$instance,'smack_group_add_fields'));
 		add_action('wp_ajax_smack_add_groups',array(self::$instance,'smack_add_groups'));
+		add_action('wp_ajax_smack_delete_field',array(self::$instance,'smack_delete_field'));
 		add_action('wp_ajax_ultimate_group_field',array(self::$instance,'ultimate_group_field'));
 	}
 
@@ -237,7 +238,7 @@ class FieldGroup
 	   	$result['location']=$grp['location'];
 		$result['url']=$url;	
 		$result['code'] = self::$themeCodeInst->smack_theme_code($grp['ID']);
-		
+	
 		echo wp_json_encode($result);
 		wp_die();			
 	}
@@ -544,6 +545,20 @@ class FieldGroup
 	public function smack_add_groups(){
 		$result['success'] = true;
 		$result['url'] = admin_url(). 'post-new.php?post_type=ultimate-field-group';
+		echo wp_json_encode($result);
+		wp_die();
+	}
+
+	public function smack_delete_field(){
+		global $wpdb;
+		$group_name = $_POST['group_name'];
+		$field_name = $_POST['field_name'];
+
+		$get_group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'ultimate-field-group' AND post_title = '$group_name' ");
+		$get_field_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_group_id AND post_title = '$field_name' ");
+		wp_delete_post($get_field_id);
+
+		$result['success'] = true;
 		echo wp_json_encode($result);
 		wp_die();
 	}
