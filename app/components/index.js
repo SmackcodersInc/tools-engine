@@ -645,6 +645,7 @@ export default class Index extends Component {
             
             if(response.status === 200) {
                 console.log("Ajax Response", response.data);
+                this.context.setActiveField(response.data.active);
                 this.context.setUrl(response.data.url);
                 this.context.fieldGroupNameStatus = response.data.success;                
                 this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
@@ -1639,13 +1640,15 @@ export default class Index extends Component {
                                     </div>                                                        
                                 </div>
                             </div>
-                                <div className="row" style={{width:"508px"}}>
+                                <div  className="row" 
+                                    //   style={{width:"508px"}}
+                                >
                                     <LocationIndex/>
                                 </div>
                                 {(this.context.themeCode !== "") ?
                                 <div className="row flex-column border rounded mt-2 scroll-theme-code">                               
                                     <div className="col-md-12 nopadding">
-                                    <h6 className="mt-2 ml-2">Theme Code</h6>
+                                    <h5 className="text-center" style={{backgroundColor:"#00a699",color:"white"}}>Theme Code</h5>
                                     {/* <hr/> */}
                                     {Object.keys(this.context.themeCode).map((themeCode, index) => {
                                         return(

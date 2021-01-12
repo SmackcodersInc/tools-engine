@@ -1977,6 +1977,27 @@ export default class ModalComponent extends Component {
         }    
     }
 
+    async addNewGroup() {
+        var formData = new FormData();
+        formData.set('action', 'smack_add_groups');
+        
+        try {
+            const response = await axios({
+                method: 'post',
+                url: ajaxurl,
+                data: formData,
+                config: { headers: { 'Content-Type': 'multipart/form-data' } }
+            });
+            console.log("Add New Group Response", response);
+            if(response.status === 200 && response.data.success) {
+                window.open(response.data.url,"_self");
+            }
+        }
+        catch(e) {
+            console.log("Exception", e)
+        }
+    }
+
     
 
     render() {
@@ -1998,7 +2019,7 @@ export default class ModalComponent extends Component {
                     type="button" 
                     style={{backgroundColor: "#00a699",color: "white"}}
                     className="btn btn-light btn-sm border float-right text-center" 
-                    // onClick={(event)=>{ this.getGroupCustomFields(this.state.groupId)  } } 
+                    onClick={(event)=>{ this.addNewGroup(); } } 
                 >
                     Add Group
                 </button>
