@@ -334,7 +334,7 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents); 
                             console.log("Context Display Components", this.context.displayComponents); 
                         }
-                        if(result.draggableId === "Date Time Picker") {
+                        if(result.draggableId === "DateTime Picker") {
                             this.context.displayComponents.push({"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                             console.log("Context Display Components", this.context.displayComponents); 
@@ -498,7 +498,7 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents);
                             console.log("Context Display Components", this.context.displayComponents);
                         }
-                        if(result.draggableId === "Date Time Picker") {
+                        if(result.draggableId === "DateTime Picker") {
                             this.context.displayComponents.splice(destination.index, 0, {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}` });
                             this.context.setDisplayComponents(this.context.displayComponents);
                             console.log("Context Display Components", this.context.displayComponents);
@@ -1462,8 +1462,8 @@ export default class Index extends Component {
                 <div className="row nopadding">
                     <SettingsIndex showUpdateButtonTop={true} />             
                 </div>
-                <div className="row d-flex" id="fieldgrouptitle">                    
-                    <div className="col-md-10">
+                <div className="row d-flex nopadding" id="fieldgrouptitle">                    
+                    <div className="col-md-10 nopadding">
                         <input className="form-control ml-2" type="text" id="textnewfieldgroup" placeholder="Add title" value={this.context.addNewFieldGroupName} onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
                         {/* <p className="float-right col-md-3" style={{display: (this.context.fieldGroupNameStatus) ? "block" : "none"}}>Field Group Published <i class="fa fa-times-circle-o" aria-hidden="true" onClick={(event)=>{ this.context.setFieldGroupNameStatus(false); }}></i> </p> */}
                     </div>                     

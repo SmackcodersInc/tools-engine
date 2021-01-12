@@ -198,7 +198,7 @@ export default class LinkComponent extends Component {
                                 <>
                                     <input 
                                         type="radio" 
-                                        className="mt-1 ml-2"
+                                        className="mr-2 my-auto"
                                         id="linkarray"  
                                         value="linkarray"
                                        // checked={ this.context.displayComponents[this.props.linkIndex]["linkLinkArray"] } 
@@ -217,12 +217,12 @@ export default class LinkComponent extends Component {
                                                             }
                                                 } 
                                     />
-                                    <label for="linkarray">Link Array</label>
+                                    <label className="my-auto" for="linkarray">Link Array</label>
                                 </>
                                 <>
                                     <input 
                                         type="radio" 
-                                        className="mt-1 ml-2"
+                                        className="ml-2 mr-2 my-auto"
                                         id="linkurl"  
                                         value="linkurl"
                                         checked={ this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"] } 
@@ -240,7 +240,7 @@ export default class LinkComponent extends Component {
                                                             }
                                                 } 
                                     />
-                                    <label for="linkurl">Link URL</label>
+                                    <label className="my-auto" for="linkurl">Link URL</label>
                                 </>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">

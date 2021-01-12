@@ -224,7 +224,7 @@ export default class ImageComponent extends Component {
                                 
                                     <input 
                                         type="radio" 
-                                        className="mt-1"
+                                        className="mx-auto my-auto"
                                         id="imagearrayreturnvalue" 
                                         value="imagearrayreturnvalue" 
                                         checked={(this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"] == undefined) ? true : this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"] } 
@@ -244,11 +244,11 @@ export default class ImageComponent extends Component {
                                                         }
                                                 }
                                     />
-                                <label for="imagearrayreturnvalue">Image Array</label>
+                                <label for="imagearrayreturnvalue" className="mx-auto my-auto">Image Array</label>
                                 
                                 <input 
                                     type="radio" 
-                                    className="mt-1 ml-"
+                                    className="mx-auto my-auto"
                                     id="imageurlreturnvalue" 
                                     value="imageurlreturnvalue"
                                     checked={this.context.displayComponents[this.props.imageIndex]["radiobuttonImageUrl"]}
@@ -268,11 +268,11 @@ export default class ImageComponent extends Component {
                                                         }
                                             } 
                                 />
-                                <label for="imageurlreturnvalue">Image url</label>
+                                <label for="imageurlreturnvalue" className="mx-auto my-auto">Image url</label>
                             
                                 <input 
                                     type="radio" 
-                                    className="mt-1 ml-1"
+                                    className="mx-auto my-auto"
                                     id="imageidarrayreturnvalue" 
                                     value="imageidarrayreturnvalue"
                                     checked={this.context.displayComponents[this.props.imageIndex]["radiobuttonImageId"]} 
@@ -292,19 +292,21 @@ export default class ImageComponent extends Component {
                                                     }
                                             } 
                                 />
-                                <label for="imageidarrayreturnvalue">Image id</label>
+                                <label for="imageidarrayreturnvalue" className="mx-auto my-auto">Image id</label>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Preview Size</b></label>
-                                <Select 
-                                    className="col-md-8"
-                                    options={this.optionsImagePreviewSize} 
-                                    value={this.context.displayComponents[this.props.imageIndex]["imagePreviewSize"] }
-                                    onChange={(value) => { 
-                                                        this.context.displayComponents[this.props.imageIndex]["imagePreviewSize"] = value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); }}>
-                                </Select>
+                                <div className="col-md-8 nopadding">
+                                    <Select 
+                                        className="text-align-left"
+                                        options={this.optionsImagePreviewSize} 
+                                        value={this.context.displayComponents[this.props.imageIndex]["imagePreviewSize"] }
+                                        onChange={(value) => { 
+                                                            this.context.displayComponents[this.props.imageIndex]["imagePreviewSize"] = value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents); }}>
+                                    </Select>
+                                </div>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Library</b></label><br></br>
@@ -518,19 +520,19 @@ export default class ImageComponent extends Component {
                                                         }
                                             }
                                 /> */}
-
-                                <Select 
-                                    className="col-md-8"
-                                    options={this.optionsImageAllowedFileTypes} 
-                                    value={this.context.displayComponents[this.props.imageIndex]["imageFileType"] }
-                                    isMulti={true}
-                                    onChange={(value) => { 
-                                                        this.context.displayComponents[this.props.imageIndex]["imageFileType"] = value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
-                                                        }}>
-                                </Select>
-
+                                <div className="col-md-8 nopadding">
+                                    <Select 
+                                        className="text-align-left"
+                                        options={this.optionsImageAllowedFileTypes} 
+                                        value={this.context.displayComponents[this.props.imageIndex]["imageFileType"] }
+                                        isMulti={true}
+                                        onChange={(value) => { 
+                                                            this.context.displayComponents[this.props.imageIndex]["imageFileType"] = value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                            }}>
+                                    </Select>
+                                </div>
 
                                 <br></br>
                             </div>

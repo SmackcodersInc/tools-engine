@@ -245,7 +245,7 @@ export default class CheckboxComponent extends Component {
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Layout</b></label><br></br>
                                     <input 
                                             type="radio" 
-                                            className="mt-1 ml-2"
+                                            className="mr-2 my-auto"
                                             id="verticalcheckbox" 
                                             checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxVertical"] } 
                                             onClick={(event)=> {
@@ -263,10 +263,10 @@ export default class CheckboxComponent extends Component {
                                                                 }
                                                     }
                                     />
-                                    <label for="verticalcheckbox">Vertical</label>
+                                    <label className="my-auto" for="verticalcheckbox">Vertical</label>
                                     <input 
                                             type="radio" 
-                                            className="mt-1 ml-2"
+                                            className="mr-2 ml-2 my-auto"
                                             id="horizontalcheckbox" 
                                             checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxHorizontal"] }
                                             onClick={(event)=> { 
@@ -283,7 +283,7 @@ export default class CheckboxComponent extends Component {
                                                                 }
                                                     }
                                     />
-                                    <label for="horizontalcheckbox">Horizontal</label>                                   
+                                    <label className="my-auto" for="horizontalcheckbox">Horizontal</label>                                   
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Toggle</b></label>

@@ -190,7 +190,7 @@ export default class GroupComponent extends Component {
                                 
                                     <input 
                                         type="radio" 
-                                        className="mt-1"
+                                        className="mx-auto my-auto"
                                         id="grouplayoutblock" 
                                         value="grouplayoutblock"
                                         checked={this.context.displayComponents[this.props.groupIndex]["radiobuttonGroupBlock"]} 
@@ -205,11 +205,11 @@ export default class GroupComponent extends Component {
                                                         }
                                                 }
                                     />
-                                <label for="grouplayoutblock">Block</label>
+                                <label className="mx-auto my-auto" for="grouplayoutblock">Block</label>
                                 
                                 <input 
                                     type="radio" 
-                                    className="mt-1"
+                                    className="mx-auto my-auto"
                                     id="grouplayouttable" 
                                     value="grouplayouttable"
                                     checked={this.context.displayComponents[this.props.groupIndex]["radiobuttonGroupTable"]}
@@ -224,11 +224,11 @@ export default class GroupComponent extends Component {
                                                     }
                                             } 
                                 />
-                                <label for="grouplayouttable">Table</label>
+                                <label className="mx-auto my-auto" for="grouplayouttable">Table</label>
                             
                                 <input 
                                     type="radio" 
-                                    className="mt-1"
+                                    className="mx-auto my-auto"
                                     id="grouplayoutrow" 
                                     value="grouplayoutrow"
                                     checked={this.context.displayComponents[this.props.groupIndex]["radiobuttonLayoutRow"]} 
@@ -243,7 +243,7 @@ export default class GroupComponent extends Component {
                                                     }
                                             } 
                                 />
-                                <label for="grouplayoutrow">Row</label>
+                                <label className="mx-auto my-auto" for="grouplayoutrow">Row</label>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="groupsubfields"><b>Sub Fields</b></label><br></br>

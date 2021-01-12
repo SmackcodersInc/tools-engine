@@ -212,7 +212,7 @@ export default class FileComponent extends Component {
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
                                     <input 
                                         type="radio" 
-                                        className="mt-1 ml-2"
+                                        className="mx-auto my-auto"
                                         id="filearrayreturnvalue" 
                                         value="fileidarrayreturnvalue"
                                         //checked={this.context.displayComponents[this.props.fileIndex]["radiobuttonFileArray"]} 
@@ -233,11 +233,11 @@ export default class FileComponent extends Component {
                                                         }
                                                 }
                                     />
-                                <label className="mt-1" for="filearrayreturnvalue">File Array</label>
+                                <label className="mx-auto my-auto" for="filearrayreturnvalue">File Array</label>
                                 
                                 <input 
                                     type="radio" 
-                                    className="mt-1 ml-2"
+                                    className="mx-auto my-auto"
                                     id="fileurlreturnvalue" 
                                     value="fileidarrayreturnvalue" 
                                     checked={this.context.displayComponents[this.props.fileIndex]["radiobuttonFileUrl"]}
@@ -257,11 +257,11 @@ export default class FileComponent extends Component {
                                                     }
                                             } 
                                 />
-                                <label className="mt-1" for="fileurlreturnvalue">File url</label>
+                                <label className="mx-auto my-auto" for="fileurlreturnvalue">File url</label>
                             
                                 <input 
                                     type="radio" 
-                                    className="mt-1 ml-2"
+                                    className="mx-auto my-auto"
                                     id="fileidarrayreturnvalue" 
                                     value="fileidarrayreturnvalue"
                                     checked={this.context.displayComponents[this.props.fileIndex]["radiobuttonFileId"]} 
@@ -281,7 +281,7 @@ export default class FileComponent extends Component {
                                                     }
                                             } 
                                 />
-                                <label className="mt-1" for="fileidarrayreturnvalue">File id</label>
+                                <label className="mx-auto my-auto" for="fileidarrayreturnvalue">File id</label>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Library</b></label><br></br>
@@ -375,17 +375,19 @@ export default class FileComponent extends Component {
                                             }
                                 /> */}
 
-                                <Select 
-                                    className="col-md-8"
-                                    options={this.optionsAllowedFileTypes} 
-                                    value={this.context.displayComponents[this.props.fileIndex]["fileFileType"] }
-                                    isMulti={true}
-                                    onChange={(value) => { 
-                                                        this.context.displayComponents[this.props.fileIndex]["fileFileType"] = value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
-                                                        }}>
-                                </Select>
+                                <div className="col-md-8 nopadding">
+                                    <Select 
+                                        className="text-align-left"
+                                        options={this.optionsAllowedFileTypes} 
+                                        value={this.context.displayComponents[this.props.fileIndex]["fileFileType"] }
+                                        isMulti={true}
+                                        onChange={(value) => { 
+                                                            this.context.displayComponents[this.props.fileIndex]["fileFileType"] = value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                            }}>
+                                    </Select>
+                                </div>
                                 <br></br>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
