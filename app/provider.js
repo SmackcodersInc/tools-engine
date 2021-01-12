@@ -12,6 +12,7 @@ export default class AppProviderFields extends Component {
     fieldIdArray: [0],
     displayComponents: [],
     inputValue: "",
+    groupFields: [],
 
     
     showTimePicker: false,
@@ -209,6 +210,9 @@ export default class AppProviderFields extends Component {
     },
     setInputValue: (valueInput) => {
       this.setState({inputValue: valueInput});
+    },
+    setFieldGroupFields: (fieldsGroup) => {
+      this.setState({groupFields: fieldsGroup});
     },
 
     

@@ -54,73 +54,73 @@ export default class ImageComponent extends Component {
     render() {
         return(
             <div className="row border rounded mx-auto my-auto" id="text">
-                <div className="col-md-10 float-left nopadding"
-                    style={{cursor: "pointer"}}
-                    onClick={(event)=>{ 
-                        if(this.state.showSmartView) {
-                            this.setState({showSmartView: false})
-                            this.setState({showAdvancedView: false})
+                    <div className="col-md-10 float-left nopadding"
+                        style={{cursor: "pointer"}}
+                        onClick={(event)=>{ 
+                            if(this.state.showSmartView) {
+                                this.setState({showSmartView: false})
+                                this.setState({showAdvancedView: false})
+                            }
+                            else {
+                                this.setState({showSmartView: true})
+                            }
                         }
-                        else {
-                            this.setState({showSmartView: true})
-                        }
-                    }
-                }>
-                    <label className="nopadding" for="image"><i className="fa fa-picture-o float-left ml-3 mr-3" aria-hidden="true"></i> <b>Image</b></label><br></br>
-                </div>
-                <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
-                    {(!this.state.showSmartView) ?
-                        <i class="fa fa-caret-down px-2"
+                    }>
+                        <label className="nopadding" for="image"><i className="fa fa-picture-o float-left ml-3 mr-3" aria-hidden="true"></i> <b>Image</b></label><br></br>
+                    </div>
+                    <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
+                        {(!this.state.showSmartView) ?
+                            <i class="fa fa-caret-down px-2"
+                                aria-hidden="true" 
+                                style={{cursor: "pointer"}}
+                                onClick={(event) => {
+                                                        this.setState({showSmartView: true});
+                                                    }
+                                        }
+                            ></i> :
+                            (this.state.showSmartView) ?
+                            <i class="fa fa-caret-up px-2"
+                                aria-hidden="true" 
+                                style={{cursor: "pointer"}}
+                                onClick={(event) => {
+                                                    this.setState({showSmartView: false, showAdvancedView: false});
+                                                    }
+                                        }
+                            ></i>
+                        : "" }
+                        <i className="fa fa-times-circle px-2"  
                             aria-hidden="true" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
-                                                    this.setState({showSmartView: true});
-                                                }
-                                    }
-                        ></i> :
-                        (this.state.showSmartView) ?
-                        <i class="fa fa-caret-up px-2"
-                            aria-hidden="true" 
-                            style={{cursor: "pointer"}}
-                            onClick={(event) => {
-                                                this.setState({showSmartView: false, showAdvancedView: false});
-                                                }
+                                                this.context.displayComponents.splice(this.props.imageIndex, 1); 
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                            }
                                     }
                         ></i>
-                    : "" }
-                    <i className="fa fa-times-circle px-2"  
-                        aria-hidden="true" 
-                        style={{cursor: "pointer"}}
-                        onClick={(event) => {
-                                            this.context.displayComponents.splice(this.props.imageIndex, 1); 
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                        }
-                                }
-                    ></i>
-                    {/* <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
-                        aria-hidden="true" 
-                        onClick={(event) => { 
-                                                if(this.state.showCloseField) { 
-                                                    this.setState({showCloseField: false}); 
-                                                } 
-                                                else { 
-                                                    this.setState({showCloseField: true}); 
-                                                } 
-                                                (this.state.showImageComponentFields) ? 
-                                                    this.setState({showImageComponentFields: false}) : 
-                                                    this.setState({showImageComponentFields: true})
+                        {/* <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
+                            aria-hidden="true" 
+                            onClick={(event) => { 
+                                                    if(this.state.showCloseField) { 
+                                                        this.setState({showCloseField: false}); 
+                                                    } 
+                                                    else { 
+                                                        this.setState({showCloseField: true}); 
+                                                    } 
+                                                    (this.state.showImageComponentFields) ? 
+                                                        this.setState({showImageComponentFields: false}) : 
+                                                        this.setState({showImageComponentFields: true})
+                                                }
+                                    } 
+                        ></i> */}
+                        <i className="fa fa-clone px-2" 
+                            style={{cursor: "pointer"}}
+                            onClick={(event) => {
+                                                this.context.displayComponents.splice(this.props.imageIndex, 0, {"field_name": "image"}); 
+                                                this.context.setDisplayComponents(this.context.displayComponents);
                                             }
-                                } 
-                    ></i> */}
-                    <i className="fa fa-clone px-2" 
-                        style={{cursor: "pointer"}}
-                        onClick={(event) => {
-                                            this.context.displayComponents.splice(this.props.imageIndex, 0, {"field_name": "image"}); 
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                        }
-                                }
-                    ></i>
-                </div>
+                                    }
+                        ></i>
+                    </div>
                 <br></br>
                 {/* <input 
                     className="form-control" 
@@ -203,7 +203,7 @@ export default class ImageComponent extends Component {
                 {(this.state.showAdvancedView) ? 
                 <div className="container bg-light">
                     <div className="row justify-content-md-center">
-                        <div className="col-md-12 text-center">
+                        <div className ="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="imageinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
@@ -504,7 +504,7 @@ export default class ImageComponent extends Component {
                                     </div>
                                 </div>
                             </div> */}
-     
+        
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="imagefiletype"><b>Allowed file types</b></label>
                                 {/* <input 

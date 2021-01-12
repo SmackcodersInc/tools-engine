@@ -645,6 +645,7 @@ export default class Index extends Component {
             
             if(response.status === 200) {
                 console.log("Ajax Response", response.data);
+                this.context.setActiveField(response.data.active);
                 this.context.setUrl(response.data.url);
                 this.context.fieldGroupNameStatus = response.data.success;                
                 this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
@@ -687,6 +688,7 @@ export default class Index extends Component {
                 })
                 
                 this.context.setLocationRuleArray(this.context.locationRuleArray);
+                this.context.setFieldGroupFields(response.data.fields);
 
                 
                 for(var i=0; i<response.data.fields.length; i++) {
@@ -1639,7 +1641,9 @@ export default class Index extends Component {
                                     </div>                                                        
                                 </div>
                             </div>
-                                <div className="row" style={{width:"508px"}}>
+                                <div  className="row" 
+                                    //   style={{width:"508px"}}
+                                >
                                     <LocationIndex/>
                                 </div>
                                 {(this.context.themeCode !== "") ?

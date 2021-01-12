@@ -761,6 +761,7 @@ export default class SettingsIndex extends Component {
                     {"type": "datetimepicker"},
                     {"instructions": (typeof this.context.displayComponents[i].dateTimePickerInstructions !== "undefined") ? this.context.displayComponents[i].dateTimePickerInstructions : "" },
                     {"required": (typeof this.context.displayComponents[i].dateTimePickerRequired !== "undefined") ? this.context.displayComponents[i].dateTimePickerRequired : "" },
+                    {"display_type": (typeof this.context.displayComponents[i].dateTimePickerDisplayType !== "undefined") ? this.context.displayComponents[i].dateTimePickerDisplayType : "" },
                     {"display_format": (typeof this.context.displayComponents[i].dateTimePickerDateMonthYearDisplayFormat !== "undefined") ? this.context.displayComponents[i].dateTimePickerDateMonthYearDisplayFormat : "" },
                     {"return_format":(typeof this.context.displayComponents[i].dateTimePickerDateMonthYearReturnFormat !== "undefined") ? this.context.displayComponents[i].dateTimePickerDateMonthYearReturnFormat : "" },
                     //{"week_starts_on": (typeof this.context.displayComponents[i].dateTimePickerWeekStartsOn !== "undefined") ? this.context.displayComponents[i].dateTimePickerWeekStartsOn : "" },
@@ -955,11 +956,10 @@ export default class SettingsIndex extends Component {
                     <button 
                         type="button" 
                         class="btn btn-secondary"
-                        style={{backgroundColor: (this.state.active === "yes") ? "rgb(185, 15, 15)" : "lightgray",color: "white"}}
+                        style={{backgroundColor: (this.context.activeField) ? "rgb(185, 15, 15)" : "lightgray", color: "white"}}
+                        value={ this.context.activeField }
                         onClick={(event)=>{
-                                        this.setState({active: "yes"}); 
-                                        this.context.activeField = 1; 
-                                        this.context.setActiveField(this.context.activeField);
+                                        this.context.setActiveField(true);
                                         console.log("Display inside active", this.context.activeField);
                                     }                                    
                                 }
@@ -969,11 +969,9 @@ export default class SettingsIndex extends Component {
                     <button 
                         type="button" 
                         className="btn btn-secondary"
-                        style={{backgroundColor: (this.state.active === "no") ? "rgb(185, 15, 15)" : "lightgray",color: "white"}}
+                        style={{backgroundColor: (!this.context.activeField) ? "rgb(185, 15, 15)" : "lightgray", color: "white"}}
                         onClick={(event)=>{
-                                        this.setState({active: "no"}); 
-                                        this.context.activeField = 0; 
-                                        this.context.setActiveField(this.context.activeField);
+                                        this.context.setActiveField(false);
                                         console.log("Display inside active", this.context.activeField);
                                     } 
                                     
@@ -985,7 +983,7 @@ export default class SettingsIndex extends Component {
             </div>
             : 
             (this.state.showUpdateButtonBottom) ?
-            <div className="col-md-12">           
+            <div className="col-md-12 mt-2">           
                 <button 
                     type="button" 
                     className="smack-btn smack-btn-primary btn-sm float-right mr-3" 

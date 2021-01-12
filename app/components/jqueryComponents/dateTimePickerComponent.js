@@ -27,6 +27,21 @@ export default class DateTimePickerComponent extends Component {
         ];
     }
 
+    componentDidMount(){
+        if(this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimeValueBoth"] == undefined){
+            this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimeValueBoth"] = true;
+            this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimeValueDate"] = false;
+            this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimeValueTime"] = false;  
+
+            this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerDisplayType"] = [ 
+                {"date": this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimeValueDate"]}, 
+                {"time": this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimeValueTime"]},
+                {"both": this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimeValueBoth"]} 
+            ]; 
+            this.context.setDisplayComponents(this.context.displayComponents);
+        }
+    }
+
     render() {
         return(
             <div className="row border rounded mx-auto my-auto" id="text">
@@ -260,7 +275,8 @@ export default class DateTimePickerComponent extends Component {
                                     className="my-auto"
                                     id="datetimetypevalue" 
                                     value="datetimeidtypevalue"
-                                    checked={this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimeValueBoth"]} 
+                                    //checked={this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimeValueBoth"]} 
+                                    checked={(this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimeValueBoth"] == undefined) ? true : this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimeValueBoth"] } 
                                     onClick={(event) => { 
                                                         if(event.target.checked){
                                                             this.context.setDateTimePicker(true);
@@ -276,6 +292,7 @@ export default class DateTimePickerComponent extends Component {
                                                                 {"time": this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimeValueTime"]},
                                                                 {"both": this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimeValueBoth"]} 
                                                             ]; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                         }
                                                         
                                                     }
