@@ -334,7 +334,7 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents); 
                             console.log("Context Display Components", this.context.displayComponents); 
                         }
-                        if(result.draggableId === "Date Time Picker") {
+                        if(result.draggableId === "DateTime Picker") {
                             this.context.displayComponents.push({"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                             console.log("Context Display Components", this.context.displayComponents); 
@@ -498,7 +498,7 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents);
                             console.log("Context Display Components", this.context.displayComponents);
                         }
-                        if(result.draggableId === "Date Time Picker") {
+                        if(result.draggableId === "DateTime Picker") {
                             this.context.displayComponents.splice(destination.index, 0, {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}` });
                             this.context.setDisplayComponents(this.context.displayComponents);
                             console.log("Context Display Components", this.context.displayComponents);
