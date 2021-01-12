@@ -606,7 +606,7 @@ export default class SettingsIndex extends Component {
                     {"filter_by_taxonomy":(typeof this.context.displayComponents[i].postObjectFilterByTaxonomy !== "undefined") ? this.context.displayComponents[i].postObjectFilterByTaxonomy : "" },
                     //{"allow_null": (typeof this.context.displayComponents[i].postObjectAllowNull !== "undefined") ? this.context.displayComponents[i].postObjectAllowNull : "" },
                     //{"select_multiple_values": (typeof this.context.displayComponents[i].postObjectSelectMultipleValues !== "undefined") ? this.context.displayComponents[i].postObjectSelectMultipleValues : "" },
-                    //{"return_format": (typeof this.context.displayComponents[i].postObjectReturnFormat !== "undefined") ? this.context.displayComponents[i].postObjectReturnFormat : "" },
+                    {"return_format": (typeof this.context.displayComponents[i].postObjectReturnFormat !== "undefined") ? this.context.displayComponents[i].postObjectReturnFormat : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i].postObjectConditionalLogic !== "undefined") ? this.context.displayComponents[i].postObjectConditionalLogic : "" },
                     //{"wrapper": (typeof this.context.displayComponents[i].postObjectAreaWrapperAttributes !== "undefined") ? this.context.displayComponents[i].postObjectAreaWrapperAttributes : "" },           
                 ]
@@ -654,7 +654,7 @@ export default class SettingsIndex extends Component {
                     //{"elements": (typeof this.context.displayComponents[i].relationshipElements !== "undefined") ? this.context.displayComponents[i].relationshipElements : "" },
                     {"minimum_posts":(typeof this.context.displayComponents[i].relationshipMinimumPosts !== "undefined") ? this.context.displayComponents[i].relationshipMinimumPosts : "" },
                     {"maximum_posts": (typeof this.context.displayComponents[i].relationshipMaximumPosts !== "undefined") ? this.context.displayComponents[i].relationshipMaximumPosts : "" },
-                    //{"return_format": (typeof this.context.displayComponents[i].relationshipReturnFormat !== "undefined") ? this.context.displayComponents[i].relationshipReturnFormat : "" },
+                    {"return_format": (typeof this.context.displayComponents[i].relationshipReturnFormat !== "undefined") ? this.context.displayComponents[i].relationshipReturnFormat : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i].relationshipConditionalLogic !== "undefined") ? this.context.displayComponents[i].relationshipConditionalLogic : "" },
                     //{"wrapper":(typeof this.context.displayComponents[i].relationshipAreaWrapperAttributes !== "undefined") ? this.context.displayComponents[i].relationshipAreaWrapperAttributes : "" },             
                 ]
@@ -678,7 +678,7 @@ export default class SettingsIndex extends Component {
                     //{"create_terms": (typeof this.context.displayComponents[i].taxonomyCreateTerms !== "undefined") ? this.context.displayComponents[i].taxonomyCreateTerms : "" },
                     //{"save_terms": (typeof this.context.displayComponents[i].taxonomySaveTerms !== "undefined") ? this.context.displayComponents[i].taxonomySaveTerms : "" },
                     //{"load_terms": (typeof this.context.displayComponents[i].taxonomyLoadTerms !== "undefined") ? this.context.displayComponents[i].taxonomyLoadTerms : "" },
-                    //{"return_value": (typeof this.context.displayComponents[i].taxonomyObject !== "undefined") ? this.context.displayComponents[i].taxonomyObject : "" },
+                    {"return_value": (typeof this.context.displayComponents[i].taxonomyObject !== "undefined") ? this.context.displayComponents[i].taxonomyObject : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i].taxonomyConditionalLogic !== "undefined") ? this.context.displayComponents[i].taxonomyConditionalLogic : "" },
                     //{"wrapper": (typeof this.context.displayComponents[i].taxonomyAreaWrapperAttributes !== "undefined") ? this.context.displayComponents[i].taxonomyAreaWrapperAttributes : "" },           
                 ]
@@ -955,12 +955,10 @@ export default class SettingsIndex extends Component {
                     <button 
                         type="button" 
                         class="btn btn-secondary"
-                        style={{backgroundColor: (this.context.activeField) ? "#00a699" : "lightgray",color: "white"}}
+                        style={{backgroundColor: (this.context.activeField) ? "rgb(185, 15, 15)" : "lightgray", color: "white"}}
                         value={ this.context.activeField }
                         onClick={(event)=>{
-                                        this.setState({active: "yes"}); 
-                                        this.context.activeField = 1; 
-                                        this.context.setActiveField(this.context.activeField);
+                                        this.context.setActiveField(true);
                                         console.log("Display inside active", this.context.activeField);
                                     }                                    
                                 }
@@ -970,11 +968,9 @@ export default class SettingsIndex extends Component {
                     <button 
                         type="button" 
                         className="btn btn-secondary"
-                        style={{backgroundColor: (!this.context.activeField) ? "#00a699" : "lightgray",color: "white"}}
+                        style={{backgroundColor: (!this.context.activeField) ? "rgb(185, 15, 15)" : "lightgray", color: "white"}}
                         onClick={(event)=>{
-                                        this.setState({active: "no"}); 
-                                        this.context.activeField = 0; 
-                                        this.context.setActiveField(this.context.activeField);
+                                        this.context.setActiveField(false);
                                         console.log("Display inside active", this.context.activeField);
                                     } 
                                     

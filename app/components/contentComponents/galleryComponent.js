@@ -37,6 +37,20 @@ export default class GalleryComponent extends Component {
         ];
     }
 
+    componentDidMount(){
+        if(this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryArray"] == undefined){
+            this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryArray"] = true; 
+            this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryUrl"] = false; 
+            this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryId"] = false; 
+            this.context.displayComponents[this.props.galleryIndex]["galleryReturnFormat"] = [
+                { "galleryArray": this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryArray"] },
+                { "galleryUrl": this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryUrl"] },
+                { "galleryId": this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryId"] }
+            ]
+            this.context.setDisplayComponents(this.context.displayComponents);
+        }
+    }
+
     render() {
         return(
             <div className="row border rounded mx-auto my-auto" id="text">
@@ -212,7 +226,8 @@ export default class GalleryComponent extends Component {
                                         className="mt-1"
                                         id="galleryarrayreturnvalue" 
                                         value="galleryarrayreturnvalue" 
-                                        checked={this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryArray"]} 
+                                        //checked={this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryArray"]} 
+                                        checked={(this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryArray"] == undefined) ? true : this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryArray"] } 
                                         onClick={(event) => { 
                                                             if(event.target.checked){
                                                                 this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryArray"] = event.target.checked; 

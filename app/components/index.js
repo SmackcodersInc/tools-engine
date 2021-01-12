@@ -884,6 +884,11 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["galleryInstructions"] = response.data.fields[i].instructions;
                         this.context.displayComponents[i]["galleryRequired"] = response.data.fields[i].required;
                         this.context.displayComponents[i]["galleryReturnFormat"] = response.data.fields[i].return_format;
+
+                        this.context.displayComponents[i]["radiobuttonGalleryArray"] = response.data.fields[i].return_format[0].galleryArray;
+                        this.context.displayComponents[i]["radiobuttonGalleryUrl"] = response.data.fields[i].return_format[1].galleryUrl;
+                        this.context.displayComponents[i]["radiobuttonGalleryId"] = response.data.fields[i].return_format[2].galleryId;
+  
                         this.context.displayComponents[i]["galleryPreviewSize"] = response.data.fields[i].preview_size;
                         // this.context.displayComponents[i]["galleryLibrary"] = response.data.fields[i].library;                        
                         // this.context.displayComponents[i]["galleryMinimum"] = response.data.fields[i].minimum;
@@ -1105,7 +1110,7 @@ export default class Index extends Component {
                         //this.context.displayComponents[i]["postObjectAllowNull"] = response.data.fields[i].allow_null; 
                         this.context.displayComponents[i]["postObjectFilterByTaxonomy"] = response.data.fields[i].filter_by_taxonomy;
                         //this.context.displayComponents[i]["postObjectSelectMultipleValues"] = response.data.fields[i].select_multiple_values; 
-                        //this.context.displayComponents[i]["postObjectReturnFormat"] = response.data.fields[i].return_format;
+                        this.context.displayComponents[i]["postObjectReturnFormat"] = response.data.fields[i].return_format;
                         // this.context.displayComponents[i]["postObjectConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["postObjectAreaWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1151,7 +1156,7 @@ export default class Index extends Component {
                         // this.context.displayComponents[i]["relationshipElements"] = response.data.fields[i].elements; 
                         this.context.displayComponents[i]["relationshipMinimumPosts"] = response.data.fields[i].minimum_posts;
                         this.context.displayComponents[i]["relationshipMaximumPosts"] = response.data.fields[i].maximum_posts;
-                        //this.context.displayComponents[i]["relationshipReturnFormat"] = response.data.fields[i].return_format;
+                        this.context.displayComponents[i]["relationshipReturnFormat"] = response.data.fields[i].return_format;
                         // this.context.displayComponents[i]["relationshipConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["relationshipAreaWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1174,7 +1179,7 @@ export default class Index extends Component {
                         // this.context.displayComponents[i]["taxonomyCreateTerms"] = response.data.fields[i].create_terms; 
                         // this.context.displayComponents[i]["taxonomySaveTerms"] = response.data.fields[i].save_terms;
                         // this.context.displayComponents[i]["taxonomyLoadTerms"] = response.data.fields[i].load_terms;
-                        //this.context.displayComponents[i]["taxonomyObject"] = response.data.fields[i].return_value;
+                        this.context.displayComponents[i]["taxonomyObject"] = response.data.fields[i].return_value;
                         // this.context.displayComponents[i]["taxonomyConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["taxonomyAreaWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1494,7 +1499,8 @@ export default class Index extends Component {
                                                 <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false }); this.setState({ selected: getItems(["Text", "TextArea", "Wysiwyg", "Number"]), selected1:  getItems(["Email", "Image", "Gallery"]) }); }}>Basic</a>
                                             </li>
                                             <li class="nav-item mr-2">
-                                                <a className={`nav-link ${(this.state.showAdvancedFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: true, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Google Map", "File", "oEmbed", "Color Picker"]), selected1: getItems(["DateTime Picker", "Range", "Password"]) }); }}>Advanced</a>
+                                                {/* <a className={`nav-link ${(this.state.showAdvancedFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: true, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Google Map", "File", "oEmbed", "Color Picker"]), selected1: getItems(["DateTime Picker", "Range", "Password"]) }); }}>Advanced</a> */}
+                                                <a className={`nav-link ${(this.state.showAdvancedFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: true, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["File", "oEmbed", "Color Picker"]), selected1: getItems(["DateTime Picker", "Range", "Password"]) }); }}>Advanced</a>
                                             </li>
                                             <li class="nav-item mr-2">
                                                 <a className={`nav-link ${(this.state.showOptionsFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: true, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Select", "Checkbox", "Radio Button"]), selected1: getItems(["Button Group", "True/False"]) }); }} >Options</a>
@@ -1503,7 +1509,8 @@ export default class Index extends Component {
                                                 <a className={`nav-link ${(this.state.showRelationshipFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: true, showLayoutFields: false}); this.setState({selected: getItems(["Link", "Post Object", "Url"]), selected1: getItems(["Relationship", "Taxonomy", "User"]) }); }}>Relationship</a>
                                             </li>
                                             <li class="nav-item mr-2">
-                                                <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Accordion"]), selected1: getItems(["Group", "Tab"]) }); }}>Layout</a>
+                                                {/* <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Accordion"]), selected1: getItems(["Group", "Tab"]) }); }}>Layout</a> */}
+                                                <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message"]), selected1: getItems([]) }); }}>Layout</a>
                                             </li>
                                         </ul>
                                     </div>
@@ -1641,7 +1648,7 @@ export default class Index extends Component {
                                 {(this.context.themeCode !== "") ?
                                 <div className="row flex-column border rounded mt-2 scroll-theme-code">                               
                                     <div className="col-md-12 nopadding">
-                                    <h6 className="mt-2 ml-2">Theme Code</h6>
+                                    <h5 className="text-center" style={{backgroundColor:"#00a699",color:"white"}}>Theme Code</h5>
                                     {/* <hr/> */}
                                     {Object.keys(this.context.themeCode).map((themeCode, index) => {
                                         return(
