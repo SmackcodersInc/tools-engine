@@ -15,6 +15,18 @@ export default class RadioButtonComponent extends Component {
         }
     }
 
+    componentDidMount(){
+        if(this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonVertical"] == undefined){
+            this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonVertical"] = true; 
+            this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonHorizontal"] = false; 
+            this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonLayout"] =  [   
+                {"vertical": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonVertical"]},
+                {"horizontal": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonHorizontal"]},
+            ]
+            this.context.setDisplayComponents(this.context.displayComponents);
+        }
+    }
+
     render() {
         return(
             <div className="row border rounded mx-auto my-auto" id="text">
@@ -267,7 +279,8 @@ export default class RadioButtonComponent extends Component {
                                         id="verticalradiobutton" 
                                         value="vericalradiobutton" 
                                         className="mt-1 ml-2"
-                                        checked={ this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonVertical"] } 
+                                        //checked={ this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonVertical"] } 
+                                        checked={(this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonVertical"] == undefined) ? true : this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonVertical"] } 
                                         onClick={(event)=>  {
                                                                 if(event.target.checked) { 
                                                                     this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonVertical"] = event.target.checked; 

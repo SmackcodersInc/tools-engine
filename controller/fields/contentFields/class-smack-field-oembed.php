@@ -38,17 +38,9 @@ class SmackFieldEmbed
 		?>
 
 		<div class="form-group">
-			<!-- <input type="hidden" id="oembed_hidden" name=<?php echo $smack_field_name?> value=<?php echo $smack_field_value?> />
-				-->
+			<input class="form-control" type="text" id="oembed_input" placeholder="Enter Url.." name="<?php echo $smack_field_name?>" value="<?php echo $smack_field_value?>" />	
 			
-				<input class="form-control" type="text" id="oembed_input" placeholder="Enter Url.." name=<?php echo $smack_field_name?> value=<?php echo $smack_field_value?> />
-				
-				<!-- <button type="button" class="embed-button-close" id="embed-button-close-id" style="float:right; margin-bottom:100px" aria-label="Close">
-					<span aria-hidden="true">&times;</span>
-				</button> -->
-		
 			<?php 
-	
 			if( $smack_field_value ) {
 				?>
 					<script>

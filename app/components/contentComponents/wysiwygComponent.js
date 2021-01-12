@@ -217,7 +217,7 @@ export default class WysiwygComponent extends Component {
                                             } 
                                 /><br></br>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Tool Bar</b></label>
                                 <Select 
                                     className="col-md-8"
@@ -231,8 +231,8 @@ export default class WysiwygComponent extends Component {
                                             }
                                 >
                                 </Select>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            </div> */}
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Tabs</b></label>
                                 <Select 
                                     className="col-md-8"
@@ -246,7 +246,7 @@ export default class WysiwygComponent extends Component {
                                             }
                                 >
                                 </Select>
-                            </div>
+                            </div> */}
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="wysiwygshowmediauploadbuttons"><b>Show Media Upload Buttons?</b></label><br></br>
                                 <div className="col-md-8 mx-auto my-auto">

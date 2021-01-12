@@ -125,16 +125,16 @@ class UltimateFields
 		//	'class'				=> '',
 			'conditional_logic'	=> false,
 			'parent'			=> 0,
-			'wrapper'			=> array()
+			//'wrapper'			=> array()
 		));
 
 		$field['ID'] = (int) $field['ID'];
 		$field['menu_order'] = (int) $field['menu_order'];
-		$field['wrapper'] = wp_parse_args($field['wrapper'], array(
-			'width'				=> '',
-			'class'				=> '',
-			'id'				=> ''
-		));
+		// $field['wrapper'] = wp_parse_args($field['wrapper'], array(
+		// 	'width'				=> '',
+		// 	'class'				=> '',
+		// 	'id'				=> ''
+		// ));
 
 		$field['_name'] = $field['name'];
 		$field['_valid'] = 1;  
