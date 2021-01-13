@@ -1,8 +1,8 @@
 <?php
 
-namespace Smackcoders\ULTIMATECF;
+namespace Smackcoders\TOOLSENGINE;
 
-class UCFFunctions {
+class TEFunctions {
     private static $instance = null;
 
     public static function getInstance() {
@@ -12,7 +12,7 @@ class UCFFunctions {
         return self::$instance;
     }
 
-    public static function get_ucf_field($fieldname, $post_id = null){
+    public static function get_te_field($fieldname, $post_id = null){
 
         $get_post_id_type = self::$instance->get_post_id_type($post_id);
         $post_id = $get_post_id_type['post_id'];
@@ -74,7 +74,7 @@ class UCFFunctions {
         return $result;
     }
 
-    public static function the_ucf_field($fieldname, $post_id = null){
+    public static function the_te_field($fieldname, $post_id = null){
 
         // if(empty($post_id)){
         //     global $post;
@@ -92,7 +92,7 @@ class UCFFunctions {
         echo $result;
     }
 
-    public static function get_ucf_fields($post_id = null){
+    public static function get_te_fields($post_id = null){
     
         $get_post_id_type = self::$instance->get_post_id_type($post_id);
         $post_id = $get_post_id_type['post_id'];
@@ -282,4 +282,4 @@ class UCFFunctions {
     }
 }
 
-UCFFunctions::getInstance();
+TEFunctions::getInstance();

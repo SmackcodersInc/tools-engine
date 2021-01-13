@@ -1,6 +1,6 @@
 <?php
 
-namespace Smackcoders\ULTIMATECF;
+namespace Smackcoders\TOOLSENGINE;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	die;
@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Class LocationRule
- * @package Smackcoders\ULTIMATECF
+ * @package Smackcoders\TOOLSENGINE
  */
 class FieldGroup
 {
@@ -555,7 +555,7 @@ class FieldGroup
 		$field_name = $_POST['field_name'];
 
 		$get_group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'tools-engine' AND post_title = '$group_name' ");
-		$get_field_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_group_id AND post_title = '$field_name' ");
+		$get_field_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_group_id AND post_excerpt = '$field_name' ");
 		wp_delete_post($get_field_id);
 
 		$result['success'] = true;

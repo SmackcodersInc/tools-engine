@@ -19,7 +19,7 @@
  * Domain Path:       /languages
  */
 
-namespace Smackcoders\ULTIMATECF;
+namespace Smackcoders\TOOLSENGINE;
 // If this file is called directly, abort.
 if ( ! defined( 'ABSPATH' ) ) {
 	die;
@@ -32,8 +32,8 @@ include_once(ABSPATH.'wp-admin/includes/plugin.php');
 /**
  * When plugin loads 
  */
-add_action( 'plugins_loaded', 'Smackcoders\\ULTIMATECF\\pluginInit' );
-add_action( 'admin_enqueue_scripts', 'Smackcoders\\ULTIMATECF\\specific_enqueue' );
+add_action( 'plugins_loaded', 'Smackcoders\\TOOLSENGINE\\pluginInit' );
+add_action( 'admin_enqueue_scripts', 'Smackcoders\\TOOLSENGINE\\specific_enqueue' );
 
 require_once(__DIR__.'/admin-functions.php');
 require_once(__DIR__.'/plugin.php');
@@ -41,10 +41,10 @@ require_once(__DIR__.'/plugin.php');
 require_once(__DIR__.'/smack-theme-functions.php');
 require_once(__DIR__.'/smack-theme-code.php');
 
-add_filter( 'page_row_actions', 'Smackcoders\\ULTIMATECF\\remove_row_actions', 10, 2 );
-add_action('wp_ajax_smack_duplicate','Smackcoders\\ULTIMATECF\\smack_duplicate');
+add_filter( 'page_row_actions', 'Smackcoders\\TOOLSENGINE\\remove_row_actions', 10, 2 );
+add_action('wp_ajax_smack_duplicate','Smackcoders\\TOOLSENGINE\\smack_duplicate');
 
-add_shortcode("smackucf", 'Smackcoders\\ULTIMATECF\\smack_field_shortcode_function');
+add_shortcode("toolsengine", 'Smackcoders\\TOOLSENGINE\\smack_field_shortcode_function');
 
 function smack_field_shortcode_function($atts){
 	// global $post;
@@ -63,7 +63,7 @@ function smack_field_shortcode_function($atts){
 	global $post;
 	global $wpdb;
 
-	$theme_obj = UCFFunctions::getInstance();
+	$theme_obj = TEFunctions::getInstance();
 	$result = $theme_obj->returnFieldValues($post->ID, $field, 'string');
 	return $result;
 }
@@ -225,5 +225,5 @@ function specific_enqueue($hook_suffix){
 	}
 }
 
-register_activation_hook( __FILE__, array('Smackcoders\\ULTIMATECF\\Plugin','activate' ));
-register_deactivation_hook( __FILE__, array('Smackcoders\\ULTIMATECF\\Plugin','deactivate' ));
+register_activation_hook( __FILE__, array('Smackcoders\\TOOLSENGINE\\Plugin','activate' ));
+register_deactivation_hook( __FILE__, array('Smackcoders\\TOOLSENGINE\\Plugin','deactivate' ));
