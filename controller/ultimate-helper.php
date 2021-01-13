@@ -1,6 +1,6 @@
 <?php
 
-namespace Smackcoders\ULTIMATECF;
+namespace Smackcoders\TOOLSENGINE;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	die;
@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Class LocationRule
- * @package Smackcoders\ULTIMATECF
+ * @package Smackcoders\TOOLSENGINE
  */
 class UltimateHelper
 {

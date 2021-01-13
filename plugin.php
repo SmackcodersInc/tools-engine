@@ -1,6 +1,6 @@
 <?php
 
-namespace Smackcoders\ULTIMATECF;
+namespace Smackcoders\TOOLSENGINE;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	die;
