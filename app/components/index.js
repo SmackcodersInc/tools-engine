@@ -127,6 +127,14 @@ const getListStyle = isDraggingOver => ({
     
 });
 
+const getListStyle1 = isDraggingOver => ({
+    background: isDraggingOver ? 'lightblue' : 'ghostwhite',
+    padding: grid,
+    //width: 175,
+    
+});
+
+
 export default class Index extends Component {
     static contextType = AppContext;
 
@@ -1735,13 +1743,13 @@ export default class Index extends Component {
                                 </div>
                                 : "" }
                         </div>
-                        <div className="col-md-6 mt-2 nopadding">
+                        <div className="col-md-6 mt-2 pr-0">
                             <Droppable droppableId="droppable">
                                 {(provided, snapshot) => (
                                     <div
-                                        className="col-md-12 scroll mt-2 w-100"
+                                        className="col-md-12 scroll w-100"
                                         ref={provided.innerRef}
-                                        style={getListStyle(snapshot.isDraggingOver)}>
+                                        style={getListStyle1(snapshot.isDraggingOver)}>
                                         {this.context.displayComponents.map((component, index) => (
                                             <Draggable
                                                 key={component.field_index}
