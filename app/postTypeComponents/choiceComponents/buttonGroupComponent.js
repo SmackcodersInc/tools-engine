@@ -37,7 +37,7 @@ export default class ButtonGroupComponent extends Component {
 
         return(
             (this.state.buttonGroupFieldPageType === "post") ?
-            <>
+            <div className="wp-ultimate-custom-fields mb-3">
                 <label style={{fontWeight: "bold"}} for="checkbox">{this.state.buttonGroupFieldLabel}</label><br></br>                
                 {(this.state.buttonGroupFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.buttonGroupFieldInstructions}</p> : ""}
                 <input type="hidden" id="button-group-hidden" name={this.state.buttonGroupFieldName}  value={this.state.buttonGroupFieldValue}/>
@@ -58,7 +58,7 @@ export default class ButtonGroupComponent extends Component {
                         })
                     }  
                 </div>
-            </>
+            </div>
             :
             (this.state.buttonGroupFieldPageType === "user") ?
             <table className="form-table">
@@ -88,7 +88,7 @@ export default class ButtonGroupComponent extends Component {
             </table>
             :
             (this.state.buttonGroupFieldPageType === "taxonomy") ?
-            <div>
+            <div className="wp-ultimate-custom-fields mb-3">
                 <label style={{fontWeight: "bold"}} for="checkbox">{this.state.buttonGroupFieldLabel}</label>                
                 {(this.state.buttonGroupFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.buttonGroupFieldInstructions}</p> : ""}
                 <input type="hidden" id="button-group-hidden" name={this.state.buttonGroupFieldName}  value={this.state.buttonGroupFieldValue}/>

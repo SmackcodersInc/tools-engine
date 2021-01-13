@@ -43,7 +43,7 @@ export default class TextComponent extends Component {
         {console.log("Inside Text Field")}
         return(
             (this.state.textFieldPageType === "post") ?
-            <div className="wp-ultimate-custom-fields" id="text">
+            <div className="wp-ultimate-custom-fields mb-3" id="text">
                 <label style={{fontWeight: "bold"}} for="text">{this.props.textFieldLabel}{(this.state.textFieldRequired) === 'true' ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>                
                 {/* {(this.state.textFieldRequiredAlert) === "true" ? <div style={{color: "red"}}>This field is required</div> : ""} */}
                 {(this.state.textFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textFieldInstructions}</p> : ""}
@@ -78,7 +78,7 @@ export default class TextComponent extends Component {
             </div>
             :
             (this.state.textFieldPageType === "taxonomy") ?
-            <div className="wp-ultimate-custom-fields" id="text">
+            <div className="wp-ultimate-custom-fields mb-3" id="text">
                 <label style={{fontWeight: "bold"}} for="text">{this.props.textFieldLabel}</label>               
                 {(this.state.textFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textFieldInstructions}</p> : ""}
                 <div className={this.getClassName()}>

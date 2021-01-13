@@ -40,7 +40,7 @@ export default class EmailComponent extends Component {
         {console.log("Inside Email Field")}
         return(
             (this.state.emailFieldPageType === "post") ?
-            <div className="wp-ultimate-custom-fields" id="email">
+            <div className="wp-ultimate-custom-fields mb-3" id="email">
                 <label style={{fontWeight: "bold"}} for="email">{this.state.emailFieldLabel}</label><br></br>                
                 {(this.state.emailFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.emailFieldInstructions}</p> : ""}
                 
@@ -105,7 +105,7 @@ export default class EmailComponent extends Component {
             </table>
             :
             (this.state.emailFieldPageType === "taxonomy") ?
-            <div className="wp-ultimate-custom-fields" id="email">
+            <div className="wp-ultimate-custom-fields mb-3" id="email">
                 <label style={{fontWeight: "bold"}} for="email">{this.state.emailFieldLabel}</label>               
                 {(this.state.emailFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.emailFieldInstructions}</p> : ""}
                 <div className={this.getClassName()}>

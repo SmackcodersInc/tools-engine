@@ -168,7 +168,7 @@ class SmackFieldImage
 		</script>
 		
 		<?php if($page_type == "post"){?>
-			<div>
+			<div class="mb-3">
 				<label><b><?php echo $smack_field_label ?></b></label><br>
 				<?php
 					if(!empty($get_image_url)){
@@ -206,7 +206,7 @@ class SmackFieldImage
 		<?php } ?>
 
 		<?php if($page_type == "taxonomy"){?>
-			<div>
+			<div class="mb-3">
 				<label><b><?php echo $smack_field_label ?></b></label>
 				<?php
 					if(!empty($get_image_url)){

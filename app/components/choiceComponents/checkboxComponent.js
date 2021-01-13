@@ -208,6 +208,7 @@ export default class CheckboxComponent extends Component {
                                             id="checkoxTextarea2" 
                                             rows="3"
                                             value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxChoices"] } 
+                                            placeholder="Enter each choice on a new line."
                                             onChange={(event)=> {
                                                                     this.context.displayComponents[this.props.checkboxIndex]["checkboxChoices"] = event.target.value; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);

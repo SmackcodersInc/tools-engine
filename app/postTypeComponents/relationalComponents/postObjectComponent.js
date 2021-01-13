@@ -22,7 +22,7 @@ export default class PostObjectComponent extends Component {
     
         return(
           (this.state.postobjectFieldPageType === "post") ?
-          <div className='form-group'>
+          <div className='form-group mb-3'>
             <label style={{fontWeight: "bold"}} for="postobject">{this.state.postobjectFieldLabel}</label><br></br>
             {(this.state.postobjectFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.postobjectFieldInstructions}</p> : ""}
             <input type="hidden" id="postobject-hidden" name={this.state.postobjectFieldName}  value={JSON.stringify(this.state.selectedOption)}></input>   
@@ -60,7 +60,7 @@ export default class PostObjectComponent extends Component {
           </table>
           :
           (this.state.postobjectFieldPageType === "taxonomy") ?
-          <div className='form-group'>
+          <div className='form-group mb-3'>
             <label style={{fontWeight: "bold"}} for="postobject">{this.state.postobjectFieldLabel}</label>
             {(this.state.postobjectFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.postobjectFieldInstructions}</p> : ""}
             <input type="hidden" id="postobject-hidden" name={this.state.postobjectFieldName}  value={JSON.stringify(this.state.selectedOption)}></input>   

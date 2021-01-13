@@ -31,7 +31,7 @@ export default class DateTimePickerComponent extends Component {
        
         return(
             (this.state.dateTimeFieldPageType === "post") ?
-            <div className="wp-ultimate-custom-fields" id="datetimepicker">
+            <div className="wp-ultimate-custom-fields mb-3" id="datetimepicker">
                 <label style={{fontWeight: "bold"}} for="datetimepicker">{this.state.dateTimeFieldLabel}</label><br></br>
                 {(this.state.dateTimeFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.dateTimeFieldInstructions}</p> : ""}
                 <input type="hidden" id="datetimepicker-hidden" name={this.state.dateTimeFieldName}  value={moment(this.state.dateTimeFieldValue).format('MM/DD/YYYY h:mm A')}></input>
@@ -73,7 +73,7 @@ export default class DateTimePickerComponent extends Component {
             </table>
             :
             (this.state.dateTimeFieldPageType === "taxonomy") ?
-            <div className="wp-ultimate-custom-fields" id="datetimepicker">
+            <div className="wp-ultimate-custom-fields mb-3" id="datetimepicker">
                 <label style={{fontWeight: "bold"}} for="datetimepicker">{this.state.dateTimeFieldLabel}</label>
                 {(this.state.dateTimeFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.dateTimeFieldInstructions}</p> : ""}
                 <input type="hidden" id="datetimepicker-hidden" name={this.state.dateTimeFieldName}  value={moment(this.state.dateTimeFieldValue).format('MM/DD/YYYY h:mm A')}></input>

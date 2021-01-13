@@ -30,7 +30,7 @@ export default class RadioButtonComponent extends Component {
         {console.log("Inside Radio Field")}
         return(
             (this.state.radioButtonFieldPageType === "post") ?
-            <div className="wp-ultimate-custom-fields" id="radioButton">
+            <div className="wp-ultimate-custom-fields mb-3" id="radioButton">
                 <label style={{fontWeight: "bold"}} for="radioButton">{this.state.radioButtonFieldLabel}</label><br></br>                
                 {(this.state.radioButtonFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.radioButtonFieldInstructions}</p> : ""}
                 <div className={`${(this.state.radioButtonFieldLayout) == "true" ? "d-flex" : "radiobutton-layout"}`}>
@@ -88,7 +88,7 @@ export default class RadioButtonComponent extends Component {
             </table>
             :
             (this.state.radioButtonFieldPageType === "taxonomy") ?
-            <div className="wp-ultimate-custom-fields" id="radioButton">
+            <div className="wp-ultimate-custom-fields mb-3" id="radioButton">
                 <label style={{fontWeight: "bold"}} for="radioButton">{this.state.radioButtonFieldLabel}</label>                
                 {(this.state.radioButtonFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.radioButtonFieldInstructions}</p> : ""}
                 <div className={`${(this.state.radioButtonFieldLayout) == "true" ? "d-flex" : "radiobutton-layout"}`}>

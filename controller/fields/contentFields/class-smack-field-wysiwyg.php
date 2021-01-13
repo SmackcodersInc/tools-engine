@@ -41,7 +41,7 @@ class SmackFieldSiwyg
 		
 		?>
 			<?php if($page_type == "post"){?>
-				<div>
+				<div class="mb-3">
 					<label for="wysiwyg"><b><?php echo $smack_field_label ?></b></label>
 					<?php wp_editor( $smack_field_value, $smack_field_name , $settings); ?>
 				</div>
@@ -63,7 +63,7 @@ class SmackFieldSiwyg
 			?>
 			
 			<?php if($page_type == "taxonomy"){?>
-				<div>
+				<div class="mb-3">
 					<label for="wysiwyg"><b><?php echo $smack_field_label ?></b></label>
 					<?php wp_editor( $smack_field_value, $smack_field_name , $settings); ?>
 				</div>

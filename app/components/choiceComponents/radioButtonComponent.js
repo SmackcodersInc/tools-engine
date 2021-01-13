@@ -204,6 +204,7 @@ export default class RadioButtonComponent extends Component {
                                             id="radiobuttonchoices" 
                                             rows="3"
                                             value={ this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonChoices"] } 
+                                            placeholder="Enter each choice on a new line."
                                             onChange={(event)=> {
                                                                     this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonChoices"] = event.target.value;
                                                                     this.context.setDisplayComponents(this.context.displayComponents); 

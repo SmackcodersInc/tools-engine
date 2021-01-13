@@ -44,7 +44,7 @@ export default class CheckboxComponent extends Component {
         {console.log("select array", this.state.selectedOptions)}
         return(
             (this.state.checkboxFieldPageType === "post") ?
-            <div className="checkbox" id="checkbox">
+            <div className="checkbox mb-3" id="checkbox">
                 <label style={{fontWeight: "bold"}} for="checkbox">{this.state.checkboxFieldLabel}</label><br></br>                
                 {(this.state.checkboxFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.checkboxFieldInstructions}</p> : ""}
                 <input type="hidden" id="checkbox-hidden" name={this.state.checkboxFieldName}  value={(this.state.checkboxFieldValue.length > 0) ? JSON.stringify(this.state.checkboxFieldValue) : " "} ></input>
@@ -105,7 +105,7 @@ export default class CheckboxComponent extends Component {
             </table>
             :
             (this.state.checkboxFieldPageType === "taxonomy") ?
-            <div className="checkbox" id="checkbox">
+            <div className="checkbox mb-3" id="checkbox">
                 <label style={{fontWeight: "bold"}} for="checkbox">{this.state.checkboxFieldLabel}</label>              
                 {(this.state.checkboxFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.checkboxFieldInstructions}</p> : ""}
                 <input type="hidden" id="checkbox-hidden" name={this.state.checkboxFieldName}  value={(this.state.checkboxFieldValue.length > 0) ? JSON.stringify(this.state.checkboxFieldValue) : " "} ></input>

@@ -41,7 +41,7 @@ export default class NumberComponent extends Component {
         return(
             (this.state.numberFieldPageType === "post") ?
             
-            <div className="wp-ultimate-custom-fields" id="number">
+            <div className="wp-ultimate-custom-fields mb-3" id="number">
                 <label style={{fontWeight: "bold"}} for="number">{this.state.numberFieldLabel}</label><br></br>                
                 {(this.state.numberFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.numberFieldInstructions}</p> : ""} 
                 <div className={this.getClassName()}>
@@ -104,7 +104,7 @@ export default class NumberComponent extends Component {
             </table>
             :
             (this.state.numberFieldPageType === "taxonomy") ?
-            <div className="wp-ultimate-custom-fields" id="number">
+            <div className="wp-ultimate-custom-fields mb-3" id="number">
                 <label style={{fontWeight: "bold"}} for="number">{this.state.numberFieldLabel}</label>               
                 {(this.state.numberFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.numberFieldInstructions}</p> : ""}             
                 <div className={this.getClassName()}>

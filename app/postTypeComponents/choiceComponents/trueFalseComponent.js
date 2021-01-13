@@ -23,7 +23,7 @@ export default class TrueFalseComponent extends Component {
 
         return(
             (this.state.trueFalseFieldPageType === "post") ?
-            <div className="checkbox" id="checkbox">
+            <div className="checkbox mb-3" id="checkbox">
                 <label style={{fontWeight: "bold"}} for="checkbox">{this.state.trueFalseFieldLabel}</label><br></br>                
                 {(this.state.trueFalseFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.trueFalseFieldInstructions}</p> : ""}
                 <input type="hidden" id="true-false-hidden" name={this.state.trueFalseFieldName}  value={this.state.trueFalseFieldValue} ></input> 
@@ -65,7 +65,7 @@ export default class TrueFalseComponent extends Component {
             </table>  
             :
             (this.state.trueFalseFieldPageType === "taxonomy") ?
-            <div className="checkbox" id="checkbox">
+            <div className="checkbox mb-3" id="checkbox">
                 <label style={{fontWeight: "bold"}} for="checkbox">{this.state.trueFalseFieldLabel}</label>               
                 {(this.state.trueFalseFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.trueFalseFieldInstructions}</p> : ""}
                 <input type="hidden" id="true-false-hidden" name={this.state.trueFalseFieldName}  value={this.state.trueFalseFieldValue} ></input> 

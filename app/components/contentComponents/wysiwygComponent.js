@@ -255,7 +255,8 @@ export default class WysiwygComponent extends Component {
                                             type="checkbox" 
                                             id="wysiwygshowmediauploadbuttons" 
                                             name="wysiwygshowmediauploadbuttons" 
-                                            value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygShowMediaUploadButtons"]}
+                                            //value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygShowMediaUploadButtons"]}
+                                            checked={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygShowMediaUploadButtons"]}
                                             onClick={(event)=>{
                                                                 this.context.displayComponents[this.props.wysiwygIndex]["wysiwygShowMediaUploadButtons"] = event.target.checked; 
                                                                 console.log("Display Components", this.context.displayComponents);

@@ -305,7 +305,7 @@ class SmackFieldGallery
 
 		<?php if($page_type == "post"){
 			?>
-			<div>
+			<div class="mb-3">
 				<label><b><?php echo $smack_field_label ?></b></label><br>
 				<div class="galleryAppend" id="<?php echo $upload_gallery_id ?>"></div>
 				<input id="<?php echo $add_gallery_id ?>" class="button" type="button" value="Add Gallery" />
@@ -327,7 +327,7 @@ class SmackFieldGallery
 		<?php } ?>
 
 		<?php if($page_type == "taxonomy"){?>
-			<div>
+			<div class="mb-3">
 				<label><b><?php echo $smack_field_label ?></b></label>
 				<div class="galleryAppend" id="<?php echo $upload_gallery_id ?>"></div>
 				<input id="<?php echo $add_gallery_id ?>" class="button" type="button" value="Add Gallery" />

@@ -21,7 +21,7 @@ export default class UserComponent extends Component {
     
         return(
           (this.state.userFieldPageType === "post") ?
-          <div className='form-group'>
+          <div className='form-group mb-3'>
             <label style={{fontWeight: "bold"}} for="user">{this.state.userFieldLabel}</label><br></br>
             {(this.state.userFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.userFieldInstructions}</p> : ""}
             <input type="hidden" id="user-hidden" name={this.state.userFieldName}  value={JSON.stringify(this.state.selectedOption)}></input>   
@@ -57,7 +57,7 @@ export default class UserComponent extends Component {
           </table>
           :
           (this.state.userFieldPageType === "taxonomy") ?
-          <div className='form-group'>
+          <div className='form-group mb-3'>
             <label style={{fontWeight: "bold"}} for="user">{this.state.userFieldLabel}</label>
             {(this.state.userFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.userFieldInstructions}</p> : ""}
             <input type="hidden" id="user-hidden" name={this.state.userFieldName}  value={JSON.stringify(this.state.selectedOption)}></input>   

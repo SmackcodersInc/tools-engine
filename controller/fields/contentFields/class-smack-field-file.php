@@ -192,7 +192,7 @@ class SmackFieldFile
 		</script>
 		
 		<?php if($page_type == "post"){?>
-			<div>
+			<div class="mb-3">
 				<label for="upload_file"><b><?php echo $smack_field_label ?></b></label><br>
 				<input id="<?php echo $add_file_id ?>" class="button" type="button" value="Add File" />
 			</div>
@@ -212,7 +212,7 @@ class SmackFieldFile
 		<?php } ?>
 		
 		<?php if($page_type == "taxonomy"){?>
-			<div>
+			<div class="mb-3">
 				<label for="upload_file"><b><?php echo $smack_field_label ?></b></label>
 				<input id="<?php echo $add_file_id ?>" class="button" type="button" value="Add File" />
 			</div>

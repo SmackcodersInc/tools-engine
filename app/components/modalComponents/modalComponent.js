@@ -2227,7 +2227,8 @@ export default class ModalComponent extends Component {
                                     </div>
                                 </DragDropContext>
                             </div> 
-                            <button type="button" class="smack-btn smack-btn-primary btn-sm float-right mr-3" onClick={(event)=>{ this.publishModalCustomFields(); }}>{(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}</button>                                                     
+                            {/* <button type="button" class="smack-btn smack-btn-primary btn-sm float-right mr-3" onClick={(event)=>{ this.publishModalCustomFields(); }}>{(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}</button>                                                      */}
+                            <button type="button" class="smack-btn smack-btn-primary btn-sm float-right mr-3" onClick={(event)=>{ this.publishModalCustomFields(); }}>Update</button>                                                     
                         </div>                            
                     </Modal>
 
