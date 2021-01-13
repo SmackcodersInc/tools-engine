@@ -4,10 +4,10 @@
  * The plugin bootstrap file
  * @link              https://smackcoders.com
  * @since             1.0.0
- * @package           ultimate-custom-fields
+ * @package           tools-engine
  *
  * @wordpress-plugin
- * Plugin Name:       Ultimate Custom Fields 
+ * Plugin Name:       Tools Engine 
  * Plugin URI:        https://smackcoders.com
  * Description:       Create custom fields
  * Version:           1.0.0
@@ -15,7 +15,7 @@
  * Author URI:        https://smackcoders.com
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
- * Text Domain:       ultimate-custom-fields
+ * Text Domain:       tools-engine
  * Domain Path:       /languages
  */
 
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	die;
 }
 
-define( 'ULTIMATE_CUSTOM_FIELD', '1.0.0' );
+define( 'TOOLS_ENGINE', '1.0.0' );
 
 include_once(ABSPATH.'wp-admin/includes/plugin.php');
 
@@ -71,11 +71,11 @@ function smack_field_shortcode_function($atts){
 function smack_duplicate(){
 	global $wpdb;
 	$post_id = $_POST['postId'];
-	$get_parent_data = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE ID = $post_id AND post_type = 'ultimate-field-group' ", ARRAY_A);
+	$get_parent_data = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE ID = $post_id AND post_type = 'tools-engine' ", ARRAY_A);
 
 	$save = array(
 		'post_status'	=> $get_parent_data[0]['post_status'],
-		'post_type'		=> 'ultimate-field-group',
+		'post_type'		=> 'tools-engine',
 		'post_title'	=> $get_parent_data[0]['post_title'] . ' (copy)',
 		'post_name'		=> $get_parent_data[0]['post_name'] . '-copy',
 		'post_excerpt'	=> $get_parent_data[0]['post_excerpt'] . '-copy',
@@ -115,7 +115,7 @@ function smack_duplicate(){
 function remove_row_actions( $actions, $post )
 {
 	
-    if( get_post_type() === 'ultimate-field-group' ){
+    if( get_post_type() === 'tools-engine' ){
         unset( $actions['Quick Edit'] );
 		unset( $actions['inline hide-if-no-js'] );
 
@@ -220,8 +220,8 @@ function pluginInit() {
 
 function specific_enqueue($hook_suffix){
 	if( 'post.php' == $hook_suffix || 'post-new.php' == $hook_suffix ) {
-		wp_register_script('ultimate-custom-fields__smack_react_script', plugins_url('assets/js/admin.js', __FILE__), array('jquery'));
-		wp_enqueue_script('ultimate-custom-fields__smack_react_script');
+		wp_register_script('tools-engine__smack_react_script', plugins_url('assets/js/admin.js', __FILE__), array('jquery'));
+		wp_enqueue_script('tools-engine__smack_react_script');
 	}
 }
 

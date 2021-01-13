@@ -21,7 +21,7 @@ export default class UrlComponent extends Component {
         {console.log("Inside URL Field")}
         return(
             (this.state.urlFieldPageType === "post") ?
-            <div className="wp-ultimate-custom-fields mb-3" id="url">
+            <div className="tools-engine mb-3" id="url">
                 <label style={{fontWeight: "bold"}} for="url">{this.state.urlFieldLabel}</label><br></br>                
                 {(this.state.urlFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.urlFieldInstructions}</p> : ""}
                 <input 
@@ -54,7 +54,7 @@ export default class UrlComponent extends Component {
             </table>
             :
             (this.state.urlFieldPageType === "taxonomy") ?
-            <div className="wp-ultimate-custom-fields mb-3" id="url">
+            <div className="tools-engine mb-3" id="url">
                 <label style={{fontWeight: "bold"}} for="url">{this.state.urlFieldLabel}</label>               
                 {(this.state.urlFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.urlFieldInstructions}</p> : ""}
                 <input 

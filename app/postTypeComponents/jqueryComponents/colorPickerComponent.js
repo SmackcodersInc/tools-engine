@@ -30,7 +30,7 @@ export default class ColorPickerComponent extends Component {
         {console.log("Inside colorPicker Field")}
         return(
             (this.state.colorFieldPageType === "post") ?
-            <div className="wp-ultimate-custom-fields mb-3" id="colorpicker">
+            <div className="tools-engine mb-3" id="colorpicker">
                 <label style={{fontWeight: "bold"}} for="colorpicker">{this.state.colorFieldLabel}</label><br></br>                
                 {(this.state.colorFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.colorFieldInstructions}</p> : ""}
                 <div className="d-flex">
@@ -84,7 +84,7 @@ export default class ColorPickerComponent extends Component {
             </table>
             :
             (this.state.colorFieldPageType === "taxonomy") ?
-            <div className="wp-ultimate-custom-fields mb-3" id="colorpicker">
+            <div className="tools-engine mb-3" id="colorpicker">
                 <label style={{fontWeight: "bold"}} for="colorpicker">{this.state.colorFieldLabel}</label>               
                 {(this.state.colorFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.colorFieldInstructions}</p> : ""}
                 <div>

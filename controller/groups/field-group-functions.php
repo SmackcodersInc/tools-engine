@@ -56,7 +56,7 @@ class FieldGroup
 			return $post_id; 
 		}
 
-		if( $post->post_type !== 'ultimate-field-group' ) { 
+		if( $post->post_type !== 'tools-engine' ) { 
 			return $post_id;
 		}
 
@@ -256,7 +256,7 @@ class FieldGroup
 			$save = array(
 				'ID'			=> $id,
 				'post_status'	=> $field_group['active'] ? 'publish' : 'smack-disabled',
-				'post_type'		=> 'ultimate-field-group',
+				'post_type'		=> 'tools-engine',
 				'post_title'	=> $field_group['title'],
 				'post_name'		=> $field_group['key'],
 				'post_excerpt'	=> sanitize_title( $field_group['title'] ),
@@ -270,7 +270,7 @@ class FieldGroup
 			$save = array(
 				'ID'			=> $field_group['ID'],
 				'post_status'	=> $field_group['active'] ? 'publish' : 'smack-disabled',
-				'post_type'		=> 'ultimate-field-group',
+				'post_type'		=> 'tools-engine',
 				'post_title'	=> $field_group['title'],
 				'post_name'		=> $field_group['key'],
 				'post_excerpt'	=> sanitize_title( $field_group['title'] ),
@@ -395,7 +395,7 @@ class FieldGroup
 
 		$posts = get_posts(array(
 			'posts_per_page'			=> -1,
-			'post_type'					=> 'ultimate-field-group',
+			'post_type'					=> 'tools-engine',
 			'orderby'					=> 'menu_order title',
 			'order'						=> 'ASC',
 			'suppress_filters'			=> false,
@@ -439,7 +439,7 @@ class FieldGroup
 		if( !$post ) {
 			return false;
 		}
-		if( $post->post_type !== 'ultimate-field-group' ) {
+		if( $post->post_type !== 'tools-engine' ) {
 			return false;
 		}
 		$fieldGroup = (array) maybe_unserialize( $post->post_content );
@@ -457,7 +457,7 @@ class FieldGroup
 		} elseif( is_string($id) ) {
 			$posts = get_posts(array(
 				'posts_per_page'			=> 1,
-				'post_type'					=> 'ultimate-field-group',
+				'post_type'					=> 'tools-engine',
 				'post_status'				=> array('publish', 'smack-disabled', 'trash'),
 				'orderby' 					=> 'menu_order title',
 				'order'						=> 'ASC',
@@ -544,7 +544,7 @@ class FieldGroup
 
 	public function smack_add_groups(){
 		$result['success'] = true;
-		$result['url'] = admin_url(). 'post-new.php?post_type=ultimate-field-group';
+		$result['url'] = admin_url(). 'post-new.php?post_type=tools-engine';
 		echo wp_json_encode($result);
 		wp_die();
 	}
@@ -554,7 +554,7 @@ class FieldGroup
 		$group_name = $_POST['group_name'];
 		$field_name = $_POST['field_name'];
 
-		$get_group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'ultimate-field-group' AND post_title = '$group_name' ");
+		$get_group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'tools-engine' AND post_title = '$group_name' ");
 		$get_field_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_group_id AND post_title = '$field_name' ");
 		wp_delete_post($get_field_id);
 

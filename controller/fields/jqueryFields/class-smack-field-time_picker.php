@@ -38,7 +38,7 @@ class SmackFieldTime
 			$timepicker_display_format = 'h:mm a';
 		}
 
-		$timepicker_id = "wp-ultimate-custom-fields-timepicker-" . $field['key'];
+		$timepicker_id = "tools-engine-timepicker-" . $field['key'];
 		?><div 
 				id="<?php echo $timepicker_id ?>" 
 				data-name="<?php echo $smack_field_name ?>" 

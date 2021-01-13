@@ -43,7 +43,7 @@ export default class ImageComponent extends Component {
         {console.log("Inside image Field")}
     
         return(
-            <div className="wp-ultimate-custom-fields" id="image">
+            <div className="tools-engine" id="image">
                 <label style={{fontWeight: "bold"}} for="image">{this.state.imageFieldLabel}</label><br></br>                
               
                 <input type="hidden" id="image-hidden" name={this.state.imageFieldName}  value={this.state.imageFieldValue} ></input> 

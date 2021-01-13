@@ -20,12 +20,12 @@ class SmackFieldRelationship
 	}
 
 	public function render_relationship_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
-		$relational_id = "wp-ultimate-custom-fields-relational-" . $field['key'];
+		$relational_id = "tools-engine-relational-" . $field['key'];
 		$get_taxonomies = self::$helperInst->smack_get_taxonomies();
 		$get_filer_array = self::$helperInst->get_all_post_titles('relationship', $field['filter_by_post_type'], $field['filter_by_taxonomy']);
 	
 		$get_post_types = get_post_types();
-		$other_taxo = array('nav_menu','action-group','product_type','product_visibility','product_shipping_class','wpsc-variation','wpsc_log_type','post_format','link_category', 'revision', 'nav_menu_item', 'custom_css', 'customize_changeset', 'oembed_cache', 'user_request', 'wp_block', 'smack-field', 'ultimate-field-group');
+		$other_taxo = array('nav_menu','action-group','product_type','product_visibility','product_shipping_class','wpsc-variation','wpsc_log_type','post_format','link_category', 'revision', 'nav_menu_item', 'custom_css', 'customize_changeset', 'oembed_cache', 'user_request', 'wp_block', 'smack-field', 'tools-engine');
 		$post_types = [];
 		$temp = 0;
 		foreach($get_post_types as $get_post_type){

@@ -22,7 +22,7 @@ export default class SelectComponent extends Component {
         {console.log("select array", this.state.selectFieldOptions)}
         return(
             (this.state.selectFieldPageType === "post") ?
-            <div className="wp-ultimate-custom-fields mb-3" id="select">
+            <div className="tools-engine mb-3" id="select">
                 <label style={{fontWeight: "bold"}} for="select">{this.state.selectFieldLabel}</label><br></br>                
                 {(this.state.selectFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.selectFieldInstructions}</p> : ""}
                 <input type="hidden" id="select-hidden" name={this.state.selectFieldName}  value={JSON.stringify(this.state.selectFieldValue)}></input>   
@@ -56,7 +56,7 @@ export default class SelectComponent extends Component {
             </table>
             :
             (this.state.selectFieldPageType === "taxonomy") ?
-            <div className="wp-ultimate-custom-fields mb-3" id="select">
+            <div className="tools-engine mb-3" id="select">
                 <label style={{fontWeight: "bold"}} for="select">{this.state.selectFieldLabel}</label>               
                 {(this.state.selectFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.selectFieldInstructions}</p> : ""}
                 <input type="hidden" id="select-hidden" name={this.state.selectFieldName}  value={JSON.stringify(this.state.selectFieldValue)}></input>   

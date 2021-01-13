@@ -18,7 +18,7 @@ class SmackFieldRange
 	}
 
 	public function render_range_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_prepend, $smack_field_append, $page_type){
-		$range_id = "wp-ultimate-custom-fields-range-" . $field['key'];
+		$range_id = "tools-engine-range-" . $field['key'];
 		?><div 
 				id="<?php echo $range_id ?>" 
 				data-name="<?php echo $smack_field_name ?>" 

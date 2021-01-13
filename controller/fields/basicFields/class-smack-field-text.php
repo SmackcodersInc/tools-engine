@@ -18,7 +18,7 @@ class SmackFieldText
 	}
 
 	public function render_text_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $is_required, $required_message, $smack_field_prepend, $smack_field_append, $page_type ){
-		$text_id = "wp-ultimate-custom-fields-text-" . $field['key'];
+		$text_id = "tools-engine-text-" . $field['key'];
 		$character_limit = $field['maxlength'];
 		
 		?><div 

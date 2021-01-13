@@ -99,7 +99,7 @@ class PostView
 
 	public static function startView(){ 
 		global $typenow;
-		$exceptType = array('ultimate-field-group', 'attachment');
+		$exceptType = array('tools-engine', 'attachment');
 		if( in_array($typenow, $exceptType) ) { 
 			return;
 		}
@@ -897,7 +897,7 @@ class PostView
 			global $wpdb;
 			$group_div = "wp-ultimate-custom-group-fields-" . $fields[0]['parent'];
 			$group_id = $fields[0]['parent'];
-			$group_name = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'ultimate-field-group' ");
+			$group_name = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'tools-engine' ");
 			?><div 
 				id="<?php echo $group_div ?>" 
 				data-id="<?php echo $group_id ?>"

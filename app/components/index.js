@@ -603,7 +603,7 @@ export default class Index extends Component {
         document.getElementById("postbox-container-1").style.display = "none";
         document.getElementById("postbox-container-2").style.width = "135%";
         // document.getElementById("titlewrap").style.display = "block";
-        // if(page.post_type === "ultimate-field-group") {
+        // if(page.post_type === "tools-engine") {
         //     document.getElementById("postbox-container-1").style.display = "none";
         //     document.getElementById("postbox-container-2").style.width = "135%";
         //     document.getElementById("titlewrap").style.visibility = "hidden";

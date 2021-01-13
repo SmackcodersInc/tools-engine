@@ -18,7 +18,7 @@ class SmackFieldUrl
 	}
 
 	public function render_url_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
-		$url_id = "wp-ultimate-custom-fields-url-" . $field['key'];
+		$url_id = "tools-engine-url-" . $field['key'];
 		?><div 
 				id="<?php echo $url_id ?>" 
 				data-name="<?php echo $smack_field_name ?>" 

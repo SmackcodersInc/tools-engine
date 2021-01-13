@@ -88,7 +88,7 @@ class Comments {
                                         //'style'			=> $field_group['style'],
                                         'label'			=> $field_group['label_placement'],
                                         'edit_url'		=> '',
-                                        'edit_title'	=> __('Edit field group', 'ultimate-field-group'),
+                                        'edit_title'	=> __('Edit field group', 'tools-engine'),
                                         //'visibility'	=> $visibility
                                     );
                                 
@@ -132,7 +132,7 @@ class Comments {
                                         //'style'			=> $field_group['style'],
                                         'label'			=> $field_group['label_placement'],
                                         'edit_url'		=> '',
-                                        'edit_title'	=> __('Edit field group', 'ultimate-field-group'),
+                                        'edit_title'	=> __('Edit field group', 'tools-engine'),
                                         //'visibility'	=> $visibility
                                     );
                                 

@@ -18,7 +18,7 @@ class SmackFieldUser
 	}
 
 	public function render_user_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $field_array, $page_type){
-		$users_id = "wp-ultimate-custom-fields-user-" . $field['key'];
+		$users_id = "tools-engine-user-" . $field['key'];
 		$get_users = self::$instance->get_all_users($field['filter_by_role']);
 		?><div 
 				id="<?php echo $users_id ?>" 

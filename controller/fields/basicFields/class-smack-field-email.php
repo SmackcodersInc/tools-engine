@@ -18,7 +18,7 @@ class SmackFieldEmail
 	}
 
 	public function render_email_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_prepend, $smack_field_append, $page_type){
-		$email_id = "wp-ultimate-custom-fields-email-" . $field['key'];
+		$email_id = "tools-engine-email-" . $field['key'];
 		?><div 
 				id="<?php echo $email_id ?>" 
 				data-name="<?php echo $smack_field_name ?>" 

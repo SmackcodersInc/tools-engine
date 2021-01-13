@@ -18,7 +18,7 @@ class SmackFieldMessage
 	}
 
 	public function render_message_field($field, $smack_field_label, $page_type){
-		$message_id = "wp-ultimate-custom-fields-message-" . $field['key'];
+		$message_id = "tools-engine-message-" . $field['key'];
 		$smack_field_message = $field['message'];
 
 		if($field['escape_html']){

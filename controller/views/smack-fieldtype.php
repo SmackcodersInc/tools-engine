@@ -36,7 +36,7 @@ class SmackFieldtype{
     }
 
     public function deletePost( $post_id ) {
-		if( get_post_type($post_id) != 'ultimate-field-group' ) {
+		if( get_post_type($post_id) != 'tools-engine' ) {
 			return;
 		}
     
@@ -49,7 +49,7 @@ class SmackFieldtype{
         }
 
         // check for groups with status - Auto Draft
-        $check_draft_groups = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'ultimate-field-group' AND post_status = 'auto-draft' ", ARRAY_A);
+        $check_draft_groups = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'tools-engine' AND post_status = 'auto-draft' ", ARRAY_A);
         if(!empty($check_draft_groups)){
             foreach($check_draft_groups as $drafts){
                 wp_delete_post($drafts['ID']);
@@ -58,7 +58,7 @@ class SmackFieldtype{
     }
     
     public function trashPost($post_id){
-        if( get_post_type($post_id) != 'ultimate-field-group' ) {
+        if( get_post_type($post_id) != 'tools-engine' ) {
 			return;
         }
 
@@ -72,7 +72,7 @@ class SmackFieldtype{
     }
 
     public function untrashPost($post_id){
-        if( get_post_type($post_id) != 'ultimate-field-group' ) {
+        if( get_post_type($post_id) != 'tools-engine' ) {
 			return;
         }
 
@@ -467,7 +467,7 @@ class SmackFieldtype{
 		// vars
 		$allow = true;
     
-		$restrict = array( 'auto-draft', 'revision', 'smack-field', 'ultimate-field-group' );
+		$restrict = array( 'auto-draft', 'revision', 'smack-field', 'tools-engine' );
 		if( in_array($post->post_type, $restrict) ) {
 			$allow = false;
 		}

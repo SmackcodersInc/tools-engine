@@ -23,7 +23,7 @@ export default class TextAreaComponent extends Component {
         {console.log("Inside Textarea Field", this.state.textareaFieldValue)}
         return(
             (this.state.textareaFieldPageType ==="post") ?
-            <div className="wp-ultimate-custom-fields mb-3" id="textarea">
+            <div className="tools-engine mb-3" id="textarea">
                 <label style={{fontWeight: "bold"}} for="textarea">{this.props.textareaFieldLabel}</label><br></br>                
                 {(this.state.textareaFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldInstructions}</p> : ""}
                 <textarea 
@@ -62,7 +62,7 @@ export default class TextAreaComponent extends Component {
             </table>   
             :
             (this.state.textareaFieldPageType ==="taxonomy") ?
-            <div className="wp-ultimate-custom-fields mb-3" id="textarea">
+            <div className="tools-engine mb-3" id="textarea">
                 <label style={{fontWeight: "bold"}} for="textarea">{this.props.textareaFieldLabel}</label>               
                 {(this.state.textareaFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldInstructions}</p> : ""}
                 <textarea 

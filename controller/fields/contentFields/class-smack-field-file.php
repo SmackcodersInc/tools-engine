@@ -80,7 +80,7 @@ class SmackFieldFile
 
 		add_action('admin_enqueue_scripts', array(self::$helperInst,'my_admin_scripts'));
 		
-		$file_dummy_image = WP_PLUGIN_URL . '/wp-ultimate-custom-fields/assets/images/text.png';	
+		$file_dummy_image = WP_PLUGIN_URL . '/tools-engine/assets/images/text.png';	
 		
 		if(!empty($smack_field_value)){
 			global $wpdb;

@@ -19,7 +19,7 @@ export default class WysiwygComponent extends Component {
     render() {
         {console.log("Inside wysiwyg Field")}
         return(
-            <div className="wp-ultimate-custom-fields" id="wysiwyg">
+            <div className="tools-engine" id="wysiwyg">
                 <label style={{fontWeight: "bold"}} for="wysiwyg">{this.state.wysiwygFieldLabel}</label><br></br>                
                 {(this.state.wysiwygFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.wysiwygFieldInstructions}</p> : ""}
                 <CKEditor

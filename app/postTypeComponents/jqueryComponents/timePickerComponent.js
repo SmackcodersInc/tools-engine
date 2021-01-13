@@ -31,7 +31,7 @@ export default class TimePickerComponent extends Component {
         {console.log("Inside TimePicker Field", this.state.timeFieldValue)}
         return(
             (this.state.timeFieldPageType === "post") ?
-            <div className="wp-ultimate-custom-fields mb-3" id="Timepicker">
+            <div className="tools-engine mb-3" id="Timepicker">
                 <label style={{fontWeight: "bold"}} for="Timepicker">{this.state.timeFieldLabel}</label><br></br>                
                 {(this.state.timeFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.timeFieldInstructions}</p> : ""}
                 <TimePicker
@@ -71,7 +71,7 @@ export default class TimePickerComponent extends Component {
             </table>
             :
             (this.state.timeFieldPageType === "taxonomy") ?
-            <div className="wp-ultimate-custom-fields mb-3" id="Timepicker">
+            <div className="tools-engine mb-3" id="Timepicker">
                 <label style={{fontWeight: "bold"}} for="Timepicker">{this.state.timeFieldLabel}</label>             
                 {(this.state.timeFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.timeFieldInstructions}</p> : ""}
                 <TimePicker

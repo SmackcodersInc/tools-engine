@@ -85,7 +85,7 @@ export default class RelationalComponent extends Component {
 
         return(
             (this.state.relationalFieldPageType === "post") ?
-            <div className="wp-ultimate-custom-fields mb-3" style={{height:300}} id="relationship">
+            <div className="tools-engine mb-3" style={{height:300}} id="relationship">
                 <label style={{fontWeight: "bold"}} for="select">{this.state.relationalFieldLabel}</label><br></br>  
                 {(this.state.relationalFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.relationalFieldInstructions}</p> : ""}
 
@@ -211,7 +211,7 @@ export default class RelationalComponent extends Component {
             </table>  
             :
             (this.state.relationalFieldPageType === "taxonomy") ?
-            <div className="wp-ultimate-custom-fields mb-3" style={{height:300}} id="relationship">
+            <div className="tools-engine mb-3" style={{height:300}} id="relationship">
                 <label style={{fontWeight: "bold"}} for="select">{this.state.relationalFieldLabel}</label>  
                 {(this.state.relationalFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.relationalFieldInstructions}</p> : ""}
 

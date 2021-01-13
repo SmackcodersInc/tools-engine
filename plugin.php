@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Plugin
 {
 	protected static $instance = null;
-	protected $pluginSlug = 'ultimate-custom-fields';
+	protected $pluginSlug = 'tools-engine';
 	protected $pluginVersion = 1.0;
 
 	public static function getInstance() {

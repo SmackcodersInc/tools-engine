@@ -18,7 +18,7 @@ class SmackFieldCheckbox
 	}
 
 	public function render_checkbox_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
-		$checkbox_id = "wp-ultimate-custom-fields-checkbox-" . $field['key'];
+		$checkbox_id = "tools-engine-checkbox-" . $field['key'];
 		if(empty($smack_field_value)){
 			$smack_field_value = [];
 		}

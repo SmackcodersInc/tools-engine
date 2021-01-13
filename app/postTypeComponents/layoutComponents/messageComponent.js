@@ -27,7 +27,7 @@ export default class MessageComponent extends Component {
     render() {
         {console.log("Inside Message Field")}
         return(
-            <div className="wp-ultimate-custom-fields mb-3" id="message">
+            <div className="tools-engine mb-3" id="message">
                 <label style={{fontWeight: "bold"}} for="text">{this.props.messageFieldLabel}</label><br></br>                
                 {(this.state.messageFieldValue) !== "" ?  this.returnHtml() : ""}           
             </div>

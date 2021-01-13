@@ -45,8 +45,8 @@ class Admin
 		add_action('current_screen',array(self::$instance, 'current_screen'));
 		add_action('admin_enqueue_scripts',array($this,'enqueueAdminScripts'));
 
-		add_filter('manage_edit-ultimate-field-group_columns',			array(self::$instance, 'smack_group_columns'), 10, 1);
-		add_action('manage_ultimate-field-group_posts_custom_column',	array(self::$instance, 'smack_group_columns_html'), 10, 2);
+		add_filter('manage_edit-tools-engine_columns',			array(self::$instance, 'smack_group_columns'), 10, 1);
+		add_action('manage_tools-engine_posts_custom_column',	array(self::$instance, 'smack_group_columns_html'), 10, 2);
 	}
 
 	/**
@@ -54,7 +54,7 @@ class Admin
 	 */
 	public static function register_post_types() {
 
-		register_post_type('ultimate-field-group', array(
+		register_post_type('tools-engine', array(
 			'labels'			=> array(
 				'name'					=> 'Field Groups',
 				'singular_name'			=> 'Field Group',
@@ -137,19 +137,19 @@ class Admin
 	 */
 	public function addpluginAdminmenu(){
 		$this->pluginScreenHookSuffix=add_menu_page(
-			'Ultimate Custom Fields',
-			'Ultimate Custom Fields', 
+			'Tools Engine',
+			'Tools Engine', 
 			'manage_options', 
-			'ultimate-custom-fields-admin-menu',
+			'tools-engine-admin-menu',
 			array($this,'display_plugin_admin_page')	
 		);
-		add_submenu_page('ultimate-custom-fields-admin-menu', 'Field Groups','Field Groups', "administrator", 'edit.php?post_type=ultimate-field-group' );
-		add_submenu_page('ultimate-custom-fields-admin-menu', 'Add New','Add New', "administrator", 'post-new.php?post_type=ultimate-field-group' );		
+		add_submenu_page('tools-engine-admin-menu', 'Field Groups','Field Groups', "administrator", 'edit.php?post_type=tools-engine' );
+		add_submenu_page('tools-engine-admin-menu', 'Add New','Add New', "administrator", 'post-new.php?post_type=tools-engine' );		
 	}
 
 
 	public function display_plugin_admin_page(){
-		wp_redirect(admin_url(). 'edit.php?post_type=ultimate-field-group');
+		wp_redirect(admin_url(). 'edit.php?post_type=tools-engine');
 	}
 
 	public function current_screen() {
@@ -179,14 +179,14 @@ class Admin
 	 * Added meta box in field groups
 	 */
 	public static function admin_head() {
-		/*add_meta_box('ultimate-field-group-fields',"Fields", array(self::$instance, 'fieldDisplay'), 'ultimate-field-group', 'normal', 'high');
-		add_meta_box('ultimate-field-group-locations', "Location", array(self::$instance, 'locationDisplay'), 'ultimate-field-group', 'normal', 'high');
-		add_meta_box('ultimate-field-group-options', "Settings", array(self::$instance, 'settingsDisplay'), 'ultimate-field-group', 'normal', 'high');*/
-		add_meta_box('ultimate-field-group-options', "Custom Fields", array(self::$instance, 'rootDiv'), 'ultimate-field-group', 'normal', 'high');
+		/*add_meta_box('tools-engine-fields',"Fields", array(self::$instance, 'fieldDisplay'), 'tools-engine', 'normal', 'high');
+		add_meta_box('tools-engine-locations', "Location", array(self::$instance, 'locationDisplay'), 'tools-engine', 'normal', 'high');
+		add_meta_box('tools-engine-options', "Settings", array(self::$instance, 'settingsDisplay'), 'tools-engine', 'normal', 'high');*/
+		add_meta_box('tools-engine-options', "Tools Engine", array(self::$instance, 'rootDiv'), 'tools-engine', 'normal', 'high');
 		remove_meta_box( 'metabox_id', 'post_type', 'default_position' );
 		//remove_meta_box( 'submitdiv',  'post',      'side'             );	
 		//add_action( 'do_meta_boxes', array(self::$instance, 'hide_publish_metabox') );
-		// add_meta_box('submitdiv', 'Save Custom Fields', 'post_submit_meta_box', 'ultimate-field-group', 'side', 'core');
+		// add_meta_box('submitdiv', 'Save Custom Fields', 'post_submit_meta_box', 'tools-engine', 'side', 'core');
 		// add_action('post_submitbox_misc_actions',	array(self::$instance, 'postSubmitboxMiscActions'), 10, 0);
 		
 	}
@@ -236,7 +236,7 @@ class Admin
 			return;
 		}
 		$screen = get_current_screen();
-		$acceptable_screens = array('ultimate-field-group', 'edit-ultimate-field-group', 
+		$acceptable_screens = array('tools-engine', 'edit-tools-engine', 
 									'post', 'user', 'user-edit', 'profile', 'edit-category', 'edit-post_tag', 'product'	
 								);
 		// echo $screen->id;
@@ -258,7 +258,7 @@ class Admin
 		
 		$acceptable_screens_arr = array_merge($acceptable_screens, $posttype);
 		
-		// if($this->pluginScreenHookSuffix == $screen->id || $screen->id == 'ultimate-field-group' || $screen->id == 'edit-ultimate-field-group' || $screen->id == 'post' || $screen->id == 'user' || $screen->id == 'user-edit' || $screen->id == 'profile' || $screen->id == 'edit-category' ){
+		// if($this->pluginScreenHookSuffix == $screen->id || $screen->id == 'tools-engine' || $screen->id == 'edit-tools-engine' || $screen->id == 'post' || $screen->id == 'user' || $screen->id == 'user-edit' || $screen->id == 'profile' || $screen->id == 'edit-category' ){
 		if($this->pluginScreenHookSuffix == $screen->id || in_array($screen->id, $acceptable_screens_arr) ){
 			wp_register_script(self::$plugin->getPluginSlug() . 'jquery-ui-js', plugins_url('assets/js/deps/jquery-ui.min.js', __FILE__), array('jquery'));
 			wp_enqueue_script(self::$plugin->getPluginSlug() . 'jquery-ui-js');

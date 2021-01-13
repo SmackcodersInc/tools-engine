@@ -31,7 +31,7 @@ export default class DatePickerComponent extends Component {
        
         return(
             (this.state.dateFieldPageType === "post") ?
-            <div className="wp-ultimate-custom-fields mb-3" id="datepicker">
+            <div className="tools-engine mb-3" id="datepicker">
                 <label style={{fontWeight: "bold"}} for="datepicker">{this.state.dateFieldLabel}</label><br></br>
                 {(this.state.dateFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.dateFieldInstructions}</p> : ""}
                 <input type="hidden" id="datepicker-hidden" name={this.state.dateFieldName}  value={moment(this.state.dateFieldValue).format('YYYY/MM/DD')}></input>
@@ -67,7 +67,7 @@ export default class DatePickerComponent extends Component {
             </table>
             :
             (this.state.dateFieldPageType === "taxonomy") ?
-            <div className="wp-ultimate-custom-fields mb-3" id="datepicker">
+            <div className="tools-engine mb-3" id="datepicker">
                 <label style={{fontWeight: "bold"}} for="datepicker">{this.state.dateFieldLabel}</label>
                 {(this.state.dateFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.dateFieldInstructions}</p> : ""}
                 <input type="hidden" id="datepicker-hidden" name={this.state.dateFieldName}  value={moment(this.state.dateFieldValue).format('YYYY/MM/DD')}></input>

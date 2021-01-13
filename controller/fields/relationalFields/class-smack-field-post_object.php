@@ -20,7 +20,7 @@ class SmackFieldPostObject
 	}
 
 	public function render_postobject_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $field_array, $page_type){
-		$postobject_id = "wp-ultimate-custom-fields-postobject-" . $field['key'];
+		$postobject_id = "tools-engine-postobject-" . $field['key'];
 		$get_titles = self::$helperInst->get_all_post_titles('postobject', $field['filter_by_post_type'], $field['filter_by_taxonomy']);
 
 		?><div 

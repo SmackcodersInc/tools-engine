@@ -40,7 +40,7 @@ export default class PasswordComponent extends Component {
         {console.log("Inside Password Field")}
         return(
             (this.state.passwordFieldPageType === "post") ?
-            <div className="wp-ultimate-custom-fields mb-3" id="password">
+            <div className="tools-engine mb-3" id="password">
                 <label style={{fontWeight: "bold"}} for="password">{this.state.passwordFieldLabel}</label><br></br>                
                 {(this.state.passwordFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.passwordFieldInstructions}</p> : ""}
                 
@@ -105,7 +105,7 @@ export default class PasswordComponent extends Component {
             </table>
             :
             (this.state.passwordFieldPageType === "taxonomy") ?
-            <div className="wp-ultimate-custom-fields mb-3" id="password">
+            <div className="tools-engine mb-3" id="password">
                 <label style={{fontWeight: "bold"}} for="password">{this.state.passwordFieldLabel}</label>              
                 {(this.state.passwordFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.passwordFieldInstructions}</p> : ""}
                 <div className={this.getClassName()}>

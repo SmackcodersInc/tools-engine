@@ -134,7 +134,7 @@ class LocationRule
 	
 	public static function getPostTemplateRule(){
         $choices = array(
-			'Default Template' => apply_filters( 'default_page_template_title',  __('Default Template', 'ultimate-custom-fields') )
+			'Default Template' => apply_filters( 'default_page_template_title',  __('Default Template', 'tools-engine') )
 		);
 		
 		$posttemplates=get_page_templates();
@@ -189,7 +189,7 @@ class LocationRule
 
 	public static function getPageTemplate(){
 		$choices = array(
-			'Default Template' => apply_filters( 'default_page_template_title',  __('Default Template', 'ultimate-custom-fields') )
+			'Default Template' => apply_filters( 'default_page_template_title',  __('Default Template', 'tools-engine') )
 		);
 		$posttemplates=get_page_templates();
 		$posttem=array_merge($choices,$posttemplates);
@@ -479,7 +479,7 @@ class LocationRule
 		$comments=array('All'=>'all');
 		$exclude = self::$fieldGrpInstance->extractVar( $args, 'exclude', array() );
 		$exclude[] = 'smack-field';
-		$exclude[] = 'ultimate-field-group';
+		$exclude[] = 'tools-engine';
 		$exclude[] ='attachment';
 		$objects=get_post_types($args,'objects');
 		foreach( $objects as $i => $object ) {
@@ -501,7 +501,7 @@ class LocationRule
 		$exclude = self::$fieldGrpInstance->extractVar( $args, 'exclude', array() );
 		
 		$exclude[] = 'smack-field';
-		$exclude[] = 'ultimate-field-group';
+		$exclude[] = 'tools-engine';
 		$exclude[] ='attachment';
 		$objects = get_post_types( $args, 'objects' );
 		$other_posttypes = array('attachment','revision','wpsc-product-file','mp_order','shop_webhook','custom_css','customize_changeset','oembed_cache','user_request','_pods_template','wpmem_product','wp-types-group','wp-types-user-group','wp-types-term-group','gal_display_source','display_type','displayed_gallery','wpsc_log','lightbox_library','scheduled-action','cfs','_pods_pod','_pods_field','acf-field','acf-field-group','wp_block','ngg_album','ngg_gallery','nf_sub','wpcf7_contact_form','iv_payment', 'product_variation', 'shop_order_refund');
@@ -530,7 +530,7 @@ class LocationRule
 	public function getAllFieldNames(){
 		global $wpdb;
 
-		$get_all_group_names = $wpdb->get_results("SELECT post_title FROM {$wpdb->prefix}posts WHERE post_type = 'ultimate-field-group' AND post_status = 'publish' ", ARRAY_A);
+		$get_all_group_names = $wpdb->get_results("SELECT post_title FROM {$wpdb->prefix}posts WHERE post_type = 'tools-engine' AND post_status = 'publish' ", ARRAY_A);
 		$get_group_names = array_column($get_all_group_names, 'post_title');
 
 		$get_all_field_names = $wpdb->get_results("SELECT post_title FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_status = 'publish' ", ARRAY_A);
