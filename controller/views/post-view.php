@@ -1184,45 +1184,6 @@ class PostView
 		return sprintf( '<input type="file" %s/>', self::$instance->escAttrs($attrs) );
 	}
 
-	public function get_all_users($filter_roles){
-		global $wpdb;
-		global $wp_roles;
-        $all_roles = $wp_roles->role_names;
-		$all_users_array = [];
-		$temps = 0;
-
-		//filter by roles
-		if(!empty($filter_roles)){
-			$filter_by_roles = array_column($filter_roles, 'value');
-			$all_roles = array_intersect($all_roles, $filter_by_roles);
-		}
-	
-		foreach($all_roles as $each_role){
-			$args = array(
-				'role'    => $each_role,
-				'orderby' => 'ID',
-				'order'   => 'ASC'
-			);
-			$all_users = get_users( $args );
-	
-			$all_users_label_value = [];
-			$temp = 0;
-			foreach($all_users as $per_user){
-				$user_name = $per_user->data->user_login .'('. $per_user->data->display_name . ')';
-				$user_id = $per_user->data->ID;
-
-				$all_users_label_value[$temp]['label'] = $user_name;
-				$all_users_label_value[$temp]['value'] = $user_id;
-				$temp++;
-			}
-
-			$all_users_array[$temps]['label'] = $each_role;
-			$all_users_array[$temps]['options'] =  $all_users_label_value;
-			$temps++;
-		}
-		return $all_users_array;
-	}
-
 	public function get_link( $value = '' ) {
 		$link = array(
 			'title'		=> '',

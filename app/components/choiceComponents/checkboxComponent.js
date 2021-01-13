@@ -48,6 +48,18 @@ export default class CheckboxComponent extends Component {
     }
 
 
+    componentDidMount(){
+        if(this.context.displayComponents[this.props.checkboxIndex]["checkboxVertical"] == undefined){
+            this.context.displayComponents[this.props.checkboxIndex]["checkboxVertical"] = true; 
+            this.context.displayComponents[this.props.checkboxIndex]["checkboxHorizontal"] = false;
+            this.context.displayComponents[this.props.checkboxIndex]["checkboxLayout"] =  [   
+                {"vertical": this.context.displayComponents[this.props.checkboxIndex]["checkboxVertical"]},
+                {"horizontal": this.context.displayComponents[this.props.checkboxIndex]["checkboxHorizontal"]},
+            ]
+            this.context.setDisplayComponents(this.context.displayComponents);
+        }
+    }
+
     render() {
         return(
             <div className="row border rounded mx-auto my-auto" id="text">
@@ -281,7 +293,8 @@ export default class CheckboxComponent extends Component {
                                             type="radio" 
                                             className="mr-2 my-auto"
                                             id="verticalcheckbox" 
-                                            checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxVertical"] } 
+                                            //checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxVertical"] } 
+                                            checked={(this.context.displayComponents[this.props.checkboxIndex]["checkboxVertical"] == undefined) ? true : this.context.displayComponents[this.props.checkboxIndex]["checkboxVertical"] } 
                                             onClick={(event)=> {
                                                                 
                                                                     if(event.target.checked){ 
