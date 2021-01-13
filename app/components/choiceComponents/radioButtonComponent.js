@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
+import axios from 'axios';
 
 export default class RadioButtonComponent extends Component {
     static contextType = AppContext;
@@ -11,9 +12,41 @@ export default class RadioButtonComponent extends Component {
             showAdvancedView: false,
             allowNullRadioButton: "no",
             conditionalLogic: "no",
-            showCloseField: false
+            showCloseField: false ,
+            deletedCustomFieldStatus: false,
         }
     }
+
+    async deleteCustomFields(deletedFieldIndex, fieldName){
+        this.context.groupFields.map(
+            (fields, index) => {
+                if(fields.field_index === deletedFieldIndex) {
+                    this.state.deletedCustomFieldStatus = true;
+                    this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                }
+            }
+        )
+        if(this.state.deletedCustomFieldStatus) {
+            var formData = new FormData();
+            formData.set('action', 'smack_delete_field');
+            formData.set('group_name', this.context.addNewFieldGroupName);
+            formData.set('field_name', fieldName);
+            try {
+                const response = await axios({
+                    method: 'post',
+                    url: ajaxurl,
+                    data: formData,
+                    config: { headers: { 'Content-Type': 'multipart/form-data' } }
+                });
+                console.log("Delete Field Response", response);
+            }        
+            catch(e) {
+                console.log("Exception", e);
+            }
+        }
+
+    }
+
 
     componentDidMount(){
         if(this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonVertical"] == undefined){
@@ -68,6 +101,7 @@ export default class RadioButtonComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
+                                                this.deleteCustomFields(this.context.displayComponents[this.props.radioButtonIndex].field_index, this.context.displayComponents[this.props.radioButtonIndex].radiobuttonName);
                                                 this.context.displayComponents.splice(this.props.radioButtonIndex, 1); 
                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                             }
@@ -183,7 +217,7 @@ export default class RadioButtonComponent extends Component {
                         <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="radiobuttoninstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
-                                <textarea className="form-control text-center" 
+                                <textarea className="form-control col-md-8" 
                                             id="radiobuttoninstructions" 
                                             name="radiobuttoninstructions" 
                                             rows="4" 
