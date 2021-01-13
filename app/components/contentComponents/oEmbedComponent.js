@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
+import axios from 'axios';
 
 export default class OembedComponent extends Component {
     static contextType = AppContext;
@@ -10,9 +11,41 @@ export default class OembedComponent extends Component {
             showSmartView: false,
             showAdvancedView: false,
             toggleDisplay: "no",
-            showCloseField: false
+            showCloseField: false,
+            deletedCustomFieldStatus: false,
         }
     }
+
+    async deleteCustomFields(deletedFieldIndex, fieldName){
+        this.context.groupFields.map(
+            (fields, index) => {
+                if(fields.field_index === deletedFieldIndex) {
+                    this.state.deletedCustomFieldStatus = true;
+                    this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                }
+            }
+        )
+        if(this.state.deletedCustomFieldStatus) {
+            var formData = new FormData();
+            formData.set('action', 'smack_delete_field');
+            formData.set('group_name', this.context.addNewFieldGroupName);
+            formData.set('field_name', fieldName);
+            try {
+                const response = await axios({
+                    method: 'post',
+                    url: ajaxurl,
+                    data: formData,
+                    config: { headers: { 'Content-Type': 'multipart/form-data' } }
+                });
+                console.log("Delete Field Response", response);
+            }        
+            catch(e) {
+                console.log("Exception", e);
+            }
+        }
+
+    }
+
 
     render() {
         return(
@@ -55,6 +88,7 @@ export default class OembedComponent extends Component {
                         aria-hidden="true"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
+                                            this.deleteCustomFields(this.context.displayComponents[this.props.oEmbedIndex].field_index, this.context.displayComponents[this.props.oEmbedIndex].oEmbedName);
                                             this.context.displayComponents.splice(this.props.oEmbedIndex, 1); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
                                         }
@@ -171,7 +205,7 @@ export default class OembedComponent extends Component {
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="oembedinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
-                                    className="form-control text-center" 
+                                    className="form-control col-md-8" 
                                     id="oembedinstructions" 
                                     name="oembedinstructions" rows="4" cols="25"
                                     value={this.context.displayComponents[this.props.oEmbedIndex]["oembedInstructions"]}
@@ -185,12 +219,12 @@ export default class OembedComponent extends Component {
                             </div> 
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Embed Size</b></label><br></br>
-                                <div className="d-flex">
+                                <div className="flex-column">
                                     <div>
-                                        <label className="border mb-0">width</label>
+                                        <label className="mx-auto my-auto">width</label>
                                         <input 
                                             type="number" 
-                                            size="12"
+                                            className="mr-2 ml-2"
                                             id="embedwidth" 
                                             name="embedwidth" 
                                             value={this.context.displayComponents[this.props.oEmbedIndex]["embedWidth"]}
@@ -206,13 +240,13 @@ export default class OembedComponent extends Component {
                                                     }
                                         >
                                         </input>
-                                        <label className="border mb-0 ">px</label><br></br>
+                                        <label className="mx-auto my-auto">px</label><br></br>
                                     </div>
-                                    <div className="ml-2">
-                                        <label className="border mb-0">Height</label>
+                                    <div className="mt-2">
+                                        <label className="mx-auto my-auto">Height</label>
                                         <input 
                                             type="number" 
-                                            size="12"
+                                            className="mr-2 ml-2"
                                             id="embedheight" 
                                             name="embedheight" 
                                             value={this.context.displayComponents[this.props.oEmbedIndex]["embedHeight"]}
@@ -228,7 +262,7 @@ export default class OembedComponent extends Component {
                                                     }
                                         >
                                         </input>
-                                        <label className="border mb-0 ">px</label><br></br>
+                                        <label className="mx-auto my-auto">px</label><br></br>
                                     </div>
                                 </div>
                             </div>

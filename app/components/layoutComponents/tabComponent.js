@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import Select from 'react-select';
 import { AppContext } from '../../context.js';
+import axios from 'axios';
 
 export default class MessageComponent extends Component {
     static contextType = AppContext;
@@ -11,7 +12,8 @@ export default class MessageComponent extends Component {
             showSmartView: false,
             showAdvancedView: false,
             toggleDisplay: "no",
-            showCloseField: false
+            showCloseField: false,
+            deletedCustomFieldStatus: false,
         }
         this.optionsPlacement = [
             {
@@ -21,6 +23,36 @@ export default class MessageComponent extends Component {
                 ]
             },
         ];
+    }
+
+    async deleteCustomFields(deletedFieldIndex, fieldName){
+        this.context.groupFields.map(
+            (fields, index) => {
+                if(fields.field_index === deletedFieldIndex) {
+                    this.state.deletedCustomFieldStatus = true;
+                    this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                }
+            }
+        )
+        if(this.state.deletedCustomFieldStatus) {
+            var formData = new FormData();
+            formData.set('action', 'smack_delete_field');
+            formData.set('group_name', this.context.addNewFieldGroupName);
+            formData.set('field_name', fieldName);
+            try {
+                const response = await axios({
+                    method: 'post',
+                    url: ajaxurl,
+                    data: formData,
+                    config: { headers: { 'Content-Type': 'multipart/form-data' } }
+                });
+                console.log("Delete Field Response", response);
+            }        
+            catch(e) {
+                console.log("Exception", e);
+            }
+        }
+
     }
 
     render() {
@@ -64,6 +96,7 @@ export default class MessageComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
+                                            this.deleteCustomFields(this.context.displayComponents[this.props.tabIndex].field_index, this.context.displayComponents[this.props.tabIndex].tabName);
                                             this.context.displayComponents.splice(this.props.tabIndex, 1); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
                                         }
@@ -178,8 +211,9 @@ export default class MessageComponent extends Component {
                         <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Placement</b></label>
-                                <Select 
-                                    className="col-md-8"
+                                <div className="col-md-8 nopadding">
+                                    <Select 
+                                    className="text-align-left"
                                     value={this.context.displayComponents[this.props.tabIndex]["tabPlacement"]}
                                     options={this.optionsPlacement} 
                                     onChange={(value) => { 
@@ -188,8 +222,9 @@ export default class MessageComponent extends Component {
                                                         console.log("Display Components", this.context.displayComponents);
                                                     }
                                             }
-                                >
-                                </Select>
+                                    >
+                                    </Select>
+                                </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto" for="tabendpoint"><b>Endpoint</b></label><br></br>

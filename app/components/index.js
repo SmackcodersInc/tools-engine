@@ -857,17 +857,17 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
                         this.context.displayComponents[i]["imageInstructions"] = response.data.fields[i].instructions;
                         this.context.displayComponents[i]["imageRequired"] = response.data.fields[i].required;
+                        this.context.displayComponents[i]["imagePreviewSize"] = response.data.fields[i].preview_size;                     
+                        this.context.displayComponents[i]["imageFileType"] = response.data.fields[i].allowed_file_types;
                         this.context.displayComponents[i]["imageReturnFormat"] = response.data.fields[i].return_format;
 
                         this.context.displayComponents[i]["radiobuttonImageArray"] = response.data.fields[i].return_format[0].imageArray;
                         this.context.displayComponents[i]["radiobuttonImageUrl"] = response.data.fields[i].return_format[1].imageUrl;
                         this.context.displayComponents[i]["radiobuttonImageId"] = response.data.fields[i].return_format[2].imageId;
   
-                        this.context.displayComponents[i]["imagePreviewSize"] = response.data.fields[i].preview_size;
                         // this.context.displayComponents[i]["imageLibrary"] = response.data.fields[i].library;                        
                         // this.context.displayComponents[i]["imageMinimum"] = response.data.fields[i].minimum;
                         // this.context.displayComponents[i]["imageMaximum"] = response.data.fields[i].maximum;
-                        this.context.displayComponents[i]["imageFileType"] = response.data.fields[i].allowed_file_types;
                         // this.context.displayComponents[i]["imageConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -885,17 +885,17 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
                         this.context.displayComponents[i]["galleryInstructions"] = response.data.fields[i].instructions;
                         this.context.displayComponents[i]["galleryRequired"] = response.data.fields[i].required;
+                        this.context.displayComponents[i]["galleryPreviewSize"] = response.data.fields[i].preview_size;
+                        this.context.displayComponents[i]["galleryFileType"] = response.data.fields[i].allowed_file_types;
                         this.context.displayComponents[i]["galleryReturnFormat"] = response.data.fields[i].return_format;
 
                         this.context.displayComponents[i]["radiobuttonGalleryArray"] = response.data.fields[i].return_format[0].galleryArray;
                         this.context.displayComponents[i]["radiobuttonGalleryUrl"] = response.data.fields[i].return_format[1].galleryUrl;
                         this.context.displayComponents[i]["radiobuttonGalleryId"] = response.data.fields[i].return_format[2].galleryId;
   
-                        this.context.displayComponents[i]["galleryPreviewSize"] = response.data.fields[i].preview_size;
                         // this.context.displayComponents[i]["galleryLibrary"] = response.data.fields[i].library;                        
                         // this.context.displayComponents[i]["galleryMinimum"] = response.data.fields[i].minimum;
-                        // this.context.displayComponents[i]["galleryMaximum"] = response.data.fields[i].maximum;
-                        this.context.displayComponents[i]["galleryFileType"] = response.data.fields[i].allowed_file_types;
+                        // this.context.displayComponents[i]["galleryMaximum"] = response.data.fields[i].maximum;                     
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Inside Settings Display components", this.context.displayComponents);
                         // this.setState({isPageRefresh: true});
@@ -911,17 +911,13 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
                         this.context.displayComponents[i]["fileInstructions"] = response.data.fields[i].instructions;
                         this.context.displayComponents[i]["fileRequired"] = response.data.fields[i].required;
+                        this.context.displayComponents[i]["fileFileType"] = response.data.fields[i].allowed_file_types;
                         this.context.displayComponents[i]["fileReturnFormat"] = response.data.fields[i].return_format;
 
                         this.context.displayComponents[i]["radiobuttonFileArray"] = response.data.fields[i].return_format[0].fileArray;
                         this.context.displayComponents[i]["radiobuttonFileUrl"] = response.data.fields[i].return_format[1].fileUrl;
                         this.context.displayComponents[i]["radiobuttonFileId"] = response.data.fields[i].return_format[2].fileId;
   
-                        this.context.displayComponents[i]["imagePreviewSize"] = response.data.fields[i].preview_size;
-                        // this.context.displayComponents[i]["imageLibrary"] = response.data.fields[i].library;                        
-                        // this.context.displayComponents[i]["imageMinimum"] = response.data.fields[i].minimum;
-                        // this.context.displayComponents[i]["imageMaximum"] = response.data.fields[i].maximum;
-                        this.context.displayComponents[i]["imageFileType"] = response.data.fields[i].allowed_file_types;
                         // this.context.displayComponents[i]["imageConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -957,10 +953,11 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
                         this.context.displayComponents[i]["wysiwygInstructions"] = response.data.fields[i].instructions;
                         this.context.displayComponents[i]["wysiwygRequired"] = response.data.fields[i].required;
-                        this.context.displayComponents[i]["wysiwygDefaultValue"] = response.data.fields[i].default_value;
-                        this.context.displayComponents[i]["wysiwygToolbar"] = response.data.fields[i].toolbar;
-                        this.context.displayComponents[i]["wysiwygTabs"] = response.data.fields[i].tabs;                        
+                        this.context.displayComponents[i]["wysiwygDefaultValue"] = response.data.fields[i].default_value;                   
                         this.context.displayComponents[i]["wysiwygShowMediaUploadButtons"] = response.data.fields[i].show_media_upload_buttons;
+
+                        // this.context.displayComponents[i]["wysiwygToolbar"] = response.data.fields[i].toolbar;
+                        // this.context.displayComponents[i]["wysiwygTabs"] = response.data.fields[i].tabs;     
                         // this.context.displayComponents[i]["wysiwygDelayInitialization"] = response.data.fields[i].delay_intialization;
                         // this.context.displayComponents[i]["wysiwygConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
@@ -1003,9 +1000,13 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["checkboxRequired"] = response.data.fields[i].required; 
                         this.context.displayComponents[i]["checkboxInstructions"] = response.data.fields[i].instructions; 
                         this.context.displayComponents[i]["checkboxChoices"] = response.data.fields[i].choices;
-                        // this.context.displayComponents[i]["checkboxAllowCustom"] = response.data.fields[i].allow_custom; 
                         this.context.displayComponents[i]["checkboxDefaultValue"] = response.data.fields[i].default_value;
                         this.context.displayComponents[i]["checkboxLayout"] = response.data.fields[i].layout; 
+
+                        this.context.displayComponents[i]["checkboxVertical"] = response.data.fields[i].layout[0].vertical;
+                        this.context.displayComponents[i]["checkboxHorizontal"] = response.data.fields[i].layout[1].horizontal;
+                        
+                        // this.context.displayComponents[i]["checkboxAllowCustom"] = response.data.fields[i].allow_custom; 
                         //this.context.displayComponents[i]["checkboxToggle"] = response.data.fields[i].toggle;
                         //this.context.displayComponents[i]["checkboxReturnFormat"] = response.data.fields[i].return_value;
                         // this.context.displayComponents[i]["checkboxConditionalLogic"] = response.data.fields[i].conditional_logic;
@@ -1026,9 +1027,13 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["radiobuttonRequired"] = response.data.fields[i].required; 
                         this.context.displayComponents[i]["radiobuttonInstructions"] = response.data.fields[i].instructions; 
                         this.context.displayComponents[i]["radiobuttonChoices"] = response.data.fields[i].choices;
-                        //this.context.displayComponents[i]["radiobuttonAllownull"] = response.data.fields[i].allow_null; 
                         this.context.displayComponents[i]["radiobuttonDefault"] = response.data.fields[i].default_value;
                         this.context.displayComponents[i]["radiobuttonLayout"] = response.data.fields[i].layout; 
+
+                        this.context.displayComponents[i]["radiobuttonVertical"] = response.data.fields[i].layout[0].vertical;
+                        this.context.displayComponents[i]["radiobuttonHorizontal"] = response.data.fields[i].layout[1].horizontal;
+                        
+                         //this.context.displayComponents[i]["radiobuttonAllownull"] = response.data.fields[i].allow_null; 
                         // this.context.displayComponents[i]["radiobuttonOther"] = response.data.fields[i].other;
                         //this.context.displayComponents[i]["radiobuttonReturnFormat"] = response.data.fields[i].return_value;
                         // this.context.displayComponents[i]["radiobuttonConditionalLogic"] = response.data.fields[i].conditional_logic;
@@ -1049,8 +1054,9 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["buttonGroupRequired"] = response.data.fields[i].required; 
                         this.context.displayComponents[i]["buttonGroupInstructions"] = response.data.fields[i].instructions; 
                         this.context.displayComponents[i]["buttonGroupChoices"] = response.data.fields[i].choices;
-                        //this.context.displayComponents[i]["buttonGroupAllowNull"] = response.data.fields[i].allow_null; 
                         this.context.displayComponents[i]["buttonGroupDefaultValue"] = response.data.fields[i].default_value;
+
+                        //this.context.displayComponents[i]["buttonGroupAllowNull"] = response.data.fields[i].allow_null; 
                         //this.context.displayComponents[i]["buttonGroupLayout"] = response.data.fields[i].layout; 
                         //this.context.displayComponents[i]["buttonGroupReturnValue"] = response.data.fields[i].return_value;
                         // this.context.displayComponents[i]["buttonGroupConditionalLogic"] = response.data.fields[i].conditional_logic;
@@ -1091,6 +1097,10 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["linkRequired"] = response.data.fields[i].required; 
                         this.context.displayComponents[i]["linkInstructions"] = response.data.fields[i].instructions; 
                         this.context.displayComponents[i]["linkReturnValue"] = response.data.fields[i].return_value;
+
+                        this.context.displayComponents[i]["linkLinkArray"] = response.data.fields[i].return_value[0].linkarray;
+                        this.context.displayComponents[i]["linkLinkUrl"] = response.data.fields[i].return_value[1].linkurl;
+                        
                         // this.context.displayComponents[i]["linkConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["linkWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1109,10 +1119,14 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["postObjectRequired"] = response.data.fields[i].required; 
                         this.context.displayComponents[i]["postObjectInstructions"] = response.data.fields[i].instructions; 
                         this.context.displayComponents[i]["postObjectFilterByPostType"] = response.data.fields[i].filter_by_post_type;
-                        //this.context.displayComponents[i]["postObjectAllowNull"] = response.data.fields[i].allow_null; 
                         this.context.displayComponents[i]["postObjectFilterByTaxonomy"] = response.data.fields[i].filter_by_taxonomy;
-                        //this.context.displayComponents[i]["postObjectSelectMultipleValues"] = response.data.fields[i].select_multiple_values; 
                         this.context.displayComponents[i]["postObjectReturnFormat"] = response.data.fields[i].return_format;
+
+                        this.context.displayComponents[i]["postObjectPostObject"] = response.data.fields[i].return_format[0].postobject;
+                        this.context.displayComponents[i]["postObjectPostId"] = response.data.fields[i].return_format[1].postid;
+                        
+                         //this.context.displayComponents[i]["postObjectAllowNull"] = response.data.fields[i].allow_null; 
+                         //this.context.displayComponents[i]["postObjectSelectMultipleValues"] = response.data.fields[i].select_multiple_values; 
                         // this.context.displayComponents[i]["postObjectConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["postObjectAreaWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1154,11 +1168,15 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["relationshipInstructions"] = response.data.fields[i].instructions; 
                         this.context.displayComponents[i]["relationshipFilterByPostType"] = response.data.fields[i].filter_by_post_type;
                         this.context.displayComponents[i]["relationshipFilterByTaxonomy"] = response.data.fields[i].filter_by_taxonomy; 
-                        // this.context.displayComponents[i]["relationshipFilters"] = response.data.fields[i].filters;
-                        // this.context.displayComponents[i]["relationshipElements"] = response.data.fields[i].elements; 
                         this.context.displayComponents[i]["relationshipMinimumPosts"] = response.data.fields[i].minimum_posts;
                         this.context.displayComponents[i]["relationshipMaximumPosts"] = response.data.fields[i].maximum_posts;
                         this.context.displayComponents[i]["relationshipReturnFormat"] = response.data.fields[i].return_format;
+
+                        this.context.displayComponents[i]["relationshipPostObject"] = response.data.fields[i].return_format[0].postobject;
+                        this.context.displayComponents[i]["relationshipPostId"] = response.data.fields[i].return_format[1].postid;
+                        
+                        // this.context.displayComponents[i]["relationshipFilters"] = response.data.fields[i].filters;
+                        // this.context.displayComponents[i]["relationshipElements"] = response.data.fields[i].elements; 
                         // this.context.displayComponents[i]["relationshipConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["relationshipAreaWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1177,11 +1195,15 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["taxonomyRequired"] = response.data.fields[i].required; 
                         this.context.displayComponents[i]["taxonomyInstructions"] = response.data.fields[i].instructions; 
                         this.context.displayComponents[i]["taxonomyTaxonomy"] = response.data.fields[i].taxonomy; 
-                        this.context.displayComponents[i]["taxonomyAppearance"] = response.data.fields[i].appearance;
+                        this.context.displayComponents[i]["taxonomyObject"] = response.data.fields[i].return_value;
+
+                        this.context.displayComponents[i]["taxonomyTermObject"] = response.data.fields[i].return_value[0].termobject;
+                        this.context.displayComponents[i]["taxonomyTermId"] = response.data.fields[i].return_value[1].termid;
+                        
+                        //  this.context.displayComponents[i]["taxonomyAppearance"] = response.data.fields[i].appearance;
                         // this.context.displayComponents[i]["taxonomyCreateTerms"] = response.data.fields[i].create_terms; 
                         // this.context.displayComponents[i]["taxonomySaveTerms"] = response.data.fields[i].save_terms;
                         // this.context.displayComponents[i]["taxonomyLoadTerms"] = response.data.fields[i].load_terms;
-                        this.context.displayComponents[i]["taxonomyObject"] = response.data.fields[i].return_value;
                         // this.context.displayComponents[i]["taxonomyConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["taxonomyAreaWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1200,9 +1222,14 @@ export default class Index extends Component {
                         this.context.displayComponents[i]["userRequired"] = response.data.fields[i].required; 
                         this.context.displayComponents[i]["userInstructions"] = response.data.fields[i].instructions; 
                         this.context.displayComponents[i]["userAreaNewLines"] = response.data.fields[i].filter_by_role; 
+                        this.context.displayComponents[i]["userRadioButtonReturnFormat"] = response.data.fields[i].return_format;
+
+                        this.context.displayComponents[i]["radiobuttonUserArray"] = response.data.fields[i].return_format[0].userarray;
+                        this.context.displayComponents[i]["radiobuttonUserObject"] = response.data.fields[i].return_format[1].userobject;
+                        this.context.displayComponents[i]["radiobuttonUserId"] = response.data.fields[i].return_format[2].userid;
+  
                         //this.context.displayComponents[i]["userAllowNull"] = response.data.fields[i].allow_null;
                         //this.context.displayComponents[i]["userSelectMultipleValues"] = response.data.fields[i].select_multiple_values;
-                        this.context.displayComponents[i]["userRadioButtonReturnFormat"] = response.data.fields[i].return_format;
                         // this.context.displayComponents[i]["userAreaConditionalLogic"] = response.data.fields[i].conditional_logic;
                         // this.context.displayComponents[i]["userAreaWrapperAttributes"] = response.data.fields[i].wrapper;
                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1465,8 +1492,8 @@ export default class Index extends Component {
                 <div className="row nopadding">
                     <SettingsIndex showUpdateButtonTop={true} />             
                 </div>
-                <div className="row d-flex" id="fieldgrouptitle">                    
-                    <div className="col-md-10">
+                <div className="row d-flex nopadding" id="fieldgrouptitle">                    
+                    <div className="col-md-10 nopadding">
                         <input className="form-control ml-2" type="text" id="textnewfieldgroup" placeholder="Add title" value={this.context.addNewFieldGroupName} onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
                         {/* <p className="float-right col-md-3" style={{display: (this.context.fieldGroupNameStatus) ? "block" : "none"}}>Field Group Published <i class="fa fa-times-circle-o" aria-hidden="true" onClick={(event)=>{ this.context.setFieldGroupNameStatus(false); }}></i> </p> */}
                     </div>                     

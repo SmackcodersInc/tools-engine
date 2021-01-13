@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
-import Index from '../index.js'
+import Index from '../index.js';
+import axios from 'axios';
 
 export default class GroupComponent extends Component {
     static contextType = AppContext;
@@ -13,7 +14,38 @@ export default class GroupComponent extends Component {
             showSubField: false,
             showSmartView: false,
             showAdvancedView: false,
+            deletedCustomFieldStatus: false,
         }
+    }
+
+    async deleteCustomFields(deletedFieldIndex, fieldName){
+        this.context.groupFields.map(
+            (fields, index) => {
+                if(fields.field_index === deletedFieldIndex) {
+                    this.state.deletedCustomFieldStatus = true;
+                    this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                }
+            }
+        )
+        if(this.state.deletedCustomFieldStatus) {
+            var formData = new FormData();
+            formData.set('action', 'smack_delete_field');
+            formData.set('group_name', this.context.addNewFieldGroupName);
+            formData.set('field_name', fieldName);
+            try {
+                const response = await axios({
+                    method: 'post',
+                    url: ajaxurl,
+                    data: formData,
+                    config: { headers: { 'Content-Type': 'multipart/form-data' } }
+                });
+                console.log("Delete Field Response", response);
+            }        
+            catch(e) {
+                console.log("Exception", e);
+            }
+        }
+
     }
 
     render() {
@@ -57,6 +89,7 @@ export default class GroupComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
+                                                this.deleteCustomFields(this.context.displayComponents[this.props.groupIndex].field_index, this.context.displayComponents[this.props.groupIndex].groupName);
                                                 this.context.displayComponents.splice(this.props.groupIndex, 1); 
                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                             }
@@ -190,7 +223,7 @@ export default class GroupComponent extends Component {
                                 
                                     <input 
                                         type="radio" 
-                                        className="mt-1"
+                                        className="mx-auto my-auto"
                                         id="grouplayoutblock" 
                                         value="grouplayoutblock"
                                         checked={this.context.displayComponents[this.props.groupIndex]["radiobuttonGroupBlock"]} 
@@ -205,11 +238,11 @@ export default class GroupComponent extends Component {
                                                         }
                                                 }
                                     />
-                                <label for="grouplayoutblock">Block</label>
+                                <label className="mx-auto my-auto" for="grouplayoutblock">Block</label>
                                 
                                 <input 
                                     type="radio" 
-                                    className="mt-1"
+                                    className="mx-auto my-auto"
                                     id="grouplayouttable" 
                                     value="grouplayouttable"
                                     checked={this.context.displayComponents[this.props.groupIndex]["radiobuttonGroupTable"]}
@@ -224,11 +257,11 @@ export default class GroupComponent extends Component {
                                                     }
                                             } 
                                 />
-                                <label for="grouplayouttable">Table</label>
+                                <label className="mx-auto my-auto" for="grouplayouttable">Table</label>
                             
                                 <input 
                                     type="radio" 
-                                    className="mt-1"
+                                    className="mx-auto my-auto"
                                     id="grouplayoutrow" 
                                     value="grouplayoutrow"
                                     checked={this.context.displayComponents[this.props.groupIndex]["radiobuttonLayoutRow"]} 
@@ -243,7 +276,7 @@ export default class GroupComponent extends Component {
                                                     }
                                             } 
                                 />
-                                <label for="grouplayoutrow">Row</label>
+                                <label className="mx-auto my-auto" for="grouplayoutrow">Row</label>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="groupsubfields"><b>Sub Fields</b></label><br></br>

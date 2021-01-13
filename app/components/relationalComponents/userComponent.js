@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
 import Select from 'react-select';
+import axios from 'axios';
 
 export default class UserComponent extends Component {
     static contextType = AppContext;
@@ -11,7 +12,8 @@ export default class UserComponent extends Component {
             showSmartView: false,
             showAdvancedView: false,
             toggleDisplay: "no",
-            showCloseField: false
+            showCloseField: false,
+            deletedCustomFieldStatus: false,
         },
         this.optionsUserRole = [
             {
@@ -40,6 +42,36 @@ export default class UserComponent extends Component {
             ];  
             this.context.setDisplayComponents(this.context.displayComponents);
         }
+    }
+
+    async deleteCustomFields(deletedFieldIndex, fieldName){
+        this.context.groupFields.map(
+            (fields, index) => {
+                if(fields.field_index === deletedFieldIndex) {
+                    this.state.deletedCustomFieldStatus = true;
+                    this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                }
+            }
+        )
+        if(this.state.deletedCustomFieldStatus) {
+            var formData = new FormData();
+            formData.set('action', 'smack_delete_field');
+            formData.set('group_name', this.context.addNewFieldGroupName);
+            formData.set('field_name', fieldName);
+            try {
+                const response = await axios({
+                    method: 'post',
+                    url: ajaxurl,
+                    data: formData,
+                    config: { headers: { 'Content-Type': 'multipart/form-data' } }
+                });
+                console.log("Delete Field Response", response);
+            }        
+            catch(e) {
+                console.log("Exception", e);
+            }
+        }
+
     }
 
     render() {
@@ -83,6 +115,7 @@ export default class UserComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
+                                                this.deleteCustomFields(this.context.displayComponents[this.props.userIndex].field_index, this.context.displayComponents[this.props.userIndex].userName);
                                                 this.context.displayComponents.splice(this.props.userIndex, 1); 
                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                             }
@@ -193,11 +226,11 @@ export default class UserComponent extends Component {
                 {(this.state.showAdvancedView) ?
                 <div className="container bg-light">
                     <div className="row justify-content-md-center"> 
-                        <div className="col-md-12 text-center">
+                        <div className="col-md-12">
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="userinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
-                                    className="form-control text-center" 
+                                    className="form-control col-md-8" 
                                     id="userinstructions" 
                                     name="userinstructions" rows="4" cols="25" 
                                     value={this.context.displayComponents[this.props.userIndex]["userInstructions"]}
@@ -211,8 +244,9 @@ export default class UserComponent extends Component {
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Filter by Role</b></label>
-                                <Select 
-                                    className="col-md-8"
+                                <div className="col-md-8 nopadding">
+                                    <Select 
+                                    className="text-align-left select"
                                     value={this.context.displayComponents[this.props.userIndex]["userAreaNewLines"]}
                                     options={this.optionsUserRole} 
                                     isMulti = {true}
@@ -222,8 +256,9 @@ export default class UserComponent extends Component {
                                                             console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
-                                >
-                                </Select>
+                                    >
+                                    </Select>
+                                </div>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null</b></label>
@@ -274,7 +309,7 @@ export default class UserComponent extends Component {
                                 
                                 <input 
                                     type="radio" 
-                                    className="ml-1 mt-1" 
+                                    className="mx-auto my-auto" 
                                     id="valuereturnvalue" 
                                     value="valuereturnvalue"
                                     //checked={this.context.displayComponents[this.props.userIndex]["radiobuttonUserArray"]} 
@@ -295,11 +330,11 @@ export default class UserComponent extends Component {
                                                         }
                                             }
                                 />
-                                <label for="valuereturnvalue">User Array</label>
+                                <label className="mx-auto my-auto" for="valuereturnvalue">User Array</label>
                                 
                                 <input 
                                     type="radio" 
-                                    className="ml-1 mt-1" 
+                                    className="mx-auto my-auto" 
                                     id="labelreturnvalue" 
                                     value="labelreturnvalue"
                                     checked={this.context.displayComponents[this.props.userIndex]["radiobuttonUserObject"]}
@@ -319,11 +354,11 @@ export default class UserComponent extends Component {
                                                         }
                                             } 
                                 />
-                                <label for="labelreturnvalue">User Object</label>
+                                <label className="mx-auto my-auto" for="labelreturnvalue">User Object</label>
                             
                                 <input 
                                     type="radio" 
-                                    className="ml-1 mt-1" 
+                                    className="mx-auto my-auto" 
                                     id="botharrayreturnvalue" 
                                     value="botharrayreturnvalue"
                                     checked={this.context.displayComponents[this.props.userIndex]["radiobuttonUserId"]} 
@@ -343,7 +378,7 @@ export default class UserComponent extends Component {
                                                         }
                                             } 
                                 />
-                                <label for="botharrayreturnvalue">User Id</label>
+                                <label className="mx-auto my-auto" for="botharrayreturnvalue">User Id</label>
                             
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">

@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
+import axios from 'axios';
 
 export default class LinkComponent extends Component {
     static contextType = AppContext;
@@ -11,6 +12,7 @@ export default class LinkComponent extends Component {
             showAdvancedView: false,
             showCloseField: false,
             conditionalLogic: "no",
+            deletedCustomFieldStatus: false,
         }
     }
 
@@ -24,6 +26,36 @@ export default class LinkComponent extends Component {
             ]; 
             this.context.setDisplayComponents(this.context.displayComponents);
         }
+    }
+
+    async deleteCustomFields(deletedFieldIndex, fieldName){
+        this.context.groupFields.map(
+            (fields, index) => {
+                if(fields.field_index === deletedFieldIndex) {
+                    this.state.deletedCustomFieldStatus = true;
+                    this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                }
+            }
+        )
+        if(this.state.deletedCustomFieldStatus) {
+            var formData = new FormData();
+            formData.set('action', 'smack_delete_field');
+            formData.set('group_name', this.context.addNewFieldGroupName);
+            formData.set('field_name', fieldName);
+            try {
+                const response = await axios({
+                    method: 'post',
+                    url: ajaxurl,
+                    data: formData,
+                    config: { headers: { 'Content-Type': 'multipart/form-data' } }
+                });
+                console.log("Delete Field Response", response);
+            }        
+            catch(e) {
+                console.log("Exception", e);
+            }
+        }
+
     }
 
     render() {
@@ -67,6 +99,7 @@ export default class LinkComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
+                                            this.deleteCustomFields(this.context.displayComponents[this.props.linkIndex].field_index, this.context.displayComponents[this.props.linkIndex].linkName);
                                             this.context.displayComponents.splice(this.props.linkIndex, 1); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
                                         }
@@ -181,7 +214,7 @@ export default class LinkComponent extends Component {
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="linkinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
-                                    className="form-control" 
+                                    className="form-control col-md-8" 
                                     id="linkinstructions" 
                                     name="linkinstructions" rows="4" cols="25" 
                                     value={this.context.displayComponents[this.props.linkIndex]["linkInstructions"]}
@@ -198,7 +231,7 @@ export default class LinkComponent extends Component {
                                 <>
                                     <input 
                                         type="radio" 
-                                        className="mt-1 ml-2"
+                                        className="mr-2 my-auto"
                                         id="linkarray"  
                                         value="linkarray"
                                        // checked={ this.context.displayComponents[this.props.linkIndex]["linkLinkArray"] } 
@@ -217,12 +250,12 @@ export default class LinkComponent extends Component {
                                                             }
                                                 } 
                                     />
-                                    <label for="linkarray">Link Array</label>
+                                    <label className="my-auto" for="linkarray">Link Array</label>
                                 </>
                                 <>
                                     <input 
                                         type="radio" 
-                                        className="mt-1 ml-2"
+                                        className="ml-2 mr-2 my-auto"
                                         id="linkurl"  
                                         value="linkurl"
                                         checked={ this.context.displayComponents[this.props.linkIndex]["linkLinkUrl"] } 
@@ -240,7 +273,7 @@ export default class LinkComponent extends Component {
                                                             }
                                                 } 
                                     />
-                                    <label for="linkurl">Link URL</label>
+                                    <label className="my-auto" for="linkurl">Link URL</label>
                                 </>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">

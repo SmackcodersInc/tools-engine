@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
+import axios from 'axios';
 
 export default class ButtonGroupComponent extends Component {
     static contextType = AppContext;
@@ -13,8 +14,40 @@ export default class ButtonGroupComponent extends Component {
             conditionalLogic: "no",
             allowNullButtonGroup: "no",
             setLayout: [],
+            deletedCustomFieldStatus: false,
         }
     }
+
+    async deleteCustomFields(deletedFieldIndex, fieldName){
+        this.context.groupFields.map(
+            (fields, index) => {
+                if(fields.field_index === deletedFieldIndex) {
+                    this.state.deletedCustomFieldStatus = true;
+                    this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                }
+            }
+        )
+        if(this.state.deletedCustomFieldStatus) {
+            var formData = new FormData();
+            formData.set('action', 'smack_delete_field');
+            formData.set('group_name', this.context.addNewFieldGroupName);
+            formData.set('field_name', fieldName);
+            try {
+                const response = await axios({
+                    method: 'post',
+                    url: ajaxurl,
+                    data: formData,
+                    config: { headers: { 'Content-Type': 'multipart/form-data' } }
+                });
+                console.log("Delete Field Response", response);
+            }        
+            catch(e) {
+                console.log("Exception", e);
+            }
+        }
+
+    }
+
 
     render() {
         return(
@@ -58,6 +91,7 @@ export default class ButtonGroupComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
+                                                this.deleteCustomFields(this.context.displayComponents[this.props.buttonGroupIndex].field_index, this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupName);
                                                 this.context.displayComponents.splice(this.props.buttonGroupIndex, 1); 
                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                             }
@@ -175,7 +209,7 @@ export default class ButtonGroupComponent extends Component {
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="buttongroupinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
-                                    className="form-control text-center" 
+                                    className="form-control col-md-8" 
                                     id="buttongroupinstructions" 
                                     name="buttongroupinstructions" 
                                     rows="4" 

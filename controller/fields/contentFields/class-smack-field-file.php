@@ -20,6 +20,15 @@ class SmackFieldFile
 	}
 
 	public function render_file_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
+		$file_wrap_css = '.file-wrap' . $field['key'];
+		$file_wrap_id = 'file-wrap' . $field['key'];
+		$add_file_id = 'add_file_button' . $field['key'];
+		$upload_file_hidden_id = 'upload_file_hidden' . $field['key'];
+		$file_title_id = 'file_title' . $field['key'];
+		$file_link_id = 'file_link' . $field['key'];
+		$file_size_id = 'file_size' . $field['key'];
+		$file_close_id = 'file_close' . $field['key'];
+
 		?>
 
 		<head>
@@ -43,7 +52,7 @@ class SmackFieldFile
 					line-height: 1.4em;
 					word-break: break-all;
 				}
-				.file-wrap {
+				<?php echo $file_wrap_css;?> {
 					position: relative;
 					margin: 0;
 					padding: 15px 12px;
@@ -55,7 +64,6 @@ class SmackFieldFile
 			</style>
 		</head>
 
-		<!-- <label for="upload_file"><b><?php echo $smack_field_label ?></b></label><br> -->
 		<?php
 
 		$file_types = '';
@@ -70,10 +78,6 @@ class SmackFieldFile
 			<?php
 		}
 
-		// echo ' <input id="upload_file_button" class="button" type="button" value="Add File" />';
-		// echo' <br />';
-		// echo '</label>';
-		
 		add_action('admin_enqueue_scripts', array(self::$helperInst,'my_admin_scripts'));
 		
 		$file_dummy_image = WP_PLUGIN_URL . '/wp-ultimate-custom-fields/assets/images/text.png';	
@@ -95,11 +99,21 @@ class SmackFieldFile
 					var fileName = "<?php echo $get_file_name;?>";
 					var fileSize = "<?php echo $get_filesize_kb; ?>";
 					var fileId = "<?php echo $smack_field_value; ?>";
-					$("#file_title").text(fileTitle);
-					$("#file_link").attr("href", filePath).text(fileName);
-					$("#file_size").text(fileSize);
-					$('#upload_file_hidden').val(fileId);
-					$(".file-wrap").show();
+					var fileWrapId = "<?php echo $file_wrap_id; ?>";
+					var uploadFileHiddenId = "<?php echo $upload_file_hidden_id; ?>";
+					var fileTitleId = "<?php echo $file_title_id; ?>";
+					var fileLinkId = "<?php echo $file_link_id; ?>";
+					var fileSizeId = "<?php echo $file_size_id; ?>";
+					var addFileId = "<?php echo $add_file_id; ?>";
+	
+					$('#'+fileTitleId+' ').text(fileTitle);
+					$('#'+fileLinkId+' ').attr("href", filePath).text(fileName);
+					$('#'+fileSizeId+' ').text(fileSize);
+
+					$('#'+uploadFileHiddenId+' ').val(fileId);
+					$('#'+addFileId+' ').hide();
+					$('.'+fileWrapId+' ').show();
+
 				});	
 			</script>
 			<?php
@@ -108,7 +122,10 @@ class SmackFieldFile
 			?>
 			<script>
 				jQuery(document).ready(function($){
-					$(".file-wrap").hide();
+					var fileWrapId = "<?php echo $file_wrap_id; ?>";
+					var addFileId = "<?php echo $add_file_id; ?>";
+					$('.'+fileWrapId+' ').hide();
+					$('#'+addFileId+' ').show();
 				});					
 			</script>
 			<?php
@@ -119,9 +136,15 @@ class SmackFieldFile
 			jQuery(document).ready(function($){
 				var custom_uploader;
 				var allowedFileType = "<?php echo $file_types; ?>";
+				var addFileId = "<?php echo $add_file_id; ?>";
+				var fileWrapId = "<?php echo $file_wrap_id; ?>";
+				var uploadFileHiddenId = "<?php echo $upload_file_hidden_id; ?>";
+				var fileTitleId = "<?php echo $file_title_id; ?>";
+				var fileLinkId = "<?php echo $file_link_id; ?>";
+				var fileSizeId = "<?php echo $file_size_id; ?>";
+				var fileCloseId = "<?php echo $file_close_id; ?>";
 
-				$('#upload_file_button').click(function(e) {
-
+				$('#'+addFileId+' ').click(function(e) {
 					e.preventDefault();
 
 					//If the uploader object has already been created, reopen the dialog
@@ -145,24 +168,25 @@ class SmackFieldFile
 						console.log(custom_uploader.state().get('selection').toJSON());
 						attachment = custom_uploader.state().get('selection').first().toJSON();
 						
-						$("#file_title").text(attachment.title);
-						$("#file_link").attr("href", attachment.url).text(attachment.filename);
-						$("#file_size").text(attachment.filesizeHumanReadable);
-						$('#upload_file_hidden').val(attachment.id);
+						$('#'+fileTitleId+' ').text(attachment.title);
+						$('#'+fileLinkId+' ').attr("href", attachment.url).text(attachment.filename);
+						$('#'+fileSizeId+' ').text(attachment.filesizeHumanReadable);
 
-						$(".file-wrap").show();
-					
+						$('#'+uploadFileHiddenId+' ').val(attachment.id);
+						$('#'+addFileId+' ').hide();
+						$('.'+fileWrapId+' ').show();
+
 					});
 
 					//Open the uploader dialog
 					custom_uploader.open();
 				});
 
-				$('#file-close-button').click(function(e) {
-					$(".file-wrap").hide();
-					$('#upload_file_hidden').val('');
+				$('#'+fileCloseId+' ').click(function(e) {
+					$('.'+fileWrapId+' ').hide();
+					$('#'+addFileId+' ').show();
+					$('#'+uploadFileHiddenId+' ').val('');
 				});
-
 			});		
 	
 		</script>
@@ -170,7 +194,7 @@ class SmackFieldFile
 		<?php if($page_type == "post"){?>
 			<div>
 				<label for="upload_file"><b><?php echo $smack_field_label ?></b></label><br>
-				<input id="upload_file_button" class="button" type="button" value="Add File" />
+				<input id="<?php echo $add_file_id ?>" class="button" type="button" value="Add File" />
 			</div>
 		<?php } ?>
 		
@@ -181,7 +205,7 @@ class SmackFieldFile
 						<label for="upload_file"><b><?php echo $smack_field_label ?></b></label>
 					</th>
 					<td>
-						<input id="upload_file_button" class="button" type="button" value="Add File" />
+						<input id="<?php echo $add_file_id ?>" class="button" type="button" value="Add File" />
 					</td>
 				</tr>
 			</table>
@@ -190,33 +214,29 @@ class SmackFieldFile
 		<?php if($page_type == "taxonomy"){?>
 			<div>
 				<label for="upload_file"><b><?php echo $smack_field_label ?></b></label>
-				<input id="upload_file_button" class="button" type="button" value="Add File" />
+				<input id="<?php echo $add_file_id ?>" class="button" type="button" value="Add File" />
 			</div>
 		<?php } ?>
 		
-		<div class="file-wrap">
-			<button type="button" class="file-close" aria-label="Close" id="file-close-button" >
+		<div class="<?php echo $file_wrap_id ?>">
+			<button type="button" class="file-close" aria-label="Close" id="<?php echo $file_close_id ?>" >
 				<span aria-hidden="true">&times;</span>
 			</button>
 			<div class="file-icon">
 				<img data-name="icon" src="<?php echo $file_dummy_image; ?>" alt="" title="smackupwork1">
 			</div>
 			<div class="file-info">
-				<p>
-					<strong id="file_title">woocommerce-placeholder</strong>
+				<p><strong id="<?php echo $file_title_id ?>">woocommerce-placeholder</strong></p>
+				<p><strong>File name:</strong>
+					<a id="<?php echo $file_link_id ?>" href="" target="_blank">woocommerce-placeholder.png</a>
 				</p>
-				<p>
-					<strong>File name:</strong>
-					<a id="file_link" href="" target="_blank">woocommerce-placeholder.png</a>
-				</p>
-				<p>
-					<strong>File size:</strong>
-					<span id="file_size">553 B</span>
+				<p><strong>File size:</strong>
+					<span id="<?php echo $file_size_id ?>">553 B</span>
 				</p>
 			</div>	
 		</div>
 
-		<input type="hidden" id="upload_file_hidden" name=<?php echo $smack_field_name?> />
+		<input type="hidden" id="<?php echo $upload_file_hidden_id ?>" name=<?php echo $smack_field_name?> />
 		<?php
 	}
 }

@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
+import axios from 'axios';
 
 export default class RadioButtonComponent extends Component {
     static contextType = AppContext;
@@ -11,7 +12,51 @@ export default class RadioButtonComponent extends Component {
             showAdvancedView: false,
             allowNullRadioButton: "no",
             conditionalLogic: "no",
-            showCloseField: false
+            showCloseField: false ,
+            deletedCustomFieldStatus: false,
+        }
+    }
+
+    async deleteCustomFields(deletedFieldIndex, fieldName){
+        this.context.groupFields.map(
+            (fields, index) => {
+                if(fields.field_index === deletedFieldIndex) {
+                    this.state.deletedCustomFieldStatus = true;
+                    this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                }
+            }
+        )
+        if(this.state.deletedCustomFieldStatus) {
+            var formData = new FormData();
+            formData.set('action', 'smack_delete_field');
+            formData.set('group_name', this.context.addNewFieldGroupName);
+            formData.set('field_name', fieldName);
+            try {
+                const response = await axios({
+                    method: 'post',
+                    url: ajaxurl,
+                    data: formData,
+                    config: { headers: { 'Content-Type': 'multipart/form-data' } }
+                });
+                console.log("Delete Field Response", response);
+            }        
+            catch(e) {
+                console.log("Exception", e);
+            }
+        }
+
+    }
+
+
+    componentDidMount(){
+        if(this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonVertical"] == undefined){
+            this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonVertical"] = true; 
+            this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonHorizontal"] = false; 
+            this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonLayout"] =  [   
+                {"vertical": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonVertical"]},
+                {"horizontal": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonHorizontal"]},
+            ]
+            this.context.setDisplayComponents(this.context.displayComponents);
         }
     }
 
@@ -56,6 +101,7 @@ export default class RadioButtonComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
+                                                this.deleteCustomFields(this.context.displayComponents[this.props.radioButtonIndex].field_index, this.context.displayComponents[this.props.radioButtonIndex].radiobuttonName);
                                                 this.context.displayComponents.splice(this.props.radioButtonIndex, 1); 
                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                             }
@@ -171,7 +217,7 @@ export default class RadioButtonComponent extends Component {
                         <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="radiobuttoninstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
-                                <textarea className="form-control text-center" 
+                                <textarea className="form-control col-md-8" 
                                             id="radiobuttoninstructions" 
                                             name="radiobuttoninstructions" 
                                             rows="4" 
@@ -266,8 +312,9 @@ export default class RadioButtonComponent extends Component {
                                         type="radio" 
                                         id="verticalradiobutton" 
                                         value="vericalradiobutton" 
-                                        className="mt-1 ml-2"
-                                        checked={ this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonVertical"] } 
+                                        className="mr-2 my-auto"
+                                        //checked={ this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonVertical"] } 
+                                        checked={(this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonVertical"] == undefined) ? true : this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonVertical"] } 
                                         onClick={(event)=>  {
                                                                 if(event.target.checked) { 
                                                                     this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonVertical"] = event.target.checked; 
@@ -283,10 +330,10 @@ export default class RadioButtonComponent extends Component {
                                                             }
                                                 } 
                                     />
-                                    <label for="verticalradiobutton">Vertical</label>
+                                    <label className="my-auto" for="verticalradiobutton">Vertical</label>
                                     <input 
                                             type="radio" 
-                                            className="mt-1 ml-2"
+                                            className="mr-2 ml-2 my-auto"
                                             id="horizontalradiobutton" 
                                             value="horizontalradiobutton" 
                                             checked={ this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonHorizontal"] } 
@@ -305,7 +352,7 @@ export default class RadioButtonComponent extends Component {
                                                                 }
                                                     } 
                                     />
-                                    <label for="horizontalradiobutton">Horizontal</label>
+                                    <label className="my-auto" for="horizontalradiobutton">Horizontal</label>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>

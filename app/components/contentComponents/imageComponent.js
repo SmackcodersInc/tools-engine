@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import Select from 'react-select';
 import { AppContext } from '../../context.js';
+import axios from 'axios';
 
 export default class ImageComponent extends Component {
     static contextType = AppContext;
@@ -11,7 +12,8 @@ export default class ImageComponent extends Component {
             showSmartView: false,
             showAdvancedView: false,
             toggleDisplay: "no",
-            showCloseField: false
+            showCloseField: false,
+            deletedCustomFieldStatus: false,
         },
         this.optionsImagePreviewSize = [
             {
@@ -35,6 +37,36 @@ export default class ImageComponent extends Component {
                 ]
             },
         ];
+    }
+
+    async deleteCustomFields(deletedFieldIndex, fieldName){
+        this.context.groupFields.map(
+            (fields, index) => {
+                if(fields.field_index === deletedFieldIndex) {
+                    this.state.deletedCustomFieldStatus = true;
+                    this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                }
+            }
+        )
+        if(this.state.deletedCustomFieldStatus) {
+            var formData = new FormData();
+            formData.set('action', 'smack_delete_field');
+            formData.set('group_name', this.context.addNewFieldGroupName);
+            formData.set('field_name', fieldName);
+            try {
+                const response = await axios({
+                    method: 'post',
+                    url: ajaxurl,
+                    data: formData,
+                    config: { headers: { 'Content-Type': 'multipart/form-data' } }
+                });
+                console.log("Delete Field Response", response);
+            }        
+            catch(e) {
+                console.log("Exception", e);
+            }
+        }
+
     }
 
     componentDidMount(){
@@ -92,6 +124,7 @@ export default class ImageComponent extends Component {
                             aria-hidden="true" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
+                                                this.deleteCustomFields(this.context.displayComponents[this.props.imageIndex].field_index, this.context.displayComponents[this.props.imageIndex].imageName);
                                                 this.context.displayComponents.splice(this.props.imageIndex, 1); 
                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                             }
@@ -203,11 +236,11 @@ export default class ImageComponent extends Component {
                 {(this.state.showAdvancedView) ? 
                 <div className="container bg-light">
                     <div className="row justify-content-md-center">
-                        <div className ="col-md-12 text-center">
+                        <div className ="col-md-12">
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="imageinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
-                                    className="form-control text-center" 
+                                    className="form-control col-md-8" 
                                     id="imageinstructions" 
                                     name="imageinstructions" rows="4" cols="25"
                                     value={this.context.displayComponents[this.props.imageIndex]["imageInstructions"] } 
@@ -224,7 +257,7 @@ export default class ImageComponent extends Component {
                                 
                                     <input 
                                         type="radio" 
-                                        className="mt-1"
+                                        className="mx-auto my-auto"
                                         id="imagearrayreturnvalue" 
                                         value="imagearrayreturnvalue" 
                                         checked={(this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"] == undefined) ? true : this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"] } 
@@ -244,11 +277,11 @@ export default class ImageComponent extends Component {
                                                         }
                                                 }
                                     />
-                                <label for="imagearrayreturnvalue">Image Array</label>
+                                <label for="imagearrayreturnvalue" className="mx-auto my-auto">Image Array</label>
                                 
                                 <input 
                                     type="radio" 
-                                    className="mt-1 ml-"
+                                    className="mx-auto my-auto"
                                     id="imageurlreturnvalue" 
                                     value="imageurlreturnvalue"
                                     checked={this.context.displayComponents[this.props.imageIndex]["radiobuttonImageUrl"]}
@@ -268,11 +301,11 @@ export default class ImageComponent extends Component {
                                                         }
                                             } 
                                 />
-                                <label for="imageurlreturnvalue">Image url</label>
+                                <label for="imageurlreturnvalue" className="mx-auto my-auto">Image url</label>
                             
                                 <input 
                                     type="radio" 
-                                    className="mt-1 ml-1"
+                                    className="mx-auto my-auto"
                                     id="imageidarrayreturnvalue" 
                                     value="imageidarrayreturnvalue"
                                     checked={this.context.displayComponents[this.props.imageIndex]["radiobuttonImageId"]} 
@@ -292,13 +325,13 @@ export default class ImageComponent extends Component {
                                                     }
                                             } 
                                 />
-                                <label for="imageidarrayreturnvalue">Image id</label>
+                                <label for="imageidarrayreturnvalue" className="mx-auto my-auto">Image id</label>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Preview Size</b></label>
-                                <div className="col-md-8">
+                                <div className="col-md-8 nopadding">
                                     <Select 
-                                        className="text-align-left"
+                                        className="text-align-left select"
                                         options={this.optionsImagePreviewSize} 
                                         value={this.context.displayComponents[this.props.imageIndex]["imagePreviewSize"] }
                                         onChange={(value) => { 
@@ -520,19 +553,19 @@ export default class ImageComponent extends Component {
                                                         }
                                             }
                                 /> */}
-
-                                <Select 
-                                    className="col-md-8"
-                                    options={this.optionsImageAllowedFileTypes} 
-                                    value={this.context.displayComponents[this.props.imageIndex]["imageFileType"] }
-                                    isMulti={true}
-                                    onChange={(value) => { 
-                                                        this.context.displayComponents[this.props.imageIndex]["imageFileType"] = value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
-                                                        }}>
-                                </Select>
-
+                                <div className="col-md-8 nopadding">
+                                    <Select 
+                                        className="text-align-left select"
+                                        options={this.optionsImageAllowedFileTypes} 
+                                        value={this.context.displayComponents[this.props.imageIndex]["imageFileType"] }
+                                        isMulti={true}
+                                        onChange={(value) => { 
+                                                            this.context.displayComponents[this.props.imageIndex]["imageFileType"] = value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                            }}>
+                                    </Select>
+                                </div>
 
                                 <br></br>
                             </div>

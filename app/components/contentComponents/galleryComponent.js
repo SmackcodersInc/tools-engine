@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import Select from 'react-select';
 import { AppContext } from '../../context.js';
+import axios from 'axios';
 
 export default class GalleryComponent extends Component {
     static contextType = AppContext;
@@ -11,7 +12,8 @@ export default class GalleryComponent extends Component {
             showSmartView: false,
             showAdvancedView: false,
             toggleDisplay: "no",
-            showCloseField: false
+            showCloseField: false,
+            deletedCustomFieldStatus: false,
         },
         this.optionsGalleryPreviewSize = [
             {
@@ -35,6 +37,36 @@ export default class GalleryComponent extends Component {
                 ]
             },
         ];
+    }
+
+    async deleteCustomFields(deletedFieldIndex, fieldName){
+        this.context.groupFields.map(
+            (fields, index) => {
+                if(fields.field_index === deletedFieldIndex) {
+                    this.state.deletedCustomFieldStatus = true;
+                    this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                }
+            }
+        )
+        if(this.state.deletedCustomFieldStatus) {
+            var formData = new FormData();
+            formData.set('action', 'smack_delete_field');
+            formData.set('group_name', this.context.addNewFieldGroupName);
+            formData.set('field_name', fieldName);
+            try {
+                const response = await axios({
+                    method: 'post',
+                    url: ajaxurl,
+                    data: formData,
+                    config: { headers: { 'Content-Type': 'multipart/form-data' } }
+                });
+                console.log("Delete Field Response", response);
+            }        
+            catch(e) {
+                console.log("Exception", e);
+            }
+        }
+
     }
 
     componentDidMount(){
@@ -92,6 +124,7 @@ export default class GalleryComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
+                                            this.deleteCustomFields(this.context.displayComponents[this.props.galleryIndex].field_index, this.context.displayComponents[this.props.galleryIndex].galleryName);
                                             this.context.displayComponents.splice(this.props.galleryIndex, 1); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
                                         }
@@ -203,11 +236,11 @@ export default class GalleryComponent extends Component {
                 {(this.state.showAdvancedView) ? 
                 <div className="container bg-light">
                     <div className="row justify-content-md-center">
-                        <div className="col-md-12 text-center">
+                        <div className="col-md-12">
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="galleryinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
-                                    className="form-control text-center" 
+                                    className="form-control col-md-8" 
                                     id="galleryinstructions" 
                                     name="galleryinstructions" rows="4" cols="25"
                                     value={this.context.displayComponents[this.props.galleryIndex]["galleryInstructions"] } 
@@ -223,7 +256,7 @@ export default class GalleryComponent extends Component {
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
                                     <input 
                                         type="radio" 
-                                        className="mt-1"
+                                        className="mx-auto my-auto"
                                         id="galleryarrayreturnvalue" 
                                         value="galleryarrayreturnvalue" 
                                         //checked={this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryArray"]} 
@@ -244,11 +277,11 @@ export default class GalleryComponent extends Component {
                                                         }
                                                 }
                                     />
-                                <label for="galleryarrayreturnvalue">Gallery Array</label>
+                                <label for="galleryarrayreturnvalue" className="mx-auto my-auto">Gallery Array</label>
                                 
                                 <input 
                                     type="radio" 
-                                    className="mt-1 ml-"
+                                    className="mx-auto my-auto"
                                     id="galleryurlreturnvalue" 
                                     value="galleryurlreturnvalue"
                                     checked={this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryUrl"]}
@@ -268,11 +301,11 @@ export default class GalleryComponent extends Component {
                                                         }
                                             } 
                                 />
-                                <label for="galleryurlreturnvalue">Gallery url</label>
+                                <label for="galleryurlreturnvalue" className="mx-auto my-auto">Gallery url</label>
                             
                                 <input 
                                     type="radio" 
-                                    className="mt-1 ml-1"
+                                    className="mx-auto my-auto"
                                     id="galleryidarrayreturnvalue" 
                                     value="galleryidarrayreturnvalue"
                                     checked={this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryId"]} 
@@ -292,33 +325,37 @@ export default class GalleryComponent extends Component {
                                                     }
                                             } 
                                 />
-                                <label for="galleryidarrayreturnvalue">Gallery id</label>
+                                <label for="galleryidarrayreturnvalue" className="mx-auto my-auto">Gallery id</label>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Preview Size</b></label>
-                                <Select 
-                                    className="col-md-8"
-                                    options={this.optionsGalleryPreviewSize} 
-                                    value={this.context.displayComponents[this.props.galleryIndex]["galleryPreviewSize"] }
-                                    onChange={(value) => { 
-                                                        this.context.displayComponents[this.props.galleryIndex]["galleryPreviewSize"] = value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); }}>
-                                </Select>
+                                <div className="col-md-8 nopadding">
+                                    <Select 
+                                        className="text-align-left select"
+                                        options={this.optionsGalleryPreviewSize} 
+                                        value={this.context.displayComponents[this.props.galleryIndex]["galleryPreviewSize"] }
+                                        onChange={(value) => { 
+                                                            this.context.displayComponents[this.props.galleryIndex]["galleryPreviewSize"] = value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents); }}>
+                                    </Select>
+                                </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="galleryfiletype"><b>Allowed file types</b></label>
-                                <Select 
-                                    className="col-md-8"
-                                    options={this.optionsGalleryAllowedFileTypes} 
-                                    value={this.context.displayComponents[this.props.galleryIndex]["galleryFileType"] }
-                                    isMulti={true}
-                                    onChange={(value) => { 
-                                                        this.context.displayComponents[this.props.galleryIndex]["galleryFileType"] = value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
-                                                        }}>
-                                </Select>
+                                <div className="col-md-8 nopadding">
+                                    <Select 
+                                        className="text-align-left select"
+                                        options={this.optionsGalleryAllowedFileTypes} 
+                                        value={this.context.displayComponents[this.props.galleryIndex]["galleryFileType"] }
+                                        isMulti={true}
+                                        onChange={(value) => { 
+                                                            this.context.displayComponents[this.props.galleryIndex]["galleryFileType"] = value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                            }}>
+                                    </Select>
+                                </div>
                                 <br></br>
                             </div>
                             {/* <button 

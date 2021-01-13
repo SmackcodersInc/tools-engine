@@ -13,6 +13,7 @@ export default class RelationshipComponent extends Component {
             showAdvancedView: false,
             showCloseField: false,
             conditionalLogic: "no",
+            deletedCustomFieldStatus: false,
         }
         this.optionsFilterByPostTypeRelationship = [];
         this.optionsFilterByTaxonomyRelationship = [];
@@ -85,6 +86,36 @@ export default class RelationshipComponent extends Component {
         }
     }
 
+    async deleteCustomFields(deletedFieldIndex, fieldName){
+        this.context.groupFields.map(
+            (fields, index) => {
+                if(fields.field_index === deletedFieldIndex) {
+                    this.state.deletedCustomFieldStatus = true;
+                    this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                }
+            }
+        )
+        if(this.state.deletedCustomFieldStatus) {
+            var formData = new FormData();
+            formData.set('action', 'smack_delete_field');
+            formData.set('group_name', this.context.addNewFieldGroupName);
+            formData.set('field_name', fieldName);
+            try {
+                const response = await axios({
+                    method: 'post',
+                    url: ajaxurl,
+                    data: formData,
+                    config: { headers: { 'Content-Type': 'multipart/form-data' } }
+                });
+                console.log("Delete Field Response", response);
+            }        
+            catch(e) {
+                console.log("Exception", e);
+            }
+        }
+
+    }
+
     render() {
         return(
             <div className="row border rounded mx-auto my-auto" id="text">
@@ -126,6 +157,7 @@ export default class RelationshipComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
+                                            this.deleteCustomFields(this.context.displayComponents[this.props.relationshipIndex].field_index, this.context.displayComponents[this.props.relationshipIndex].relationshipName);
                                             this.context.displayComponents.splice(this.props.relationshipIndex, 1); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
                                         }
@@ -236,11 +268,11 @@ export default class RelationshipComponent extends Component {
                 {(this.state.showAdvancedView) ? 
                 <div className="container bg-light">
                     <div className="row justify-content-md-center">
-                        <div className="col-md-12 text-center">
+                        <div className="col-md-12">
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="relationshipinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
-                                    className="form-control" 
+                                    className="form-control col-md-8" 
                                     id="relationshipinstructions" 
                                     name="relationshipinstructions" rows="4" cols="25" 
                                     value={this.context.displayComponents[this.props.relationshipIndex]["relationshipInstructions"]}
@@ -254,8 +286,9 @@ export default class RelationshipComponent extends Component {
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Filter by Post Type</b></label>
-                                <Select
-                                        className="col-md-8"
+                                <div className="col-md-8 nopadding">
+                                    <Select 
+                                        className="text-align-left select"
                                         closeMenuOnSelect={false}
                                         placeholder="All post types"
                                         // defaultValue={this.optionsFilterByPostType.options[0]}
@@ -267,12 +300,14 @@ export default class RelationshipComponent extends Component {
                                                                 console.log("Display Components", this.context.displayComponents); 
                                                             }
                                                 }
-                                />
+                                    />
+                                </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Filter by Taxonomy</b></label>
-                                <Select
-                                    className="col-md-8"
+                                <div className="col-md-8 nopadding">
+                                    <Select 
+                                    className="text-align-left select"
                                     closeMenuOnSelect={false}
                                     placeholder="All taxonomies"
                                     // defaultValue={this.optionsFilterByPostType.options[0]}
@@ -284,7 +319,8 @@ export default class RelationshipComponent extends Component {
                                                             console.log("Display Components", this.context.displayComponents);
                                                         }
                                             }
-                                />
+                                    />
+                                </div>  
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Filters</b></label><br></br>
@@ -419,7 +455,7 @@ export default class RelationshipComponent extends Component {
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
                                 <input 
                                     type="radio" 
-                                    className="ml-1 mt-1"  
+                                    className="mr-2 my-auto"  
                                     id="relationshippostobject" 
                                     value="relationshippostobject"
                                     //checked={this.context.displayComponents[this.props.relationshipIndex]["relationshipPostObject"]} 
@@ -438,10 +474,10 @@ export default class RelationshipComponent extends Component {
                                                         }
                                             } 
                                 />
-                                <label for="relationshippostobject">Post Object</label>
+                                <label className="my-auto" for="relationshippostobject">Post Object</label>
                                 <input 
                                     type="radio" 
-                                    className="ml-1 mt-1" 
+                                    className="mr-2 ml-2 my-auto" 
                                     id="relationsshippostid" 
                                     value="relationsshippostid"
                                     checked={this.context.displayComponents[this.props.relationshipIndex]["relationshipPostId"]} 
@@ -459,7 +495,7 @@ export default class RelationshipComponent extends Component {
                                                         }
                                             } 
                                 />
-                                <label for="relationsshippostid">Post ID</label>
+                                <label className="my-auto" for="relationsshippostid">Post ID</label>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
