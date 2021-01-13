@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import Select from 'react-select';
 import { AppContext } from '../../context.js';
+import axios from 'axios';
 
 export default class MessageComponent extends Component {
     static contextType = AppContext;
@@ -11,7 +12,8 @@ export default class MessageComponent extends Component {
             showSmartView: false,
             showAdvancedView: false,
             toggleDisplay: "no",
-            showCloseField: false
+            showCloseField: false,
+            deletedCustomFieldStatus: false,
         },
         this.optionsNewLine = [
             {
@@ -22,6 +24,36 @@ export default class MessageComponent extends Component {
                 ]
             },
         ];
+    }
+
+    async deleteCustomFields(deletedFieldIndex, fieldName){
+        this.context.groupFields.map(
+            (fields, index) => {
+                if(fields.field_index === deletedFieldIndex) {
+                    this.state.deletedCustomFieldStatus = true;
+                    this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                }
+            }
+        )
+        if(this.state.deletedCustomFieldStatus) {
+            var formData = new FormData();
+            formData.set('action', 'smack_delete_field');
+            formData.set('group_name', this.context.addNewFieldGroupName);
+            formData.set('field_name', fieldName);
+            try {
+                const response = await axios({
+                    method: 'post',
+                    url: ajaxurl,
+                    data: formData,
+                    config: { headers: { 'Content-Type': 'multipart/form-data' } }
+                });
+                console.log("Delete Field Response", response);
+            }        
+            catch(e) {
+                console.log("Exception", e);
+            }
+        }
+
     }
 
     render() {
@@ -65,6 +97,7 @@ export default class MessageComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
+                                            this.deleteCustomFields(this.context.displayComponents[this.props.messageIndex].field_index, this.context.displayComponents[this.props.messageIndex].messageLabel);
                                             this.context.displayComponents.splice(this.props.messageIndex, 1); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
                                         }
