@@ -225,11 +225,11 @@ export default class FileComponent extends Component {
                 {(this.state.showAdvancedView) ? 
                 <div className="container bg-light">
                     <div className="row justify-content-md-center">
-                        <div className="col-md-12 text-center">
+                        <div className="col-md-12">
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="fileinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
-                                    className="form-control text-center" 
+                                    className="form-control col-md-8" 
                                     id="fileinstructions" 
                                     name="fileinstructions" rows="4" cols="25"
                                     value={this.context.displayComponents[this.props.fileIndex]["fileInstructions"]}
@@ -410,7 +410,7 @@ export default class FileComponent extends Component {
 
                                 <div className="col-md-8 nopadding">
                                     <Select 
-                                        className="text-align-left"
+                                        className="text-align-left select"
                                         options={this.optionsAllowedFileTypes} 
                                         value={this.context.displayComponents[this.props.fileIndex]["fileFileType"] }
                                         isMulti={true}

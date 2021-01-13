@@ -214,7 +214,7 @@ export default class LinkComponent extends Component {
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="linkinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
-                                    className="form-control" 
+                                    className="form-control col-md-8" 
                                     id="linkinstructions" 
                                     name="linkinstructions" rows="4" cols="25" 
                                     value={this.context.displayComponents[this.props.linkIndex]["linkInstructions"]}

@@ -220,7 +220,7 @@ export default class CheckboxComponent extends Component {
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="checkboxinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
-                                            className="form-control text-center" 
+                                            className="form-control col-md-8" 
                                             id="checkboxinstructions" 
                                             name="checkboxinstructions" 
                                             rows="4" 

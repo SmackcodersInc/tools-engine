@@ -223,7 +223,7 @@ export default class WysiwygComponent extends Component {
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="wysiwyginstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
-                                    className="form-control text-center" 
+                                    className="form-control col-md-8" 
                                     id="wysiwyginstructions" 
                                     name="wysiwyginstructions" rows="4" cols="25"
                                     value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygInstructions"]}
@@ -238,7 +238,7 @@ export default class WysiwygComponent extends Component {
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="wysiwygdefaultvalue"><b>Default Value</b></label>
                                 <textarea 
-                                    className="form-control"
+                                    className="form-control col-md-8"
                                     id="wysiwygdefaultvalue" 
                                     name="wysiwygdefaultvalue" rows="4" cols="25"
                                     value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygDefaultValue"]}

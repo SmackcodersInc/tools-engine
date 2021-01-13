@@ -205,7 +205,7 @@ export default class OembedComponent extends Component {
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="oembedinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
-                                    className="form-control text-center" 
+                                    className="form-control col-md-8" 
                                     id="oembedinstructions" 
                                     name="oembedinstructions" rows="4" cols="25"
                                     value={this.context.displayComponents[this.props.oEmbedIndex]["oembedInstructions"]}

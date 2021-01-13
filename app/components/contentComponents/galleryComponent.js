@@ -236,11 +236,11 @@ export default class GalleryComponent extends Component {
                 {(this.state.showAdvancedView) ? 
                 <div className="container bg-light">
                     <div className="row justify-content-md-center">
-                        <div className="col-md-12 text-center">
+                        <div className="col-md-12">
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="galleryinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
-                                    className="form-control text-center" 
+                                    className="form-control col-md-8" 
                                     id="galleryinstructions" 
                                     name="galleryinstructions" rows="4" cols="25"
                                     value={this.context.displayComponents[this.props.galleryIndex]["galleryInstructions"] } 
@@ -331,7 +331,7 @@ export default class GalleryComponent extends Component {
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Preview Size</b></label>
                                 <div className="col-md-8 nopadding">
                                     <Select 
-                                        className="text-align-left"
+                                        className="text-align-left select"
                                         options={this.optionsGalleryPreviewSize} 
                                         value={this.context.displayComponents[this.props.galleryIndex]["galleryPreviewSize"] }
                                         onChange={(value) => { 
@@ -345,7 +345,7 @@ export default class GalleryComponent extends Component {
                                 <label className="col-md-4 text-left ml-3 my-auto" for="galleryfiletype"><b>Allowed file types</b></label>
                                 <div className="col-md-8 nopadding">
                                     <Select 
-                                        className="text-align-left"
+                                        className="text-align-left select"
                                         options={this.optionsGalleryAllowedFileTypes} 
                                         value={this.context.displayComponents[this.props.galleryIndex]["galleryFileType"] }
                                         isMulti={true}

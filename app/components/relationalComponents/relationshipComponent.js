@@ -268,11 +268,11 @@ export default class RelationshipComponent extends Component {
                 {(this.state.showAdvancedView) ? 
                 <div className="container bg-light">
                     <div className="row justify-content-md-center">
-                        <div className="col-md-12 text-center">
+                        <div className="col-md-12">
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="relationshipinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
-                                    className="form-control" 
+                                    className="form-control col-md-8" 
                                     id="relationshipinstructions" 
                                     name="relationshipinstructions" rows="4" cols="25" 
                                     value={this.context.displayComponents[this.props.relationshipIndex]["relationshipInstructions"]}
@@ -288,7 +288,7 @@ export default class RelationshipComponent extends Component {
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Filter by Post Type</b></label>
                                 <div className="col-md-8 nopadding">
                                     <Select 
-                                        className="text-align-left"
+                                        className="text-align-left select"
                                         closeMenuOnSelect={false}
                                         placeholder="All post types"
                                         // defaultValue={this.optionsFilterByPostType.options[0]}
@@ -307,7 +307,7 @@ export default class RelationshipComponent extends Component {
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Filter by Taxonomy</b></label>
                                 <div className="col-md-8 nopadding">
                                     <Select 
-                                    className="text-align-left"
+                                    className="text-align-left select"
                                     closeMenuOnSelect={false}
                                     placeholder="All taxonomies"
                                     // defaultValue={this.optionsFilterByPostType.options[0]}

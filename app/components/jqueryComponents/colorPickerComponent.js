@@ -204,7 +204,7 @@ export default class ColorPickerComponent extends Component {
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="colorpickerinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
-                                    className="form-control text-center" 
+                                    className="form-control col-md-8" 
                                     id="colorpickerinstructions" 
                                     name="colorpickerinstructions" rows="4" cols="25"
                                     value={this.context.displayComponents[this.props.colorPickerIndex]["colorPickerInstructions"]}

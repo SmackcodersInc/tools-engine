@@ -217,7 +217,7 @@ export default class RadioButtonComponent extends Component {
                         <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="radiobuttoninstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
-                                <textarea className="form-control text-center" 
+                                <textarea className="form-control col-md-8" 
                                             id="radiobuttoninstructions" 
                                             name="radiobuttoninstructions" 
                                             rows="4" 

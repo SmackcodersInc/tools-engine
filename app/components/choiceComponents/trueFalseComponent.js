@@ -206,7 +206,7 @@ export default class TrueFalseComponent extends Component {
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="truefalseinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
                                 <textarea 
-                                            className="form-control text-center" 
+                                            className="form-control col-md-8" 
                                             id="truefalseinstructions" 
                                             name="truefalsetinstructions" 
                                             rows="4" 
