@@ -246,14 +246,19 @@ Author: Jebakumar Gomer Rajadurai
   align-content: center;
 }
 
-.scroll{
+.scroll {
   overflow: auto;
   height: 628px !important;
 }
 
-.scroll-theme-code{
+.scroll-theme-code-actual {
   overflow: auto;
   height: 250px !important;
+}
+
+.scroll-theme-code-low {
+  overflow: auto;
+  height: 100px !important;
 }
 
 .container.body-container{

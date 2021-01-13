@@ -651,7 +651,8 @@ export default class Index extends Component {
                 this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
                 this.context.addNewFieldGroupName = response.data.post_title[0].post_title;
                 this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName);
-                this.context.setThemeCode(response.data.code);
+                this.context.themeCode = response.data.code;
+                this.context.setThemeCode(this.context.themeCode);
                 (Object.keys(response.data.code)).map((code, index) => {
                     this.state.showThemeCode.push(false);
                 })
@@ -1647,7 +1648,7 @@ export default class Index extends Component {
                                     <LocationIndex/>
                                 </div>
                                 {(this.context.themeCode !== "") ?
-                                <div className="row flex-column border rounded mt-2 scroll-theme-code">                               
+                                <div className={`row flex-column border rounded mt-2 ${(Object.keys(this.context.themeCode).length < 2) ? `scroll-theme-code-low` : `scroll-theme-code-actual`}`}>                               
                                     <div className="col-md-12 nopadding">
                                     <h5 className="text-center" style={{backgroundColor:"#00a699",color:"white"}}>Theme Code</h5>
                                     {/* <hr/> */}

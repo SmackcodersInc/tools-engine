@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
 import axios from 'axios';
- 
+
 export default class TextFieldComponent extends Component {
     static contextType = AppContext;
     constructor(props) {
@@ -48,8 +48,8 @@ export default class TextFieldComponent extends Component {
 
 
     render() {
-        return(
-            <div className="row border rounded mx-auto my-auto nopadding" id="text">
+        return(            
+            <div className="row border rounded mx-auto my-auto nopadding" id="text">            
                 <div className="col-md-10 float-left nopadding"
                         style={{cursor: "pointer"}}
                         onClick={(event)=>{ 
