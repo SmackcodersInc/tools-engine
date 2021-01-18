@@ -674,6 +674,7 @@ export default class Index extends Component {
                            (Object.keys(groupArray)).map((rules, rulesIndex) => {
                                 if(rulesIndex >= 1) {
                                     this.context.locationRuleArray[groupIndex].locationTableArray.push(0); 
+                                    this.context.locationRuleArray[groupIndex].locationRuleOptions.push(this.context.locationRuleArray[groupIndex].locationRuleOptions[0]);
                                     this.context.locationRuleArray[groupIndex].equateOptions.push(this.context.locationRuleArray[groupIndex].equateOptions[0]); 
                                     this.context.locationRuleArray[groupIndex].typeOptions.push(this.context.locationRuleArray[groupIndex].typeOptions[0]); 
                                     this.context.locationRuleArray[groupIndex].locationRule.push(this.context.locationRuleArray[groupIndex].locationRule[0]); 
@@ -1451,7 +1452,7 @@ export default class Index extends Component {
     async getOptionsTypeRule(groupIndex, rulesIndex, selectedOption) {
         var formData = new FormData();
         
-        formData.set('action', (this.selectedOption === "Post Type") ? 'getPostTypeRule' :
+        formData.set('action', (selectedOption === "Post Type") ? 'getPostTypeRule' :
         (selectedOption === "Post Template") ? 'getPostTemplateRule' :
         (selectedOption === 'Post Status') ? 'getPostStatusRule' :
         (selectedOption === 'Post Format') ? 'getPostFormatRule' :

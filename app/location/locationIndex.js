@@ -17,10 +17,40 @@ export default class LocationIndex extends Component {
     }
 
     componentDidMount() {
-        this.getLocationTypes(0, 0);
+        var ref = window.location.href;        
+        var page = this.parseQueryString("?", ref);
+        console.log("Reference", page);
+        if((page.post == "") && (page.action !== "edit")) {
+            // this.sendPostIdAction(page.post, page.action);
+            // this.getLocationTypes();
+        }
+    }
+
+    parseQueryString(splitOne, query) {
+        var keys = query.split(splitOne);
+        var vars = keys[1].split("&");
+        var query_string = {};
+        for (var i = 0; i < vars.length; i++) {
+          var pair = vars[i].split("=");
+          var key = decodeURIComponent(pair[0]);
+          var value = decodeURIComponent(pair[1]);
+          // If first entry with this name
+          if (typeof query_string[key] === "undefined") {
+            query_string[key] = decodeURIComponent(value);
+            // If second entry with this name
+          } else if (typeof query_string[key] === "string") {
+            var arr = [query_string[key], decodeURIComponent(value)];
+            query_string[key] = arr;
+            // If third or later entry with this name
+          } else {
+            query_string[key].push(decodeURIComponent(value));
+          }
+        }
+        return query_string;
     }
 
     async getLocationTypes() {
+        console.log("Inside Get Location Rules");
         var indexRuleArray = 0;
         var indexTableArray = 0;
         var formData = new FormData();
