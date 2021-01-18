@@ -138,11 +138,11 @@ export default class LocationIndex extends Component {
                 <h6 className="mt-2 ml-2">Assign to</h6>
                     {this.context.locationRuleArray.map((locationrulearray, indexRuleArray) => {
                     return(
-                    <div className="row flex-column mt-2">
+                    <div className="row flex-column mt-2 mb-2 mr-2">
                             {locationrulearray.locationTableArray.map((locationTableArray, indexTableArray) => {
                             return(
                             <div className="row col-md-12 d-flex mt-2 mb-2 ml-2 mr-2">
-                                <div className="col-md-3">
+                                <div className="col-md-4">
                                     <Select
                                             // style={{borderRadius: "5px", backgroundColor: "white"}} 
                                             // components={{
@@ -159,7 +159,7 @@ export default class LocationIndex extends Component {
                                             }}
                                     ></Select>
                                 </div>
-                                <div className="col-md-3">
+                                <div className="col-md-4">
                                     <Select 
                                             className="select" 
                                             value={this.context.locationRuleArray[indexRuleArray].equateRule[indexTableArray]} 
@@ -171,7 +171,7 @@ export default class LocationIndex extends Component {
                                             }}
                                     ></Select>
                                 </div>
-                                <div className="col-md-3">
+                                <div className="col-md-4">
                                     <Select 
                                             className="select"
                                             value={this.context.locationRuleArray[indexRuleArray].typeRule[indexTableArray]} 
@@ -182,8 +182,9 @@ export default class LocationIndex extends Component {
                                             }}
                                     ></Select>
                                 </div>
-                                <div className="col-md-3 my-auto d-flex">
-                                    <button type="button"   
+                                {/* <div className="col-md-3 my-auto d-flex">
+                                    <button type="button"
+                                            style={{visibility: "hidden"}}   
                                             className="smack-btn smack-btn-primary btn-sm border" 
                                             onClick={(event)=>{
                                                     this.context.locationRuleArray[indexRuleArray].locationTableArray.push(0); 
@@ -219,18 +220,19 @@ export default class LocationIndex extends Component {
                                         >
                                         </i>
                                     </div>}
-                                </div>
+                                </div> */}
                             </div>                                
                             )})}                                                          
                                                 
                         
-                        <h6 className="ml-4">or</h6>                               
+                        {/* <h6 className="ml-4" style={{visibility: "hidden"}}>or</h6>                                */}
                     
                     </div>
                     
                     
                     )})}
-                    <button type="button" 
+                    {/* <button type="button"
+                            style={{visibility: "hidden"}} 
                             className="btn btn-light btn-sm border mb-2 ml-4" 
                             colspan="2" 
                             onClick={(event)=>{
@@ -240,7 +242,7 @@ export default class LocationIndex extends Component {
                             }}
                     >
                         Add rule group
-                    </button>                           
+                    </button>                            */}
             </div>                
         )
     }
