@@ -75,7 +75,7 @@ export default class SelectComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="select"><i className="fa fa-check float-left ml-3 mr-3" aria-hidden="true"></i> <b>Select</b></label><br></br>
+                    <label className="nopadding" for="select"><i className="fa fa-check float-left ml-3 mr-3" aria-hidden="true"></i> <b>Select: {(this.context.displayComponents[this.props.selectIndex]["selectLabel"] !== undefined) ? this.context.displayComponents[this.props.selectIndex]["selectLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?

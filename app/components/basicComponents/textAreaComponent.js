@@ -73,7 +73,7 @@ export default class TextAreaComponent extends Component {
                         }
                     }
                 >
-                <label className="nopadding" for="textarea"><i className="fa fa-bars float-left ml-3 mr-3" aria-hidden="true"></i><b>Text Area</b></label><br></br>
+                <label className="nopadding" for="textarea"><i className="fa fa-bars float-left ml-3 mr-3" aria-hidden="true"></i><b>Text Area : {(this.context.displayComponents[this.props.textAreaIndex]["textAreaLabel"] !== undefined) ? this.context.displayComponents[this.props.textAreaIndex]["textAreaLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?

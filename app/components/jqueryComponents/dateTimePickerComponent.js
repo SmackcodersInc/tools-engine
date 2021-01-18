@@ -89,7 +89,7 @@ export default class DateTimePickerComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="datetimepicker"><i className="fa fa-clock-o float-left ml-3 mr-3" aria-hidden="true"></i><b>Date Time Picker</b></label><br></br>
+                    <label className="nopadding" for="datetimepicker"><i className="fa fa-clock-o float-left ml-3 mr-3" aria-hidden="true"></i><b>Date Time Picker: {(this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerLabel"] !== undefined) ? this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?

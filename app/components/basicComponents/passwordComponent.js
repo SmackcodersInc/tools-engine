@@ -63,7 +63,7 @@ export default class PasswordComponent extends Component {
                         }
                     }
                 > 
-                    <label className="nopadding" for="password"><i className="fa fa-expeditedssl float-left ml-3 mr-3" aria-hidden="true"></i><b>Password</b></label><br></br>
+                    <label className="nopadding" for="password"><i className="fa fa-expeditedssl float-left ml-3 mr-3" aria-hidden="true"></i><b>Password: {(this.context.displayComponents[this.props.passwordIndex]["passwordLabel"] !== undefined) ? this.context.displayComponents[this.props.passwordIndex]["passwordLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?

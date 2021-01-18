@@ -61,7 +61,7 @@ export default class TimePickerComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="timepicker"><i className="fa fa-hourglass-half float-left ml-3 mr-3" aria-hidden="true"></i><b>Time Picker</b></label><br></br>
+                    <label className="nopadding" for="timepicker"><i className="fa fa-hourglass-half float-left ml-3 mr-3" aria-hidden="true"></i><b>Time Picker: {(this.context.displayComponents[this.props.timePickerIndex]["timePickerLabel"] !== undefined) ? this.context.displayComponents[this.props.timePickerIndex]["timePickerLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?

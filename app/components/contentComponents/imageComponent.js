@@ -98,7 +98,7 @@ export default class ImageComponent extends Component {
                             }
                         }
                     }>
-                        <label className="nopadding" for="image"><i className="fa fa-picture-o float-left ml-3 mr-3" aria-hidden="true"></i> <b>Image</b></label><br></br>
+                        <label className="nopadding" for="image"><i className="fa fa-picture-o float-left ml-3 mr-3" aria-hidden="true"></i> <b>Image: {(this.context.displayComponents[this.props.imageIndex]["imageLabel"] !== undefined) ? this.context.displayComponents[this.props.imageIndex]["imageLabel"] : ""}</b></label><br></br>
                     </div>
                     <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                         {(!this.state.showSmartView) ?

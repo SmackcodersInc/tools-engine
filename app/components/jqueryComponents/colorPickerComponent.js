@@ -62,7 +62,7 @@ export default class ColorPickerComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="colorpicker"><i className="fa fa-paint-brush float-left ml-3 mr-3" aria-hidden="true"></i><b>Color Picker</b></label><br></br>
+                    <label className="nopadding" for="colorpicker"><i className="fa fa-paint-brush float-left ml-3 mr-3" aria-hidden="true"></i><b>Color Picker: {(this.context.displayComponents[this.props.colorPickerIndex]["colorPickerLabel"] !== undefined) ? this.context.displayComponents[this.props.colorPickerIndex]["colorPickerLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?

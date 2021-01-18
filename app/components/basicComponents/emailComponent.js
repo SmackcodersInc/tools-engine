@@ -63,7 +63,7 @@ export default class EmailComponent extends Component {
                         }
                     }
                 >        
-                    <label className="nopadding" for="email"><i className="fa fa-envelope float-left ml-3 mr-3" aria-hidden="true"></i><b>Email</b></label><br></br>
+                    <label className="nopadding" for="email"><i className="fa fa-envelope float-left ml-3 mr-3" aria-hidden="true"></i><b>Email: {(this.context.displayComponents[this.props.emailIndex]["emailLabel"] !== undefined) ? this.context.displayComponents[this.props.emailIndex]["emailLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?

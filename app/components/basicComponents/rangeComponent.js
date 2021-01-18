@@ -63,7 +63,7 @@ export default class RangeComponent extends Component {
                         }
                     }
                 >
-                    <label className="nopadding" for="range"><i className="fa fa-tasks float-left ml-3 mr-3" aria-hidden="true"></i><b>Range</b></label><br></br>
+                    <label className="nopadding" for="range"><i className="fa fa-tasks float-left ml-3 mr-3" aria-hidden="true"></i><b>Range : {(this.context.displayComponents[this.props.rangeIndex]["rangeLabel"] !== undefined) ? this.context.displayComponents[this.props.rangeIndex]["rangeLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="nopadding col-md-2 float-right d-flex flex-row-reverse">
                     {(!this.state.showSmartView) ?

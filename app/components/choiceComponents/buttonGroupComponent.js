@@ -65,7 +65,7 @@ export default class ButtonGroupComponent extends Component {
                         }
                     }
                 > 
-                    <label className="nopadding" for="buttongroup"><i className="fa fa-object-group float-left ml-3 mr-3" aria-hidden="true"></i> <b>Button Group</b></label><br></br>
+                    <label className="nopadding" for="buttongroup"><i className="fa fa-object-group float-left ml-3 mr-3" aria-hidden="true"></i> <b>Button Group: {(this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLabel"] !== undefined) ? this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?

@@ -71,8 +71,8 @@ export default class MessageComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="message"><i className="fa fa-commenting float-left ml-3 mr-3" aria-hidden="true"></i><b>Message</b></label><br></br>
-                </div>
+                    <label className="nopadding" for="message"><i className="fa fa-commenting float-left ml-3 mr-3" aria-hidden="true"></i><b>Message: {(this.context.displayComponents[this.props.messageIndex]["messageLabel"] !== undefined) ? this.context.displayComponents[this.props.messageIndex]["messageLabel"] : ""}</b></label><br></br>
+                </div> 
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
                         <i class="fa fa-caret-down px-2"

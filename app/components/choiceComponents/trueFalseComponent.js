@@ -62,7 +62,7 @@ export default class TrueFalseComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="truefalse"><i className="fa fa-check-circle float-left ml-3 mr-3" aria-hidden="true"></i><b>True/False</b></label><br></br>
+                    <label className="nopadding" for="truefalse"><i className="fa fa-check-circle float-left ml-3 mr-3" aria-hidden="true"></i><b>True/False: {(this.context.displayComponents[this.props.trueFalseIndex]["trueFalseLabel"] !== undefined) ? this.context.displayComponents[this.props.trueFalseIndex]["trueFalseLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?

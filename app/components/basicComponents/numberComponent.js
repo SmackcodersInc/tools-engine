@@ -63,7 +63,7 @@ export default class NumberComponent extends Component {
                         }
                     }
                 >                
-                    <label className="nopadding" for="number"><i className="fa fa-tencent-weibo float-left ml-3 mr-3" aria-hidden="true"></i> <b>Number</b></label><br></br>
+                    <label className="nopadding" for="number"><i className="fa fa-tencent-weibo float-left ml-3 mr-3" aria-hidden="true"></i> <b>Number: {(this.context.displayComponents[this.props.numberIndex]["numberLabel"] !== undefined) ? this.context.displayComponents[this.props.numberIndex]["numberLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?

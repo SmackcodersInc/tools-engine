@@ -76,7 +76,7 @@ export default class CheckboxComponent extends Component {
                         }
                     }
                 >                
-                    <label className="nopadding" for="checkbox"><i className="fa fa-check-square float-left ml-3 mr-3" aria-hidden="true"></i><b>Checkbox</b></label><br></br>
+                    <label className="nopadding" for="checkbox"><i className="fa fa-check-square float-left ml-3 mr-3" aria-hidden="true"></i><b>Checkbox: {(this.context.displayComponents[this.props.checkboxIndex]["checkboxLabel"] !== undefined) ? this.context.displayComponents[this.props.checkboxIndex]["checkboxLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?

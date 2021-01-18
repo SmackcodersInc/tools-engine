@@ -75,7 +75,7 @@ export default class RadioButtonComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="radiobutton"> <i className="fa fa-dot-circle-o float-left ml-3 mr-3" aria-hidden="true"></i> <b>Radio Button</b></label><br></br>
+                    <label className="nopadding" for="radiobutton"> <i className="fa fa-dot-circle-o float-left ml-3 mr-3" aria-hidden="true"></i> <b>Radio Button: {(this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonLabel"] !== undefined) ? this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?

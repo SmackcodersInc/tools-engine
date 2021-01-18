@@ -86,7 +86,7 @@ export default class FileComponent extends Component {
                         }
                     }
                  }>
-                    <label className="nopadding" for="file"><i className="fa fa-file float-left ml-3 mr-3" aria-hidden="true"></i> <b>File</b></label><br></br>
+                    <label className="nopadding" for="file"><i className="fa fa-file float-left ml-3 mr-3" aria-hidden="true"></i> <b>File: {(this.context.displayComponents[this.props.fileIndex]["fileLabel"] !== undefined) ? this.context.displayComponents[this.props.fileIndex]["fileLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?

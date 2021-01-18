@@ -61,7 +61,7 @@ export default class UrlComponent extends Component {
                         }
                     }
                 >
-                    <label className="nopadding" for="url"><i className="fa fa-globe float-left ml-3 mr-3" aria-hidden="true"></i><b>Url</b></label><br></br>
+                    <label className="nopadding" for="url"><i className="fa fa-globe float-left ml-3 mr-3" aria-hidden="true"></i><b>Url: {(this.context.displayComponents[this.props.urlIndex]["urlLabel"] !== undefined) ? this.context.displayComponents[this.props.urlIndex]["urlLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?

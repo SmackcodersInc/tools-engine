@@ -70,7 +70,7 @@ export default class MessageComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="tab"><i className="fa fa-window-restore float-left ml-3 mr-3" aria-hidden="true"></i><b>Tab</b></label><br></br>
+                    <label className="nopadding" for="tab"><i className="fa fa-window-restore float-left ml-3 mr-3" aria-hidden="true"></i><b>Tab: {(this.context.displayComponents[this.props.tabIndex]["tabLabel"] !== undefined) ? this.context.displayComponents[this.props.tabIndex]["tabLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
