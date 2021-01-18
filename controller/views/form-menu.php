@@ -1,4 +1,10 @@
 <?php
+/**
+* Tools Engine plugin file. 
+*
+* Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com 
+*/
+
 namespace Smackcoders\TOOLSENGINE;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -73,17 +79,12 @@ class Taxmenu{
 			// open
 			echo '<div class="smack-menu-item-fields smack-fields -clear">';
 			
-			// loop
 			foreach( $fieldGroups as $fieldGroup ) {
 
                 // skip current loop if group is inactive
                 if(!$fieldGroup['active']){
                     continue;
                 }
-                
-				// $posttypes=$fieldGroup['location']['group_0'][0]['rule_0'][0]['param'];
-				// $operator=$fieldGroup['location']['group_0'][0]['rule_0'][1]['operator'];
-                // $posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value'];
                 
                 foreach($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
 
@@ -283,9 +284,6 @@ class Taxmenu{
 		// vars
 		$post_id = self::$instance->getTermPostId( 'nav_menu', $menu_id );
 		
-		// verify and remove nonce
-		//if( !self::$instance->acf_verify_nonce('nav_menu') ) return $menu_id;
-		
 		self::$instance->update_nav_menu_items( $menu_id );
     }
     
@@ -295,9 +293,9 @@ class Taxmenu{
 		if( empty($_POST['menu-item-smack']) )  return;
 		
 		// loop
-		foreach( $_POST['menu-item-smack'] as $post_id => $values ) {
-			//acf_save_post( $post_id, $values );
-		}
+		// foreach( $_POST['menu-item-smack'] as $post_id => $values ) {
+
+		// }
 	}
 	
 	public static function getTermPostId( $taxonomy, $term_id ) {
@@ -359,10 +357,7 @@ class Taxmenu{
 		 
             // loop
             foreach( $fieldGroups as $fieldGroup ) {
-                // $posttypes=$fieldGroup['location']['group_0'][0]['rule_0'][0]['param'];
-				// $operator=$fieldGroup['location']['group_0'][0]['rule_0'][1]['operator'];
-                // $posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value']; 
-
+              
                 foreach($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
 
                     $posttypes = $fieldGroupValues[0]['param'];
@@ -581,9 +576,6 @@ class Taxmenu{
         // append html
         $('#post-body-content').append( $('#tmpl-menu-settings').html() );
         
-        
-        // avoid WP over-writing $_POST data
-        // - https://core.trac.wordpress.org/ticket/41502#ticket
         $(document).on('submit', '#update-nav-menu', function() {
 
             // vars
@@ -602,11 +594,8 @@ class Taxmenu{
                 // avoid nesting (unlike WP)
                 if( pair.name === 'nav-menu-data' ) return;
                 
-                
-                // bail early if is 'acf[' input
                 if( pair.name.indexOf('smack[') > -1 ) return;
                             
-                
                 // append
                 json2.push( pair );
                 

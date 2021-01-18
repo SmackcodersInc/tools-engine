@@ -1,23 +1,39 @@
+
 <?php
 
 /**
- * The plugin bootstrap file
- * @link              https://smackcoders.com
- * @since             1.0.0
- * @package           tools-engine
+ * Tools Engine.
+ *
+ * Tools Engine plugin file.
+ *
+ * @package   Smackcoders\TOOLSENGINE
+ * @copyright Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com
+ * @license   http://www.gnu.org/licenses/gpl-3.0.html GNU General Public License, version 3 or higher
  *
  * @wordpress-plugin
- * Plugin Name:       Tools Engine 
- * Plugin URI:        https://smackcoders.com
- * Description:       Create custom fields
- * Version:           1.0.0
- * Author:            Smackcoders
- * Author URI:        https://smackcoders.com
- * License:           GPL-2.0+
- * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
- * Text Domain:       tools-engine
- * Domain Path:       /languages
+ * Plugin Name:  Tools Engine 
+ * Version:    	 0.1
+ * Description:  Tools engine provides an easy to use interface for registering and managing custom fields for your website.
+ * Author:       Smackcoders
+ * Author URI:   https://www.smackcoders.com/wordpress.html
+ * Text Domain:  tools-engine
+ * Domain Path:  /languages
+ * License:      GPL v3
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+
 
 namespace Smackcoders\TOOLSENGINE;
 // If this file is called directly, abort.
@@ -25,7 +41,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	die;
 }
 
-define( 'TOOLS_ENGINE', '1.0.0' );
+define( 'TOOLS_ENGINE', '0.1' );
 
 include_once(ABSPATH.'wp-admin/includes/plugin.php');
 
@@ -47,13 +63,7 @@ add_action('wp_ajax_smack_duplicate','Smackcoders\\TOOLSENGINE\\smack_duplicate'
 add_shortcode("toolsengine", 'Smackcoders\\TOOLSENGINE\\smack_field_shortcode_function');
 
 function smack_field_shortcode_function($atts){
-	// global $post;
-	// preg_match_all("/\\[(.*?)\\]/", $post->post_content, $matches); 
-	// $shortcode = $matches[1][0];	
-	// $attr = substr($shortcode, strpos($shortcode, "=") + 1);
-	// $attr = preg_match('/"([^"]+)"/', $attr, $m);
-	// $get_value = get_post_meta($post->ID, 'wp-smack-'.$m[1], true);
-
+	
 	extract( shortcode_atts( array(
 		'field'			=> '',
 		'post_id'		=> false,

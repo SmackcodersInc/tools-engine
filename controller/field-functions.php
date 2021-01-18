@@ -1,4 +1,9 @@
 <?php
+/**
+* Tools Engine plugin file. 
+*
+* Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com 
+*/
 
 namespace Smackcoders\TOOLSENGINE;
 
@@ -44,14 +49,6 @@ class UltimateFields
 		$field = wp_unslash( $field );        
 		$field = self::$groupInst->parseType( $field );
 
-		/*if( $field['conditional_logic'] ) {
-
-			$field['conditional_logic'] = array_filter( $field['conditional_logic'] );
-			$field['conditional_logic'] = array_values( $field['conditional_logic'] );
-			$field['conditional_logic'] = array_map( 'array_filter', $field['conditional_logic'] );
-			$field['conditional_logic'] = array_map( 'array_values', $field['conditional_logic'] );
-
-		}*/
         //s $field['parent']=$field_group['ID'];
 		if( $field['parent'] && !is_numeric($field['parent']) ) { 
 			$parent = self::$instance->getFieldPost( $field['parent'] );
@@ -70,7 +67,6 @@ class UltimateFields
 			'post_excerpt'	=> $field['name'],
 			'post_content'	=> maybe_serialize( $_field ),
 			'post_parent'	=> $field['parent'],
-			// 'menu_order'	=> $field['menu_order'],
 			'menu_order'	=> $i,
 		);
        
@@ -125,17 +121,11 @@ class UltimateFields
 		//	'class'				=> '',
 			'conditional_logic'	=> false,
 			'parent'			=> 0,
-			//'wrapper'			=> array()
 		));
 
 		$field['ID'] = (int) $field['ID'];
 		$field['menu_order'] = (int) $field['menu_order'];
-		// $field['wrapper'] = wp_parse_args($field['wrapper'], array(
-		// 	'width'				=> '',
-		// 	'class'				=> '',
-		// 	'id'				=> ''
-		// ));
-
+		
 		$field['_name'] = $field['name'];
 		$field['_valid'] = 1;  
 		return $field;
@@ -240,10 +230,8 @@ class UltimateFields
 		}
 		
 		// filter
-		// $value = apply_filters( "acf/settings/{$name}", $value );
 		$value = apply_filters( "smack/settings/{$name}", $value );
 		
-		// return
 		return $value;
 	}
 
@@ -252,23 +240,19 @@ class UltimateFields
 	}
 
 	public static function settings( $customizer ) {
-		
 		// vars
 		$data = array();
 		$settings = $customizer->settings();
-		
-		
+			
 		// bail ealry if no settings
 		if( empty($settings) ) return false;
-		
-		
+			
 		// loop over settings
 		foreach( $settings as $setting ) {
 			
 			// vars
 			$id = $setting->id;
-			
-			
+					
 			// verify settings type
 			if( substr($id, 0, 6) == 'widget' || substr($id, 0, 7) == 'nav_menu' ) {
 				// allow
@@ -276,43 +260,38 @@ class UltimateFields
 				continue;
 			}
 			
-			
 			// get value
 			$value = $setting->post_value();	
-			
-			
+						
 			// bail early if no smack
 			if( !is_array($value) || !isset($value['smack-field']) ) continue;
-			
-			
+				
 			// set data	
 			$setting->smack = $value['smack'];
-			
 			
 			// append
 			$data[] = $setting;
 						
-		}
-		
+		}	
 		
 		// bail ealry if no settings
 		if( empty($data) ) return false;
 		
-		
-		// return
-		return $data;
-		
+		return $data;	
 	}
+
 	public static function getSetting( $name ) {
 		return isset(self::$instance->settings[ $name ]) ? self::$instance->settings[ $name ] : null;
 	}
+
 	public static function validateSetting( $name = '' ) {
-		// return apply_filters( "acf/validateSetting", $name );
 		return apply_filters( "smack/validateSetting", $name );
 	}
+
 	public static function isFilterEnabled( $name = '' ) {
 		return self::$instance->getStore( 'filters' )->get( $name );
 	}
+
 	public static function getStore( $name = '' ) {
 		global $isStores;
 		return isset( $isStores[ $name ] ) ? $isStores[ $name ] : false;
@@ -348,6 +327,7 @@ class UltimateFields
 	  
 		return $field;
 	}
+
 	function getFields( $parent ) { 
 	
 		if( !is_array($parent) ) { 
@@ -357,46 +337,41 @@ class UltimateFields
 				return array();
 			}
 		}
-		
-		
+	
 		$raw_fields = self::$instance->getRawFields( $parent['ID'] );
 		
 		foreach( $raw_fields as $raw_field ) {
 			$fields[] = self::$instance->getField( $raw_field['ID'] );
-		}
-		
-		//$fields = apply_filters( 'acf/load_fields', $fields, $parent );
+		}	
 		return $fields;	
 	}
+
 	public static function getRawFields( $id = 0 ) {
 		
-			$posts = get_posts(array(
-				'posts_per_page'			=> -1,
-				'post_type'					=> 'smack-field',
-				'orderby'					=> 'menu_order',
-				'order'						=> 'ASC',
-				'suppress_filters'			=> true, 
-				'cache_results'				=> true,
-				'update_post_meta_cache'	=> false,
-				'update_post_term_cache'	=> false,
-				'post_parent'               => $id,
-				'post_status'				=> array('publish', 'trash'),
-			));
-			
-			
-			$post_ids = array();
-			foreach( $posts as $post ) {
-				$post_ids[] = $post->ID;
-			}
-			
+		$posts = get_posts(array(
+			'posts_per_page'			=> -1,
+			'post_type'					=> 'smack-field',
+			'orderby'					=> 'menu_order',
+			'order'						=> 'ASC',
+			'suppress_filters'			=> true, 
+			'cache_results'				=> true,
+			'update_post_meta_cache'	=> false,
+			'update_post_term_cache'	=> false,
+			'post_parent'               => $id,
+			'post_status'				=> array('publish', 'trash'),
+		));
 		
+		
+		$post_ids = array();
+		foreach( $posts as $post ) {
+			$post_ids[] = $post->ID;
+		}
+			
 		$fields = array();
 		foreach( $post_ids as $post_id ) {
 			$fields[] =self::$instance->getRawField( $post_id );
 		}
 		
 		return $fields;
-	}
-	
+	}	
 }
-

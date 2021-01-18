@@ -1,4 +1,10 @@
 <?php
+/**
+* Tools Engine plugin file. 
+*
+* Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com 
+*/
+
 namespace Smackcoders\TOOLSENGINE;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -31,7 +37,6 @@ class Widgets {
     public static function doHooks(){
         add_action('admin_enqueue_scripts',		array(self::$instance, 'admin_enqueue_scripts'));
 		add_action('in_widget_form', 			array(self::$instance, 'edit_widget'), 10, 3);
-    	//	add_action('acf/validate_save_post',	array($this, 'acf_validate_save_post'), 5);
     	add_filter('widget_update_callback', 	array(self::$instance, 'save_widget'), 10, 4);	
     }
 
@@ -68,26 +73,12 @@ class Widgets {
 		// render
 		if( !empty($field_groups) ) {
 			
-			// render post data
-		/*	acf_form_data(array( 
-				'screen'		=> 'widget',
-				'post_id'		=> $post_id,
-				'widget_id'		=> 'widget-' . $widget->id_base,
-				'widget_number'	=> $widget->number,
-				'widget_prefix'	=> $prefix
-			));*/
-			
-			
 			// wrap
 			echo '<div class="smack-widget-fields smack-fields -clear">';
 			
 			// loop
 			foreach( $field_groups as $field_group ) { 
-                
-                // $posttypes=$field_group['location']['group_0'][0]['rule_0'][0]['param'];
-				// $operator=$field_group['location']['group_0'][0]['rule_0'][1]['operator'];
-				// $posttype=$field_group['location']['group_0'][0]['rule_0'][2]['value']; 
-				
+        
 				foreach($field_group['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
 
 					$posttypes = $fieldGroupValues[0]['param'];
@@ -122,12 +113,8 @@ class Widgets {
 	
     public static function save_widget( $instance, $new_instance, $old_instance, $widget ) {
 		
-		// bail ealry if not valid (!customize + acf values + nonce)
 		if( isset($_POST['wp_customize']) || !isset($new_instance['smack'])  ) return $instance;
-		// save
-		//acf_save_post( "widget_{$widget->id}", $new_instance['acf'] );
-	
-		// return
+		
 		return $instance;	
 	}
 }

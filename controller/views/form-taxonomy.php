@@ -1,4 +1,10 @@
 <?php
+/**
+* Tools Engine plugin file. 
+*
+* Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com 
+*/
+
 namespace Smackcoders\TOOLSENGINE;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -63,8 +69,6 @@ class Taxonomy{
     }
 
 	public static function add_term($taxonomy){
-	
-		//$post_id = acf_get_term_post_id( $taxonomy, 0 );
 		$post_id = self::$instance->getTermPostId($taxonomy, 0 );
 		self::$instance->view = 'edit';
 		//$this->view = 'add';
@@ -72,14 +76,6 @@ class Taxonomy{
 		$fieldGroups = self::$groupInst->getFieldGroupsView(array(
 			'taxonomy' => $taxonomy
 		));
-
-		// 	echo '<div id="acf-term-fields" class="acf-fields -clear">';
-		// 	foreach( $field_groups as $field_group ) {
-		// 		$fields = acf_get_fields( $field_group );
-		// 		acf_render_fields( $fields, $post_id, 'div', 'field' );
-		// 	}
-		// 	echo '</div>';
-		// }
 
 		if( !empty($fieldGroups) ) { 	
 			foreach( $fieldGroups as $fieldGroup ) {
@@ -89,10 +85,6 @@ class Taxonomy{
 					continue;
 				}
 
-				// $posttypes=$fieldGroup['location']['group_0'][0]['rule_0'][0]['param'];
-                // $operator=$fieldGroup['location']['group_0'][0]['rule_0'][1]['operator'];
-				// $posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value'];
-				
 				foreach($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
 
 					$posttypes = $fieldGroupValues[0]['param'];
@@ -161,16 +153,10 @@ class Taxonomy{
 	
 		if( !empty($fieldGroups) ) { 	
 			foreach( $fieldGroups as $fieldGroup ) {
-				// $posttypes=$fieldGroup['location']['group_0'][0]['rule_0'][0]['param'];
-                // $operator=$fieldGroup['location']['group_0'][0]['rule_0'][1]['operator'];
-				// $posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value'];
-		
 				foreach($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
-
 					$posttypes = $fieldGroupValues[0]['param'];
 					$operator = $fieldGroupValues[1]['operator'];
 					$posttype = $fieldGroupValues[2]['value']; 
-
 
 					if($operator=='is equal to'){
 						if($posttypes=='Taxonomy'){

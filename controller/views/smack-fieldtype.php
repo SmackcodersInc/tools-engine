@@ -1,4 +1,10 @@
 <?php
+/**
+* Tools Engine plugin file. 
+*
+* Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com 
+*/
+
 namespace Smackcoders\TOOLSENGINE;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -84,237 +90,8 @@ class SmackFieldtype{
             }
         }
     }
-
-    public static function renderField( $field ) {
-        $field = self::$fieldInst->validateField( $field );
-        $field = self::$postInst->prepareField( $field );
-        
-        if( !$field ) {
-            return;
-        }
-        if($field['type']=='Text'){
-            self::$instance->render_field1($field);
-        }
-        if($field['type']=='Text Area')
-        { 
-            self::$instance->render_field2($field);
-        }
-        /*if($field['type']=='Number'){
-            self::$instance->render_field3($field);
-        }*/
-        do_action( "smack/render_field", $field );
-        self::$instance->smack_add_action_variations( 'smack/render_field', array('type', 'name', 'key'), 0 );
-    }
-    
    
-    public static function smack_add_action_variations( $action = '', $variations = array(), $index = 0 ) {
-	
-        // Store replacement data.
-        self::$instance->smack_get_store('hook-variations')->set( $action, array(
-            'type'			=> 'action',
-            'variations' 	=> $variations,
-            'index' 		=> $index,
-        ));
-        
-        // Add generic handler.
-        // Use a priotiry of 10, and accepted args of 10 (ignored by WP).
-        add_action( $action, '_smack_apply_hook_variations', 10, 10 );
-    }
-
-    public static function render_field1( $field ) {
-        $html = '';
-        // Prepend text.
-        if( $field['prepend'] !== '' ) {
-            $field['class'] .= ' prepended';
-            $html .= '<div class="input-prepend">' .self::$instance-> smack_esc_html($field['prepend']) . '</div>';
-        }
-        
-        // Append text.
-        if( $field['append'] !== '' ) {
-            $field['class'] .= ' appended';
-            $html .= '<div class="input-append">' . self::$instance->smack_esc_html($field['append']) . '</div>';
-        }
-        
-        // Input.
-        $input_attrs = array();
-        foreach( array( 'type', 'id', 'class', 'name', 'value', 'placeholder', 'maxlength', 'pattern', 'readonly', 'disabled', 'required' ) as $k ) {
-            if( isset($field[ $k ]) ) {
-                $input_attrs[ $k ] = $field[ $k ];
-            }
-        }
-     
-        $html .= '<div class="input-wrap">' .self::$instance-> smack_get_text_input( self::$instance->filterAttrs($input_attrs) ) . '</div>';
-     
-        // Display.
-        echo $html;
-    }
-   
-    public static function filterAttrs( $attrs ) {
-      
-        $filtered = array_filter( $attrs, self::$instance->smack_not_empty);
-      
-        foreach( array('required', 'readonly', 'disabled', 'multiple') as $key ) {
-            unset($filtered[ $key ]);
-            if( !empty($attrs[ $key ]) ) {
-                $filtered[ $key ] = $key;
-            }
-        }
-      
-        return $filtered;
-    }
-    public static function smack_not_empty( $var ) {
-    
-        return ( $var || is_numeric($var) );
-    }
-    public static function smack_get_text_input( $attrs = array() ) {
-        $attrs = wp_parse_args($attrs, array(
-            'type' => 'text'
-        ));
-     
-        return sprintf( '<input %s/>',self::$instance-> escAttrs($attrs) );
-    }
-
-    public static function smack_filter_attrs( $attrs ) {
-	
-        // Filter out empty attrs but allow "0" values.
-        $filtered = array_filter( $attrs, 'smack_not_empty' );
-        
-        // Correct specific attributes (required="required").
-        foreach( array('required', 'readonly', 'disabled', 'multiple') as $key ) {
-            unset($filtered[ $key ]);
-            if( !empty($attrs[ $key ]) ) {
-                $filtered[ $key ] = $key;
-            }
-        }
-        return $filtered;
-    }
-    public static function escAttrs( $attrs ) {
-        $html = '';
-        
-        // Loop over attrs and validate data types.
-        foreach( $attrs as $k => $v ) {
-            
-            // String (but don't trim value).
-            if( is_string($v) && ($k !== 'value') ) {
-                $v = trim($v);
-                
-            // Boolean	
-            } elseif( is_bool($v) ) {
-                $v = $v ? 1 : 0;
-                
-            // Object
-            } elseif( is_array($v) || is_object($v) ) {
-                $v = json_encode($v);
-            }
-            
-            // Generate HTML.
-            $html .= sprintf( ' %s="%s"', esc_attr($k), esc_attr($v) );
-        }
-        
-        // Return trimmed.
-        return trim( $html );
-    }
-    public static function smack_esc_html( $string = '' ) {
-        $string = strval($string);
-        
-        
-        if( strpos($string, '<script') !== false ) {
-            $string = str_replace('<script', htmlspecialchars('<script'), $string);
-            $string = str_replace('</script', htmlspecialchars('</script'), $string);
-        }
-        return $string;
-    }
-
-    public static function render_field2( $field ) {
-		//die('90');
-		// vars
-		$atts = array();
-		$keys = array( 'id', 'class', 'name', 'value', 'placeholder', 'rows', 'maxlength' );
-		$keys2 = array( 'readonly', 'disabled', 'required' );
-		
-		
-		// rows
-		if( !$field['rows'] ) {
-			$field['rows'] = 8;
-		}
-		
-		
-		// atts (value="123")
-		foreach( $keys as $k ) {
-			if( isset($field[ $k ]) ) $atts[ $k ] = $field[ $k ];
-		}
-		
-		
-		// atts2 (disabled="disabled")
-		foreach( $keys2 as $k ) {
-			if( !empty($field[ $k ]) ) $atts[ $k ] = $k;
-		}
-	
-		$atts = self::$instance->filterAttrs( $atts );
-	
-		$arr=self::$instance->smack_get_textarea_input( $atts );
-		
-    }
-    public static function smack_get_textarea_input( $attrs = array() ) {
-        $value = '';
-        if( isset($attrs['value']) ) {
-            $value = $attrs['value'];
-            unset( $attrs['value'] );
-        }
-        return sprintf( '<textarea %s>%s</textarea>', self::$instance->escAttrs($attrs), esc_textarea($value) );
-    }
- public static 	function render_field( $field ) {
-		
-    // vars
-    $atts = array();
-    $keys = array( 'type', 'id', 'class', 'name', 'value', 'placeholder', 'pattern' );
-    $keys2 = array( 'readonly', 'disabled', 'required', 'multiple' );
-    $html = '';
-    
-    
-    // prepend
-    if( $field['prepend'] !== '' ) {
-    
-        $field['class'] .= ' smack-is-prepended';
-        $html .= '<div class="smack-input-prepend">' . smack_esc_html($field['prepend']) . '</div>';
-        
-    }
-    
-    
-    // append
-    if( $field['append'] !== '' ) {
-    
-        $field['class'] .= ' smack-is-appended';
-        $html .= '<div class="smack-input-append">' . smack_esc_html($field['append']) . '</div>';
-        
-    }
-    
-    
-    // atts (value="123")
-    foreach( $keys as $k ) {
-        if( isset($field[ $k ]) ) $atts[ $k ] = $field[ $k ];
-    }
-    
-    
-    // atts2 (disabled="disabled")
-    foreach( $keys2 as $k ) {
-        if( !empty($field[ $k ]) ) $atts[ $k ] = $k;
-    }
-    
-    
-    // remove empty atts
-    $atts = smack_clean_atts( $atts );
-    
-    
-    // render
-    $html .= '<div class="smack-input-wrap">' . smack_get_text_input( $atts ) . '</div>';
-    
-    
-    // return
-    echo $html;
-    
-}
-   public static function smackSavePost( $post_id = 0, $values = null ) {
+    public static function smackSavePost( $post_id = 0, $values = null ) {
     	
         if( $values !== null ) {
             $_POST['ultimate_smack_fields'] = $values;
@@ -338,6 +115,7 @@ class SmackFieldtype{
         // Return true.
         return true;
     }
+
     public static function smack_allow_unfiltered_html() {
 	
         // Check capability.
@@ -354,15 +132,13 @@ class SmackFieldtype{
     public static function setFormData( $name = '', $data = false ) {
         return self::$instance->smack_get_store( 'form' )->set( $name, $data );
     }
+
     public static function validateSavePost() {
-		
 		// bail early if no $_POST
 		if( empty($_POST['ultimate_smack_field']) ) return;
 		
-		
 		// validate
-		self::$instance->smack_validate_values( $_POST['ultimate_smack_field'], 'smack-field' );
-				
+		self::$instance->smack_validate_values( $_POST['ultimate_smack_field'], 'smack-field' );			
 	}
 	
     public static function smack_validate_values( $values, $input_prefix = '' ) {
@@ -370,11 +146,8 @@ class SmackFieldtype{
         // bail early if empty
         if( empty($values) ) return;
         
-        
-        // loop
         foreach( $values as $key => $value ) {
-            
-            // vars
+         
             $field = self::$fieldInst->getField( $key );
             $input = $input_prefix . '[' . $key . ']';
             
@@ -382,21 +155,16 @@ class SmackFieldtype{
             // bail early if not found
             if( !$field ) continue;
             
-            
-            // validate
-          self::$instance->  smack_validate_value( $value, $field, $input );
+            self::$instance->  smack_validate_value( $value, $field, $input );
             
         }
         
     }
     public static function smack_validate_value( $value, $field, $input ) {
-	
-        // vars
+
         $valid = true;
         $message = sprintf( __( '%s value is required', 'smack' ), $field['label'] );
         
-        
-        // valid
         if( $field['required'] ) {
             
             // valid is set to false if the value is empty, but allow 0 as a valid value
@@ -404,10 +172,8 @@ class SmackFieldtype{
                 
                 $valid = false;
                 
-            }
-            
+            } 
         }
-        
     
         $valid = apply_filters( "smack/validate_value/type={$field['type']}",		$valid, $value, $field, $input );
         $valid = apply_filters( "smack/validate_value/name={$field['_name']}", 	$valid, $value, $field, $input );
@@ -424,21 +190,14 @@ class SmackFieldtype{
         }
         
         
-        if( !$valid ) {
-            
-          
+        if( !$valid ) {       
             return false;
-            
         }
-        
-        
-        // return
-        return true;
-        
+     
+        return true;        
     }
+
     public static function savePost( $post_id, $post ) {
-       
-	
 		if( !self::$instance->allowSavePost($post) ) {
 			return $post_id;
 		}
@@ -450,7 +209,6 @@ class SmackFieldtype{
 			}
 		}
 	
-		
 		self::$instance->smackSavePost( $post_id );
 	
 		if( post_type_supports($post->post_type, 'revisions') ) {
@@ -478,37 +236,26 @@ class SmackFieldtype{
 			$allow = false;
 		}
         
-       
 		if( $post->post_type == 'revision' ) {
-			
-		
 			if( self::$instance->maybeGetPOST('wp-preview') == 'dopreview' && $form_post_id === $post->post_parent) {
 				$allow = true;
 			}
 		}
 		
-		// return
 		return $allow;
     }
+
     public static function maybeGetPOST( $key = '', $default = null ) {
-	
         return isset( $_POST[$key] ) ? $_POST[$key] : $default;
-        
     }
+
     public static function savePostRevision( $post_id = 0 ) {
-	
-        // get latest revision
         $revision = self::$instance->getPostLatestRevision( $post_id );
-     
-        
-        // save
         if( $revision ) {
-            
            self::$instance-> copyMetadata( $post_id, $revision->ID );
-            
         }
-        
     }
+
     public static function getPostLatestRevision( $post_id ) {
         $revisions = wp_get_post_revisions( $post_id );
         
@@ -620,15 +367,12 @@ class SmackFieldtype{
         $meta = array();
         if( $allmeta ) {
             foreach( $allmeta as $key => $value ) {
-                
-               
                 if( isset($allmeta["_$key"]) ) {
                     $meta[ $key ] = $allmeta[ $key ][0];
                     $meta[ "_$key" ] = $allmeta[ "_$key" ][0];
                 }
             }
         }
-        
         $meta = array_map('maybe_unserialize', $meta);
     }
 

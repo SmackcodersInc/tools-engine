@@ -1,0 +1,91 @@
+=== Tools Engine - Custom Fields ===
+Contributors: smackcoders, smacksupport
+Requires at least: 5.0 
+Tested up to: 5.6
+Stable tag: 0.1
+Version: 0.1
+Requires PHP: 5.2.4
+Author: smackcoders
+Author URI: http://profiles.wordpress.org/smackcoders/
+Donate link: https://www.paypal.me/smackcoders
+Tags: custom fields, fields, tools
+License: GPLv2 or later
+Simple and powerful tool to create custom fields for any post type in WordPress.
+
+== Description ==
+Tools engine provides an easy to use interface for registering and managing custom fields for your website.
+
+Fields can be added all over WP including posts, users, taxonomy terms and even custom post types.
+
+= Highlights = 
+
+* Easy to use.
+* Supports Over 25 field types.
+* Theme Code Generator through an intuitive admin UI.
+* Compatible with any theme.
+
+= Field Types =
+
+We have group of fields that you can build the perfect content structure for your site.
+ 
+* **Basic**
+* Text
+* TextArea
+* WYSIWYG (Visual Editor)
+* Number
+* Email
+* Image 
+* Gallery
+
+* **Advanced**
+* File
+* oEmbed
+* Color Picker
+* Date Time Picker
+* Range
+* Password
+
+* **options**
+* Select
+* Checkbox
+* Radio Button
+* Button Group
+* True/False
+
+* **Relationship**
+* Link
+* Post Object
+* Url
+* Relationship
+* Taxonomy
+* User
+
+* **Layout**
+* Message
+= Display Method =
+
+= Theme Code = 
+
+* When you publish, edit or update an Field Group, the code will be displayed in the Theme Code section at the bottom of your Edit Field Group page.
+* Use the clipboard icons in this section quickly copy and paste the code blocks into your theme template files.
+
+= Shortcode =
+
+* Display a custom field view using shortcode.
+
+== Screenshots ==
+
+1. Add new custom fields under field group.
+2. Field Groups List View.
+3. Custom Field Edit View.
+4. Theme Code Section.
+5. WordPress edit screen & custom field data. 
+
+== Changelog ==
+
+= 0.1 =
+* Initial beta release version.
+
+== Upgrade Notice ==
+= 0.1 =
+* Initial beta release of plugin.

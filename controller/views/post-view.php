@@ -1,4 +1,9 @@
 <?php
+/**
+* Tools Engine plugin file. 
+*
+* Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com 
+*/
 
 namespace Smackcoders\TOOLSENGINE;
 
@@ -17,8 +22,8 @@ class PostView
 									$smackImageInst, $smackGalleryInst, $smackFileInst, $smackSiwygInst, $smackEmbedInst,
 									$smackSelectInst, $smackCheckboxInst, $smackRadioButtonInst, $smackButtonGroupInst, $smackTrueFalseInst, 
 									$smackLinkInst, $smackPostObjectInst, $smackPageLinkInst, $smackRelationshipInst, $smackTaxonomyInst, $smackUserInst, 
-									$smackGoogleMapInst, $smackDateInst, $smackDateTimeInst, $smackTimeInst, $smackColorInst, 
-									$smackMessageInst, $smackAccordionInst, $smackTabInst;
+									$smackDateInst, $smackDateTimeInst, $smackTimeInst, $smackColorInst, 
+									$smackMessageInst;
 	public $selected_image = '';
 
 	/**
@@ -75,13 +80,11 @@ class PostView
 			self::$smackRelationshipInst = SmackFieldRelationship::getInstance();
 			self::$smackTaxonomyInst = SmackFieldTaxonomy::getInstance();
 			self::$smackUserInst = SmackFieldUser::getInstance();
-			self::$smackGoogleMapInst = SmackFieldGoogleMap::getInstance();
 			self::$smackDateInst = SmackFieldDate::getInstance();
 			self::$smackDateTimeInst = SmackFieldDateTime::getInstance();
 			self::$smackTimeInst = SmackFieldTime::getInstance();
 			self::$smackColorInst = SmackFieldColor::getInstance();
 			self::$smackMessageInst = SmackFieldMessage::getInstance();
-			self::$smackTabInst = SmackFieldTab::getInstance();
 			self::$instance->doHooks();
 		}
 		return self::$instance;
@@ -128,10 +131,6 @@ class PostView
 				$context = $fieldGroup['position'];		
 				$priority = 'high';	
 				
-				// $posttypes=$fieldGroup['location']['group_0'][0]['rule_0'][0]['param'];
-				// $operator=$fieldGroup['location']['group_0'][0]['rule_0'][1]['operator'];
-				// $posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value']; 
-					
 				foreach($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
 
 					$posttypes = $fieldGroupValues[0]['param'];
@@ -177,28 +176,22 @@ class PostView
 						if($posttypes=='Post Template'){ 
 							global $pagenow;
 							if($posttype=='Default Template'){
-								
-									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),'page', $context, $priority, array('field_group' => $fieldGroup) ); 
-								
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),'page', $context, $priority, array('field_group' => $fieldGroup) ); 
 							}
-							if($posttype=='templates/template-cover.php'){
-								
+							if($posttype=='templates/template-cover.php'){	
 								if(is_page_template('templates/template-cover.php')){
 									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) ); 
 								}
-
 							}
 							if($posttype=='templates/template-full-width.php'){
-							if($pagenow=='templates/template-full-width.php'){
-								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );  
-							}
-							}
-								
-							}
+								if($pagenow=='templates/template-full-width.php'){
+									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );  
+								}
+							}		
+						}
 						if($posttypes=='Post Status'){
 							global $wpdb;
 							if($posttype=='publish'){
-								
 								$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='publish' AND post_type in('post','page')");
 							
 								$array = json_decode(json_encode($postid), true);
@@ -208,7 +201,6 @@ class PostView
 										add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );  	
 									}
 								}
-								
 							}
 							if($posttype=='future'){
 								$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='future' AND post_type in('post','page')");
@@ -219,7 +211,6 @@ class PostView
 										add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );  	
 									}
 								}
-
 							}
 							if($posttype=='draft'){
 								$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='draft' AND post_type in('post','page')");
@@ -261,57 +252,56 @@ class PostView
 									}
 								}		
 							}
-						if($posttype=='auto-draft'){
-							$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='auto-draft' AND post_type in('post','page')");
-							$array = json_decode(json_encode($postid), true);
-							foreach($array as $key){
-								$ids=$key['ID'];
-								if($ids==$post->ID){
-									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );  	
-								}
-							}		 
-						}
-						if($posttype=='inherit'){
-							$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='inherit' AND post_type in('post','page')");
-							$array = json_decode(json_encode($postid), true);
-							foreach($array as $key){
-								$ids=$key['ID'];
-								if($ids==$post->ID){
-									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );  	
-								}
-							}		 
-						}
-						if($posttype=='request-confirmed'){
-							$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='request-confirmed' AND post_type in('post','page')");
-							$array = json_decode(json_encode($postid), true);
-							foreach($array as $key){
-								$ids=$key['ID'];
-								if($ids==$post->ID){
-									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );  	
-								}
-							}		   
-						}
-						if($posttype=='request-failed'){
-							$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='request-failed' AND post_type in('post','page')");
-							$array = json_decode(json_encode($postid), true);
-							foreach($array as $key){
-								$ids=$key['ID'];
-								if($ids==$post->ID){
-									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );  	
-								}
-							}		     
-						}
-						if($posttype=='request-completed'){
-							$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='request-completed' AND post_type in('post','page')");
-							$array = json_decode(json_encode($postid), true);
-							foreach($array as $key){
-								$ids=$key['ID'];
-								if($ids==$post->ID){
-									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );  	
-								}
-							}	 
-						}
-
+							if($posttype=='auto-draft'){
+								$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='auto-draft' AND post_type in('post','page')");
+								$array = json_decode(json_encode($postid), true);
+								foreach($array as $key){
+									$ids=$key['ID'];
+									if($ids==$post->ID){
+										add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );  	
+									}
+								}		 
+							}
+							if($posttype=='inherit'){
+								$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='inherit' AND post_type in('post','page')");
+								$array = json_decode(json_encode($postid), true);
+								foreach($array as $key){
+									$ids=$key['ID'];
+									if($ids==$post->ID){
+										add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );  	
+									}
+								}		 
+							}
+							if($posttype=='request-confirmed'){
+								$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='request-confirmed' AND post_type in('post','page')");
+								$array = json_decode(json_encode($postid), true);
+								foreach($array as $key){
+									$ids=$key['ID'];
+									if($ids==$post->ID){
+										add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );  	
+									}
+								}		   
+							}
+							if($posttype=='request-failed'){
+								$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='request-failed' AND post_type in('post','page')");
+								$array = json_decode(json_encode($postid), true);
+								foreach($array as $key){
+									$ids=$key['ID'];
+									if($ids==$post->ID){
+										add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );  	
+									}
+								}		     
+							}
+							if($posttype=='request-completed'){
+								$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='request-completed' AND post_type in('post','page')");
+								$array = json_decode(json_encode($postid), true);
+								foreach($array as $key){
+									$ids=$key['ID'];
+									if($ids==$post->ID){
+										add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );  	
+									}
+								}	 
+							}
 						}
 						
 						if($posttypes=='Post Category'){
@@ -470,7 +460,7 @@ class PostView
 								}
 							}
 							else if($posttype=='viewing_back'){	
-							if(is_admin()){
+								if(is_admin()){
 									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );	
 								}
 							}
@@ -511,7 +501,6 @@ class PostView
 							else if($posttype=='Page'){
 								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),'post', $context, $priority, array('field_group' => $fieldGroup) );
 							}
-						
 						}
 						if($posttypes=='Post Template'){ 
 							global $pagenow;
@@ -521,23 +510,19 @@ class PostView
 								}
 							}
 							if($posttype=='templates/template-cover.php'){
-								
 								if(is_page_template('template-cover.php')){
 									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) ); 
 								}
-
 							}
 							if($posttype=='template-full-width.php'){
-							if($pagenow=='templates/template-full-width.php'){
-								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );  
-							}
-							}
-								
+								if($pagenow=='templates/template-full-width.php'){
+									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );  
+								}
+							}	
 						}
 						if($posttypes=='Post Status'){
 							global $wpdb;
 							if($posttype=='publish'){
-								
 								$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='publish' AND post_type in('post','page')");
 							
 								$array = json_decode(json_encode($postid), true);
@@ -546,8 +531,7 @@ class PostView
 									if($ids!=$post->ID){
 										add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );  	
 									}
-								}
-								
+								}	
 							}
 							if($posttype=='future'){
 								$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='future' AND post_type in('post','page')");
@@ -558,7 +542,6 @@ class PostView
 										add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );  	
 									}
 								}
-
 							}
 							if($posttype=='draft'){
 								$postid=$wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_status='draft' AND post_type in('post','page')");
@@ -743,45 +726,33 @@ class PostView
 						if($posttypes=='Page Type'){
 							if($posttype=='front_page'){
 								$frontpage_id = get_option( 'page_on_front' );
-									if($post->ID!=$frontpage_id){
-										
-										add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
-									}	
-			
-								
+								if($post->ID!=$frontpage_id){
+									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+								}		
 							}
 							else if($posttype=='posts_page'){
-								
 								$posts_page =  get_option('page_for_posts');
 								if($post->ID!=$posts_page){
 									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 								}
-
 							}
 							else if($posttype=='top_page'){
-							
 								$parent=$post->post_parent;
 								if($parent!=0){
 									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
 								}
-								
-								
 							}
 							else if($posttype=='parent'){
 								$parent=$post->post_parent;
-								
 								if($post->ID!=$parent){
 									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
 								}
-									
 							}
 							else if($posttype=='child'){
 								$parent=$post->post_parent;
-								
-									if($parent==0){
-										add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
-									
-									}	
+								if($parent==0){
+									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
+								}	
 							}
 						}
 					
@@ -803,24 +774,20 @@ class PostView
 						if($posttypes=='Current User'){
 							if($posttype=='logged_in'){
 								if(!is_user_logged_in()){
-									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
-									
+									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );	
 								}
 							}
 							
 							else if($posttype=='viewing_front'){
-								
 								if(is_admin()){
 									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
 								}
-
 							}
-							else if($posttype=='viewing_back'){
-								
-							if(!is_admin()){
-								
-								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );	
-							}
+							else if($posttype=='viewing_back'){								
+								if(!is_admin()){
+									
+									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );	
+								}
 							}
 						}
 
@@ -836,14 +803,12 @@ class PostView
 									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 								}
 							}
-							else if($posttype=='Author'){
-								
+							else if($posttype=='Author'){								
 								if( !current_user_can('author') ) {
 									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 								}
 							}
-							else if($posttype=='Contributor'){
-								
+							else if($posttype=='Contributor'){								
 								if( !current_user_can('contributor')){
 									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 								}
@@ -858,10 +823,8 @@ class PostView
 				}
 			//if($posttypes!='page_template' && $posttypes!='page_type' && $posttypes!='page_parent' && $posttypes!='page' && $posttypes!='current_user_role' && $posttypes!='current_user' && $posttypes!='user_form' && $posttypes!='user_role' && $posttypes!='taxonomy' && $posttypes!='widget' && $posttypes!='nav_menu' && $posttypes!='nav_menu_item' && $posttypes!='comment'){
 				if(!in_array($posttypes,$postarray)){
-					add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
-		
-		   		}
-			
+					add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );		
+		   		}			
 	    	}
 		}
 	}
@@ -895,7 +858,7 @@ class PostView
 		
 		if( $fields ) {
 			global $wpdb;
-			$group_div = "wp-ultimate-custom-group-fields-" . $fields[0]['parent'];
+			$group_div = "tools-engine-group-fields-" . $fields[0]['parent'];
 			$group_id = $fields[0]['parent'];
 			$group_name = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'tools-engine' ");
 			?><div 
@@ -971,13 +934,6 @@ class PostView
 		$width = self::$groupInst->extractVar( $wrapper, 'width' );
 		$wrapper = array_map( 'trim', $wrapper );
 		$wrapper = array_filter( $wrapper );
-		
-		if( !empty($field['conditional_logic']) ) {
-			$wrapper['data-conditions'] = $field['conditional_logic'];
-		}
-		if( !empty($field['conditions']) ) {
-			$wrapper['data-conditions'] = $field['conditions'];
-		}
 		
 		global $post;
 		$attributes_html = self::$instance->escAttrs( $wrapper );
@@ -1180,31 +1136,6 @@ class PostView
 		wp_die();
 	}
 
-	public function smack_get_file_input( $attrs = array() ) {	
-		return sprintf( '<input type="file" %s/>', self::$instance->escAttrs($attrs) );
-	}
-
-	public function get_link( $value = '' ) {
-		$link = array(
-			'title'		=> '',
-			'url'		=> '',
-			'target'	=> ''
-		);
-	
-		// array (ACF 5.6.0)
-		if( is_array($value) ) {	
-			$link = array_merge($link, $value);
-		// post id (ACF < 5.6.0)
-		} elseif( is_numeric($value) ) {	
-			$link['title'] = get_the_title( $value );
-			$link['url'] = get_permalink( $value );
-		// string (ACF < 5.6.0)
-		} elseif( is_string($value) ) {	
-			$link['url'] = $value;
-		}
-		return $link;
-	}
-
 	public static function my_admin_scripts() {
 		if (isset($_GET['page']) && $_GET['page'] == 'my_plugin_page') {
 			wp_enqueue_media();
@@ -1230,17 +1161,6 @@ class PostView
 			<input type='hidden' name='image_attachment_id' id='image_attachment_id' value='<?php echo get_option( 'media_selector_attachment_id' ); ?>'>
 			<input type="submit" name="submit_image_selector" value="Save" class="button-primary">
 		</form><?php
-	}
-
-	public function smack_get_hidden_input( $attrs = array() ) {
-		return sprintf( '<input type="hidden" %s/>', self::$instance->escAttrs($attrs) );
-	}
-
-	public static function smack_get_text_input( $attrs = array() ) {
-		$attrs = wp_parse_args($attrs, array(
-			'type' => 'text'
-		));
-		return sprintf( '<input %s/>', self::$instance->escAttrs($attrs) );
 	}
 
 	public static function save_field_data( $post_id ) {
@@ -1372,16 +1292,6 @@ class PostView
 		if( $label ) {
 			//echo '<label' . ($field['id'] ? ' for="' . esc_attr($field['id']) . '"' : '' ) . '>' . self::$instance->acf_esc_html($label) . '</label>';
 		}
-	}
-
-	public static function smack_esc_html( $string = '' ) {
-		$string = strval($string);
-		
-		if( strpos($string, '<script') !== false ) {
-			$string = str_replace('<script', htmlspecialchars('<script'), $string);
-			$string = str_replace('</script', htmlspecialchars('</script'), $string);
-		}
-		return $string;
 	}
 
 	public static function getFieldLabel( $field, $context = '' ) {

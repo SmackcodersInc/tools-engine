@@ -1,4 +1,9 @@
 <?php
+/**
+* Tools Engine plugin file. 
+*
+* Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com 
+*/
 
 namespace Smackcoders\TOOLSENGINE;
 
@@ -324,17 +329,6 @@ class LocationRule
 	}
 
 	public static function getPostTaxonomy(){
-		// $i = 0;
-		// $choices = get_terms();
-		// $choices2=json_decode(json_encode($choices),true);
-	
-		// foreach ($choices2 as $choice => $values){
-		// $choice1[$values['term_id']]=$values['name'];
-		
-		// }
-		// $posttaxonomy = self::$instance->getPostLabel($choice1);
-		// $postTaxonomyList = self::$instance->labelNameFormat($posttaxonomy);
-		
 		$helperInstance = SmackFieldHelper::getInstance();
 		$postTaxonomyList = $helperInstance->smack_get_taxonomies();
 		echo wp_json_encode($postTaxonomyList);
@@ -355,16 +349,11 @@ class LocationRule
 		unset($taxonomies['nav_menu']);
 		unset($taxonomies['link_category']);
 		
-		// $taxonomies=array(
-		// 	'All' => 'all',
-		// 	'Category' => 'category',
-		// 	'Tag' => 'tag',
-		// 	'Format' => 'format'
-		// );
 		$taxonomylabel = self::$instance->labelNameFormat($taxonomies);
 		echo wp_json_encode($taxonomylabel);
 		wp_die();
 	}
+
 	public static function getWidget() {
 		global $wp_widget_factory;
 		$choices = array('all' => 'All');
@@ -412,7 +401,6 @@ class LocationRule
 	
 
 	public function labelNameFormat($staticValue){
-
 		if (is_array($staticValue) || is_object($staticValue)){
 			foreach($staticValue as $sKey=>$sValue){
 				$labelName[] = array('label' => $sKey,
@@ -421,7 +409,6 @@ class LocationRule
 			}
 		}
 		return $labelName;
-
 	}
 
     public static function getMenuItem(){
@@ -460,13 +447,8 @@ class LocationRule
 			'all' => 'All'
 		);
 		
-		
 		foreach( $mimes as $type => $mime ) {
-			
-			//$group = current( explode('/', $mime) );
-			//$choices[ $group ][ $group ] = sprintf( __('All %s formats', 'acf'), $group);
 			$choices[ $mime ] = "$type ($mime)";
-			
 		}
 		
 		$attachment=self::$instance->getPostLabel($choices);

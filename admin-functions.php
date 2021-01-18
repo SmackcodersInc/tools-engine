@@ -1,4 +1,9 @@
 <?php
+/**
+* Tools Engine plugin file. 
+*
+* Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com 
+*/
 
 namespace Smackcoders\TOOLSENGINE;
 
@@ -84,8 +89,6 @@ class Admin
 			'show_in_menu'		=> false,
 		));
 
-
-
 		register_post_type('smack-field', array(
 			'labels'			=> array(
 				'name'					=>  'Fields', 
@@ -122,7 +125,6 @@ class Admin
 	
 		// Register the Disabled post status.
 		register_post_status('smack-disabled', array(
-			// 'label'                     => __( 'Inactive', 'acf' ),
 			'label'                     => 'Inactive',
 			'public'                    => true,
 			'exclude_from_search'       => false,
@@ -179,16 +181,8 @@ class Admin
 	 * Added meta box in field groups
 	 */
 	public static function admin_head() {
-		/*add_meta_box('tools-engine-fields',"Fields", array(self::$instance, 'fieldDisplay'), 'tools-engine', 'normal', 'high');
-		add_meta_box('tools-engine-locations', "Location", array(self::$instance, 'locationDisplay'), 'tools-engine', 'normal', 'high');
-		add_meta_box('tools-engine-options', "Settings", array(self::$instance, 'settingsDisplay'), 'tools-engine', 'normal', 'high');*/
 		add_meta_box('tools-engine-options', "Tools Engine", array(self::$instance, 'rootDiv'), 'tools-engine', 'normal', 'high');
 		remove_meta_box( 'metabox_id', 'post_type', 'default_position' );
-		//remove_meta_box( 'submitdiv',  'post',      'side'             );	
-		//add_action( 'do_meta_boxes', array(self::$instance, 'hide_publish_metabox') );
-		// add_meta_box('submitdiv', 'Save Custom Fields', 'post_submit_meta_box', 'tools-engine', 'side', 'core');
-		// add_action('post_submitbox_misc_actions',	array(self::$instance, 'postSubmitboxMiscActions'), 10, 0);
-		
 	}
 
 	function hide_publish_metabox() {
@@ -204,19 +198,6 @@ class Admin
 
 	public static function postSubmitboxMiscActions() {	
 	}
-	
-	/*public function fieldDisplay() {
-		?><div id="wp-ultimate-field-display"></div><?php
-	}
-
-	public function locationDisplay() {
-		?><div id="wp-ultimate-location-display"></div><?php
-	}
-
-	public function settingsDisplay() {
-		?><div id="wp-ultimate-setting-display"></div><?php
-
-	} */
 
 	public function rootDiv() {
 		?>
@@ -239,14 +220,12 @@ class Admin
 		$acceptable_screens = array('tools-engine', 'edit-tools-engine', 
 									'post', 'user', 'user-edit', 'profile', 'edit-category', 'edit-post_tag', 'product'	
 								);
-		// echo $screen->id;
-	
+		
 		$groupInst = FieldGroup::getInstance();
 		$fieldGroups = $groupInst->getFieldGroupsView(array());
 		
 		$posttype = [];
 		if(!empty($fieldGroups)){
-			//$posttype[] = 'edit-'.$fieldGroups[0]['location']['group_0'][0]['rule_0'][2]['value'];
 			foreach($fieldGroups as $fieldGroup){
 				if($fieldGroup['location']['group_0'][0]['rule_0'][0]['param'] == 'Post Type'){
 					$posttype[] = $fieldGroup['location']['group_0'][0]['rule_0'][2]['value'];
@@ -258,7 +237,6 @@ class Admin
 		
 		$acceptable_screens_arr = array_merge($acceptable_screens, $posttype);
 		
-		// if($this->pluginScreenHookSuffix == $screen->id || $screen->id == 'tools-engine' || $screen->id == 'edit-tools-engine' || $screen->id == 'post' || $screen->id == 'user' || $screen->id == 'user-edit' || $screen->id == 'profile' || $screen->id == 'edit-category' ){
 		if($this->pluginScreenHookSuffix == $screen->id || in_array($screen->id, $acceptable_screens_arr) ){
 			wp_register_script(self::$plugin->getPluginSlug() . 'jquery-ui-js', plugins_url('assets/js/deps/jquery-ui.min.js', __FILE__), array('jquery'));
 			wp_enqueue_script(self::$plugin->getPluginSlug() . 'jquery-ui-js');
