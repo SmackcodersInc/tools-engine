@@ -47,13 +47,7 @@ add_action('wp_ajax_smack_duplicate','Smackcoders\\TOOLSENGINE\\smack_duplicate'
 add_shortcode("toolsengine", 'Smackcoders\\TOOLSENGINE\\smack_field_shortcode_function');
 
 function smack_field_shortcode_function($atts){
-	// global $post;
-	// preg_match_all("/\\[(.*?)\\]/", $post->post_content, $matches); 
-	// $shortcode = $matches[1][0];	
-	// $attr = substr($shortcode, strpos($shortcode, "=") + 1);
-	// $attr = preg_match('/"([^"]+)"/', $attr, $m);
-	// $get_value = get_post_meta($post->ID, 'wp-smack-'.$m[1], true);
-
+	
 	extract( shortcode_atts( array(
 		'field'			=> '',
 		'post_id'		=> false,

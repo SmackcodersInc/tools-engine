@@ -1,4 +1,10 @@
 <?php
+/**
+* Tools Engine plugin file. 
+*
+* Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com 
+*/
+
 namespace Smackcoders\TOOLSENGINE;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -66,27 +72,12 @@ class Attachments {
 			// get smack_form_data
 			ob_start();
 			
-			
-		/*	smack_form_data(array( 
-				'screen'	=> 'attachment',
-				'post_id'	=> $post_id,
-			));*/
-			
-			
-			// open
-		//	echo '</td></tr>';
-			
-			// loop
 			foreach( $fieldGroups as $fieldGroup ) {
 				// skip current loop if group is inactive
 				if(!$fieldGroup['active']){
 					continue;
 				}
-				
-				// $posttypes=$fieldGroup['location']['group_0'][0]['rule_0'][0]['param'];		
-				// $operator=$fieldGroup['location']['group_0'][0]['rule_0'][1]['operator'];
-				// $posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value']; 
-
+			
 				foreach($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
 
 					$posttypes = $fieldGroupValues[0]['param'];
@@ -125,5 +116,4 @@ class Attachments {
 		// return
 		return $form_fields;	
 	}
-
 }

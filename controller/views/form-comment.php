@@ -1,4 +1,10 @@
 <?php
+/**
+* Tools Engine plugin file. 
+*
+* Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com 
+*/
+
 namespace Smackcoders\TOOLSENGINE;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -65,10 +71,6 @@ class Comments {
         if( !empty($field_groups) ) {
 
             foreach( $field_groups as $field_group ) {
-                // $posttypes=$field_group['location']['group_0'][0]['rule_0'][0]['param'];
-                // $operator=$field_group['location']['group_0'][0]['rule_0'][1]['operator'];	
-                // $posttype=$field_group['location']['group_0'][0]['rule_0'][2]['value']; 
-
                 foreach($field_group['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
 
                     $posttypes = $fieldGroupValues[0]['param'];

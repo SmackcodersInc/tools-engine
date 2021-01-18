@@ -1,4 +1,9 @@
 <?php
+/**
+* Tools Engine plugin file. 
+*
+* Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com 
+*/
 
 namespace Smackcoders\TOOLSENGINE;
 
@@ -93,12 +98,9 @@ class FieldGroup
 			$ids = array_map( 'intval', $ids );
 
 			foreach( $ids as $id ) {
-
 				if( !$id ) continue;
 				smack_delete_field( $id );
-
 			}			
-
 		}
 		
 		$_POST['field_group_name']['ID'] = $post_id;
@@ -208,18 +210,9 @@ class FieldGroup
 			}	
 		}
 		
-		$check_for_existing_required_fields = get_option('wp_smack_required_fields');
-		
-		update_option('wp_smack_required_fields', $required_fields);
-		// if(empty($check_for_existing_required_fields)){
-		// 	update_option('wp_smack_required_fields_'. $posttype, $required_fields);
-		// }
-		// else{
-		// 	delete_option('wp_smack_required_fields_'. $posttype);
-		// 	update_option('wp_smack_required_fields_'. $posttype, $required_fields);
-		// }
-
-		
+		//$check_for_existing_required_fields = get_option('wp_smack_required_fields');
+		//update_option('wp_smack_required_fields', $required_fields);
+	
 		$field_grp_array = [];
 		$field_grp_array['title'] = $grp['title'];
 		$fields=self::$fieldInst->getFields($grp['ID']);
@@ -252,7 +245,6 @@ class FieldGroup
 				$fieldGroup['location']['group_0'][0][$fieldGroupKeys][2]['value'] = $term_name;
 			}
 		}
-
 
 	   	$result['location']=$grp['location'];
 		$result['url']=$url;	
@@ -357,8 +349,7 @@ class FieldGroup
 		$result['code'] = self::$themeCodeInst->smack_theme_code($id);
 	
 		echo wp_json_encode($result);
-		wp_die();
-		
+		wp_die();		
 	}
 
 	public static function validateFieldGroup( $field_group = array() ) { 
@@ -464,10 +455,7 @@ class FieldGroup
 			return false;
 		}
 		$fieldGroup = self::$instance->validateFieldGroup( $fieldGroup );
-	//	$fieldGroup = apply_filters( 'acf/get_field_group', $fieldGroup );
-	//	$fieldGroup = apply_filters( 'acf/load_field_group', $fieldGroup );
 		return $fieldGroup;
-
 	}
 
 	public function getRawFieldGroup( $id = 0 ) {

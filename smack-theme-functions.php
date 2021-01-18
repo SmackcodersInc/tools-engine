@@ -1,4 +1,9 @@
 <?php
+/**
+* Tools Engine plugin file. 
+*
+* Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com 
+*/
 
 namespace Smackcoders\TOOLSENGINE;
 
@@ -75,11 +80,6 @@ class TEFunctions {
     }
 
     public static function the_te_field($fieldname, $post_id = null){
-
-        // if(empty($post_id)){
-        //     global $post;
-        //     $post_id = $post->ID;
-        // }
 
         $get_post_id_type = self::$instance->get_post_id_type($post_id);
         $post_id = $get_post_id_type['post_id'];

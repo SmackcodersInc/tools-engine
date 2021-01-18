@@ -1,4 +1,10 @@
 <?php
+/**
+* Tools Engine plugin file. 
+*
+* Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com 
+*/
+
 namespace Smackcoders\TOOLSENGINE;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -78,19 +84,7 @@ class Users{
     }
 
     public function save_user( $user_id ) {
-		
-		// verify nonce
-		// if( !acf_verify_nonce('user') ) {
-		// 	return $user_id;
-		// }
-		
-	    // // save
-	    // if( acf_validate_save_post(true) ) {
-		// 	acf_save_post( "user_$user_id" );
-        // }
-        
         self::$postInst->saveFieldsMeta($user_id, 'user');
-
 	}
     
     public static function edit_profile(){ 
@@ -158,10 +152,6 @@ class Users{
             if($fieldGroup['style']=='Standard (WP metabox)') {
                 $fieldGroup['style']='default';
             }
-
-            // $posttypes=$fieldGroup['location']['group_0'][0]['rule_0'][0]['param'];
-            // $operator=$fieldGroup['location']['group_0'][0]['rule_0'][1]['operator'];
-            // $posttype=$fieldGroup['location']['group_0'][0]['rule_0'][2]['value'];
 
             foreach($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
 
@@ -241,7 +231,7 @@ class Users{
                             if( is_user_logged_in() ) {
                                 $user = wp_get_current_user();
                                 $roles = ( array ) $user->roles;
-                                
+                            
                                 if(in_array( 'editor', $roles, true )){
                                     self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                                 }
