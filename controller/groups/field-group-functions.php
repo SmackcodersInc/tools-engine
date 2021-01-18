@@ -265,7 +265,7 @@ class FieldGroup
 		if(is_numeric($id)){
 			$save = array(
 				'ID'			=> $id,
-				'post_status'	=> $field_group['active'] ? 'publish' : 'smack-disabled',
+				'post_status'	=> $field_group['active'] == 'true' ? 'publish' : 'smack-disabled',
 				'post_type'		=> 'tools-engine',
 				'post_title'	=> $field_group['title'],
 				'post_name'		=> $field_group['key'],
