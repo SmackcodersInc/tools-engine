@@ -235,16 +235,34 @@ class FieldGroup
 			$result['fields']=$fields;
 	  	// }  
 	   
+
+		// added code to change term id to term anme
+		foreach($grp['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
+			$posttypes = $fieldGroupValues[0]['param'];
+			$operator = $fieldGroupValues[1]['operator'];
+			$posttype = $fieldGroupValues[2]['value'];
+
+			if($posttypes == 'Post Taxonomy' && $operator == 'is equal to'){
+				$term_name = get_term( $posttype )->name;
+				$grp['location']['group_0'][0][$fieldGroupKeys][2]['value'] = $term_name;
+			}
+
+			if($posttypes == 'Post Category' && $operator == 'is equal to'){
+				$term_name = $wpdb->get_var("SELECT name FROM {$wpdb->prefix}terms WHERE slug = '$posttype'");
+				$fieldGroup['location']['group_0'][0][$fieldGroupKeys][2]['value'] = $term_name;
+			}
+		}
+
+
 	   	$result['location']=$grp['location'];
 		$result['url']=$url;	
 		$result['code'] = self::$themeCodeInst->smack_theme_code($grp['ID']);
-	
 		echo wp_json_encode($result);
 		wp_die();			
 	}
 	
 	public static function updateFieldGroup( $field_group ,$url,$id) {
-	 
+		
 		$field_group = self::$instance->validateFieldGroup( $field_group );
 		$field_group = wp_unslash( $field_group );		
 		$field_group = self::$instance->parseType( $field_group );
@@ -305,6 +323,24 @@ class FieldGroup
 	
 		$fieldGroup=self::$instance->getFieldGroup($id);
 		$fields=self::$fieldInst->getFields($fieldGroup);
+
+		// added code to change term id to term anme
+		foreach($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
+			$posttypes = $fieldGroupValues[0]['param'];
+			$operator = $fieldGroupValues[1]['operator'];
+			$posttype = $fieldGroupValues[2]['value'];
+
+			if($posttypes == 'Post Taxonomy' && $operator == 'is equal to'){
+				$term_name = get_term( $posttype )->name;
+				$fieldGroup['location']['group_0'][0][$fieldGroupKeys][2]['value'] = $term_name;
+			}
+
+			if($posttypes == 'Post Category' && $operator == 'is equal to'){
+				$term_name = $wpdb->get_var("SELECT name FROM {$wpdb->prefix}terms WHERE slug = '$posttype'");
+				$fieldGroup['location']['group_0'][0][$fieldGroupKeys][2]['value'] = $term_name;
+			}				
+		}
+		
 		$result['post_title']=$fieldgrp_title;
 		$result['fields']=$fields;
 		$result['location']=$fieldGroup['location'];

@@ -895,7 +895,7 @@ class PostView
 		
 		if( $fields ) {
 			global $wpdb;
-			$group_div = "wp-ultimate-custom-group-fields-" . $fields[0]['parent'];
+			$group_div = "tools-engine-group-fields-" . $fields[0]['parent'];
 			$group_id = $fields[0]['parent'];
 			$group_name = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'tools-engine' ");
 			?><div 
