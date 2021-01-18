@@ -672,6 +672,7 @@ export default class Index extends Component {
                     }
                     response.data.location[groups].map((groupArray, groupArrayIndex) => {
                            (Object.keys(groupArray)).map((rules, rulesIndex) => {
+                               console.log("Rules Index", rulesIndex);
                                 if(rulesIndex >= 1) {
                                     this.context.locationRuleArray[groupIndex].locationTableArray.push(0); 
                                     this.context.locationRuleArray[groupIndex].locationRuleOptions.push(this.context.locationRuleArray[groupIndex].locationRuleOptions[0]);
@@ -697,7 +698,7 @@ export default class Index extends Component {
                     })
                 })
                 
-                this.context.setLocationRuleArray(this.context.locationRuleArray);
+                // this.context.setLocationRuleArray(this.context.locationRuleArray);
                 this.context.setFieldGroupFields(response.data.fields);
 
                 
@@ -1451,7 +1452,6 @@ export default class Index extends Component {
 
     async getOptionsTypeRule(groupIndex, rulesIndex, selectedOption) {
         var formData = new FormData();
-        
         formData.set('action', (selectedOption === "Post Type") ? 'getPostTypeRule' :
         (selectedOption === "Post Template") ? 'getPostTemplateRule' :
         (selectedOption === 'Post Status') ? 'getPostStatusRule' :
@@ -1483,7 +1483,8 @@ export default class Index extends Component {
             });
             
             if(response.status === 200) {
-                console.log("Location Response", response.data);
+                console.log("Location Response Index", response.data);
+                console.log("Location Rules Index", rulesIndex);
                     this.context.locationRuleArray[groupIndex].typeOptions[rulesIndex].options = response.data;
                     // this.context.locationRuleArray[indexRuleArray].typeRule[indexTableArray] = response.data[0];
                     this.context.setLocationRuleArray(this.context.locationRuleArray);
