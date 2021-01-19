@@ -23,7 +23,8 @@ class SmackFieldTaxonomy
 	}
 
 	public function render_taxonomy_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
-		$taxonomys_id = "tools-engine-taxonomy-" . $field['key'];
+		//$taxonomys_id = "tools-engine-taxonomy-" . $field['key'];
+		$taxonomys_id = "tools-engine-" . $field['field_index'];
 		$smack_field_array = [];
 		if(!empty($smack_field_value)){
 			$temp = 0;

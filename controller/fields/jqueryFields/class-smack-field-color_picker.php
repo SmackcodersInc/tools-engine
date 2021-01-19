@@ -23,7 +23,8 @@ class SmackFieldColor
 	}
 
 	public function render_color_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
-		$colorpicker_id = "tools-engine-colorpicker-" . $field['key'];
+		//$colorpicker_id = "tools-engine-colorpicker-" . $field['key'];
+		$colorpicker_id = "tools-engine-" . $field['field_index'];
 		?><div 
 				id="<?php echo $colorpicker_id ?>" 
 				data-name="<?php echo $smack_field_name ?>" 

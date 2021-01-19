@@ -23,7 +23,8 @@ class SmackFieldRadioButton
 	}
 
 	public function render_radiobutton_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
-		$radiobutton_id = "tools-engine-radiobutton-" . $field['key'];
+		//$radiobutton_id = "tools-engine-radiobutton-" . $field['key'];
+		$radiobutton_id = "tools-engine-" . $field['field_index'];
 		$get_choices = explode("\n", $field['choices']);
 
 		if($field['layout'][1]['horizontal']){

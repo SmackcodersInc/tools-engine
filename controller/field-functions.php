@@ -44,7 +44,7 @@ class UltimateFields
    
 	
 	public static function updateField( $field, $specific = array(),$action, $i = null ) {
-
+	
 		$field = self::$instance->validateField( $field );
 		$field = wp_unslash( $field );        
 		$field = self::$groupInst->parseType( $field );
@@ -57,13 +57,16 @@ class UltimateFields
 
 		$_field = $field;
 		self::$groupInst->extractVars( $_field, array( 'ID', 'key', 'label', 'name', 'prefix', 'value', 'menu_order', 'id', 'class', 'parent', '_name', '_prepare', '_valid' ) );
-	
+
 		$save = array(
 			'ID'			=> $field['ID'],
 			'post_status'	=> 'publish',
 			'post_type'		=> 'smack-field',
 			'post_title'	=> $field['label'],
-			'post_name'		=> $field['key'],
+			// 'post_name'		=> $field['key'],
+			// 'post_excerpt'	=> $field['name'],
+			//'post_excerpt'	=> $slug_name,
+			'post_name'		=> $field['name'],
 			'post_excerpt'	=> $field['name'],
 			'post_content'	=> maybe_serialize( $_field ),
 			'post_parent'	=> $field['parent'],
@@ -300,7 +303,7 @@ class UltimateFields
     public static function getRawField( $id = 0 ) {
 		
 		$post =self::$instance-> getFieldPost( $id );
-		
+	
 		if( !$post ) { 
 			return false;
 		}
@@ -319,9 +322,11 @@ class UltimateFields
 		
 		// update attributes
 		$field['ID'] = $post->ID;
-		$field['key'] = $post->post_name;
+		// $field['key'] = $post->post_name;
+		$field['key'] = $post->post_excerpt;
 		$field['label'] = $post->post_title;
-		$field['name'] = $post->post_excerpt;
+		// $field['name'] = $post->post_excerpt;
+		$field['name'] = $post->post_name;
 		$field['menu_order'] = $post->menu_order;
 		$field['parent'] = $post->post_parent;
 	  

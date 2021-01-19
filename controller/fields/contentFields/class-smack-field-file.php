@@ -25,14 +25,23 @@ class SmackFieldFile
 	}
 
 	public function render_file_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
-		$file_wrap_css = '.file-wrap' . $field['key'];
-		$file_wrap_id = 'file-wrap' . $field['key'];
-		$add_file_id = 'add_file_button' . $field['key'];
-		$upload_file_hidden_id = 'upload_file_hidden' . $field['key'];
-		$file_title_id = 'file_title' . $field['key'];
-		$file_link_id = 'file_link' . $field['key'];
-		$file_size_id = 'file_size' . $field['key'];
-		$file_close_id = 'file_close' . $field['key'];
+		// $file_wrap_css = '.file-wrap' . $field['key'];
+		// $file_wrap_id = 'file-wrap' . $field['key'];
+		// $add_file_id = 'add_file_button' . $field['key'];
+		// $upload_file_hidden_id = 'upload_file_hidden' . $field['key'];
+		// $file_title_id = 'file_title' . $field['key'];
+		// $file_link_id = 'file_link' . $field['key'];
+		// $file_size_id = 'file_size' . $field['key'];
+		// $file_close_id = 'file_close' . $field['key'];
+
+		$file_wrap_css = '.file-wrap' . $field['field_index'];
+		$file_wrap_id = 'file-wrap' . $field['field_index'];
+		$add_file_id = 'add_file_button' . $field['field_index'];
+		$upload_file_hidden_id = 'upload_file_hidden' . $field['field_index'];
+		$file_title_id = 'file_title' . $field['field_index'];
+		$file_link_id = 'file_link' . $field['field_index'];
+		$file_size_id = 'file_size' . $field['field_index'];
+		$file_close_id = 'file_close' . $field['field_index'];
 
 		?>
 
