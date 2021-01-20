@@ -611,9 +611,9 @@ class FieldGroup
 		global $wpdb;
 		$group_name = $_POST['group_name'];
 		$field_name = $_POST['field_name'];
-
+	
 		$get_group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'tools-engine' AND post_title = '$group_name' ");
-		$get_field_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_group_id AND post_excerpt = '$field_name' ");
+		$get_field_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_group_id AND post_name = '$field_name' ");
 		wp_delete_post($get_field_id);
 
 		$result['success'] = true;
