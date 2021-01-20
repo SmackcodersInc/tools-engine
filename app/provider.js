@@ -21,6 +21,12 @@ export default class AppProviderFields extends Component {
 
     showBasicLocationComponent: true,
     showAdvancedLocationComponent: false,
+    showPostTypes: true,
+    showUsers: false,
+    showTaxonomies: false,
+    postTypesFields: [],
+    users: [],
+    taxonomies: [],
     rules: {
       locationTableArray: [0],
       locationRule: [{ label: "Post Type", value: "Post Type" }],
@@ -242,6 +248,15 @@ export default class AppProviderFields extends Component {
     },
     setShowTaxonomies: (taxonomies) => {
       this.setState({showTaxonomies: taxonomies});
+    },
+    setPostTypesFields: (postTypes) => {
+      this.setState({postTypesFields: postTypes});
+    },
+    setUsers: (usersSet) => {
+      this.setState({users: usersSet});
+    },
+    setTaxonomies: (taxonomiesSet) => {
+      this.setState({taxonomies: taxonomiesSet});
     },
     setLocationRuleArray: (locationArray) => {
       this.setState({locationRuleArray: locationArray});
