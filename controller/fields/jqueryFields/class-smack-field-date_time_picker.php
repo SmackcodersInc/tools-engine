@@ -38,7 +38,8 @@ class SmackFieldDateTime
 		}
 
 		if($display_type == 'datetime'){
-			$datetimepicker_id = "tools-engine-datetimepicker-" . $field['key'];
+			//$datetimepicker_id = "tools-engine-datetimepicker-" . $field['key'];
+			$datetimepicker_id = "tools-engine-" . $field['field_index'];
 
 			if(empty($smack_field_value)){
 				$currentDate = date("Y-m-d");
@@ -88,8 +89,9 @@ class SmackFieldDateTime
 		}
 
 		elseif($display_type == 'date'){
-			$datepicker_id = "tools-engine-datepicker-" . $field['key'];
-			
+			//$datepicker_id = "tools-engine-datepicker-" . $field['key'];
+			$datepicker_id = "tools-engine-" . $field['field_index'];
+
 			if(!empty($field['display_format']) && !empty($smack_field_value)){ 
 				$date_timestamp = strtotime($smack_field_value);
 				$smack_field_value = date($field['display_format'], $date_timestamp);
@@ -123,7 +125,8 @@ class SmackFieldDateTime
 		}
 
 		elseif($display_type == 'time'){
-			$timepicker_id = "tools-engine-timepicker-" . $field['key'];
+			//$timepicker_id = "tools-engine-timepicker-" . $field['key'];
+			$timepicker_id = "tools-engine-" . $field['field_index'];
 
 			if(empty($smack_field_value)){
 				$smack_field_value = '12:00 am';
@@ -145,7 +148,6 @@ class SmackFieldDateTime
 				$timepicker_display_format = 'h:mm a';
 			}
 	
-			$timepicker_id = "tools-engine-timepicker-" . $field['key'];
 			?><div 
 					id="<?php echo $timepicker_id ?>" 
 					data-name="<?php echo $smack_field_name ?>" 

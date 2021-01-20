@@ -25,7 +25,8 @@ class SmackFieldRelationship
 	}
 
 	public function render_relationship_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
-		$relational_id = "tools-engine-relational-" . $field['key'];
+		//$relational_id = "tools-engine-relational-" . $field['key'];
+		$relational_id = "tools-engine-" . $field['field_index'];
 		$get_taxonomies = self::$helperInst->smack_get_taxonomies();
 		$get_filer_array = self::$helperInst->get_all_post_titles('relationship', $field['filter_by_post_type'], $field['filter_by_taxonomy']);
 	

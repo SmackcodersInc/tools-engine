@@ -33,8 +33,11 @@ class SmackFieldEmbed
 		$oembed_height = isset($field['embed_size'][0]['height']) ? $field['embed_size'][0]['height'] : 320;
 		//echo '<input type="url"  id="smack_oembed_field" name="smack_oembed_field" value="'.get_post_meta( get_the_ID(), 'smack_oembed_field', true ).'"/>';
 		
-		$oembed_append_id = 'embedAppend' . $field['key'];
-		$embed_div_id = 'embedDiv' . $field['key'];
+		// $oembed_append_id = 'embedAppend' . $field['key'];
+		// $embed_div_id = 'embedDiv' . $field['key'];
+
+		$oembed_append_id = 'embedAppend' . $field['field_index'];
+		$embed_div_id = 'embedDiv' . $field['field_index'];
 		
 		?>
 			<label for="oembed"><b><?php echo $smack_field_label ?></b></label>

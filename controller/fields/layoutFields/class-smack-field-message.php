@@ -23,7 +23,8 @@ class SmackFieldMessage
 	}
 
 	public function render_message_field($field, $smack_field_label, $page_type){
-		$message_id = "tools-engine-message-" . $field['key'];
+		//$message_id = "tools-engine-message-" . $field['key'];
+		$message_id = "tools-engine-" . $field['field_index'];
 		$smack_field_message = $field['message'];
 
 		if($field['escape_html']){

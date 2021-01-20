@@ -132,7 +132,7 @@ class PostView
 				$priority = 'high';	
 				
 				foreach($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
-
+					
 					$posttypes = $fieldGroupValues[0]['param'];
 					$operator = $fieldGroupValues[1]['operator'];
 					$posttype = $fieldGroupValues[2]['value']; 
@@ -855,7 +855,7 @@ class PostView
 		}
 		$fields = apply_filters( 'smack/pre_render_fields', $fields, $post_id );
 		//$fields = array_filter( $fields );
-		
+	
 		if( $fields ) {
 			global $wpdb;
 			$group_div = "tools-engine-group-fields-" . $fields[0]['parent'];
@@ -879,14 +879,14 @@ class PostView
 	}
 
 	public static function renderFieldWrap( $field, $element = 'div', $instruction = 'label' , $postID, $screen) {
-		
+	
 		?><div id="wp-ultimate-test-div"></div><?php
 		$field = self::$ultimatefield->validateField( $field );
 		$field = self::$instance->prepareField( $field );
 		if( !$field ) {
 			return;
 		}
-		
+	
 		$elements = array(
 			'div'	=> 'div',
 			'tr'	=> 'td',
@@ -1202,7 +1202,7 @@ class PostView
 
 	public function saveFieldsMeta($post_id, $type){
 		$get_array_keys = array_keys($_POST);
-	
+
 		foreach($get_array_keys as $all_post_values){
 			if (strpos($all_post_values, 'wp-smack-') !== false) {
 

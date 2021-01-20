@@ -23,7 +23,8 @@ class SmackFieldPassword
 	}
 
 	public function render_password_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_placeholder, $smack_field_prepend, $smack_field_append, $page_type){
-		$password_id = "tools-engine-password-" . $field['key'];
+		//$password_id = "tools-engine-password-" . $field['key'];
+		$password_id = "tools-engine-" . $field['field_index'];
 		?><div 
 				id="<?php echo $password_id ?>" 
 				data-name="<?php echo $smack_field_name ?>" 

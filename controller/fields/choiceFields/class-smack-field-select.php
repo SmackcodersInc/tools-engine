@@ -23,7 +23,8 @@ class SmackFieldSelect
 	}
 
 	public function render_select_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
-		$select_id = "tools-engine-select-" . $field['key'];
+		//$select_id = "tools-engine-select-" . $field['key'];
+		$select_id = "tools-engine-" . $field['field_index'];
 		$get_choices = explode("\n", $field['choices']);
 
 		$temp = 0;

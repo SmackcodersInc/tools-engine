@@ -23,7 +23,8 @@ class SmackFieldNumber
 	}
 
 	public function render_number_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_prepend, $smack_field_append, $page_type){
-		$number_id = "tools-engine-number-" . $field['key'];
+		//$number_id = "tools-engine-number-" . $field['key'];
+		$number_id = "tools-engine-" . $field['field_index'];
 		?><div 
 				id="<?php echo $number_id ?>" 
 				data-name="<?php echo $smack_field_name ?>" 

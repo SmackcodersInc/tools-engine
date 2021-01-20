@@ -66,9 +66,13 @@ class SmackFieldGallery
 		<?php
 		global $wpdb;
 
-		$add_gallery_id = 'upload_gallery_button' . $field['key'];
-		$upload_gallery_id = 'upload_gallery' . $field['key'];
-		$upload_gallery_hidden_id = 'upload_gallery_hidden' . $field['key'];
+		// $add_gallery_id = 'upload_gallery_button' . $field['key'];
+		// $upload_gallery_id = 'upload_gallery' . $field['key'];
+		// $upload_gallery_hidden_id = 'upload_gallery_hidden' . $field['key'];
+
+		$add_gallery_id = 'upload_gallery_button' . $field['field_index'];
+		$upload_gallery_id = 'upload_gallery' . $field['field_index'];
+		$upload_gallery_hidden_id = 'upload_gallery_hidden' . $field['field_index'];
 
 		if(!empty($field['preview_size']['value'])){
 			if($field['preview_size']['value'] == 'thumbnail'){

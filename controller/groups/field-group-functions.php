@@ -135,7 +135,39 @@ class FieldGroup
 		
 		if( wp_is_post_revision($post_id) ) { 
 			return $post_id;
-		}	
+		}
+		
+		//check for empty field name and group name
+		if( !empty($_POST['ultimate_smack_fields']) ) {
+			$fields = $_POST['ultimate_smack_fields'];
+			$field = str_replace( "\\", "", $fields );
+			$field = json_decode( $field, true );
+
+			$missing_array = [];
+			foreach($field as $field_key => $field_value){
+				foreach($field_value as $field_per_value){
+					if(empty($field_per_value[3]['label'])){
+						array_push($missing_array, $field_per_value[5]['type']);
+					}
+				}
+			}
+		
+			if(!empty($missing_array)){
+				$missing_fields = implode(',', $missing_array);
+				$missing_field = rtrim($missing_fields, ',');
+				$response['success'] = false;
+				$response['message'] = "Field name is mandatory for ". $missing_field . "field";
+				echo wp_json_encode($response);
+				wp_die();	
+			}
+
+			if(empty($_POST['field_group_name'])){
+				$response['success'] = false;
+				$response['message'] = "Group name is mandatory";
+				echo wp_json_encode($response);
+				wp_die();
+			}
+		}
 		
 		$fieldGroup=array(
 			'ID'                    =>0,
@@ -174,7 +206,7 @@ class FieldGroup
 		
 			$key=str_replace("\\","",$_POST['key']);
 			$key=json_decode($key,true);
-		
+
 			for($i=0;$i<count($field);$i++){
 			
 				foreach ($field[$i] as $fieldkey1){
@@ -265,7 +297,7 @@ class FieldGroup
 		if(is_numeric($id)){
 			$save = array(
 				'ID'			=> $id,
-				'post_status'	=> $field_group['active'] ? 'publish' : 'smack-disabled',
+				'post_status'	=> $field_group['active'] == 'true' ? 'publish' : 'smack-disabled',
 				'post_type'		=> 'tools-engine',
 				'post_title'	=> $field_group['title'],
 				'post_name'		=> $field_group['key'],
@@ -409,12 +441,13 @@ class FieldGroup
 	public function getFieldGroupsView( $filter = array() ) {
 		$fieldGroups = array();
 		$rawFieldGroups = self::$instance->getRawFieldGroups();
-      	
+		
 		if( $rawFieldGroups ) {
 			foreach( $rawFieldGroups as $rawFieldGroup ) {
 				$fieldGroups[] = self::$instance->getFieldGroup( $rawFieldGroup['ID'] );
 			}
 		}
+		
 		return $fieldGroups;
 	}
 
@@ -450,11 +483,12 @@ class FieldGroup
 		}
 
 		$fieldGroup = self::$instance->getRawFieldGroup( $id );
-
+		
 		if( !$fieldGroup ) {
 			return false;
 		}
 		$fieldGroup = self::$instance->validateFieldGroup( $fieldGroup );
+		
 		return $fieldGroup;
 	}
 
@@ -514,7 +548,7 @@ class FieldGroup
 
 	public function ultimate_group_field(){
 		global $wpdb;
-
+	
 		$group_name = $_POST['field_group_name'];
 		$Id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = '$group_name' ");
 		// $Id=$grp['ID'];

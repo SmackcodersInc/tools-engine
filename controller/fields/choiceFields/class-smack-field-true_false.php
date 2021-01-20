@@ -23,7 +23,8 @@ class SmackFieldTrueFalse
 	}
 
 	public function render_truefalse_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
-		$truefalse_id = "tools-engine-truefalse-" . $field['key'];
+		//$truefalse_id = "tools-engine-truefalse-" . $field['key'];
+		$truefalse_id = "tools-engine-" . $field['field_index'];
 		$smack_field_message = $field['message'];
 	
 		?><div 

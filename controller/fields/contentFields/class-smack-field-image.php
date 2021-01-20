@@ -26,10 +26,15 @@ class SmackFieldImage
 
 	public function render_image_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
 	
-		$add_image_id = 'upload_image_button' . $field['key'];
-		$close_image_id = 'image_close_button' . $field['key'];
-		$upload_image_id = 'upload_image' . $field['key'];
-		$upload_image_hidden_id = 'upload_image_hidden' . $field['key'];
+		// $add_image_id = 'upload_image_button' . $field['key'];
+		// $close_image_id = 'image_close_button' . $field['key'];
+		// $upload_image_id = 'upload_image' . $field['key'];
+		// $upload_image_hidden_id = 'upload_image_hidden' . $field['key'];
+
+		$add_image_id = 'upload_image_button' . $field['field_index'];
+		$close_image_id = 'image_close_button' . $field['field_index'];
+		$upload_image_id = 'upload_image' . $field['field_index'];
+		$upload_image_hidden_id = 'upload_image_hidden' . $field['field_index'];
 
 		global $wpdb;
 		if(!empty($smack_field_value)){

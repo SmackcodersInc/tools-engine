@@ -25,7 +25,8 @@ class SmackFieldPageLink
 	}
 
 	public function render_pagelink_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $field_array, $page_type){
-		$pagelink_id = "tools-engine-pagelink-" . $field['key'];
+		//$pagelink_id = "tools-engine-pagelink-" . $field['key'];
+		$pagelink_id = "tools-engine-" . $field['field_index'];
 		$get_titles = self::$helperInst->get_all_post_titles('pagelink', $field['filter_by_post_type'], $field['filter_by_taxonomy']);
 		?><div 
 				id="<?php echo $pagelink_id ?>" 
