@@ -216,10 +216,21 @@ Author: Jebakumar Gomer Rajadurai
 
 .link-close-wrap{
   border: 1px solid #888;
-  height: 30px;
-  width: 500px;
+  padding: 5px;
+  line-height: 26px;
+  width: auto;
+  display: inline-block;
+  word-wrap: break-word;
+  word-break: break-all;
 }
 
+.link-close-title{
+  padding: 0 5px;
+}
+
+.link-close-url{
+  margin-left: 20px;
+}
 .smack-relationship-posttypes {
   float: right;
   width: 280px;

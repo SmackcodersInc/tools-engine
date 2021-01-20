@@ -901,7 +901,7 @@ export default class SettingsIndex extends Component {
                 config: { headers: { 'Content-Type': 'multipart/form-data' } }
             });
             
-            if(response.status === 200) {
+            if(response.status === 200 && response.data.success) {
                 console.log("Ajax Settings Response", response.data);
                 for(var i=0; i<response.data.fields.length; i++) {
                     this.context.fieldIdArray[i] = response.data.fields[i].ID
@@ -917,6 +917,9 @@ export default class SettingsIndex extends Component {
                 this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
                 this.context.addNewFieldGroupName = response.data.field_group_name;
                 this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName);                
+            }
+            else {
+                toast.error(response.data.message);
             }
         }
         catch (e) {
