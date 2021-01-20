@@ -67,7 +67,7 @@ export default class LinkComponent extends Component {
 
                     <div class="link-close-wrap">
                 
-                    <span class="link-close-title mx-2 mb-2">{this.state.linkFieldValue[1].title}</span>
+                    <span class="link-close-title">{this.state.linkFieldValue[1].title}</span>
                     <a class="link-close-url" href="" target="_blank">{this.state.linkFieldValue[0].url}</a>
                     <i class="fa fa-times float-right fa-lg p-1" aria-hidden="true" onClick={(event) => {this.setState({showLink: true});
                                                                                                         this.state.linkFieldValue = this.state.selectedLink; 
@@ -76,7 +76,7 @@ export default class LinkComponent extends Component {
                                                                                                         this.setState({linkText: ""});
                                                                                                         this.setState({linkChecked: false});
                                                                                                     }}></i>
-                    <i class="fa fa-pencil float-right fa-lg p-1" aria-hidden="true" onClick={(event) => {this.setState({showModal: true});}}></i>  
+                    <i class="fa fa-pencil float-right fa-lg mx-2 p-1" aria-hidden="true" onClick={(event) => {this.setState({showModal: true});}}></i>  
                     </div>
             
                 }
@@ -146,7 +146,7 @@ export default class LinkComponent extends Component {
 
                             <div class="link-close-wrap">
                         
-                            <span class="link-close-title mx-2 mb-2">{this.state.linkFieldValue[1].title}</span>
+                            <span class="link-close-title">{this.state.linkFieldValue[1].title}</span>
                             <a class="link-close-url" href="" target="_blank">{this.state.linkFieldValue[0].url}</a>
                             <i class="fa fa-times float-right fa-lg p-1" aria-hidden="true" onClick={(event) => {this.setState({showLink: true});
                                                                                                                 this.state.linkFieldValue = this.state.selectedLink; 
@@ -155,7 +155,7 @@ export default class LinkComponent extends Component {
                                                                                                                 this.setState({linkText: ""});
                                                                                                                 this.setState({linkChecked: false});
                                                                                                             }}></i>
-                            <i class="fa fa-pencil float-right fa-lg p-1" aria-hidden="true" onClick={(event) => {this.setState({showModal: true});}}></i>  
+                            <i class="fa fa-pencil float-right fa-lg mx-2 p-1" aria-hidden="true" onClick={(event) => {this.setState({showModal: true});}}></i>  
                             </div>
                     
                         }
@@ -223,18 +223,18 @@ export default class LinkComponent extends Component {
                     <button className="link-select-button" type="button" onClick={this.handleOpenModal}>Select Link</button>               
                     : 
 
-                    <div class="link-close-wrap">
+                    <div class="link-close-wrap" style={{width:'350px'}}>
                 
-                    <span class="link-close-title mx-2 mb-2">{this.state.linkFieldValue[1].title}</span>
+                    <span class="link-close-title">{this.state.linkFieldValue[1].title}</span>
                     <a class="link-close-url" href="" target="_blank">{this.state.linkFieldValue[0].url}</a>
-                    <i class="fa fa-times float-right fa-lg p-1" aria-hidden="true" onClick={(event) => {this.setState({showLink: true});
+                    <i class="fa fa-times float-right p-1" aria-hidden="true" onClick={(event) => {this.setState({showLink: true});
                                                                                                         this.state.linkFieldValue = this.state.selectedLink; 
                                                                                                         this.setState({linkFieldValue: this.state.linkFieldValue});
                                                                                                         this.setState({linkUrl: ""});
                                                                                                         this.setState({linkText: ""});
                                                                                                         this.setState({linkChecked: false});
                                                                                                     }}></i>
-                    <i class="fa fa-pencil float-right fa-lg p-1" aria-hidden="true" onClick={(event) => {this.setState({showModal: true});}}></i>  
+                    <i class="fa fa-pencil float-right mx-2 p-1" aria-hidden="true" onClick={(event) => {this.setState({showModal: true});}}></i>  
                     </div>
             
                 }
@@ -304,7 +304,7 @@ export default class LinkComponent extends Component {
 
                             <div class="link-close-wrap">
                         
-                            <span class="link-close-title mx-2 mb-2">{this.state.linkFieldValue[1].title}</span>
+                            <span class="link-close-title">{this.state.linkFieldValue[1].title}</span>
                             <a class="link-close-url" href="" target="_blank">{this.state.linkFieldValue[0].url}</a>
                             <i class="fa fa-times float-right fa-lg p-1" aria-hidden="true" onClick={(event) => {this.setState({showLink: true});
                                                                                                                 this.state.linkFieldValue = this.state.selectedLink; 
@@ -313,7 +313,7 @@ export default class LinkComponent extends Component {
                                                                                                                 this.setState({linkText: ""});
                                                                                                                 this.setState({linkChecked: false});
                                                                                                             }}></i>
-                            <i class="fa fa-pencil float-right fa-lg p-1" aria-hidden="true" onClick={(event) => {this.setState({showModal: true});}}></i>  
+                            <i class="fa fa-pencil float-right fa-lg mx-2 p-1" aria-hidden="true" onClick={(event) => {this.setState({showModal: true});}}></i>  
                             </div>
                     
                         }

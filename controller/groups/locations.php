@@ -41,6 +41,7 @@ class LocationRule
 	}
 
 	public static function doHooks(){
+		// ajax calls for advanced rules
 		add_action('wp_ajax_getLocationTypes', array(self::$instance,'getLocationTypes'));
 		add_action('wp_ajax_getPostTemplateRule',array(self::$instance,'getPostTemplateRule'));
 		add_action('wp_ajax_getPostTypeRule', array(self::$instance,'getPostTypes'));
@@ -65,6 +66,10 @@ class LocationRule
 		add_action('wp_ajax_getPageTemplate', array(self::$instance,'getPageTemplate'));	
 		add_action('wp_ajax_getAllFieldNames', array(self::$instance,'getAllFieldNames'));	
 
+		// ajax calls for basic rule
+		add_action('wp_ajax_basicRulePosttype', array(self::$instance,'basicRulePosttype'));	
+		add_action('wp_ajax_basicRuleUser', array(self::$instance,'basicRuleUser'));	
+		add_action('wp_ajax_basicRuleTaxonomy', array(self::$instance,'basicRuleTaxonomy'));	
 	}
 
 	public static function getLocationTypes(){
@@ -336,7 +341,13 @@ class LocationRule
 	}
 
     public static function getTaxonomy(){
+		$taxonomies = self::$instance->getTaxonomies();
+		$taxonomylabel = self::$instance->labelNameFormat($taxonomies);
+		echo wp_json_encode($taxonomylabel);
+		wp_die();
+	}
 
+	public function getTaxonomies(){
 		$taxo = get_taxonomies();
         foreach($taxo as $tax){ 
             $terms_arg = array('taxonomy' => $tax,
@@ -348,10 +359,7 @@ class LocationRule
 		$taxonomies = array_combine($all_term_taxos, $all_term_taxos);
 		unset($taxonomies['nav_menu']);
 		unset($taxonomies['link_category']);
-		
-		$taxonomylabel = self::$instance->labelNameFormat($taxonomies);
-		echo wp_json_encode($taxonomylabel);
-		wp_die();
+		return $taxonomies;
 	}
 
 	public static function getWidget() {
@@ -399,7 +407,6 @@ class LocationRule
 
 	}
 	
-
 	public function labelNameFormat($staticValue){
 		if (is_array($staticValue) || is_object($staticValue)){
 			foreach($staticValue as $sKey=>$sValue){
@@ -478,6 +485,13 @@ class LocationRule
 	}
 
 	public static function getPostTypes( $args = array() ) {
+		$posttypelabel = self::$instance->getAllPostTypes($args);
+		$posttypelist=self::$instance->labelNameFormat($posttypelabel);
+		echo wp_json_encode($posttypelist);
+		wp_die();
+	}
+
+	public function getAllPostTypes($args){
 		$post_types = array();
 		$postTypes = array();
 		$exclude = self::$fieldGrpInstance->extractVar( $args, 'exclude', array() );
@@ -504,9 +518,7 @@ class LocationRule
 		array_unshift($final_post_types, 'All');
 	
 		$posttypelabel=self::$instance->getPostLabel($final_post_types);
-		$posttypelist=self::$instance->labelNameFormat($posttypelabel);
-		echo wp_json_encode($posttypelist);
-		wp_die();
+		return $posttypelabel;
 	}
 
 	public function getAllFieldNames(){
@@ -523,6 +535,43 @@ class LocationRule
 		$result['field_names'] = $get_field_names;
 
 		echo wp_json_encode($result);
+		wp_die();
+	}
+
+	public function basicRulePosttype($args = array()){
+		// $group_name = $_POST['group_name'];
+		$posttypelabel = self::$instance->getAllPostTypes($args);
+		foreach($posttypelabel as $sKey => $sValue){
+			$labelName[] = array('label' => $sValue,
+				'selected' => false			
+			);
+		}
+		echo wp_json_encode($labelName);
+		wp_die();
+	}
+
+	public function basicRuleUser(){	
+		// $group_name = $_POST['group_name'];	
+		global $wp_roles;
+		$currentUser = $wp_roles->get_names();
+		foreach($currentUser as $sKey => $sValue){
+			$labelName[] = array('label' => $sValue,
+				'selected' => false			
+			);
+		}
+		echo wp_json_encode($labelName);
+		wp_die();		
+	}
+
+	public function basicRuleTaxonomy(){
+		// $group_name = $_POST['group_name'];
+		$taxonomies = self::$instance->getTaxonomies();
+		foreach($taxonomies as $sKey => $sValue){
+			$taxonomylabel[] = array('label' => $sValue,
+				'selected' => false			
+			);
+		}
+		echo wp_json_encode($taxonomylabel);
 		wp_die();
 	}
 }

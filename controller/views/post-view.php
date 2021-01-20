@@ -1398,17 +1398,6 @@ class PostView
 		return $revision;	
 	}
    
-	public static function labelNameFormat($staticValue){
-		if (is_array($staticValue) || is_object($staticValue)){
-			foreach($staticValue as $sKey=>$sValue){
-				$labelName[] = array('label' => $sKey,
-					'value' => $sValue			
-				);
-			}
-		}
-		return $labelName;
-	}
-
 	public static function doSave( $post_id = 0 ) {
 		if( $_POST['ultimate_smack_fields'] ) {
 			self::$instance->postUpdateValues( $_POST['ultimate_smack_fields'], $post_id );
