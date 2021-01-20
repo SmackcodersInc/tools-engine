@@ -46,6 +46,16 @@ export default class TextFieldComponent extends Component {
 
     }
 
+    makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+           result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        }
+        return result;
+    }
+
 
     render() {
         return(            
@@ -141,7 +151,7 @@ export default class TextFieldComponent extends Component {
                                 id="textfieldlabel" 
                                 name="textlabel"
                                 placeholder="Field Label"
-                                value={ this.context.displayComponents[this.props.textFieldIndex]["textLabel"] }
+                                value={ this.context.displayComponents[this.props.textFieldIndex]["textLabel"]  }
                                 onChange={(event) => { 
                                                         this.context.displayComponents[this.props.textFieldIndex]["textLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -159,7 +169,7 @@ export default class TextFieldComponent extends Component {
                                 id="textfieldname" 
                                 name="textname"
                                 placeholder="Field Name"                           
-                                value={ this.context.displayComponents[this.props.textFieldIndex]["textName"]}
+                                value={ this.context.displayComponents[this.props.textFieldIndex]["textName"] }
                                 onClick = {(event) => {
                                     console.log("Text Name", this.context.displayComponents[this.props.textFieldIndex]["textName"]);
                                     if(this.context.displayComponents[this.props.textFieldIndex]["textName"] === "" || this.context.displayComponents[this.props.textFieldIndex]["textName"] === undefined) {

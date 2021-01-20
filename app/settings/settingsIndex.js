@@ -1,6 +1,7 @@
 import React, { Component} from 'react';
 import { AppContext } from '../context';
 import Select from 'react-select';
+import { toast } from 'react-toastify';
 import axios from 'axios';
 
 
@@ -121,8 +122,6 @@ export default class SettingsIndex extends Component {
         return result;
      }
      
-     
-
     async publish() {
         console.log("Inside Settings Section");
         var ref = window.location.href;        
@@ -150,7 +149,7 @@ export default class SettingsIndex extends Component {
             {"tags": this.context.tagsField},
             {"sendTrackBacks": this.context.sendTrackbacksField},
         ];
-
+        
         for(var i=0; i<this.context.locationRuleArray.length; i++) {
             this.groupKey = "group_"+i;
             for(var j=0; j<this.context.locationRuleArray[i].locationTableArray.length; j++) {
@@ -174,8 +173,9 @@ export default class SettingsIndex extends Component {
         this.locationObj[this.locationKey] = val;
                 
         for(var i=0; i<this.context.displayComponents.length; i++) {
+            
             if(this.context.displayComponents[i].field_name === "textfield") {
-                // console.log("Display Components during publish", this.context.displayComponents.textName);
+                // // console.log("Display Components during publish", this.context.displayComponents.textName);
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
@@ -988,7 +988,7 @@ export default class SettingsIndex extends Component {
                     type="button" 
                     className="smack-btn smack-btn-primary btn-sm float-right mr-3" 
                     id="update-bottom"
-                    onClick={(event)=>{ 
+                    onClick={(event)=>{
                         this.publish(); 
                     }}>
                         {(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}
