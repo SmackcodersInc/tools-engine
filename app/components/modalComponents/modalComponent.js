@@ -252,7 +252,8 @@ export default class ModalComponent extends Component {
                         this.context.setDisplayComponents(this.context.displayComponents); 
                         console.log("Context Display Components", this.context.displayComponents); 
                     }
-                    if(result.draggableId === "Wysiwyg Editor") {
+                    // if(result.draggableId === "Wysiwyg Editor") {
+                    if(result.draggableId === "Wysiwyg") {
                         this.context.displayComponents.push({"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                         console.log("Context Display Components", this.context.displayComponents); 
@@ -416,7 +417,8 @@ export default class ModalComponent extends Component {
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Context Display Components", this.context.displayComponents);
                     }
-                    if(result.draggableId === "Wysiwyg Editor") {
+                    // if(result.draggableId === "Wysiwyg Editor") {
+                    if(result.draggableId === "Wysiwyg") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Context Display Components", this.context.displayComponents);
