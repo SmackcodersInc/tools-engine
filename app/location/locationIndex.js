@@ -3,6 +3,7 @@ import { AppContext } from '../context';
 import Select from 'react-select';
 import axios from 'axios';
 import SettingsIndex from '../settings/settingsIndex.js';
+import BasicView from '../location/basicView.js';
 
 export default class LocationIndex extends Component {
     static contextType = AppContext;
@@ -136,6 +137,46 @@ export default class LocationIndex extends Component {
                     <h1>Location</h1>
                 </div> */}
                 <h6 className="mt-2 ml-2">Assign to</h6>
+                    <div className="row d-flex justify-content-end">                    
+                        <div className="col-md-4">
+                            <div className="btn-group" role="group" aria-label="Basic example" style={{height: "34px"}}>
+                                <button 
+                                    type="button" 
+                                    class="btn btn-secondary"
+                                    style={{backgroundColor: (this.context.showBasicLocationComponent) ? "#00a699" : "rgb(185, 15, 15)", color: "white"}}
+                                    value={ this.context.showBasicLocationComponent }
+                                    onClick={(event)=>{
+                                                    this.context.showBasicLocationComponent = true;
+                                                    this.context.showAdvancedLocationComponent = false;
+                                                    this.context.setShowBasicLocationComponent(this.context.showBasicLocationComponent);
+                                                    this.context.setShowAdvancedLocationComponent(this.context.showAdvancedLocationComponent);
+                                                    // console.log("Display inside active", this.context.activeField);
+                                                }                                    
+                                            }
+                                >
+                                    Basic
+                                </button>
+                                <button 
+                                    type="button" 
+                                    className="btn btn-secondary"
+                                    style={{backgroundColor: (!this.context.showAdvancedLocationComponent) ? "rgb(185, 15, 15)" : "#00a699", color: "white"}}
+                                    onClick={(event)=>{
+                                                    this.context.showAdvancedLocationComponent = true;
+                                                    this.context.showBasicLocationComponent = false;
+                                                    this.context.setShowAdvancedLocationComponent(this.context.showAdvancedLocationComponent);
+                                                    this.context.setShowBasicLocationComponent(this.context.showBasicLocationComponent);
+                                                    // console.log("Display inside active", this.context.activeField);
+                                                }                                                 
+                                            }
+                                >
+                                    Advanced
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    { (this.context.showBasicLocationComponent) ? <BasicView /> :                 
+                    <>
                     {this.context.locationRuleArray.map((locationrulearray, indexRuleArray) => {
                     return(
                     <div className="row flex-column mt-2 mb-2 mr-2">
@@ -224,13 +265,16 @@ export default class LocationIndex extends Component {
                             </div>                                
                             )})}                                                          
                                                 
-                        
+                    
                         {/* <h6 className="ml-4" style={{visibility: "hidden"}}>or</h6>                                */}
                     
                     </div>
                     
                     
                     )})}
+
+                    </> }
+                    
                     {/* <button type="button"
                             style={{visibility: "hidden"}} 
                             className="btn btn-light btn-sm border mb-2 ml-4" 
@@ -243,6 +287,8 @@ export default class LocationIndex extends Component {
                     >
                         Add rule group
                     </button>                            */}
+
+                    
             </div>                
         )
     }
