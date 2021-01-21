@@ -33,6 +33,7 @@ class SmackFieldFile
 		$file_link_id = 'file_link' . $field['key'];
 		$file_size_id = 'file_size' . $field['key'];
 		$file_close_id = 'file_close' . $field['key'];
+		wp_enqueue_media();
 
 		?>
 
@@ -83,10 +84,8 @@ class SmackFieldFile
 			<?php
 		}
 
-		add_action('admin_enqueue_scripts', array(self::$helperInst,'my_admin_scripts'));
-		
-		$file_dummy_image = WP_PLUGIN_URL . '/tools-engine/assets/images/text.png';	
-		
+		$file_dummy_image = plugins_url("../../../assets/images/text.png", __FILE__);
+
 		if(!empty($smack_field_value)){
 			global $wpdb;
 			$get_file_guid = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $smack_field_value");

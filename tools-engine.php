@@ -79,7 +79,7 @@ function smack_field_shortcode_function($atts){
 
 function smack_duplicate(){
 	global $wpdb;
-	$post_id = $_POST['postId'];
+	$post_id = intval($_POST['postId']);
 	$get_parent_data = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE ID = $post_id AND post_type = 'tools-engine' ", ARRAY_A);
 
 	$save = array(

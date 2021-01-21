@@ -31,15 +31,10 @@ class PostView
 	 */
 	public function __construct()
 	{
-		add_action('wp_ajax_smack_get_posttype',array($this,'smack_get_posttype'));
 		add_action('wp_ajax_smack_posttype_based_filter',array($this,'smack_posttype_based_filter'));
 		add_action('wp_ajax_smack_taxo_based_filter',array($this,'smack_taxo_based_filter'));
-		add_action('wp_ajax_smack_display_media',array($this,'smack_display_media'));
 	}
 
-	public function smack_display_media(){
-		add_action('admin_enqueue_scripts', array(self::$instance,'my_admin_scripts'));
-	}
 	/**
 	 * PostView Instances
 	 */
@@ -96,7 +91,6 @@ class PostView
 		add_action( 'save_post', array(self::$instance,'save_field_data'));
 	
 		//	add_action('current_screen',array(self::$instance, 'current_screen'));
-		//	add_action('save_post', 	array(self::$instance, function() use ( $_POST['ultimate-smack-field'] ) {  save_field_data( $_POST['ultimate-smack-field'] ); }));
 		//add_action('wp_ajax_saveFields',array(self::$instance, 'postSave'), 10, 2); 
 	}
 
@@ -1119,59 +1113,17 @@ class PostView
 
 		echo "</$inner_element>" . "\n";
 		echo "</$element>" . "\n";
-
-	}
-
-	public function smack_get_posttype(){
-		global $wpdb;
-		$get_posttype = $_POST['posttype'];
-		$get_related_posts = $wpdb->get_results("SELECT post_title FROM {$wpdb->prefix}posts WHERE post_type = '$get_posttype' AND post_status = 'publish' ", ARRAY_A);
-		
-		$related_posts_arr = [];
-		foreach($get_related_posts as $related_posts){
-			$related_posts_arr[] = $related_posts['post_title'];
-		}
-	
-		echo json_encode($related_posts_arr);
-		wp_die();
-	}
-
-	public static function my_admin_scripts() {
-		if (isset($_GET['page']) && $_GET['page'] == 'my_plugin_page') {
-			wp_enqueue_media();
-			wp_register_script('my-admin-js', WP_PLUGIN_URL.'/my-plugin/my-admin.js', array('jquery'));
-			wp_enqueue_script('my-admin-js');
-		}
-	}	
-
-	public static function media_selector_settings_page_callback() {
-
-		// Save attachment ID
-		if ( isset( $_POST['submit_image_selector'] ) && isset( $_POST['image_attachment_id'] ) ) :
-			update_option( 'media_selector_attachment_id', absint( $_POST['image_attachment_id'] ) );
-		endif;
-
-		wp_enqueue_media();
-
-		?><form method='post'>
-			<div class='image-preview-wrapper'>
-				<img id='image-preview' src='<?php echo wp_get_attachment_url( get_option( 'media_selector_attachment_id' ) ); ?>' height='100'>
-			</div>
-			<input id="upload_image_button" type="button" class="button" value="<?php _e( 'Upload image' ); ?>" />
-			<input type='hidden' name='image_attachment_id' id='image_attachment_id' value='<?php echo get_option( 'media_selector_attachment_id' ); ?>'>
-			<input type="submit" name="submit_image_selector" value="Save" class="button-primary">
-		</form><?php
 	}
 
 	public static function save_field_data( $post_id ) {
-
+		
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
 		if ( $parent_id = wp_is_post_revision( $post_id ) ) {
 			$post_id = $parent_id;
 		}
 	
 		if(empty($post_id)){
-			$post_id = $_POST['ID'];
+			$post_id = intval($_POST['ID']);
 		}
 
 		// if(self::$instance->checkRequiredFields($post_id, 'post')){
@@ -1360,44 +1312,7 @@ class PostView
 		}
 		return '';
 	}
-  
-	public static function saveFields($post_id) {
-		
-		global $post;
-	    $_POST['ultimate_smack_fields']['ID'] = $post_id;
-		$_POST['ultimate_smack_fields']['label'] = $_POST['post_title'];
-	
-		self::$instance->postSave( $post_id );
-		if( post_type_supports($post->post_type, 'revisions') ) { 
-			self::$instance->savePostRevision( $post_id );
-		}
-			return $post_id;	
-       do_action('wp_ajax_saveFields',$post_id);
-	}
-	
-	public static function savePostRevision( $post_id = 0 ) {
-		$revision = self::$instance->getPostLatestRevision( $post_id );
-		if( $revision ) { 
-			self::$instance->copyPostMeta( $post_id, $revision->ID );
-		}
-	}
 
-	public static function copyPostMeta($from_post_id = 0, $to_post_id = 0){
-		$meta = self::$instance->getMeta( $from_post_id );
-		if( $meta ) {
-			$meta = wp_slash( $meta );
-			foreach( $meta as $name => $value ) {
-				self::$instance->postUpdateMetadata( $to_post_id, $name, $value );	
-			}
-		}
-	}
-
-	public static function getPostLatestRevision( $post_id ) {
-		$revisions = wp_get_post_revisions( $post_id );
-		$revision = array_shift($revisions);
-		return $revision;	
-	}
-   
 	public static function labelNameFormat($staticValue){
 		if (is_array($staticValue) || is_object($staticValue)){
 			foreach($staticValue as $sKey=>$sValue){
@@ -1409,140 +1324,10 @@ class PostView
 		return $labelName;
 	}
 
-	public static function doSave( $post_id = 0 ) {
-		if( $_POST['ultimate_smack_fields'] ) {
-			self::$instance->postUpdateValues( $_POST['ultimate_smack_fields'], $post_id );
-		}	
-	}
-
-	public static  function postUpdateValues($values = array(), $postId = 0){
-		$values=$_POST['ultimate_smack_fields'];
-		$fields=wp_unslash($values);
-		
-		if(!empty($fields)){
-			foreach( $fields as $key => $value ) {
-               //die('123');
-				$field = self::$ultimatefield->getField( $key );
-				
-				if( $field ) {
-					self::$instance->postUpdateValue( $value, $postId, $field );
-				}
-			}
-		}	
-	}
-	
-	public static function postUpdateValue($value = null, $postId = 0, $field ){
-
-		if( $value === null ) {
-			return self::$instance->postDeleteValue( $postId, $field );
-		}
-
-		$return = smack_update_metadata( $postId, $field['name'], $value );
-		self::$instance->postUpdateMetadata( $postId, $field['name'], $field['key'], true );
-		smack_flush_value_cache( $postId, $field['name'] );
-		return $return;
-	}
-
-	public static function postUpdateMetadata( $post_id = 0, $name = '', $value = '', $hidden = false ) {
-
-		$data = array(
-			'type'	=> 'post',
-			'id'	=> 0
-		);
-
-		if( is_numeric($post_id) ) {
-			$data['id'] = (int) $post_id;
-
-		} elseif( is_string($post_id) ) {
-
-			$bits = explode( '_', $post_id );
-			$id = array_pop( $bits );
-			$type = implode( '_', $bits );
-
-			if( function_exists("get_{$type}_meta") && is_numeric($id) ) {
-				$data['type'] = $type;
-				$data['id'] = (int) $id;
-
-			} elseif( taxonomy_exists($type) && is_numeric($id) ) {
-				$data['type'] = 'term';
-				$data['id'] = (int) $id;
-
-			} else {
-				$data['type'] = 'option';
-				$data['id'] = $post_id;
-			}
-		}	
-		if( $type === 'option' ) {
-			$value = wp_unslash( $value );
-			$autoload = (bool) smackGetSetting('autoload');
-			return update_option( "{$id}_{$name}", $value, $autoload );
-		}
-		else{
-			return update_metadata( $type, $id, "{$name}", $value );
-		}
-	}
-
-	public static function postDeleteValue( $post_id, $field ) {
-
-		$return = self::$instance->postDeleteMetaData( $post_id, $field['name'] );
-		self::$instance->postDeleteMetaData( $post_id, $field['name'], true );
-		return $return;
-
-	}
-
-	public static function postDeleteMetaData( $post_id = 0, $name = '', $hidden = false ) {
-
-		extract( self::$instance->decodePostId()($post_id) );
-		$prefix = $hidden ? '_' : '';
-
-		if( !$id ) {
-			return false;
-		}
-
-		if( $type === 'option' ) {
-			$autoload = (bool) smack_get_setting('autoload');
-			return delete_option( "{$prefix}{$id}_{$name}" );
-
-		} else {
-			return delete_metadata( $type, $id, "{$prefix}{$name}" );
-		}
-	}
-
-	public static function decodePostId( $post_id = 0 ) {
-
-		$data = array(
-			'type'	=> 'post',
-			'id'	=> 0
-		);
-
-		if( is_numeric($post_id) ) {
-			$data['id'] = (int) $post_id;
-
-		} elseif( is_string($post_id) ) {
-
-			$bits = explode( '_', $post_id );
-			$id = array_pop( $bits );
-			$type = implode( '_', $bits );
-
-			if( function_exists("get_{$type}_meta") && is_numeric($id) ) {
-				$data['type'] = $type;
-				$data['id'] = (int) $id;
-
-			} elseif( taxonomy_exists($type) && is_numeric($id) ) {
-				$data['type'] = 'term';
-				$data['id'] = (int) $id;
-
-			} else {
-				$data['type'] = 'option';
-				$data['id'] = $post_id;
-			}
-		}
-	}
-
 	public function smack_posttype_based_filter(){
 		global $wpdb;
-		$get_post_type = $_POST['post_type'];
-		$get_taxo_type = $_POST['taxo_type'];
+		$get_post_type = sanitize_text_field($_POST['post_type']);
+		$get_taxo_type = sanitize_text_field($_POST['taxo_type']);
 	
 		// $category_query_args = array(
 		// 	'post_type' => 'post',
@@ -1603,8 +1388,8 @@ class PostView
 
 	public function smack_taxo_based_filter(){
 		global $wpdb;
-		$get_post_type = $_POST['post_type'];
-		$get_taxo_type = $_POST['taxo_type'];
+		$get_post_type = sanitize_text_field($_POST['post_type']);
+		$get_taxo_type = sanitize_text_field($_POST['taxo_type']);
 
 		if(empty($get_post_type) || $get_post_type == 'undefined'){
 			$get_taxoid = $wpdb->get_var("SELECT term_taxonomy_id FROM {$wpdb->prefix}term_taxonomy WHERE term_id = $get_taxo_type ");

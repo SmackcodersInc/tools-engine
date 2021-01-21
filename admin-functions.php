@@ -149,7 +149,6 @@ class Admin
 		add_submenu_page('tools-engine-admin-menu', 'Add New','Add New', "administrator", 'post-new.php?post_type=tools-engine' );		
 	}
 
-
 	public function display_plugin_admin_page(){
 		wp_redirect(admin_url(). 'edit.php?post_type=tools-engine');
 	}
@@ -194,10 +193,6 @@ class Admin
 			}
 		}
 	}
-	
-
-	public static function postSubmitboxMiscActions() {	
-	}
 
 	public function rootDiv() {
 		?>
@@ -238,8 +233,6 @@ class Admin
 		$acceptable_screens_arr = array_merge($acceptable_screens, $posttype);
 		
 		if($this->pluginScreenHookSuffix == $screen->id || in_array($screen->id, $acceptable_screens_arr) ){
-			wp_register_script(self::$plugin->getPluginSlug() . 'jquery-ui-js', plugins_url('assets/js/deps/jquery-ui.min.js', __FILE__), array('jquery'));
-			wp_enqueue_script(self::$plugin->getPluginSlug() . 'jquery-ui-js');
 			wp_register_script(self::$plugin->getPluginSlug() . 'smack_react_script', plugins_url('assets/js/admin.js', __FILE__), array('jquery'));
         	wp_enqueue_script(self::$plugin->getPluginSlug() . 'smack_react_script');
 			wp_enqueue_style(self::$plugin->getPluginSlug().'boostrap-css', plugins_url( 'assets/css/bootstrap.min.css',__FILE__));

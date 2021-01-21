@@ -190,12 +190,4 @@ class SmackFieldHelper
 		}
 		return $taxo_arr;
 	}
-
-	public static function my_admin_scripts() {
-		if (isset($_GET['page']) && $_GET['page'] == 'my_plugin_page') {
-			wp_enqueue_media();
-			wp_register_script('my-admin-js', WP_PLUGIN_URL.'/my-plugin/my-admin.js', array('jquery'));
-			wp_enqueue_script('my-admin-js');
-		}
-	}	
 }

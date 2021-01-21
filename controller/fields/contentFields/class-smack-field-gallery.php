@@ -69,6 +69,7 @@ class SmackFieldGallery
 		$add_gallery_id = 'upload_gallery_button' . $field['key'];
 		$upload_gallery_id = 'upload_gallery' . $field['key'];
 		$upload_gallery_hidden_id = 'upload_gallery_hidden' . $field['key'];
+		wp_enqueue_media();
 
 		if(!empty($field['preview_size']['value'])){
 			if($field['preview_size']['value'] == 'thumbnail'){
@@ -169,7 +170,7 @@ class SmackFieldGallery
 		
 		}else{
 			$get_gallery_url = '';
-			$smack_field_valuess = [];
+			$smack_field_values = [];
 			?>
 				<script>
 					jQuery(document).ready(function($){
@@ -186,8 +187,6 @@ class SmackFieldGallery
 			<?php
 		}
 
-		add_action('admin_enqueue_scripts', array(self::$helperInst,'my_admin_scripts'));
-		
 		?>
 		
 		<script>
@@ -341,17 +340,5 @@ class SmackFieldGallery
 	
 		<input type="hidden" id="<?php echo $upload_gallery_hidden_id ?>" name="<?php echo $smack_field_name?>" />
 		<?php
-		//add_filter( 'wp_get_attachment_gallery_src', array(self::$instance,'my_get_attachment_gallery_src'), 10, 4);
-	}
-
-	public static function my_get_attachment_gallery_src($gallery, $attachment_id, $size, $icon){
-		if (empty($attachment_id)) return $gallery;
-		if (
-			(string) intval($attachment_id) != (string) $attachment_id && 
-			$attachment_id != ''
-		) {
-			$gallery[0]= $attachment_id;
-		}
-		return $gallery;
 	}
 }

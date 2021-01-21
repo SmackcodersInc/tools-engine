@@ -142,9 +142,9 @@ class SmackFieldEmbed
 	}
 
 	public function smack_get_oembed_link(){
-		$get_embed_url = $_POST['embedUrl'];
-		$embed_width = $_POST['embedWidth'];
-		$embed_height = $_POST['embedHeight'];
+		$get_embed_url = esc_url($_POST['embedUrl']);
+		$embed_width = intval($_POST['embedWidth']);
+		$embed_height = intval($_POST['embedHeight']);
 		$embed_link = self::$instance->wp_oembed_get($get_embed_url, $embed_width, $embed_height);
 		$response['embedLink'] = $embed_link;
 

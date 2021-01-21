@@ -44,7 +44,6 @@ class FieldGroup
 	}
 
 	public static function doHooks(){
-		add_action('save_post', array(self::$instance, 'save_post'), 10, 2);
 		add_action('wp_ajax_saveFields',array(self::$instance, 'postSave'), 10, 2);
 		add_action('wp_ajax_sendIdAction',array(self::$instance,'editAction'),10,2);
 		add_action('wp_ajax_smack_group_add_fields',array(self::$instance,'smack_group_add_fields'));
@@ -53,70 +52,14 @@ class FieldGroup
 		add_action('wp_ajax_ultimate_group_field',array(self::$instance,'ultimate_group_field'));
 	}
 
-	public static function save_post($post_id,$post){
-		
-		return true;
-		//return $post_id;
-		if( defined('DOING_AUTOSAVE') && DOING_AUTOSAVE ) {
-			return $post_id; 
-		}
-
-		if( $post->post_type !== 'tools-engine' ) { 
-			return $post_id;
-		}
-
-		if( wp_is_post_revision($post_id) ) { 
-			return $post_id;
-		}				
-
-		if( empty($_POST['ultimate_smack_fields']) ) {
-           
-			foreach( $_POST['ultimate_smack_fields'] as $field ) {
-
-				$specific = false;
-				$save = self::$helperInst->formattedVar( $field, 'save' );							
-
-				if( $save == 'meta' ) {
-					$specific = array(
-						'menu_order',
-						'post_parent',
-					);
-				}
-
-				if( !$field['parent'] ) {
-					$field['parent'] = $post_id;
-				}
-
-				self::$fieldInst->updateField( $field, $specific );
-
-			}
-		}
-
-		if( $_POST['ultimate_smack_delete_fields'] ) {
-
-			$ids = explode('|', $_POST['ultimate_smack_delete_fields']);
-			$ids = array_map( 'intval', $ids );
-
-			foreach( $ids as $id ) {
-				if( !$id ) continue;
-				smack_delete_field( $id );
-			}			
-		}
-		
-		$_POST['field_group_name']['ID'] = $post_id;
-	       
-		//self::$instance->updateFieldGroup( $_POST['field_group_name'] );
-		return $post_id;
-	}
-	
 	public static function postSave($post_id){
 	
 		global $wpdb;
-		$location=str_replace( "\\", "", $_POST['ultimate_field_group']);
+		$location=str_replace( "\\", "", sanitize_text_field($_POST['ultimate_field_group']));
 		$location=json_decode($location,true);
-		$position=wp_unslash($_POST['position']);
+		$position=wp_unslash(sanitize_text_field($_POST['position']));
 		$position=json_decode($position,true);
-		$style=wp_unslash($_POST['style']);
+		$style=wp_unslash(sanitize_text_field($_POST['style']));
 		$style=json_decode($style,true);
 		
 		foreach ($location as $keyloc=>$values){
@@ -126,11 +69,11 @@ class FieldGroup
 				$posttype=$values[0]['group_0'][0]['rule_0'][2]['value'];
 			}
 		}
-		$labelins= wp_unslash($_POST['label_placement']);
+		$labelins= wp_unslash(sanitize_text_field($_POST['label_placement']));
 		$labelins=json_decode($labelins,true);
-		$inst=wp_unslash($_POST['instruction_placement']);
+		$inst=wp_unslash(sanitize_text_field($_POST['instruction_placement']));
 		$inst=json_decode($inst,true);
-		$hide=wp_unslash( $_POST['hide_on_screen']);
+		$hide=wp_unslash( sanitize_text_field($_POST['hide_on_screen']));
 		$hide=json_decode($hide,true);
 		
 		if( wp_is_post_revision($post_id) ) { 
@@ -139,8 +82,8 @@ class FieldGroup
 		
 		$fieldGroup=array(
 			'ID'                    =>0,
-			'key'                   =>$_POST['key'],
-			'title'                 =>$_POST['field_group_name'],
+			'key'                   => sanitize_text_field($_POST['key']),
+			'title'                 => sanitize_text_field($_POST['field_group_name']),
 			'location'				=> $locations,
 			'menu_order'			=> 0,
 			'position'				=> $position['value'],
@@ -148,14 +91,11 @@ class FieldGroup
 			'label_placement'		=> $labelins['value'],
 			'instruction_placement'	=> $inst['value'],
 			'hide_on_screen'		=> array(),
-			'active'				=> $_POST['active'],
-			'description'			=> $_POST['description'],
+			'active'				=> sanitize_text_field($_POST['active']),
+			'description'			=> sanitize_text_field($_POST['description']),
 		);
 	
-		//$posttype=$_POST['posttype'];
-		//$actiontype=$_POST['postaction'];
-		$url=$_POST['url'];
-		
+		$url = esc_url($_POST['url']);	
 		$parse=parse_url($url, PHP_URL_QUERY);
 		$par=explode("=",$parse);
 		$par1=explode("&",$par[1]);
@@ -166,13 +106,13 @@ class FieldGroup
 		$Id=$grp['ID'];
 	   
 		$required_fields = [];
-		if( !empty($_POST['ultimate_smack_fields']) ) {
+		if( !empty(sanitize_text_field($_POST['ultimate_smack_fields'])) ) {
 			
-			$fields=$_POST['ultimate_smack_fields'];
+			$fields = sanitize_text_field($_POST['ultimate_smack_fields']);
 			$field = str_replace( "\\", "", $fields );
 			$field = json_decode( $field, true );
 		
-			$key=str_replace("\\","",$_POST['key']);
+			$key=str_replace("\\","", sanitize_text_field($_POST['key']));
 			$key=json_decode($key,true);
 		
 			for($i=0;$i<count($field);$i++){
@@ -305,8 +245,8 @@ class FieldGroup
 
     public static function editAction(){
 
-		$id=$_POST['post_id'];
-		$action=$_POST['action_type'];
+		$id = intval($_POST['post_id']);
+		$action = sanitize_text_field($_POST['action_type']);
 		global $wpdb;
 		if($action=='edit'){
 			$result['success']=true;
@@ -500,7 +440,7 @@ class FieldGroup
 	}
 
 	public function smack_group_add_fields(){
-		$group_id = $_POST['group_id'];
+		$group_id = intval($_POST['group_id']);
 
 		$fieldGroup=self::$instance->getFieldGroup($group_id);
 		$fields=self::$fieldInst->getFields($fieldGroup);
@@ -515,18 +455,18 @@ class FieldGroup
 	public function ultimate_group_field(){
 		global $wpdb;
 
-		$group_name = $_POST['field_group_name'];
+		$group_name = sanitize_text_field($_POST['field_group_name']);
 		$Id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = '$group_name' ");
 		// $Id=$grp['ID'];
 	
-		if( !empty($_POST['ultimate_smack_fields']) ) {
+		if( !empty(sanitize_text_field($_POST['ultimate_smack_fields']) )) {
 			
-			$fields=$_POST['ultimate_smack_fields'];
+			$fields = sanitize_text_field($_POST['ultimate_smack_fields']);
 			$field = str_replace( "\\", "", $fields );
 			$field = json_decode( $field, true );
 		
-			$key=str_replace("\\","",$_POST['key']);
-			$key=json_decode($key,true);
+			$key = str_replace("\\","", sanitize_text_field($_POST['key']));
+			$key = json_decode($key,true);
 		
 			for($i=0;$i<count($field);$i++){
 			
@@ -575,8 +515,8 @@ class FieldGroup
 
 	public function smack_delete_field(){
 		global $wpdb;
-		$group_name = $_POST['group_name'];
-		$field_name = $_POST['field_name'];
+		$group_name = sanitize_text_field($_POST['group_name']);
+		$field_name = sanitize_text_field($_POST['field_name']);
 
 		$get_group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'tools-engine' AND post_title = '$group_name' ");
 		$get_field_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_group_id AND post_excerpt = '$field_name' ");
