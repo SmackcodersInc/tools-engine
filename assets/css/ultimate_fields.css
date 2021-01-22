@@ -310,3 +310,13 @@ Author: Jebakumar Gomer Rajadurai
   padding: 2px 23px 2px 30px;
   outline: 0;
 }
+
+/* .custom-nav-pills nav-pills {
+  background-color: #00a699;
+  color: #fff;
+} */
+
+.custom-color .active a,
+.custom-color .active a:hover {
+    background-color: #00a699;
+}

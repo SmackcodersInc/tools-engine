@@ -1533,7 +1533,7 @@ export default class Index extends Component {
                             <div className ="row flex-column">
                                 <div className="d-flex">
                                     <div className="col-md-4 nopadding">
-                                        <ul className="nav nav-pills flex-column mt-2">
+                                        <ul className="nav nav-pills custom-color flex-column mt-2">
                                             <li class="nav-item mr-2">
                                                 <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false }); this.setState({ selected: getItems(["Text", "TextArea", "Wysiwyg", "Number"]), selected1:  getItems(["Email", "Image", "Gallery"]) }); }}>Basic</a>
                                             </li>

@@ -7,6 +7,7 @@ module.exports = (env, argv) => {
         watch: true,
         entry: {
             'js/admin': path.resolve(__dirname, 'admin.js')
+            
         },
 
         output: {
