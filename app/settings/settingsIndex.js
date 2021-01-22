@@ -65,6 +65,7 @@ export default class SettingsIndex extends Component {
         this.ruleObj = {};
         this.locationKey = "location";
         this.locationObj = {};
+        this.basicRule = []
         this.hideOnScreen = [];
         this.count = 0;
         this.publish = this.publish.bind(this);
@@ -150,24 +151,32 @@ export default class SettingsIndex extends Component {
             {"sendTrackBacks": this.context.sendTrackbacksField},
         ];
         
-        for(var i=0; i<this.context.locationRuleArray.length; i++) {
-            this.groupKey = "group_"+i;
-            for(var j=0; j<this.context.locationRuleArray[i].locationTableArray.length; j++) {
-                console.log("index j", j)
-                var val =[
-                    {"param": this.context.locationRuleArray[i].locationRule[j].value},
-                    {"operator": this.context.locationRuleArray[i].equateRule[j].value},
-                    {"value": this.context.locationRuleArray[i].typeRule[j].value}
-                ];
-                this.ruleKey = "rule_"+j;
-                this.ruleObj[this.ruleKey] = val;
-            }
-            var val = [];
-            val.push(this.ruleObj);            
-            this.groupObj[this.groupKey] = val;
-            this.ruleObj={};
-        }       
-
+        if(this.context.showBasicLocationComponent) {
+            this.basicRule = [   { "postTypes": this.context.postTypesFields },
+                            { "users": this.context.users },
+                            { "taxonomies": this.context.taxonomies}
+                        ]
+        }
+        else {
+            for(var i=0; i<this.context.locationRuleArray.length; i++) {
+                this.groupKey = "group_"+i;
+                for(var j=0; j<this.context.locationRuleArray[i].locationTableArray.length; j++) {
+                    console.log("index j", j)
+                    var val =[
+                        {"param": this.context.locationRuleArray[i].locationRule[j].value},
+                        {"operator": this.context.locationRuleArray[i].equateRule[j].value},
+                        {"value": this.context.locationRuleArray[i].typeRule[j].value}
+                    ];
+                    this.ruleKey = "rule_"+j;
+                    this.ruleObj[this.ruleKey] = val;
+                }
+                var val = [];
+                val.push(this.ruleObj);            
+                this.groupObj[this.groupKey] = val;
+                this.ruleObj={};
+            } 
+        }      
+        console.log("Basic Rule", this.basicRule);
         var val=[];
         val.push(this.groupObj);
         this.locationObj[this.locationKey] = val;
@@ -881,7 +890,8 @@ export default class SettingsIndex extends Component {
         formData.set('action', 'saveFields');
         formData.set('field_group_name', this.context.addNewFieldGroupName);
         formData.set('ultimate_smack_fields', JSON.stringify(this.state.firstData));
-        formData.set('ultimate_field_group', JSON.stringify(this.locationObj));
+        formData.set('type-rule', (this.context.showBasicLocationComponent) ? "basic" : (this.context.showAdvancedLocationComponent) ? "advanced" : "" );
+        formData.set('ultimate_field_group', (this.context.showBasicLocationComponent) ? JSON.stringify(this.basicRule) : (this.context.showAdvancedLocationComponent) ? JSON.stringify(this.locationObj) : "");
         formData.set('active', this.context.activeField);
         formData.set('style', JSON.stringify(this.context.styleField));
         formData.set('position', JSON.stringify(this.context.positionField));

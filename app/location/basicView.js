@@ -21,6 +21,8 @@ export default class BasicView extends Component {
 
     componentDidMount() {
         this.getPostTypes();
+        this.getUsers();
+        this.getTaxonomies();
     }
 
     async getPostTypes() {
@@ -98,13 +100,13 @@ export default class BasicView extends Component {
                 <div className = "col-md-4">
                     <ul className="nav nav-pills flex-column">
                         <li className="nav-item">
-                            <a className={`nav-link ${(this.context.showPostTypes) ? "active" : ""}`} href="#" onClick={(event)=>{ this.context.setShowPostTypes(true); this.context.setShowUsers(false); this.context.setShowTaxonomies(false); this.getPostTypes(); }}>Post Types</a>
+                            <a className={`nav-link ${(this.context.showPostTypes) ? "active" : ""}`} href="#" onClick={(event)=>{ this.context.setShowPostTypes(true); this.context.setShowUsers(false); this.context.setShowTaxonomies(false); }}>Post Types</a>
                         </li>
                         <li className="nav-item">
-                            <a className={`nav-link ${(this.context.showUsers) ? "active" : ""}`} href="#" onClick={(event)=>{ this.context.setShowPostTypes(false); this.context.setShowUsers(true); this.context.setShowTaxonomies(false); this.getUsers(); }}>Users</a>
+                            <a className={`nav-link ${(this.context.showUsers) ? "active" : ""}`} href="#" onClick={(event)=>{ this.context.setShowPostTypes(false); this.context.setShowUsers(true); this.context.setShowTaxonomies(false); }}>Users</a>
                         </li>
                         <li className="nav-item">
-                            <a className={`nav-link ${(this.context.showTaxonomies) ? "active" : ""}`} href="#" onClick={(event)=>{ this.context.setShowPostTypes(false); this.context.setShowUsers(false); this.context.setShowTaxonomies(true); this.getTaxonomies(); }}>Taxonomies</a>
+                            <a className={`nav-link ${(this.context.showTaxonomies) ? "active" : ""}`} href="#" onClick={(event)=>{ this.context.setShowPostTypes(false); this.context.setShowUsers(false); this.context.setShowTaxonomies(true);  }}>Taxonomies</a>
                         </li>
                     </ul>
                 </div>
@@ -113,8 +115,22 @@ export default class BasicView extends Component {
                         this.context.postTypesFields.map((postTypes, indexPostTypes) => {
                             return(
                                 <div className="mt-2 mb-2">
-                                    <input type="checkbox" id={`${postTypes.label}-${indexPostTypes}`} checked={postTypes.checked} />
-                                    <label for="postType">{postTypes.label}</label>
+                                    <input 
+                                        type="checkbox" 
+                                        id={`${postTypes.label}-${indexPostTypes}`} 
+                                        checked={postTypes.selected} 
+                                        onClick={(event)=>{ 
+                                            if(postTypes.selected) {
+                                                this.context.postTypesFields[indexPostTypes].selected = false
+                                                this.context.setPostTypesFields(this.context.postTypesFields);
+                                            }
+                                            else {
+                                                this.context.postTypesFields[indexPostTypes].selected = true
+                                                this.context.setPostTypesFields(this.context.postTypesFields);
+                                            }
+                                        }}
+                                    />
+                                    <label for={postTypes.label}>{postTypes.label}</label>
                                 </div>
                             )
                         })
@@ -123,8 +139,22 @@ export default class BasicView extends Component {
                         this.context.users.map((users, indexUsers) => {
                             return(
                                 <div className="mt-2 mb-2">
-                                    <input type="checkbox" id={`${users.label}-${indexUsers}`} checked={users.checked} />
-                                    <label for="postType">{users.label}</label>
+                                    <input 
+                                        type="checkbox" 
+                                        id={`${users.label}-${indexUsers}`} 
+                                        checked={users.selected} 
+                                        onClick={(event)=>{ 
+                                            if(users.selected) {
+                                                this.context.users[indexUsers].selected = false
+                                                this.context.setUsers(this.context.users);
+                                            }
+                                            else {
+                                                this.context.users[indexUsers].selected = true
+                                                this.context.setUsers(this.context.users);
+                                            }
+                                        }}
+                                    />
+                                    <label for={users.label}>{users.label}</label>
                                 </div>
                             )
                         })
@@ -133,8 +163,22 @@ export default class BasicView extends Component {
                         this.context.taxonomies.map((taxonomies, indexTaxonomies) => {
                             return(
                                 <div className="mt-2 mb-2">
-                                    <input type="checkbox" id={`${taxonomies.label}-${indexTaxonomies}`} checked={taxonomies.checked} />
-                                    <label for="postType">{taxonomies.label}</label>
+                                    <input 
+                                        type="checkbox" 
+                                        id={`${taxonomies.label}-${indexTaxonomies}`} 
+                                        checked={taxonomies.selected}
+                                        onClick={(event)=>{ 
+                                            if(taxonomies.selected) {
+                                                this.context.taxonomies[indexTaxonomies].selected = false
+                                                this.context.setTaxonomies(this.context.taxonomies);
+                                            }
+                                            else {
+                                                this.context.taxonomies[indexTaxonomies].selected = true
+                                                this.context.setTaxonomies(this.context.taxonomies);
+                                            }
+                                        }} 
+                                    />
+                                    <label for={taxonomies.label}>{taxonomies.label}</label>
                                 </div>
                             )
                         })
