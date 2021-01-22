@@ -19,6 +19,14 @@ export default class AppProviderFields extends Component {
     showDateTimePicker: true,
     showDatePicker: false,
 
+    showBasicLocationComponent: true,
+    showAdvancedLocationComponent: false,
+    showPostTypes: true,
+    showUsers: false,
+    showTaxonomies: false,
+    postTypesFields: [],
+    users: [],
+    taxonomies: [],
     rules: {
       locationTableArray: [0],
       locationRule: [{ label: "Post Type", value: "Post Type" }],
@@ -226,6 +234,30 @@ export default class AppProviderFields extends Component {
       this.setState({showTimePicker: pickerTime});
     },
 
+    setShowBasicLocationComponent: (showBasicLocation) => {
+      this.setState({showBasicLocationComponent: showBasicLocation});
+    },
+    setShowAdvancedLocationComponent: (showAdvancedLocation) => {
+      this.setState({showAdvancedLocationComponent: showAdvancedLocation});
+    },
+    setShowPostTypes: (postTypes) => {
+      this.setState({showPostTypes: postTypes});
+    },
+    setShowUsers: (users) => {
+      this.setState({showUsers: users});
+    },
+    setShowTaxonomies: (taxonomies) => {
+      this.setState({showTaxonomies: taxonomies});
+    },
+    setPostTypesFields: (postTypes) => {
+      this.setState({postTypesFields: postTypes});
+    },
+    setUsers: (usersSet) => {
+      this.setState({users: usersSet});
+    },
+    setTaxonomies: (taxonomiesSet) => {
+      this.setState({taxonomies: taxonomiesSet});
+    },
     setLocationRuleArray: (locationArray) => {
       this.setState({locationRuleArray: locationArray});
     }, 
