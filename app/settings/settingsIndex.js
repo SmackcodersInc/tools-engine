@@ -880,6 +880,22 @@ export default class SettingsIndex extends Component {
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;
             }
+
+            if(this.context.displayComponents[i].field_name === "group") {
+                var val = [
+                    {"ID":(typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayComponents[i].groupLabel !== "undefined") ? this.context.displayComponents[i].groupLabel : "" },
+                    {"name":(typeof this.context.displayComponents[i].groupName !== "undefined") ? this.context.displayComponents[i].groupName : "" },
+                    {"type": "group"},
+                    {"required":(typeof this.context.displayComponents[i].groupRequired !== "undefined") ? this.context.displayComponents[i].groupRequired : ""},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+            }
         }
         
         console.log("First Data", this.state.firstData);

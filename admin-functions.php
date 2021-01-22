@@ -217,8 +217,9 @@ class Admin
 			return;
 		}
 		$screen = get_current_screen();
+	
 		$acceptable_screens = array('tools-engine', 'edit-tools-engine', 
-									'post', 'user', 'user-edit', 'profile', 'edit-category', 'edit-post_tag', 'product'	
+									'post', 'page', 'user', 'user-edit', 'profile', 'edit-category', 'edit-post_tag', 'product'	
 								);
 		
 		$groupInst = FieldGroup::getInstance();
@@ -227,16 +228,40 @@ class Admin
 		$posttype = [];
 		if(!empty($fieldGroups)){
 			foreach($fieldGroups as $fieldGroup){
-				if($fieldGroup['location']['group_0'][0]['rule_0'][0]['param'] == 'Post Type'){
-					$posttype[] = $fieldGroup['location']['group_0'][0]['rule_0'][2]['value'];
-				}else{
-					$posttype[] = 'edit-'.$fieldGroup['location']['group_0'][0]['rule_0'][2]['value'];
-				}  
+				// if($fieldGroup['location']['group_0'][0]['rule_0'][0]['param'] == 'Post Type'){
+				// 	$posttype[] = $fieldGroup['location']['group_0'][0]['rule_0'][2]['value'];
+				// }else{
+				// 	$posttype[] = 'edit-'.$fieldGroup['location']['group_0'][0]['rule_0'][2]['value'];
+				// }  
+
+				if($fieldGroup['type-rule'] == 'basic'){
+					foreach($fieldGroup['location'] as $field_groups_key => $field_groups_value){
+						if($field_groups_key == 'posttype'){
+							foreach($field_groups_value as $post_type_field_group){
+								$posttype[] = $post_type_field_group;
+							}
+						}
+						else{
+							foreach($field_groups_value as $post_type_field_group){
+								$posttype[] = 'edit-'.$post_type_field_group;
+							}
+						}
+					}
+				}
+				elseif($fieldGroup['type-rule'] == 'advanced'){
+					foreach($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
+						if($fieldGroupValues[0]['param'] == 'Post Type'){
+							$posttype[] = $fieldGroupValues[2]['value'];
+						}else{
+							$posttype[] = 'edit-'.$fieldGroupValues[2]['value'];
+						}  
+					}
+				}
 			}
 		}
 		
 		$acceptable_screens_arr = array_merge($acceptable_screens, $posttype);
-		
+	
 		if($this->pluginScreenHookSuffix == $screen->id || in_array($screen->id, $acceptable_screens_arr) ){
 			wp_register_script(self::$plugin->getPluginSlug() . 'jquery-ui-js', plugins_url('assets/js/deps/jquery-ui.min.js', __FILE__), array('jquery'));
 			wp_enqueue_script(self::$plugin->getPluginSlug() . 'jquery-ui-js');

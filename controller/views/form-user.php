@@ -153,242 +153,283 @@ class Users{
                 $fieldGroup['style']='default';
             }
 
-            foreach($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
-
-                $posttypes = $fieldGroupValues[0]['param'];
-                $operator = $fieldGroupValues[1]['operator'];
-                $posttype = $fieldGroupValues[2]['value']; 
-      
-                if($operator=='is equal to') {
-                    if($posttypes=='Current User'){
-                        if($posttype=='logged_in'){
-                            if(is_user_logged_in()){
-                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
-                            }
-                        }
-                        
-                        else if($posttype=='viewing_front'){
-                            if(!is_admin()){
-                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
-                            }
-                        }
-                        else if($posttype=='viewing_back'){
-                            if(is_admin()){   
-                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
-                            }
-                        }
-                    }
-                    if($posttypes=='Current User Role'){
-                        if($posttype=='Administrator'){
-                            if(current_user_can('administrator')) {
-                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
-                            }
-                        }
-                        else if($posttype=='Editor'){	
-                            if(current_user_can('editor')){
-                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
-                            }
-                        }
-                        else if($posttype=='Author'){
-                            if( current_user_can('author') ) {
-                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
-                            }
-                        }
-                        else if($posttype=='Contributor'){
-                            if( current_user_can('contributor')){
-                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
-                            }
-                        }
-                        else if($posttype=='Subcriber'){
-                            if( current_user_can('subscriber')){
-                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
-                            }
-                        }
-                    }
-                    if($posttypes=='User Role'){
-                        if($posttype=='all'){ 
+            if($fieldGroup['type-rule'] == 'basic'){
+                foreach($fieldGroup['location'] as $field_groups_key => $field_groups_value){
+                    if($field_groups_key == 'users'){
+                        foreach($field_groups_value as $user_field_group){
                             
                             if( is_user_logged_in() ) {
                                 $user = wp_get_current_user();
                                 $roles = ( array ) $user->roles;
                                 
-                                if($roles){
-                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
+                                if($user_field_group == 'Administrator'){
+                                    if(in_array( 'administrator', $roles, true )){
+                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
+                                    }
+                                }
+                                if($user_field_group == 'Editor'){
+                                    if(in_array( 'editor', $roles, true )){
+                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
+                                    }
+                                }
+                                if($user_field_group == 'Author'){
+                                    if(in_array( 'author', $roles, true )){
+                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
+                                    }
+                                }
+                                if($user_field_group == 'Contributor'){
+                                    if(in_array( 'contributor', $roles, true )){
+                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
+                                    }
+                                }
+                                if($user_field_group == 'Subscriber'){
+                                    if(in_array( 'subscriber', $roles, true )){
+                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
+                                    }
                                 }
                             }
-                        }
-                        else if($posttype=='Administrator'){ 
-                            if( is_user_logged_in() ) {
-                                $user = wp_get_current_user();
-                                $roles = ( array ) $user->roles;
-                                
-                                if(in_array( 'administrator', $roles, true )){
-                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
-                                }
-                            }
-                        }
-                        else if($posttype=='Editor'){ 
-                            if( is_user_logged_in() ) {
-                                $user = wp_get_current_user();
-                                $roles = ( array ) $user->roles;
-                            
-                                if(in_array( 'editor', $roles, true )){
-                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
-                                }
-                            }
-                        }
-                        else if($posttype=='Author'){
-                            if( is_user_logged_in() ) {
-                                $user = wp_get_current_user();
-                                $roles = ( array ) $user->roles;
-                                
-                                if(in_array( 'author', $roles, true )){
-                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
-                                }
-                            }
-                        }
-                        else if($posttype=='Contributor'){
-                            if( is_user_logged_in() ) {
-                                $user = wp_get_current_user();
-                                $roles = ( array ) $user->roles;
-                                
-                                if(in_array( 'contributor', $roles, true )){
-                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
-                                }
-                            }
-                        }
-                        else if($posttype=='Subscriber'){
-                            if( is_user_logged_in() ) {
-                                $user = wp_get_current_user();
-                                $roles = ( array ) $user->roles;
-                                
-                                if(in_array( 'subscriber', $roles, true )){
-                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
-                                }
-                            }
-                        }
-                    }
-                    if($posttypes=='User Form'){
-                        if($posttype == 'all' || $posttype == 'add' || $posttype == 'add/edit' || $posttype == 'register'){
-                            self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
                         }
                     }
                 }
-                else{
+            }
+            elseif($fieldGroup['type-rule'] == 'advanced'){
+                foreach($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
 
-                    if($posttypes=='Current User'){
-                        if($posttype=='logged_in'){
-                            if(!is_user_logged_in()){
-                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    	
+                    $posttypes = $fieldGroupValues[0]['param'];
+                    $operator = $fieldGroupValues[1]['operator'];
+                    $posttype = $fieldGroupValues[2]['value']; 
+        
+                    if($operator=='is equal to') {
+                        if($posttypes=='Current User'){
+                            if($posttype=='logged_in'){
+                                if(is_user_logged_in()){
+                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
+                                }
                             }
-                        }
-                        else if($posttype=='viewing_front'){  
-                            if(is_admin()){
-                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
-                            }
-                        }
-                        else if($posttype=='viewing_back'){
-                            if(!is_admin()){   
-                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
-                            }
-                        }
-                    }
-                    if($posttypes=='Current User Role'){
-                        if($posttype=='Administrator'){
-                            if(!current_user_can('administrator')) {
-                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
-                            }
-                        }
-                        else if($posttype=='Editor'){	
-                            if(!current_user_can('editor')){ 
-                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
-                            }
-                        }
-                        else if($posttype=='Author'){ 
-                            if(! current_user_can('author') ) {
-                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
-                            }
-                        }
-                        else if($posttype=='Contributor'){
-                            if( !current_user_can('contributor')){
-                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
-                            }
-                        }
-                        else if($posttype=='Subcriber'){
-                            if( !current_user_can('subscriber')){
-                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
-                            }
-                        }
-                    }
-                    if($posttypes=='User Role'){
-                        if($posttype=='all'){ 
                             
-                            if( is_user_logged_in() ) {
-                                $user = wp_get_current_user();
-                                $roles = ( array ) $user->roles;
-                                
-                                if(!$roles){
-                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
+                            else if($posttype=='viewing_front'){
+                                if(!is_admin()){
+                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
+                                }
+                            }
+                            else if($posttype=='viewing_back'){
+                                if(is_admin()){   
+                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                                 }
                             }
                         }
-                        else if($posttype=='Administrator'){ 
-                            if( is_user_logged_in() ) {
-                                $user = wp_get_current_user();
-                                $roles = ( array ) $user->roles;
-                                
-                                if(!in_array( 'administrator', $roles, true )){
-                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
+                        if($posttypes=='Current User Role'){
+                            if($posttype=='Administrator'){
+                                if(current_user_can('administrator')) {
+                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
+                                }
+                            }
+                            else if($posttype=='Editor'){	
+                                if(current_user_can('editor')){
+                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
+                                }
+                            }
+                            else if($posttype=='Author'){
+                                if( current_user_can('author') ) {
+                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
+                                }
+                            }
+                            else if($posttype=='Contributor'){
+                                if( current_user_can('contributor')){
+                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
+                                }
+                            }
+                            else if($posttype=='Subcriber'){
+                                if( current_user_can('subscriber')){
+                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                                 }
                             }
                         }
-                        else if($posttype=='Editor'){ 
-                            if( is_user_logged_in() ) {
-                                $user = wp_get_current_user();
-                                $roles = ( array ) $user->roles;
+                        if($posttypes=='User Role'){
+                            if($posttype=='all'){ 
                                 
-                                if(!in_array( 'editor', $roles, true )){
-                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
+                                if( is_user_logged_in() ) {
+                                    $user = wp_get_current_user();
+                                    $roles = ( array ) $user->roles;
+                                    
+                                    if($roles){
+                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
+                                    }
+                                }
+                            }
+                            else if($posttype=='Administrator'){ 
+                                if( is_user_logged_in() ) {
+                                    $user = wp_get_current_user();
+                                    $roles = ( array ) $user->roles;
+                                    
+                                    if(in_array( 'administrator', $roles, true )){
+                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
+                                    }
+                                }
+                            }
+                            else if($posttype=='Editor'){ 
+                                if( is_user_logged_in() ) {
+                                    $user = wp_get_current_user();
+                                    $roles = ( array ) $user->roles;
+                                
+                                    if(in_array( 'editor', $roles, true )){
+                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
+                                    }
+                                }
+                            }
+                            else if($posttype=='Author'){
+                                if( is_user_logged_in() ) {
+                                    $user = wp_get_current_user();
+                                    $roles = ( array ) $user->roles;
+                                    
+                                    if(in_array( 'author', $roles, true )){
+                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
+                                    }
+                                }
+                            }
+                            else if($posttype=='Contributor'){
+                                if( is_user_logged_in() ) {
+                                    $user = wp_get_current_user();
+                                    $roles = ( array ) $user->roles;
+                                    
+                                    if(in_array( 'contributor', $roles, true )){
+                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
+                                    }
+                                }
+                            }
+                            else if($posttype=='Subscriber'){
+                                if( is_user_logged_in() ) {
+                                    $user = wp_get_current_user();
+                                    $roles = ( array ) $user->roles;
+                                    
+                                    if(in_array( 'subscriber', $roles, true )){
+                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
+                                    }
                                 }
                             }
                         }
-                        else if($posttype=='Author'){
-                            if( is_user_logged_in() ) {
-                                $user = wp_get_current_user();
-                                $roles = ( array ) $user->roles;
-                                
-                                if(!in_array( 'author', $roles, true )){
-                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
-                                }
-                            }
-                        }
-                        else if($posttype=='Contributor'){
-                            if( is_user_logged_in() ) {
-                                $user = wp_get_current_user();
-                                $roles = ( array ) $user->roles;
-                                
-                                if(!in_array( 'contributor', $roles, true )){
-                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
-                                }
-                            }
-                        }
-                        else if($posttype=='Subscriber'){
-                            if( is_user_logged_in() ) {
-                                $user = wp_get_current_user();
-                                $roles = ( array ) $user->roles;
-                                
-                                if(in_array( 'subscriber', $roles, true )){
-                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
-                                }
+                        if($posttypes=='User Form'){
+                            if($posttype == 'all' || $posttype == 'add' || $posttype == 'add/edit' || $posttype == 'register'){
+                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
                             }
                         }
                     }
-                    if($posttypes=='User Form'){
-                        if($posttype == 'all' || $posttype == 'add' || $posttype == 'add/edit' || $posttype == 'register'){
-                            self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
+                    else{
+
+                        if($posttypes=='Current User'){
+                            if($posttype=='logged_in'){
+                                if(!is_user_logged_in()){
+                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    	
+                                }
+                            }
+                            else if($posttype=='viewing_front'){  
+                                if(is_admin()){
+                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
+                                }
+                            }
+                            else if($posttype=='viewing_back'){
+                                if(!is_admin()){   
+                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
+                                }
+                            }
                         }
-                    }
-                }     
+                        if($posttypes=='Current User Role'){
+                            if($posttype=='Administrator'){
+                                if(!current_user_can('administrator')) {
+                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
+                                }
+                            }
+                            else if($posttype=='Editor'){	
+                                if(!current_user_can('editor')){ 
+                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
+                                }
+                            }
+                            else if($posttype=='Author'){ 
+                                if(! current_user_can('author') ) {
+                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
+                                }
+                            }
+                            else if($posttype=='Contributor'){
+                                if( !current_user_can('contributor')){
+                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
+                                }
+                            }
+                            else if($posttype=='Subcriber'){
+                                if( !current_user_can('subscriber')){
+                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
+                                }
+                            }
+                        }
+                        if($posttypes=='User Role'){
+                            if($posttype=='all'){ 
+                                
+                                if( is_user_logged_in() ) {
+                                    $user = wp_get_current_user();
+                                    $roles = ( array ) $user->roles;
+                                    
+                                    if(!$roles){
+                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
+                                    }
+                                }
+                            }
+                            else if($posttype=='Administrator'){ 
+                                if( is_user_logged_in() ) {
+                                    $user = wp_get_current_user();
+                                    $roles = ( array ) $user->roles;
+                                    
+                                    if(!in_array( 'administrator', $roles, true )){
+                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
+                                    }
+                                }
+                            }
+                            else if($posttype=='Editor'){ 
+                                if( is_user_logged_in() ) {
+                                    $user = wp_get_current_user();
+                                    $roles = ( array ) $user->roles;
+                                    
+                                    if(!in_array( 'editor', $roles, true )){
+                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
+                                    }
+                                }
+                            }
+                            else if($posttype=='Author'){
+                                if( is_user_logged_in() ) {
+                                    $user = wp_get_current_user();
+                                    $roles = ( array ) $user->roles;
+                                    
+                                    if(!in_array( 'author', $roles, true )){
+                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
+                                    }
+                                }
+                            }
+                            else if($posttype=='Contributor'){
+                                if( is_user_logged_in() ) {
+                                    $user = wp_get_current_user();
+                                    $roles = ( array ) $user->roles;
+                                    
+                                    if(!in_array( 'contributor', $roles, true )){
+                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
+                                    }
+                                }
+                            }
+                            else if($posttype=='Subscriber'){
+                                if( is_user_logged_in() ) {
+                                    $user = wp_get_current_user();
+                                    $roles = ( array ) $user->roles;
+                                    
+                                    if(in_array( 'subscriber', $roles, true )){
+                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
+                                    }
+                                }
+                            }
+                        }
+                        if($posttypes=='User Form'){
+                            if($posttype == 'all' || $posttype == 'add' || $posttype == 'add/edit' || $posttype == 'register'){
+                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
+                            }
+                        }
+                    }     
+                }
             }
         }   
     }

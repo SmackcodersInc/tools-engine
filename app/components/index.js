@@ -1409,6 +1409,19 @@ export default class Index extends Component {
                         // this.setState({isPageRefresh: true});
                         // document.getElementById("tab").click();
                     }
+                    if(response.data.fields[i].type === "group") {
+                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                        this.context.displayComponents[i]["groupLabel"] = response.data.fields[i].label;
+                        this.context.displayComponents[i]["groupName"] = response.data.fields[i].name;
+                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                        this.context.displayComponents[i]["groupRequired"] = response.data.fields[i].required; 
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Inside Settings Display components", this.context.displayComponents);
+                        // this.setState({isPageRefresh: true});
+                        // document.getElementById("tab").click();
+                    }
                 }
                 
                     // if(response.data.fields[i].type === "oEmbed") {
@@ -1549,7 +1562,7 @@ export default class Index extends Component {
                                             </li>
                                             <li class="nav-item mr-2">
                                                 {/* <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Accordion"]), selected1: getItems(["Group", "Tab"]) }); }}>Layout</a> */}
-                                                <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message"]), selected1: getItems([]) }); }}>Layout</a>
+                                                <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Group"]), selected1: getItems([]) }); }}>Layout</a>
                                             </li>
                                         </ul>
                                     </div>
@@ -1602,9 +1615,9 @@ export default class Index extends Component {
                                                                     {(item.content === "Color Picker") ? <i className="fa fa-paint-brush float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""}
                                                                     {(item.content === "Message") ? <i className="fa fa-commenting float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""}
                                                                     {(item.content === "Accordion") ? <i className="fa fa-caret-square-o-down float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""}
-                                                                    {/* {(item.content === "Tab") ? <i className="fa fa-window-restore float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
+                                                                    {/* {(item.content === "Tab") ? <i className="fa fa-window-restore float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} */}
                                                                     {(item.content === "Group") ? <i className="fa fa-users float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} 
-                                                                    {(item.content === "Gallery") ? <i className="fa fa-camera float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}  */}
+                                                                    {/* {(item.content === "Gallery") ? <i className="fa fa-camera float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}  */}
                                                                     {item.content}
                                                                 </div>
                                                             )}
@@ -1798,7 +1811,7 @@ export default class Index extends Component {
                                                         (component.field_name === "message") ? <MessageComponent messageIndex={index}/> : 
                                                         (component.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
                                                         (component.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
-                                                        (component.field_name === "group") ? <GroupComponent groupIndex={index}/> : "" }
+                                                        (component.field_name === "group") ? <GroupComponent groupFieldIndex={index}/> : "" }
 
                                                     </div>
                                                 )}

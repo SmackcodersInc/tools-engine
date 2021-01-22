@@ -112,20 +112,41 @@ class FieldGroup
 	public static function postSave($post_id){
 	
 		global $wpdb;
-		$location=str_replace( "\\", "", $_POST['ultimate_field_group']);
-		$location=json_decode($location,true);
-		$position=wp_unslash($_POST['position']);
-		$position=json_decode($position,true);
-		$style=wp_unslash($_POST['style']);
-		$style=json_decode($style,true);
-		
-		foreach ($location as $keyloc=>$values){
-			if(is_array($values)){
-				$locations=$values[0];
-				$posttypes=$values[0]['group_0'][0]['rule_0'][0]['param'];
-				$posttype=$values[0]['group_0'][0]['rule_0'][2]['value'];
+		$location = str_replace( "\\", "", $_POST['ultimate_field_group']);
+		$location = json_decode($location,true);
+		$position = wp_unslash($_POST['position']);
+		$position = json_decode($position,true);
+		$style = wp_unslash($_POST['style']);
+		$style = json_decode($style,true);
+	
+		if(sanitize_text_field($_POST['type-rule']) == 'advanced'){
+			foreach ($location as $keyloc=>$values){
+				if(is_array($values)){
+					$locations=$values[0];
+					$posttypes=$values[0]['group_0'][0]['rule_0'][0]['param'];
+					$posttype=$values[0]['group_0'][0]['rule_0'][2]['value'];
+				}
 			}
 		}
+		elseif(sanitize_text_field($_POST['type-rule']) == 'basic'){
+			$locations = [];
+			foreach($location[0]['postTypes'] as $post_types){
+				if($post_types['selected']){
+					$locations['posttype'][] = $post_types['label'];
+				}
+			}
+			foreach($location[1]['users'] as $user_types){
+				if($user_types['selected']){
+					$locations['user'][] = $user_types['label'];
+				}
+			}
+			foreach($location[2]['taxonomies'] as $taxo_types){
+				if($taxo_types['selected']){
+					$locations['taxonomy'][] = $taxo_types['label'];
+				}
+			}
+		}
+
 		$labelins= wp_unslash($_POST['label_placement']);
 		$labelins=json_decode($labelins,true);
 		$inst=wp_unslash($_POST['instruction_placement']);
@@ -182,6 +203,7 @@ class FieldGroup
 			'hide_on_screen'		=> array(),
 			'active'				=> $_POST['active'],
 			'description'			=> $_POST['description'],
+			'type-rule'         => $_POST['type-rule'],
 		);
 	
 		//$posttype=$_POST['posttype'];
@@ -261,26 +283,29 @@ class FieldGroup
 	  	// }  
 	   
 
-		// added code to change term id to term anme
-		foreach($grp['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
-			$posttypes = $fieldGroupValues[0]['param'];
-			$operator = $fieldGroupValues[1]['operator'];
-			$posttype = $fieldGroupValues[2]['value'];
+		if(sanitize_text_field($_POST['type-rule']) == 'advanced'){
+			// added code to change term id to term name
+			foreach($grp['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
+				$posttypes = $fieldGroupValues[0]['param'];
+				$operator = $fieldGroupValues[1]['operator'];
+				$posttype = $fieldGroupValues[2]['value'];
 
-			if($posttypes == 'Post Taxonomy' && $operator == 'is equal to'){
-				$term_name = get_term( $posttype )->name;
-				$grp['location']['group_0'][0][$fieldGroupKeys][2]['value'] = $term_name;
-			}
+				if($posttypes == 'Post Taxonomy' && $operator == 'is equal to'){
+					$term_name = get_term( $posttype )->name;
+					$grp['location']['group_0'][0][$fieldGroupKeys][2]['value'] = $term_name;
+				}
 
-			if($posttypes == 'Post Category' && $operator == 'is equal to'){
-				$term_name = $wpdb->get_var("SELECT name FROM {$wpdb->prefix}terms WHERE slug = '$posttype'");
-				$fieldGroup['location']['group_0'][0][$fieldGroupKeys][2]['value'] = $term_name;
-			}
+				if($posttypes == 'Post Category' && $operator == 'is equal to'){
+					$term_name = $wpdb->get_var("SELECT name FROM {$wpdb->prefix}terms WHERE slug = '$posttype'");
+					$fieldGroup['location']['group_0'][0][$fieldGroupKeys][2]['value'] = $term_name;
+				}
+			}		
 		}
-
+		
 	   	$result['location']=$grp['location'];
 		$result['url']=$url;	
 		$result['code'] = self::$themeCodeInst->smack_theme_code($grp['ID']);
+
 		echo wp_json_encode($result);
 		wp_die();			
 	}
@@ -348,21 +373,23 @@ class FieldGroup
 		$fieldGroup=self::$instance->getFieldGroup($id);
 		$fields=self::$fieldInst->getFields($fieldGroup);
 
-		// added code to change term id to term anme
-		foreach($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
-			$posttypes = $fieldGroupValues[0]['param'];
-			$operator = $fieldGroupValues[1]['operator'];
-			$posttype = $fieldGroupValues[2]['value'];
+		if($fieldGroup['type-rule'] == 'advanced'){
+			// added code to change term id to term name
+			foreach($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
+				$posttypes = $fieldGroupValues[0]['param'];
+				$operator = $fieldGroupValues[1]['operator'];
+				$posttype = $fieldGroupValues[2]['value'];
 
-			if($posttypes == 'Post Taxonomy' && $operator == 'is equal to'){
-				$term_name = get_term( $posttype )->name;
-				$fieldGroup['location']['group_0'][0][$fieldGroupKeys][2]['value'] = $term_name;
+				if($posttypes == 'Post Taxonomy' && $operator == 'is equal to'){
+					$term_name = get_term( $posttype )->name;
+					$fieldGroup['location']['group_0'][0][$fieldGroupKeys][2]['value'] = $term_name;
+				}
+
+				if($posttypes == 'Post Category' && $operator == 'is equal to'){
+					$term_name = $wpdb->get_var("SELECT name FROM {$wpdb->prefix}terms WHERE slug = '$posttype'");
+					$fieldGroup['location']['group_0'][0][$fieldGroupKeys][2]['value'] = $term_name;
+				}				
 			}
-
-			if($posttypes == 'Post Category' && $operator == 'is equal to'){
-				$term_name = $wpdb->get_var("SELECT name FROM {$wpdb->prefix}terms WHERE slug = '$posttype'");
-				$fieldGroup['location']['group_0'][0][$fieldGroupKeys][2]['value'] = $term_name;
-			}				
 		}
 		
 		$result['post_title']=$fieldgrp_title;
@@ -375,6 +402,7 @@ class FieldGroup
 		$result['instruction_placement']=$fieldGroup['instruction_placement'];
 		$result['menu_order']=$fieldGroup['menu_order'];
 		$result['description']=$fieldGroup['description'];
+		$result['type-rule']=$fieldGroup['type-rule'];
 		$result['hide_on_screen']=$fieldGroup['hide_on_screen'];
 		$result['key']=$fieldGroup['key'];
 		//$result['url']=$url;
@@ -404,6 +432,7 @@ class FieldGroup
 		'hide_on_screen'		=> array(),
 		'active'				=> true,
 		'description'			=> '',
+		'type-rule'             => 'basic',
 		));
 
 		$field_group['ID'] = (int) $field_group['ID'];
@@ -494,6 +523,7 @@ class FieldGroup
 
 	public function getRawFieldGroup( $id = 0 ) {
 		$post = self::$instance->getFieldGroupPost( $id );
+	
 		if( !$post ) {
 			return false;
 		}
