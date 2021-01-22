@@ -35,6 +35,7 @@ import WysiwygComponent  from './postTypeComponents/contentComponents/wysiwygCom
 import ImageComponent  from './postTypeComponents/contentComponents/imageComponent.js'
 import MessageComponent  from './postTypeComponents/layoutComponents/messageComponent.js'
 import ModalComponent  from './components/modalComponents/modalComponent.js'
+import GroupComponent  from './postTypeComponents/layoutComponents/groupComponent.js'
 
 document.addEventListener('DOMContentLoaded', function() {
     if((document.getElementById('root') !== null) && (document.getElementById('root').getAttribute("id") === "root"))  {
@@ -73,7 +74,7 @@ document.addEventListener('DOMContentLoaded', function() {
         //     console.log("Div Tag Names Starts with Tools Engine", divTagNames[i])
         // }
 
-        if(divTagNames[i].id.includes("tools-engine-group-fields")) {
+        if(divTagNames[i].id.includes("tools-engine-add-group-fields")) {
             ReactDOM.render(
                 <div className='text-container'>
                     <ToastContainer
@@ -878,6 +879,36 @@ document.addEventListener('DOMContentLoaded', function() {
                         messageFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
                         messageFieldEscapeHtml={document.getElementById(divTagNames[i].id).getAttribute('data-escapehtml')}
                         messageFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                        />
+                    </AppProvider>
+                            
+                </div>,
+    
+                document.getElementById(divTagNames[i].id) 
+            )     
+        }
+
+        if(divTagNames[i].id.includes("tools-engine-group")) {
+            ReactDOM.render(
+                <div className='group-container'>
+                    <ToastContainer
+                        position='top-right'
+                        autoClose={4000}
+                        hideProgressBar
+                        newestOnTop
+                        closeOnClick
+                        rtl={false}
+                        pauseOnVisibilityChange
+                        draggable
+                        pauseOnHover
+                    />  
+                            
+                    <AppProvider>
+                        <GroupComponent 
+                        groupFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                        groupFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        groupFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                        groupFieldFields={document.getElementById(divTagNames[i].id).getAttribute('data-subfields')}
                         />
                     </AppProvider>
                             

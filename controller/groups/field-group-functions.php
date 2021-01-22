@@ -281,6 +281,7 @@ class FieldGroup
 	   	$result['location']=$grp['location'];
 		$result['url']=$url;	
 		$result['code'] = self::$themeCodeInst->smack_theme_code($grp['ID']);
+
 		echo wp_json_encode($result);
 		wp_die();			
 	}

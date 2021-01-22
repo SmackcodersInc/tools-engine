@@ -2094,7 +2094,7 @@ export default class ModalComponent extends Component {
                                                 </li>
                                                 <li class="nav-item">
                                                     {/* <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Accordion", "Tab", "Group"])}); }}>Layout</a> */}
-                                                    <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message"])}); }}>Layout</a>
+                                                    <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Group"])}); }}>Layout</a>
                                                 </li>
                                             </ul>
                                         </div>
@@ -2216,7 +2216,7 @@ export default class ModalComponent extends Component {
                                                                     (component.field_name === "message") ? <MessageComponent messageIndex={index}/> : 
                                                                     (component.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
                                                                     (component.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
-                                                                    (component.field_name === "group") ? <GroupComponent groupIndex={index}/> : "" }
+                                                                    (component.field_name === "group") ? <GroupComponent groupFieldIndex={index}/> : "" }
 
                                                                 </div>
                                                             )}

@@ -63,7 +63,7 @@ export default class GroupComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="group"><i className="fa fa-users float-left ml-3 mr-3" aria-hidden="true"></i> <b>Group: {(this.context.displayComponents[this.props.groupIndex]["groupLabel"] !== undefined) ? this.context.displayComponents[this.props.groupIndex]["groupLabel"] : ""}</b></label><br></br>
+                    <label className="nopadding" for="group"><i className="fa fa-users float-left ml-3 mr-3" aria-hidden="true"></i> <b>Group: {(this.context.displayComponents[this.props.groupFieldIndex]["groupLabel"] !== undefined) ? this.context.displayComponents[this.props.groupFieldIndex]["groupLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -89,8 +89,8 @@ export default class GroupComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                                this.deleteCustomFields(this.context.displayComponents[this.props.groupIndex].field_index, this.context.displayComponents[this.props.groupIndex].groupName);
-                                                this.context.displayComponents.splice(this.props.groupIndex, 1); 
+                                                this.deleteCustomFields(this.context.displayComponents[this.props.groupFieldIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex].groupName);
+                                                this.context.displayComponents.splice(this.props.groupFieldIndex, 1); 
                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                             }
                                 }
@@ -113,7 +113,7 @@ export default class GroupComponent extends Component {
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                                this.context.displayComponents.splice(this.props.groupIndex, 0, {"field_name": "group"}); 
+                                                this.context.displayComponents.splice(this.props.groupFieldIndex, 0, {"field_name": "group"}); 
                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                             }
                                 }
@@ -140,9 +140,9 @@ export default class GroupComponent extends Component {
                                 id="grouplabel" 
                                 name="grouplabel"
                                 placeholder="Field Label"
-                                value={this.context.displayComponents[this.props.groupIndex]["groupLabel"]} 
+                                value={this.context.displayComponents[this.props.groupFieldIndex]["groupLabel"]} 
                                 onChange={(event) => { 
-                                                        this.context.displayComponents[this.props.groupIndex]["groupLabel"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
@@ -157,16 +157,16 @@ export default class GroupComponent extends Component {
                                 id="groupname" 
                                 placeholder="Field Name"
                                 name="groupname" 
-                                value={this.context.displayComponents[this.props.groupIndex]["groupName"]}
+                                value={this.context.displayComponents[this.props.groupFieldIndex]["groupName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayComponents[this.props.groupIndex]["groupName"]);
-                                    if(this.context.displayComponents[this.props.groupIndex]["groupName"] === "" || this.context.displayComponents[this.props.groupIndex]["groupName"] === undefined) {
-                                        this.context.displayComponents[this.props.groupIndex]["groupName"] = this.context.displayComponents[this.props.groupIndex]["groupLabel"].toLowerCase().replace(/ /g,"_");
+                                    console.log("Text Name", this.context.displayComponents[this.props.groupFieldIndex]["groupName"]);
+                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupName"] === "" || this.context.displayComponents[this.props.groupFieldIndex]["groupName"] === undefined) {
+                                        this.context.displayComponents[this.props.groupFieldIndex]["groupName"] = this.context.displayComponents[this.props.groupFieldIndex]["groupLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayComponents(this.context.displayComponents);
                                     }
                                 }}
                                 onChange={(event) => { 
-                                                        this.context.displayComponents[this.props.groupIndex]["groupName"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupName"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
@@ -180,9 +180,9 @@ export default class GroupComponent extends Component {
                                 type="checkbox" 
                                 id="grouprequired" 
                                 name="grouprequired"
-                                value={this.context.displayComponents[this.props.groupIndex]["groupRequired"]}
+                                value={this.context.displayComponents[this.props.groupFieldIndex]["groupRequired"]}
                                 onClick={(event)=>{ 
-                                                    this.context.displayComponents[this.props.groupIndex]["groupRequired"] = event.target.checked;
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupRequired"] = event.target.checked;
                                                     this.context.setDisplayComponents(this.context.displayComponents); 
                                                     console.log("Display Components", this.context.displayComponents); 
                                                 }
@@ -209,9 +209,9 @@ export default class GroupComponent extends Component {
                                     className="form-control text-center" 
                                     id="groupinstructions" 
                                     name="groupinstructions" rows="4" cols="25"
-                                    value={this.context.displayComponents[this.props.groupIndex]["groupInstructions"]}
+                                    value={this.context.displayComponents[this.props.groupFieldIndex]["groupInstructions"]}
                                     onChange={(event)=>{ 
-                                                        this.context.displayComponents[this.props.groupIndex]["groupInstructions"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupInstructions"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
@@ -226,12 +226,12 @@ export default class GroupComponent extends Component {
                                         className="mx-auto my-auto"
                                         id="grouplayoutblock" 
                                         value="grouplayoutblock"
-                                        checked={this.context.displayComponents[this.props.groupIndex]["radiobuttonGroupBlock"]} 
+                                        checked={this.context.displayComponents[this.props.groupFieldIndex]["radiobuttonGroupBlock"]} 
                                         onClick={(event) => { 
                                                             if(event.target.checked){
-                                                                this.context.displayComponents[this.props.groupIndex]["radiobuttonGroupBlock"] = event.target.checked; 
-                                                                this.context.displayComponents[this.props.groupIndex]["radiobuttonGroupTable"] = false; 
-                                                                this.context.displayComponents[this.props.groupIndex]["radiobuttonLayoutRow"] = false; 
+                                                                this.context.displayComponents[this.props.groupFieldIndex]["radiobuttonGroupBlock"] = event.target.checked; 
+                                                                this.context.displayComponents[this.props.groupFieldIndex]["radiobuttonGroupTable"] = false; 
+                                                                this.context.displayComponents[this.props.groupFieldIndex]["radiobuttonLayoutRow"] = false; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
                                                             console.log("Display Components", this.context.displayComponents); 
@@ -245,12 +245,12 @@ export default class GroupComponent extends Component {
                                     className="mx-auto my-auto"
                                     id="grouplayouttable" 
                                     value="grouplayouttable"
-                                    checked={this.context.displayComponents[this.props.groupIndex]["radiobuttonGroupTable"]}
+                                    checked={this.context.displayComponents[this.props.groupFieldIndex]["radiobuttonGroupTable"]}
                                     onClick={(event) => { 
                                                         if(event.target.checked) { 
-                                                            this.context.displayComponents[this.props.groupIndex]["radiobuttonGroupTable"] = event.target.checked; 
-                                                            this.context.displayComponents[this.props.groupIndex]["radiobuttonLayoutRow"] = false; 
-                                                            this.context.displayComponents[this.props.groupIndex]["radiobuttonGroupBlock"] = false; 
+                                                            this.context.displayComponents[this.props.groupFieldIndex]["radiobuttonGroupTable"] = event.target.checked; 
+                                                            this.context.displayComponents[this.props.groupFieldIndex]["radiobuttonLayoutRow"] = false; 
+                                                            this.context.displayComponents[this.props.groupFieldIndex]["radiobuttonGroupBlock"] = false; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                         }
                                                         console.log("Display Components", this.context.displayComponents); 
@@ -264,12 +264,12 @@ export default class GroupComponent extends Component {
                                     className="mx-auto my-auto"
                                     id="grouplayoutrow" 
                                     value="grouplayoutrow"
-                                    checked={this.context.displayComponents[this.props.groupIndex]["radiobuttonLayoutRow"]} 
+                                    checked={this.context.displayComponents[this.props.groupFieldIndex]["radiobuttonLayoutRow"]} 
                                     onClick={(event) => { 
                                                         if(event.target.checked){
-                                                            this.context.displayComponents[this.props.groupIndex]["radiobuttonLayoutRow"] = event.target.checked; 
-                                                            this.context.displayComponents[this.props.groupIndex]["radiobuttonGroupBlock"] = false; 
-                                                            this.context.displayComponents[this.props.groupIndex]["radiobuttonGroupTable"] = false; 
+                                                            this.context.displayComponents[this.props.groupFieldIndex]["radiobuttonLayoutRow"] = event.target.checked; 
+                                                            this.context.displayComponents[this.props.groupFieldIndex]["radiobuttonGroupBlock"] = false; 
+                                                            this.context.displayComponents[this.props.groupFieldIndex]["radiobuttonGroupTable"] = false; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                         }
                                                         console.log("Display Components", this.context.displayComponents); 
@@ -297,9 +297,9 @@ export default class GroupComponent extends Component {
                                         type="checkbox" 
                                         id="groupconditionallogic" 
                                         name="groupconditionallogic" 
-                                        value={this.context.displayComponents[this.props.groupIndex]["groupConditionalLogic"]}
+                                        value={this.context.displayComponents[this.props.groupFieldIndex]["groupConditionalLogic"]}
                                         onClick={(event)=>{
-                                                            this.context.displayComponents[this.props.groupIndex]["groupConditionalLogic"] = event.target.checked;  
+                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupConditionalLogic"] = event.target.checked;  
                                                             console.log("Display Components", this.context.displayComponents);
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "yes"}); 
@@ -324,13 +324,13 @@ export default class GroupComponent extends Component {
                                             type="number" 
                                             id="groupwrapperattributeswidth" 
                                             name="groupwrapperattributeswidth" 
-                                            value={this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesWidth"]}
+                                            value={this.context.displayComponents[this.props.groupFieldIndex]["groupWrapperAttributesWidth"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesWidth"] =event.target.value; 
-                                                                this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributes"] =  [   
-                                                                    {"width": this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesWidth"]},
-                                                                    {"class": this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesClass"]},
-                                                                    {"id": this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesId"]}
+                                                                this.context.displayComponents[this.props.groupFieldIndex]["groupWrapperAttributesWidth"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.groupFieldIndex]["groupWrapperAttributes"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.groupFieldIndex]["groupWrapperAttributesWidth"]},
+                                                                    {"class": this.context.displayComponents[this.props.groupFieldIndex]["groupWrapperAttributesClass"]},
+                                                                    {"id": this.context.displayComponents[this.props.groupFieldIndex]["groupWrapperAttributesId"]}
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);
@@ -347,13 +347,13 @@ export default class GroupComponent extends Component {
                                             type="text" 
                                             id="groupwrapperattributesclass" 
                                             name="groupwrapperattributesclass" 
-                                            value={this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesClass"]}
+                                            value={this.context.displayComponents[this.props.groupFieldIndex]["groupWrapperAttributesClass"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesClass"] = event.target.value;
-                                                                this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributes"] =  [   
-                                                                    {"width": this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesWidth"]},
-                                                                    {"class": this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesClass"]},
-                                                                    {"id": this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesId"]}
+                                                                this.context.displayComponents[this.props.groupFieldIndex]["groupWrapperAttributesClass"] = event.target.value;
+                                                                this.context.displayComponents[this.props.groupFieldIndex]["groupWrapperAttributes"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.groupFieldIndex]["groupWrapperAttributesWidth"]},
+                                                                    {"class": this.context.displayComponents[this.props.groupFieldIndex]["groupWrapperAttributesClass"]},
+                                                                    {"id": this.context.displayComponents[this.props.groupFieldIndex]["groupWrapperAttributesId"]}
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 console.log("Display Components", this.context.displayComponents);
@@ -369,13 +369,13 @@ export default class GroupComponent extends Component {
                                             type="text" 
                                             id="groupwrapperattributesid" 
                                             name="groupwrapperattributesid" 
-                                            value={this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesId"]}
+                                            value={this.context.displayComponents[this.props.groupFieldIndex]["groupWrapperAttributesId"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesId"] =event.target.value; 
-                                                                this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributes"] =  [   
-                                                                    {"width": this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesWidth"]},
-                                                                    {"class": this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesClass"]},
-                                                                    {"id": this.context.displayComponents[this.props.groupIndex]["groupWrapperAttributesId"]}
+                                                                this.context.displayComponents[this.props.groupFieldIndex]["groupWrapperAttributesId"] =event.target.value; 
+                                                                this.context.displayComponents[this.props.groupFieldIndex]["groupWrapperAttributes"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.groupFieldIndex]["groupWrapperAttributesWidth"]},
+                                                                    {"class": this.context.displayComponents[this.props.groupFieldIndex]["groupWrapperAttributesClass"]},
+                                                                    {"id": this.context.displayComponents[this.props.groupFieldIndex]["groupWrapperAttributesId"]}
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                                 console.log("Display Components", this.context.displayComponents);

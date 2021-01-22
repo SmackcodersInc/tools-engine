@@ -23,7 +23,7 @@ class PostView
 									$smackSelectInst, $smackCheckboxInst, $smackRadioButtonInst, $smackButtonGroupInst, $smackTrueFalseInst, 
 									$smackLinkInst, $smackPostObjectInst, $smackPageLinkInst, $smackRelationshipInst, $smackTaxonomyInst, $smackUserInst, 
 									$smackDateInst, $smackDateTimeInst, $smackTimeInst, $smackColorInst, 
-									$smackMessageInst;
+									$smackMessageInst, $smackGroupInst;
 	public $selected_image = '';
 
 	/**
@@ -85,6 +85,7 @@ class PostView
 			self::$smackTimeInst = SmackFieldTime::getInstance();
 			self::$smackColorInst = SmackFieldColor::getInstance();
 			self::$smackMessageInst = SmackFieldMessage::getInstance();
+			self::$smackGroupInst = SmackFieldGroup::getInstance();
 			self::$instance->doHooks();
 		}
 		return self::$instance;
@@ -93,7 +94,7 @@ class PostView
 	public static function doHooks(){
 		add_action('load-post.php',		array(self::$instance, 'startView'));
 		add_action('load-post-new.php',	array(self::$instance, 'startView'));
-		add_action( 'save_post', array(self::$instance,'save_field_data'));
+		add_action( 'save_post', array(self::$instance,'save_field_data'), 10, 2);
 	
 		//	add_action('current_screen',array(self::$instance, 'current_screen'));
 		//	add_action('save_post', 	array(self::$instance, function() use ( $_POST['ultimate-smack-field'] ) {  save_field_data( $_POST['ultimate-smack-field'] ); }));
@@ -858,7 +859,7 @@ class PostView
 	
 		if( $fields ) {
 			global $wpdb;
-			$group_div = "tools-engine-group-fields-" . $fields[0]['parent'];
+			$group_div = "tools-engine-add-group-fields-" . $fields[0]['parent'];
 			$group_id = $fields[0]['parent'];
 			$group_name = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'tools-engine' ");
 			?><div 
@@ -1116,6 +1117,9 @@ class PostView
 		if($field['type'] == 'message'){
 			self::$smackMessageInst->render_message_field($field, $smack_field_label, $page_type);
 		}
+		if($field['type'] == 'group'){
+			self::$smackGroupInst->render_group_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
+		}
 
 		echo "</$inner_element>" . "\n";
 		echo "</$element>" . "\n";
@@ -1163,8 +1167,8 @@ class PostView
 		</form><?php
 	}
 
-	public static function save_field_data( $post_id ) {
-
+	public static function save_field_data( $post_id, $post ) {
+	
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
 		if ( $parent_id = wp_is_post_revision( $post_id ) ) {
 			$post_id = $parent_id;
