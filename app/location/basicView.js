@@ -20,6 +20,7 @@ export default class BasicView extends Component {
     }
 
     componentDidMount() {
+
         this.getPostTypes();
         this.getUsers();
         this.getTaxonomies();
@@ -114,7 +115,7 @@ export default class BasicView extends Component {
                     {(this.context.showPostTypes && this.context.postTypesFields.length > 0) ? 
                         this.context.postTypesFields.map((postTypes, indexPostTypes) => {
                             return(
-                                <div className="mt-2 mb-2">
+                                <div className="col-md-6">
                                     <input 
                                         type="checkbox" 
                                         id={`${postTypes.label}-${indexPostTypes}`} 
@@ -138,7 +139,7 @@ export default class BasicView extends Component {
                     (this.context.showUsers && this.context.users.length > 0)  ?
                         this.context.users.map((users, indexUsers) => {
                             return(
-                                <div className="mt-2 mb-2">
+                                <div className="col-md-6">
                                     <input 
                                         type="checkbox" 
                                         id={`${users.label}-${indexUsers}`} 
@@ -162,7 +163,7 @@ export default class BasicView extends Component {
                     (this.context.showTaxonomies && this.context.taxonomies.length > 0)  ?
                         this.context.taxonomies.map((taxonomies, indexTaxonomies) => {
                             return(
-                                <div className="mt-2 mb-2">
+                                <div className="col-md-6">
                                     <input 
                                         type="checkbox" 
                                         id={`${taxonomies.label}-${indexTaxonomies}`} 
