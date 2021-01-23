@@ -154,43 +154,40 @@ class Users{
             }
 
             if($fieldGroup['type-rule'] == 'basic'){
-                foreach($fieldGroup['location'] as $field_groups_key => $field_groups_value){
-                    if($field_groups_key == 'users'){
-                        foreach($field_groups_value as $user_field_group){
-                            
-                            if( is_user_logged_in() ) {
-                                $user = wp_get_current_user();
-                                $roles = ( array ) $user->roles;
-                                
-                                if($user_field_group == 'Administrator'){
-                                    if(in_array( 'administrator', $roles, true )){
-                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
-                                    }
+                foreach($fieldGroup['location'][1]['users'] as $field_groups_value){
+                    if($field_groups_value['selected']){
+                        if( is_user_logged_in() ) {
+                            $user = wp_get_current_user();
+                            $roles = ( array ) $user->roles;
+                
+                            if($field_groups_value['label'] == 'Administrator'){
+                                if(in_array( 'administrator', $roles, true )){
+                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                                 }
-                                if($user_field_group == 'Editor'){
-                                    if(in_array( 'editor', $roles, true )){
-                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
-                                    }
+                            }
+                            if($field_groups_value['label'] == 'Editor'){
+                                if(in_array( 'editor', $roles, true )){
+                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                                 }
-                                if($user_field_group == 'Author'){
-                                    if(in_array( 'author', $roles, true )){
-                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
-                                    }
+                            }
+                            if($field_groups_value['label'] == 'Author'){
+                                if(in_array( 'author', $roles, true )){
+                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                                 }
-                                if($user_field_group == 'Contributor'){
-                                    if(in_array( 'contributor', $roles, true )){
-                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
-                                    }
+                            }
+                            if($field_groups_value['label'] == 'Contributor'){
+                                if(in_array( 'contributor', $roles, true )){
+                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                                 }
-                                if($user_field_group == 'Subscriber'){
-                                    if(in_array( 'subscriber', $roles, true )){
-                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
-                                    }
+                            }
+                            if($field_groups_value['label'] == 'Subscriber'){
+                                if(in_array( 'subscriber', $roles, true )){
+                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                                 }
                             }
                         }
                     }
-                }
+                }      
             }
             elseif($fieldGroup['type-rule'] == 'advanced'){
                 foreach($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
@@ -435,7 +432,6 @@ class Users{
     }
 
     public function displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields){
-     
         if( $fieldGroup['style'] === 'default' ) {
             echo '<h2>' . $fieldGroup['title'] . '</h2>';
         }

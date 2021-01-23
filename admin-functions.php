@@ -235,15 +235,21 @@ class Admin
 				// }  
 
 				if($fieldGroup['type-rule'] == 'basic'){
-					foreach($fieldGroup['location'] as $field_groups_key => $field_groups_value){
-						if($field_groups_key == 'posttype'){
-							foreach($field_groups_value as $post_type_field_group){
-								$posttype[] = $post_type_field_group;
+					foreach($fieldGroup['location'] as $field_groups_value){
+						foreach($field_groups_value as $field_group_key => $field_group_value){
+							if($field_group_key == 'posttype'){
+								foreach($field_group_value as $post_type_field_group){
+									if($post_type_field_group['selected']){
+										$posttype[] = $post_type_field_group['label'];
+									}
+								}
 							}
-						}
-						else{
-							foreach($field_groups_value as $post_type_field_group){
-								$posttype[] = 'edit-'.$post_type_field_group;
+							else{
+								foreach($field_group_value as $post_type_field_group){
+									if($post_type_field_group['selected']){
+										$posttype[] = 'edit-'.$post_type_field_group['label'];
+									}
+								}
 							}
 						}
 					}

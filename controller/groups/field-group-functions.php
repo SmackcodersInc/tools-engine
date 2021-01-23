@@ -129,22 +129,23 @@ class FieldGroup
 			}
 		}
 		elseif(sanitize_text_field($_POST['type-rule']) == 'basic'){
-			$locations = [];
-			foreach($location[0]['postTypes'] as $post_types){
-				if($post_types['selected']){
-					$locations['posttype'][] = $post_types['label'];
-				}
-			}
-			foreach($location[1]['users'] as $user_types){
-				if($user_types['selected']){
-					$locations['user'][] = $user_types['label'];
-				}
-			}
-			foreach($location[2]['taxonomies'] as $taxo_types){
-				if($taxo_types['selected']){
-					$locations['taxonomy'][] = $taxo_types['label'];
-				}
-			}
+			$locations = $location;
+			// $locations = [];
+			// foreach($location[0]['postTypes'] as $post_types){
+			// 	if($post_types['selected']){
+			// 		$locations['posttype'][] = $post_types['label'];
+			// 	}
+			// }
+			// foreach($location[1]['users'] as $user_types){
+			// 	if($user_types['selected']){
+			// 		$locations['user'][] = $user_types['label'];
+			// 	}
+			// }
+			// foreach($location[2]['taxonomies'] as $taxo_types){
+			// 	if($taxo_types['selected']){
+			// 		$locations['taxonomy'][] = $taxo_types['label'];
+			// 	}
+			// }
 		}
 
 		$labelins= wp_unslash($_POST['label_placement']);
@@ -370,9 +371,9 @@ class FieldGroup
 		}
 		$fieldgrp_title=$wpdb->get_results("SELECT post_title from {$wpdb->prefix}posts where ID=$id");
 	
-		$fieldGroup=self::$instance->getFieldGroup($id);
-		$fields=self::$fieldInst->getFields($fieldGroup);
-
+		$fieldGroup = self::$instance->getFieldGroup($id);
+		$fields = self::$fieldInst->getFields($fieldGroup);
+	
 		if($fieldGroup['type-rule'] == 'advanced'){
 			// added code to change term id to term name
 			foreach($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
@@ -391,7 +392,7 @@ class FieldGroup
 				}				
 			}
 		}
-		
+	
 		$result['post_title']=$fieldgrp_title;
 		$result['fields']=$fields;
 		$result['location']=$fieldGroup['location'];
