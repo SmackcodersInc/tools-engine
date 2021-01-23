@@ -564,7 +564,9 @@ export default class Index extends Component {
         // But in this example everything is just done in one place for simplicity
     
     componentDidMount() {
-        
+        this.getPostTypes();
+        this.getUsers();
+        this.getTaxonomies();
         var ref = window.location.href;        
         var page = this.parseQueryString("?", ref);
         console.log("Reference", page);
@@ -610,6 +612,75 @@ export default class Index extends Component {
 
         
     }
+
+    async getPostTypes() {
+        var formData = new FormData();        
+        formData.set("action", "basicRulePosttype");
+        formData.set("group_name", this.context.addNewFieldGroupName);
+
+        try {
+            const response = await axios({
+                method: 'post',
+                url: ajaxurl,
+                data: formData,
+                config: { headers: { 'Content-Type': 'multipart/form-data' } }
+            });
+            
+            if(response.status === 200) {
+                console.log("Post Types Response", response);
+                this.context.setPostTypesFields(response.data);                
+            }
+        }        
+        catch (e) {
+            console.log(e)
+        }
+    }
+
+    async getUsers() {
+        var formData = new FormData();        
+        formData.set("action", "basicRuleUser");
+        formData.set("group_name", this.context.addNewFieldGroupName);
+
+        try {
+            const response = await axios({
+                method: 'post',
+                url: ajaxurl,
+                data: formData,
+                config: { headers: { 'Content-Type': 'multipart/form-data' } }
+            });
+            
+            if(response.status === 200) {
+                console.log("Users Response", response);
+                this.context.setUsers(response.data);                
+            }
+        }        
+        catch (e) {
+            console.log(e)
+        }
+    }
+
+    async getTaxonomies() {
+        var formData = new FormData();        
+        formData.set("action", "basicRuleTaxonomy");
+        formData.set("group_name", this.context.addNewFieldGroupName);
+
+        try {
+            const response = await axios({
+                method: 'post',
+                url: ajaxurl,
+                data: formData,
+                config: { headers: { 'Content-Type': 'multipart/form-data' } }
+            });
+            
+            if(response.status === 200) {
+                console.log("Taxonomy Response", response);
+                this.context.setTaxonomies(response.data);                
+            }
+        }        
+        catch (e) {
+            console.log(e)
+        }
+    }    
         
         
     parseQueryString(splitOne, query) {
