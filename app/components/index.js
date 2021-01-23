@@ -664,38 +664,50 @@ export default class Index extends Component {
                     this.state.showThemeCode.push(false);
                 })
                 this.setState({showThemeCode: this.state.showThemeCode});
-                (Object.keys(response.data.location)).map((groups, groupIndex) => {
-                    if(groupIndex == 1) {
-                        let tempRulesObj = JSON.parse(JSON.stringify(this.context.rules)); 
-                        this.context.locationRuleArray.push(tempRulesObj); 
-                    }
-                    response.data.location[groups].map((groupArray, groupArrayIndex) => {
-                           (Object.keys(groupArray)).map((rules, rulesIndex) => {
-                               console.log("Rules Index", rulesIndex);
-                                if(rulesIndex >= 1) {
-                                    this.context.locationRuleArray[groupIndex].locationTableArray.push(0); 
-                                    this.context.locationRuleArray[groupIndex].locationRuleOptions.push(this.context.locationRuleArray[groupIndex].locationRuleOptions[0]);
-                                    this.context.locationRuleArray[groupIndex].equateOptions.push(this.context.locationRuleArray[groupIndex].equateOptions[0]); 
-                                    this.context.locationRuleArray[groupIndex].typeOptions.push(this.context.locationRuleArray[groupIndex].typeOptions[0]); 
-                                    this.context.locationRuleArray[groupIndex].locationRule.push(this.context.locationRuleArray[groupIndex].locationRule[0]); 
-                                    this.context.locationRuleArray[groupIndex].equateRule.push(this.context.locationRuleArray[groupIndex].equateRule[0]); 
-                                    this.context.locationRuleArray[groupIndex].typeRule.push(this.context.locationRuleArray[groupIndex].typeRule[0]); 
-                                }
-                                groupArray[rules].map((rule, ruleIndex) => {
-                                    if(ruleIndex == 0) {
-                                        this.getOptionsTypeRule(groupIndex, rulesIndex, rule.param);
-                                        this.context.locationRuleArray[groupIndex].locationRule[rulesIndex] = {"label": rule.param, "value": rule.param}; 
-                                    } 
-                                    if(ruleIndex == 1) {
-                                        this.context.locationRuleArray[groupIndex].equateRule[rulesIndex] = {"label": rule.operator, "value": rule.operator};
+                if(response.data.type_rule === "advanced") {
+                    this.context.setShowBasicLocationComponent(false);
+                    this.context.setShowAdvancedLocationComponent(true);
+                    (Object.keys(response.data.location)).map((groups, groupIndex) => {
+                        if(groupIndex == 1) {
+                            let tempRulesObj = JSON.parse(JSON.stringify(this.context.rules)); 
+                            this.context.locationRuleArray.push(tempRulesObj); 
+                        }
+                        response.data.location[groups].map((groupArray, groupArrayIndex) => {
+                            (Object.keys(groupArray)).map((rules, rulesIndex) => {
+                                console.log("Rules Index", rulesIndex);
+                                    if(rulesIndex >= 1) {
+                                        this.context.locationRuleArray[groupIndex].locationTableArray.push(0); 
+                                        this.context.locationRuleArray[groupIndex].locationRuleOptions.push(this.context.locationRuleArray[groupIndex].locationRuleOptions[0]);
+                                        this.context.locationRuleArray[groupIndex].equateOptions.push(this.context.locationRuleArray[groupIndex].equateOptions[0]); 
+                                        this.context.locationRuleArray[groupIndex].typeOptions.push(this.context.locationRuleArray[groupIndex].typeOptions[0]); 
+                                        this.context.locationRuleArray[groupIndex].locationRule.push(this.context.locationRuleArray[groupIndex].locationRule[0]); 
+                                        this.context.locationRuleArray[groupIndex].equateRule.push(this.context.locationRuleArray[groupIndex].equateRule[0]); 
+                                        this.context.locationRuleArray[groupIndex].typeRule.push(this.context.locationRuleArray[groupIndex].typeRule[0]); 
                                     }
-                                    if(ruleIndex == 2) {
-                                        this.context.locationRuleArray[groupIndex].typeRule[rulesIndex] = {"label": rule.value, "value": rule.value};    
-                                    }
-                                })
-                           })
+                                    groupArray[rules].map((rule, ruleIndex) => {
+                                        if(ruleIndex == 0) {
+                                            this.getOptionsTypeRule(groupIndex, rulesIndex, rule.param);
+                                            this.context.locationRuleArray[groupIndex].locationRule[rulesIndex] = {"label": rule.param, "value": rule.param}; 
+                                        } 
+                                        if(ruleIndex == 1) {
+                                            this.context.locationRuleArray[groupIndex].equateRule[rulesIndex] = {"label": rule.operator, "value": rule.operator};
+                                        }
+                                        if(ruleIndex == 2) {
+                                            this.context.locationRuleArray[groupIndex].typeRule[rulesIndex] = {"label": rule.value, "value": rule.value};    
+                                        }
+                                    })
+                            })
+                        })
                     })
-                })
+                }
+
+                if(response.data.type_rule === "basic") {
+                    this.context.setShowBasicLocationComponent(true);
+                    this.context.setShowAdvancedLocationComponent(false);
+                    this.context.setPostTypesFields(response.data.location[0].postTypes);
+                    this.context.setUsers(response.data.location[1].users);
+                    this.context.setTaxonomies(response.data.location[2].taxonomies);
+                }
                 
                 // this.context.setLocationRuleArray(this.context.locationRuleArray);
                 this.context.setFieldGroupFields(response.data.fields);

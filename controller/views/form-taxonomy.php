@@ -88,7 +88,7 @@ class Taxonomy{
 					continue;
 				}
 
-				if($fieldGroup['type-rule'] == 'advanced'){
+				if($fieldGroup['type_rule'] == 'advanced'){
 					foreach($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
 
 						$posttypes = $fieldGroupValues[0]['param'];
@@ -140,7 +140,7 @@ class Taxonomy{
 						}
 					}
 				}
-				elseif($fieldGroup['type-rule'] == 'basic'){
+				elseif($fieldGroup['type_rule'] == 'basic'){
 					
 					foreach($fieldGroup['location'][2]['taxonomies'] as $field_groups_value){
 						if($field_groups_value['selected']){
@@ -197,7 +197,7 @@ class Taxonomy{
 	
 		if( !empty($fieldGroups) ) { 	
 			foreach( $fieldGroups as $fieldGroup ) {
-				if($fieldGroup['type-rule'] == 'basic'){
+				if($fieldGroup['type_rule'] == 'basic'){
 					foreach($fieldGroup['location'][2]['taxonomies'] as $field_groups_value){
 						if($field_groups_value['selected']){
 							if( $taxonomy == 'post_tag' ) {
@@ -222,7 +222,7 @@ class Taxonomy{
 						}
 					}
 				}
-				elseif($fieldGroup['type-rule'] == 'advanced'){
+				elseif($fieldGroup['type_rule'] == 'advanced'){
 					foreach($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
 						$posttypes = $fieldGroupValues[0]['param'];
 						$operator = $fieldGroupValues[1]['operator'];

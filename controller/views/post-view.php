@@ -132,7 +132,7 @@ class PostView
 				$context = $fieldGroup['position'];		
 				$priority = 'high';	
 		
-				if($fieldGroup['type-rule'] == 'advanced'){
+				if($fieldGroup['type_rule'] == 'advanced'){
 					foreach($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
 						
 						$posttypes = $fieldGroupValues[0]['param'];
@@ -828,7 +828,7 @@ class PostView
 					}
 				}
 			//if($posttypes!='page_template' && $posttypes!='page_type' && $posttypes!='page_parent' && $posttypes!='page' && $posttypes!='current_user_role' && $posttypes!='current_user' && $posttypes!='user_form' && $posttypes!='user_role' && $posttypes!='taxonomy' && $posttypes!='widget' && $posttypes!='nav_menu' && $posttypes!='nav_menu_item' && $posttypes!='comment'){
-				elseif($fieldGroup['type-rule'] == 'basic'){
+				elseif($fieldGroup['type_rule'] == 'basic'){
 					if($context=='Normal (after content)'){
 						$context='normal';
 					}

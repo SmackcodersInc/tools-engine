@@ -791,8 +791,10 @@ export default class GroupComponent extends Component {
                                             } 
                                 />
                                 <label className="mx-auto my-auto" for="grouplayoutrow">Row</label>
+                                </div>
+                                <div className="col-md-12">
                                 <DragDropContext onDragEnd={this.onDragEnd}>
-                                    <div className="col-md-6 mt-2 pr-0">
+                                    <div className="col-md-12 mt-2 pr-0">
                                         <Droppable droppableId="droppable">
                                             {(provided, snapshot) => (
                                                 <div
@@ -856,8 +858,9 @@ export default class GroupComponent extends Component {
                                         </Droppable>
                                     </div>
                                 </DragDropContext>
+                                </div>
                                 
-                            </div>
+                            
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="groupsubfields"><b>Sub Fields</b></label><br></br>
                                 <button 

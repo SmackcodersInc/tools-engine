@@ -906,7 +906,7 @@ export default class SettingsIndex extends Component {
         formData.set('action', 'saveFields');
         formData.set('field_group_name', this.context.addNewFieldGroupName);
         formData.set('ultimate_smack_fields', JSON.stringify(this.state.firstData));
-        formData.set('type-rule', (this.context.showBasicLocationComponent) ? "basic" : (this.context.showAdvancedLocationComponent) ? "advanced" : "" );
+        formData.set('type_rule', (this.context.showBasicLocationComponent) ? "basic" : (this.context.showAdvancedLocationComponent) ? "advanced" : "" );
         formData.set('ultimate_field_group', (this.context.showBasicLocationComponent) ? JSON.stringify(this.basicRule) : (this.context.showAdvancedLocationComponent) ? JSON.stringify(this.locationObj) : "");
         formData.set('active', this.context.activeField);
         formData.set('style', JSON.stringify(this.context.styleField));

@@ -153,7 +153,7 @@ class Users{
                 $fieldGroup['style']='default';
             }
 
-            if($fieldGroup['type-rule'] == 'basic'){
+            if($fieldGroup['type_rule'] == 'basic'){
                 foreach($fieldGroup['location'][1]['users'] as $field_groups_value){
                     if($field_groups_value['selected']){
                         if( is_user_logged_in() ) {
@@ -189,7 +189,7 @@ class Users{
                     }
                 }      
             }
-            elseif($fieldGroup['type-rule'] == 'advanced'){
+            elseif($fieldGroup['type_rule'] == 'advanced'){
                 foreach($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
 
                     $posttypes = $fieldGroupValues[0]['param'];

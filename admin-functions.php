@@ -234,7 +234,7 @@ class Admin
 				// 	$posttype[] = 'edit-'.$fieldGroup['location']['group_0'][0]['rule_0'][2]['value'];
 				// }  
 
-				if($fieldGroup['type-rule'] == 'basic'){
+				if($fieldGroup['type_rule'] == 'basic'){
 					foreach($fieldGroup['location'] as $field_groups_value){
 						foreach($field_groups_value as $field_group_key => $field_group_value){
 							if($field_group_key == 'posttype'){
@@ -254,7 +254,7 @@ class Admin
 						}
 					}
 				}
-				elseif($fieldGroup['type-rule'] == 'advanced'){
+				elseif($fieldGroup['type_rule'] == 'advanced'){
 					foreach($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
 						if($fieldGroupValues[0]['param'] == 'Post Type'){
 							$posttype[] = $fieldGroupValues[2]['value'];

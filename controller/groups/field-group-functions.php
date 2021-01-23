@@ -119,7 +119,7 @@ class FieldGroup
 		$style = wp_unslash($_POST['style']);
 		$style = json_decode($style,true);
 	
-		if(sanitize_text_field($_POST['type-rule']) == 'advanced'){
+		if(sanitize_text_field($_POST['type_rule']) == 'advanced'){
 			foreach ($location as $keyloc=>$values){
 				if(is_array($values)){
 					$locations=$values[0];
@@ -128,7 +128,7 @@ class FieldGroup
 				}
 			}
 		}
-		elseif(sanitize_text_field($_POST['type-rule']) == 'basic'){
+		elseif(sanitize_text_field($_POST['type_rule']) == 'basic'){
 			$locations = $location;
 			// $locations = [];
 			// foreach($location[0]['postTypes'] as $post_types){
@@ -204,7 +204,7 @@ class FieldGroup
 			'hide_on_screen'		=> array(),
 			'active'				=> $_POST['active'],
 			'description'			=> $_POST['description'],
-			'type-rule'         => $_POST['type-rule'],
+			'type_rule'         => $_POST['type_rule'],
 		);
 	
 		//$posttype=$_POST['posttype'];
@@ -284,7 +284,7 @@ class FieldGroup
 	  	// }  
 	   
 
-		if(sanitize_text_field($_POST['type-rule']) == 'advanced'){
+		if(sanitize_text_field($_POST['type_rule']) == 'advanced'){
 			// added code to change term id to term name
 			foreach($grp['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
 				$posttypes = $fieldGroupValues[0]['param'];
@@ -374,7 +374,7 @@ class FieldGroup
 		$fieldGroup = self::$instance->getFieldGroup($id);
 		$fields = self::$fieldInst->getFields($fieldGroup);
 	
-		if($fieldGroup['type-rule'] == 'advanced'){
+		if($fieldGroup['type_rule'] == 'advanced'){
 			// added code to change term id to term name
 			foreach($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
 				$posttypes = $fieldGroupValues[0]['param'];
@@ -403,7 +403,7 @@ class FieldGroup
 		$result['instruction_placement']=$fieldGroup['instruction_placement'];
 		$result['menu_order']=$fieldGroup['menu_order'];
 		$result['description']=$fieldGroup['description'];
-		$result['type-rule']=$fieldGroup['type-rule'];
+		$result['type_rule']=$fieldGroup['type_rule'];
 		$result['hide_on_screen']=$fieldGroup['hide_on_screen'];
 		$result['key']=$fieldGroup['key'];
 		//$result['url']=$url;
@@ -433,7 +433,7 @@ class FieldGroup
 		'hide_on_screen'		=> array(),
 		'active'				=> true,
 		'description'			=> '',
-		'type-rule'             => 'basic',
+		'type_rule'             => 'basic',
 		));
 
 		$field_group['ID'] = (int) $field_group['ID'];
