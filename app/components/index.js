@@ -542,8 +542,7 @@ export default class Index extends Component {
                             console.log("Context Display Components", this.context.displayComponents);
                         }
                         
-                    }
-          
+                    }          
         
                     console.log("Selected", this.state.selected, draggableId);
                     
