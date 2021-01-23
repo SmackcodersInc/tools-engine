@@ -837,21 +837,19 @@ class PostView
 						$priority = 'core';
 					}
 				
-					foreach($fieldGroup['location'] as $field_groups_key => $field_groups_value){
-						if($field_groups_key == 'posttype'){
-							foreach($field_groups_value as $post_type_field_group){
-								if($post_type_field_group == 'Post'){
-									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),'post', $context, $priority, array('field_group' => $fieldGroup) );
-								}
-								if($post_type_field_group == 'Page'){
-									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),'page', $context, $priority, array('field_group' => $fieldGroup) );
-								}
-								if($post_type_field_group == 'Product'){
-									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),'product', $context, $priority, array('field_group' => $fieldGroup) );
-								}
-								else{
-									add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type_field_group, $context, $priority, array('field_group' => $fieldGroup) );
-								}
+					foreach($fieldGroup['location'][0]['postTypes'] as $field_groups_value){
+						if($field_groups_value['selected']){
+							if($field_groups_value['label'] == 'Post'){
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),'post', $context, $priority, array('field_group' => $fieldGroup) );
+							}
+							if($field_groups_value['label'] == 'Page'){
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),'page', $context, $priority, array('field_group' => $fieldGroup) );
+							}
+							if($field_groups_value['label'] == 'Product'){
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),'product', $context, $priority, array('field_group' => $fieldGroup) );
+							}
+							else{
+								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$field_groups_value['label'], $context, $priority, array('field_group' => $fieldGroup) );
 							}
 						}
 					}
