@@ -43,7 +43,7 @@ export default class TaxonomyComponent extends Component {
         {console.log("select array length", this.state.taxonomyFieldValue.length)}
         return(
             (this.state.taxonomyFieldPageType === "post") ?
-            <div className="checkbox mb-3" id="taxonomy">
+            <div className="checkbox" id="taxonomy">
                 <label style={{fontWeight: "bold"}} for="taxonomy">{this.state.taxonomyFieldLabel}</label><br></br>                
                 {(this.state.taxonomyFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.taxonomyFieldInstructions}</p> : ""}
                 <input type="hidden" id="taxonomy-hidden" name={this.state.taxonomyFieldName}  value={(this.state.taxonomyFieldValue.length > 0) ? JSON.stringify(this.state.taxonomyFieldValue) : " "} ></input>

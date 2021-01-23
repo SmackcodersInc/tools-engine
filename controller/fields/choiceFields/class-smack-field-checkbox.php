@@ -24,6 +24,8 @@ class SmackFieldCheckbox
 
 	public function render_checkbox_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
 		$checkbox_id = "tools-engine-checkbox-" . $field['key'];
+		$current_screen = get_current_screen();
+		
 		if(empty($smack_field_value)){
 			$smack_field_value = [];
 		}

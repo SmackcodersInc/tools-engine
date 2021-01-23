@@ -95,23 +95,25 @@ class FieldGroup
 			'description'			=> sanitize_text_field($_POST['description']),
 		);
 	
-		$url = esc_url($_POST['url']);	
-		$parse=parse_url($url, PHP_URL_QUERY);
-		$par=explode("=",$parse);
-		$par1=explode("&",$par[1]);
-		$id=$par1[0];
-		$action=$par[2];
-		$grp=self::$instance->updateFieldGroup( $fieldGroup,$url,$id);
+		$url = esc_url_raw($_POST['url']);	
+		$parse = parse_url($url, PHP_URL_QUERY);
 		
-		$Id=$grp['ID'];
+		$par = explode("=",$parse);
+		$par1 = explode("&",$par[1]);
+
+		$id = $par1[0];
+		$action = $par[2];
+		
+		$grp=self::$instance->updateFieldGroup( $fieldGroup,$url,$id);
+		$Id = $grp['ID'];
 	   
 		$required_fields = [];
-		if( !empty(sanitize_text_field($_POST['ultimate_smack_fields'])) ) {
+		if( !empty(wp_kses_post($_POST['ultimate_smack_fields'])) ) {
 			
-			$fields = sanitize_text_field($_POST['ultimate_smack_fields']);
+			$fields = wp_kses_post($_POST['ultimate_smack_fields']);
 			$field = str_replace( "\\", "", $fields );
 			$field = json_decode( $field, true );
-		
+			
 			$key=str_replace("\\","", sanitize_text_field($_POST['key']));
 			$key=json_decode($key,true);
 		

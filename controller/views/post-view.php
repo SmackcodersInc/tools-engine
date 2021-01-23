@@ -866,7 +866,6 @@ class PostView
 					$field['value'] = self::$instance->getValue( $post_id, $field );
 				}*/ 
 				self::$instance->renderFieldWrap( $field, $el, $instruction, $post_id, $screen );
-				//add_action( 'save_post', array(self::$instance,'save_amenities') );
 			}
 		}
 		do_action( 'smack/render_fields', $fields, $post_id );
@@ -1118,6 +1117,12 @@ class PostView
 	public static function save_field_data( $post_id ) {
 		
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
+
+		// return if tools engine publish / update is clicked
+		if(sanitize_text_field($_POST['action']) == 'saveFields'){
+			return;
+		}
+
 		if ( $parent_id = wp_is_post_revision( $post_id ) ) {
 			$post_id = $parent_id;
 		}
@@ -1153,21 +1158,22 @@ class PostView
 	}
 
 	public function saveFieldsMeta($post_id, $type){
+		global $wpdb;
 		$get_array_keys = array_keys($_POST);
 	
 		foreach($get_array_keys as $all_post_values){
-			if (strpos($all_post_values, 'wp-smack-') !== false) {
-
-				if(!is_array($_POST[$all_post_values])){
-
-					if ((strpos($_POST[$all_post_values], '[\"') !== false) || (strpos($_POST[$all_post_values], '[{\"url\":\"') !== false)) {
-						$result_array =  str_replace("\\" , '' , $_POST[$all_post_values]);
+			if (strpos($all_post_values, 'wp-smack-') !== false) {	
+				$result_value = wp_kses_post($_POST[$all_post_values]);
+			
+				if(!is_array($result_value)){
+					if ((strpos($result_value, '[\"') !== false) || (strpos($result_value, '[{\"url\":\"') !== false)) {
+						$result_array =  str_replace("\\" , '' , $result_value);
 						$result_array = json_decode($result_array, True);
 
 						self::$instance->updateMetas($post_id, $all_post_values, $result_array, $type);
 					}
-					elseif(strpos($_POST[$all_post_values], '[{\"label\":\"') !== false) {
-						$result_array =  str_replace("\\" , '' , $_POST[$all_post_values]);
+					elseif(strpos($result_value, '[{\"label\":\"') !== false) {
+						$result_array =  str_replace("\\" , '' , $result_value);
 						$result_array = json_decode($result_array, True);
 					
 						if($result_array[0]['value']){
@@ -1180,17 +1186,17 @@ class PostView
 						self::$instance->updateMetas($post_id, $all_post_values, $get_ids, $type);
 					}
 					else{
-						if($_POST[$all_post_values] != strip_tags($_POST[$all_post_values])){
-							self::$instance->updateMetas($post_id, $all_post_values, $_POST[$all_post_values], $type);
+						if($result_value != strip_tags($result_value)){
+							self::$instance->updateMetas($post_id, $all_post_values, $result_value, $type);
 						}
 						else{
 							//self::$instance->updateMetas($post_id, $all_post_values, sanitize_text_field( $_POST[$all_post_values] ), $type );
-							self::$instance->updateMetas($post_id, $all_post_values, $_POST[$all_post_values] , $type );
+							self::$instance->updateMetas($post_id, $all_post_values, $result_value , $type );
 						}
 					}
 				}
 				else{ 
-					self::$instance->updateMetas($post_id, $all_post_values, $_POST[$all_post_values], $type);
+					self::$instance->updateMetas($post_id, $all_post_values, $result_value, $type);
 				}
 			}
 		}

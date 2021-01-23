@@ -48,7 +48,6 @@ include_once(ABSPATH.'wp-admin/includes/plugin.php');
  * When plugin loads 
  */
 add_action( 'plugins_loaded', 'Smackcoders\\TOOLSENGINE\\pluginInit' );
-add_action( 'admin_enqueue_scripts', 'Smackcoders\\TOOLSENGINE\\specific_enqueue' );
 
 require_once(__DIR__.'/admin-functions.php');
 require_once(__DIR__.'/plugin.php');
@@ -225,13 +224,6 @@ function pluginInit() {
 	UltimateFields::getInstance();
 	PostView::getInstance();
 	SmackThemeCode::getInstance();
-}
-
-function specific_enqueue($hook_suffix){
-	if( 'post.php' == $hook_suffix || 'post-new.php' == $hook_suffix ) {
-		wp_register_script('tools-engine__smack_react_script', plugins_url('assets/js/admin.js', __FILE__), array('jquery'));
-		wp_enqueue_script('tools-engine__smack_react_script');
-	}
 }
 
 register_activation_hook( __FILE__, array('Smackcoders\\TOOLSENGINE\\Plugin','activate' ));
