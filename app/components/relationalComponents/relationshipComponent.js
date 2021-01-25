@@ -131,7 +131,8 @@ export default class RelationshipComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="relationship"> <i className="fa fa-handshake-o float-left ml-3 mr-3" aria-hidden="true"></i><b>Relationship</b></label><br></br>
+                    {/* <label className="nopadding" for="relationship"> <i className="fa fa-handshake-o float-left ml-3 mr-3" aria-hidden="true"></i><b>Relationship</b></label><br></br> */}
+                    <label className="nopadding" for="relationship"> <i className="fa fa-handshake-o float-left ml-3 mr-3" aria-hidden="true"></i><b>Relationship : {(this.context.displayComponents[this.props.relationshipIndex]["relationshipLabel"] !== undefined) ? this.context.displayComponents[this.props.relationshipIndex]["relationshipLabel"] : "" }</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?

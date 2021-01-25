@@ -22,24 +22,28 @@ class SmackFieldGroup
 		return self::$instance;
 	}
 
-	public function render_group_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
+	public function render_group_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $screen, $postID){
         global $wpdb;
 		//$sub_fields = $field['sub_fields'];
+	
+		$extract_group_name = explode('wp-smack-', $smack_field_name);
+		
 		$sub_fields = array(
 			0 => array(
 					'id' => 'tools-engine-innergroup-number-ijkol',
-					'field_name' => 'number',
+					'field_name' => "number",
 					'field_label' => 'Number',
 					'field_value' => '',
 					'field_placeholder' => '',
 					'field_instructions' => '',
 					'field_prepend' => '',
 					'field_append' => '',
-					'field_page_type' => 'post'
+					'field_page_type' => 'post',
+					'field_index' => 'number-abcde',
 				),
 			1 => array(
 				'id' => 'tools-engine-innergroup-text-ijkol',
-				'field_name' => 'text',
+				'field_name' => "text",
 				'field_label' => 'Text',
 				'field_value' => '',
 				'field_placeholder' => '',
@@ -47,23 +51,51 @@ class SmackFieldGroup
 				'field_prepend' => '',
 				'field_append' => '',
 				'field_page_type' => 'post',
-				'field_limit' => ''
+				'field_limit' => '',
+				'field_index' => 'text-fghij',
 			),
 		);
+
+		$temp = 0;
+		$sub_field_array = [];
+		foreach($sub_fields as $sub_field){
+			$field_meta_key =  "wp-smack-". $extract_group_name[1]  . "_" .  $sub_field['field_name'];
+			
+			if($screen == 'user'){
+				global $user_id;
+				$field_value = get_user_meta( $user_id, $field_meta_key, true );
+			}
+			elseif($screen == 'taxonomy'){
+				$get_term_id = explode('term_', $postID);
+				$field_value = get_term_meta( $get_term_id[1], $field_meta_key, true );
+			}
+			else{
+				$field_value = get_post_meta( get_the_ID(), $field_meta_key, true );
+			}	
+
+			$sub_field_array[$temp]['id'] = "tools-engine-innergroup-" . $sub_field['field_index'];
+			$sub_field_array[$temp]['field_name'] = "wp-smack-groupField--". $extract_group_name[1] ."--". $sub_field['field_name'];         
+			$sub_field_array[$temp]['field_label'] = $sub_field['field_label'];
+			$sub_field_array[$temp]['field_value'] = $field_value;
+			$sub_field_array[$temp]['field_placeholder'] = $sub_field['field_placeholder'];
+			$sub_field_array[$temp]['field_instructions'] = $sub_field['field_instructions'];
+			$sub_field_array[$temp]['field_prepend'] = $sub_field['field_prepend'];
+			$sub_field_array[$temp]['field_append'] = $sub_field['field_append'];
+			$sub_field_array[$temp]['field_page_type'] = $sub_field['field_page_type'];
+			$sub_field_array[$temp]['field_limit'] = '';
+			
+			$temp++;
+		}
 	   
         $group_id = "tools-engine-" . $field['field_index'];
-        $number_id = "tools-engine-number-";
-		$smack_field_message = $field['message'];
-      
+		
 		?><div 
 				id="<?php echo $group_id ?>"  
 				data-label="<?php echo $smack_field_label ?>" 
 				data-page-type="<?php echo $page_type ?>"
                 data-instructions="<?php echo $smack_field_instructions ?>"
-				data-subfields="<?php echo htmlspecialchars(json_encode($sub_fields), ENT_QUOTES, 'UTF-8'); ?>">
+				data-subfields="<?php echo htmlspecialchars(json_encode($sub_field_array), ENT_QUOTES, 'UTF-8'); ?>">
 			</div>
-
-            
 		<?php
 	}
 }

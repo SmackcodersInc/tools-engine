@@ -133,7 +133,8 @@ export default class PostObjectComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="postobject"><i className="fa fa-modx float-left ml-3 mr-3" aria-hidden="true"></i> <b>Post Object</b></label><br></br>
+                    {/* <label className="nopadding" for="postobject"><i className="fa fa-modx float-left ml-3 mr-3" aria-hidden="true"></i> <b>Post Object</b></label><br></br> */}
+                    <label className="nopadding" for="postobject"><i className="fa fa-modx float-left ml-3 mr-3" aria-hidden="true"></i> <b>Post Object : {(this.context.displayComponents[this.props.postObjectIndex]["postObjectLabel"] !== undefined) ? this.context.displayComponents[this.props.postObjectIndex]["postObjectLabel"] : "" }</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
