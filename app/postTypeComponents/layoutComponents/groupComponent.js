@@ -1,8 +1,27 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
-import AppProvider from '../../provider'
-import NumberComponent from '../basicComponents/numberComponent.js';
 import TextComponent from '../basicComponents/textComponent.js';
+import NumberComponent from '../basicComponents/numberComponent.js';
+import TextAreaComponent from '../basicComponents/textareaComponent.js';
+import EmailComponent from '../basicComponents/emailComponent.js';
+import RangeComponent from '../basicComponents/rangeComponent.js';
+import UrlComponent from '../basicComponents/urlComponent.js';
+import PasswordComponent from '../basicComponents/passwordComponent.js';
+import ButtonGroupComponent from '../choiceComponents/buttonGroupComponent.js';
+import CheckboxComponent from '../choiceComponents/checkboxComponent.js';
+import RadioButtonComponent from '../choiceComponents/radioButtonComponent.js';
+import SelectComponent from '../choiceComponents/selectComponent.js';
+import TrueFalseComponent from '../choiceComponents/trueFalseComponent.js';
+import ColorPickerComponent from '../jqueryComponents/colorPickerComponent.js';
+import DateTimePickerComponent from '../jqueryComponents/dateTimePickerComponent.js';
+import DatePickerComponent from '../jqueryComponents/datePickerComponent.js';
+import TimePickerComponent from '../jqueryComponents/timePickerComponent.js';
+import LinkComponent from '../relationalComponents/linkComponent.js';
+import PostObjectComponent from '../relationalComponents/postObjectComponent.js';
+import RelationalComponent from '../relationalComponents/relationalComponent.js';
+import TaxonomyComponent from '../relationalComponents/taxonomyComponent.js';
+import UserComponent from '../relationalComponents/userComponent.js';
+import MessageComponent from '../layoutComponents/messageComponent.js';
 
 export default class GroupComponent extends Component {
     static contextType = AppContext;

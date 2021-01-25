@@ -23,7 +23,7 @@ class PostView
 									$smackSelectInst, $smackCheckboxInst, $smackRadioButtonInst, $smackButtonGroupInst, $smackTrueFalseInst, 
 									$smackLinkInst, $smackPostObjectInst, $smackPageLinkInst, $smackRelationshipInst, $smackTaxonomyInst, $smackUserInst, 
 									$smackDateInst, $smackDateTimeInst, $smackTimeInst, $smackColorInst, 
-									$smackMessageInst, $smackGroupInst;
+									$smackMessageInst, $smackGroupInst, $smackRepeaterInst;
 	public $selected_image = '';
 
 	/**
@@ -86,6 +86,7 @@ class PostView
 			self::$smackColorInst = SmackFieldColor::getInstance();
 			self::$smackMessageInst = SmackFieldMessage::getInstance();
 			self::$smackGroupInst = SmackFieldGroup::getInstance();
+			self::$smackRepeaterInst = SmackFieldRepeater::getInstance();
 			self::$instance->doHooks();
 		}
 		return self::$instance;
@@ -1147,6 +1148,9 @@ class PostView
 		}
 		if($field['type'] == 'group'){
 			self::$smackGroupInst->render_group_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $screen, $postID);
+		}
+		if($field['type'] == 'repear'){
+			self::$smackRepeaterInst->render_repeat_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $screen, $postID);
 		}
 
 		echo "</$inner_element>" . "\n";
