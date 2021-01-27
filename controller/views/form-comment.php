@@ -37,8 +37,8 @@ class Comments {
     public static function doHooks(){
         add_action( 'admin_enqueue_scripts',			array( self::$instance, 'admin_enqueue_scripts' ) );
         //add_filter('comment_form_field_comment',		array(self::$instance, 'comment_form_field_comment'), 999, 1);
-        add_action( 'edit_comment', 					array( self::$instance, 'save_comment' ), 10, 1 );
-		add_action( 'comment_post', 					array( self::$instance, 'save_comment' ), 10, 1 );
+        //add_action( 'edit_comment', 					array( self::$instance, 'save_comment' ), 10, 1 );
+		//add_action( 'comment_post', 					array( self::$instance, 'save_comment' ), 10, 1 );
     }
 
     public static function validate_page() {

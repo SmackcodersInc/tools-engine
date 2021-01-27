@@ -48,9 +48,9 @@ class Attachments {
 		}
 				
 		// actions
-		if(self::$userInst->isScreen('upload') ) {
-			add_action('admin_footer', array(self::$instance, 'admin_footer'), 0);
-		}
+		// if(self::$userInst->isScreen('upload') ) {
+		// 	add_action('admin_footer', array(self::$instance, 'admin_footer'), 0);
+		// }
 	}
 
 	public static 	function edit_attachment( $form_fields, $post ) {

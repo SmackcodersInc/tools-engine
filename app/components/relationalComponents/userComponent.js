@@ -89,7 +89,8 @@ export default class UserComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="user"> <i className="fa fa-user-circle float-left ml-3 mr-3" aria-hidden="true"></i> <b>User</b></label><br></br>
+                    {/* <label className="nopadding" for="user"> <i className="fa fa-user-circle float-left ml-3 mr-3" aria-hidden="true"></i> <b>User</b></label><br></br> */}
+                    <label className="nopadding" for="user"> <i className="fa fa-user-circle float-left ml-3 mr-3" aria-hidden="true"></i> <b>User : {(this.context.displayComponents[this.props.userIndex]["userLabel"] !== undefined) ? this.context.displayComponents[this.props.userIndex]["userLabel"] : "" }</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
