@@ -26,7 +26,7 @@ class SmackFieldRepeater
         global $wpdb;
 		//$sub_fields = $field['sub_fields'];
 	
-		$extract_group_name = explode('wp-smack-', $smack_field_name);
+		$extract_repeater_name = explode('wp-smack-', $smack_field_name);
 		
 		$sub_fields = array(
 			0 => array(
@@ -59,7 +59,7 @@ class SmackFieldRepeater
 		$temp = 0;
 		$sub_field_array = [];
 		foreach($sub_fields as $sub_field){
-			$field_meta_key =  "wp-smack-". $extract_group_name[1]  . "_" .  $sub_field['field_name'];
+			$field_meta_key =  "wp-smack-". $extract_repeater_name[1]  . "_" .  $sub_field['field_name'];
 			
 			if($screen == 'user'){
 				global $user_id;
@@ -87,10 +87,12 @@ class SmackFieldRepeater
 			$temp++;
 		}
 	   
-        $group_id = "tools-engine-" . $field['field_index'];
+        // $repeater_id = "tools-engine-" . $field['field_index'];
+		
+		$repeater_id = "tools-engine-repeater-";
 		
 		?><div 
-				id="<?php echo $group_id ?>"  
+				id="<?php echo $repeater_id ?>"  
 				data-label="<?php echo $smack_field_label ?>" 
 				data-page-type="<?php echo $page_type ?>"
                 data-instructions="<?php echo $smack_field_instructions ?>"

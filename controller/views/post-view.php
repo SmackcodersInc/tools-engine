@@ -1149,8 +1149,8 @@ class PostView
 		if($field['type'] == 'group'){
 			self::$smackGroupInst->render_group_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $screen, $postID);
 		}
-		if($field['type'] == 'repear'){
-			self::$smackRepeaterInst->render_repeat_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $screen, $postID);
+		if($field['type'] == 'repeater'){
+			self::$smackRepeaterInst->render_repeater_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $screen, $postID);
 		}
 
 		echo "</$inner_element>" . "\n";
