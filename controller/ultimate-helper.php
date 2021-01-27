@@ -11,10 +11,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	die;
 }
 
-/**
- * Class LocationRule
- * @package Smackcoders\TOOLSENGINE
- */
 class UltimateHelper
 {
 	protected static $instance = null,$plugin;

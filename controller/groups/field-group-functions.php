@@ -11,10 +11,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	die;
 }
 
-/**
- * Class LocationRule
- * @package Smackcoders\TOOLSENGINE
- */
 class FieldGroup
 {
 	protected static $instance = null,$plugin,$helperInst,$fieldInst,$postinst, $themeCodeInst;
@@ -107,7 +103,6 @@ class FieldGroup
 		$grp=self::$instance->updateFieldGroup( $fieldGroup,$url,$id);
 		$Id = $grp['ID'];
 	   
-		$required_fields = [];
 		if( !empty(wp_kses_post($_POST['ultimate_smack_fields'])) ) {
 			
 			$fields = wp_kses_post($_POST['ultimate_smack_fields']);
@@ -136,25 +131,17 @@ class FieldGroup
 								'post_parent',
 							);
 						}
-						/* if(!$newArray['ID']){
-							$newArray['ID']=$_POST['field_id'];
-						}*/
+						
 						if( !$newArray['parent'] ) {
 							$newArray['parent'] = $Id;
 						}
 					}
 					$field1=self::$fieldInst->updateField( $newArray, $specific ,$action, $i);	
-				
-					if(!empty($field1['required'])){
-						array_push($required_fields,  'wp-smack-'. $field1['_name']);
-					}	
+		
 				}
 			}	
 		}
 		
-		//$check_for_existing_required_fields = get_option('wp_smack_required_fields');
-		//update_option('wp_smack_required_fields', $required_fields);
-	
 		$field_grp_array = [];
 		$field_grp_array['title'] = $grp['title'];
 		$fields=self::$fieldInst->getFields($grp['ID']);
@@ -489,9 +476,7 @@ class FieldGroup
 								'post_parent',
 							);
 						}
-						/* if(!$newArray['ID']){
-							$newArray['ID']=$_POST['field_id'];
-						}*/
+						
 						if( !$newArray['parent'] ) {
 							$newArray['parent'] = $Id;
 						}

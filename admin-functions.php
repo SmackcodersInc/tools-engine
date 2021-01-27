@@ -142,11 +142,10 @@ class Admin
 			'Tools Engine',
 			'Tools Engine', 
 			'manage_options', 
-			'tools-engine-admin-menu',
-			array($this,'display_plugin_admin_page')	
-		);
-		add_submenu_page('tools-engine-admin-menu', 'Field Groups','Field Groups', "administrator", 'edit.php?post_type=tools-engine' );
-		add_submenu_page('tools-engine-admin-menu', 'Add New','Add New', "administrator", 'post-new.php?post_type=tools-engine' );		
+			'edit.php?post_type=tools-engine'
+			);
+		add_submenu_page('edit.php?post_type=tools-engine', 'Field Groups','Field Groups', "administrator", 'edit.php?post_type=tools-engine' );
+		add_submenu_page('edit.php?post_type=tools-engine', 'Add New','Add New', "administrator", 'post-new.php?post_type=tools-engine' );
 	}
 
 	public function display_plugin_admin_page(){
@@ -213,7 +212,7 @@ class Admin
 		}
 		$screen = get_current_screen();
 		$acceptable_screens = array('tools-engine', 'edit-tools-engine', 
-									'post', 'user', 'user-edit', 'profile', 'edit-category', 'edit-post_tag', 'product'	
+									'post', 'page', 'user', 'user-edit', 'profile', 'edit-category', 'edit-post_tag', 'product'	
 								);
 		
 		$groupInst = FieldGroup::getInstance();
@@ -233,7 +232,7 @@ class Admin
 		$acceptable_screens_arr = array_merge($acceptable_screens, $posttype);
 		
 		if($this->pluginScreenHookSuffix == $screen->id || in_array($screen->id, $acceptable_screens_arr) ){
-			wp_register_script(self::$plugin->getPluginSlug() . 'smack_react_script', plugins_url('assets/js/admin.js', __FILE__), array('jquery'));
+			wp_register_script(self::$plugin->getPluginSlug() . 'smack_react_script', plugins_url('assets/js/tools-engine.js', __FILE__), array('jquery'));
         	wp_enqueue_script(self::$plugin->getPluginSlug() . 'smack_react_script');
 			wp_enqueue_style(self::$plugin->getPluginSlug().'boostrap-css', plugins_url( 'assets/css/bootstrap.min.css',__FILE__));
 			wp_enqueue_script(self::$plugin->getPluginSlug().'bootstrap',plugins_url( 'assets/js/deps/bootstrap.min.js', __FILE__), array( 'jquery' ),'',true );

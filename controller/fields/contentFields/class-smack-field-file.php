@@ -84,7 +84,7 @@ class SmackFieldFile
 			<?php
 		}
 
-		$file_dummy_image = plugins_url("../../../assets/images/text.png", __FILE__);
+		$file_dummy_image = plugins_url("../../../assets/images/file-upload.png", __FILE__);
 
 		if(!empty($smack_field_value)){
 			global $wpdb;

@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class PostView
 {
-	protected static $instance = null,$widgetInst,$smacktypeInst,$attachInst,$comInst,$plugin,$helperInst,$groupInst,$formTaxInst,$fieldInst,$formmenuInst,$ultimatefield,$userInst;
+	protected static $instance = null,$smacktypeInst,$comInst,$plugin,$helperInst,$groupInst,$formTaxInst,$fieldInst,$ultimatefield,$userInst;
 	protected static $smackTextInst = null, $smackTextareaInst, $smackNumberInst, $smackRangeInst, $smackUrlInst, $smackPasswordInst, $smackEmailInst, 
 									$smackImageInst, $smackGalleryInst, $smackFileInst, $smackSiwygInst, $smackEmbedInst,
 									$smackSelectInst, $smackCheckboxInst, $smackRadioButtonInst, $smackButtonGroupInst, $smackTrueFalseInst, 
@@ -41,15 +41,11 @@ class PostView
 	public static function getInstance() {
 		if ( null == self::$instance ) {
 			self::$instance = new self;
-			self::$widgetInst=Widgets::getInstance();
 			self::$plugin = Plugin::getInstance();
 			self::$groupInst = FieldGroup::getInstance();
-			self::$comInst=Comments::getInstance();
 			self::$helperInst = UltimateHelper::getInstance();
 			self::$formTaxInst=Taxonomy::getInstance();
 			self::$userInst=Users::getInstance();
-			self::$formmenuInst=Taxmenu::getInstance();
-			self::$attachInst=Attachments::getInstance();
 			self::$smacktypeInst=SmackFieldtype::getInstance();
 			self::$ultimatefield=UltimateFields::getInstance();
 			self::$smackTextInst = SmackFieldText::getInstance();
@@ -966,14 +962,8 @@ class PostView
 		$smack_field_name = 'wp-smack-'. $field['_name'];
 
 		$is_required = ($field['required']) ? 'true' : 'false';
-		$check_for_required = get_option('wp_smack_required_fields_missing');
-		if(in_array($smack_field_name, $check_for_required)){
-			$required_message = 'true';
-		}else{
-			$required_message = 'false';
-		}
-		// $required_message = !empty($check_for_required) ? $check_for_required : 'false';
-	
+		$required_message = 'false';
+		
 		if($screen == 'user'){
 			global $user_id;
 			$smack_field_value = get_user_meta( $user_id, $smack_field_name, true );
@@ -1131,30 +1121,7 @@ class PostView
 			$post_id = intval($_POST['ID']);
 		}
 
-		// if(self::$instance->checkRequiredFields($post_id, 'post')){
-		// 	return;
-		// }
-		
 		self::$instance->saveFieldsMeta($post_id, 'post');
-	}
-
-	public function checkRequiredFields(){
-		$get_required_fields = get_option('wp_smack_required_fields');
-
-		$smack_required_fields_missing = [];
-		foreach($get_required_fields as $required_fields){
-			if(empty($_POST[$required_fields])){
-				array_push($smack_required_fields_missing, $required_fields);
-				$has_error = 'true';
-			}
-		}
-		update_option('wp_smack_required_fields_missing', $smack_required_fields_missing);
-		if($has_error == 'true'){
-			return true;
-		}
-		else{
-			return false;
-		}
 	}
 
 	public function saveFieldsMeta($post_id, $type){
