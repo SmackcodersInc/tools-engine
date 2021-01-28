@@ -1244,7 +1244,7 @@ class PostView
 
 	public function saveFieldsMeta($post_id, $type){
 		$get_array_keys = array_keys($_POST);
-
+	
 		foreach($get_array_keys as $all_post_values){
 			if (strpos($all_post_values, 'wp-smack-') !== false) {
 
@@ -1254,12 +1254,7 @@ class PostView
 						$result_array =  str_replace("\\" , '' , $_POST[$all_post_values]);
 						$result_array = json_decode($result_array, True);
 
-						if(strpos($all_post_values, 'wp-smack-groupField--') !== false){
-							$get_group_names = explode('--', $_POST[$all_post_values]);
-							$all_post_values = "wp-smack-". $get_group_names[1] . "_" .  $get_group_names[1];
-						}
 						// self::$instance->updateMetas($post_id, $all_post_values, $result_array, $type);
-
 						$meta_key = self::$instance->getGroupMetaKey($all_post_values);
 						self::$instance->updateMetas($post_id, $meta_key, $result_array, $type);
 					}
@@ -1274,21 +1269,18 @@ class PostView
 							$get_ids = array_column($result_array, 'id');
 						}
 						// self::$instance->updateMetas($post_id, $all_post_values, $get_ids, $type);
-					
 						$meta_key = self::$instance->getGroupMetaKey($all_post_values);
 						self::$instance->updateMetas($post_id, $meta_key, $get_ids, $type);
 					}
 					else{
 						if($_POST[$all_post_values] != strip_tags($_POST[$all_post_values])){
 							//self::$instance->updateMetas($post_id, $all_post_values, $_POST[$all_post_values], $type);
-							
 							$meta_key = self::$instance->getGroupMetaKey($all_post_values);
 							self::$instance->updateMetas($post_id, $meta_key, $_POST[$all_post_values], $type);
 						}
 						else{
 							//self::$instance->updateMetas($post_id, $all_post_values, sanitize_text_field( $_POST[$all_post_values] ), $type );
 							// self::$instance->updateMetas($post_id, $all_post_values, $_POST[$all_post_values] , $type );
-
 							$meta_key = self::$instance->getGroupMetaKey($all_post_values);
 							self::$instance->updateMetas($post_id, $meta_key, $_POST[$all_post_values] , $type );
 						}
@@ -1297,7 +1289,6 @@ class PostView
 				else{ 
 					$meta_key = self::$instance->getGroupMetaKey($all_post_values);
 					self::$instance->updateMetas($post_id, $meta_key, $_POST[$all_post_values], $type);
-
 					//self::$instance->updateMetas($post_id, $all_post_values, $_POST[$all_post_values], $type);
 				}
 			}
@@ -1308,6 +1299,11 @@ class PostView
 		if(strpos($all_post_values, 'wp-smack-groupField--') !== false){
 			$get_group_names = explode('--', $all_post_values);
 			$all_post_values = "wp-smack-". $get_group_names[1] . "_" .  $get_group_names[2];
+		}
+		elseif(strpos($all_post_values, 'wp-smack-repeaterField--') !== false){
+			$get_repeater_names = explode('--', $all_post_values);
+			$repeater_name = explode('__', $get_repeater_names[2]);
+			$all_post_values = "wp-smack-". $get_repeater_names[1] . "_" .  $repeater_name[1] . "_" . $repeater_name[0];
 		}
 		return $all_post_values;
 	}

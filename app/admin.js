@@ -937,9 +937,11 @@ document.addEventListener('DOMContentLoaded', function() {
                     <AppProvider>
                         <RepeaterComponent 
                         repeatFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                        repeatFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
                         repeatFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         repeatFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         repeatFieldFields={document.getElementById(divTagNames[i].id).getAttribute('data-subfields')}
+                        repeatRowArray={document.getElementById(divTagNames[i].id).getAttribute('data-rowArray')}
                         />
                     </AppProvider>
                             
