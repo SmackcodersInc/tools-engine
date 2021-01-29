@@ -74,7 +74,7 @@ export default class TextFieldComponent extends Component {
                         }
                     }
                 >        
-                    <label className="nopadding" for="textfield"> <svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg><b>Text Field : {(this.context.displayComponents[this.props.textFieldIndex]["textLabel"] !== undefined) ? this.context.displayComponents[this.props.textFieldIndex]["textLabel"] : "" }</b></label><br></br>
+                    <label className="nopadding" for="textfield"> <svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg><b>Text Field : {(this.context.displayGroupComponents[this.props.textFieldIndex]["textLabel"] !== undefined) ? this.context.displayGroupComponents[this.props.textFieldIndex]["textLabel"] : "" }</b></label><br></br>
                 </div>
                 
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
@@ -256,11 +256,11 @@ export default class TextFieldComponent extends Component {
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     id="textplaceholdertext" 
                                     name="textplaceholdertext" 
-                                    value={ this.context.displayComponents[this.props.textFieldIndex]["textPlaceholderText"]}
+                                    value={ this.context.displayGroupComponents[this.props.textFieldIndex]["textPlaceholderText"]}
                                     onChange={(event) => { 
-                                                            this.context.displayComponents[this.props.textFieldIndex]["textPlaceholderText"] = event.target.value; 
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Group Components", this.context.displayComponents); 
+                                                            this.context.displayGroupComponents[this.props.textFieldIndex]["textPlaceholderText"] = event.target.value; 
+                                                            this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                                                            console.log("Display Group Components", this.context.displayGroupComponents); 
                                                         }
                                             }
                                 /><br></br>
@@ -272,11 +272,11 @@ export default class TextFieldComponent extends Component {
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     id="textprepend" 
                                     name="textprepend" 
-                                    value={this.context.displayComponents[this.props.textFieldIndex]["textPrepend"]}
+                                    value={this.context.displayGroupComponents[this.props.textFieldIndex]["textPrepend"]}
                                     onChange={(event) => { 
-                                                            this.context.displayComponents[this.props.textFieldIndex]["textPrepend"] = event.target.value;
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Group Components", this.context.displayComponents); 
+                                                            this.context.displayGroupComponents[this.props.textFieldIndex]["textPrepend"] = event.target.value;
+                                                            this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                                                            console.log("Display Group Components", this.context.displayGroupComponents); 
                                                         }
                                             }
                                 /><br></br>
@@ -288,11 +288,11 @@ export default class TextFieldComponent extends Component {
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     id="textappend" 
                                     name="textappend" 
-                                    value={this.context.displayComponents[this.props.textFieldIndex]["textAppend"]}
+                                    value={this.context.displayGroupComponents[this.props.textFieldIndex]["textAppend"]}
                                     onChange={(event) => { 
-                                                            this.context.displayComponents[this.props.textFieldIndex]["textAppend"] = event.target.value; 
-                                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Group Components", this.context.displayComponents); 
+                                                            this.context.displayGroupComponents[this.props.textFieldIndex]["textAppend"] = event.target.value; 
+                                                            this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                                                            console.log("Display Group Components", this.context.displayGroupComponents); 
                                                         }
                                             }
                                 /><br></br>

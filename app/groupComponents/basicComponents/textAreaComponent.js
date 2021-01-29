@@ -73,7 +73,7 @@ export default class TextAreaComponent extends Component {
                         }
                     }
                 >
-                <label className="nopadding" for="textarea"><i className="fa fa-bars float-left ml-3 mr-3" aria-hidden="true"></i><b>Text Area : {(this.context.displayComponents[this.props.textAreaIndex]["textAreaLabel"] !== undefined) ? this.context.displayComponents[this.props.textAreaIndex]["textAreaLabel"] : ""}</b></label><br></br>
+                <label className="nopadding" for="textarea"><i className="fa fa-bars float-left ml-3 mr-3" aria-hidden="true"></i><b>Text Area : {(this.context.displayGroupComponents[this.props.textAreaIndex]["textAreaLabel"] !== undefined) ? this.context.displayGroupComponents[this.props.textAreaIndex]["textAreaLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -168,7 +168,7 @@ export default class TextAreaComponent extends Component {
                                     name="textareaname" 
                                     value={this.context.displayGroupComponents[this.props.textAreaIndex]["textAreaName"]}
                                     onClick = {(event) => {
-                                        console.log("Text Name", this.context.displayComponents[this.props.textAreaIndex]["textAreaName"]);
+                                        console.log("Text Name", this.context.displayGroupComponents[this.props.textAreaIndex]["textAreaName"]);
                                         if(this.context.displayGroupComponents[this.props.textAreaIndex]["textAreaName"] === "" || this.context.displayGroupComponents[this.props.textAreaIndex]["textAreaName"] === undefined) {
                                             this.context.displayGroupComponents[this.props.textAreaIndex]["textAreaName"] = this.context.displayGroupComponents[this.props.textAreaIndex]["textAreaLabel"].toLowerCase().replace(/ /g,"_");
                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
@@ -189,7 +189,7 @@ export default class TextAreaComponent extends Component {
                                     type="checkbox" 
                                     id="textarearequired" 
                                     name="textarearequired" 
-                                    value={this.context.displayComponents[this.props.textAreaIndex]["textAreaRequired"]}
+                                    value={this.context.displayGroupComponents[this.props.textAreaIndex]["textAreaRequired"]}
                                     onClick={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.textAreaIndex]["textAreaRequired"] = event.target.checked;
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 

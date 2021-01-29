@@ -734,7 +734,7 @@ export default class GroupComponent extends Component {
                 </div>
                 : "" }
                 {(this.state.showAdvancedView) ? 
-                <div className="container">
+                <div className="container bg-light">
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
