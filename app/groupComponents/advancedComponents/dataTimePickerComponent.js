@@ -70,7 +70,7 @@ export default class DateTimePickerComponent extends Component {
                 {"time": this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimeValueTime"]},
                 {"both": this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimeValueBoth"]} 
             ]; 
-            this.context.setDisplayComsetDisplayGroupComponentsponents(this.context.displayGroupComponents);
+            this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
         }
     }
 

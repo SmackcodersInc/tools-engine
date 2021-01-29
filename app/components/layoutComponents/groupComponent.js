@@ -5,35 +5,36 @@ import axios from 'axios';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import TextFieldComponent from '../../groupComponents/basicComponents/textComponent.js';
 import TextAreaComponent from '../../groupComponents/basicComponents/textAreaComponent.js';
-import NumberComponent from '../basicComponents/numberComponent.js';
-import RangeComponent from '../basicComponents/rangeComponent.js';
-import EmailComponent from '../basicComponents/emailComponent.js';
-import UrlComponent from '../basicComponents/urlComponent.js';
-import PasswordComponent from '../basicComponents/passwordComponent.js';
-import ImageComponent from '../contentComponents/imageComponent.js';
-import GalleryComponent from '../contentComponents/galleryComponent.js';
-import FileComponent from '../contentComponents/fileComponent.js';
-import WysiwygComponent from '../contentComponents/wysiwygComponent.js';
-import OembedComponent from '../contentComponents/oEmbedComponent.js';
-import SelectComponent from '../choiceComponents/selectComponent.js';
-import CheckboxComponent from '../choiceComponents/checkboxComponent.js';
-import RadioButtonComponent from '../choiceComponents/radioButtonComponent.js';
-import ButtonGroupComponent from '../choiceComponents/buttonGroupComponent.js';
-import TrueFalseComponent from '../choiceComponents/trueFalseComponent.js';
-import LinkComponent from '../relationalComponents/linkComponent.js';
-import PostObjectComponent from '../relationalComponents/postObjectComponent.js';
-import PageLinkComponent from '../relationalComponents/pageLinkComponent.js';
-import RelationshipComponent from '../relationalComponents/relationshipComponent.js';
-import TaxonomyComponent from '../relationalComponents/taxonomyComponent.js';
-import UserComponent from '../relationalComponents/userComponent.js';
-import GoogleMapComponent from '../jqueryComponents/googleMapComponent.js';
-import DatePickerComponent from '../jqueryComponents/datePickerComponent.js';
-import DateTimePickerComponent from '../jqueryComponents/dateTimePickerComponent.js';
-import TimePickerComponent from '../jqueryComponents/timePickerComponent.js';
-import ColorPickerComponent from '../jqueryComponents/colorPickerComponent.js';
-import MessageComponent from '../layoutComponents/messageComponent.js';
-import AccordionComponent from '../layoutComponents/accordionComponent.js';
-import TabComponent from '../layoutComponents/tabComponent.js';
+import NumberComponent from '../../groupComponents/basicComponents/numberComponent.js';
+import RangeComponent from '../../groupComponents/advancedComponents/rangeComponent.js';
+import EmailComponent from '../../groupComponents/basicComponents/emailComponent.js';
+import UrlComponent from '../../groupComponents/relationshipComponents/urlComponent.js';
+import PasswordComponent from '../../groupComponents/advancedComponents/passwordComponent.js';
+import ImageComponent from '../../groupComponents/basicComponents/imageComponent.js';
+import GalleryComponent from '../../groupComponents/basicComponents/galleryComponent.js';
+import FileComponent from '../../groupComponents/advancedComponents/fileComponent.js';
+import WysiwygComponent from '../../groupComponents/basicComponents/wysiwygComponent.js';
+import OembedComponent from '../../groupComponents/advancedComponents/oEmbedComponent.js';
+import SelectComponent from '../../groupComponents/optionComponents/selectCompoent.js';
+import CheckboxComponent from '../../groupComponents/optionComponents/checkBoxComponent.js';
+import RadioButtonComponent from '../../groupComponents/optionComponents/radioButtonComponent.js';
+import ButtonGroupComponent from '../../groupComponents/optionComponents/buttonGroupComponent.js';
+import TrueFalseComponent from '../../groupComponents/optionComponents/trueFalseComponent.js';
+import LinkComponent from '../../groupComponents/relationshipComponents/linkComponent.js';
+import PostObjectComponent from '../../groupComponents/relationshipComponents/postObjectComponent.js';
+//import PageLinkComponent from '../relationalComponents/pageLinkComponent.js';
+import RelationshipComponent from '../../groupComponents/relationshipComponents/relationshipComponent.js';
+import TaxonomyComponent from '../../groupComponents/relationshipComponents/taxonomyComponent.js';
+import UserComponent from '../../groupComponents/relationshipComponents/userComponent.js';
+//import GoogleMapComponent from '../jqueryComponents/googleMapComponent.js';
+//import DatePickerComponent from '../jqueryComponents/datePickerComponent.js';
+import DateTimePickerComponent from '../../groupComponents/advancedComponents/dataTimePickerComponent.js';
+//import TimePickerComponent from '../jqueryComponents/timePickerComponent.js';
+import ColorPickerComponent from '../../groupComponents/advancedComponents/colorPicker.js';
+import MessageComponent from '../../groupComponents/layoutComponents/messageComponent.js';
+import RepeaterComponent from '../../groupComponents/layoutComponents/repeaterComponent.js';
+//import AccordionComponent from '../layoutComponents/accordionComponent.js';
+//import TabComponent from '../layoutComponents/tabComponent.js';
 // import GroupComponent from './layoutComponents/groupComponent.js';
 // import LocationIndex from '../location/locationIndex.js';
 // import SettingsIndex from '../settings/settingsIndex.js';
@@ -251,154 +252,159 @@ export default class GroupComponent extends Component {
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Number") {
-                        this.context.displayComponents.push({"field_name": "number", "field_index": `number-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);  
+                        this.context.displayGroupComponents.push({"field_name": "number", "field_index": `number-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);  
                     }
                     if(result.draggableId === "Range") {
-                        this.context.displayComponents.push({"field_name": "range", "field_index": `range-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "range", "field_index": `range-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Email") {
-                        this.context.displayComponents.push({"field_name": "email", "field_index": `email-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "email", "field_index": `email-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Url") {
-                        this.context.displayComponents.push({"field_name": "url", "field_index": `url-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);  
+                        this.context.displayGroupComponents.push({"field_name": "url", "field_index": `url-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);  
                     }
                     if(result.draggableId === "Password") {
-                        this.context.displayComponents.push({"field_name": "password", "field_index": `password-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "password", "field_index": `password-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Image") {
-                        this.context.displayComponents.push({"field_name": "image", "field_index": `image-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "image", "field_index": `image-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Gallery") {
-                        this.context.displayComponents.push({"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "File") {
-                        this.context.displayComponents.push({"field_name": "file", "field_index": `file-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "file", "field_index": `file-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Wysiwyg") {
-                        this.context.displayComponents.push({"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "oEmbed") {
-                        this.context.displayComponents.push({"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Select") {
-                        this.context.displayComponents.push({"field_name": "select", "field_index": `select-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "select", "field_index": `select-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Checkbox") {
-                        this.context.displayComponents.push({"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Radio Button") {
-                        this.context.displayComponents.push({"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Button Group") {
-                        this.context.displayComponents.push({"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "True/False") {
-                        this.context.displayComponents.push({"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Link") {
-                        this.context.displayComponents.push({"field_name": "link", "field_index": `link-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "link", "field_index": `link-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Post Object") {
-                        this.context.displayComponents.push({"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Page Link") {
-                        this.context.displayComponents.push({"field_name": "pagelink", "field_index": `pagelink-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "pagelink", "field_index": `pagelink-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Relationship") {
-                        this.context.displayComponents.push({"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Taxonomy") {
-                        this.context.displayComponents.push({"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "User") {
-                        this.context.displayComponents.push({"field_name": "user", "field_index": `user-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "user", "field_index": `user-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Google Map") {
-                        this.context.displayComponents.push({"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Date Picker") {
-                        this.context.displayComponents.push({"field_name": "datepicker", "field_index": `datepicker-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "datepicker", "field_index": `datepicker-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "DateTime Picker") {
-                        this.context.displayComponents.push({"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Time Picker") {
-                        this.context.displayComponents.push({"field_name": "timepicker", "field_index": `timepicker-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "timepicker", "field_index": `timepicker-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Color Picker") {
-                        this.context.displayComponents.push({"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Message") {
-                        this.context.displayComponents.push({"field_name": "message", "field_index": `message-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "message", "field_index": `message-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Accordion") {
-                        this.context.displayComponents.push({"field_name": "accordion", "field_index": `accordion-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "accordion", "field_index": `accordion-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Tab") {
-                        this.context.displayComponents.push({"field_name": "tab", "field_index": `tab-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "tab", "field_index": `tab-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Group") {
-                        this.context.displayComponents.push({"field_name": "group", "field_index": `group-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.push({"field_name": "group", "field_index": `group-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
+                    }
+                    if(result.draggableId === "Repeater") {
+                        this.context.displayGroupComponents.push({"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                 }
 
@@ -415,154 +421,159 @@ export default class GroupComponent extends Component {
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Number") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "number", "field_index": `number-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "number", "field_index": `number-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Range") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "range", "field_index": `range-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "range", "field_index": `range-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Email") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "email", "field_index": `email-${this.makeid(5)}`});
-                        this.context.setDisplayComponents(this.context.displayComponents);  
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "email", "field_index": `email-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);  
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Url") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "url", "field_index": `url-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "url", "field_index": `url-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Password") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "password", "field_index": `url-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);  
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "password", "field_index": `url-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);  
                     }
                     if(result.draggableId === "Image") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "image", "field_index": `image-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "image", "field_index": `image-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Gallery") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "File") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "file", "field_index": `file-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "file", "field_index": `file-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Wysiwyg") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "oEmbed") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Select") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "select", "field_index": `select-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "select", "field_index": `select-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Checkbox") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Radio Button") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Button Group") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "True/False") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Link") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "link", "field_index": `link-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "link", "field_index": `link-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Post Object") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Page Link") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "pagelink", "field_index": `pagelink-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "pagelink", "field_index": `pagelink-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Relationship") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Taxonomy") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "User") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "user", "field_index": `user-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "user", "field_index": `user-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Google Map") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Date Picker") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "datepicker", "field_index": `datepicker-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "datepicker", "field_index": `datepicker-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "DateTime Picker") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Time Picker") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "timepicker", "field_index": `timepicker-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "timepicker", "field_index": `timepicker-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Color Picker") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Message") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "message", "field_index": `message-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "message", "field_index": `message-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Accordion") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "accordion", "field_index": `accordion-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "accordion", "field_index": `accordion-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Tab") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "tab", "field_index": `tab-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "tab", "field_index": `tab-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Group") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "group", "field_index": `group-${this.makeid(5)}` });
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "group", "field_index": `group-${this.makeid(5)}` });
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                        console.log("Context Display Group Components", this.context.displayGroupComponents);
+                    }
+                    if(result.draggableId === "Repeater") {
+                        this.context.displayGroupComponents.push({"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`});
+                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
+                        console.log("Context Display Components", this.context.displayGroupComponents); 
                     }
                     
                 }
@@ -958,7 +969,7 @@ export default class GroupComponent extends Component {
                                             </li>
                                             <li class="nav-item mr-2">
                                                 {/* <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Accordion"]), selected1: getItems(["Group", "Tab"]) }); }}>Layout</a> */}
-                                                <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Group"]) }); }}>Layout</a>
+                                                <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message","Repeater"]) }); }}>Layout</a>
                                             </li>
                                         </ul>
                                     </div>
@@ -1007,13 +1018,14 @@ export default class GroupComponent extends Component {
                                                                         {(item.content === "User") ? <i className="fa fa-user-circle float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} 
                                                                         {(item.content === "Google Map") ? <svg className="float-left mr-2 ml-3" xmlns="http://www.w3.org/2000/svg" width="15" height="18" viewBox="0 0 26 26" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg> :""}
                                                                         {(item.content === "Date Picker") ? <i className="fa fa-calendar float-left mt-1 ml-3 mr-4" aria-hidden="true"></i> :""}
-                                                                        {(item.content === "Date Time Picker") ? <i className="fa fa-clock-o float-left mr-3 py-1" aria-hidden="true"></i> :""}
+                                                                        {(item.content === "DateTime Picker") ? <i className="fa fa-clock-o float-left mr-3 py-1" aria-hidden="true"></i> :""}
                                                                         {(item.content === "Time Picker") ? <i className="fa fa-hourglass-half float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""} 
                                                                         {(item.content === "Color Picker") ? <i className="fa fa-paint-brush float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""}
                                                                         {(item.content === "Message") ? <i className="fa fa-commenting float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""}
                                                                         {(item.content === "Accordion") ? <i className="fa fa-caret-square-o-down float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""}
                                                                         {(item.content === "Tab") ? <i className="fa fa-window-restore float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} 
-                                                                        {(item.content === "Group") ? <i className="fa fa-users float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} 
+                                                                        {/* {(item.content === "Group") ? <i className="fa fa-users float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}  */}
+                                                                        {(item.content === "Repeater") ? <i className="fa fa-users float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""} 
                                                                         {(item.content === "Gallery") ? <i className="fa fa-camera float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}  
                                                                         {item.content}
                                                                     </div>
@@ -1078,7 +1090,9 @@ export default class GroupComponent extends Component {
                                                                         (component.field_name === "message") ? <MessageComponent messageIndex={index}/> : 
                                                                         (component.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
                                                                         (component.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
-                                                                        (component.field_name === "group") ? <GroupComponent groupFieldIndex={index}/> : "" }
+                                                                        (component.field_name === "repeater") ? <RepeaterComponent repeaterFieldIndex={index}/> : 
+                                                                        //(component.field_name === "group") ? <GroupComponent groupFieldIndex={index}/> : 
+                                                                        "" }
 
                                                                     </div>
                                                                 )}
