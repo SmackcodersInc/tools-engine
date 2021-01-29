@@ -127,7 +127,8 @@ export default class TaxonomyComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="taxonomy"><i className="fa fa-share-alt float-left ml-3 mr-3" aria-hidden="true"></i><b>Taxonomy</b></label><br></br>
+                    {/* <label className="nopadding" for="taxonomy"><i className="fa fa-share-alt float-left ml-3 mr-3" aria-hidden="true"></i><b>Taxonomy </b></label><br></br> */}
+                    <label className="nopadding" for="taxonomy"><i className="fa fa-share-alt float-left ml-3 mr-3" aria-hidden="true"></i><b>Taxonomy : {(this.context.displayComponents[this.props.taxonomyIndex]["taxonomyLabel"] !== undefined) ? this.context.displayComponents[this.props.taxonomyIndex]["taxonomyLabel"] : "" } </b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?

@@ -72,6 +72,29 @@ class UltimateFields
 			'post_parent'	=> $field['parent'],
 			'menu_order'	=> $i,
 		);
+
+		// if($field['type'] == 'group'){
+		// 	$subArray = array();
+		// 	$j = 0;
+		// 	foreach($field['sub_fields'] as $sub_field){
+		// 		foreach($sub_field as $key2 => $value2) {	
+		// 			$subArray[$key2] = $value2;		 
+		// 		}
+				
+		// 		$specific = false;
+		// 		$save = self::$helperInst->formattedVar( $subArray, 'save' );							
+			
+		// 		if( $save == 'meta' ) {
+		// 			$specific = array(
+		// 				'menu_order',
+		// 				'post_parent',
+		// 			);
+		// 		}
+
+		// 		self::$instance->updateField( $subArray, $specific ,$action, $j);	
+		// 		$j++;
+		// 	}
+		// }
        
 		if( $specific ) {
 			$specific[] = 'ID';

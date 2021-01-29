@@ -363,6 +363,11 @@ export default class ModalComponent extends Component {
                         this.context.setDisplayComponents(this.context.displayComponents); 
                         console.log("Context Display Components", this.context.displayComponents); 
                     }
+                    if(result.draggableId === "Repeater") {
+                        this.context.displayComponents.push({"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`});
+                        this.context.setDisplayComponents(this.context.displayComponents); 
+                        console.log("Context Display Components", this.context.displayComponents); 
+                    }
                 }
 
                 else {
@@ -528,7 +533,11 @@ export default class ModalComponent extends Component {
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Context Display Components", this.context.displayComponents);
                     }
-                    
+                    if(result.draggableId === "Repeater") {
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}` });
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Context Display Components", this.context.displayComponents);
+                    }
                 }
       
     
@@ -2094,7 +2103,7 @@ export default class ModalComponent extends Component {
                                                 </li>
                                                 <li class="nav-item">
                                                     {/* <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Accordion", "Tab", "Group"])}); }}>Layout</a> */}
-                                                    <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Group"])}); }}>Layout</a>
+                                                    <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Group", "Repeater"])}); }}>Layout</a>
                                                 </li>
                                             </ul>
                                         </div>
@@ -2150,6 +2159,7 @@ export default class ModalComponent extends Component {
                                                                 {(item.content === "Accordion") ? <i className="fa fa-caret-square-o-down float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""}
                                                                 {(item.content === "Tab") ? <i className="fa fa-window-restore float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
                                                                 {(item.content === "Group") ? <i className="fa fa-users float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} 
+                                                                {(item.content === "Repeater") ? <i className="fa fa-users float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} 
                                                                 {(item.content === "Gallery") ? <i className="fa fa-camera float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} 
                                                                 {item.content}
                                                                     </div>
@@ -2216,7 +2226,8 @@ export default class ModalComponent extends Component {
                                                                     (component.field_name === "message") ? <MessageComponent messageIndex={index}/> : 
                                                                     (component.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
                                                                     (component.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
-                                                                    (component.field_name === "group") ? <GroupComponent groupFieldIndex={index}/> : "" }
+                                                                    (component.field_name === "group") ? <GroupComponent groupFieldIndex={index}/> :
+                                                                    (component.field_name === "repeater") ? <GroupComponent repeaterFieldIndex={index}/> : "" }
 
                                                                 </div>
                                                             )}

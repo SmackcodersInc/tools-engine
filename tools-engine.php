@@ -187,19 +187,14 @@ foreach ($basicFieldsViewExtensions as $basicFielViewExtensionVal) {
 	require_once $basicFielViewExtensionVal;
 }
 
-$choiceFieldsViewExtensions = glob(__DIR__ . '/controller/fields/choiceFields/*.php');
-foreach ($choiceFieldsViewExtensions as $choiceFielViewExtensionVal) {
+$optionsFieldsViewExtensions = glob(__DIR__ . '/controller/fields/optionsFields/*.php');
+foreach ($optionsFieldsViewExtensions as $choiceFielViewExtensionVal) {
 	require_once $choiceFielViewExtensionVal;
 }
 
-$contentFieldsViewExtensions = glob(__DIR__ . '/controller/fields/contentFields/*.php');
-foreach ($contentFieldsViewExtensions as $contentFielViewExtensionVal) {
+$advancedFieldsViewExtensions = glob(__DIR__ . '/controller/fields/advancedFields/*.php');
+foreach ($advancedFieldsViewExtensions as $contentFielViewExtensionVal) {
 	require_once $contentFielViewExtensionVal;
-}
-
-$jqueryFieldsViewExtensions = glob(__DIR__ . '/controller/fields/jqueryFields/*.php');
-foreach ($jqueryFieldsViewExtensions as $jqueryFielViewExtensionVal) {
-	require_once $jqueryFielViewExtensionVal;
 }
 
 $layoutFieldsViewExtensions = glob(__DIR__ . '/controller/fields/layoutFields/*.php');
@@ -207,8 +202,8 @@ foreach ($layoutFieldsViewExtensions as $layoutFielViewExtensionVal) {
 	require_once $layoutFielViewExtensionVal;
 }
 
-$relationalFieldsViewExtensions = glob(__DIR__ . '/controller/fields/relationalFields/*.php');
-foreach ($relationalFieldsViewExtensions as $relationalFielViewExtensionVal) {
+$relationshipFieldsViewExtensions = glob(__DIR__ . '/controller/fields/relationshipFields/*.php');
+foreach ($relationshipFieldsViewExtensions as $relationalFielViewExtensionVal) {
 	require_once $relationalFielViewExtensionVal;
 }
 
