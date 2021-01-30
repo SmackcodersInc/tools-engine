@@ -11,6 +11,8 @@ export default class AppProviderFields extends Component {
     url: "",
     fieldIdArray: [0],
     displayComponents: [],
+    displayGroupComponents: [],
+    displayRepeaterComponents:[],
     inputValue: "",
     groupFields: [],
 
@@ -215,6 +217,12 @@ export default class AppProviderFields extends Component {
     },
     setDisplayComponents: (componentsDisplay) => {
       this.setState({displayComponents: componentsDisplay});
+    },
+    setDisplayGroupComponents: (componentsGroupDisplay) => {
+      this.setState({displayGroupComponents: componentsGroupDisplay});
+    },
+    setDisplayRepeaterComponents: (componentsRepeaterDisplay) => {
+      this.setState({displayRepeaterComponents: componentsRepeaterDisplay});
     },
     setInputValue: (valueInput) => {
       this.setState({inputValue: valueInput});
