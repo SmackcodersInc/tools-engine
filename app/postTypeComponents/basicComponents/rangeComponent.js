@@ -8,47 +8,55 @@ export default class RangeComponent extends Component {
     constructor(props) {
         super(props);
         this.state = {
-            rangeFieldLabel: this.props.rangeFieldLabel,
-            rangeFieldName: this.props.rangeFieldName,
-            rangeFieldValue: this.props.rangeFieldValue,
+            rangeFieldData: JSON.parse(this.props.rangeFieldParams),
             minimumRange: 0,
             maximumRange: 100,
-            rangeFieldInstructions: this.props.rangeFieldInstructions,                
-            rangeFieldPrepend: (this.props.rangeFieldPrepend == null || this.props.rangeFieldPrepend == '<empty string>') ? "" : this.props.rangeFieldPrepend,
-            rangeFieldAppend: (this.props.rangeFieldAppend == null || this.props.rangeFieldAppend == '<empty string>') ? "" : this.props.rangeFieldAppend, 
-            rangeFieldPageType: this.props.rangeFieldPageType,               
         }    
     }
 
     render() {
         {console.log("Inside Range Field")}
         return(
-            (this.state.rangeFieldPageType === "post") ?
+            (this.state.rangeFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="range">
-                <label style={{fontWeight: "bold"}} for="range">{this.state.rangeFieldLabel}</label><br></br>                
-                {(this.state.rangeFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.rangeFieldInstructions}</p> : ""}
+                <label style={{fontWeight: "bold"}} for="range">{this.state.rangeFieldData.field_label}</label><br></br>                
+                {(this.state.rangeFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.rangeFieldData.field_instructions}</p> : ""}
                 <div className="d-flex">
-                    {(this.state.rangeFieldPrepend) !== "" ?
-                        <div className="mt-2 mr-2">{this.state.rangeFieldPrepend}</div>
+                    {(this.state.rangeFieldData.field_prepend) !== "" ?
+                        <div className="mt-2 mr-2">{this.state.rangeFieldData.field_prepend}</div>
                     : ""
                     }
-                    <input className="form-control range-width" type="range" id="range" min={this.state.minimumRange} max={this.state.maximumRange} name={this.state.rangeFieldName} value={this.state.rangeFieldValue} onChange={(event)=>{this.setState({rangeFieldValue: event.target.value}); }} />                
-                    <input className="form-control number-width" type="number" value={this.state.rangeFieldValue} onChange={(event)=>{this.setState({rangeFieldValue: event.target.value}); }}/>                
-                    {(this.state.rangeFieldAppend) !== "" ?
-                        <div className="mt-2 ml-2">{this.state.rangeFieldAppend}</div>
+                    <input 
+                        className="form-control range-width" 
+                        type="range" 
+                        id="range" 
+                        min={this.state.minimumRange} 
+                        max={this.state.maximumRange} 
+                        name={this.state.rangeFieldData.field_name} 
+                        value={this.state.rangeFieldData.field_value} 
+                        onChange={(event)=>{this.state.rangeFieldData.field_value = event.target.value; this.setState({rangeFieldData: this.state.rangeFieldData}); }} 
+                    />                
+                    <input 
+                        className="form-control number-width" 
+                        type="number" 
+                        value={this.state.rangeFieldData.field_value} 
+                        onChange={(event)=>{this.state.rangeFieldData.field_value = event.target.value; this.setState({rangeFieldData: this.state.rangeFieldData}); }} 
+                    />                
+                    {(this.state.rangeFieldData.field_append) !== "" ?
+                        <div className="mt-2 ml-2">{this.state.rangeFieldData.field_append}</div>
                     : ""
                     }
                 </div>
             </div>
             :
-            (this.state.rangeFieldPageType === "user") ?
+            (this.state.rangeFieldData.field_pagetype === "user") ?
             <table className="form-table">
                 <tr>
-                    <th style={{fontWeight: "bold"}} for="range">{this.state.rangeFieldLabel}</th>                
-                    {(this.state.rangeFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.rangeFieldInstructions}</p> : ""}
+                    <th style={{fontWeight: "bold"}} for="range">{this.state.rangeFieldData.field_label}</th>                
+                    {(this.state.rangeFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.rangeFieldData.field_instructions}</p> : ""}
                     <td className="d-flex">
-                        {(this.state.rangeFieldPrepend) !== "" ?
-                            <div className="mt-2 mr-2">{this.state.rangeFieldPrepend}</div>
+                        {(this.state.rangeFieldData.field_prepend) !== "" ?
+                            <div className="mt-2 mr-2">{this.state.rangeFieldData.field_prepend}</div>
                         : ""
                         }
                         <input 
@@ -57,51 +65,65 @@ export default class RangeComponent extends Component {
                             id="range" 
                             min={this.state.minimumRange} 
                             max={this.state.maximumRange} 
-                            name={this.state.rangeFieldName} 
-                            value={this.state.rangeFieldValue} 
-                            onChange={(event)=>{this.setState({rangeFieldValue: event.target.value}); }} 
+                            name={this.state.rangeFieldData.field_name} 
+                            value={this.state.rangeFieldData.field_value} 
+                            onChange={(event)=>{this.state.rangeFieldData.field_value = event.target.value; this.setState({rangeFieldData: this.state.rangeFieldData}); }} 
                         />               
                         <input 
                             size="5"
                             className="ml-2"
                             type="number" 
-                            value={this.state.rangeFieldValue} 
-                            onChange={(event)=>{this.setState({rangeFieldValue: event.target.value}); }}
+                            value={this.state.rangeFieldData.field_value} 
+                            onChange={(event)=>{this.state.rangeFieldData.field_value = event.target.value; this.setState({rangeFieldData: this.state.rangeFieldData}); }} 
                         />
-                        {(this.state.rangeFieldAppend) !== "" ?
-                            <div className="mt-2 ml-2">{this.state.rangeFieldAppend}</div>
+                        {(this.state.rangeFieldData.field_append) !== "" ?
+                            <div className="mt-2 ml-2">{this.state.rangeFieldData.field_append}</div>
                         : ""
                         } 
                    </td>
                 </tr>
             </table>
             :
-            (this.state.rangeFieldPageType === "taxonomy") ?
+            (this.state.rangeFieldData.field_pagetype === "taxonomy") ?
             <div className="tools-engine mb-3" id="range">
-                <label style={{fontWeight: "bold"}} for="range">{this.state.rangeFieldLabel}</label>               
-                {(this.state.rangeFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.rangeFieldInstructions}</p> : ""}
+                <label style={{fontWeight: "bold"}} for="range">{this.state.rangeFieldData.field_label}</label>               
+                {(this.state.rangeFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.rangeFieldData.field_instructions}</p> : ""}
                 <div className="d-flex">
-                    {(this.state.rangeFieldPrepend) !== "" ?
-                        <div className="mt-2 mr-2">{this.state.rangeFieldPrepend}</div>
+                    {(this.state.rangeFieldData.field_prepend) !== "" ?
+                        <div className="mt-2 mr-2">{this.state.rangeFieldData.field_prepend}</div>
                     : ""
                     }
-                    <input width="20" type="range" id="range" min={this.state.minimumRange} max={this.state.maximumRange} name={this.state.rangeFieldName} value={this.state.rangeFieldValue} onChange={(event)=>{this.setState({rangeFieldValue: event.target.value}); }} />                
-                    <input className="form-control ml-2" type="number" style={{width:"3.9em"}} value={this.state.rangeFieldValue} onChange={(event)=>{this.setState({rangeFieldValue: event.target.value}); }}/>
-                    {(this.state.rangeFieldAppend) !== "" ?
-                        <div className="mt-2 ml-2">{this.state.rangeFieldAppend}</div>
+                    <input 
+                        width="20" 
+                        type="range" 
+                        id="range" 
+                        min={this.state.minimumRange} 
+                        max={this.state.maximumRange} 
+                        name={this.state.rangeFieldData.field_name} 
+                        value={this.state.rangeFieldData.field_value} 
+                        onChange={(event)=>{this.state.rangeFieldData.field_value = event.target.value; this.setState({rangeFieldData: this.state.rangeFieldData}); }} 
+                    />                
+                    <input 
+                        className="form-control ml-2" 
+                        type="number" style={{width:"3.9em"}} 
+                        value={this.state.rangeFieldData.field_value} 
+                        onChange={(event)=>{this.state.rangeFieldData.field_value = event.target.value; this.setState({rangeFieldData: this.state.rangeFieldData}); }} 
+                    />
+                    {(this.state.rangeFieldData.field_append) !== "" ?
+                        <div className="mt-2 ml-2">{this.state.rangeFieldData.field_append}</div>
                     : ""
                     }
                 </div>
             </div>
             :
-            (this.state.rangeFieldPageType === "taxonomy-edit") ?
+            (this.state.rangeFieldData.field_pagetype === "taxonomy-edit") ?
             <table className="form-table">
                 <tr>
-                    <th style={{fontWeight: "bold"}} for="range">{this.state.rangeFieldLabel}</th>                
-                    {(this.state.rangeFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.rangeFieldInstructions}</p> : ""}
+                    <th style={{fontWeight: "bold"}} for="range">{this.state.rangeFieldData.field_label}</th>                
+                    {(this.state.rangeFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.rangeFieldData.field_instructions}</p> : ""}
                     <td className="d-flex">
-                        {(this.state.rangeFieldPrepend) !== "" ?
-                            <div className="mt-2 mr-2">{this.state.rangeFieldPrepend}</div>
+                        {(this.state.rangeFieldData.field_prepend) !== "" ?
+                            <div className="mt-2 mr-2">{this.state.rangeFieldData.field_prepend}</div>
                         : ""
                         }
                         <input 
@@ -110,19 +132,19 @@ export default class RangeComponent extends Component {
                             id="range" 
                             min={this.state.minimumRange} 
                             max={this.state.maximumRange} 
-                            name={this.state.rangeFieldName} 
-                            value={this.state.rangeFieldValue} 
-                            onChange={(event)=>{this.setState({rangeFieldValue: event.target.value}); }} 
+                            name={this.state.rangeFieldData.field_name} 
+                            value={this.state.rangeFieldData.field_value} 
+                            onChange={(event)=>{this.state.rangeFieldData.field_value = event.target.value; this.setState({rangeFieldData: this.state.rangeFieldData}); }} 
                         />               
                         <input 
                             style={{width:"3.9em"}}
                             className="ml-2"
                             type="number" 
-                            value={this.state.rangeFieldValue} 
-                            onChange={(event)=>{this.setState({rangeFieldValue: event.target.value}); }}
+                            value={this.state.rangeFieldData.field_value} 
+                            onChange={(event)=>{this.state.rangeFieldData.field_value = event.target.value; this.setState({rangeFieldData: this.state.rangeFieldData}); }} 
                         />
-                        {(this.state.rangeFieldAppend) !== "" ?
-                            <div className="mt-2 ml-2">{this.state.rangeFieldAppend}</div>
+                        {(this.state.rangeFieldData.field_append) !== "" ?
+                            <div className="mt-2 ml-2">{this.state.rangeFieldData.field_append}</div>
                         : ""
                         }         
                    </td>   

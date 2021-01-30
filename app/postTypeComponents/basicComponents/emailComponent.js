@@ -8,27 +8,20 @@ export default class EmailComponent extends Component {
     constructor(props) {
         super(props);
         this.state = {
-            emailFieldLabel: this.props.emailFieldLabel,
-            emailFieldName: this.props.emailFieldName,
-            emailFieldValue: this.props.emailFieldValue,
-            emailFieldPlaceholder: this.props.emailFieldPlaceholder,
-            emailFieldInstructions: this.props.emailFieldInstructions,             
-            emailFieldPrepend: (this.props.emailFieldPrepend == null || this.props.emailFieldPrepend == '<empty string>') ? "" : this.props.emailFieldPrepend, 
-            emailFieldAppend: (this.props.emailFieldAppend == null || this.props.emailFieldAppend == '<empty string>') ? "" : this.props.emailFieldAppend, 
-            emailFieldPageType: this.props.emailFieldPageType,             
+            emailFieldData: JSON.parse(this.props.emailFieldParams),
         }    
     }
 
     calculatePrependWidth(){ 
-        return (this.state.emailFieldPrepend.length + 1) * 12;
+        return (this.state.emailFieldData.field_prepend.length + 1) * 12;
     }
 
     calculateAppendWidth(){
-        return (this.state.emailFieldAppend.length + 1) * 14;
+        return (this.state.emailFieldData.field_append.length + 1) * 14;
     }
 
     getClassName(){
-        if(this.state.emailFieldPrepend !== "" || this.state.emailFieldAppend !== ""){
+        if(this.state.emailFieldData.field_prepend !== "" || this.state.emailFieldData.field_append !== ""){
             return "d-flex";
         }
         else{
@@ -39,16 +32,16 @@ export default class EmailComponent extends Component {
     render() {
         {console.log("Inside Email Field")}
         return(
-            (this.state.emailFieldPageType === "post") ?
+            (this.state.emailFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="email">
-                <label style={{fontWeight: "bold"}} for="email">{this.state.emailFieldLabel}</label><br></br>                
-                {(this.state.emailFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.emailFieldInstructions}</p> : ""}
+                <label style={{fontWeight: "bold"}} for="email">{this.state.emailFieldData.field_label}</label><br></br>                
+                {(this.state.emailFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.emailFieldData.field_instructions}</p> : ""}
                 
                 <div className={this.getClassName()}>
                     
-                    {(this.state.emailFieldPrepend) !== "" ?
+                    {(this.state.emailFieldData.field_prepend) !== "" ?
                         <div>
-                            <input className="form-control" type="text" placeholder={this.state.emailFieldPrepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
+                            <input className="form-control" type="text" placeholder={this.state.emailFieldData.field_prepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
                         </div>
                     : ""
                     }
@@ -57,46 +50,46 @@ export default class EmailComponent extends Component {
                         className="form-control" 
                         type="email" 
                         id="email" 
-                        name={this.state.emailFieldName} 
-                        value={this.state.emailFieldValue} 
-                        placeholder={this.state.emailFieldPlaceholder} 
-                        onChange={(event)=>{this.setState({emailFieldValue: event.target.value}); }} 
+                        name={this.state.emailFieldData.field_name} 
+                        value={this.state.emailFieldData.field_value} 
+                        placeholder={this.state.emailFieldData.field_placeholder} 
+                        onChange={(event)=>{this.state.emailFieldData.field_value = event.target.value; this.setState({emailFieldData: this.state.emailFieldData}); }} 
                     />    
 
-                    {(this.state.emailFieldAppend) !== "" ?
+                    {(this.state.emailFieldData.field_append) !== "" ?
                         <div>
-                            <input className="form-control" type="text" placeholder={this.state.emailFieldAppend} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
+                            <input className="form-control" type="text" placeholder={this.state.emailFieldData.field_append} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
                         </div>
                     : ""
                     }
                 </div>                
             </div>
             :
-            (this.state.emailFieldPageType === "user") ?
+            (this.state.emailFieldData.field_pagetype === "user") ?
             <table className="form-table">
                 <tr>
-                    <th style={{fontWeight: "bold"}} for="email">{this.state.emailFieldLabel}</th>                
-                    {(this.state.emailFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.emailFieldInstructions}</p> : ""}
+                    <th style={{fontWeight: "bold"}} for="email">{this.state.emailFieldData.field_label}</th>                
+                    {(this.state.emailFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.emailFieldData.field_instructions}</p> : ""}
                     <td className={this.getClassName()}>
                         
-                        {(this.state.emailFieldPrepend) !== "" ?
+                        {(this.state.emailFieldData.field_prepend) !== "" ?
                             <div>
-                                <input className="form-control" type="text" placeholder={this.state.emailFieldPrepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
+                                <input className="form-control" type="text" placeholder={this.state.emailFieldData.field_prepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
                             </div>
                         : ""
                         }
                         <input 
-                            size={(this.state.emailFieldPrepend !== "" && this.state.emailFieldAppend !== "") ? "27":(this.state.emailFieldPrepend !== "" || this.state.emailFieldAppend !== "")?"34": "40"}
+                            size={(this.state.emailFieldData.field_prepend !== "" && this.state.emailFieldData.field_append !== "") ? "27":(this.state.emailFieldData.field_prepend !== "" || this.state.emailFieldData.field_append !== "")?"34": "40"}
                             type="email" 
                             id="email" 
-                            name={this.state.emailFieldName} 
-                            value={this.state.emailFieldValue} 
-                            placeholder={this.state.emailFieldPlaceholder} 
-                            onChange={(event)=>{this.setState({emailFieldValue: event.target.value}); }} 
+                            name={this.state.emailFieldData.field_name} 
+                            value={this.state.emailFieldData.field_value} 
+                            placeholder={this.state.emailFieldData.field_placeholder} 
+                            onChange={(event)=>{this.state.emailFieldData.field_value = event.target.value; this.setState({emailFieldData: this.state.emailFieldData}); }} 
                         /> 
-                        {(this.state.emailFieldAppend) !== "" ?
+                        {(this.state.emailFieldData.field_append) !== "" ?
                             <div>
-                                <input className="form-control" type="text" placeholder={this.state.emailFieldAppend} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
+                                <input className="form-control" type="text" placeholder={this.state.emailFieldData.field_append} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
                             </div>
                         : ""
                         }          
@@ -104,61 +97,61 @@ export default class EmailComponent extends Component {
                 </tr>
             </table>
             :
-            (this.state.emailFieldPageType === "taxonomy") ?
+            (this.state.emailFieldData.field_pagetype === "taxonomy") ?
             <div className="tools-engine mb-3" id="email">
-                <label style={{fontWeight: "bold"}} for="email">{this.state.emailFieldLabel}</label>               
-                {(this.state.emailFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.emailFieldInstructions}</p> : ""}
+                <label style={{fontWeight: "bold"}} for="email">{this.state.emailFieldData.field_label}</label>               
+                {(this.state.emailFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.emailFieldData.field_instructions}</p> : ""}
                 <div className={this.getClassName()}>
                     
-                    {(this.state.emailFieldPrepend) !== "" ?
+                    {(this.state.emailFieldData.field_prepend) !== "" ?
                         <div>
-                            <input className="form-control" type="text" placeholder={this.state.emailFieldPrepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
+                            <input className="form-control" type="text" placeholder={this.state.emailFieldData.field_prepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
                         </div>
                     : ""
                     }
                     <input 
-                        size={(this.state.emailFieldPrepend !== "" && this.state.emailFieldAppend !== "") ? "23":(this.state.emailFieldPrepend !== "" || this.state.emailFieldAppend !== "")?"29": "35"}
+                        size={(this.state.emailFieldData.field_prepend !== "" && this.state.emailFieldData.field_append !== "") ? "23":(this.state.emailFieldData.field_prepend !== "" || this.state.emailFieldData.field_append !== "")?"29": "35"}
                         type="email" 
                         id="email" 
-                        name={this.state.emailFieldName} 
-                        value={this.state.emailFieldValue} 
-                        placeholder={this.state.emailFieldPlaceholder} 
-                        onChange={(event)=>{this.setState({emailFieldValue: event.target.value}); }} 
+                        name={this.state.emailFieldData.field_name} 
+                        value={this.state.emailFieldData.field_value} 
+                        placeholder={this.state.emailFieldData.field_placeholder} 
+                        onChange={(event)=>{this.state.emailFieldData.field_value = event.target.value; this.setState({emailFieldData: this.state.emailFieldData}); }} 
                     /> 
-                     {(this.state.emailFieldAppend) !== "" ?
+                     {(this.state.emailFieldData.field_append) !== "" ?
                         <div>
-                            <input className="form-control" type="text" placeholder={this.state.emailFieldAppend} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
+                            <input className="form-control" type="text" placeholder={this.state.emailFieldData.field_append} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
                         </div>
                     : ""
                     }
                 </div>                
             </div>
             :
-            (this.state.emailFieldPageType === "taxonomy-edit") ?
+            (this.state.emailFieldData.field_pagetype === "taxonomy-edit") ?
             <table className="form-table">
                 <tr>
-                    <th style={{fontWeight: "bold"}} for="email">{this.state.emailFieldLabel}</th>                
-                    {(this.state.emailFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.emailFieldInstructions}</p> : ""}
+                    <th style={{fontWeight: "bold"}} for="email">{this.state.emailFieldData.field_label}</th>                
+                    {(this.state.emailFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.emailFieldData.field_instructions}</p> : ""}
                         <td className={this.getClassName()}>
                         
-                            {(this.state.emailFieldPrepend) !== "" ?
+                            {(this.state.emailFieldData.field_prepend) !== "" ?
                                 <div>
-                                    <input className="form-control" type="text" placeholder={this.state.emailFieldPrepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
+                                    <input className="form-control" type="text" placeholder={this.state.emailFieldData.field_prepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
                                 </div>
                             : ""
                             }
                             <input 
-                                size={(this.state.emailFieldPrepend !== "" && this.state.emailFieldAppend !== "") ? "52":(this.state.emailFieldPrepend !== "" || this.state.emailFieldAppend !== "")?"59": "65"}
+                                size={(this.state.emailFieldData.field_prepend !== "" && this.state.emailFieldData.field_append !== "") ? "52":(this.state.emailFieldData.field_prepend !== "" || this.state.emailFieldData.field_append !== "")?"59": "65"}
                                 type="email" 
                                 id="email" 
-                                name={this.state.emailFieldName} 
-                                value={this.state.emailFieldValue} 
-                                placeholder={this.state.emailFieldPlaceholder} 
-                                onChange={(event)=>{this.setState({emailFieldValue: event.target.value}); }} 
+                                name={this.state.emailFieldData.field_name} 
+                                value={this.state.emailFieldData.field_value} 
+                                placeholder={this.state.emailFieldData.field_placeholder} 
+                                onChange={(event)=>{this.state.emailFieldData.field_value = event.target.value; this.setState({emailFieldData: this.state.emailFieldData}); }} 
                             /> 
-                            {(this.state.emailFieldAppend) !== "" ?
+                            {(this.state.emailFieldData.field_append) !== "" ?
                                 <div>
-                                    <input className="form-control" type="text" placeholder={this.state.emailFieldAppend} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
+                                    <input className="form-control" type="text" placeholder={this.state.emailFieldData.field_append} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
                                 </div>
                             : ""
                             }       

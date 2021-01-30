@@ -8,82 +8,76 @@ export default class SelectComponent extends Component {
     constructor(props) {
         super(props);
         this.state = {
-            selectFieldLabel: this.props.selectFieldLabel,
-            selectFieldName: this.props.selectFieldName,
-            selectFieldValue: JSON.parse(this.props.selectFieldValue),
-            selectFieldInstructions: this.props.selectFieldInstructions, 
-            selectFieldOptions: JSON.parse(this.props.selectFieldOptions),
-            selectFieldPageType: this.props.selectFieldPageType,             
+            selectFieldData: JSON.parse(this.props.selectFieldParams),
         }   
     }
 
     render() {
         {console.log("Inside select Field")}
-        {console.log("select array", this.state.selectFieldOptions)}
         return(
-            (this.state.selectFieldPageType === "post") ?
+            (this.state.selectFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="select">
-                <label style={{fontWeight: "bold"}} for="select">{this.state.selectFieldLabel}</label><br></br>                
-                {(this.state.selectFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.selectFieldInstructions}</p> : ""}
-                <input type="hidden" id="select-hidden" name={this.state.selectFieldName}  value={JSON.stringify(this.state.selectFieldValue)}></input>   
+                <label style={{fontWeight: "bold"}} for="select">{this.state.selectFieldData.field_label}</label><br></br>                
+                {(this.state.selectFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.selectFieldData.field_instructions}</p> : ""}
+                <input type="hidden" id="select-hidden" name={this.state.selectFieldData.field_name}  value={JSON.stringify(this.state.selectFieldData.field_value)}></input>   
                 <Select
                     isMulti = {true}
-                    options={this.state.selectFieldOptions}
-                    value = {this.state.selectFieldValue}
+                    options={this.state.selectFieldData.field_params}
+                    value = {this.state.selectFieldData.field_value}
                     className="basic-multi-select"
-                    classNamePrefix="select"
-                    onChange={(value) => {this.setState({selectFieldValue: value})}}
+                    classNamePrefix="select"                  
+                    onChange={(value)=>{this.state.selectFieldData.field_value = value; this.setState({selectFieldData: this.state.selectFieldData}); }} 
                 />
             </div>
             :
-            (this.state.selectFieldPageType === "user") ?
+            (this.state.selectFieldData.field_pagetype === "user") ?
             <table className="form-table">
                 <tr className="float-left">
-                    <th style={{fontWeight: "bold"}} for="select">{this.state.selectFieldLabel}</th>                
-                    {(this.state.selectFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.selectFieldInstructions}</p> : ""}
+                    <th style={{fontWeight: "bold"}} for="select">{this.state.selectFieldData.field_label}</th>                
+                    {(this.state.selectFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.selectFieldData.field_instructions}</p> : ""}
                     <td>
-                        <input type="hidden" id="select-hidden" name={this.state.selectFieldName}  value={JSON.stringify(this.state.selectFieldValue)}></input>   
+                        <input type="hidden" id="select-hidden" name={this.state.selectFieldData.field_name}  value={JSON.stringify(this.state.selectFieldData.field_value)}></input>   
                         <Select
                             isMulti = {true}
-                            options={this.state.selectFieldOptions}
-                            value = {this.state.selectFieldValue}
+                            options={this.state.selectFieldData.field_params}
+                            value = {this.state.selectFieldData.field_value}
                             className="basic-multi-select regular-text"
-                            classNamePrefix="select"
-                            onChange={(value) => {this.setState({selectFieldValue: value})}}
+                            classNamePrefix="select"                          
+                            onChange={(value)=>{this.state.selectFieldData.field_value = value; this.setState({selectFieldData: this.state.selectFieldData}); }} 
                         />
                     </td>
                 </tr>
             </table>
             :
-            (this.state.selectFieldPageType === "taxonomy") ?
+            (this.state.selectFieldData.field_pagetype === "taxonomy") ?
             <div className="tools-engine mb-3" id="select">
-                <label style={{fontWeight: "bold"}} for="select">{this.state.selectFieldLabel}</label>               
-                {(this.state.selectFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.selectFieldInstructions}</p> : ""}
-                <input type="hidden" id="select-hidden" name={this.state.selectFieldName}  value={JSON.stringify(this.state.selectFieldValue)}></input>   
+                <label style={{fontWeight: "bold"}} for="select">{this.state.selectFieldData.field_label}</label>               
+                {(this.state.selectFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.selectFieldData.field_instructions}</p> : ""}
+                <input type="hidden" id="select-hidden" name={this.state.selectFieldData.field_name}  value={JSON.stringify(this.state.selectFieldData.field_value)}></input>   
                 <Select
                     isMulti = {true}
-                    options={this.state.selectFieldOptions}
-                    value = {this.state.selectFieldValue}
+                    options={this.state.selectFieldData.field_params}
+                    value = {this.state.selectFieldData.field_value}
                     className="basic-multi-select"
-                    classNamePrefix="select"
-                    onChange={(value) => {this.setState({selectFieldValue: value})}}
+                    classNamePrefix="select"                   
+                    onChange={(value)=>{this.state.selectFieldData.field_value = value; this.setState({selectFieldData: this.state.selectFieldData}); }} 
                 />
             </div>
             :
-            (this.state.selectFieldPageType === "taxonomy-edit") ?
+            (this.state.selectFieldData.field_pagetype === "taxonomy-edit") ?
             <table className="form-table">
                 <tr>
-                    <th style={{fontWeight: "bold"}} for="select">{this.state.selectFieldLabel}</th>                
-                    {(this.state.selectFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.selectFieldInstructions}</p> : ""}
+                    <th style={{fontWeight: "bold"}} for="select">{this.state.selectFieldData.field_label}</th>                
+                    {(this.state.selectFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.selectFieldData.field_instructions}</p> : ""}
                     <td>
-                        <input type="hidden" id="select-hidden" name={this.state.selectFieldName}  value={JSON.stringify(this.state.selectFieldValue)}></input>   
+                        <input type="hidden" id="select-hidden" name={this.state.selectFieldData.field_name}  value={JSON.stringify(this.state.selectFieldData.field_value)}></input>   
                         <Select
                             isMulti = {true}
-                            options={this.state.selectFieldOptions}
-                            value = {this.state.selectFieldValue}
+                            options={this.state.selectFieldData.field_params}
+                            value = {this.state.selectFieldData.field_value}
                             className="basic-multi-select"
-                            classNamePrefix="select"
-                            onChange={(value) => {this.setState({selectFieldValue: value})}}
+                            classNamePrefix="select"                           
+                            onChange={(value)=>{this.state.selectFieldData.field_value = value; this.setState({selectFieldData: this.state.selectFieldData}); }} 
                         />
                     </td>
                 </tr>

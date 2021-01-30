@@ -23,7 +23,6 @@ class SmackFieldRadioButton
 	}
 
 	public function render_radiobutton_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
-		//$radiobutton_id = "tools-engine-radiobutton-" . $field['key'];
 		$radiobutton_id = "tools-engine-" . $field['field_index'];
 		$get_choices = explode("\n", $field['choices']);
 
@@ -33,15 +32,19 @@ class SmackFieldRadioButton
 			$smack_field_layout = "false";
 		}
 
+		$radio_field_array = array(
+			'field_name' => $smack_field_name,
+			'field_label' => $smack_field_label,
+			'field_value' => $smack_field_value,
+			'field_instructions' => $smack_field_instructions,
+			'field_layout' => $smack_field_layout,
+			'field_params' => $get_choices,
+			'field_pagetype' => $page_type
+		);
+		
 		?><div 
 				id="<?php echo $radiobutton_id ?>" 
-				data-name="<?php echo $smack_field_name ?>" 
-				data-label="<?php echo $smack_field_label ?>" 
-				data-value="<?php echo $smack_field_value ?>" 
-				data-instructions="<?php echo $smack_field_instructions ?>"
-				data-layout="<?php echo $smack_field_layout ?>"
-				data-params="<?php echo htmlspecialchars(json_encode($get_choices), ENT_QUOTES, 'UTF-8'); ?>"
-				data-page-type="<?php echo $page_type ?>">
+				data-params="<?php echo htmlspecialchars(json_encode($radio_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 			</div>
 		<?php
 	}

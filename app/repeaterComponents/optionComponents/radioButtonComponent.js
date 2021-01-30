@@ -1,0 +1,541 @@
+import React, { Component } from 'react';
+import { AppContext } from '../../context.js';
+import axios from 'axios';
+
+export default class RadioButtonComponent extends Component {
+    static contextType = AppContext;
+    constructor(props) {
+        super(props);
+		this.state = {
+            showRadioButtonComponentFields: false,
+            showSmartView: false,
+            showAdvancedView: false,
+            allowNullRadioButton: "no",
+            conditionalLogic: "no",
+            showCloseField: false ,
+            deletedCustomFieldStatus: false,
+        }
+    }
+
+    async deleteCustomFields(deletedFieldIndex, fieldName){
+        this.context.groupFields.map(
+            (fields, index) => {
+                if(fields.field_index === deletedFieldIndex) {
+                    this.state.deletedCustomFieldStatus = true;
+                    this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                }
+            }
+        )
+        if(this.state.deletedCustomFieldStatus) {
+            var formData = new FormData();
+            formData.set('action', 'smack_delete_field');
+            formData.set('group_name', this.context.addNewFieldGroupName);
+            formData.set('field_name', fieldName);
+            try {
+                const response = await axios({
+                    method: 'post',
+                    url: ajaxurl,
+                    data: formData,
+                    config: { headers: { 'Content-Type': 'multipart/form-data' } }
+                });
+                console.log("Delete Field Response", response);
+            }        
+            catch(e) {
+                console.log("Exception", e);
+            }
+        }
+
+    }
+
+
+    componentDidMount(){
+        if(this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonVertical"] == undefined){
+            this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonVertical"] = true; 
+            this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonHorizontal"] = false; 
+            this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonLayout"] =  [   
+                {"vertical": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonVertical"]},
+                {"horizontal": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonHorizontal"]},
+            ]
+            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+        }
+    }
+
+    render() {
+        return(
+            <div className="row border rounded mx-auto my-auto" id="text">
+                <div className="col-md-10 float-left nopadding"
+                    style={{cursor: "pointer"}}
+                    onClick={(event)=>{ 
+                        if(this.state.showSmartView) {
+                            this.setState({showSmartView: false})
+                            this.setState({showAdvancedView: false})
+                        }
+                        else {
+                            this.setState({showSmartView: true})
+                        }
+                    }
+                }>
+                    <label className="nopadding" for="radiobutton"> <i className="fa fa-dot-circle-o float-left ml-3 mr-3" aria-hidden="true"></i> <b>Radio Button: {(this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonLabel"] !== undefined) ? this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonLabel"] : ""}</b></label><br></br>
+                </div>
+                <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
+                    {(!this.state.showSmartView) ?
+                        <i class="fa fa-caret-down px-2"
+                            aria-hidden="true" 
+                            style={{cursor: "pointer"}}
+                            onClick={(event) => {
+                                                    this.setState({showSmartView: true});
+                                                }
+                                    }
+                        ></i> :
+                        (this.state.showSmartView) ?
+                        <i class="fa fa-caret-up px-2"
+                            aria-hidden="true" 
+                            style={{cursor: "pointer"}}
+                            onClick={(event) => {
+                                                this.setState({showSmartView: false, showAdvancedView: false});
+                                                }
+                                    }
+                        ></i>
+                    : "" }
+                    <i className="fa fa-times-circle px-2" 
+                        aria-hidden="true" 
+                        style={{cursor: "pointer"}}
+                        onClick={(event) => {
+                                                this.deleteCustomFields(this.context.displayRepeaterComponents[this.props.radioButtonIndex].field_index, this.context.displayRepeaterComponents[this.props.radioButtonIndex].radiobuttonName);
+                                                this.context.displayRepeaterComponents.splice(this.props.radioButtonIndex, 1); 
+                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                            }
+                                }
+                    />
+                    {/* <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1"
+                        aria-hidden="true" 
+                        onClick={(event) => { 
+                                                if(this.state.showCloseField) { 
+                                                    this.setState({showCloseField: false}); 
+                                                } 
+                                                else { 
+                                                    this.setState({showCloseField: true}); 
+                                                } (this.state.showRadioButtonComponentFields) ? 
+                                                        this.setState({showRadioButtonComponentFields: false}) : 
+                                                        this.setState({showRadioButtonComponentFields: true})
+                                            }
+                                } 
+                    /> */}
+                    <i className="fa fa-clone px-2" 
+                        style={{cursor: "pointer"}}
+                        onClick={(event) => {
+                                                this.context.displayRepeaterComponents.splice(this.props.radioButtonIndex, 0, {"field_name": "radiobutton"}); 
+                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                            }
+                                }
+                    />
+                </div>
+                <br></br>
+                {/* <input type="text" 
+                        className="form-control" 
+                        id="radiobutton" 
+                        name="radiobutton" 
+                        style={{display: (this.state.showRadioButtonComponentFields) ? "none" : "block"}} 
+                />
+                {(this.state.showRadioButtonComponentFields) ? */}
+                {(this.state.showSmartView) ?
+                <div className="container bg-light justify-content-md-center mt-3 pt-3">
+                    <div className="text-center">
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonlabel"><b>Field Label</b></label>
+                            <input 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                    type="text" 
+                                    id="radiobuttonlabel" 
+                                    placeholder="Field Label"
+                                    name="radiobuttonlabel"
+                                    value={ this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonLabel"] } 
+                                    onChange={(event) =>    {
+                                                                this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonLabel"] = event.target.value;
+                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                                console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                            }
+                                            }
+                            />
+                            <br></br>
+                        </div>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonname"><b>Field Name</b></label>
+                            <input 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                    type="text" 
+                                    id="radiobuttonname" 
+                                    placeholder="Field Name"
+                                    name="radiobuttonname"
+                                    value={ this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonName"] } 
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonName"]);
+                                        if(this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonName"] === "" || this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonName"] === undefined) {
+                                            this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonName"] = this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                        }
+                                    }}
+                                    onChange={(event) =>    {
+                                                                this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonName"] = event.target.value; 
+                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                                console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                            }
+                                            }
+                            />
+                            <br></br>
+                        </div>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonrequired"><b>Mandatory</b></label>
+                            <input 
+                                    className="mt-1 ml-2"
+                                    type="checkbox" 
+                                    id="radiobuttonrequired" 
+                                    name="radiobuttonrequired" 
+                                    checked={ this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonRequired"] }
+                                    onClick={(event)=>  { 
+                                                            this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonRequired"] = event.target.checked; 
+                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                            console.log("Display Components", this.context.displayRepeaterComponents);
+                                                        }
+                                            } 
+                            />
+                            <br></br>
+                        </div>
+                        <span>------------------Advanced </span>
+                            {(!this.state.showAdvancedView) ?
+                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                            : (this.state.showAdvancedView) ?
+                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            : ""}
+                        <span>--------------------</span>
+                    </div>
+                </div>
+                : "" }
+                {(this.state.showAdvancedView) ? 
+                <div className="container bg-light">
+                    <div className="row justify-content-md-center">
+                        <div className="col-md-12 text-center">
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label for="radiobuttoninstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <textarea className="form-control col-md-8" 
+                                            id="radiobuttoninstructions" 
+                                            name="radiobuttoninstructions" 
+                                            rows="4" 
+                                            cols="25"
+                                            value={ this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonInstructions"] } 
+                                            onChange={(event)=>  { 
+                                                                    this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonInstructions"] = event.target.value;
+                                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                                    console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                                }} 
+                                />
+                                <br></br>
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Choices</b></label>
+                                <textarea 
+                                            className="form-control col-md-8"
+                                            id="radiobuttonchoices" 
+                                            rows="3"
+                                            value={ this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonChoices"] } 
+                                            placeholder="Enter each choice on a new line."
+                                            onChange={(event)=> {
+                                                                    this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonChoices"] = event.target.value;
+                                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
+                                                                    console.log("Display Components", this.context.displayRepeaterComponents);
+                                                                }
+                                                    }
+                                />
+                            </div>
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null?</b></label>
+                                <div className="col-md-8 mx-auto my-auto">
+                                    <label className="switch">
+                                        <input 
+                                                type="checkbox" 
+                                                onClick={(event)=>  {
+                                                                        this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonAllownull"] = event.target.checked; 
+                                                                        console.log("Display Components", this.context.displayRepeaterComponents);
+                                                                        if(event.target.checked){
+                                                                            this.setState({allowNullRadioButton: "yes"}); 
+                                                                        }
+                                                                        else {
+                                                                            this.setState({allowNullRadioButton: "no"});     
+                                                                        } 
+                                                                    }
+                                                        }
+                                        />
+                                        <span className="slider" style={{textAlign: (this.state.allowNullRadioButton == "yes") ? "left" : "right"}}>{this.state.allowNullRadioButton}</span>
+                                    </label>
+                                </div>
+                            </div> */}
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Other</b></label>
+                                <div className="col-md-8 mx-auto my-auto">
+                                    <label className="switch">
+                                        <input type="checkbox"
+                                                checked = { this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonOther"] } 
+                                                onClick={(event)=>  {
+                                                                        this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonOther"] = event.target.checked; 
+                                                                        console.log("Display Components", this.context.displayRepeaterComponents);
+                                                                        if(event.target.checked){
+                                                                            this.setState({other: "yes"}); 
+                                                                        }
+                                                                        else {
+                                                                            this.setState({other: "no"});       
+                                                                        } 
+                                                                    }
+                                                        }
+                                        />
+                                        <span className="slider" style={{textAlign: (this.state.other == "yes") ? "left" : "right"}}>{this.state.other} </span>                                    
+                                    </label><br></br>
+                                    <label> Add 'other' choice to allow for custom values </label> 
+                                </div>
+                            </div> */}
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
+                                <input 
+                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                        type="text" 
+                                        id="radiobuttondefaultvalue"
+                                        value={ this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonDefault"] } 
+                                        onChange={(event) =>    {
+                                                                    this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonDefault"] = event.target.value; 
+                                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                                    console.log("Display Components", this.context.displayRepeaterComponents);
+                                                                }
+                                                }
+                                />
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Layout</b></label><br></br>
+                                    <input 
+                                        type="radio" 
+                                        id="verticalradiobutton" 
+                                        value="vericalradiobutton" 
+                                        className="mr-2 my-auto"
+                                        //checked={ this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonVertical"] } 
+                                        checked={(this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonVertical"] == undefined) ? true : this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonVertical"] } 
+                                        onClick={(event)=>  {
+                                                                if(event.target.checked) { 
+                                                                    this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonVertical"] = event.target.checked; 
+                                                                    this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonHorizontal"] = false; 
+                                                                    this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonLayout"] =  [   
+                                                                        {"vertical": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonVertical"]},
+                                                                        {"horizontal": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonHorizontal"]},
+                                                                    ]
+                                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                                    console.log("Display Components", this.context.displayRepeaterComponents);
+                                                                    // this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonlayout"] = [ {"vertical": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonvertical"]}, {"horizontal": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonhorizontal"]} ]; 
+                                                                } 
+                                                            }
+                                                } 
+                                    />
+                                    <label className="my-auto" for="verticalradiobutton">Vertical</label>
+                                    <input 
+                                            type="radio" 
+                                            className="mr-2 ml-2 my-auto"
+                                            id="horizontalradiobutton" 
+                                            value="horizontalradiobutton" 
+                                            checked={ this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonHorizontal"] } 
+                                            onClick={(event)=>  { 
+                                                                    if(event.target.checked){ 
+                                                                        this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonHorizontal"] = event.target.checked; 
+                                                                        this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonVertical"] = false; 
+                                                                        this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonLayout"] =  [   
+                                                                            {"vertical": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonVertical"]},
+                                                                            {"horizontal": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonHorizontal"]},
+                                                                        ]
+                                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                                        console.log("Display Components", this.context.displayRepeaterComponents);
+                                                                        // this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonlayout"] = [ {"vertical": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonvertical"]}, {"horizontal": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonhorizontal"]} ]; this.context.setLayoutRadioButtonArray(this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonlayout"]); 
+                                                                    } 
+                                                                }
+                                                    } 
+                                    />
+                                    <label className="my-auto" for="horizontalradiobutton">Horizontal</label>
+                            </div>
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
+                                <input 
+                                        type="radio" 
+                                        id="valuereturnvalue"  
+                                        className="mt-1 ml-2"
+                                        value="valuereturnvalue" 
+                                        checked={ this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonValue"] } 
+                                        onClick={(event) => { 
+                                                                if(event.target.checked){
+                                                                    this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonValue"] = event.target.checked; 
+                                                                    this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonLabel"] = false; 
+                                                                    this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonBoth"] = false;
+                                                                    this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonReturnFormat"] =  [   
+                                                                        {"value": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonValue"]},
+                                                                        {"label": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonLabel"]},
+                                                                        {"bothArray": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonBoth"]}
+                                                                    ]
+                                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                                    console.log("Display Components", this.context.displayRepeaterComponents);
+                                                                    // this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonreturnvalue"] = [{"value" : this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonvalue"]}, {"label": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonlabel"]}, {"bothArray": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonboth"]} ]; 
+                                                                } 
+                                                            }
+                                                }
+                                />
+                                <label for="valuereturnvalue">Value</label>
+                                <input 
+                                        type="radio" 
+                                        id="labelreturnvalue"  
+                                        className="mt-1 ml-2"
+                                        value="labelreturnvalue" 
+                                        checked={ this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonLabel"] } 
+                                        onClick={(event) => { 
+                                                                if(event.target.checked) { 
+                                                                    this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonLabel"] = event.target.checked; 
+                                                                    this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonBoth"] = false; 
+                                                                    this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonValue"] = false; 
+                                                                    this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonReturnFormat"] =  [   
+                                                                        {"value": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonValue"]},
+                                                                        {"label": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonLabel"]},
+                                                                        {"bothArray": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonBoth"]}
+                                                                    ]
+                                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                                    console.log("Display Components", this.context.displayRepeaterComponents);
+                                                                    // this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonreturnvalue"] = [{"value" : this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonvalue"]}, {"label": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonlabel"]}, {"bothArray": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonboth"]} ]; 
+                                                                }                                                             
+                                                            }
+                                                } 
+                                />
+                                <label for="labelreturnvalue">Label</label>
+                                <input 
+                                        type="radio" 
+                                        id="botharrayreturnvalue" 
+                                        className="mt-1 ml-2"
+                                        value="botharrayreturnvalue" 
+                                        checked={ this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonBoth"] } 
+                                        onClick={(event) => { 
+                                                                if(event.target.checked) { 
+                                                                    this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonBoth"] = event.target.checked; 
+                                                                    this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonValue"] = false; 
+                                                                    this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonLabel"] = false; 
+                                                                    this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonReturnFormat"] =  [   
+                                                                        {"value": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonValue"]},
+                                                                        {"label": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonLabel"]},
+                                                                        {"bothArray": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonBoth"]}
+                                                                    ]
+                                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                                    console.log("Display Components", this.context.displayRepeaterComponents);
+                                                                } 
+                                                            }
+                                                } 
+                                />
+                                <label for="botharrayreturnvalue">Both (Array)</label>
+                            </div> */}
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
+                                <div className="col-md-8 mx-auto my-auto">
+                                    <label className="switch">
+                                        <input type="checkbox"
+                                            checked={ this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonConditionalLogic"] }
+                                            onClick={(event)=>  {
+                                                                    this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonConditionalLogic"] = event.target.checked;
+                                                                    console.log("Display Components", this.context.displayRepeaterComponents);  
+                                                                    if(event.target.checked){
+                                                                        this.setState({conditionalLogic: "yes"});                                                                     
+                                                                    } else { 
+                                                                        this.setState({conditionalLogic: "no"}); 
+                                                                    } 
+                                                                }
+                                                    }
+                                        />
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                <div className="col-md-8 d-flex">
+                                    <div className="ml-2">
+                                        <label className="border mb-0">width</label>
+                                            <input className="form-control" 
+                                                    type="number" 
+                                                    id="radiobuttonwrapperattributeswidth" 
+                                                    name="radiobuttonwrapperattributeswidth"
+                                                    value={ this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonWrapperAttributesWidth"] } 
+                                                    onChange={(event)=> { 
+                                                                            this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonWrapperAttributesWidth"] =event.target.value; 
+                                                                            this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonWrapperAttributes"] =  [   
+                                                                                {"width": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonWrapperAttributesWidth"]},
+                                                                                {"class": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonWrapperAttributesClass"]},
+                                                                                {"id": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonWrapperAttributesId"]}
+                                                                            ]
+                                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                                            console.log("Display Components", this.context.displayRepeaterComponents);
+                                                                        }
+                                                            }
+                                            />
+                                        <label className="border mb-0 ">%</label><br></br>
+                                    </div>
+                                    <div className="ml-2">
+                                        <label className="border mb-0">class</label>
+                                            <input className="form-control" 
+                                                    type="text" 
+                                                    id="radiobuttonwrapperattributesclass" 
+                                                    name="radiobuttonwrapperattributesclass"
+                                                    value={ this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonWrapperAttributesClass"] } 
+                                                    onChange={(event)=> { 
+                                                                            this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonWrapperAttributesClass"] = event.target.value; 
+                                                                            this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonWrapperAttributes"] =  [   
+                                                                                {"width": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonWrapperAttributesWidth"]},
+                                                                                {"class": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonWrapperAttributesClass"]},
+                                                                                {"id": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonWrapperAttributesId"]}
+                                                                            ]
+                                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                                            console.log("Display Components", this.context.displayRepeaterComponents);
+                                                                        }
+                                                            }
+                                            />
+                                            <br></br>
+                                    </div>
+                                    <div className="ml-2">
+                                        <label className="border mb-0">id</label>
+                                            <input className="form-control" 
+                                                    type="text" 
+                                                    id="radiobuttonwrapperattributesid" 
+                                                    name="radiobuttonwrapperattributesid" 
+                                                    value={ this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonWrapperAttributesId"] }
+                                                    onChange={(event)=> { 
+                                                                            this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonWrapperAttributesId"] =event.target.value; 
+                                                                            this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonWrapperAttributes"] =  [   
+                                                                                {"width": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonWrapperAttributesWidth"]},
+                                                                                {"class": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonWrapperAttributesClass"]},
+                                                                                {"id": this.context.displayRepeaterComponents[this.props.radioButtonIndex]["radiobuttonWrapperAttributesId"]}
+                                                                            ]
+                                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                                            console.log("Display Components", this.context.displayRepeaterComponents);
+                                                                        }
+                                                            }
+                                            />
+                                    </div>
+                                </div>
+                            </div>    */}
+                            {/* <button 
+                                    type="button" 
+                                    style={{backgroundColor: "#00a699",color: "white"}}
+                                    className="btn btn-light btn-sm border float-right text-center" 
+                                    onClick={(event)=>  { 
+                                                            this.setState({ showCloseField: false}); 
+                                                            (this.state.showRadioButtonComponentFields) ? 
+                                                                this.setState({showRadioButtonComponentFields: false}) : 
+                                                                this.setState({showRadioButtonComponentFields: true}); 
+                                                        }
+                                                    
+                                            } 
+                            >   Close Field
+                            </button>    */}
+                        </div>   
+                    </div>
+                </div>
+                : "" } 
+            </div>
+        );
+    }
+}																																																																																																																																																																																																																																																																							

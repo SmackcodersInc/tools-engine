@@ -8,79 +8,76 @@ export default class UrlComponent extends Component {
     constructor(props) {
         super(props);
         this.state = {
-            urlFieldLabel: this.props.urlFieldLabel,
-            urlFieldName: this.props.urlFieldName,
-            urlFieldValue: this.props.urlFieldValue,
-            urlFieldPlaceholder: this.props.urlFieldPlaceholder,
-            urlFieldInstructions: this.props.urlFieldInstructions, 
-            urlFieldPageType: this.props.urlFieldPageType,               
+            urlFieldData: JSON.parse(this.props.urlFieldParams),
         }    
     }
 
     render() {
         {console.log("Inside URL Field")}
         return(
-            (this.state.urlFieldPageType === "post") ?
+            (this.state.urlFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="url">
-                <label style={{fontWeight: "bold"}} for="url">{this.state.urlFieldLabel}</label><br></br>                
-                {(this.state.urlFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.urlFieldInstructions}</p> : ""}
+                <label style={{fontWeight: "bold"}} for="url">{this.state.urlFieldData.field_label}</label><br></br>                
+                {(this.state.urlFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.urlFieldData.field_instructions}</p> : ""}
                 <input 
                     className="form-control" 
                     type="url" 
                     id="url" 
-                    name={this.state.urlFieldName} 
-                    value={this.state.urlFieldValue} 
-                    placeholder={this.state.urlFieldPlaceholder} 
-                    onChange={(event)=>{this.setState({urlFieldValue: event.target.value}); }} 
+                    name={this.state.urlFieldData.field_name} 
+                    value={this.state.urlFieldData.field_value} 
+                    placeholder={this.state.urlFieldData.field_placeholder}                     
+                    onChange={(event)=>{this.state.urlFieldData.field_value = event.target.value; this.setState({urlFieldData: this.state.urlFieldData}); }} 
                 />                
             </div>
             :
-            (this.state.urlFieldPageType === "user") ?
+            (this.state.urlFieldData.field_pagetype === "user") ?
             <table className="form-table">
                 <tr className="float-left">
-                    <th style={{fontWeight: "bold"}} for="url">{this.state.urlFieldLabel}</th>                
-                    {(this.state.urlFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.urlFieldInstructions}</p> : ""}
+                    <th style={{fontWeight: "bold"}} for="url">{this.state.urlFieldData.field_label}</th>                
+                    {(this.state.urlFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.urlFieldData.field_instructions}</p> : ""}
                     <td>
                         <input 
                             className="regular-text" 
                             type="url" 
                             id="url" 
-                            name={this.state.urlFieldName} 
-                            value={this.state.urlFieldValue} 
-                            onChange={(event)=>{this.setState({urlFieldValue: event.target.value}); }} 
+                            name={this.state.urlFieldData.field_name} 
+                            value={this.state.urlFieldData.field_value} 
+                            placeholder={this.state.urlFieldData.field_placeholder}                          
+                            onChange={(event)=>{this.state.urlFieldData.field_value = event.target.value; this.setState({urlFieldData: this.state.urlFieldData}); }} 
                         />     
                     </td>
                 </tr>
             </table>
             :
-            (this.state.urlFieldPageType === "taxonomy") ?
+            (this.state.urlFieldData.field_pagetype === "taxonomy") ?
             <div className="tools-engine mb-3" id="url">
-                <label style={{fontWeight: "bold"}} for="url">{this.state.urlFieldLabel}</label>               
-                {(this.state.urlFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.urlFieldInstructions}</p> : ""}
+                <label style={{fontWeight: "bold"}} for="url">{this.state.urlFieldData.field_label}</label>               
+                {(this.state.urlFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.urlFieldData.field_instructions}</p> : ""}
                 <input 
                     size="35"
                     type="url" 
                     id="url" 
-                    name={this.state.urlFieldName} 
-                    value={this.state.urlFieldValue} 
-                    placeholder={this.state.urlFieldPlaceholder} 
-                    onChange={(event)=>{this.setState({urlFieldValue: event.target.value}); }} 
+                    name={this.state.urlFieldData.field_name} 
+                    value={this.state.urlFieldData.field_value} 
+                    placeholder={this.state.urlFieldData.field_placeholder}                   
+                    onChange={(event)=>{this.state.urlFieldData.field_value = event.target.value; this.setState({urlFieldData: this.state.urlFieldData}); }} 
                 />                
             </div>
             :
-            (this.state.urlFieldPageType === "taxonomy-edit") ?
+            (this.state.urlFieldData.field_pagetype === "taxonomy-edit") ?
             <table className="form-table">
                 <tr className="float-left">
-                    <th style={{fontWeight: "bold"}} for="url">{this.state.urlFieldLabel}</th>                
-                    {(this.state.urlFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.urlFieldInstructions}</p> : ""}
+                    <th style={{fontWeight: "bold"}} for="url">{this.state.urlFieldData.field_label}</th>                
+                    {(this.state.urlFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.urlFieldData.field_instructions}</p> : ""}
                     <td>
                         <input 
                             size="65" 
                             type="url" 
                             id="url" 
-                            name={this.state.urlFieldName} 
-                            value={this.state.urlFieldValue} 
-                            onChange={(event)=>{this.setState({urlFieldValue: event.target.value}); }} 
+                            name={this.state.urlFieldData.field_name} 
+                            value={this.state.urlFieldData.field_value} 
+                            placeholder={this.state.urlFieldData.field_placeholder}                            
+                            onChange={(event)=>{this.state.urlFieldData.field_value = event.target.value; this.setState({urlFieldData: this.state.urlFieldData}); }} 
                         />     
                     </td>
                 </tr>

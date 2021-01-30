@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded', function() {
             )     
         }
 
-        if(divTagNames[i].id.includes("tools-engine-text")) {
+        if(divTagNames[i].id.includes("tools-engine-textfield")) {
             ReactDOM.render(
                 <div className='text-container'>
                     <ToastContainer
@@ -120,17 +120,18 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <TextComponent 
-                        textFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                        textFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                        textFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
-                        textFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
-                        textFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                        textFieldPrepend={document.getElementById(divTagNames[i].id).getAttribute('data-prepend')}
-                        textFieldAppend={document.getElementById(divTagNames[i].id).getAttribute('data-append')}
-                        textFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
-                        textFieldRequired={document.getElementById(divTagNames[i].id).getAttribute('data-required')}
-                        textFieldRequiredAlert={document.getElementById(divTagNames[i].id).getAttribute('data-required-alert')}
-                        textFieldLimit={document.getElementById(divTagNames[i].id).getAttribute('data-limit')}
+                        textFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        // textFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
+                        // textFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                        // textFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        // textFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
+                        // textFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        // textFieldPrepend={document.getElementById(divTagNames[i].id).getAttribute('data-prepend')}
+                        // textFieldAppend={document.getElementById(divTagNames[i].id).getAttribute('data-append')}
+                        // textFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                        // textFieldRequired={document.getElementById(divTagNames[i].id).getAttribute('data-required')}
+                        // textFieldRequiredAlert={document.getElementById(divTagNames[i].id).getAttribute('data-required-alert')}
+                        // textFieldLimit={document.getElementById(divTagNames[i].id).getAttribute('data-limit')}
                         />
                     </AppProvider>
                             
@@ -157,14 +158,15 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <TextAreaComponent 
-                        textareaFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                        textareaFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                        textareaFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
-                        textareaFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
-                        textareaFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                        textareaFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
-                        textareaFieldLimit={document.getElementById(divTagNames[i].id).getAttribute('data-limit')}
-                        textareaFieldRows={document.getElementById(divTagNames[i].id).getAttribute('data-rows')}
+                        textareaFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        // textareaFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
+                        // textareaFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                        // textareaFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        // textareaFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
+                        // textareaFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        // textareaFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                        // textareaFieldLimit={document.getElementById(divTagNames[i].id).getAttribute('data-limit')}
+                        // textareaFieldRows={document.getElementById(divTagNames[i].id).getAttribute('data-rows')}
                         />
                     </AppProvider>
                             
@@ -191,14 +193,15 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <NumberComponent 
-                        numberFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                        numberFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                        numberFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
-                        numberFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
-                        numberFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                        numberFieldPrepend={document.getElementById(divTagNames[i].id).getAttribute('data-prepend')}
-                        numberFieldAppend={document.getElementById(divTagNames[i].id).getAttribute('data-append')}
-                        numberFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                        numberFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        // numberFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
+                        // numberFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                        // numberFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        // numberFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
+                        // numberFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        // numberFieldPrepend={document.getElementById(divTagNames[i].id).getAttribute('data-prepend')}
+                        // numberFieldAppend={document.getElementById(divTagNames[i].id).getAttribute('data-append')}
+                        // numberFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -225,13 +228,14 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <RangeComponent 
-                        rangeFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                        rangeFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                        rangeFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
-                        rangeFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                        rangeFieldPrepend={document.getElementById(divTagNames[i].id).getAttribute('data-prepend')}
-                        rangeFieldAppend={document.getElementById(divTagNames[i].id).getAttribute('data-append')}
-                        rangeFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                        rangeFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        // rangeFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
+                        // rangeFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                        // rangeFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        // rangeFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        // rangeFieldPrepend={document.getElementById(divTagNames[i].id).getAttribute('data-prepend')}
+                        // rangeFieldAppend={document.getElementById(divTagNames[i].id).getAttribute('data-append')}
+                        // rangeFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -258,14 +262,15 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <EmailComponent 
-                        emailFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                        emailFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                        emailFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
-                        emailFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
-                        emailFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                        emailFieldPrepend={document.getElementById(divTagNames[i].id).getAttribute('data-prepend')}
-                        emailFieldAppend={document.getElementById(divTagNames[i].id).getAttribute('data-append')}
-                        emailFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                        emailFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        // emailFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
+                        // emailFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                        // emailFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        // emailFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
+                        // emailFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        // emailFieldPrepend={document.getElementById(divTagNames[i].id).getAttribute('data-prepend')}
+                        // emailFieldAppend={document.getElementById(divTagNames[i].id).getAttribute('data-append')}
+                        // emailFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -292,12 +297,13 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <UrlComponent 
-                        urlFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                        urlFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                        urlFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
-                        urlFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
-                        urlFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                        urlFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                        urlFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        // urlFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
+                        // urlFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                        // urlFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        // urlFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
+                        // urlFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        // urlFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -324,14 +330,15 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <PasswordComponent 
-                        passwordFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                        passwordFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                        passwordFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
-                        passwordFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
-                        passwordFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                        passwordFieldPrepend={document.getElementById(divTagNames[i].id).getAttribute('data-prepend')}
-                        passwordFieldAppend={document.getElementById(divTagNames[i].id).getAttribute('data-append')}
-                        passwordFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                        passwordFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        // passwordFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
+                        // passwordFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                        // passwordFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        // passwordFieldPlaceholder={document.getElementById(divTagNames[i].id).getAttribute('data-placeholder')}
+                        // passwordFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        // passwordFieldPrepend={document.getElementById(divTagNames[i].id).getAttribute('data-prepend')}
+                        // passwordFieldAppend={document.getElementById(divTagNames[i].id).getAttribute('data-append')}
+                        // passwordFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -518,12 +525,13 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <SelectComponent 
-                        selectFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                        selectFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                        selectFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
-                        selectFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
-                        selectFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                        selectFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                        selectFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        // selectFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
+                        // selectFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                        // selectFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        // selectFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        // selectFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        // selectFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -586,13 +594,14 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <CheckboxComponent 
-                        checkboxFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                        checkboxFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                        checkboxFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
-                        checkboxFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
-                        checkboxFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                        checkboxFieldLayout={document.getElementById(divTagNames[i].id).getAttribute('data-layout')}
-                        checkboxFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                        checkboxFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        // checkboxFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
+                        // checkboxFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                        // checkboxFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        // checkboxFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        // checkboxFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        // checkboxFieldLayout={document.getElementById(divTagNames[i].id).getAttribute('data-layout')}
+                        // checkboxFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -619,13 +628,14 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <RadioButtonComponent 
-                        radioButtonFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                        radioButtonFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                        radioButtonFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
-                        radioButtonFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
-                        radioButtonFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                        radioButtonFieldLayout={document.getElementById(divTagNames[i].id).getAttribute('data-layout')}
-                        radioButtonFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                        radioButtonFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        // radioButtonFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
+                        // radioButtonFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                        // radioButtonFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        // radioButtonFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        // radioButtonFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        // radioButtonFieldLayout={document.getElementById(divTagNames[i].id).getAttribute('data-layout')}
+                        // radioButtonFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
