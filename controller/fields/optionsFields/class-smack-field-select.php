@@ -23,7 +23,6 @@ class SmackFieldSelect
 	}
 
 	public function render_select_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
-		//$select_id = "tools-engine-select-" . $field['key'];
 		$select_id = "tools-engine-" . $field['field_index'];
 		$get_choices = explode("\n", $field['choices']);
 
@@ -49,14 +48,18 @@ class SmackFieldSelect
 			}
 		}
 
+		$select_field_array = array(
+			'field_name' => $smack_field_name,
+			'field_label' => $smack_field_label,
+			'field_value' => $field_array,
+			'field_instructions' => $smack_field_instructions,
+			'field_params' => $select_choices,
+			'field_pagetype' => $page_type
+		);
+		
 		?><div 
 				id="<?php echo $select_id ?>" 
-				data-name="<?php echo $smack_field_name ?>" 
-				data-label="<?php echo $smack_field_label ?>" 
-				data-value="<?php echo htmlspecialchars(json_encode($field_array), ENT_QUOTES, 'UTF-8'); ?>" 
-				data-instructions="<?php echo $smack_field_instructions ?>"
-				data-params="<?php echo htmlspecialchars(json_encode($select_choices), ENT_QUOTES, 'UTF-8'); ?>"
-				data-page-type="<?php echo $page_type ?>">
+				data-params="<?php echo htmlspecialchars(json_encode($select_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 			</div>
 		<?php
 	}

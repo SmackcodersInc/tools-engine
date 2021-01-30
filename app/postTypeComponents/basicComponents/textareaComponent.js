@@ -8,92 +8,85 @@ export default class TextAreaComponent extends Component {
     constructor(props) {
         super(props);
         this.state = {
-            textareaFieldLabel: this.props.textareaFieldLabel,
-            textareaFieldName: this.props.textareaFieldName,
-            textareaFieldValue: this.props.textareaFieldValue,
-            textareaFieldPlaceholder: this.props.textareaFieldPlaceholder,
-            textareaFieldInstructions: this.props.textareaFieldInstructions, 
-            textareaFieldPageType: this.props.textareaFieldPageType,  
-            textareaFieldLimit: this.props.textareaFieldLimit, 
-            textareaFieldRows: this.props.textareaFieldRows,                    
+            textareaFieldData: JSON.parse(this.props.textareaFieldParams),
         }    
     }
 
     render() {
-        {console.log("Inside Textarea Field", this.state.textareaFieldValue)}
+        {console.log("Inside Textarea Field", this.state.textareaFieldData.field_value)}
         return(
-            (this.state.textareaFieldPageType ==="post") ?
+            (this.state.textareaFieldData.field_pagetype ==="post") ?
             <div className="tools-engine mb-3" id="textarea">
-                <label style={{fontWeight: "bold"}} for="textarea">{this.props.textareaFieldLabel}</label><br></br>                
-                {(this.state.textareaFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldInstructions}</p> : ""}
+                <label style={{fontWeight: "bold"}} for="textarea">{this.state.textareaFieldData.field_label}</label><br></br>                
+                {(this.state.textareaFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldData.field_instructions}</p> : ""}
                 <textarea 
                     className="form-control" 
                     //rows="10"
-                    rows={(this.state.textareaFieldRows) !== "" ? this.state.textareaFieldRows : "8"} 
+                    rows={(this.state.textareaFieldData.field_rows) !== "" ? this.state.textareaFieldData.field_rows : "8"} 
                     cols="50"  
                     id="textarea" 
-                    name={this.state.textareaFieldName} 
-                    value={this.state.textareaFieldValue} 
-                    placeholder={this.state.textareaFieldPlaceholder}
-                    maxLength={this.state.textareaFieldLimit}
-                    onChange={(event)=>{this.setState({textareaFieldValue: event.target.value}); }} 
+                    name={this.state.textareaFieldData.field_name} 
+                    value={this.state.textareaFieldData.field_value} 
+                    placeholder={this.state.textareaFieldData.field_placeholder}
+                    maxLength={this.state.textareaFieldData.field_limit}
+                    onChange={(event)=>{this.state.textareaFieldData.field_value = event.target.value; this.setState({textareaFieldData: this.state.textareaFieldData}); }}  
                 />                
             </div>
             :
-            (this.state.textareaFieldPageType ==="user") ?
+            (this.state.textareaFieldData.field_pagetype ==="user") ?
             <table className="form-table">
                 <tr>
-                    <th style={{fontWeight: "bold"}} for="textarea">{this.props.textareaFieldLabel}</th><br></br>                
-                    {(this.state.textareaFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldInstructions}</p> : ""}
+                    <th style={{fontWeight: "bold"}} for="textarea">{this.state.textareaFieldData.field_label}</th><br></br>                
+                    {(this.state.textareaFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldData.field_instructions}</p> : ""}
                     <td>
                         <textarea 
                             //rows="5" 
-                            rows={(this.state.textareaFieldRows) !== "" ? this.state.textareaFieldRows : "5"} 
+                            rows={(this.state.textareaFieldData.field_rows) !== "" ? this.state.textareaFieldData.field_rows : "5"} 
                             cols="30"  
                             id="textarea" 
-                            name={this.state.textareaFieldName} 
-                            value={this.state.textareaFieldValue} 
-                            placeholder={this.state.textareaFieldPlaceholder}
-                            maxLength={this.state.textareaFieldLimit}
-                            onChange={(event)=>{this.setState({textareaFieldValue: event.target.value}); }} 
+                            name={this.state.textareaFieldData.field_name} 
+                            value={this.state.textareaFieldData.field_value} 
+                            placeholder={this.state.textareaFieldData.field_placeholder}
+                            maxLength={this.state.textareaFieldData.field_limit}
+                            onChange={(event)=>{this.state.textareaFieldData.field_value = event.target.value; this.setState({textareaFieldData: this.state.textareaFieldData}); }} 
                         />
                     </td>
                 </tr>            
             </table>   
             :
-            (this.state.textareaFieldPageType ==="taxonomy") ?
+            (this.state.textareaFieldData.field_pagetype ==="taxonomy") ?
             <div className="tools-engine mb-3" id="textarea">
-                <label style={{fontWeight: "bold"}} for="textarea">{this.props.textareaFieldLabel}</label>               
-                {(this.state.textareaFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldInstructions}</p> : ""}
+                <label style={{fontWeight: "bold"}} for="textarea">{this.state.textareaFieldData.field_label}</label>               
+                {(this.state.textareaFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldData.field_instructions}</p> : ""}
                 <textarea 
                     //rows="3" 
-                    rows={(this.state.textareaFieldRows) !== "" ? this.state.textareaFieldRows : "3"} 
+                    rows={(this.state.textareaFieldData.field_rows) !== "" ? this.state.textareaFieldData.field_rows : "3"} 
                     cols="35"  
                     id="textarea" 
-                    name={this.state.textareaFieldName} 
-                    value={this.state.textareaFieldValue} 
-                    placeholder={this.state.textareaFieldPlaceholder}
-                    maxLength={this.state.textareaFieldLimit}
-                    onChange={(event)=>{this.setState({textareaFieldValue: event.target.value}); }} 
+                    name={this.state.textareaFieldData.field_name} 
+                    value={this.state.textareaFieldData.field_value} 
+                    placeholder={this.state.textareaFieldData.field_placeholder}
+                    maxLength={this.state.textareaFieldData.field_limit}                   
+                    onChange={(event)=>{this.state.textareaFieldData.field_value = event.target.value; this.setState({textareaFieldData: this.state.textareaFieldData}); }}  
                 />                
             </div> 
             :
-            (this.state.textareaFieldPageType ==="taxonomy-edit") ?
+            (this.state.textareaFieldData.field_pagetype ==="taxonomy-edit") ?
             <table className="form-table">
                 <tr>
-                    <th style={{fontWeight: "bold"}} for="textarea">{this.props.textareaFieldLabel}</th><br></br>                
-                    {(this.state.textareaFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldInstructions}</p> : ""}
+                    <th style={{fontWeight: "bold"}} for="textarea">{this.state.textareaFieldData.field_label}</th><br></br>                
+                    {(this.state.textareaFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldData.field_instructions}</p> : ""}
                     <td>
                         <textarea 
                             //rows="5"
-                            rows={(this.state.textareaFieldRows) !== "" ? this.state.textareaFieldRows : "5"}  
+                            rows={(this.state.textareaFieldData.field_rows) !== "" ? this.state.textareaFieldData.field_rows : "5"}  
                             cols="65"  
                             id="textarea" 
-                            name={this.state.textareaFieldName} 
-                            value={this.state.textareaFieldValue} 
-                            placeholder={this.state.textareaFieldPlaceholder}
-                            maxLength={this.state.textareaFieldLimit}
-                            onChange={(event)=>{this.setState({textareaFieldValue: event.target.value}); }} 
+                            name={this.state.textareaFieldData.field_name} 
+                            value={this.state.textareaFieldData.field_value} 
+                            placeholder={this.state.textareaFieldData.field_placeholder}
+                            maxLength={this.state.textareaFieldData.field_limit}                           
+                            onChange={(event)=>{this.state.textareaFieldData.field_value = event.target.value; this.setState({textareaFieldData: this.state.textareaFieldData}); }} 
                         />
                     </td>
                 </tr>            

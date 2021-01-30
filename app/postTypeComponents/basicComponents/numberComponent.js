@@ -8,27 +8,26 @@ export default class NumberComponent extends Component {
     constructor(props) {
         super(props);
         this.state = {
-            numberFieldLabel: this.props.numberFieldLabel,
-            numberFieldName: this.props.numberFieldName,
-            numberFieldValue: this.props.numberFieldValue,
-            numberFieldPlaceholder: this.props.numberFieldPlaceholder,
-            numberFieldInstructions: this.props.numberFieldInstructions,              
-            numberFieldPrepend: (this.props.numberFieldPrepend == null || this.props.numberFieldPrepend == '<empty string>') ? "" : this.props.numberFieldPrepend, 
-            numberFieldAppend: (this.props.numberFieldAppend == null || this.props.numberFieldAppend == '<empty string>') ? "" : this.props.numberFieldAppend, 
-            numberFieldPageType: this.props.numberFieldPageType,              
-        }    
+            numberFieldData: JSON.parse(this.props.numberFieldParams),             
+        } 
+    }
+    
+    componentDidUpdate(prevProps){
+        if (prevProps.numberFieldValue !== this.props.numberFieldValue) {
+            this.setState({numberFieldValue: this.props.numberFieldValue})
+        }
     }
 
     calculatePrependWidth(){ 
-        return (this.state.numberFieldPrepend.length + 1) * 12;
+        return (this.state.numberFieldData.field_prepend.length + 1) * 12;
     }
 
     calculateAppendWidth(){
-        return (this.state.numberFieldAppend.length + 1) * 14;
+        return (this.state.numberFieldData.field_append.length + 1) * 14;
     }
 
     getClassName(){
-        if(this.state.numberFieldPrepend !== "" || this.state.numberFieldAppend !== ""){
+        if(this.state.numberFieldData.field_prepend !== "" || this.state.numberFieldData.field_append !== ""){
             return "d-flex";
         }
         else{
@@ -38,17 +37,18 @@ export default class NumberComponent extends Component {
 
     render() {
         {console.log("Inside Number Field")}
+
         return(
-            (this.state.numberFieldPageType === "post") ?
+            (this.state.numberFieldData.field_pagetype === "post") ?
             
             <div className="tools-engine mb-3" id="number">
-                <label style={{fontWeight: "bold"}} for="number">{this.state.numberFieldLabel}</label><br></br>                
-                {(this.state.numberFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.numberFieldInstructions}</p> : ""} 
+                <label style={{fontWeight: "bold"}} for="number">{this.state.numberFieldData.field_label}</label><br></br>                
+                {(this.state.numberFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.numberFieldData.field_instructions}</p> : ""} 
                 <div className={this.getClassName()}>
                     
-                    {(this.state.numberFieldPrepend) !== "" ?
+                    {(this.state.numberFieldData.field_prepend) !== "" ?
                         <div>
-                            <input className="form-control" type="text" placeholder={this.state.numberFieldPrepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
+                            <input className="form-control" type="text" placeholder={this.state.numberFieldData.field_prepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
                         </div>
                     : ""
                     }
@@ -56,46 +56,46 @@ export default class NumberComponent extends Component {
                         className="form-control" 
                         type="number" 
                         id="number" 
-                        name={this.state.numberFieldName} 
-                        value={this.state.numberFieldValue} 
-                        placeholder={this.state.numberFieldPlaceholder} 
-                        onChange={(event)=>{this.setState({numberFieldValue: event.target.value}); }} 
+                        name={this.state.numberFieldData.field_name} 
+                        value={this.state.numberFieldData.field_value} 
+                        placeholder={this.state.numberFieldData.field_placeholder} 
+                        onChange={(event)=>{this.state.numberFieldData.field_value = event.target.value; this.setState({numberFieldData: this.state.numberFieldData}); }} 
                     /> 
                     
-                    {(this.state.numberFieldAppend) !== "" ?
+                    {(this.state.numberFieldData.field_append) !== "" ?
                         <div>
-                            <input className="form-control" type="text" placeholder={this.state.numberFieldAppend} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
+                            <input className="form-control" type="text" placeholder={this.state.numberFieldData.field_append} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
                         </div>
                     : ""
                     }
                 </div>            
             </div>
             :
-            (this.state.numberFieldPageType === "user") ?
+            (this.state.numberFieldData.field_pagetype === "user") ?
             <table className="form-table">
                 <tr>
-                    <th style={{fontWeight: "bold"}} for="number">{this.state.numberFieldLabel}</th>                
-                    {(this.state.numberFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.numberFieldInstructions}</p> : ""} 
+                    <th style={{fontWeight: "bold"}} for="number">{this.state.numberFieldData.field_label}</th>                
+                    {(this.state.numberFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.numberFieldData.field_instructions}</p> : ""} 
                     <td className={this.getClassName()}>
                     
-                        {(this.state.numberFieldPrepend) !== "" ?
+                        {(this.state.numberFieldData.field_prepend) !== "" ?
                             <div>
-                                <input className="form-control" type="text" placeholder={this.state.numberFieldPrepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
+                                <input className="form-control" type="text" placeholder={this.state.numberFieldData.field_prepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
                             </div>
                         : ""
                         }
                         <input
-                            size={(this.state.numberFieldPrepend !== "" && this.state.numberFieldAppend !== "") ? "27":(this.state.numberFieldPrepend !== "" || this.state.numberFieldAppend !== "")?"34": "40"} 
+                            size={(this.state.numberFieldData.field_prepend !== "" && this.state.numberFieldData.field_append !== "") ? "27":(this.state.numberFieldData.field_prepend !== "" || this.state.numberFieldData.field_append !== "")?"34": "40"} 
                             type="number" 
                             id="number" 
-                            name={this.state.numberFieldName} 
-                            value={this.state.numberFieldValue} 
-                            placeholder={this.state.numberFieldPlaceholder} 
-                            onChange={(event)=>{this.setState({numberFieldValue: event.target.value}); }} 
+                            name={this.state.numberFieldData.field_name} 
+                            value={this.state.numberFieldData.field_value} 
+                            placeholder={this.state.numberFieldData.field_placeholder} 
+                            onChange={(event)=>{this.state.numberFieldData.field_value = event.target.value; this.setState({numberFieldData: this.state.numberFieldData}); }} 
                         /> 
-                        {(this.state.numberFieldAppend) !== "" ?
+                        {(this.state.numberFieldData.field_append) !== "" ?
                             <div>
-                                <input className="form-control" type="text" placeholder={this.state.numberFieldAppend} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
+                                <input className="form-control" type="text" placeholder={this.state.numberFieldData.field_append} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
                             </div>
                         : ""
                         }    
@@ -103,62 +103,62 @@ export default class NumberComponent extends Component {
                 </tr>
             </table>
             :
-            (this.state.numberFieldPageType === "taxonomy") ?
+            (this.state.numberFieldData.field_pagetype === "taxonomy") ?
             <div className="tools-engine mb-3" id="number">
-                <label style={{fontWeight: "bold"}} for="number">{this.state.numberFieldLabel}</label>               
-                {(this.state.numberFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.numberFieldInstructions}</p> : ""}             
+                <label style={{fontWeight: "bold"}} for="number">{this.state.numberFieldData.field_label}</label>               
+                {(this.state.numberFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.numberFieldData.field_instructions}</p> : ""}             
                 <div className={this.getClassName()}>
                     
-                    {(this.state.numberFieldPrepend) !== "" ?
+                    {(this.state.numberFieldData.field_prepend) !== "" ?
                         <div>
-                            <input className="form-control" type="text" placeholder={this.state.numberFieldPrepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
+                            <input className="form-control" type="text" placeholder={this.state.numberFieldData.field_prepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
                         </div>
                     : ""
                     }   
                     <input 
-                        size={(this.state.numberFieldPrepend !== "" && this.state.numberFieldAppend !== "") ? "23":(this.state.numberFieldPrepend !== "" || this.state.numberFieldAppend !== "")?"29": "35"} 
+                        size={(this.state.numberFieldData.field_prepend !== "" && this.state.numberFieldData.field_append !== "") ? "23":(this.state.numberFieldData.field_prepend !== "" || this.state.numberFieldData.field_append !== "")?"29": "35"} 
                         type="number" 
                         id="number" 
-                        name={this.state.numberFieldName} 
-                        value={this.state.numberFieldValue} 
-                        placeholder={this.state.numberFieldPlaceholder} 
-                        onChange={(event)=>{this.setState({numberFieldValue: event.target.value}); }} 
+                        name={this.state.numberFieldData.field_name} 
+                        value={this.state.numberFieldData.field_value} 
+                        placeholder={this.state.numberFieldData.field_placeholder} 
+                        onChange={(event)=>{this.state.numberFieldData.field_value = event.target.value; this.setState({numberFieldData: this.state.numberFieldData}); }} 
                     />  
                     
-                    {(this.state.numberFieldAppend) !== "" ?
+                    {(this.state.numberFieldData.field_append) !== "" ?
                         <div>
-                            <input className="form-control" type="text" placeholder={this.state.numberFieldAppend} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
+                            <input className="form-control" type="text" placeholder={this.state.numberFieldData.field_append} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
                         </div>
                     : ""
                     }
                 </div>              
             </div>
             :
-            (this.state.numberFieldPageType === "taxonomy-edit") ?
+            (this.state.numberFieldData.field_pagetype === "taxonomy-edit") ?
             <table className="form-table">
                 <tr>
-                    <th style={{fontWeight: "bold"}} for="number">{this.state.numberFieldLabel}</th><br></br>                
-                    {(this.state.numberFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.numberFieldInstructions}</p> : ""} 
+                    <th style={{fontWeight: "bold"}} for="number">{this.state.numberFieldData.field_label}</th><br></br>                
+                    {(this.state.numberFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.numberFieldData.field_instructions}</p> : ""} 
                     <td className={this.getClassName()}>
                     
-                        {(this.state.numberFieldPrepend) !== "" ?
+                        {(this.state.numberFieldData.field_prepend) !== "" ?
                             <div>
-                                <input className="form-control" type="text" placeholder={this.state.numberFieldPrepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
+                                <input className="form-control" type="text" placeholder={this.state.numberFieldData.field_prepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
                             </div>
                         : ""
                         }
                         <input
-                            size={(this.state.numberFieldPrepend !== "" && this.state.numberFieldAppend !== "") ? "52":(this.state.numberFieldPrepend !== "" || this.state.numberFieldAppend !== "")?"59": "65"} 
+                            size={(this.state.numberFieldData.field_prepend !== "" && this.state.numberFieldData.field_append !== "") ? "52":(this.state.numberFieldData.field_prepend !== "" || this.state.numberFieldData.field_append !== "")?"59": "65"} 
                             type="number" 
                             id="number" 
-                            name={this.state.numberFieldName} 
-                            value={this.state.numberFieldValue} 
-                            placeholder={this.state.numberFieldPlaceholder} 
-                            onChange={(event)=>{this.setState({numberFieldValue: event.target.value}); }} 
+                            name={this.state.numberFieldData.field_name} 
+                            value={this.state.numberFieldData.field_value} 
+                            placeholder={this.state.numberFieldData.field_placeholder} 
+                            onChange={(event)=>{this.state.numberFieldData.field_value = event.target.value; this.setState({numberFieldData: this.state.numberFieldData}); }} 
                         />  
-                        {(this.state.numberFieldAppend) !== "" ?
+                        {(this.state.numberFieldData.field_append) !== "" ?
                             <div>
-                                <input className="form-control" type="text" placeholder={this.state.numberFieldAppend} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
+                                <input className="form-control" type="text" placeholder={this.state.numberFieldData.field_placeholder} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
                             </div>
                         : ""
                         }  

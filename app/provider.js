@@ -330,7 +330,7 @@ export default class AppProviderFields extends Component {
     },
     setSendTrackbacksField: (sendTrackbacks) => {
       this.setState({sendTrackbacksField: sendTrackbacks});
-    }          
+    }
   };
 
   render() {

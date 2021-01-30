@@ -23,17 +23,21 @@ class SmackFieldRange
 	}
 
 	public function render_range_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_prepend, $smack_field_append, $page_type){
-		//$range_id = "tools-engine-range-" . $field['key'];
 		$range_id = "tools-engine-" . $field['field_index'];
+
+		$range_field_array = array(
+			'field_name' => $smack_field_name,
+			'field_label' => $smack_field_label,
+			'field_value' => $smack_field_value,
+			'field_instructions' => $smack_field_instructions,
+			'field_prepend' => $smack_field_prepend,
+			'field_append' => $smack_field_append,
+			'field_pagetype' => $page_type,
+		);
+		
 		?><div 
 				id="<?php echo $range_id ?>" 
-				data-name="<?php echo $smack_field_name ?>" 
-				data-label="<?php echo $smack_field_label ?>" 
-				data-value="<?php echo $smack_field_value ?>"
-				data-instructions="<?php echo $smack_field_instructions ?>"
-				data-prepend="<?php echo $smack_field_prepend ?>"
-				data-append="<?php echo $smack_field_append ?>"
-				data-page-type="<?php echo $page_type ?>">
+				data-params="<?php echo htmlspecialchars(json_encode($range_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 			</div>
 		<?php
 	}

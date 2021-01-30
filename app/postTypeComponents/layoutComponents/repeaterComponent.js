@@ -20,53 +20,62 @@ export default class RepeaterComponent extends Component {
     }
 
     minusFunction(rowIndex){
-        console.log('minus click');
         this.state.showRowArray.splice(rowIndex, 1);
-        this.setState(showRowArray, this.state.showRowArray);
+        //this.setState({ showRowArray: this.state.showRowArray}); 
+
+        this.state.repeatFieldFields.map((fieldLabel, fieldIndex) => {
+                (fieldIndex == 0 || this.state.repeatFieldsLength == fieldIndex + 1) ?    
+                ""
+                : 
+                this.state.repeatFieldFields[fieldIndex].field_value.splice(rowIndex, 1)
+            
+        })  
+        this.setState({ repeatFieldFields: this.state.repeatFieldFields}); 
     }
 
-    repeaterFunction(repeaterFields, repeaterIndex){
+    repeaterFunction(repeaterIndex, repeaterArrayIndex){
         return(
-            (repeaterFields.id.includes("tools-engine-innerrepeater-text-")) ? this.textFunction(repeaterFields, repeaterIndex) :
-            (repeaterFields.id.includes("tools-engine-innerrepeater-number-")) ? this.numberFunction(repeaterFields, repeaterIndex) :
+            (this.state.repeatFieldFields[repeaterIndex].id.includes("tools-engine-innerrepeater-text-")) ? this.textFunction(repeaterIndex, repeaterArrayIndex) :
+            (this.state.repeatFieldFields[repeaterIndex].id.includes("tools-engine-innerrepeater-number-")) ? this.numberFunction(repeaterIndex, repeaterArrayIndex) :
             ""
         )
     }
 
-    textFunction(groupFields, repeaterIndex){
-        {console.log("repeaterIndex", groupFields)}
+    textFunction(repeaterIndex, repeaterArrayIndex){
         return(
             <TextComponent
-                textFieldName={groupFields.field_name + "__" + repeaterIndex}
-                textFieldLabel={groupFields.field_label}
-                textFieldValue={groupFields.field_value[repeaterIndex]}
-                textFieldPlaceholder={groupFields.field_placeholder}
-                textFieldInstructions={groupFields.field_instructions}
-                textFieldPrepend={groupFields.field_prepend}
-                textFieldAppend={groupFields.field_append}
-                textFieldPageType={groupFields.field_page_type}
-                textFieldLimit={groupFields.field_limit}
+                key={repeaterIndex}
+                textFieldName={this.state.repeatFieldFields[repeaterIndex].field_name + "__" + repeaterArrayIndex}
+                textFieldLabel={this.state.repeatFieldFields[repeaterIndex].field_label}
+                textFieldValue={this.state.repeatFieldFields[repeaterIndex].field_value[repeaterArrayIndex]}
+                textFieldPlaceholder={this.state.repeatFieldFields[repeaterIndex].field_placeholder}
+                textFieldInstructions={this.state.repeatFieldFields[repeaterIndex].field_instructions}
+                textFieldPrepend={this.state.repeatFieldFields[repeaterIndex].field_prepend}
+                textFieldAppend={this.state.repeatFieldFields[repeaterIndex].field_append}
+                textFieldPageType={this.state.repeatFieldFields[repeaterIndex].field_page_type}
+                textFieldLimit={this.state.repeatFieldFields[repeaterIndex].field_limit}
             />
         )
     }
 
-    numberFunction(groupFields, repeaterIndex){
+    numberFunction(repeaterIndex, repeaterArrayIndex){
         return(
             <NumberComponent
-                numberFieldName={groupFields.field_name + "__" + repeaterIndex}
-                numberFieldLabel={groupFields.field_label}
-                numberFieldValue={groupFields.field_value[repeaterIndex]}
-                numberFieldPlaceholder={groupFields.field_placeholder}
-                numberFieldInstructions={groupFields.field_instructions}
-                numberFieldPrepend={groupFields.field_prepend}
-                numberFieldAppend={groupFields.field_append}
-                numberFieldPageType={groupFields.field_page_type}
+                key={repeaterIndex}
+                numberFieldName={this.state.repeatFieldFields[repeaterIndex].field_name + "__" + repeaterArrayIndex}
+                numberFieldLabel={this.state.repeatFieldFields[repeaterIndex].field_label}
+                numberFieldValue={this.state.repeatFieldFields[repeaterIndex].field_value[repeaterArrayIndex]}
+                numberFieldPlaceholder={this.state.repeatFieldFields[repeaterIndex].field_placeholder}
+                numberFieldInstructions={this.state.repeatFieldFields[repeaterIndex].field_instructions}
+                numberFieldPrepend={this.state.repeatFieldFields[repeaterIndex].field_prepend}
+                numberFieldAppend={this.state.repeatFieldFields[repeaterIndex].field_append}
+                numberFieldPageType={this.state.repeatFieldFields[repeaterIndex].field_page_type}
             />
         )
     }
 
     render() {
-        {console.log("Inside repeater Field", this.state.repeatRowArray)}
+        {console.log("Inside repeater Field")}
         return(
             (this.state.repeatFieldPageType === "post") ?
             <div className="tools-engine mb-3" id="text">
@@ -92,16 +101,16 @@ export default class RepeaterComponent extends Component {
                             {( this.state.showRowArray.length > 0) ?  
                                     this.state.showRowArray.map((rowArray, rowIndex) => {
                                         return(
-                                            <tr>
+                                            <tr key={rowIndex}>
                                                 {this.state.repeatFieldFields.map((rowLabel, rowindex) => {
                                                     return(
                                                         (rowindex == 0) ? 
-                                                        <th className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></th> 
+                                                        <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td> 
                                                         :
                                                         (this.state.repeatFieldsLength == rowindex + 1) ?
-                                                            <th className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><i className="fa fa-minus-circle" aria-hidden="true" onClick={(event) => {this.minusFunction(rowIndex)}}></i></th> 
+                                                            <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><i className="fa fa-minus-circle" aria-hidden="true" onClick={(event) => {this.minusFunction(rowIndex)}}></i></td> 
                                                         :
-                                                        <td className="border" style={{paddingTop:"7px", paddingBottom: "7px"}} for="text">{this.repeaterFunction(rowLabel, rowIndex)}</td>  
+                                                        <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px"}} for="text">{this.repeaterFunction(rowindex, rowIndex)}</td>  
                                                     )
                                                 }) } 
                                             </tr>

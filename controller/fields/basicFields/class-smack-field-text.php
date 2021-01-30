@@ -26,19 +26,23 @@ class SmackFieldText
 		// $text_id = "tools-engine-text-" . $field['key'];
 		$text_id = "tools-engine-" . $field['field_index'];
 		$character_limit = $field['maxlength'];
+
+		$text_field_array = array(
+			'field_name' => $smack_field_name,
+			'field_label' => $smack_field_label,
+			'field_value' => $smack_field_value,
+			'field_instructions' => $smack_field_instructions,
+			'field_required' => $is_required,
+			'field_required_alert' => $required_message,
+			'field_prepend' => $smack_field_prepend,
+			'field_append' => $smack_field_append,
+			'field_pagetype' => $page_type,
+			'field_limit' => $character_limit
+		);
 		
 		?><div 
 				id="<?php echo $text_id ?>" 
-				data-name="<?php echo $smack_field_name ?>" 
-				data-label="<?php echo $smack_field_label ?>" 
-				data-value="<?php echo $smack_field_value ?>"
-				data-instructions="<?php echo $smack_field_instructions ?>"
-				data-required="<?php echo $is_required ?>"
-				data-required-alert="<?php echo $required_message ?>"
-				data-prepend="<?php echo $smack_field_prepend ?>"
-				data-append="<?php echo $smack_field_append ?>"
-				data-page-type="<?php echo $page_type ?>"
-				data-limit="<?php echo $character_limit ?>">
+				data-params="<?php echo htmlspecialchars(json_encode($text_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 			</div>
 		<?php
 	}

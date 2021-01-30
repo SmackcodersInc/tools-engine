@@ -23,8 +23,9 @@ class SmackFieldCheckbox
 	}
 
 	public function render_checkbox_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
-		//$checkbox_id = "tools-engine-checkbox-" . $field['key'];
 		$checkbox_id = "tools-engine-" . $field['field_index'];
+		$current_screen = get_current_screen();
+
 		if(empty($smack_field_value)){
 			$smack_field_value = [];
 		}
@@ -43,15 +44,20 @@ class SmackFieldCheckbox
 		}
 
 		$get_choices = explode("\n", $field['choices']);
+	
+		$checkbox_field_array = array(
+			'field_name' => $smack_field_name,
+			'field_label' => $smack_field_label,
+			'field_value' => $smack_field_value,
+			'field_instructions' => $smack_field_instructions,
+			'field_layout' => $smack_field_layout,
+			'field_params' => $get_choices,
+			'field_pagetype' => $page_type
+		);
+		
 		?><div 
 				id="<?php echo $checkbox_id ?>" 
-				data-name="<?php echo $smack_field_name ?>" 
-				data-label="<?php echo $smack_field_label ?>" 
-				data-value="<?php echo htmlspecialchars(json_encode($smack_field_value), ENT_QUOTES, 'UTF-8'); ?>" 
-				data-instructions="<?php echo $smack_field_instructions ?>"
-				data-layout="<?php echo $smack_field_layout ?>"
-				data-params="<?php echo htmlspecialchars(json_encode($get_choices), ENT_QUOTES, 'UTF-8'); ?>"
-				data-page-type="<?php echo $page_type ?>">
+				data-params="<?php echo htmlspecialchars(json_encode($checkbox_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 			</div>
 		<?php
 	}
