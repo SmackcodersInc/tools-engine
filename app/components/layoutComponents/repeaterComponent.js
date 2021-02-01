@@ -603,7 +603,7 @@ export default class RepeaterComponent extends Component {
                         }
                     }
                 >        
-                    <label className="nopadding" for="repeaterfield"> <svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg><b>Repeater : {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterLabel"] : "" }</b></label><br></br>
+                    <label className="nopadding" for="repeaterfield"> <i class="fa fa-repeat float-left ml-3 mr-3" aria-hidden="true"></i> <b>Repeater : {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterLabel"] : "" }</b></label><br></br>
                 </div>
                 
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
@@ -696,7 +696,7 @@ export default class RepeaterComponent extends Component {
                             <br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label for="repeaterrequired" className="col-md-4 repeater-left ml-3 my-auto"><b>Mandatory</b></label>
+                            <label for="repeaterrequired" className="col-md-4 text-left ml-3 my-auto"><b>Mandatory</b></label>
                             <input 
                                 type="checkbox" 
                                 className="mt-1 ml-2"
@@ -819,7 +819,7 @@ export default class RepeaterComponent extends Component {
                                                                 {(item.content === "Accordion") ? <i className="fa fa-caret-square-o-down float-left mr-2 p-1" aria-hidden="true"></i> :""}
                                                                 {(item.content === "Tab") ? <i className="fa fa-window-restore float-left mr-4 mt-1" aria-hidden="true"></i> :""} 
                                                                 {/* {(item.content === "Group") ? <i className="fa fa-users float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}  */}
-                                                                {(item.content === "Repeater") ? <i className="fa fa-users float-left mr-2 p-1" aria-hidden="true"></i> :""} 
+                                                                {(item.content === "Repeater") ? <i className="fa fa-repeat float-left mr-2 p-1" aria-hidden="true"></i> :""} 
                                                                 {(item.content === "Gallery") ? <i className="fa fa-camera float-left mr-2 mt-1" aria-hidden="true"></i> :""}  
                                                                 {item.content}
                                                             </div>

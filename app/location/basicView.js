@@ -21,7 +21,7 @@ export default class BasicView extends Component {
 
     render() {
         return(
-            <div className="row">
+            <div className="row mt-2">
                 <div className = "col-md-4">
                     <ul className="nav nav-pills flex-column">
                         <li className="nav-item">
