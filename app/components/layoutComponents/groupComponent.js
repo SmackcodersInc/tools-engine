@@ -951,6 +951,7 @@ export default class GroupComponent extends Component {
                         </div> 
                     </div>
                     <div className="row nopadding">
+                        <h2>Sub Group</h2>
                         <DragDropContext onDragEnd={this.onDragEnd}>
                                     <div className="col-md-12 nopadding">
                                         <ul className="nav nav-pills mt-2">

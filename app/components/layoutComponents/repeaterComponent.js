@@ -743,8 +743,8 @@ export default class RepeaterComponent extends Component {
                             </div>
                         </div>`
                     </div>
-                    <h2>Repeater</h2>
                     <div className="row nopadding">
+                        <h2>Repeater</h2>
                         <DragDropContext onDragEnd={this.onDragEnd}>
                             <div className="col-md-12 nopadding">
                                 <ul className="nav nav-pills mt-2">
