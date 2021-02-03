@@ -508,9 +508,9 @@ class FieldGroup
 		$Id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = '$group_name' ");
 		// $Id=$grp['ID'];
 	
-		if( !empty(sanitize_text_field($_POST['ultimate_smack_fields'])) ) {
+		if( !empty(wp_kses_post($_POST['ultimate_smack_fields'])) ) {
 			
-			$fields = sanitize_text_field($_POST['ultimate_smack_fields']);
+			$fields = wp_kses_post($_POST['ultimate_smack_fields']);
 			$field = str_replace( "\\", "", $fields );
 			$field = json_decode( $field, true );
 		

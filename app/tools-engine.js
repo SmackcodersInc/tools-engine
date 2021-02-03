@@ -35,8 +35,6 @@ import WysiwygComponent  from './postTypeComponents/contentComponents/wysiwygCom
 import ImageComponent  from './postTypeComponents/contentComponents/imageComponent.js'
 import MessageComponent  from './postTypeComponents/layoutComponents/messageComponent.js'
 import ModalComponent  from './components/modalComponents/modalComponent.js'
-import GroupComponent  from './postTypeComponents/layoutComponents/groupComponent.js'
-import RepeaterComponent  from './postTypeComponents/layoutComponents/repeaterComponent.js'
 
 document.addEventListener('DOMContentLoaded', function() {
     if((document.getElementById('root') !== null) && (document.getElementById('root').getAttribute("id") === "root"))  {
@@ -775,68 +773,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     <AppProvider>
                         <MessageComponent 
                         messageFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
-                        />
-                    </AppProvider>
-                            
-                </div>,
-    
-                document.getElementById(divTagNames[i].id) 
-            )     
-        }
-
-        if(divTagNames[i].id.includes("tools-engine-group")) {
-            ReactDOM.render(
-                <div className='group-container'>
-                    <ToastContainer
-                        position='top-right'
-                        autoClose={4000}
-                        hideProgressBar
-                        newestOnTop
-                        closeOnClick
-                        rtl={false}
-                        pauseOnVisibilityChange
-                        draggable
-                        pauseOnHover
-                    />  
-                            
-                    <AppProvider>
-                        <GroupComponent 
-                        groupFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                        groupFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                        groupFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
-                        groupFieldFields={document.getElementById(divTagNames[i].id).getAttribute('data-subfields')}
-                        />
-                    </AppProvider>
-                            
-                </div>,
-    
-                document.getElementById(divTagNames[i].id) 
-            )     
-        }
-
-        if(divTagNames[i].id.includes("tools-engine-repeater")) {
-            ReactDOM.render(
-                <div className='repeater-container'>
-                    <ToastContainer
-                        position='top-right'
-                        autoClose={4000}
-                        hideProgressBar
-                        newestOnTop
-                        closeOnClick
-                        rtl={false}
-                        pauseOnVisibilityChange
-                        draggable
-                        pauseOnHover
-                    />  
-                            
-                    <AppProvider>
-                        <RepeaterComponent 
-                        repeatFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                        repeatFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                        repeatFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                        repeatFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
-                        repeatFieldFields={document.getElementById(divTagNames[i].id).getAttribute('data-subfields')}
-                        repeatRowArray={document.getElementById(divTagNames[i].id).getAttribute('data-rowArray')}
                         />
                     </AppProvider>
                             

@@ -76,16 +76,16 @@ class LocationRule
 
 		$field_type = array(array('Post'=> array(
 			'Post Type' => 'post_type',
-			'Post Template' => 'post_template',
-			'Post Status' => 'post_status',
-			'Post Format' => 'post_format',
+			// 'Post Template' => 'post_template',
+			// 'Post Status' => 'post_status',
+			// 'Post Format' => 'post_format',
 			'Post Category' => 'post_category',
 			'Post Taxonomy' => 'post_taxonomy',
-			'Post' => 'post'
+			//'Post' => 'post'
 		)),array('Page'=> array(
-			'Page Template' => 'page_template',
-			'Page Type' => 'page_type',
-			'Page Parent' => 'page_parent',
+			// 'Page Template' => 'page_template',
+			// 'Page Type' => 'page_type',
+			// 'Page Parent' => 'page_parent',
 			'Page' => 'page'
 		)),array('User'=>array(
 			'Current User' => 'current_user',
@@ -94,13 +94,13 @@ class LocationRule
 			'User Role' => 'user_role'
 		)),array('Forms'=>array(
 			'Taxonomy' => 'taxonomy',
-			'Attachment' => 'attachment',
-			'Comment' => 'comment',
-			'Widget' => 'widget',
-			'Menu' => 'nav_menu',
-			'Menu Item' => 'nav_menu_item',
-			'Block' => 'block',
-			'Options Page' => 'options_page'
+			// 'Attachment' => 'attachment',
+			// 'Comment' => 'comment',
+			// 'Widget' => 'widget',
+			// 'Menu' => 'nav_menu',
+			// 'Menu Item' => 'nav_menu_item',
+			// 'Block' => 'block',
+			// 'Options Page' => 'options_page'
 		)));
 		$locationTypes = self::$instance->getFormattedArray($field_type);
 

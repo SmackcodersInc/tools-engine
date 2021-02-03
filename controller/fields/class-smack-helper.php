@@ -19,7 +19,7 @@ class SmackFieldHelper
 									$smackSelectInst, $smackCheckboxInst, $smackRadioButtonInst, $smackButtonGroupInst, $smackTrueFalseInst, 
 									$smackLinkInst, $smackPostObjectInst, $smackPageLinkInst, $smackRelationshipInst, $smackTaxonomyInst, $smackUserInst, 
 									$smackDateInst, $smackDateTimeInst, $smackTimeInst, $smackColorInst, 
-									$smackMessageInst, $smackGroupInst, $smackRepeaterInst;
+									$smackMessageInst;
 	
 	public static function getInstance() {
 		if ( null == self::$instance ) {
@@ -52,8 +52,6 @@ class SmackFieldHelper
 			self::$smackTimeInst = SmackFieldTime::getInstance();
 			self::$smackColorInst = SmackFieldColor::getInstance();
 			self::$smackMessageInst = SmackFieldMessage::getInstance();
-			self::$smackGroupInst = SmackFieldGroup::getInstance();
-			self::$smackRepeaterInst = SmackFieldRepeater::getInstance();
 		}
 		return self::$instance;
 	}
@@ -362,12 +360,6 @@ class SmackFieldHelper
 		}
 		if($field['type'] == 'message'){
 			$field_result = self::$smackMessageInst->render_message_field($field, $smack_field_label, $page_type);
-		}
-		if($field['type'] == 'group'){
-			$field_result = self::$smackGroupInst->render_group_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $screen, $current_screen, $postID);
-		}
-		if($field['type'] == 'repeater'){
-			$field_result = self::$smackRepeaterInst->render_repeater_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $screen, $postID);
 		}
 
 		if($source == 'via_group'){

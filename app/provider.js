@@ -39,20 +39,20 @@ export default class AppProviderFields extends Component {
             label: "Post",
             options: [
               { label: "Post Type", value: "Post Type" },
-              { label: "Post Template", value: "Post Template" },
-              { label: "Post Status", value: "Post Status" },
-              { label: "Post Format", value: "Post Format" },
+              // { label: "Post Template", value: "Post Template" },
+              // { label: "Post Status", value: "Post Status" },
+              // { label: "Post Format", value: "Post Format" },
               { label: "Post Category", value: "Post Category" },
               { label: "Post Taxonomy", value: "Post Taxonomy" },
-              { label: "Post", value: "Post" },
+              //{ label: "Post", value: "Post" },
           ]
           },
           {
               label: "Page",
               options: [                
-                { label: "Page Template", value: "Page Template" },
-                { label: "Page Type", value: "Page Type" },
-                { label: "Page Parent", value: "Page Parent" },
+                // { label: "Page Template", value: "Page Template" },
+                // { label: "Page Type", value: "Page Type" },
+                // { label: "Page Parent", value: "Page Parent" },
                 { label: "Page", value: "Page" }
               
               ]
@@ -71,11 +71,11 @@ export default class AppProviderFields extends Component {
               label: "Forms",
               options: [                
                 { label: "Taxonomy", value: "Taxonomy" },
-                { label: "Attachment", value: "Attachment" },
-                { label: "Comment", value: "Comment" },
-                { label: "Widget", value: "Widget" },
-                { label: "Menu", value: "Menu" },
-                { label: "Menu Item", value: "Menu Item" }                
+                // { label: "Attachment", value: "Attachment" },
+                // { label: "Comment", value: "Comment" },
+                // { label: "Widget", value: "Widget" },
+                // { label: "Menu", value: "Menu" },
+                // { label: "Menu Item", value: "Menu Item" }                
               ]
           },
       ],
@@ -111,20 +111,20 @@ export default class AppProviderFields extends Component {
                 label: "Post",
                 options: [
                   { label: "Post Type", value: "Post Type" },
-                  { label: "Post Template", value: "Post Template" },
-                  { label: "Post Status", value: "Post Status" },
-                  { label: "Post Format", value: "Post Format" },
+                  // { label: "Post Template", value: "Post Template" },
+                  // { label: "Post Status", value: "Post Status" },
+                  // { label: "Post Format", value: "Post Format" },
                   { label: "Post Category", value: "Post Category" },
                   { label: "Post Taxonomy", value: "Post Taxonomy" },
-                  { label: "Post", value: "Post" },
+                  // { label: "Post", value: "Post" },
                ]
               },
               {
                   label: "Page",
                   options: [                
-                    { label: "Page Template", value: "Page Template" },
-                    { label: "Page Type", value: "Page Type" },
-                    { label: "Page Parent", value: "Page Parent" },
+                    // { label: "Page Template", value: "Page Template" },
+                    // { label: "Page Type", value: "Page Type" },
+                    // { label: "Page Parent", value: "Page Parent" },
                     { label: "Page", value: "Page" }
                   
                   ]
@@ -143,11 +143,11 @@ export default class AppProviderFields extends Component {
                   label: "Forms",
                   options: [                
                     { label: "Taxonomy", value: "Taxonomy" },
-                    { label: "Attachment", value: "Attachment" },
-                    { label: "Comment", value: "Comment" },
-                    { label: "Widget", value: "Widget" },
-                    { label: "Menu", value: "Menu" },
-                    { label: "Menu Item", value: "Menu Item" }                
+                    // { label: "Attachment", value: "Attachment" },
+                    // { label: "Comment", value: "Comment" },
+                    // { label: "Widget", value: "Widget" },
+                    // { label: "Menu", value: "Menu" },
+                    // { label: "Menu Item", value: "Menu Item" }                
                   ]
               },
           ],
