@@ -8,14 +8,7 @@ export default class TrueFalseComponent extends Component {
     constructor(props) {
         super(props);
         this.state = {
-            trueFalseFieldData: JSON.parse(this.props.trueFalseFieldParams),
-            // trueFalseFieldLabel: this.props.trueFalseFieldLabel,
-            // trueFalseFieldName: this.props.trueFalseFieldName,
-            // trueFalseFieldValue: this.props.trueFalseFieldValue, 
-            // trueFalseFieldInstructions: this.props.trueFalseFieldInstructions,
-            // trueFalseFieldMessage: this.props.trueFalseFieldMessage, 
-            // trueFalseCheck: (this.props.trueFalseFieldValue == 1) ? true : false,
-            // trueFalseFieldPageType: this.props.trueFalseFieldPageType,               
+            trueFalseFieldData: JSON.parse(this.props.trueFalseFieldParams),          
         }   
     }
 

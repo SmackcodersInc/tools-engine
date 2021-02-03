@@ -11,13 +11,7 @@ export default class TimePickerComponent extends Component {
     constructor(props) {
         super(props);
         this.state = {
-            // timeFieldLabel: this.props.timeFieldLabel,
-            // timeFieldName: this.props.timeFieldName,
-            timeFieldValue: moment(),
-            // timeFieldValue: this.props.timeFieldValue,
-            // timeFieldDisplayFormat: this.props.timeFieldDisplayFormat,
-            // timeFieldInstructions: this.props.timeFieldInstructions,
-            // timeFieldPageType: this.props.timeFieldPageType,  
+            timeFieldValue: moment(), 
             timeFieldData: JSON.parse(this.props.timeFieldParams),            
         }  
         this.onChange = this.onChange.bind(this);    

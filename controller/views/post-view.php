@@ -18,12 +18,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 class PostView
 {
 	protected static $instance = null,$widgetInst,$smacktypeInst,$attachInst,$comInst,$plugin,$helperInst,$groupInst,$formTaxInst,$fieldInst,$formmenuInst,$ultimatefield,$userInst;
-	protected static $smackTextInst = null, $smackTextareaInst, $smackNumberInst, $smackRangeInst, $smackUrlInst, $smackPasswordInst, $smackEmailInst, 
-									$smackImageInst, $smackGalleryInst, $smackFileInst, $smackSiwygInst, $smackEmbedInst,
-									$smackSelectInst, $smackCheckboxInst, $smackRadioButtonInst, $smackButtonGroupInst, $smackTrueFalseInst, 
-									$smackLinkInst, $smackPostObjectInst, $smackPageLinkInst, $smackRelationshipInst, $smackTaxonomyInst, $smackUserInst, 
-									$smackDateInst, $smackDateTimeInst, $smackTimeInst, $smackColorInst, 
-									$smackMessageInst, $smackGroupInst, $smackRepeaterInst;
 	protected static $smackHelperInst = null;
 	public $selected_image = '';
 
@@ -32,15 +26,10 @@ class PostView
 	 */
 	public function __construct()
 	{
-		add_action('wp_ajax_smack_get_posttype',array($this,'smack_get_posttype'));
 		add_action('wp_ajax_smack_posttype_based_filter',array($this,'smack_posttype_based_filter'));
 		add_action('wp_ajax_smack_taxo_based_filter',array($this,'smack_taxo_based_filter'));
-		add_action('wp_ajax_smack_display_media',array($this,'smack_display_media'));
 	}
 
-	public function smack_display_media(){
-		add_action('admin_enqueue_scripts', array(self::$instance,'my_admin_scripts'));
-	}
 	/**
 	 * PostView Instances
 	 */
@@ -58,36 +47,6 @@ class PostView
 			self::$attachInst=Attachments::getInstance();
 			self::$smacktypeInst=SmackFieldtype::getInstance();
 			self::$ultimatefield=UltimateFields::getInstance();
-			self::$smackTextInst = SmackFieldText::getInstance();
-			self::$smackTextareaInst = SmackFieldTextarea::getInstance();
-			self::$smackNumberInst = SmackFieldNumber::getInstance();
-			self::$smackRangeInst = SmackFieldRange::getInstance();
-			self::$smackUrlInst = SmackFieldUrl::getInstance();
-			self::$smackPasswordInst = SmackFieldPassword::getInstance();
-			self::$smackEmailInst = SmackFieldEmail::getInstance();
-			self::$smackImageInst = SmackFieldImage::getInstance();
-			self::$smackGalleryInst = SmackFieldGallery::getInstance();
-			self::$smackFileInst = SmackFieldFile::getInstance();
-			self::$smackSiwygInst = SmackFieldSiwyg::getInstance();
-			self::$smackEmbedInst = SmackFieldEmbed::getInstance();
-			self::$smackSelectInst = SmackFieldSelect::getInstance();
-			self::$smackCheckboxInst = SmackFieldCheckbox::getInstance();
-			self::$smackRadioButtonInst = SmackFieldRadioButton::getInstance();
-			self::$smackButtonGroupInst = SmackFieldButtonGroup::getInstance();
-			self::$smackTrueFalseInst = SmackFieldTrueFalse::getInstance();
-			self::$smackLinkInst = SmackFieldLink::getInstance();
-			self::$smackPostObjectInst = SmackFieldPostObject::getInstance();
-			self::$smackPageLinkInst = SmackFieldPageLink::getInstance();
-			self::$smackRelationshipInst = SmackFieldRelationship::getInstance();
-			self::$smackTaxonomyInst = SmackFieldTaxonomy::getInstance();
-			self::$smackUserInst = SmackFieldUser::getInstance();
-			self::$smackDateInst = SmackFieldDate::getInstance();
-			self::$smackDateTimeInst = SmackFieldDateTime::getInstance();
-			self::$smackTimeInst = SmackFieldTime::getInstance();
-			self::$smackColorInst = SmackFieldColor::getInstance();
-			self::$smackMessageInst = SmackFieldMessage::getInstance();
-			self::$smackGroupInst = SmackFieldGroup::getInstance();
-			self::$smackRepeaterInst = SmackFieldRepeater::getInstance();
 			self::$smackHelperInst = SmackFieldHelper::getInstance();
 			self::$instance->doHooks();
 		}
@@ -98,10 +57,6 @@ class PostView
 		add_action('load-post.php',		array(self::$instance, 'startView'));
 		add_action('load-post-new.php',	array(self::$instance, 'startView'));
 		add_action( 'save_post', array(self::$instance,'save_field_data'), 10, 2);
-	
-		//	add_action('current_screen',array(self::$instance, 'current_screen'));
-		//	add_action('save_post', 	array(self::$instance, function() use ( $_POST['ultimate-smack-field'] ) {  save_field_data( $_POST['ultimate-smack-field'] ); }));
-		//add_action('wp_ajax_saveFields',array(self::$instance, 'postSave'), 10, 2); 
 	}
 
 	public static function startView(){ 
@@ -886,7 +841,6 @@ class PostView
 			$post_id = $args[0];
 		}
 		$fields = apply_filters( 'smack/pre_render_fields', $fields, $post_id );
-		//$fields = array_filter( $fields );
 	
 		if( $fields ) {
 			global $wpdb;
@@ -900,11 +854,7 @@ class PostView
 			</div>
 			<?php
 			foreach( $fields as $field ) { 
-				/*if( $field['value'] === null ) {
-					$field['value'] = self::$instance->getValue( $post_id, $field );
-				}*/ 
 				self::$instance->renderFieldWrap( $field, $el, $instruction, $post_id, $screen );
-				//add_action( 'save_post', array(self::$instance,'save_amenities') );
 			}
 		}
 		do_action( 'smack/render_fields', $fields, $post_id );
@@ -1011,199 +961,11 @@ class PostView
 		}else{
 			$required_message = 'false';
 		}
-		// $required_message = !empty($check_for_required) ? $check_for_required : 'false';
 	
-
-
-
-
 		self::$smackHelperInst->render_sub_fields($screen, $current_screen, $smack_field_name, $smack_field_label, $postID, $field, $page_type, 'via_post');
-		// if($screen == 'user'){
-		// 	global $user_id;
-		// 	$smack_field_value = get_user_meta( $user_id, $smack_field_name, true );
-		// }
-		// elseif($screen == 'taxonomy'){
-		// 	$get_term_id = explode('term_', $postID);
-		// 	$smack_field_value = get_term_meta( $get_term_id[1], $smack_field_name, true );
-		// }
-		// else{
-		// 	$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
-		// }	
-	
-		// if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'url' || $field['type'] == 'colorpicker' || $field['type'] == 'range' || $field['type'] == 'radiobutton' || $field['type'] == 'truefalse' || $field['type'] == 'wysiwyg'){
-		// 	if($current_screen->action == 'add'){
-		// 		$smack_field_value = $field['default_value'];
-		// 	}
-		// }
-
-		// if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'url' || $field['type'] == 'password'){
-		// 	$smack_field_placeholder = $field['placeholder'];
-		// }
-
-		// if($field['type'] == 'textfield' || $field['type'] == 'range' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'password'){
-		// 	$smack_field_prepend = isset($field['prepend']) ? $field['prepend'] : " ";
-		// 	$smack_field_append = isset($field['append']) ? $field['append'] : " ";
-		// }
-
-		// if($field['type'] == 'textfield'){
-		// 	self::$smackTextInst->render_text_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $is_required, $required_message, $smack_field_prepend, $smack_field_append, $page_type, 'via_post' );
-		// }
-		// if($field['type'] == 'textarea'){
-		// 	self::$smackTextareaInst->render_textarea_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		// }
-		// if($field['type'] =='number'){
-		// 	self::$smackNumberInst->render_number_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_prepend, $smack_field_append, $page_type);
-		// }
-		// if($field['type'] == 'range'){
-		// 	self::$smackRangeInst->render_range_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_prepend, $smack_field_append, $page_type);
-		// }
-		// if($field['type'] == 'email'){
-		// 	self::$smackEmailInst->render_email_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_prepend, $smack_field_append, $page_type);
-		// }
-		// if($field['type'] == 'url'){
-		// 	self::$smackUrlInst->render_url_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		// }
-		// if($field['type'] == 'password'){
-		// 	self::$smackPasswordInst->render_password_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_placeholder, $smack_field_prepend, $smack_field_append, $page_type);
-		// }
-		// if($field['type'] == 'datepicker'){
-		// 	self::$smackDateInst->render_date_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		// }
-		// if($field['type'] == 'datetimepicker'){
-		// 	self::$smackDateTimeInst->render_datetime_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		// }
-		// if($field['type'] == 'timepicker'){
-		// 	self::$smackTimeInst->render_time_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		// }
-		// if($field['type'] == 'colorpicker'){
-		// 	self::$smackColorInst->render_color_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		// }
-		// if($field['type'] == 'select'){
-		// 	self::$smackSelectInst->render_select_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		// }
-		// if($field['type'] == 'radiobutton'){
-		// 	self::$smackRadioButtonInst->render_radiobutton_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		// }
-		// if($field['type'] == 'truefalse'){
-		// 	self::$smackTrueFalseInst->render_truefalse_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		// }
-		// if($field['type'] == 'buttongroup'){
-		// 	self::$smackButtonGroupInst->render_buttongroup_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		// }
-		// if($field['type'] == 'checkbox'){
-		// 	self::$smackCheckboxInst->render_checkbox_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		// }
-
-		// if($field['type'] == 'postobject' || $field['type'] == 'pagelink' || $field['type'] == 'user'){
-		// 	global $wpdb;
-		// 	$field_array = [];
-		// 	$temps = 0;
-		
-		// 	if(!empty($smack_field_value)){
-		// 		foreach($smack_field_value as $field_value){
-		// 			if($field['type'] == 'postobject' || $field['type'] == 'pagelink'){
-		// 				$smack_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $field_value ");
-		// 			}
-		// 			if($field['type'] == 'user'){
-		// 				$smack_user_login = $wpdb->get_var("SELECT user_login FROM {$wpdb->prefix}users WHERE ID = $field_value ");
-		// 				$smack_display_name = $wpdb->get_var("SELECT display_name FROM {$wpdb->prefix}users WHERE ID = $field_value ");
-		// 				$smack_field_title = $smack_user_login .'('. $smack_display_name .')';
-		// 			}	
-		// 			$field_array[$temps]['label'] = $smack_field_title;
-		// 			$field_array[$temps]['value'] = $field_value;
-		// 			$temps++;
-		// 		}
-		// 	}
-
-		// 	if($field['type'] == 'postobject'){
-		// 		self::$smackPostObjectInst->render_postobject_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $field_array, $page_type);
-		// 	}
-		// 	if($field['type'] == 'pagelink'){
-		// 		self::$smackPageLinkInst->render_pagelink_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $field_array, $page_type);
-		// 	}
-		// 	if($field['type'] == 'user'){
-		// 		self::$smackUserInst->render_user_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $field_array, $page_type);
-		// 	}
-		// }
-
-		// if($field['type'] == 'taxonomy'){
-		// 	self::$smackTaxonomyInst->render_taxonomy_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		// }
-		// if($field['type']== 'image'){
-		// 	self::$smackImageInst->render_image_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		// }
-		// if($field['type']== 'gallery'){
-		// 	self::$smackGalleryInst->render_gallery_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		// }
-		// if($field['type'] == 'file'){
-		// 	self::$smackFileInst->render_file_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		// }
-		// if($field['type'] == 'wysiwyg'){
-		// 	self::$smackSiwygInst->render_siwyg_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		// }
-		// if($field['type']=='oEmbed'){
-		// 	self::$smackEmbedInst->render_embed_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions);
-		// }
-		// if($field['type'] == 'link'){
-		// 	self::$smackLinkInst->render_link_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		// }
-		// if($field['type'] == 'relationship'){
-		// 	self::$smackRelationshipInst->render_relationship_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		// }
-		// if($field['type'] == 'message'){
-		// 	self::$smackMessageInst->render_message_field($field, $smack_field_label, $page_type);
-		// }
-		// if($field['type'] == 'group'){
-		// 	self::$smackGroupInst->render_group_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $screen, $postID);
-		// }
-		// if($field['type'] == 'repeater'){
-		// 	self::$smackRepeaterInst->render_repeater_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $screen, $postID);
-		// }
-
 		echo "</$inner_element>" . "\n";
 		echo "</$element>" . "\n";
 
-	}
-
-	public function smack_get_posttype(){
-		global $wpdb;
-		$get_posttype = $_POST['posttype'];
-		$get_related_posts = $wpdb->get_results("SELECT post_title FROM {$wpdb->prefix}posts WHERE post_type = '$get_posttype' AND post_status = 'publish' ", ARRAY_A);
-		
-		$related_posts_arr = [];
-		foreach($get_related_posts as $related_posts){
-			$related_posts_arr[] = $related_posts['post_title'];
-		}
-	
-		echo json_encode($related_posts_arr);
-		wp_die();
-	}
-
-	public static function my_admin_scripts() {
-		if (isset($_GET['page']) && $_GET['page'] == 'my_plugin_page') {
-			wp_enqueue_media();
-			wp_register_script('my-admin-js', WP_PLUGIN_URL.'/my-plugin/my-admin.js', array('jquery'));
-			wp_enqueue_script('my-admin-js');
-		}
-	}	
-
-	public static function media_selector_settings_page_callback() {
-
-		// Save attachment ID
-		if ( isset( $_POST['submit_image_selector'] ) && isset( $_POST['image_attachment_id'] ) ) :
-			update_option( 'media_selector_attachment_id', absint( $_POST['image_attachment_id'] ) );
-		endif;
-
-		wp_enqueue_media();
-
-		?><form method='post'>
-			<div class='image-preview-wrapper'>
-				<img id='image-preview' src='<?php echo wp_get_attachment_url( get_option( 'media_selector_attachment_id' ) ); ?>' height='100'>
-			</div>
-			<input id="upload_image_button" type="button" class="button" value="<?php _e( 'Upload image' ); ?>" />
-			<input type='hidden' name='image_attachment_id' id='image_attachment_id' value='<?php echo get_option( 'media_selector_attachment_id' ); ?>'>
-			<input type="submit" name="submit_image_selector" value="Save" class="button-primary">
-		</form><?php
 	}
 
 	public static function save_field_data( $post_id, $post ) {
@@ -1220,7 +982,7 @@ class PostView
 		}
 	
 		if(empty($post_id)){
-			$post_id = $_POST['ID'];
+			$post_id = intval($_POST['ID']);
 		}
 
 		// if(self::$instance->checkRequiredFields($post_id, 'post')){
@@ -1431,178 +1193,11 @@ class PostView
 		}
 		return '';
 	}
-  
-	public static function saveFields($post_id) {
-		
-		global $post;
-	    $_POST['ultimate_smack_fields']['ID'] = $post_id;
-		$_POST['ultimate_smack_fields']['label'] = $_POST['post_title'];
-	
-		self::$instance->postSave( $post_id );
-		if( post_type_supports($post->post_type, 'revisions') ) { 
-			self::$instance->savePostRevision( $post_id );
-		}
-			return $post_id;	
-       do_action('wp_ajax_saveFields',$post_id);
-	}
-	
-	public static function savePostRevision( $post_id = 0 ) {
-		$revision = self::$instance->getPostLatestRevision( $post_id );
-		if( $revision ) { 
-			self::$instance->copyPostMeta( $post_id, $revision->ID );
-		}
-	}
-
-	public static function copyPostMeta($from_post_id = 0, $to_post_id = 0){
-		$meta = self::$instance->getMeta( $from_post_id );
-		if( $meta ) {
-			$meta = wp_slash( $meta );
-			foreach( $meta as $name => $value ) {
-				self::$instance->postUpdateMetadata( $to_post_id, $name, $value );	
-			}
-		}
-	}
-
-	public static function getPostLatestRevision( $post_id ) {
-		$revisions = wp_get_post_revisions( $post_id );
-		$revision = array_shift($revisions);
-		return $revision;	
-	}
-   
-	public static function doSave( $post_id = 0 ) {
-		if( $_POST['ultimate_smack_fields'] ) {
-			self::$instance->postUpdateValues( $_POST['ultimate_smack_fields'], $post_id );
-		}	
-	}
-
-	public static  function postUpdateValues($values = array(), $postId = 0){
-		$values=$_POST['ultimate_smack_fields'];
-		$fields=wp_unslash($values);
-		
-		if(!empty($fields)){
-			foreach( $fields as $key => $value ) {
-               //die('123');
-				$field = self::$ultimatefield->getField( $key );
-				
-				if( $field ) {
-					self::$instance->postUpdateValue( $value, $postId, $field );
-				}
-			}
-		}	
-	}
-	
-	public static function postUpdateValue($value = null, $postId = 0, $field ){
-
-		if( $value === null ) {
-			return self::$instance->postDeleteValue( $postId, $field );
-		}
-
-		$return = smack_update_metadata( $postId, $field['name'], $value );
-		self::$instance->postUpdateMetadata( $postId, $field['name'], $field['key'], true );
-		smack_flush_value_cache( $postId, $field['name'] );
-		return $return;
-	}
-
-	public static function postUpdateMetadata( $post_id = 0, $name = '', $value = '', $hidden = false ) {
-
-		$data = array(
-			'type'	=> 'post',
-			'id'	=> 0
-		);
-
-		if( is_numeric($post_id) ) {
-			$data['id'] = (int) $post_id;
-
-		} elseif( is_string($post_id) ) {
-
-			$bits = explode( '_', $post_id );
-			$id = array_pop( $bits );
-			$type = implode( '_', $bits );
-
-			if( function_exists("get_{$type}_meta") && is_numeric($id) ) {
-				$data['type'] = $type;
-				$data['id'] = (int) $id;
-
-			} elseif( taxonomy_exists($type) && is_numeric($id) ) {
-				$data['type'] = 'term';
-				$data['id'] = (int) $id;
-
-			} else {
-				$data['type'] = 'option';
-				$data['id'] = $post_id;
-			}
-		}	
-		if( $type === 'option' ) {
-			$value = wp_unslash( $value );
-			$autoload = (bool) smackGetSetting('autoload');
-			return update_option( "{$id}_{$name}", $value, $autoload );
-		}
-		else{
-			return update_metadata( $type, $id, "{$name}", $value );
-		}
-	}
-
-	public static function postDeleteValue( $post_id, $field ) {
-
-		$return = self::$instance->postDeleteMetaData( $post_id, $field['name'] );
-		self::$instance->postDeleteMetaData( $post_id, $field['name'], true );
-		return $return;
-
-	}
-
-	public static function postDeleteMetaData( $post_id = 0, $name = '', $hidden = false ) {
-
-		extract( self::$instance->decodePostId()($post_id) );
-		$prefix = $hidden ? '_' : '';
-
-		if( !$id ) {
-			return false;
-		}
-
-		if( $type === 'option' ) {
-			$autoload = (bool) smack_get_setting('autoload');
-			return delete_option( "{$prefix}{$id}_{$name}" );
-
-		} else {
-			return delete_metadata( $type, $id, "{$prefix}{$name}" );
-		}
-	}
-
-	public static function decodePostId( $post_id = 0 ) {
-
-		$data = array(
-			'type'	=> 'post',
-			'id'	=> 0
-		);
-
-		if( is_numeric($post_id) ) {
-			$data['id'] = (int) $post_id;
-
-		} elseif( is_string($post_id) ) {
-
-			$bits = explode( '_', $post_id );
-			$id = array_pop( $bits );
-			$type = implode( '_', $bits );
-
-			if( function_exists("get_{$type}_meta") && is_numeric($id) ) {
-				$data['type'] = $type;
-				$data['id'] = (int) $id;
-
-			} elseif( taxonomy_exists($type) && is_numeric($id) ) {
-				$data['type'] = 'term';
-				$data['id'] = (int) $id;
-
-			} else {
-				$data['type'] = 'option';
-				$data['id'] = $post_id;
-			}
-		}
-	}
 
 	public function smack_posttype_based_filter(){
 		global $wpdb;
-		$get_post_type = $_POST['post_type'];
-		$get_taxo_type = $_POST['taxo_type'];
+		$get_post_type = sanitize_text_field($_POST['post_type']);
+		$get_taxo_type = sanitize_text_field($_POST['taxo_type']);
 	
 		// $category_query_args = array(
 		// 	'post_type' => 'post',
@@ -1663,8 +1258,8 @@ class PostView
 
 	public function smack_taxo_based_filter(){
 		global $wpdb;
-		$get_post_type = $_POST['post_type'];
-		$get_taxo_type = $_POST['taxo_type'];
+		$get_post_type = sanitize_text_field($_POST['post_type']);
+		$get_taxo_type = sanitize_text_field($_POST['taxo_type']);
 
 		if(empty($get_post_type) || $get_post_type == 'undefined'){
 			$get_taxoid = $wpdb->get_var("SELECT term_taxonomy_id FROM {$wpdb->prefix}term_taxonomy WHERE term_id = $get_taxo_type ");

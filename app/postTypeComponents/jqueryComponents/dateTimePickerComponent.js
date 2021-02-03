@@ -10,13 +10,6 @@ export default class DateTimePickerComponent extends Component {
         super(props);
 		this.state = {
             dateTimeFieldValue: new Date(),
-            // dateTimeFieldLabel: this.props.dateTimeFieldLabel,
-            // dateTimeFieldName: this.props.dateTimeFieldName,     
-            // dateTimeFieldValue: this.props.dateTimeFieldValue,
-            // dateTimeFieldDisplayDate: this.props.dateTimeFieldDisplayDate,
-            // dateTimeFieldInstructions: this.props.dateTimeFieldInstructions, 
-            // dateTimeFieldDisplayTime: this.props.dateTimeFieldDisplayTime,
-            // dateTimeFieldPageType: this.props.dateTimeFieldPageType,  
             dateTimeFieldData: JSON.parse(this.props.dateTimeFieldParams),               
         }
         this.handleDateChange = this.handleDateChange.bind(this);

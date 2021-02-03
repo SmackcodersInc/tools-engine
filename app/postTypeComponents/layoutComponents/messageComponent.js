@@ -7,11 +7,7 @@ export default class MessageComponent extends Component {
 
     constructor(props) {
         super(props);
-        this.state = {
-            // messageFieldLabel: this.state.messageFieldData.field_label,
-            // messageFieldValue: this.props.messageFieldValue,
-            // messageFieldEscapeHtml: this.props.messageFieldEscapeHtml,  
-            // messageFieldPageType: this.props.messageFieldPageType,   
+        this.state = { 
             messageFieldData: JSON.parse(this.props.messageFieldParams),     
         }    
     }

@@ -9,14 +9,9 @@ export default class ColorPickerComponent extends Component {
     constructor(props) {
         super(props);
         this.state = {
-            showColorPicker: false,
-            // colorFieldLabel: this.props.colorFieldLabel,
-            // colorFieldName: this.props.colorFieldName,
-            // colorFieldValue: this.props.colorFieldValue,
-            // colorFieldInstructions: this.props.colorFieldInstructions,    
+            showColorPicker: false,    
             color: 'red' ,
-           // colorFieldPageType: this.props.colorFieldPageType,
-           colorFieldData: JSON.parse(this.props.colorFieldParams),        
+            colorFieldData: JSON.parse(this.props.colorFieldParams),        
         }
         this.handleChange = this.handleChange.bind(this);   
     }

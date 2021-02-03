@@ -539,7 +539,6 @@ class LocationRule
 	}
 
 	public function basicRulePosttype($args = array()){
-		// $group_name = $_POST['group_name'];
 		$posttypelabel = self::$instance->getAllPostTypes($args);
 		foreach($posttypelabel as $sKey => $sValue){
 			$labelName[] = array('label' => $sValue,
@@ -551,7 +550,6 @@ class LocationRule
 	}
 
 	public function basicRuleUser(){	
-		// $group_name = $_POST['group_name'];	
 		global $wp_roles;
 		$currentUser = $wp_roles->get_names();
 		foreach($currentUser as $sKey => $sValue){
@@ -564,7 +562,6 @@ class LocationRule
 	}
 
 	public function basicRuleTaxonomy(){
-		// $group_name = $_POST['group_name'];
 		$taxonomies = self::$instance->getTaxonomies();
 		foreach($taxonomies as $sKey => $sValue){
 			$taxonomylabel[] = array('label' => $sValue,

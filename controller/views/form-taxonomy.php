@@ -299,34 +299,6 @@ class Taxonomy{
 		self::$postInst->renderFields( $fields, $post_id, 'tr', 'field', 'taxonomy' );
 		echo '</table>';
 	}
-	
-	public static function formData( $data = array() ) {
-			
-		// Apply defaults.
-		$data = wp_parse_args($data, array(
-			'screen' => 'post',
-			'post_id' => 0,
-			'validation' => true,
-		));
-		
-		$data['nonce'] = wp_create_nonce( $data['screen'] );
-		$data['changed'] = 0;
-		
-		self::$instance->setFormData( $data );
-		
-		// Render HTML
-				
-	}
-		
-	public static function setFormData( $name = '', $data = false ) {
-		return self::$instance->getStore( 'form' )->set( $name, $data );
-	}
-
-	public static function getStore( $name = '' ) {
-		global $isStores;
-		return isset( $isStores[ $name ] ) ? $isStores[ $name ] : false; 
-		
-	}
 		
 	public static function getTermPostId( $taxonomy, $term_id ) {   
 		if( !self::$instance->issetTermmeta() ) {

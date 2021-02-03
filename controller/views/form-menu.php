@@ -57,10 +57,6 @@ class Taxmenu{
 		add_action('admin_footer', array(self::$instance, 'adminFooter'), 1);
     }
    
-    public static function smack_maybe_get_POST( $key = '', $default = null ) {
-        return isset( $_POST[$key] ) ? $_POST[$key] : $default;
-    }
-
     public static function wp_nav_menu_item_custom_fields( $item_id, $item, $depth, $args, $id = '' ) {
 		
 		// vars

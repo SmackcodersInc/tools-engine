@@ -10,12 +10,6 @@ export default class DatePickerComponent extends Component {
         super(props);
 		this.state = {
             selectedDate: new Date(),
-            // dateFieldLabel: this.props.dateFieldLabel,
-            // dateFieldName: this.props.dateFieldName,
-            // dateFieldValue: this.props.dateFieldValue,
-            // dateFieldInstructions: this.props.dateFieldInstructions, 
-            // dateFieldDisplayFormat: this.props.dateFieldDisplayFormat,
-            // dateFieldPageType: this.props.dateFieldPageType, 
             dateFieldData: JSON.parse(this.props.dateFieldParams),               
         }
         this.handleDateChange = this.handleDateChange.bind(this);
