@@ -22,7 +22,7 @@ class SmackFieldCheckbox
 		return self::$instance;
 	}
 
-	public function render_checkbox_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
+	public function render_checkbox_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
 		$checkbox_id = "tools-engine-" . $field['field_index'];
 		$current_screen = get_current_screen();
 
@@ -55,6 +55,10 @@ class SmackFieldCheckbox
 			'field_pagetype' => $page_type
 		);
 		
+		if($source == 'via_group'){
+			return $checkbox_field_array;
+		}
+
 		?><div 
 				id="<?php echo $checkbox_id ?>" 
 				data-params="<?php echo htmlspecialchars(json_encode($checkbox_field_array), ENT_QUOTES, 'UTF-8'); ?>" >

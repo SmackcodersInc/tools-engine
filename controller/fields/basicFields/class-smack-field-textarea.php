@@ -22,7 +22,7 @@ class SmackFieldTextarea
 		return self::$instance;
 	}
 
-	public function render_textarea_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type ){
+	public function render_textarea_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
 		$textarea_id = "tools-engine-" . $field['field_index'];
 		$character_limit = $field['character_limit'];
 		$rows = $field['rows'];
@@ -37,6 +37,10 @@ class SmackFieldTextarea
 			'field_pagetype' => $page_type,
 		);
 		
+		if($source == 'via_group'){
+			return $textarea_field_array;
+		}
+
 		?><div 
 				id="<?php echo $textarea_id ?>" 
 				data-params="<?php echo htmlspecialchars(json_encode($textarea_field_array), ENT_QUOTES, 'UTF-8'); ?>" >

@@ -14,10 +14,46 @@ if ( ! defined( 'ABSPATH' ) ) {
 class SmackFieldHelper
 {
 	protected static $instance = null;
-
+	protected static $smackTextInst = null, $smackTextareaInst, $smackNumberInst, $smackRangeInst, $smackUrlInst, $smackPasswordInst, $smackEmailInst, 
+									$smackImageInst, $smackGalleryInst, $smackFileInst, $smackSiwygInst, $smackEmbedInst,
+									$smackSelectInst, $smackCheckboxInst, $smackRadioButtonInst, $smackButtonGroupInst, $smackTrueFalseInst, 
+									$smackLinkInst, $smackPostObjectInst, $smackPageLinkInst, $smackRelationshipInst, $smackTaxonomyInst, $smackUserInst, 
+									$smackDateInst, $smackDateTimeInst, $smackTimeInst, $smackColorInst, 
+									$smackMessageInst, $smackGroupInst, $smackRepeaterInst;
+	
 	public static function getInstance() {
 		if ( null == self::$instance ) {
 			self::$instance = new self;
+			self::$smackTextInst = SmackFieldText::getInstance();
+			self::$smackTextareaInst = SmackFieldTextarea::getInstance();
+			self::$smackNumberInst = SmackFieldNumber::getInstance();
+			self::$smackRangeInst = SmackFieldRange::getInstance();
+			self::$smackUrlInst = SmackFieldUrl::getInstance();
+			self::$smackPasswordInst = SmackFieldPassword::getInstance();
+			self::$smackEmailInst = SmackFieldEmail::getInstance();
+			self::$smackImageInst = SmackFieldImage::getInstance();
+			self::$smackGalleryInst = SmackFieldGallery::getInstance();
+			self::$smackFileInst = SmackFieldFile::getInstance();
+			self::$smackSiwygInst = SmackFieldSiwyg::getInstance();
+			self::$smackEmbedInst = SmackFieldEmbed::getInstance();
+			self::$smackSelectInst = SmackFieldSelect::getInstance();
+			self::$smackCheckboxInst = SmackFieldCheckbox::getInstance();
+			self::$smackRadioButtonInst = SmackFieldRadioButton::getInstance();
+			self::$smackButtonGroupInst = SmackFieldButtonGroup::getInstance();
+			self::$smackTrueFalseInst = SmackFieldTrueFalse::getInstance();
+			self::$smackLinkInst = SmackFieldLink::getInstance();
+			self::$smackPostObjectInst = SmackFieldPostObject::getInstance();
+			self::$smackPageLinkInst = SmackFieldPageLink::getInstance();
+			self::$smackRelationshipInst = SmackFieldRelationship::getInstance();
+			self::$smackTaxonomyInst = SmackFieldTaxonomy::getInstance();
+			self::$smackUserInst = SmackFieldUser::getInstance();
+			self::$smackDateInst = SmackFieldDate::getInstance();
+			self::$smackDateTimeInst = SmackFieldDateTime::getInstance();
+			self::$smackTimeInst = SmackFieldTime::getInstance();
+			self::$smackColorInst = SmackFieldColor::getInstance();
+			self::$smackMessageInst = SmackFieldMessage::getInstance();
+			self::$smackGroupInst = SmackFieldGroup::getInstance();
+			self::$smackRepeaterInst = SmackFieldRepeater::getInstance();
 		}
 		return self::$instance;
 	}
@@ -198,4 +234,152 @@ class SmackFieldHelper
 			wp_enqueue_script('my-admin-js');
 		}
 	}	
+
+	public static function render_sub_fields($screen, $current_screen, $smack_field_name, $smack_field_label, $postID, $field, $page_type, $source){
+		if($screen == 'user'){
+			global $user_id;
+			$smack_field_value = get_user_meta( $user_id, $smack_field_name, true );
+		}
+		elseif($screen == 'taxonomy'){
+			$get_term_id = explode('term_', $postID);
+			$smack_field_value = get_term_meta( $get_term_id[1], $smack_field_name, true );
+		}
+		else{
+			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
+		}	
+	
+		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'url' || $field['type'] == 'colorpicker' || $field['type'] == 'range' || $field['type'] == 'radiobutton' || $field['type'] == 'truefalse' || $field['type'] == 'wysiwyg'){
+			if($current_screen->action == 'add'){
+				$smack_field_value = $field['default_value'];
+			}
+		}
+
+		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'url' || $field['type'] == 'password'){
+			$smack_field_placeholder = $field['placeholder'];
+		}
+
+		if($field['type'] == 'textfield' || $field['type'] == 'range' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'password'){
+			$smack_field_prepend = isset($field['prepend']) ? $field['prepend'] : " ";
+			$smack_field_append = isset($field['append']) ? $field['append'] : " ";
+		}
+
+		if($field['type'] == 'textfield'){
+			$field_result = self::$smackTextInst->render_text_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $field['required'], 'false', $smack_field_prepend, $smack_field_append, $page_type, $source );
+		}
+		if($field['type'] == 'textarea'){
+			$field_result = self::$smackTextareaInst->render_textarea_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+		}
+		if($field['type'] =='number'){
+			$field_result = self::$smackNumberInst->render_number_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $smack_field_prepend, $smack_field_append, $page_type, $source);
+		}
+		if($field['type'] == 'range'){
+			$field_result = self::$smackRangeInst->render_range_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $smack_field_prepend, $smack_field_append, $page_type, $source);
+		}
+		if($field['type'] == 'email'){
+			$field_result = self::$smackEmailInst->render_email_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $smack_field_prepend, $smack_field_append, $page_type, $source);
+		}
+		if($field['type'] == 'url'){
+			$field_result = self::$smackUrlInst->render_url_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+		}
+		if($field['type'] == 'password'){
+			$field_result = self::$smackPasswordInst->render_password_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $smack_field_placeholder, $smack_field_prepend, $smack_field_append, $page_type, $source);
+		}
+		if($field['type'] == 'datepicker'){
+			$field_result = self::$smackDateInst->render_date_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+		}
+		if($field['type'] == 'datetimepicker'){
+			$field_result = self::$smackDateTimeInst->render_datetime_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+		}
+		if($field['type'] == 'timepicker'){
+			$field_result = self::$smackTimeInst->render_time_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+		}
+		if($field['type'] == 'colorpicker'){
+			$field_result = self::$smackColorInst->render_color_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+		}
+		if($field['type'] == 'select'){
+			$field_result = self::$smackSelectInst->render_select_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+		}
+		if($field['type'] == 'radiobutton'){
+			$field_result = self::$smackRadioButtonInst->render_radiobutton_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+		}
+		if($field['type'] == 'truefalse'){
+			$field_result = self::$smackTrueFalseInst->render_truefalse_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+		}
+		if($field['type'] == 'buttongroup'){
+			$field_result = self::$smackButtonGroupInst->render_buttongroup_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+		}
+		if($field['type'] == 'checkbox'){
+			$field_result = self::$smackCheckboxInst->render_checkbox_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+		}
+
+		if($field['type'] == 'postobject' || $field['type'] == 'pagelink' || $field['type'] == 'user'){
+			global $wpdb;
+			$field_array = [];
+			$temps = 0;
+
+			if(!empty($smack_field_value) && is_array($smack_field_value)){
+				foreach($smack_field_value as $field_value){
+					if($field['type'] == 'postobject' || $field['type'] == 'pagelink'){
+						$smack_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $field_value ");
+					}
+					if($field['type'] == 'user'){
+						$smack_user_login = $wpdb->get_var("SELECT user_login FROM {$wpdb->prefix}users WHERE ID = $field_value ");
+						$smack_display_name = $wpdb->get_var("SELECT display_name FROM {$wpdb->prefix}users WHERE ID = $field_value ");
+						$smack_field_title = $smack_user_login .'('. $smack_display_name .')';
+					}	
+					$field_array[$temps]['label'] = $smack_field_title;
+					$field_array[$temps]['value'] = $field_value;
+					$temps++;
+				}
+			}
+
+			if($field['type'] == 'postobject'){
+				$field_result = self::$smackPostObjectInst->render_postobject_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $field_array, $page_type, $source);
+			}
+			if($field['type'] == 'pagelink'){
+				$field_result = self::$smackPageLinkInst->render_pagelink_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $field_array, $page_type, $source);
+			}
+			if($field['type'] == 'user'){
+				$field_result = self::$smackUserInst->render_user_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $field_array, $page_type, $source);
+			}
+		}
+
+		if($field['type'] == 'taxonomy'){
+			$field_result = self::$smackTaxonomyInst->render_taxonomy_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+		}
+		if($field['type']== 'image'){
+			$field_result = self::$smackImageInst->render_image_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+		}
+		if($field['type']== 'gallery'){
+			$field_result = self::$smackGalleryInst->render_gallery_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+		}
+		if($field['type'] == 'file'){
+			$field_result = self::$smackFileInst->render_file_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+		}
+		if($field['type'] == 'wysiwyg'){
+			$field_result = self::$smackSiwygInst->render_siwyg_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+		}
+		if($field['type']=='oEmbed'){
+			$field_result = self::$smackEmbedInst->render_embed_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions']);
+		}
+		if($field['type'] == 'link'){
+			$field_result = self::$smackLinkInst->render_link_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type);
+		}
+		if($field['type'] == 'relationship'){
+			$field_result = self::$smackRelationshipInst->render_relationship_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type);
+		}
+		if($field['type'] == 'message'){
+			$field_result = self::$smackMessageInst->render_message_field($field, $smack_field_label, $page_type);
+		}
+		if($field['type'] == 'group'){
+			$field_result = self::$smackGroupInst->render_group_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $screen, $current_screen, $postID);
+		}
+		if($field['type'] == 'repeater'){
+			$field_result = self::$smackRepeaterInst->render_repeater_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $screen, $postID);
+		}
+
+		if($source == 'via_group'){
+			return $field_result;
+		}
+	}
 }

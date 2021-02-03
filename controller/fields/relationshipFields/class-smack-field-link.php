@@ -24,8 +24,8 @@ class SmackFieldLink
 		return self::$instance;
 	}
 
-	public function render_link_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
-		//$link_id = "tools-engine-link-" . $field['key'];
+	public function render_link_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
+
 		$link_id = "tools-engine-" . $field['field_index'];
 		if(empty($smack_field_value)){
 			$smack_field_value = array(array('url' => ''),
@@ -35,6 +35,20 @@ class SmackFieldLink
 		}
 
 		$get_titles = self::$helperInst->get_all_post_titles('link');
+
+		// $link_field_array = array(
+		// 	'field_name' => $smack_field_name,
+		// 	'field_label' => $smack_field_label,
+		// 	'field_value' => $smack_field_value,
+		// 	'field_instructions' => $smack_field_instructions,
+		// 	'field_params' => $get_titles,
+		// 	'field_pagetype' => $page_type
+		// );
+
+		// if($source == 'via_group'){
+		// 	return $link_field_array;
+		// }
+
 		?><div 
 				id="<?php echo $link_id ?>" 
 				data-name="<?php echo $smack_field_name ?>" 

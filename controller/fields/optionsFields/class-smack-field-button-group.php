@@ -22,8 +22,8 @@ class SmackFieldButtonGroup
 		return self::$instance;
 	}
 
-	public function render_buttongroup_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
-		//$buttongroup_id = "tools-engine-buttongroup-" . $field['key'];
+	public function render_buttongroup_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
+	
 		$buttongroup_id = "tools-engine-" . $field['field_index'];
 		$get_choices = explode("\n", $field['choices']);
 		$get_choice_arr = [];
@@ -67,14 +67,22 @@ class SmackFieldButtonGroup
 			}
 		}
 
+		$button_group_field_array = array(
+			'field_name' => $smack_field_name,
+			'field_label' => $smack_field_label,
+			'field_value' => $smack_field_value,
+			'field_instructions' => $smack_field_instructions,
+			'field_params' => $get_choice_arr,
+			'field_pagetype' => $page_type
+		);
+
+		if($source == 'via_group'){
+			return $button_group_field_array;
+		}
+		
 		?><div 
 				id="<?php echo $buttongroup_id ?>" 
-				data-name="<?php echo $smack_field_name ?>" 
-				data-label="<?php echo $smack_field_label ?>" 
-				data-value="<?php echo $smack_field_value ?>" 
-				data-instructions="<?php echo $smack_field_instructions ?>"
-				data-params="<?php echo htmlspecialchars(json_encode($get_choice_arr), ENT_QUOTES, 'UTF-8'); ?>"
-				data-page-type="<?php echo $page_type ?>">
+				data-params="<?php echo htmlspecialchars(json_encode($button_group_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 			</div>
 		<?php
 	}

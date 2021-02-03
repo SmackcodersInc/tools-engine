@@ -22,19 +22,32 @@ class SmackFieldTrueFalse
 		return self::$instance;
 	}
 
-	public function render_truefalse_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
-		//$truefalse_id = "tools-engine-truefalse-" . $field['key'];
+	public function render_truefalse_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
 		$truefalse_id = "tools-engine-" . $field['field_index'];
 		$smack_field_message = $field['message'];
+
+		$smack_check_value = false;
+		if($smack_field_value == 1){
+			$smack_check_value = true;
+		}
 	
+		$truefalse_field_array = array(
+			'field_name' => $smack_field_name,
+			'field_label' => $smack_field_label,
+			'field_value' => $smack_field_value,
+			'field_instructions' => $smack_field_instructions,
+			'field_message' => $smack_field_message,
+			'field_check' => $smack_check_value,
+			'field_pagetype' => $page_type
+		);
+
+		if($source == 'via_group'){
+			return $truefalse_field_array;
+		}
+
 		?><div 
 				id="<?php echo $truefalse_id ?>" 
-				data-name="<?php echo $smack_field_name ?>" 
-				data-label="<?php echo $smack_field_label ?>" 
-				data-value="<?php echo $smack_field_value ?>"
-				data-instructions="<?php echo $smack_field_instructions ?>"
-				data-message="<?php echo $smack_field_message ?>"
-				data-page-type="<?php echo $page_type ?>">
+				data-params="<?php echo htmlspecialchars(json_encode($truefalse_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 			</div>
 		<?php
 	}

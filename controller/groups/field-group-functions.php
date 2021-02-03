@@ -110,7 +110,7 @@ class FieldGroup
 	}
 	
 	public static function postSave($post_id){
-	
+		
 		global $wpdb;
 		$location = str_replace( "\\", "", $_POST['ultimate_field_group']);
 		$location = json_decode($location,true);
@@ -173,8 +173,8 @@ class FieldGroup
 					}
 				}
 			}
-		
-			if(!empty($missing_array)){
+			
+			if(!empty($missing_array[0])){
 				$missing_fields = implode(',', $missing_array);
 				$missing_field = rtrim($missing_fields, ',');
 				$response['success'] = false;
@@ -271,6 +271,7 @@ class FieldGroup
 		$field_grp_array = [];
 		$field_grp_array['title'] = $grp['title'];
 		$fields=self::$fieldInst->getFields($grp['ID']);
+	
 		$result['field_group_name'] = $grp['title'];
 		$url=admin_url('post.php?post=' . $grp['ID'] . '&action=edit');
 		if($grp['title']){

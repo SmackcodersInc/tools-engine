@@ -22,7 +22,7 @@ class SmackFieldSelect
 		return self::$instance;
 	}
 
-	public function render_select_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
+	public function render_select_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
 		$select_id = "tools-engine-" . $field['field_index'];
 		$get_choices = explode("\n", $field['choices']);
 
@@ -56,6 +56,10 @@ class SmackFieldSelect
 			'field_params' => $select_choices,
 			'field_pagetype' => $page_type
 		);
+
+		if($source == 'via_group'){
+			return $select_field_array;
+		}
 		
 		?><div 
 				id="<?php echo $select_id ?>" 

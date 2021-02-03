@@ -8,47 +8,54 @@ export default class ButtonGroupComponent extends Component {
     constructor(props) {
         super(props);
         this.state = {
-            buttonGroupFieldLabel: this.props.buttonGroupFieldLabel,
-            buttonGroupFieldName: this.props.buttonGroupFieldName,
-            buttonGroupFieldValue: this.props.buttonGroupFieldValue,
-            buttonGroupFieldOptions: JSON.parse(this.props.buttonGroupFieldOptions),
-            buttonGroupFieldInstructions: this.props.buttonGroupFieldInstructions, 
-            buttonGroupFieldPageType: this.props.buttonGroupFieldPageType,          
+            buttonGroupFieldData: JSON.parse(this.props.buttonGroupFieldParams),
+            // buttonGroupFieldLabel: this.props.buttonGroupFieldLabel,
+            // buttonGroupFieldName: this.props.buttonGroupFieldName,
+            // buttonGroupFieldValue: this.props.buttonGroupFieldValue,
+            // buttonGroupFieldOptions: JSON.parse(this.props.buttonGroupFieldOptions),
+            // buttonGroupFieldInstructions: this.props.buttonGroupFieldInstructions, 
+            // buttonGroupFieldPageType: this.props.buttonGroupFieldPageType,          
         }   
     }
 
     setSelectedButton(field, index) {
         {console.log("indexx", field)}
-        this.setState({buttonGroupFieldValue: field.label});
-        for(var i=0; i<this.state.buttonGroupFieldOptions.length; i++) {
+        this.state.buttonGroupFieldData.field_value = field.label;
+        this.setState({buttonGroupFieldData: this.state.buttonGroupFieldData});
+       // this.setState({buttonGroupFieldValue: field.label});
+        for(var i=0; i<this.state.buttonGroupFieldData.field_params.length; i++) {
             if(index == i) {
-                this.state.buttonGroupFieldOptions[i].selected = true;
-                this.setState({buttonGroupFieldOptions: this.state.buttonGroupFieldOptions});
+                this.state.buttonGroupFieldData.field_params[i].selected = true;
+               
+                this.setState({buttonGroupFieldData: this.state.buttonGroupFieldData});
+                // this.setState({buttonGroupFieldOptions: this.state.buttonGroupFieldData.field_params});
             }
             else {
-                this.state.buttonGroupFieldOptions[i].selected = false;
-                this.setState({buttonGroupFieldOptions: this.state.buttonGroupFieldOptions});
+                this.state.buttonGroupFieldData.field_params[i].selected = false;
+
+                this.setState({buttonGroupFieldData: this.state.buttonGroupFieldData});
+                //this.setState({buttonGroupFieldOptions: this.state.buttonGroupFieldData.field_params});
             }
         }
     }
     
     render() {
-        {console.log("Inside buttonGroup Field", this.state.buttonGroupFieldOptions)}
+        {console.log("Inside buttonGroup Field", this.state.buttonGroupFieldData.field_params)}
 
         return(
-            (this.state.buttonGroupFieldPageType === "post") ?
+            (this.state.buttonGroupFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3">
-                <label style={{fontWeight: "bold"}} for="checkbox">{this.state.buttonGroupFieldLabel}</label><br></br>                
-                {(this.state.buttonGroupFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.buttonGroupFieldInstructions}</p> : ""}
-                <input type="hidden" id="button-group-hidden" name={this.state.buttonGroupFieldName}  value={this.state.buttonGroupFieldValue}/>
+                <label style={{fontWeight: "bold"}} for="checkbox">{this.state.buttonGroupFieldData.field_label}</label><br></br>                
+                {(this.state.buttonGroupFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.buttonGroupFieldData.field_instructions}</p> : ""}
+                <input type="hidden" id="button-group-hidden" name={this.state.buttonGroupFieldData.field_name}  value={this.state.buttonGroupFieldData.field_value}/>
                     
                 <div class="btn-group">    
-                    {this.state.buttonGroupFieldOptions.map(
+                    {this.state.buttonGroupFieldData.field_params.map(
                         (field, index) => { 
                             return (
                                 <button
                                     type='button'
-                                    className={`btn btn-${(this.state.buttonGroupFieldOptions[index].selected) ? "primary" : ""}`}
+                                    className={`btn btn-${(this.state.buttonGroupFieldData.field_params[index].selected) ? "primary" : ""}`}
                                     id='button-group'         
                                     onClick={(event)=>{ this.setSelectedButton(field, index) }}
                                 >
@@ -60,20 +67,20 @@ export default class ButtonGroupComponent extends Component {
                 </div>
             </div>
             :
-            (this.state.buttonGroupFieldPageType === "user") ?
+            (this.state.buttonGroupFieldData.field_pagetype === "user") ?
             <table className="form-table">
                 <tr>
-                    <th style={{fontWeight: "bold"}} for="checkbox">{this.state.buttonGroupFieldLabel}</th><br></br>                
-                    {(this.state.buttonGroupFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.buttonGroupFieldInstructions}</p> : ""}
+                    <th style={{fontWeight: "bold"}} for="checkbox">{this.state.buttonGroupFieldData.field_label}</th><br></br>                
+                    {(this.state.buttonGroupFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.buttonGroupFieldData.field_instructions}</p> : ""}
                     <td>
-                        <input type="hidden" id="button-group-hidden" name={this.state.buttonGroupFieldName}  value={this.state.buttonGroupFieldValue}/>   
+                        <input type="hidden" id="button-group-hidden" name={this.state.buttonGroupFieldData.field_name}  value={this.state.buttonGroupFieldData.field_value}/>   
                         <div class="btn-group ml-2">    
-                            {this.state.buttonGroupFieldOptions.map(
+                            {this.state.buttonGroupFieldData.field_params.map(
                                 (field, index) => { 
                                     return (
                                         <button
                                             type='button'
-                                            className={`btn btn-${(this.state.buttonGroupFieldOptions[index].selected) ? "primary" : ""}`}
+                                            className={`btn btn-${(this.state.buttonGroupFieldData.field_params[index].selected) ? "primary" : ""}`}
                                             id='button-group'         
                                             onClick={(event)=>{ this.setSelectedButton(field, index) }}
                                         >
@@ -87,19 +94,19 @@ export default class ButtonGroupComponent extends Component {
                 </tr>
             </table>
             :
-            (this.state.buttonGroupFieldPageType === "taxonomy") ?
+            (this.state.buttonGroupFieldData.field_pagetype === "taxonomy") ?
             <div className="tools-engine mb-3">
-                <label style={{fontWeight: "bold"}} for="checkbox">{this.state.buttonGroupFieldLabel}</label>                
-                {(this.state.buttonGroupFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.buttonGroupFieldInstructions}</p> : ""}
-                <input type="hidden" id="button-group-hidden" name={this.state.buttonGroupFieldName}  value={this.state.buttonGroupFieldValue}/>
+                <label style={{fontWeight: "bold"}} for="checkbox">{this.state.buttonGroupFieldData.field_label}</label>                
+                {(this.state.buttonGroupFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.buttonGroupFieldData.field_instructions}</p> : ""}
+                <input type="hidden" id="button-group-hidden" name={this.state.buttonGroupFieldData.field_name}  value={this.state.buttonGroupFieldData.field_value}/>
                     
                 <div class="btn-group">    
-                    {this.state.buttonGroupFieldOptions.map(
+                    {this.state.buttonGroupFieldData.field_params.map(
                         (field, index) => { 
                             return (
                                 <button
                                     type='button'
-                                    className={`btn btn-${(this.state.buttonGroupFieldOptions[index].selected) ? "primary" : ""}`}
+                                    className={`btn btn-${(this.state.buttonGroupFieldData.field_params[index].selected) ? "primary" : ""}`}
                                     style= {{marginLeft:"10px"}}  
                                     id='button-group'         
                                     onClick={(event)=>{ this.setSelectedButton(field, index) }}
@@ -112,20 +119,20 @@ export default class ButtonGroupComponent extends Component {
                 </div>
             </div>
             :
-            (this.state.buttonGroupFieldPageType === "taxonomy-edit") ?
+            (this.state.buttonGroupFieldData.field_pagetype === "taxonomy-edit") ?
             <table className="form-table">
                 <tr>
-                    <th style={{fontWeight: "bold"}} for="checkbox">{this.state.buttonGroupFieldLabel}</th><br></br>                
-                    {(this.state.buttonGroupFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.buttonGroupFieldInstructions}</p> : ""}
+                    <th style={{fontWeight: "bold"}} for="checkbox">{this.state.buttonGroupFieldData.field_label}</th><br></br>                
+                    {(this.state.buttonGroupFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.buttonGroupFieldData.field_instructions}</p> : ""}
                     <td>
-                        <input type="hidden" id="button-group-hidden" name={this.state.buttonGroupFieldName}  value={this.state.buttonGroupFieldValue}/>   
+                        <input type="hidden" id="button-group-hidden" name={this.state.buttonGroupFieldData.field_name}  value={this.state.buttonGroupFieldData.field_value}/>   
                         <div class="btn-group ml-2">    
-                            {this.state.buttonGroupFieldOptions.map(
+                            {this.state.buttonGroupFieldData.field_params.map(
                                 (field, index) => { 
                                     return (
                                         <button
                                             type='button'
-                                            className={`btn btn-${(this.state.buttonGroupFieldOptions[index].selected) ? "primary" : ""}`}
+                                            className={`btn btn-${(this.state.buttonGroupFieldData.field_params[index].selected) ? "primary" : ""}`}
                                             id='button-group'         
                                             onClick={(event)=>{ this.setSelectedButton(field, index) }}
                                         >

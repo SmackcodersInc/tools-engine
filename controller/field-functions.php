@@ -72,29 +72,6 @@ class UltimateFields
 			'post_parent'	=> $field['parent'],
 			'menu_order'	=> $i,
 		);
-
-		// if($field['type'] == 'group'){
-		// 	$subArray = array();
-		// 	$j = 0;
-		// 	foreach($field['sub_fields'] as $sub_field){
-		// 		foreach($sub_field as $key2 => $value2) {	
-		// 			$subArray[$key2] = $value2;		 
-		// 		}
-				
-		// 		$specific = false;
-		// 		$save = self::$helperInst->formattedVar( $subArray, 'save' );							
-			
-		// 		if( $save == 'meta' ) {
-		// 			$specific = array(
-		// 				'menu_order',
-		// 				'post_parent',
-		// 			);
-		// 		}
-
-		// 		self::$instance->updateField( $subArray, $specific ,$action, $j);	
-		// 		$j++;
-		// 	}
-		// }
        
 		if( $specific ) {
 			$specific[] = 'ID';
@@ -123,7 +100,74 @@ class UltimateFields
 			$field['ID'] = wp_insert_post( $save );
 		}       
 		
+		if($field['type'] == 'group'){
+			$subArray = array();
+			$j = 0;
+			
+			self::$instance->insertGroupFields($field, $action);
+		}
+
 		return $field;
+	}
+
+	public static function insertGroupFields($field, $action){
+		global $wpdb;
+		$group_name = $field['name'];
+		$get_group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_name = '$group_name' AND post_type = 'smack-field' ");
+		
+		$temp = 0;
+		foreach($field['sub_fields'] as $subfields){
+		
+			foreach($subfields as $sub_field){
+				$fields_array = [];
+				foreach($sub_field as $sub_field_key => $sub_field_value) {
+					foreach($sub_field_value as $sub_field_key1 => $sub_field_value1) {	
+						$fields_array[$sub_field_key1] = $sub_field_value1;
+					}		 
+				}
+		
+				$fields_array = self::$instance->validateField( $fields_array );
+				$fields_array = wp_unslash( $fields_array );        
+				$fields_array = self::$groupInst->parseType( $fields_array );
+
+				$fields_array['parent'] = $get_group_id;
+
+				$_field = $fields_array;
+				self::$groupInst->extractVars( $_field, array( 'ID', 'key', 'label', 'name', 'prefix', 'value', 'menu_order', 'id', 'class', 'parent', '_name', '_prepare', '_valid' ) );
+
+				$save_field = array(
+					'ID'			=> $fields_array['ID'],
+					'post_status'	=> 'publish',
+					'post_type'		=> 'smack-field',
+					'post_title'	=> $fields_array['label'],
+					'post_name'		=> $fields_array['name'],
+					'post_excerpt'	=> $fields_array['name'],
+					'post_content'	=> maybe_serialize( $_field ),
+					'post_parent'	=> $fields_array['parent'],
+					'menu_order'	=> $temp,
+				);
+
+				if($action == 'edit'){
+					if( $fields_array['ID'] != 0) {
+						$update_result = wp_update_post( $save_field );
+						if($update_result == 0){
+							unset($save_field['ID']);
+							$fields_array['ID'] = wp_insert_post( $save_field );
+						}
+					} 
+					else{
+						unset($save_field['ID']);
+						$fields_array['ID'] = wp_insert_post( $save_field );
+					}
+				}
+				else{
+					unset($save_field['ID']);
+					$fields_array['ID'] = wp_insert_post( $save_field );
+				}     
+			}
+			$temp++;  
+		}
+		
 	}
 
 	public static function validateField( $field = array() ) {
@@ -210,16 +254,26 @@ class UltimateFields
 	}
 	public static function getField( $id = 0 ) { 
 		
-		 if( is_object($id) ) { 
-			 $id = $id->ID;
-		 }
-		
-		 $field =self::$instance->getRawField( $id );
-		 $field = self::$instance->validateField( $field );
- 
-		 $field['prefix'] = 'smack-field';
- 
-		 return $field;
+		if( is_object($id) ) { 
+			$id = $id->ID;
+		}
+	
+		$field =self::$instance->getRawField( $id );
+		$field = self::$instance->validateField( $field );
+		$field['prefix'] = 'smack-field';
+
+		if($field['type'] == 'group'){
+			if(is_array($field['sub_fields'])){
+				global $wpdb;
+			 	$get_sub_fields = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_parent = $id AND post_type = 'smack-field' ", ARRAY_A);
+				$sub_fields = [];
+				foreach($get_sub_fields as $get_sub_field){
+					$sub_fields[] = self::$instance->getField($get_sub_field['ID']);
+				}	
+				$field['sub_fields'] = $sub_fields;
+			}
+		}
+		return $field;
 	 }
 
     public static function getLocalField( $key = '' ) {

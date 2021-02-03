@@ -37,10 +37,11 @@ export default class GroupComponent extends Component {
     }
 
     groupFunction(groupFieldFields){
+      
         return(
             groupFieldFields.map((groupFields, indexGroupFields) => {
                 return(
-                    (groupFields.id.includes("tools-engine-innergroup-text-")) ? this.textFunction(groupFields) :
+                    (groupFields.id.includes("tools-engine-innergroup-textfield-")) ? this.textFunction(groupFields) :
                     (groupFields.id.includes("tools-engine-innergroup-textarea-")) ? this.textareaFunction(groupFields) :
                     (groupFields.id.includes("tools-engine-innergroup-number-")) ? this.numberFunction(groupFields) :
                     (groupFields.id.includes("tools-engine-innergroup-range-")) ? this.rangerFunction(groupFields) :
@@ -71,15 +72,16 @@ export default class GroupComponent extends Component {
     textFunction(groupFields){
         return(
             <TextComponent
-                textFieldName={groupFields.field_name}
-                textFieldLabel={groupFields.field_label}
-                textFieldValue={groupFields.field_value}
-                textFieldPlaceholder={groupFields.field_placeholder}
-                textFieldInstructions={groupFields.field_instructions}
-                textFieldPrepend={groupFields.field_prepend}
-                textFieldAppend={groupFields.field_append}
-                textFieldPageType={groupFields.field_page_type}
-                textFieldLimit={groupFields.field_limit}
+                textFieldParams={JSON.stringify(groupFields.data_params)}
+                // textFieldName={groupFields.field_name}
+                // textFieldLabel={groupFields.field_label}
+                // textFieldValue={groupFields.field_value}
+                // textFieldPlaceholder={groupFields.field_placeholder}
+                // textFieldInstructions={groupFields.field_instructions}
+                // textFieldPrepend={groupFields.field_prepend}
+                // textFieldAppend={groupFields.field_append}
+                // textFieldPageType={groupFields.field_page_type}
+                // textFieldLimit={groupFields.field_limit}
             />
         )
     }
@@ -87,14 +89,15 @@ export default class GroupComponent extends Component {
     textareaFunction(groupFields){
         return(
             <TextAreaComponent
-                textareaFieldName={groupFields.field_name}
-                textareaFieldLabel={groupFields.field_label}
-                textareaFieldValue={groupFields.field_value}
-                textareaFieldPlaceholder={groupFields.field_placeholder}
-                textareaFieldInstructions={groupFields.field_instructions}
-                textareaFieldPageType={groupFields.field_page_type}
-                textareaFieldLimit={groupFields.limit}
-                textareaFieldRows={groupFields.rows}
+                textareaFieldParams={JSON.stringify(groupFields.data_params)}
+                // textareaFieldName={groupFields.field_name}
+                // textareaFieldLabel={groupFields.field_label}
+                // textareaFieldValue={groupFields.field_value}
+                // textareaFieldPlaceholder={groupFields.field_placeholder}
+                // textareaFieldInstructions={groupFields.field_instructions}
+                // textareaFieldPageType={groupFields.field_page_type}
+                // textareaFieldLimit={groupFields.limit}
+                // textareaFieldRows={groupFields.rows}
             />
         )
     }
@@ -102,14 +105,15 @@ export default class GroupComponent extends Component {
     numberFunction(groupFields){
         return(
             <NumberComponent
-                numberFieldName={groupFields.field_name}
-                numberFieldLabel={groupFields.field_label}
-                numberFieldValue={groupFields.field_value}
-                numberFieldPlaceholder={groupFields.field_placeholder}
-                numberFieldInstructions={groupFields.field_instructions}
-                numberFieldPrepend={groupFields.field_prepend}
-                numberFieldAppend={groupFields.field_append}
-                numberFieldPageType={groupFields.field_page_type}
+                numberFieldParams={JSON.stringify(groupFields.data_params)}
+                // numberFieldName={groupFields.field_name}
+                // numberFieldLabel={groupFields.field_label}
+                // numberFieldValue={groupFields.field_value}
+                // numberFieldPlaceholder={groupFields.field_placeholder}
+                // numberFieldInstructions={groupFields.field_instructions}
+                // numberFieldPrepend={groupFields.field_prepend}
+                // numberFieldAppend={groupFields.field_append}
+                // numberFieldPageType={groupFields.field_page_type}
             />
         )
     }
@@ -117,13 +121,14 @@ export default class GroupComponent extends Component {
     rangeFunction(groupFields){
         return(
             <RangeComponent
-                rangeFieldName={groupFields.field_name}
-                rangeFieldLabel={groupFields.field_label}
-                rangeFieldValue={groupFields.field_value}
-                rangeFieldInstructions={groupFields.field_instructions}
-                rangeFieldPrepend={groupFields.field_prepend}
-                rangeFieldAppend={groupFields.field_append}
-                rangeFieldPageType={groupFields.field_page_type}
+                rangeFieldParams={JSON.stringify(groupFields.data_params)}
+                // rangeFieldName={groupFields.field_name}
+                // rangeFieldLabel={groupFields.field_label}
+                // rangeFieldValue={groupFields.field_value}
+                // rangeFieldInstructions={groupFields.field_instructions}
+                // rangeFieldPrepend={groupFields.field_prepend}
+                // rangeFieldAppend={groupFields.field_append}
+                // rangeFieldPageType={groupFields.field_page_type}
             />
         )
     }
@@ -131,14 +136,15 @@ export default class GroupComponent extends Component {
     emailFunction(groupFields){
         return(
             <EmailComponent
-                emailFieldName={groupFields.field_name}
-                emailFieldLabel={groupFields.field_label}
-                emailFieldValue={groupFields.field_value}
-                emailFieldPlaceholder={groupFields.field_placeholder}
-                emailFieldInstructions={groupFields.field_instructions}
-                emailFieldPrepend={groupFields.field_prepend}
-                emailFieldAppend={groupFields.field_append}
-                emailFieldPageType={groupFields.field_page_type}
+                emailFieldParams={JSON.stringify(groupFields.data_params)}
+                // emailFieldName={groupFields.field_name}
+                // emailFieldLabel={groupFields.field_label}
+                // emailFieldValue={groupFields.field_value}
+                // emailFieldPlaceholder={groupFields.field_placeholder}
+                // emailFieldInstructions={groupFields.field_instructions}
+                // emailFieldPrepend={groupFields.field_prepend}
+                // emailFieldAppend={groupFields.field_append}
+                // emailFieldPageType={groupFields.field_page_type}
             />
         )
     }
@@ -146,12 +152,13 @@ export default class GroupComponent extends Component {
     urlFunction(groupFields){
         return(
             <UrlComponent
-                urlFieldName={groupFields.field_name}
-                urlFieldLabel={groupFields.field_label}
-                urlFieldValue={groupFields.field_value}
-                urlFieldPlaceholder={groupFields.field_placeholder}
-                urlFieldInstructions={groupFields.field_instructions}
-                urlFieldPageType={groupFields.field_page_type}
+                urlFieldParams={JSON.stringify(groupFields.data_params)}
+                // urlFieldName={groupFields.field_name}
+                // urlFieldLabel={groupFields.field_label}
+                // urlFieldValue={groupFields.field_value}
+                // urlFieldPlaceholder={groupFields.field_placeholder}
+                // urlFieldInstructions={groupFields.field_instructions}
+                // urlFieldPageType={groupFields.field_page_type}
             />
         )
     }
@@ -159,14 +166,15 @@ export default class GroupComponent extends Component {
     passwordFunction(groupFields){
         return(
             <PasswordComponent
-                passwordFieldName={groupFields.field_name}
-                passwordFieldLabel={groupFields.field_label}
-                passwordFieldValue={groupFields.field_value}
-                passwordFieldPlaceholder={groupFields.field_placeholder}
-                passwordFieldInstructions={groupFields.field_instructions}
-                passwordFieldPrepend={groupFields.field_prepend}
-                passwordFieldAppend={groupFields.field_append}
-                passwordFieldPageType={groupFields.field_page_type}
+                passwordFieldParams={JSON.stringify(groupFields.data_params)}
+                // passwordFieldName={groupFields.field_name}
+                // passwordFieldLabel={groupFields.field_label}
+                // passwordFieldValue={groupFields.field_value}
+                // passwordFieldPlaceholder={groupFields.field_placeholder}
+                // passwordFieldInstructions={groupFields.field_instructions}
+                // passwordFieldPrepend={groupFields.field_prepend}
+                // passwordFieldAppend={groupFields.field_append}
+                // passwordFieldPageType={groupFields.field_page_type}
             />
         )
     }
@@ -226,12 +234,13 @@ export default class GroupComponent extends Component {
     selectFunction(groupFields){
         return(
             <SelectComponent
-                selectFieldName={groupFields.field_name}
-                selectFieldLabel={groupFields.field_label}
-                selectFieldValue={groupFields.field_value}
-                selectFieldOptions={groupFields.field_options}
-                selectFieldInstructions={groupFields.field_instructions}
-                selectFieldPageType={groupFields.field_page_type}
+                selectFieldParams={JSON.stringify(groupFields.data_params)}
+                // selectFieldName={groupFields.field_name}
+                // selectFieldLabel={groupFields.field_label}
+                // selectFieldValue={groupFields.field_value}
+                // selectFieldOptions={groupFields.field_options}
+                // selectFieldInstructions={groupFields.field_instructions}
+                // selectFieldPageType={groupFields.field_page_type}
             />
         )
     }

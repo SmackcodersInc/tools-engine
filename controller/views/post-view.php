@@ -24,6 +24,7 @@ class PostView
 									$smackLinkInst, $smackPostObjectInst, $smackPageLinkInst, $smackRelationshipInst, $smackTaxonomyInst, $smackUserInst, 
 									$smackDateInst, $smackDateTimeInst, $smackTimeInst, $smackColorInst, 
 									$smackMessageInst, $smackGroupInst, $smackRepeaterInst;
+	protected static $smackHelperInst = null;
 	public $selected_image = '';
 
 	/**
@@ -87,6 +88,7 @@ class PostView
 			self::$smackMessageInst = SmackFieldMessage::getInstance();
 			self::$smackGroupInst = SmackFieldGroup::getInstance();
 			self::$smackRepeaterInst = SmackFieldRepeater::getInstance();
+			self::$smackHelperInst = SmackFieldHelper::getInstance();
 			self::$instance->doHooks();
 		}
 		return self::$instance;
@@ -1011,147 +1013,152 @@ class PostView
 		}
 		// $required_message = !empty($check_for_required) ? $check_for_required : 'false';
 	
-		if($screen == 'user'){
-			global $user_id;
-			$smack_field_value = get_user_meta( $user_id, $smack_field_name, true );
-		}
-		elseif($screen == 'taxonomy'){
-			$get_term_id = explode('term_', $postID);
-			$smack_field_value = get_term_meta( $get_term_id[1], $smack_field_name, true );
-		}
-		else{
-			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
-		}	
+
+
+
+
+		self::$smackHelperInst->render_sub_fields($screen, $current_screen, $smack_field_name, $smack_field_label, $postID, $field, $page_type, 'via_post');
+		// if($screen == 'user'){
+		// 	global $user_id;
+		// 	$smack_field_value = get_user_meta( $user_id, $smack_field_name, true );
+		// }
+		// elseif($screen == 'taxonomy'){
+		// 	$get_term_id = explode('term_', $postID);
+		// 	$smack_field_value = get_term_meta( $get_term_id[1], $smack_field_name, true );
+		// }
+		// else{
+		// 	$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
+		// }	
 	
-		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'url' || $field['type'] == 'colorpicker' || $field['type'] == 'range' || $field['type'] == 'radiobutton' || $field['type'] == 'truefalse' || $field['type'] == 'wysiwyg'){
-			if($current_screen->action == 'add'){
-				$smack_field_value = $field['default_value'];
-			}
-		}
+		// if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'url' || $field['type'] == 'colorpicker' || $field['type'] == 'range' || $field['type'] == 'radiobutton' || $field['type'] == 'truefalse' || $field['type'] == 'wysiwyg'){
+		// 	if($current_screen->action == 'add'){
+		// 		$smack_field_value = $field['default_value'];
+		// 	}
+		// }
 
-		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'url' || $field['type'] == 'password'){
-			$smack_field_placeholder = $field['placeholder'];
-		}
+		// if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'url' || $field['type'] == 'password'){
+		// 	$smack_field_placeholder = $field['placeholder'];
+		// }
 
-		if($field['type'] == 'textfield' || $field['type'] == 'range' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'password'){
-			$smack_field_prepend = isset($field['prepend']) ? $field['prepend'] : " ";
-			$smack_field_append = isset($field['append']) ? $field['append'] : " ";
-		}
+		// if($field['type'] == 'textfield' || $field['type'] == 'range' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'password'){
+		// 	$smack_field_prepend = isset($field['prepend']) ? $field['prepend'] : " ";
+		// 	$smack_field_append = isset($field['append']) ? $field['append'] : " ";
+		// }
 
-		if($field['type'] == 'textfield'){
-			self::$smackTextInst->render_text_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $is_required, $required_message, $smack_field_prepend, $smack_field_append, $page_type );
-		}
-		if($field['type'] == 'textarea'){
-			self::$smackTextareaInst->render_textarea_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		}
-		if($field['type'] =='number'){
-			self::$smackNumberInst->render_number_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_prepend, $smack_field_append, $page_type);
-		}
-		if($field['type'] == 'range'){
-			self::$smackRangeInst->render_range_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_prepend, $smack_field_append, $page_type);
-		}
-		if($field['type'] == 'email'){
-			self::$smackEmailInst->render_email_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_prepend, $smack_field_append, $page_type);
-		}
-		if($field['type'] == 'url'){
-			self::$smackUrlInst->render_url_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		}
-		if($field['type'] == 'password'){
-			self::$smackPasswordInst->render_password_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_placeholder, $smack_field_prepend, $smack_field_append, $page_type);
-		}
-		if($field['type'] == 'datepicker'){
-			self::$smackDateInst->render_date_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		}
-		if($field['type'] == 'datetimepicker'){
-			self::$smackDateTimeInst->render_datetime_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		}
-		if($field['type'] == 'timepicker'){
-			self::$smackTimeInst->render_time_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		}
-		if($field['type'] == 'colorpicker'){
-			self::$smackColorInst->render_color_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		}
-		if($field['type'] == 'select'){
-			self::$smackSelectInst->render_select_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		}
-		if($field['type'] == 'radiobutton'){
-			self::$smackRadioButtonInst->render_radiobutton_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		}
-		if($field['type'] == 'truefalse'){
-			self::$smackTrueFalseInst->render_truefalse_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		}
-		if($field['type'] == 'buttongroup'){
-			self::$smackButtonGroupInst->render_buttongroup_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		}
-		if($field['type'] == 'checkbox'){
-			self::$smackCheckboxInst->render_checkbox_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		}
+		// if($field['type'] == 'textfield'){
+		// 	self::$smackTextInst->render_text_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $is_required, $required_message, $smack_field_prepend, $smack_field_append, $page_type, 'via_post' );
+		// }
+		// if($field['type'] == 'textarea'){
+		// 	self::$smackTextareaInst->render_textarea_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
+		// }
+		// if($field['type'] =='number'){
+		// 	self::$smackNumberInst->render_number_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_prepend, $smack_field_append, $page_type);
+		// }
+		// if($field['type'] == 'range'){
+		// 	self::$smackRangeInst->render_range_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_prepend, $smack_field_append, $page_type);
+		// }
+		// if($field['type'] == 'email'){
+		// 	self::$smackEmailInst->render_email_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_prepend, $smack_field_append, $page_type);
+		// }
+		// if($field['type'] == 'url'){
+		// 	self::$smackUrlInst->render_url_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
+		// }
+		// if($field['type'] == 'password'){
+		// 	self::$smackPasswordInst->render_password_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_placeholder, $smack_field_prepend, $smack_field_append, $page_type);
+		// }
+		// if($field['type'] == 'datepicker'){
+		// 	self::$smackDateInst->render_date_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
+		// }
+		// if($field['type'] == 'datetimepicker'){
+		// 	self::$smackDateTimeInst->render_datetime_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
+		// }
+		// if($field['type'] == 'timepicker'){
+		// 	self::$smackTimeInst->render_time_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
+		// }
+		// if($field['type'] == 'colorpicker'){
+		// 	self::$smackColorInst->render_color_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
+		// }
+		// if($field['type'] == 'select'){
+		// 	self::$smackSelectInst->render_select_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
+		// }
+		// if($field['type'] == 'radiobutton'){
+		// 	self::$smackRadioButtonInst->render_radiobutton_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
+		// }
+		// if($field['type'] == 'truefalse'){
+		// 	self::$smackTrueFalseInst->render_truefalse_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
+		// }
+		// if($field['type'] == 'buttongroup'){
+		// 	self::$smackButtonGroupInst->render_buttongroup_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
+		// }
+		// if($field['type'] == 'checkbox'){
+		// 	self::$smackCheckboxInst->render_checkbox_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
+		// }
 
-		if($field['type'] == 'postobject' || $field['type'] == 'pagelink' || $field['type'] == 'user'){
-			global $wpdb;
-			$field_array = [];
-			$temps = 0;
+		// if($field['type'] == 'postobject' || $field['type'] == 'pagelink' || $field['type'] == 'user'){
+		// 	global $wpdb;
+		// 	$field_array = [];
+		// 	$temps = 0;
 		
-			if(!empty($smack_field_value)){
-				foreach($smack_field_value as $field_value){
-					if($field['type'] == 'postobject' || $field['type'] == 'pagelink'){
-						$smack_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $field_value ");
-					}
-					if($field['type'] == 'user'){
-						$smack_user_login = $wpdb->get_var("SELECT user_login FROM {$wpdb->prefix}users WHERE ID = $field_value ");
-						$smack_display_name = $wpdb->get_var("SELECT display_name FROM {$wpdb->prefix}users WHERE ID = $field_value ");
-						$smack_field_title = $smack_user_login .'('. $smack_display_name .')';
-					}	
-					$field_array[$temps]['label'] = $smack_field_title;
-					$field_array[$temps]['value'] = $field_value;
-					$temps++;
-				}
-			}
+		// 	if(!empty($smack_field_value)){
+		// 		foreach($smack_field_value as $field_value){
+		// 			if($field['type'] == 'postobject' || $field['type'] == 'pagelink'){
+		// 				$smack_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $field_value ");
+		// 			}
+		// 			if($field['type'] == 'user'){
+		// 				$smack_user_login = $wpdb->get_var("SELECT user_login FROM {$wpdb->prefix}users WHERE ID = $field_value ");
+		// 				$smack_display_name = $wpdb->get_var("SELECT display_name FROM {$wpdb->prefix}users WHERE ID = $field_value ");
+		// 				$smack_field_title = $smack_user_login .'('. $smack_display_name .')';
+		// 			}	
+		// 			$field_array[$temps]['label'] = $smack_field_title;
+		// 			$field_array[$temps]['value'] = $field_value;
+		// 			$temps++;
+		// 		}
+		// 	}
 
-			if($field['type'] == 'postobject'){
-				self::$smackPostObjectInst->render_postobject_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $field_array, $page_type);
-			}
-			if($field['type'] == 'pagelink'){
-				self::$smackPageLinkInst->render_pagelink_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $field_array, $page_type);
-			}
-			if($field['type'] == 'user'){
-				self::$smackUserInst->render_user_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $field_array, $page_type);
-			}
-		}
+		// 	if($field['type'] == 'postobject'){
+		// 		self::$smackPostObjectInst->render_postobject_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $field_array, $page_type);
+		// 	}
+		// 	if($field['type'] == 'pagelink'){
+		// 		self::$smackPageLinkInst->render_pagelink_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $field_array, $page_type);
+		// 	}
+		// 	if($field['type'] == 'user'){
+		// 		self::$smackUserInst->render_user_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $field_array, $page_type);
+		// 	}
+		// }
 
-		if($field['type'] == 'taxonomy'){
-			self::$smackTaxonomyInst->render_taxonomy_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		}
-		if($field['type']== 'image'){
-			self::$smackImageInst->render_image_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		}
-		if($field['type']== 'gallery'){
-			self::$smackGalleryInst->render_gallery_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		}
-		if($field['type'] == 'file'){
-			self::$smackFileInst->render_file_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		}
-		if($field['type'] == 'wysiwyg'){
-			self::$smackSiwygInst->render_siwyg_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		}
-		if($field['type']=='oEmbed'){
-			self::$smackEmbedInst->render_embed_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions);
-		}
-		if($field['type'] == 'link'){
-			self::$smackLinkInst->render_link_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		}
-		if($field['type'] == 'relationship'){
-			self::$smackRelationshipInst->render_relationship_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
-		}
-		if($field['type'] == 'message'){
-			self::$smackMessageInst->render_message_field($field, $smack_field_label, $page_type);
-		}
-		if($field['type'] == 'group'){
-			self::$smackGroupInst->render_group_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $screen, $postID);
-		}
-		if($field['type'] == 'repeater'){
-			self::$smackRepeaterInst->render_repeater_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $screen, $postID);
-		}
+		// if($field['type'] == 'taxonomy'){
+		// 	self::$smackTaxonomyInst->render_taxonomy_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
+		// }
+		// if($field['type']== 'image'){
+		// 	self::$smackImageInst->render_image_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
+		// }
+		// if($field['type']== 'gallery'){
+		// 	self::$smackGalleryInst->render_gallery_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
+		// }
+		// if($field['type'] == 'file'){
+		// 	self::$smackFileInst->render_file_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
+		// }
+		// if($field['type'] == 'wysiwyg'){
+		// 	self::$smackSiwygInst->render_siwyg_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
+		// }
+		// if($field['type']=='oEmbed'){
+		// 	self::$smackEmbedInst->render_embed_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions);
+		// }
+		// if($field['type'] == 'link'){
+		// 	self::$smackLinkInst->render_link_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
+		// }
+		// if($field['type'] == 'relationship'){
+		// 	self::$smackRelationshipInst->render_relationship_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type);
+		// }
+		// if($field['type'] == 'message'){
+		// 	self::$smackMessageInst->render_message_field($field, $smack_field_label, $page_type);
+		// }
+		// if($field['type'] == 'group'){
+		// 	self::$smackGroupInst->render_group_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $screen, $postID);
+		// }
+		// if($field['type'] == 'repeater'){
+		// 	self::$smackRepeaterInst->render_repeater_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $screen, $postID);
+		// }
 
 		echo "</$inner_element>" . "\n";
 		echo "</$element>" . "\n";

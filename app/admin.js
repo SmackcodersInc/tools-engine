@@ -662,12 +662,13 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <TrueFalseComponent 
-                        trueFalseFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                        trueFalseFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                        trueFalseFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
-                        trueFalseFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                        trueFalseFieldMessage={document.getElementById(divTagNames[i].id).getAttribute('data-message')}
-                        trueFalseFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                        trueFalseFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        // trueFalseFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
+                        // trueFalseFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                        // trueFalseFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        // trueFalseFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        // trueFalseFieldMessage={document.getElementById(divTagNames[i].id).getAttribute('data-message')}
+                        // trueFalseFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -694,12 +695,13 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <ButtonGroupComponent 
-                        buttonGroupFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                        buttonGroupFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                        buttonGroupFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
-                        buttonGroupFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
-                        buttonGroupFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                        buttonGroupFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                        buttonGroupFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        // buttonGroupFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
+                        // buttonGroupFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                        // buttonGroupFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        // buttonGroupFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        // buttonGroupFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        // buttonGroupFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             

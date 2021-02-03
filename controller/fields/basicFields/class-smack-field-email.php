@@ -22,7 +22,7 @@ class SmackFieldEmail
 		return self::$instance;
 	}
 
-	public function render_email_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_prepend, $smack_field_append, $page_type){
+	public function render_email_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_prepend, $smack_field_append, $page_type, $source){
 		$email_id = "tools-engine-" . $field['field_index'];
 
 		$email_field_array = array(
@@ -34,6 +34,10 @@ class SmackFieldEmail
 			'field_append' => $smack_field_append,
 			'field_pagetype' => $page_type,
 		);
+
+		if($source == 'via_group'){
+			return $email_field_array;
+		}
 		
 		?><div 
 				id="<?php echo $email_id ?>" 
