@@ -26,6 +26,7 @@ export default class SettingsIndex extends Component {
             // instructionPlacementValue: { label: "Below labels", value: "Below labels" },
             firstData: [],
             groupData: [],
+            repeaterData: [],
         }
         this.options = [
             {
@@ -912,6 +913,739 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.groupData[i] = obj;
+            }
+        }
+
+        for(var i=0; i<this.context.displayRepeaterComponents.length; i++) {
+            
+            if(this.context.displayRepeaterComponents[i].field_name === "textfield") {
+                // // console.log("Display Components during publish", this.context.displayRepeaterComponents.textName);
+                var val = [
+                    {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].textLabel !== "undefined") ? this.context.displayRepeaterComponents[i].textLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i].textName !== "undefined") ? this.context.displayRepeaterComponents[i].textName: "" },
+                    {"type": "textfield"},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].textInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].textInstructions : "" },
+                    {"required": (typeof this.context.displayRepeaterComponents[i].textRequired !== "undefined") ? this.context.displayRepeaterComponents[i].textRequired : "" },
+                    {"default_value": (typeof this.context.displayRepeaterComponents[i].textDefaultValue !== "undefined") ? this.context.displayRepeaterComponents[i].textDefaultValue : "" },
+                    {"placeholder": (typeof this.context.displayRepeaterComponents[i].textPlaceholderText !== "undefined") ? this.context.displayRepeaterComponents[i].textPlaceholderText : "" },
+                    {"prepend": (typeof this.context.displayRepeaterComponents[i].textPrepend !== "undefined") ? this.context.displayRepeaterComponents[i].textPrepend : "" },
+                    {"append": (typeof this.context.displayRepeaterComponents[i].textAppend !== "undefined") ? this.context.displayRepeaterComponents[i].textAppend : "" },
+                    {"maxlength": (typeof this.context.displayRepeaterComponents[i].textCharacterLimit !== "undefined") ? this.context.displayRepeaterComponents[i].textCharacterLimit : ""},
+                    // {"conditional_logic": (typeof this.context.displayRepeaterComponents[i].textConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].textConditionalLogic : ""},
+                    // {"wrapper": (typeof this.context.displayRepeaterComponents[i].textWrapperAttributes !== "undefined") ? this.context.displayRepeaterComponents[i].textWrapperAttributes : ""}
+                ] 
+        
+                console.log("Value Inside in Publish", val);
+                                
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+            }
+            if(this.context.displayRepeaterComponents[i].field_name === "textarea") {
+                var val = [
+                    {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].textAreaLabel !== "undefined") ? this.context.displayRepeaterComponents[i].textAreaLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i].textAreaName !== "undefined") ? this.context.displayRepeaterComponents[i].textAreaName: "" },
+                    {"type": "textarea"},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].textAreaInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].textAreaInstructions : "" },
+                    {"required": (typeof this.context.displayRepeaterComponents[i].textAreaRequired !== "undefined") ? this.context.displayRepeaterComponents[i].textAreaRequired : "" },
+                    {"default_value": (typeof this.context.displayRepeaterComponents[i].textAreaDefaultValue !== "undefined") ? this.context.displayRepeaterComponents[i].textAreaDefaultValue : "" },
+                    {"placeholder": (typeof this.context.displayRepeaterComponents[i].textAreaPlaceholderText !== "undefined") ? this.context.displayRepeaterComponents[i].textAreaPlaceholderText : "" },
+                    {"character_limit": (typeof this.context.displayRepeaterComponents[i].textAreaCharacterLimit !== "undefined") ? this.context.displayRepeaterComponents[i].textAreaCharacterLimit : "" },
+                    {"rows": (typeof this.context.displayRepeaterComponents[i].textAreaRows !== "undefined") ? this.context.displayRepeaterComponents[i].textAreaRows : "" },
+                    //{"newlines": (typeof this.context.displayRepeaterComponents[i].textAreaNewLines !== "undefined") ? this.context.displayRepeaterComponents[i].textAreaNewLines : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].textAreaConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].textAreaConditionalLogic : "" },
+                    // {"wrapper": this.context.wrapperAttributesTextAreaArray[i]},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+            }
+            if(this.context.displayRepeaterComponents[i].field_name === "number") {
+                    var val = [
+                        {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                        {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                        {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                        {"label": (typeof this.context.displayRepeaterComponents[i].numberLabel !== "undefined") ? this.context.displayRepeaterComponents[i].numberLabel : "" },
+                        {"name": (typeof this.context.displayRepeaterComponents[i].numberName !== "undefined") ? this.context.displayRepeaterComponents[i].numberName: "" },
+                        {"type": "number"},
+                        {"instructions": (typeof this.context.displayRepeaterComponents[i].numberInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].numberInstructions : "" },
+                        {"required": (typeof this.context.displayRepeaterComponents[i].numberRequired !== "undefined") ? this.context.displayRepeaterComponents[i].numberRequired : "" },
+                        {"default_value": (typeof this.context.displayRepeaterComponents[i].numberDefaultValue !== "undefined") ? this.context.displayRepeaterComponents[i].numberDefaultValue : "" },
+                        {"placeholder": (typeof this.context.displayRepeaterComponents[i].numberPlaceholderText !== "undefined") ? this.context.displayRepeaterComponents[i].numberPlaceholderText : "" },
+                        {"prepend": (typeof this.context.displayRepeaterComponents[i].numberPrepend !== "undefined") ? this.context.displayRepeaterComponents[i].numberPrepend : "" },
+                        {"append": (typeof this.context.displayRepeaterComponents[i].numberAppend !== "undefined") ? this.context.displayRepeaterComponents[i].numberAppend : "" },
+                        // {"minimum_value": (typeof this.context.displayRepeaterComponents[i].numberMinimumValue !== "undefined") ? this.context.displayRepeaterComponents[i].numberMinimumValue : "" },
+                        // {"maximum_value": (typeof this.context.displayRepeaterComponents[i].numberMaximumValue !== "undefined") ? this.context.displayRepeaterComponents[i].numberMaximumValue : "" },
+                        // {"step_size": (typeof this.context.displayRepeaterComponents[i].numberStepSize !== "undefined") ? this.context.displayRepeaterComponents[i].numberStepSize : "" },
+                        // {"conditional_logic": (typeof this.context.displayRepeaterComponents[i].numberConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].numberConditionalLogic : "" },
+                        // {"wrapper": this.context.wrapperAttributesNumberArray[i]},
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.repeaterData[i] = obj;        
+            }            
+            if(this.context.displayRepeaterComponents[i].field_name === "range") {
+                var val = [
+                    {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].rangeLabel !== "undefined") ? this.context.displayRepeaterComponents[i].rangeLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i].rangeName !== "undefined") ? this.context.displayRepeaterComponents[i].rangeName: "" },
+                    {"type": "range" },
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].rangeInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].rangeInstructions : "" },
+                    {"required": (typeof this.context.displayRepeaterComponents[i].rangeRequired !== "undefined") ? this.context.displayRepeaterComponents[i].numberRequired : "" },
+                    {"default_value": (typeof this.context.displayRepeaterComponents[i].rangeDefaultValue !== "undefined") ? this.context.displayRepeaterComponents[i].rangeDefaultValue : "" },
+                    // {"minimum_value": (typeof this.context.displayRepeaterComponents[i].rangeMinimumValue !== "undefined") ? this.context.displayRepeaterComponents[i].rangeMinimumValue : "" },
+                    // {"maximum_value": (typeof this.context.displayRepeaterComponents[i].rangeMaximumValue !== "undefined") ? this.context.displayRepeaterComponents[i].rangeMaximumValue : "" },
+                    // {"step_size": (typeof this.context.displayRepeaterComponents[i].rangeStepSize !== "undefined") ? this.context.displayRepeaterComponents[i].rangeStepSize : "" },
+                    {"prepend": (typeof this.context.displayRepeaterComponents[i].rangePrepend !== "undefined") ? this.context.displayRepeaterComponents[i].rangePrepend : "" },
+                    {"append": (typeof this.context.displayRepeaterComponents[i].rangeAppend !== "undefined") ? this.context.displayRepeaterComponents[i].rangeAppend : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].rangeConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].rangeConditionalLogic : "" },
+                    // {"wrapper": this.context.wrapperAttributesRangeArray[i]},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;        
+            }
+            if(this.context.displayRepeaterComponents[i].field_name === "email") {
+                var val = [
+                    {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].emailLabel !== "undefined") ? this.context.displayRepeaterComponents[i].emailLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i].emailName !== "undefined") ? this.context.displayRepeaterComponents[i].emailName: "" },
+                    {"type": "email"},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].emailInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].emailInstructions : "" },
+                    {"required": (typeof this.context.displayRepeaterComponents[i].emailRequired !== "undefined") ? this.context.displayRepeaterComponents[i].emailRequired : "" },
+                    {"default_value": (typeof this.context.displayRepeaterComponents[i].emailDefaultValue !== "undefined") ? this.context.displayRepeaterComponents[i].emailDefaultValue : "" },
+                    {"placeholder": (typeof this.context.displayRepeaterComponents[i].emailPlaceholderText !== "undefined") ? this.context.displayRepeaterComponents[i].emailPlaceholderText : "" },
+                    {"prepend": (typeof this.context.displayRepeaterComponents[i].emailPrepend !== "undefined") ? this.context.displayRepeaterComponents[i].emailPrepend : "" },
+                    {"append": (typeof this.context.displayRepeaterComponents[i].emailAppend !== "undefined") ? this.context.displayRepeaterComponents[i].emailAppend : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].emailConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].emailConditionalLogic : "" },
+                    // {"wrapper": this.context.wrapperAttributesEmailArray[i]},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+        
+            }
+            if(this.context.displayRepeaterComponents[i].field_name === "url") {
+                var val = [
+                    {"ID":(typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].urlLabel !== "undefined") ? this.context.displayRepeaterComponents[i].urlLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i].urlName !== "undefined") ? this.context.displayRepeaterComponents[i].urlName: "" },
+                    {"type": "url"},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].urlInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].urlInstructions : "" },
+                    {"required": (typeof this.context.displayRepeaterComponents[i].urlRequired !== "undefined") ? this.context.displayRepeaterComponents[i].urlRequired : "" },
+                    {"default_value": (typeof this.context.displayRepeaterComponents[i].urlDefaultValue !== "undefined") ? this.context.displayRepeaterComponents[i].urlDefaultValue : "" },
+                    {"placeholder": (typeof this.context.displayRepeaterComponents[i].urlPlaceholderText !== "undefined") ? this.context.displayRepeaterComponents[i].urlPlaceholderText : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].urlConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].urlConditionalLogic : "" },
+                    // {"wrapper": this.context.wrapperAttributesUrlArray[i]},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+        
+            }
+            if(this.context.displayRepeaterComponents[i].field_name === "password") {
+                var val = [
+                    {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].passwordLabel !== "undefined") ? this.context.displayRepeaterComponents[i].passwordLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i].passwordName !== "undefined") ? this.context.displayRepeaterComponents[i].passwordName: "" },
+                    {"type": "password"},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].passwordInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].passwordInstructions : "" },
+                    {"required": (typeof this.context.displayRepeaterComponents[i].passwordRequired !== "undefined") ? this.context.displayRepeaterComponents[i].passwordRequired : "" },
+                    {"placeholder": (typeof this.context.displayRepeaterComponents[i].passwordPlaceholderText !== "undefined") ? this.context.displayRepeaterComponents[i].passwordPlaceholderText : "" },
+                    {"prepend": (typeof this.context.displayRepeaterComponents[i].passwordPrepend !== "undefined") ? this.context.displayRepeaterComponents[i].passwordPrepend : "" },
+                    {"append": (typeof this.context.displayRepeaterComponents[i].passwordAppend !== "undefined") ? this.context.displayRepeaterComponents[i].passwordAppend : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].passwordConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].passwordConditionalLogic : "" },
+                    // {"wrapper": this.context.wrapperAttributesPasswordArray[i]},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+        
+            }
+            if(this.context.displayRepeaterComponents[i].field_name === "image") {
+                var val = [
+                    {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label":(typeof this.context.displayRepeaterComponents[i].imageLabel !== "undefined") ? this.context.displayRepeaterComponents[i].imageLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i].imageName !== "undefined") ? this.context.displayRepeaterComponents[i].imageName: "" },
+                    {"type": "image"},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].imageInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].imageInstructions : "" },
+                    {"required": (typeof this.context.displayRepeaterComponents[i].imageRequired !== "undefined") ? this.context.displayRepeaterComponents[i].imageRequired : "" },
+                    {"return_format": (typeof this.context.displayRepeaterComponents[i].imageReturnFormat !== "undefined") ? this.context.displayRepeaterComponents[i].imageReturnFormat : "" },
+                    {"preview_size": (typeof this.context.displayRepeaterComponents[i].imagePreviewSize !== "undefined") ? this.context.displayRepeaterComponents[i].imagePreviewSize : ""},
+                    //{"library": (typeof this.context.displayRepeaterComponents[i].imageLibrary !== "undefined") ? this.context.displayRepeaterComponents[i].imageLibrary : "" },
+                    //{"minimum": (typeof this.context.displayRepeaterComponents[i].imageMinimum !== "undefined") ? this.context.displayRepeaterComponents[i].imageMinimum : "" },
+                    //{"maximum": (typeof this.context.displayRepeaterComponents[i].imageMaximum !== "undefined") ? this.context.displayRepeaterComponents[i].imageMaximum : "" },
+                    {"allowed_file_types": (typeof this.context.displayRepeaterComponents[i].imageFileType !== "undefined") ? this.context.displayRepeaterComponents[i].imageFileType : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].imageConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].imageConditionalLogic : "" },
+                    //{"wrapper": (typeof this.context.displayRepeaterComponents[i].imageWrapperAttributes!== "undefined") ? this.context.displayRepeaterComponents[i].imageWrapperAttributes : "" },
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+        
+            }
+            if(this.context.displayRepeaterComponents[i].field_name === "gallery") {
+                var val = [
+                    {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label":(typeof this.context.displayRepeaterComponents[i].galleryLabel !== "undefined") ? this.context.displayRepeaterComponents[i].galleryLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i].galleryName !== "undefined") ? this.context.displayRepeaterComponents[i].galleryName: "" },
+                    {"type": "gallery"},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].galleryInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].galleryInstructions : "" },
+                    {"required": (typeof this.context.displayRepeaterComponents[i].galleryRequired !== "undefined") ? this.context.displayRepeaterComponents[i].galleryRequired : "" },
+                    {"return_format": (typeof this.context.displayRepeaterComponents[i].galleryReturnFormat !== "undefined") ? this.context.displayRepeaterComponents[i].galleryReturnFormat : "" },
+                    {"preview_size": (typeof this.context.displayRepeaterComponents[i].galleryPreviewSize !== "undefined") ? this.context.displayRepeaterComponents[i].galleryPreviewSize : ""},
+                    //{"library": (typeof this.context.displayRepeaterComponents[i].galleryLibrary !== "undefined") ? this.context.displayRepeaterComponents[i].galleryLibrary : "" },
+                    //{"minimum": (typeof this.context.displayRepeaterComponents[i].galleryMinimum !== "undefined") ? this.context.displayRepeaterComponents[i].galleryMinimum : "" },
+                    //{"maximum": (typeof this.context.displayRepeaterComponents[i].galleryMaximum !== "undefined") ? this.context.displayRepeaterComponents[i].galleryMaximum : "" },
+                    {"allowed_file_types": (typeof this.context.displayRepeaterComponents[i].galleryFileType !== "undefined") ? this.context.displayRepeaterComponents[i].galleryFileType : "" },
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+        
+            }
+            if(this.context.displayRepeaterComponents[i].field_name === "file") {
+                var val = [
+                    {"ID":(typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label":(typeof this.context.displayRepeaterComponents[i]["fileLabel"] !== "undefined") ? this.context.displayRepeaterComponents[i].fileLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i]["fileName"] !== "undefined") ? this.context.displayRepeaterComponents[i].fileName: "" },
+                    {"type": "file"},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i]["fileInstructions"] !== "undefined") ? this.context.displayRepeaterComponents[i].fileInstructions : "" },
+                    {"required": (typeof this.context.displayRepeaterComponents[i]["fileRequired"] !== "undefined") ? this.context.displayRepeaterComponents[i].fileRequired : "" },
+                    {"return_format": (typeof this.context.displayRepeaterComponents[i]["fileReturnFormat"] !== "undefined") ? this.context.displayRepeaterComponents[i].fileReturnFormat : "" },
+                    //{"library": (typeof this.context.displayRepeaterComponents[i]["fileLibrary"] !== "undefined") ? this.context.displayRepeaterComponents[i].fileLibrary : "" },
+                    //{"minimum": (typeof this.context.displayRepeaterComponents[i]["fileMinimum"] !== "undefined") ? this.context.displayRepeaterComponents[i].fileMinimum : "" },
+                    //{"maximum": (typeof this.context.displayRepeaterComponents[i]["fileMaximum"] !== "undefined") ? this.context.displayRepeaterComponents[i].fileMaximum : "" },
+                    {"allowed_file_types": (typeof this.context.displayRepeaterComponents[i]["fileFileType"] !== "undefined") ? this.context.displayRepeaterComponents[i].fileFileType : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i]["fileConditionalLogic"] !== "undefined") ? this.context.displayRepeaterComponents[i].fileConditionalLogic : "" },
+                    //{"wrapper": (typeof this.context.displayRepeaterComponents[i]["fileWrapperAttributes"] !== "undefined") ? this.context.displayRepeaterComponents[i].fileWrapperAttributes : "" },
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;        
+            }
+            if(this.context.displayRepeaterComponents[i].field_name ==="oEmbed") {
+                var val = [
+                    {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].oEmbedLabel !== "undefined") ? this.context.displayRepeaterComponents[i].oEmbedLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i].oEmbedName !== "undefined") ? this.context.displayRepeaterComponents[i].oEmbedName : "" },
+                    {"type": "oEmbed"},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].oembedInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].oembedInstructions : "" },
+                    {"required": (typeof this.context.displayRepeaterComponents[i].oEmbedRequired !== "undefined") ? this.context.displayRepeaterComponents[i].oEmbedRequired : "" },
+                    {"embed_size": (typeof this.context.displayRepeaterComponents[i].embedSize !== "undefined") ? this.context.displayRepeaterComponents[i].embedSize : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].oembedConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].oembedConditionalLogic : "" },
+                    //{"wrapper": this.context.wrapperAttributesOembedArray[i]},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+            }
+            if(this.context.displayRepeaterComponents[i].field_name === "wysiwyg") {
+                var val = [
+                    {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label":(typeof this.context.displayRepeaterComponents[i]["wysiwygLabel"] !== "undefined") ? this.context.displayRepeaterComponents[i].wysiwygLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i]["wysiwygName"] !== "undefined") ? this.context.displayRepeaterComponents[i].wysiwygName: "" },
+                    {"type": "wysiwyg"},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i]["wysiwygInstructions"] !== "undefined") ? this.context.displayRepeaterComponents[i].wysiwygInstructions : "" },
+                    {"required": (typeof this.context.displayRepeaterComponents[i]["wysiwygRequired"] !== "undefined") ? this.context.displayRepeaterComponents[i].wysiwygRequired : "" },
+                    {"default_value": (typeof this.context.displayRepeaterComponents[i]["wysiwygDefaultValue"] !== "undefined") ? this.context.displayRepeaterComponents[i].wysiwygDefaultValue : "" },
+                    {"show_media_upload_buttons": (typeof this.context.displayRepeaterComponents[i]["wysiwygShowMediaUploadButtons"] !== "undefined") ? this.context.displayRepeaterComponents[i].wysiwygShowMediaUploadButtons : "" },
+                    // {"toolbar": (typeof this.context.displayRepeaterComponents[i]["wysiwygToolbar"] !== "undefined") ? this.context.displayRepeaterComponents[i].wysiwygToolbar : "" },
+                    // {"tabs": (typeof this.context.displayRepeaterComponents[i]["wysiwygTabs"] !== "undefined") ? this.context.displayRepeaterComponents[i].wysiwygTabs : "" },
+                    //{"delay_intialization": (typeof this.context.displayRepeaterComponents[i]["wysiwygDelayInitialization"] !== "undefined") ? this.context.displayRepeaterComponents[i].wysiwygDelayInitialization : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i]["wysiwygConditionalLogic"] !== "undefined") ? this.context.displayRepeaterComponents[i].wysiwygConditionalLogic : "" },
+                    //{"wrapper": (typeof this.context.displayRepeaterComponents[i]["wysiwygWrapperAttributes"] !== "undefined") ? this.context.displayRepeaterComponents[i].wysiwygWrapperAttributes : "" },
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;        
+            }
+        
+            if(this.context.displayRepeaterComponents[i].field_name === "select") {
+                var val = [
+                    {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].selectLabel !== "undefined") ? this.context.displayRepeaterComponents[i].selectLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i].selectName !== "undefined") ? this.context.displayRepeaterComponents[i].selectName : "" },
+                    {"type": "select"},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].selectInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].selectInstructions : "" },
+                    {"required": (typeof this.context.displayRepeaterComponents[i].selectRequired !== "undefined") ? this.context.displayRepeaterComponents[i].selectRequired : "" },
+                    //{"choices": (typeof this.context.displayRepeaterComponents[i].selectChoices !== "undefined") ? this.context.displayRepeaterComponents[i].selectChoices : "" },
+                    {"choices": (typeof this.context.displayRepeaterComponents[i].selectChoices !== "undefined") ? this.context.displayRepeaterComponents[i].selectChoices.replace(/\n/g, "<br />") : "" },
+                    //{"default_value": (typeof this.context.displayRepeaterComponents[i].selectDefaultValue !== "undefined") ? this.context.displayRepeaterComponents[i].selectDefaultValue : "" },
+                    {"default_value": (typeof this.context.displayRepeaterComponents[i].selectDefaultValue !== "undefined") ? this.context.displayRepeaterComponents[i].selectDefaultValue.replace(/\n/g, "<br />") : "" },
+                    //{"allow_null": (typeof this.context.displayRepeaterComponents[i].selectAllowNull !== "undefined") ? this.context.displayRepeaterComponents[i].selectAllowNull : "" },
+                    //{"select_multiple_values": (typeof this.context.displayRepeaterComponents[i].selectMultipleValues !== "undefined") ? this.context.displayRepeaterComponents[i].selectMultipleValues : "" },
+                    //{"stylish_ui": (typeof this.context.displayRepeaterComponents[i].selectStylisedUI !== "undefined") ? this.context.displayRepeaterComponents[i].selectStylisedUI : "" },
+                    //{"return_format": (typeof this.context.displayRepeaterComponents[i].selectReturnFormat !== "undefined") ? this.context.displayRepeaterComponents[i].selectReturnFormat : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].selectConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].selectConditionalLogic : "" },
+                    //{"wrapper": (typeof this.context.displayRepeaterComponents[i].selectWrapperAttributes !== "undefined") ? this.context.displayRepeaterComponents[i].selectWrapperAttributes : "" },
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+        
+            }
+            if(this.context.displayRepeaterComponents[i].field_name === "checkbox") {
+                var val = [
+                    {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].checkboxLabel !== "undefined") ? this.context.displayRepeaterComponents[i].checkboxLabel : "" },
+                    {"name":(typeof this.context.displayRepeaterComponents[i].checkboxName !== "undefined") ? this.context.displayRepeaterComponents[i].checkboxName : "" },
+                    {"type": "checkbox"},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].checkboxInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].checkboxInstructions : "" },
+                    {"required": (typeof this.context.displayRepeaterComponents[i].checkboxRequired !== "undefined") ? this.context.displayRepeaterComponents[i].checkboxRequired : "" },
+                    //{"choices": (typeof this.context.displayRepeaterComponents[i].checkboxChoices !== "undefined") ? this.context.displayRepeaterComponents[i].checkboxChoices : "" },
+                    {"choices": (typeof this.context.displayRepeaterComponents[i].checkboxChoices !== "undefined") ? this.context.displayRepeaterComponents[i].checkboxChoices.replace(/\n/g, "<br />") : "" },
+                    //{"allow_custom": (typeof this.context.displayRepeaterComponents[i].checkboxAllowCustom !== "undefined") ? this.context.displayRepeaterComponents[i].checkboxAllowCustom : "" },
+                    {"default_value": (typeof this.context.displayRepeaterComponents[i].checkboxDefaultValue !== "undefined") ? this.context.displayRepeaterComponents[i].checkboxDefaultValue : "" },
+                    {"layout": (typeof this.context.displayRepeaterComponents[i].checkboxLayout !== "undefined") ? this.context.displayRepeaterComponents[i].checkboxLayout : "" },
+                    //{"toggle": (typeof this.context.displayRepeaterComponents[i].checkboxToggle !== "undefined") ? this.context.displayRepeaterComponents[i].checkboxToggle : "" },
+                    //{"return_value": (typeof this.context.displayRepeaterComponents[i].checkboxReturnFormat !== "undefined") ? this.context.displayRepeaterComponents[i].checkboxReturnFormat : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].checkboxConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].checkboxConditionalLogic : "" },
+                    //{"wrapper": (typeof this.context.displayRepeaterComponents[i].checkboxWrapperAttributes !== "undefined") ? this.context.displayRepeaterComponents[i].checkboxWrapperAttributes : "" },           
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+            }
+            if(this.context.displayRepeaterComponents[i].field_name === "radiobutton") {
+                var val = [
+                    {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].radiobuttonLabel !== "undefined") ? this.context.displayRepeaterComponents[i].radiobuttonLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i].radiobuttonName !== "undefined") ? this.context.displayRepeaterComponents[i].radiobuttonName : "" },
+                    {"type": "radiobutton"},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].radiobuttonInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].radiobuttonInstructions : "" },
+                    {"required": (typeof this.context.displayRepeaterComponents[i].radiobuttonRequired !== "undefined") ? this.context.displayRepeaterComponents[i].radiobuttonRequired : "" },
+                   //{"choices": (typeof this.context.displayRepeaterComponents[i].radiobuttonChoices !== "undefined") ? this.context.displayRepeaterComponents[i].radiobuttonChoices : "" },
+                    {"choices": (typeof this.context.displayRepeaterComponents[i].radiobuttonChoices !== "undefined") ? this.context.displayRepeaterComponents[i].radiobuttonChoices.replace(/\n/g, "<br />") : "" },
+                    //{"allow_null": (typeof this.context.displayRepeaterComponents[i].radiobuttonAllownull !== "undefined") ? this.context.displayRepeaterComponents[i].radiobuttonAllownull : "" },
+                    //{"other": (typeof this.context.displayRepeaterComponents[i].radiobuttonOther !== "undefined") ? this.context.displayRepeaterComponents[i].radiobuttonOther : "" },
+                    {"default_value": (typeof this.context.displayRepeaterComponents[i].radiobuttonDefault !== "undefined") ? this.context.displayRepeaterComponents[i].radiobuttonDefault : "" },
+                    {"layout": (typeof this.context.displayRepeaterComponents[i].radiobuttonLayout !== "undefined") ? this.context.displayRepeaterComponents[i].radiobuttonLayout : "" },
+                    //{"return_value": (typeof this.context.displayRepeaterComponents[i].radiobuttonReturnFormat !== "undefined") ? this.context.displayRepeaterComponents[i].radiobuttonReturnFormat : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].radiobuttonConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].radiobuttonConditionalLogic : "" },
+                    //{"wrapper": (typeof this.context.displayRepeaterComponents[i].radiobuttonWrapperAttributes !== "undefined") ? this.context.displayRepeaterComponents[i].radiobuttonWrapperAttributes : "" },             
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+            }
+            if(this.context.displayRepeaterComponents[i].field_name === "buttongroup") {
+                var val = [
+                    {"ID":(typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].buttonGroupLabel !== "undefined") ? this.context.displayRepeaterComponents[i].buttonGroupLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i].buttonGroupName !== "undefined") ? this.context.displayRepeaterComponents[i].buttonGroupName : "" },
+                    {"type": "buttongroup"},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].buttonGroupInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].buttonGroupInstructions : "" },
+                    {"required": (typeof this.context.displayRepeaterComponents[i].buttonGroupRequired !== "undefined") ? this.context.displayRepeaterComponents[i].buttonGroupRequired : "" },
+                    //{"choices": (typeof this.context.displayRepeaterComponents[i].buttonGroupChoices !== "undefined") ? this.context.displayRepeaterComponents[i].buttonGroupChoices : "" },
+                    {"choices": (typeof this.context.displayRepeaterComponents[i].buttonGroupChoices !== "undefined") ? this.context.displayRepeaterComponents[i].buttonGroupChoices.replace(/\n/g, "<br />") : "" },
+                    //{"allow_null": (typeof this.context.displayRepeaterComponents[i].buttonGroupAllowNull !== "undefined") ? this.context.displayRepeaterComponents[i].buttonGroupAllowNull : "" },
+                    {"default_value": (typeof this.context.displayRepeaterComponents[i].buttonGroupDefaultValue !== "undefined") ? this.context.displayRepeaterComponents[i].buttonGroupDefaultValue : "" },
+                    //{"layout": (typeof this.context.displayRepeaterComponents[i].buttonGroupLayout !== "undefined") ? this.context.displayRepeaterComponents[i].buttonGroupLayout : "" },
+                    //{"return_value": (typeof this.context.displayRepeaterComponents[i].buttonGroupReturnValue !== "undefined") ? this.context.displayRepeaterComponents[i].buttonGroupReturnValue : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].buttonGroupConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].buttonGroupConditionalLogic : "" },
+                    //{"wrapper": (typeof this.context.displayRepeaterComponents[i].buttonGroupWrapperAttributes !== "undefined") ? this.context.displayRepeaterComponents[i].buttonGroupWrapperAttributes : "" },            
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+            }
+            if(this.context.displayRepeaterComponents[i].field_name === "truefalse") {
+                var val = [
+                    {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"label": (typeof this.context.displayRepeaterComponents[i].trueFalseLabel !== "undefined") ? this.context.displayRepeaterComponents[i].trueFalseLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i].trueFalseName !== "undefined") ? this.context.displayRepeaterComponents[i].trueFalseName : "" },
+                    {"type": "truefalse"},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].trueFalseInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].trueFalseInstructions : "" },
+                    {"required": (typeof this.context.displayRepeaterComponents[i].trueFalseRequired !== "undefined") ? this.context.displayRepeaterComponents[i].trueFalseRequired : "" },
+                    {"message": (typeof this.context.displayRepeaterComponents[i].trueFalseMessage !== "undefined") ? this.context.displayRepeaterComponents[i].trueFalseMessage : "" },
+                    {"default": (typeof this.context.displayRepeaterComponents[i].trueFalseDefault !== "undefined") ? this.context.displayRepeaterComponents[i].trueFalseDefault : "" },
+                    //{"stylised_ui": (typeof this.context.displayRepeaterComponents[i].trueFalseStylisedUi !== "undefined") ? this.context.displayRepeaterComponents[i].trueFalseStylisedUi : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].trueFalseConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].trueFalseConditionalLogic : "" },
+                    //{"wrapper": (typeof this.context.displayRepeaterComponents[i].trueFalseWrapperAttributes !== "undefined") ? this.context.displayRepeaterComponents[i].trueFalseWrapperAttributes : "" },             
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+            }
+            if(this.context.displayRepeaterComponents[i].field_name === "link") {
+                var val = [
+                    {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].linkLabel !== "undefined") ? this.context.displayRepeaterComponents[i].linkLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i].linkName !== "undefined") ? this.context.displayRepeaterComponents[i].linkName : "" },
+                    {"type": "link"},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].linkInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].linkInstructions : "" },
+                    {"required": (typeof this.context.displayRepeaterComponents[i].linkRequired !== "undefined") ? this.context.displayRepeaterComponents[i].linkRequired : "" },
+                    {"return_value": (typeof this.context.displayRepeaterComponents[i].linkReturnValue !== "undefined") ? this.context.displayRepeaterComponents[i].linkReturnValue : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].linkConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].linkConditionalLogic : "" },
+                    //{"wrapper": (typeof this.context.displayRepeaterComponents[i].linkWrapperAttributes !== "undefined") ? this.context.displayRepeaterComponents[i].linkWrapperAttributes : "" },            
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+            }
+            if(this.context.displayRepeaterComponents[i].field_name === "postobject") {
+                var val = [
+                    {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].postObjectLabel !== "undefined") ? this.context.displayRepeaterComponents[i].postObjectLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i].postObjectName !== "undefined") ? this.context.displayRepeaterComponents[i].postObjectName : "" },
+                    {"type": "postobject"},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].postObjectInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].postObjectInstructions : "" },
+                    {"required":(typeof this.context.displayRepeaterComponents[i].postObjectRequired !== "undefined") ? this.context.displayRepeaterComponents[i].postObjectRequired : "" },
+                    {"filter_by_post_type":(typeof this.context.displayRepeaterComponents[i].postObjectFilterByPostType !== "undefined") ? this.context.displayRepeaterComponents[i].postObjectFilterByPostType : "" },
+                    {"filter_by_taxonomy":(typeof this.context.displayRepeaterComponents[i].postObjectFilterByTaxonomy !== "undefined") ? this.context.displayRepeaterComponents[i].postObjectFilterByTaxonomy : "" },
+                    //{"allow_null": (typeof this.context.displayRepeaterComponents[i].postObjectAllowNull !== "undefined") ? this.context.displayRepeaterComponents[i].postObjectAllowNull : "" },
+                    //{"select_multiple_values": (typeof this.context.displayRepeaterComponents[i].postObjectSelectMultipleValues !== "undefined") ? this.context.displayRepeaterComponents[i].postObjectSelectMultipleValues : "" },
+                    {"return_format": (typeof this.context.displayRepeaterComponents[i].postObjectReturnFormat !== "undefined") ? this.context.displayRepeaterComponents[i].postObjectReturnFormat : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].postObjectConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].postObjectConditionalLogic : "" },
+                    //{"wrapper": (typeof this.context.displayRepeaterComponents[i].postObjectAreaWrapperAttributes !== "undefined") ? this.context.displayRepeaterComponents[i].postObjectAreaWrapperAttributes : "" },           
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+            }
+            if(this.context.displayRepeaterComponents[i].field_name === "pagelink") {
+                var val = [
+                    {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].pageLinkLabel !== "undefined") ? this.context.displayRepeaterComponents[i].pageLinkLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i].pageLinkName !== "undefined") ? this.context.displayRepeaterComponents[i].pageLinkName : "" },
+                    {"type": "pagelink"},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].pageLinkInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].pageLinkInstructions : "" },
+                    {"required": (typeof this.context.displayRepeaterComponents[i].pageLinkRequired !== "undefined") ? this.context.displayRepeaterComponents[i].pageLinkRequired : "" },
+                    {"filter_by_post_type":(typeof this.context.displayRepeaterComponents[i].pageLinkFilterByPostType !== "undefined") ? this.context.displayRepeaterComponents[i].pageLinkFilterByPostType : "" },
+                    {"filter_by_taxonomy":(typeof this.context.displayRepeaterComponents[i].pageLinkFilterByTaxonomy !== "undefined") ? this.context.displayRepeaterComponents[i].pageLinkFilterByTaxonomy : "" },
+                    {"allow_null": (typeof this.context.displayRepeaterComponents[i].pageLinkAllowNull !== "undefined") ? this.context.displayRepeaterComponents[i].pageLinkAllowNull : "" },
+                    //{"allow_archives_urls": (typeof this.context.displayRepeaterComponents[i].pageLinkAllowArchives !== "undefined") ? this.context.displayRepeaterComponents[i].pageLinkAllowArchives : "" },
+                    {"select_multiple_values": (typeof this.context.displayRepeaterComponents[i].pageLinkSelectMultipleValues !== "undefined") ? this.context.displayRepeaterComponents[i].pageLinkSelectMultipleValues : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].pageLinkConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].pageLinkConditionalLogic : "" },
+                    //{"wrapper": (typeof this.context.displayRepeaterComponents[i].pageLinkareaWrapperAttributes !== "undefined") ? this.context.displayRepeaterComponents[i].pageLinkareaWrapperAttributes : "" },          
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+            }
+            if(this.context.displayRepeaterComponents[i].field_name === "relationship") {
+                var val = [
+                    {"ID":(typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].relationshipLabel !== "undefined") ? this.context.displayRepeaterComponents[i].relationshipLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i].relationshipName !== "undefined") ? this.context.displayRepeaterComponents[i].relationshipName : "" },
+                    {"type": "relationship"},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].relationshipInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].relationshipInstructions : "" },
+                    {"required": (typeof this.context.displayRepeaterComponents[i].relationshipRequired !== "undefined") ? this.context.displayRepeaterComponents[i].relationshipRequired : "" },
+                    {"filter_by_post_type":(typeof this.context.displayRepeaterComponents[i].relationshipFilterByPostType !== "undefined") ? this.context.displayRepeaterComponents[i].relationshipFilterByPostType : "" },
+                    {"filter_by_taxonomy":(typeof this.context.displayRepeaterComponents[i].relationshipFilterByTaxonomy !== "undefined") ? this.context.displayRepeaterComponents[i].relationshipFilterByTaxonomy : "" },
+                    //{"filters": (typeof this.context.displayRepeaterComponents[i].relationshipFilters !== "undefined") ? this.context.displayRepeaterComponents[i].relationshipFilters : "" },
+                    //{"elements": (typeof this.context.displayRepeaterComponents[i].relationshipElements !== "undefined") ? this.context.displayRepeaterComponents[i].relationshipElements : "" },
+                    {"minimum_posts":(typeof this.context.displayRepeaterComponents[i].relationshipMinimumPosts !== "undefined") ? this.context.displayRepeaterComponents[i].relationshipMinimumPosts : "" },
+                    {"maximum_posts": (typeof this.context.displayRepeaterComponents[i].relationshipMaximumPosts !== "undefined") ? this.context.displayRepeaterComponents[i].relationshipMaximumPosts : "" },
+                    {"return_format": (typeof this.context.displayRepeaterComponents[i].relationshipReturnFormat !== "undefined") ? this.context.displayRepeaterComponents[i].relationshipReturnFormat : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].relationshipConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].relationshipConditionalLogic : "" },
+                    //{"wrapper":(typeof this.context.displayRepeaterComponents[i].relationshipAreaWrapperAttributes !== "undefined") ? this.context.displayRepeaterComponents[i].relationshipAreaWrapperAttributes : "" },             
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+            }
+            if(this.context.displayRepeaterComponents[i].field_name === "taxonomy") {
+                var val = [
+                    {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].taxonomyLabel !== "undefined") ? this.context.displayRepeaterComponents[i].taxonomyLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i].taxonomyName !== "undefined") ? this.context.displayRepeaterComponents[i].taxonomyName : "" },
+                    {"type":"taxonomy" },
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].taxonomyInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].taxonomyInstructions : "" },
+                    {"required": (typeof this.context.displayRepeaterComponents[i].taxonomyRequired !== "undefined") ? this.context.displayRepeaterComponents[i].taxonomyRequired : "" },
+                    {"taxonomy":(typeof this.context.displayRepeaterComponents[i].taxonomyTaxonomy !== "undefined") ? this.context.displayRepeaterComponents[i].taxonomyTaxonomy : "" },
+                    //{"appearance":(typeof this.context.displayRepeaterComponents[i].taxonomyAppearance !== "undefined") ? this.context.displayRepeaterComponents[i].taxonomyAppearance : "" },
+                    //{"create_terms": (typeof this.context.displayRepeaterComponents[i].taxonomyCreateTerms !== "undefined") ? this.context.displayRepeaterComponents[i].taxonomyCreateTerms : "" },
+                    //{"save_terms": (typeof this.context.displayRepeaterComponents[i].taxonomySaveTerms !== "undefined") ? this.context.displayRepeaterComponents[i].taxonomySaveTerms : "" },
+                    //{"load_terms": (typeof this.context.displayRepeaterComponents[i].taxonomyLoadTerms !== "undefined") ? this.context.displayRepeaterComponents[i].taxonomyLoadTerms : "" },
+                    {"return_value": (typeof this.context.displayRepeaterComponents[i].taxonomyObject !== "undefined") ? this.context.displayRepeaterComponents[i].taxonomyObject : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].taxonomyConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].taxonomyConditionalLogic : "" },
+                    //{"wrapper": (typeof this.context.displayRepeaterComponents[i].taxonomyAreaWrapperAttributes !== "undefined") ? this.context.displayRepeaterComponents[i].taxonomyAreaWrapperAttributes : "" },           
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+            }
+            if(this.context.displayRepeaterComponents[i].field_name === "user") {
+                    var val = [
+                        {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                        {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                        {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                        {"label": (typeof this.context.displayRepeaterComponents[i].userLabel !== "undefined") ? this.context.displayRepeaterComponents[i].userLabel : "" },
+                        {"name": (typeof this.context.displayRepeaterComponents[i].userName !== "undefined") ? this.context.displayRepeaterComponents[i].userName : "" },
+                        {"type": "user"},
+                        {"instructions": (typeof this.context.displayRepeaterComponents[i].userInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].userInstructions : "" },
+                        {"required": (typeof this.context.displayRepeaterComponents[i].userRequired !== "undefined") ? this.context.displayRepeaterComponents[i].userRequired : "" },
+                        {"filter_by_role": (typeof this.context.displayRepeaterComponents[i].userAreaNewLines !== "undefined") ? this.context.displayRepeaterComponents[i].userAreaNewLines : "" },
+                        //{"allow_null": (typeof this.context.displayRepeaterComponents[i].userAllowNull !== "undefined") ? this.context.displayRepeaterComponents[i].userAllowNull : "" },
+                        //{"select_multiple_values": (typeof this.context.displayRepeaterComponents[i].userSelectMultipleValues !== "undefined") ? this.context.displayRepeaterComponents[i].userSelectMultipleValues : "" },
+                        {"return_format": (typeof this.context.displayRepeaterComponents[i].userRadioButtonReturnFormat !== "undefined") ? this.context.displayRepeaterComponents[i].userRadioButtonReturnFormat : "" },
+                        //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].userAreaConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].userAreaConditionalLogic : "" },
+                        //{"wrapper": (typeof this.context.displayRepeaterComponents[i].userAreaWrapperAttributes !== "undefined") ? this.context.displayRepeaterComponents[i].userAreaWrapperAttributes : "" },             
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.repeaterData[i] = obj;
+                }
+            if(this.context.displayRepeaterComponents[i].field_name === "googlemap") { 
+                var val = [
+                    {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].googleMapLabel !== "undefined") ? this.context.displayRepeaterComponents[i].googleMapLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i].googleMapName !== "undefined") ? this.context.displayRepeaterComponents[i].googleMapName : "" },
+                    {"type": "googlemap"},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].googleMapInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].googleMapInstructions : "" },
+                    {"required": (typeof this.context.displayRepeaterComponents[i].googleMapRequired !== "undefined") ? this.context.displayRepeaterComponents[i].googleMapRequired : "" },
+                    {"center": (typeof this.context.displayRepeaterComponents[i].googleMapCenter !== "undefined") ? this.context.displayRepeaterComponents[i].googleMapCenter : "" },
+                    {"zoom": (typeof this.context.displayRepeaterComponents[i].googleMapZoom !== "undefined") ? this.context.displayRepeaterComponents[i].googleMapZoom : "" },
+                    {"height": (typeof this.context.displayRepeaterComponents[i].googleMapHeight !== "undefined") ? this.context.displayRepeaterComponents[i].googleMapHeight : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].googleMapConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].googleMapConditionalLogic : "" },
+                    //{"wrapper": (typeof this.context.displayRepeaterComponents[i].googleMapWrapperAttiributes !== "undefined") ? this.context.displayRepeaterComponents[i].googleMapWrapperAttiributes : "" },           
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+            }
+            if(this.context.displayRepeaterComponents[i].field_name === "datepicker") { 
+                var val = [
+                    {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].datePickerLabel !== "undefined") ? this.context.displayRepeaterComponents[i].datePickerLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i].datePickerName !== "undefined") ? this.context.displayRepeaterComponents[i].datePickerName : "" },
+                    {"type": "datepicker"},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].datePickerInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].datePickerInstructions : "" },
+                    {"required": (typeof this.context.displayRepeaterComponents[i].datePickerRequired !== "undefined") ? this.context.displayRepeaterComponents[i].datePickerRequired : "" },
+                    {"display_format": (typeof this.context.displayRepeaterComponents[i].datePickerDateMonthYearDisplayFormat !== "undefined") ? this.context.displayRepeaterComponents[i].datePickerDateMonthYearDisplayFormat : "" },
+                    {"return_format": (typeof this.context.displayRepeaterComponents[i].datePickerDateMonthYearReturnFormat !== "undefined") ? this.context.displayRepeaterComponents[i].datePickerDateMonthYearReturnFormat : "" },
+                    //{"week_starts_on": (typeof this.context.displayRepeaterComponents[i].datePickerWeekStartsOn !== "undefined") ? this.context.displayRepeaterComponents[i].datePickerWeekStartsOn : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].datePickerConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].datePickerConditionalLogic : "" },
+                    //{"wrapper": (typeof this.context.displayRepeaterComponents[i].datePickerWrapperAttributes !== "undefined") ? this.context.displayRepeaterComponents[i].datePickerWrapperAttributes : "" },              
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+            }
+            if(this.context.displayRepeaterComponents[i].field_name === "datetimepicker") {     
+                var val = [
+                    {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].dateTimePickerLabel !== "undefined") ? this.context.displayRepeaterComponents[i].dateTimePickerLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i].dateTimePickerName !== "undefined") ? this.context.displayRepeaterComponents[i].dateTimePickerName : "" },
+                    {"type": "datetimepicker"},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].dateTimePickerInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].dateTimePickerInstructions : "" },
+                    {"required": (typeof this.context.displayRepeaterComponents[i].dateTimePickerRequired !== "undefined") ? this.context.displayRepeaterComponents[i].dateTimePickerRequired : "" },
+                    {"display_type": (typeof this.context.displayRepeaterComponents[i].dateTimePickerDisplayType !== "undefined") ? this.context.displayRepeaterComponents[i].dateTimePickerDisplayType : "" },
+                    {"display_format": (typeof this.context.displayRepeaterComponents[i].dateTimePickerDateMonthYearDisplayFormat !== "undefined") ? this.context.displayRepeaterComponents[i].dateTimePickerDateMonthYearDisplayFormat : "" },
+                    {"return_format":(typeof this.context.displayRepeaterComponents[i].dateTimePickerDateMonthYearReturnFormat !== "undefined") ? this.context.displayRepeaterComponents[i].dateTimePickerDateMonthYearReturnFormat : "" },
+                    //{"week_starts_on": (typeof this.context.displayRepeaterComponents[i].dateTimePickerWeekStartsOn !== "undefined") ? this.context.displayRepeaterComponents[i].dateTimePickerWeekStartsOn : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].dateTimePickerConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].dateTimePickerConditionalLogic : "" },
+                    //{"wrapper": (typeof this.context.displayRepeaterComponents[i].dateTimePickerWrapperAttiributes !== "undefined") ? this.context.displayRepeaterComponents[i].dateTimePickerWrapperAttiributes : "" },             
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+            }  
+            if(this.context.displayRepeaterComponents[i].field_name === "timepicker") {
+                var val = [
+                    {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].timePickerLabel !== "undefined") ? this.context.displayRepeaterComponents[i].timePickerLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i].timePickerName !== "undefined") ? this.context.displayRepeaterComponents[i].timePickerName : "" },
+                    {"type": "timepicker"},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].timePickerInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].timePickerInstructions : "" },
+                    {"required":(typeof this.context.displayRepeaterComponents[i].timePickerRequired !== "undefined") ? this.context.displayRepeaterComponents[i].timePickerRequired : "" },
+                    {"display_format": (typeof this.context.displayRepeaterComponents[i].timePickerHourMinuteDisplayFormat !== "undefined") ? this.context.displayRepeaterComponents[i].timePickerHourMinuteDisplayFormat : "" },
+                    {"return_format": (typeof this.context.displayRepeaterComponents[i].timePickerHourMinuteReturnFormat !== "undefined") ? this.context.displayRepeaterComponents[i].timePickerHourMinuteReturnFormat : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].timePickerConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].timePickerConditionalLogic : "" },
+                    //{"wrapper": (typeof this.context.displayRepeaterComponents[i].timePickerWrapperAttiributes !== "undefined") ? this.context.displayRepeaterComponents[i].timePickerWrapperAttiributes : "" },             
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+            }
+            if(this.context.displayRepeaterComponents[i].field_name === "colorpicker") {
+                var val = [
+                    {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].colorPickerLabel !== "undefined") ? this.context.displayRepeaterComponents[i].colorPickerLabel : "" },
+                    {"name": (typeof this.context.displayRepeaterComponents[i].colorPickerName !== "undefined") ? this.context.displayRepeaterComponents[i].colorPickerName : "" },
+                    {"type": "colorpicker"},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].colorPickerInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].colorPickerInstructions : "" },
+                    {"required":(typeof this.context.displayRepeaterComponents[i].colorPickerRequired !== "undefined") ? this.context.displayRepeaterComponents[i].colorPickerRequired : "" },
+                    {"default_value": (typeof this.context.displayRepeaterComponents[i].colorPickerDefaultValue !== "undefined") ? this.context.displayRepeaterComponents[i].colorPickerDefaultValue : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].colorPickerConditional !== "undefined") ? this.context.displayRepeaterComponents[i].colorPickerConditional : "" },
+                    //{"wrapper": (typeof this.context.displayRepeaterComponents[i].colorPickerWrapperAttributes !== "undefined") ? this.context.displayRepeaterComponents[i].colorPickerWrapperAttributes : "" },             
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+            }
+            if(this.context.displayRepeaterComponents[i].field_name === "message") {
+                var val = [
+                    {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].messageLabel !== "undefined") ? this.context.displayRepeaterComponents[i].messageLabel : "" },
+                    // {"name" :(typeof this.context.displayRepeaterComponents[i].messageName !== "undefined") ? this.context.displayRepeaterComponents[i].messageName : "" },
+                    {"type": "message"},
+                   // {"required" :(typeof this.context.displayRepeaterComponents[i].messageRequired !== "undefined") ? this.context.displayRepeaterComponents[i].messageRequired : "" },
+                    {"message": (typeof this.context.displayRepeaterComponents[i].messageArea !== "undefined") ? this.context.displayRepeaterComponents[i].messageArea : "" },
+                    {"new_lines": (typeof this.context.displayRepeaterComponents[i].messageNewLines !== "undefined") ? this.context.displayRepeaterComponents[i].messageNewLines : "" },
+                    {"escape_html": (typeof this.context.displayRepeaterComponents[i].messageAreaEscapeHtml !== "undefined") ? this.context.displayRepeaterComponents[i].messageAreaEscapeHtml : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].messageAreaConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].messageAreaConditionalLogic : "" },
+                    //{"wrapper": (typeof this.context.displayRepeaterComponents[i].messageAreaWrapperAttributes !== "undefined") ? this.context.displayRepeaterComponents[i].messageAreaWrapperAttributes : "" },             
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+            }
+            if(this.context.displayRepeaterComponents[i].field_name === "accordion") {
+                var val = [
+                    {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].accordionLabel !== "undefined") ? this.context.displayRepeaterComponents[i].accordionLabel : "" },
+                    {"name":(typeof this.context.displayRepeaterComponents[i].accordionName !== "undefined") ? this.context.displayRepeaterComponents[i].accordionName : "" },
+                    {"type": "accordion"},
+                    {"required":(typeof this.context.displayRepeaterComponents[i].accordionRequired !== "undefined") ? this.context.displayRepeaterComponents[i].accordionRequired : ""},
+                    {"instructions": (typeof this.context.displayRepeaterComponents[i].accordionInstructions !== "undefined") ? this.context.displayRepeaterComponents[i].accordionInstructions : "" },
+                    {"open": (typeof this.context.displayRepeaterComponents[i].accordionOpen !== "undefined") ? this.context.displayRepeaterComponents[i].accordionOpen : "" },
+                    {"multi_expand": (typeof this.context.displayRepeaterComponents[i].accordionMultiExpand !=="undefined") ? this.context.displayRepeaterComponents[i].accordionMultiExpand : ""},
+                    {"endpoint": (typeof this.context.displayRepeaterComponents[i].accordionEndPoint !== "undefined") ? this.context.displayRepeaterComponents[i].accordionEndPoint : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].accordionConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].tabConditionalLogic : "" },
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+            }
+            
+            if(this.context.displayRepeaterComponents[i].field_name === "tab") {
+                var val = [
+                    {"ID":(typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].tabLabel !== "undefined") ? this.context.displayRepeaterComponents[i].tabLabel : "" },
+                    {"name":(typeof this.context.displayRepeaterComponents[i].tabName !== "undefined") ? this.context.displayRepeaterComponents[i].tabName : "" },
+                    {"type": "tab"},
+                    {"required":(typeof this.context.displayRepeaterComponents[i].tabRequired !== "undefined") ? this.context.displayRepeaterComponents[i].tabRequired : ""},
+                    {"placement": (typeof this.context.displayRepeaterComponents[i].tabPlacement !== "undefined") ? this.context.displayRepeaterComponents[i].tabPlacement : "" },
+                    {"endpoint": (typeof this.context.displayRepeaterComponents[i].tabEndPoint !== "undefined") ? this.context.displayRepeaterComponents[i].tabEndPoint : "" },
+                    //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].tabConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].tabConditionalLogic : "" },
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+            }
+        
+            if(this.context.displayRepeaterComponents[i].field_name === "group") {
+                var val = [
+                    {"ID":(typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].groupLabel !== "undefined") ? this.context.displayRepeaterComponents[i].groupLabel : "" },
+                    {"name":(typeof this.context.displayRepeaterComponents[i].groupName !== "undefined") ? this.context.displayRepeaterComponents[i].groupName : "" },
+                    {"type": "group"},
+                    {"required":(typeof this.context.displayRepeaterComponents[i].groupRequired !== "undefined") ? this.context.displayRepeaterComponents[i].groupRequired : ""},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
+            }
+        
+            if(this.context.displayRepeaterComponents[i].field_name === "repeater") {
+                var val = [
+                    {"ID":(typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayRepeaterComponents[i].repeaterLabel !== "undefined") ? this.context.displayRepeaterComponents[i].repeaterLabel : "" },
+                    {"name":(typeof this.context.displayRepeaterComponents[i].repeaterName !== "undefined") ? this.context.displayRepeaterComponents[i].repeaterName : "" },
+                    {"type": "repeater"},
+                    {"required":(typeof this.context.displayRepeaterComponents[i].repeaterRequired !== "undefined") ? this.context.displayRepeaterComponents[i].repeaterRequired : ""},
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.repeaterData[i] = obj;
             }
         }
                 
@@ -2379,6 +3113,7 @@ export default class SettingsIndex extends Component {
                     {"name":(typeof this.context.displayComponents[i].repeaterName !== "undefined") ? this.context.displayComponents[i].repeaterName : "" },
                     {"type": "repeater"},
                     {"required":(typeof this.context.displayComponents[i].repeaterRequired !== "undefined") ? this.context.displayComponents[i].repeaterRequired : ""},
+                    {"sub_fields": (this.context.displayRepeaterComponents.length > 0) ? JSON.stringify(this.state.repeaterData) : ""}
                 ]
                 var obj = {};
                 var createdID = this.makeid(5);
@@ -2391,6 +3126,7 @@ export default class SettingsIndex extends Component {
         
         console.log("First Data", this.state.firstData);
         console.log("Second Data", this.state.groupData);
+        console.log("repeater Data", this.state.repeaterData);
         console.log("LOCation",this.locationObj);
         console.log("Toggle All", this.context.toggleAllField);
         console.log("Add New Field Group", this.context.addNewFieldGroupName);

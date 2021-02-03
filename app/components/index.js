@@ -1723,7 +1723,7 @@ export default class Index extends Component {
                                                                     {(item.content === "Accordion") ? <i className="fa fa-caret-square-o-down float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""}
                                                                     {/* {(item.content === "Tab") ? <i className="fa fa-window-restore float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} */}
                                                                     {(item.content === "Group") ? <i className="fa fa-users float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} 
-                                                                    {(item.content === "Repeater") ? <i className="fa fa-users float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} 
+                                                                    {(item.content === "Repeater") ? <i className="fa fa-repeat float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} 
                                                                     {/* {(item.content === "Gallery") ? <i className="fa fa-camera float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}  */}
                                                                     {item.content}
                                                                 </div>
@@ -1786,7 +1786,7 @@ export default class Index extends Component {
                                                                     {(item.content === "Accordion") ? <i className="fa fa-caret-square-o-down float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""} */}
                                                                     {(item.content === "Tab") ? <i className="fa fa-window-restore float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""}
                                                                     {(item.content === "Group") ? <i className="fa fa-users float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""} 
-                                                                    {(item.content === "Repeater") ? <i className="fa fa-users float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""} 
+                                                                    {(item.content === "Repeater") ? <i className="fa fa-repeat float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""} 
                                                                     {(item.content === "Gallery") ? <i className="fa fa-camera float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""} 
                                                                     {item.content}
                                                                 </div>

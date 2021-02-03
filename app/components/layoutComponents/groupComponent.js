@@ -951,6 +951,7 @@ export default class GroupComponent extends Component {
                         </div> 
                     </div>
                     <div className="row nopadding">
+                        <h2>Sub Group</h2>
                         <DragDropContext onDragEnd={this.onDragEnd}>
                                     <div className="col-md-12 nopadding">
                                         <ul className="nav nav-pills mt-2">
@@ -1025,7 +1026,7 @@ export default class GroupComponent extends Component {
                                                                         {(item.content === "Accordion") ? <i className="fa fa-caret-square-o-down float-left mr-2 p-1" aria-hidden="true"></i> :""}
                                                                         {(item.content === "Tab") ? <i className="fa fa-window-restore float-left mr-2 mt-1" aria-hidden="true"></i> :""} 
                                                                         {/* {(item.content === "Group") ? <i className="fa fa-users float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}  */}
-                                                                        {(item.content === "Repeater") ? <i className="fa fa-users float-left mr-2 p-1" aria-hidden="true"></i> :""} 
+                                                                        {(item.content === "Repeater") ? <i className="fa fa-repeat float-left mr-2 p-1" aria-hidden="true"></i> :""} 
                                                                         {(item.content === "Gallery") ? <i className="fa fa-camera float-left mr-2 mt-1" aria-hidden="true"></i> :""}  
                                                                         {item.content}
                                                                     </div>
