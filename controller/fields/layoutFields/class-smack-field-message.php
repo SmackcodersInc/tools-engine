@@ -22,8 +22,7 @@ class SmackFieldMessage
 		return self::$instance;
 	}
 
-	public function render_message_field($field, $smack_field_label, $page_type){
-		//$message_id = "tools-engine-message-" . $field['key'];
+	public function render_message_field($field, $smack_field_label, $page_type, $source){
 		$message_id = "tools-engine-" . $field['field_index'];
 		$smack_field_message = $field['message'];
 
@@ -34,12 +33,20 @@ class SmackFieldMessage
 			$smack_field_escape_html = 'true';
 		}
 
+		$message_field_array = array(
+			'field_label' => $smack_field_label,
+			'field_value' => $smack_field_message,
+			'field_escapehtml' => $smack_field_escape_html,
+			'field_pagetype' => $page_type,
+		);
+
+		if($source == 'via_group'){
+			return $message_field_array;
+		}
+
 		?><div 
-				id="<?php echo $message_id ?>"  
-				data-label="<?php echo $smack_field_label ?>" 
-				data-value="<?php echo $smack_field_message ?>"
-				data-escapehtml="<?php echo $smack_field_escape_html ?>"
-				data-page-type="<?php echo $page_type ?>">
+				id="<?php echo $message_id ?>" 
+				data-params="<?php echo htmlspecialchars(json_encode($message_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 			</div>
 		<?php
 	}

@@ -22,7 +22,7 @@ class SmackFieldDateTime
 		return self::$instance;
 	}
 
-	public function render_datetime_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
+	public function render_datetime_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
 		
 		if($field['display_type'][0]['date']){
 			$display_type = 'date';
@@ -38,7 +38,6 @@ class SmackFieldDateTime
 		}
 
 		if($display_type == 'datetime'){
-			//$datetimepicker_id = "tools-engine-datetimepicker-" . $field['key'];
 			$datetimepicker_id = "tools-engine-" . $field['field_index'];
 
 			if(empty($smack_field_value)){
@@ -74,22 +73,29 @@ class SmackFieldDateTime
 				$datetimepicker_display_time = 'h:mm a';
 			}
 
+			$datetime_field_array = array(
+				'field_name' => $smack_field_name,
+				'field_label' => $smack_field_label,
+				'field_value' => $smack_field_value,
+				'field_instructions' => $smack_field_instructions,
+				'field_display_date' => $datetimepicker_display_date,
+				'field_display_time' => $datetimepicker_display_time,
+				'field_display_type' => $display_type,
+				'field_pagetype' => $page_type,
+			);
+	
+			if($source == 'via_group'){
+				return $datetime_field_array;
+			}
+
 			?><div 
 					id="<?php echo $datetimepicker_id ?>" 
-					data-name="<?php echo $smack_field_name ?>" 
-					data-label="<?php echo $smack_field_label ?>" 
-					data-value="<?php echo $smack_field_value ?>" 
-					data-instructions="<?php echo $smack_field_instructions ?>"
-					data-display-format-date="<?php echo $datetimepicker_display_date ?>" 
-					data-display-format-time="<?php echo $datetimepicker_display_time ?>"
-					data-page-type="<?php echo $page_type ?>"
-					data-display-type="<?php echo $display_type ?>">
+					data-params="<?php echo htmlspecialchars(json_encode($datetime_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 				</div>
 			<?php
 		}
 
 		elseif($display_type == 'date'){
-			//$datepicker_id = "tools-engine-datepicker-" . $field['key'];
 			$datepicker_id = "tools-engine-" . $field['field_index'];
 
 			if(!empty($field['display_format']) && !empty($smack_field_value)){ 
@@ -112,20 +118,27 @@ class SmackFieldDateTime
 				$datepicker_display_format = 'MM/dd/yyyy';
 			}
 	
+			$date_field_array = array(
+				'field_name' => $smack_field_name,
+				'field_label' => $smack_field_label,
+				'field_value' => $smack_field_value,
+				'field_instructions' => $smack_field_instructions,
+				'field_display_format' => $datepicker_display_format,
+				'field_pagetype' => $page_type,
+			);
+	
+			if($source == 'via_group'){
+				return $date_field_array;
+			}
+
 			?><div 
 					id="<?php echo $datepicker_id ?>" 
-					data-name="<?php echo $smack_field_name ?>" 
-					data-label="<?php echo $smack_field_label ?>" 
-					data-value="<?php echo $smack_field_value ?>" 
-					data-instructions="<?php echo $smack_field_instructions ?>"
-					data-display-format="<?php echo $datepicker_display_format ?>"
-					data-page-type="<?php echo $page_type ?>">
+					data-params="<?php echo htmlspecialchars(json_encode($date_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 				</div>
 			<?php
 		}
 
 		elseif($display_type == 'time'){
-			//$timepicker_id = "tools-engine-timepicker-" . $field['key'];
 			$timepicker_id = "tools-engine-" . $field['field_index'];
 
 			if(empty($smack_field_value)){
@@ -147,15 +160,23 @@ class SmackFieldDateTime
 			}else{
 				$timepicker_display_format = 'h:mm a';
 			}
+
+			$time_field_array = array(
+				'field_name' => $smack_field_name,
+				'field_label' => $smack_field_label,
+				'field_value' => $smack_field_value,
+				'field_instructions' => $smack_field_instructions,
+				'field_display_format' => $timepicker_display_format,
+				'field_pagetype' => $page_type,
+			);
 	
+			if($source == 'via_group'){
+				return $time_field_array;
+			}
+
 			?><div 
 					id="<?php echo $timepicker_id ?>" 
-					data-name="<?php echo $smack_field_name ?>" 
-					data-label="<?php echo $smack_field_label ?>" 
-					data-value="<?php echo $smack_field_value ?>" 
-					data-instructions="<?php echo $smack_field_instructions ?>" 
-					data-display-format="<?php echo $timepicker_display_format ?>"
-					data-page-type="<?php echo $page_type ?>">
+					data-params="<?php echo htmlspecialchars(json_encode($time_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 				</div>
 			<?php
 		}

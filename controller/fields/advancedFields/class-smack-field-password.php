@@ -22,7 +22,7 @@ class SmackFieldPassword
 		return self::$instance;
 	}
 
-	public function render_password_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_placeholder, $smack_field_prepend, $smack_field_append, $page_type){
+	public function render_password_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_placeholder, $smack_field_prepend, $smack_field_append, $page_type, $source){
 		$password_id = "tools-engine-" . $field['field_index'];
 
 		$password_field_array = array(
@@ -35,6 +35,10 @@ class SmackFieldPassword
 			'field_append' => $smack_field_append,
 			'field_pagetype' => $page_type,
 		);
+
+		if($source == 'via_group'){
+			return $password_field_array;
+		}
 		
 		?><div 
 				id="<?php echo $password_id ?>" 

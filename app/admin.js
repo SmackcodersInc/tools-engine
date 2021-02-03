@@ -364,13 +364,14 @@ document.addEventListener('DOMContentLoaded', function() {
                     />  
                             
                     <AppProvider>
-                        <PostObjectComponent 
-                        postobjectFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                        postobjectFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                        postobjectFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
-                        postobjectFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
-                        postobjectFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                        postobjectFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                        <PostObjectComponent
+                        postobjectFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')} 
+                        // postobjectFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
+                        // postobjectFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                        // postobjectFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        // postobjectFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        // postobjectFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        // postobjectFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -728,12 +729,13 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <DatePickerComponent 
-                            dateFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                            dateFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                            dateFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
-                            dateFieldDisplayFormat={document.getElementById(divTagNames[i].id).getAttribute('data-display-format')}
-                            dateFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                            dateFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                            dateFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                            // dateFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
+                            // dateFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                            // dateFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                            // dateFieldDisplayFormat={document.getElementById(divTagNames[i].id).getAttribute('data-display-format')}
+                            // dateFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                            // dateFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -760,14 +762,15 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <DateTimePickerComponent 
-                            dateTimeFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                            dateTimeFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                            dateTimeFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
-                            dateTimeFieldDisplayDate={document.getElementById(divTagNames[i].id).getAttribute('data-display-format-date')}
-                            dateTimeFieldDisplayTime={document.getElementById(divTagNames[i].id).getAttribute('data-display-format-time')}
-                            dateTimeFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                            dateTimeFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
-                            dateTimeFieldDisplayType={document.getElementById(divTagNames[i].id).getAttribute('data-display-type')}
+                            dateTimeFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                            // dateTimeFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
+                            // dateTimeFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                            // dateTimeFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                            // dateTimeFieldDisplayDate={document.getElementById(divTagNames[i].id).getAttribute('data-display-format-date')}
+                            // dateTimeFieldDisplayTime={document.getElementById(divTagNames[i].id).getAttribute('data-display-format-time')}
+                            // dateTimeFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                            // dateTimeFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                            // dateTimeFieldDisplayType={document.getElementById(divTagNames[i].id).getAttribute('data-display-type')}
                         />
                     </AppProvider>
                             
@@ -794,12 +797,13 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <TimePickerComponent 
-                            timeFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                            timeFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                            timeFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
-                            timeFieldDisplayFormat={document.getElementById(divTagNames[i].id).getAttribute('data-display-format')}
-                            timeFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                            timeFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                            timeFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                            // timeFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
+                            // timeFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                            // timeFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                            // timeFieldDisplayFormat={document.getElementById(divTagNames[i].id).getAttribute('data-display-format')}
+                            // timeFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                            // timeFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -826,11 +830,12 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <ColorPickerComponent 
-                            colorFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                            colorFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                            colorFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
-                            colorFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                            colorFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                            colorFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                            // colorFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
+                            // colorFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                            // colorFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                            // colorFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                            // colorFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -888,10 +893,11 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <MessageComponent 
-                        messageFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                        messageFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
-                        messageFieldEscapeHtml={document.getElementById(divTagNames[i].id).getAttribute('data-escapehtml')}
-                        messageFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                        messageFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        // messageFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                        // messageFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        // messageFieldEscapeHtml={document.getElementById(divTagNames[i].id).getAttribute('data-escapehtml')}
+                        // messageFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             

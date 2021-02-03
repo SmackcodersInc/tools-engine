@@ -11,58 +11,61 @@ export default class TimePickerComponent extends Component {
     constructor(props) {
         super(props);
         this.state = {
-            timeFieldLabel: this.props.timeFieldLabel,
-            timeFieldName: this.props.timeFieldName,
+            // timeFieldLabel: this.props.timeFieldLabel,
+            // timeFieldName: this.props.timeFieldName,
             timeFieldValue: moment(),
-            timeFieldValue: this.props.timeFieldValue,
-            timeFieldDisplayFormat: this.props.timeFieldDisplayFormat,
-            timeFieldInstructions: this.props.timeFieldInstructions,
-            timeFieldPageType: this.props.timeFieldPageType,             
+            // timeFieldValue: this.props.timeFieldValue,
+            // timeFieldDisplayFormat: this.props.timeFieldDisplayFormat,
+            // timeFieldInstructions: this.props.timeFieldInstructions,
+            // timeFieldPageType: this.props.timeFieldPageType,  
+            timeFieldData: JSON.parse(this.props.timeFieldParams),            
         }  
         this.onChange = this.onChange.bind(this);    
     }
 
     onChange(time) {
         console.log('time', time);
-        this.setState({ timeFieldValue: time });
+        //this.setState({ timeFieldValue: time });
+        this.state.timeFieldData.field_value = time;
+        this.setState({ timeFieldData: this.state.timeFieldData });
     }
 
     render() {
-        {console.log("Inside TimePicker Field", this.state.timeFieldValue)}
+        {console.log("Inside TimePicker Field", this.state.timeFieldData.field_value)}
         return(
-            (this.state.timeFieldPageType === "post") ?
+            (this.state.timeFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="Timepicker">
-                <label style={{fontWeight: "bold"}} for="Timepicker">{this.state.timeFieldLabel}</label><br></br>                
-                {(this.state.timeFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.timeFieldInstructions}</p> : ""}
+                <label style={{fontWeight: "bold"}} for="Timepicker">{this.state.timeFieldData.field_label}</label><br></br>                
+                {(this.state.timeFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.timeFieldData.field_instructions}</p> : ""}
                 <TimePicker
                     id="Timepicker"
                     className='time-width'
-                    selected={this.state.timeFieldValue}
-                    name={this.state.timeFieldName} 
-                   // value={this.state.timeFieldValue}
+                    selected={this.state.timeFieldData.field_value}
+                    name={this.state.timeFieldData.field_name} 
+                   // value={this.state.timeFieldData.field_value}
                     onChange={this.onChange}
-                    defaultValue={moment(this.state.timeFieldValue, this.state.timeFieldDisplayFormat)}
-                    format={this.state.timeFieldDisplayFormat}
+                    defaultValue={moment(this.state.timeFieldData.field_value, this.state.timeFieldData.field_display_format)}
+                    format={this.state.timeFieldData.field_display_format}
                     //showSecond={false}
                     //use12Hours
                 />
             </div>
             :
-            (this.state.timeFieldPageType === "user") ?
+            (this.state.timeFieldData.field_pagetype === "user") ?
             <table className="form-table">
                 <tr>
-                    <th style={{fontWeight: "bold"}} for="Timepicker">{this.state.timeFieldLabel}</th>               
-                    {(this.state.timeFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.timeFieldInstructions}</p> : ""}
+                    <th style={{fontWeight: "bold"}} for="Timepicker">{this.state.timeFieldData.field_label}</th>               
+                    {(this.state.timeFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.timeFieldData.field_instructions}</p> : ""}
                     <td>
                         <TimePicker
                             id="Timepicker"
                             className='regular-text'
-                            selected={this.state.timeFieldValue}
-                            name={this.state.timeFieldName} 
-                        // value={this.state.timeFieldValue}
+                            selected={this.state.timeFieldData.field_value}
+                            name={this.state.timeFieldData.field_name} 
+                        // value={this.state.timeFieldData.field_value}
                             onChange={this.onChange}
-                            defaultValue={moment(this.state.timeFieldValue, this.state.timeFieldDisplayFormat)}
-                            format={this.state.timeFieldDisplayFormat}
+                            defaultValue={moment(this.state.timeFieldData.field_value, this.state.timeFieldData.field_display_format)}
+                            format={this.state.timeFieldData.field_display_format}
                             //showSecond={false}
                             //use12Hours
                         />
@@ -70,41 +73,41 @@ export default class TimePickerComponent extends Component {
                 </tr>
             </table>
             :
-            (this.state.timeFieldPageType === "taxonomy") ?
+            (this.state.timeFieldData.field_pagetype === "taxonomy") ?
             <div className="tools-engine mb-3" id="Timepicker">
-                <label style={{fontWeight: "bold"}} for="Timepicker">{this.state.timeFieldLabel}</label>             
-                {(this.state.timeFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.timeFieldInstructions}</p> : ""}
+                <label style={{fontWeight: "bold"}} for="Timepicker">{this.state.timeFieldData.field_label}</label>             
+                {(this.state.timeFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.timeFieldData.field_instructions}</p> : ""}
                 <TimePicker
                     id="Timepicker"
                     className='regular-text'
                     style={{width:"23em"}}
-                    selected={this.state.timeFieldValue}
-                    name={this.state.timeFieldName} 
-                // value={this.state.timeFieldValue}
+                    selected={this.state.timeFieldData.field_value}
+                    name={this.state.timeFieldData.field_name} 
+                // value={this.state.timeFieldData.field_value}
                     onChange={this.onChange}
-                    defaultValue={moment(this.state.timeFieldValue, this.state.timeFieldDisplayFormat)}
-                    format={this.state.timeFieldDisplayFormat}
+                    defaultValue={moment(this.state.timeFieldData.field_value, this.state.timeFieldData.field_display_format)}
+                    format={this.state.timeFieldData.field_display_format}
                     //showSecond={false}
                     //use12Hours
                 />
             </div>
             :
-            (this.state.timeFieldPageType === "taxonomy-edit") ?
+            (this.state.timeFieldData.field_pagetype === "taxonomy-edit") ?
             <table className="form-table">
                 <tr>
-                    <th style={{fontWeight: "bold"}} for="Timepicker">{this.state.timeFieldLabel}</th>               
-                    {(this.state.timeFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.timeFieldInstructions}</p> : ""}
+                    <th style={{fontWeight: "bold"}} for="Timepicker">{this.state.timeFieldData.field_label}</th>               
+                    {(this.state.timeFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.timeFieldData.field_instructions}</p> : ""}
                     <td>
                         <TimePicker
                             id="Timepicker"
                             className='regular-text'
                             style={{width:"39em"}}
-                            selected={this.state.timeFieldValue}
-                            name={this.state.timeFieldName} 
-                        // value={this.state.timeFieldValue}
+                            selected={this.state.timeFieldData.field_value}
+                            name={this.state.timeFieldData.field_name} 
+                        // value={this.state.timeFieldData.field_value}
                             onChange={this.onChange}
-                            defaultValue={moment(this.state.timeFieldValue, this.state.timeFieldDisplayFormat)}
-                            format={this.state.timeFieldDisplayFormat}
+                            defaultValue={moment(this.state.timeFieldData.field_value, this.state.timeFieldData.field_display_format)}
+                            format={this.state.timeFieldData.field_display_format}
                             //showSecond={false}
                             //use12Hours
                         />

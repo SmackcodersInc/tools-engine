@@ -10,42 +10,43 @@ export default class ColorPickerComponent extends Component {
         super(props);
         this.state = {
             showColorPicker: false,
-            colorFieldLabel: this.props.colorFieldLabel,
-            colorFieldName: this.props.colorFieldName,
-            colorFieldValue: this.props.colorFieldValue,
-            colorFieldInstructions: this.props.colorFieldInstructions,    
+            // colorFieldLabel: this.props.colorFieldLabel,
+            // colorFieldName: this.props.colorFieldName,
+            // colorFieldValue: this.props.colorFieldValue,
+            // colorFieldInstructions: this.props.colorFieldInstructions,    
             color: 'red' ,
-            colorFieldPageType: this.props.colorFieldPageType,       
+           // colorFieldPageType: this.props.colorFieldPageType,
+           colorFieldData: JSON.parse(this.props.colorFieldParams),        
         }
         this.handleChange = this.handleChange.bind(this);   
     }
 
     handleChange(color, c) {
-        console.log('color', color);
-        console.log('ccc', c);
-        this.setState({ colorFieldValue: color.hex });
+        //this.setState({ colorFieldValue: color.hex });
+        this.state.colorFieldData.field_value = color.hex;
+        this.setState({ colorFieldData: this.state.colorFieldData });
     }
 
     render() {
         {console.log("Inside colorPicker Field")}
         return(
-            (this.state.colorFieldPageType === "post") ?
+            (this.state.colorFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="colorpicker">
-                <label style={{fontWeight: "bold"}} for="colorpicker">{this.state.colorFieldLabel}</label><br></br>                
-                {(this.state.colorFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.colorFieldInstructions}</p> : ""}
+                <label style={{fontWeight: "bold"}} for="colorpicker">{this.state.colorFieldData.field_label}</label><br></br>                
+                {(this.state.colorFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.colorFieldData.field_instructions}</p> : ""}
                 <div>
-                    <input type="text" className="colorpicker-color" style={{backgroundColor: this.state.colorFieldValue}}/>
+                    <input type="text" className="colorpicker-color" style={{backgroundColor: this.state.colorFieldData.field_value}}/>
                     <button className="colorpicker-select-button" type="button" onClick={(event)=>{this.setState({showColorPicker: true}); }}>Select Color</button>               
 
                     { (this.state.showColorPicker) ? 
                         <>
-                            <input className="colorpicker-text ml-2" type="text" name={this.state.colorFieldName} value={this.state.colorFieldValue}/>
+                            <input className="colorpicker-text ml-2" type="text" name={this.state.colorFieldData.field_name} value={this.state.colorFieldData.field_value}/>
                             <SketchPicker
                                 id="colorpicker"
                                 className="colorpicker-wrap"
-                                name={this.state.colorFieldName} 
-                                value={this.state.colorFieldValue}
-                                color={this.state.colorFieldValue}
+                                name={this.state.colorFieldData.field_name} 
+                                value={this.state.colorFieldData.field_value}
+                                color={this.state.colorFieldData.field_value}
                                 onChange={this.handleChange}
                                 onMouseDown={(event) => {this.setState({showColorPicker: false}); }}
                             />
@@ -54,26 +55,26 @@ export default class ColorPickerComponent extends Component {
                 </div>
             </div>
             :
-            (this.state.colorFieldPageType === "user") ?
+            (this.state.colorFieldData.field_pagetype === "user") ?
             <table className="form-table">
                 <tr>
-                    <th style={{fontWeight: "bold"}} for="colorpicker">{this.state.colorFieldLabel}</th>                
-                    {(this.state.colorFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.colorFieldInstructions}</p> : ""}
+                    <th style={{fontWeight: "bold"}} for="colorpicker">{this.state.colorFieldData.field_label}</th>                
+                    {(this.state.colorFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.colorFieldData.field_instructions}</p> : ""}
                     <td>
-                        <input type="text" style={{backgroundColor: this.state.colorFieldValue, position: 'inherit', width:'5%'}}/>
+                        <input type="text" style={{backgroundColor: this.state.colorFieldData.field_value, position: 'inherit', width:'5%'}}/>
                         <button className="colorpicker-select-button ml-2" type="button" style={{marginLeft: 'inherit'}} onClick={(event)=>{this.setState({showColorPicker: true}); }}>Select Color</button>                
                  
                   
                         { (this.state.showColorPicker) ? 
                             <>
-                                {/* <input className="colorpicker-text ml-5" type="text" name={this.state.colorFieldName} value={this.state.colorFieldValue}/> */}
-                                <input className="ml-2" style={{width: "10%"}} type="text" name={this.state.colorFieldName} value={this.state.colorFieldValue}/>
+                                {/* <input className="colorpicker-text ml-5" type="text" name={this.state.colorFieldData.field_name} value={this.state.colorFieldData.field_value}/> */}
+                                <input className="ml-2" style={{width: "10%"}} type="text" name={this.state.colorFieldData.field_name} value={this.state.colorFieldData.field_value}/>
                                 <SketchPicker
                                     id="colorpicker"
                                     className="colorpicker-wrap mt-2"
-                                    name={this.state.colorFieldName} 
-                                    value={this.state.colorFieldValue}
-                                    color={this.state.colorFieldValue}
+                                    name={this.state.colorFieldData.field_name} 
+                                    value={this.state.colorFieldData.field_value}
+                                    color={this.state.colorFieldData.field_value}
                                     onChange={this.handleChange}
                                     onMouseDown={(event) => {this.setState({showColorPicker: false}); }}
                                 />
@@ -83,24 +84,24 @@ export default class ColorPickerComponent extends Component {
                 </tr>
             </table>
             :
-            (this.state.colorFieldPageType === "taxonomy") ?
+            (this.state.colorFieldData.field_pagetype === "taxonomy") ?
             <div className="tools-engine mb-3" id="colorpicker">
-                <label style={{fontWeight: "bold"}} for="colorpicker">{this.state.colorFieldLabel}</label>               
-                {(this.state.colorFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.colorFieldInstructions}</p> : ""}
+                <label style={{fontWeight: "bold"}} for="colorpicker">{this.state.colorFieldData.field_label}</label>               
+                {(this.state.colorFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.colorFieldData.field_instructions}</p> : ""}
                 <div>
-                    <input type="text" className="colorpicker-color" style={{backgroundColor: this.state.colorFieldValue}}/>
+                    <input type="text" className="colorpicker-color" style={{backgroundColor: this.state.colorFieldData.field_value}}/>
                     <button className="colorpicker-select-button" type="button" onClick={(event)=>{this.setState({showColorPicker: true}); }}>Select Color</button>               
                 
 
                 { (this.state.showColorPicker) ? 
                     <>
-                        <input className="colorpicker-text" type="text" name={this.state.colorFieldName} value={this.state.colorFieldValue}/>
+                        <input className="colorpicker-text" type="text" name={this.state.colorFieldData.field_name} value={this.state.colorFieldData.field_value}/>
                         <SketchPicker
                             id="colorpicker"
                             className="colorpicker-wrap"
-                            name={this.state.colorFieldName} 
-                            value={this.state.colorFieldValue}
-                            color={this.state.colorFieldValue}
+                            name={this.state.colorFieldData.field_name} 
+                            value={this.state.colorFieldData.field_value}
+                            color={this.state.colorFieldData.field_value}
                             onChange={this.handleChange}
                             onMouseDown={(event) => {this.setState({showColorPicker: false}); }}
                         />
@@ -109,26 +110,26 @@ export default class ColorPickerComponent extends Component {
                 </div> 
             </div>
             :
-            (this.state.colorFieldPageType === "taxonomy-edit") ?
+            (this.state.colorFieldData.field_pagetype === "taxonomy-edit") ?
             <table className="form-table">
                 <tr>
-                    <th style={{fontWeight: "bold"}} for="colorpicker">{this.state.colorFieldLabel}</th>                
-                    {(this.state.colorFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.colorFieldInstructions}</p> : ""}
+                    <th style={{fontWeight: "bold"}} for="colorpicker">{this.state.colorFieldData.field_label}</th>                
+                    {(this.state.colorFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.colorFieldData.field_instructions}</p> : ""}
                     <td>
-                        <input type="text" style={{backgroundColor: this.state.colorFieldValue, position: 'inherit', width:'5%'}}/>
+                        <input type="text" style={{backgroundColor: this.state.colorFieldData.field_value, position: 'inherit', width:'5%'}}/>
                         <button className="colorpicker-select-button ml-2" type="button" style={{marginLeft: 'inherit'}} onClick={(event)=>{this.setState({showColorPicker: true}); }}>Select Color</button>                
                  
                   
                         { (this.state.showColorPicker) ? 
                             <>
-                                {/* <input className="colorpicker-text ml-5" type="text" name={this.state.colorFieldName} value={this.state.colorFieldValue}/> */}
-                                <input className="ml-2" style={{width: "10%"}} type="text" name={this.state.colorFieldName} value={this.state.colorFieldValue}/>
+                                {/* <input className="colorpicker-text ml-5" type="text" name={this.state.colorFieldData.field_name} value={this.state.colorFieldData.field_value}/> */}
+                                <input className="ml-2" style={{width: "10%"}} type="text" name={this.state.colorFieldData.field_name} value={this.state.colorFieldData.field_value}/>
                                 <SketchPicker
                                     id="colorpicker"
                                     className="colorpicker-wrap mt-2"
-                                    name={this.state.colorFieldName} 
-                                    value={this.state.colorFieldValue}
-                                    color={this.state.colorFieldValue}
+                                    name={this.state.colorFieldData.field_name} 
+                                    value={this.state.colorFieldData.field_value}
+                                    color={this.state.colorFieldData.field_value}
                                     onChange={this.handleChange}
                                     onMouseDown={(event) => {this.setState({showColorPicker: false}); }}
                                 />
