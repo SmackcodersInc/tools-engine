@@ -7,20 +7,17 @@ export default class MessageComponent extends Component {
 
     constructor(props) {
         super(props);
-        this.state = {
-            messageFieldLabel: this.props.messageFieldLabel,
-            messageFieldValue: this.props.messageFieldValue,
-            messageFieldEscapeHtml: this.props.messageFieldEscapeHtml,  
-            messageFieldPageType: this.props.messageFieldPageType,        
+        this.state = { 
+            messageFieldData: JSON.parse(this.props.messageFieldParams),     
         }    
     }
 
     returnHtml(){
-        if(this.state.messageFieldEscapeHtml == 'true'){
-            return <p dangerouslySetInnerHTML={{__html: this.state.messageFieldValue}}></p>;
+        if(this.state.messageFieldData.field_escapehtml == 'true'){
+            return <p dangerouslySetInnerHTML={{__html: this.state.messageFieldData.field_value}}></p>;
         }
         else{
-            return <p>{this.state.messageFieldValue}</p>;
+            return <p>{this.state.messageFieldData.field_value}</p>;
         }
     }
 
@@ -28,8 +25,8 @@ export default class MessageComponent extends Component {
         {console.log("Inside Message Field")}
         return(
             <div className="tools-engine mb-3" id="message">
-                <label style={{fontWeight: "bold"}} for="text">{this.props.messageFieldLabel}</label><br></br>                
-                {(this.state.messageFieldValue) !== "" ?  this.returnHtml() : ""}           
+                <label style={{fontWeight: "bold"}} for="text">{this.state.messageFieldData.field_label}</label><br></br>                
+                {(this.state.messageFieldData.field_value) !== "" ?  this.returnHtml() : ""}           
             </div>
         )
     }

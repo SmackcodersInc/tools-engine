@@ -25,6 +25,7 @@ class SmackFieldButtonGroup
 	public function render_buttongroup_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
 	
 		$buttongroup_id = "tools-engine-" . $field['field_index'];
+		$current_screen = get_current_screen();
 		$get_choices = explode("\n", $field['choices']);
 		$get_choice_arr = [];
 		$temp = 0;

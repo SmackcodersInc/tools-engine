@@ -8,13 +8,7 @@ export default class ButtonGroupComponent extends Component {
     constructor(props) {
         super(props);
         this.state = {
-            buttonGroupFieldData: JSON.parse(this.props.buttonGroupFieldParams),
-            // buttonGroupFieldLabel: this.props.buttonGroupFieldLabel,
-            // buttonGroupFieldName: this.props.buttonGroupFieldName,
-            // buttonGroupFieldValue: this.props.buttonGroupFieldValue,
-            // buttonGroupFieldOptions: JSON.parse(this.props.buttonGroupFieldOptions),
-            // buttonGroupFieldInstructions: this.props.buttonGroupFieldInstructions, 
-            // buttonGroupFieldPageType: this.props.buttonGroupFieldPageType,          
+            buttonGroupFieldData: JSON.parse(this.props.buttonGroupFieldParams),         
         }   
     }
 

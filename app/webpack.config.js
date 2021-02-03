@@ -6,7 +6,7 @@ module.exports = (env, argv) => {
     return {
         watch: true,
         entry: {
-            'js/admin': path.resolve(__dirname, 'admin.js')
+            'js/tools-engine': path.resolve(__dirname, 'tools-engine.js')
         },
 
         output: {
@@ -61,7 +61,7 @@ module.exports = (env, argv) => {
 //         watch: true,
 //         devtool: '#eval-source-map',
 //         entry: {
-//             'js/admin': path.resolve(__dirname, 'admin.js'),
+//             'js/admin': path.resolve(__dirname, 'tools-engine.js'),
 //             leadstyle: './styles/ultimate_custom_fields.scss'
 //         },
 

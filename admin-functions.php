@@ -142,13 +142,11 @@ class Admin
 			'Tools Engine',
 			'Tools Engine', 
 			'manage_options', 
-			'tools-engine-admin-menu',
-			array($this,'display_plugin_admin_page')	
-		);
-		add_submenu_page('tools-engine-admin-menu', 'Field Groups','Field Groups', "administrator", 'edit.php?post_type=tools-engine' );
-		add_submenu_page('tools-engine-admin-menu', 'Add New','Add New', "administrator", 'post-new.php?post_type=tools-engine' );		
+			'edit.php?post_type=tools-engine'
+			);
+		add_submenu_page('edit.php?post_type=tools-engine', 'Field Groups','Field Groups', "administrator", 'edit.php?post_type=tools-engine' );
+		add_submenu_page('edit.php?post_type=tools-engine', 'Add New','Add New', "administrator", 'post-new.php?post_type=tools-engine' );
 	}
-
 
 	public function display_plugin_admin_page(){
 		wp_redirect(admin_url(). 'edit.php?post_type=tools-engine');
@@ -195,10 +193,6 @@ class Admin
 		}
 	}
 	
-
-	public static function postSubmitboxMiscActions() {	
-	}
-
 	public function rootDiv() {
 		?>
 		<div id="root" class="root">
@@ -227,12 +221,7 @@ class Admin
 		
 		$posttype = [];
 		if(!empty($fieldGroups)){
-			foreach($fieldGroups as $fieldGroup){
-				// if($fieldGroup['location']['group_0'][0]['rule_0'][0]['param'] == 'Post Type'){
-				// 	$posttype[] = $fieldGroup['location']['group_0'][0]['rule_0'][2]['value'];
-				// }else{
-				// 	$posttype[] = 'edit-'.$fieldGroup['location']['group_0'][0]['rule_0'][2]['value'];
-				// }  
+			foreach($fieldGroups as $fieldGroup){ 
 
 				if($fieldGroup['type_rule'] == 'basic'){
 					foreach($fieldGroup['location'] as $field_groups_value){
@@ -269,9 +258,7 @@ class Admin
 		$acceptable_screens_arr = array_merge($acceptable_screens, $posttype);
 	
 		if($this->pluginScreenHookSuffix == $screen->id || in_array($screen->id, $acceptable_screens_arr) ){
-			wp_register_script(self::$plugin->getPluginSlug() . 'jquery-ui-js', plugins_url('assets/js/deps/jquery-ui.min.js', __FILE__), array('jquery'));
-			wp_enqueue_script(self::$plugin->getPluginSlug() . 'jquery-ui-js');
-			wp_register_script(self::$plugin->getPluginSlug() . 'smack_react_script', plugins_url('assets/js/admin.js', __FILE__), array('jquery'));
+			wp_register_script(self::$plugin->getPluginSlug() . 'smack_react_script', plugins_url('assets/js/tools-engine.js', __FILE__), array('jquery'));
         	wp_enqueue_script(self::$plugin->getPluginSlug() . 'smack_react_script');
 			wp_enqueue_style(self::$plugin->getPluginSlug().'boostrap-css', plugins_url( 'assets/css/bootstrap.min.css',__FILE__));
 			wp_enqueue_script(self::$plugin->getPluginSlug().'bootstrap',plugins_url( 'assets/js/deps/bootstrap.min.js', __FILE__), array( 'jquery' ),'',true );

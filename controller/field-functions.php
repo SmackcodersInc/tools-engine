@@ -178,7 +178,7 @@ class UltimateFields
        
 		$field = wp_parse_args($field, array(
 			'ID'				=> 0,
-			'key'				=> $_POST['key'],
+			'key'				=> sanitize_text_field($_POST['key']),
 			'label'				=> '',
 			'name'				=> '',
 			'prefix'			=> '',
@@ -274,31 +274,8 @@ class UltimateFields
 			}
 		}
 		return $field;
-	 }
-
-    public static function getLocalField( $key = '' ) {
-		return self::$instance->getLocalStore( 'fields' )->get( $key );
 	}
-
-	public static function isLocalField( $key = '' ) {
-		return self::$instance->getLocalStore( 'fields' )->has( $key );
-	}
-
-	public static function getLocalStore( $name = '' ) {
 	
-		if( self::$instance->isLocalEnabled() ) {
-			return self::$instance->getStore( "local-$name" );
-		
-		// Return dummy store if not enabled.
-		} else {
-			return self::$instance->getStore( "local-empty" );
-		}
-	}
-
-	public static function isLocalEnabled() {
-		return ( self::$instance->isFilterEnabled('local') && self::$instance->smackGetSetting('local') );
-	}
-
 	public static function smackGetSetting( $name, $value = null ) {
 	
 		// validate name
