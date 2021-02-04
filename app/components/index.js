@@ -39,6 +39,7 @@ import AccordionComponent from './layoutComponents/accordionComponent.js';
 import TabComponent from './layoutComponents/tabComponent.js';
 import LocationIndex from '../location/locationIndex.js';
 import SettingsIndex from '../settings/settingsIndex.js';
+import { toast } from 'react-toastify';
 
 const getItems = (count, offset = 0) =>
     Array.from({ length: count.length }, (v, k) => k).map(k => ({
@@ -562,6 +563,7 @@ export default class Index extends Component {
         console.log("Reference", page);
         if((page.post !== "") && (page.action === "edit")) {
             this.sendPostIdAction(page.post, page.action);
+            (this.context.fieldGroupNameStatus) ? toast.info("Field Group Published") : toast.info("Field Group Updated")
         }
 
        
@@ -1539,15 +1541,13 @@ export default class Index extends Component {
     render() {
         return(             
             <div className="container body-container">
-                <div className="row nopadding">
-                    <SettingsIndex showUpdateButtonTop={true} />             
-                </div>
-                <div className="row d-flex nopadding" id="fieldgrouptitle">                    
-                    <div className="col-md-10 nopadding">
-                        <input className="form-control ml-2" type="text" id="textnewfieldgroup" placeholder="Add title" value={this.context.addNewFieldGroupName} onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
+                <div className="row d-flex mt-3" id="fieldgrouptitle">                    
+                    <div className="col-md-9">
+                        <input className="form-control" type="text" id="textnewfieldgroup" placeholder="Add title" value={this.context.addNewFieldGroupName} onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
                         {/* <p className="float-right col-md-3" style={{display: (this.context.fieldGroupNameStatus) ? "block" : "none"}}>Field Group Published <i class="fa fa-times-circle-o" aria-hidden="true" onClick={(event)=>{ this.context.setFieldGroupNameStatus(false); }}></i> </p> */}
                     </div>                     
-                    <SettingsIndex showActiveInactiveButton={true} />                             
+                    <SettingsIndex showActiveInactiveButton={true} />    
+                    <SettingsIndex showUpdateButtonTop={true} />      
                 </div>
         
                 

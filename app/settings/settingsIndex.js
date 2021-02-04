@@ -3184,17 +3184,17 @@ export default class SettingsIndex extends Component {
     render() {
         return(
             (this.state.showUpdateButtonTop) ?
-               <div className="col-md-12 d-flex-row-reverse nopadding">
+               <div className="col-md-1 d-flex-row-reverse">
                     <button 
                         type="button"
                         id="update-top" 
-                        className="smack-btn smack-btn-primary btn-sm float-right mt-2 mb-2 mr-2" 
+                        className="smack-btn smack-btn-primary btn-sm float-right" 
                         onClick={(event)=>{ 
                             this.publish(); 
                         }}>
                             {(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}
                     </button> 
-                    <p className="float-right mt-2 mb-2 pt-1 pb-1 mr-3"
+                    {/* <p className="float-right mt-2 mb-2 pt-1 pb-1 mr-3"
                         id="update-top" 
                         style={{display: (this.context.fieldGroupNameStatus) ? "block" : "none"}}
                     >
@@ -3204,12 +3204,12 @@ export default class SettingsIndex extends Component {
                             id="update-top" 
                             onClick={(event)=>{ this.context.setFieldGroupNameStatus(false); }}>
                         </i> 
-                    </p>                    
+                    </p>                     */}
                 </div>    
             : 
             (this.state.showActiveInactiveButton) ?            
-            <div className="col-md-2 nopadding">
-                <div className="btn-group ml-3" role="group" aria-label="Basic example" style={{height: "34px"}}>
+            <div className="col-md-2">
+                <div className="btn-group" role="group" aria-label="Basic example" style={{height: "34px"}}>
                     <button 
                         type="button" 
                         class="btn btn-secondary"
