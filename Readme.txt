@@ -2,8 +2,8 @@
 Contributors: smackcoders, smacksupport
 Requires at least: 5.0 
 Tested up to: 5.6
-Stable tag: 0.1
-Version: 0.1
+Stable tag: 1.0
+Version: 1.0
 Requires PHP: 5.2.4
 Author: smackcoders
 Author URI: http://profiles.wordpress.org/smackcoders/
@@ -72,6 +72,8 @@ We have group of fields that you can build the perfect content structure for you
 = Shortcode =
 
 * Display a custom field view using shortcode.
+* You can add shortcode to anywhere under page or post content, gutenberg shrotcode block or page builder shortcode element or sidebar widgets.
+* Example - [toolsengine field='field_name']
 
 == Screenshots ==
 
@@ -85,7 +87,11 @@ We have group of fields that you can build the perfect content structure for you
 
 = 0.1 =
 * Initial beta release version.
+= 1.0 =
+* Initial release version with UI Modifications.
 
 == Upgrade Notice ==
 = 0.1 =
 * Initial beta release of plugin.
+= 1.0 =
+* Initial release of plugin.
