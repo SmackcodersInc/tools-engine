@@ -741,7 +741,7 @@ export default class RepeaterComponent extends Component {
                                 />                                    
                                 <br></br>
                             </div>
-                        </div>`
+                        </div>
                     </div>
                     <div className="row nopadding">
                         <h2>Repeater</h2>
