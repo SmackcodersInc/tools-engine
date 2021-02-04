@@ -802,6 +802,9 @@ class PostView
 							if($field_groups_value['label'] == 'Product'){
 								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),'product', $context, $priority, array('field_group' => $fieldGroup) );
 							}
+							if($field_groups_value['label'] == 'All'){
+                                add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+                            }
 							else{
 								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$field_groups_value['label'], $context, $priority, array('field_group' => $fieldGroup) );
 							}

@@ -1785,7 +1785,7 @@ export default class Index extends Component {
                                 <div className = "row flex-column border rounded mt-2">
                                     <h5 className="text-center" style={{backgroundColor:"#00a699",color:"white"}}>Theme Code</h5>                                
                                     <div className="col-md-12 nopadding">
-                                        <div style={{fontSize:"large",textAlign:"center",color:"grey"}}> Theme code will be displayed once the field group published </div>
+                                        <div style={{fontSize:"small",textAlign:"center",color:"grey"}}> Theme code will be displayed once the field group published </div>
                                     </div>
                                 </div>
     }
@@ -1799,7 +1799,7 @@ export default class Index extends Component {
                                         ref={provided.innerRef}
                                         style={getListStyle1(snapshot.isDraggingOver)}>
                                         {(this.context.displayComponents.length == 0) ?
-                                            <div style={{fontSize:"x-large",textAlign:"center",color:"grey"}}> Drop  the custom fields in this dropable area </div> :
+                                            <div style={{fontSize:"initial",textAlign:"center",color:"grey"}}> Drop  the custom fields in this dropable area </div> :
                                         this.context.displayComponents.map((component, index) => (
                                             <Draggable
                                                 key={component.field_index}
