@@ -37,8 +37,6 @@ import ColorPickerComponent from './jqueryComponents/colorPickerComponent.js';
 import MessageComponent from './layoutComponents/messageComponent.js';
 import AccordionComponent from './layoutComponents/accordionComponent.js';
 import TabComponent from './layoutComponents/tabComponent.js';
-import GroupComponent from './layoutComponents/groupComponent.js';
-import RepeaterComponent from './layoutComponents/repeaterComponent.js';
 import LocationIndex from '../location/locationIndex.js';
 import SettingsIndex from '../settings/settingsIndex.js';
 
@@ -375,16 +373,6 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents); 
                             console.log("Context Display Components", this.context.displayComponents); 
                         }
-                        if(result.draggableId === "Group") {
-                            this.context.displayComponents.push({"field_name": "group", "field_index": `group-${this.makeid(5)}`});
-                            this.context.setDisplayComponents(this.context.displayComponents); 
-                            console.log("Context Display Components", this.context.displayComponents); 
-                        }
-                        if(result.draggableId === "Repeater") {
-                            this.context.displayComponents.push({"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`});
-                            this.context.setDisplayComponents(this.context.displayComponents); 
-                            console.log("Context Display Components", this.context.displayComponents); 
-                        }
                     }
 
                     else {
@@ -544,17 +532,6 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents);
                             console.log("Context Display Components", this.context.displayComponents);
                         }
-                        if(result.draggableId === "Group") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "group", "field_index": `group-${this.makeid(5)}` });
-                            this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Context Display Components", this.context.displayComponents);
-                        }
-                        if(result.draggableId === "Repeater") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}` });
-                            this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Context Display Components", this.context.displayComponents);
-                        }
-                        
                     }          
         
                     console.log("Selected", this.state.selected, draggableId);
@@ -1504,65 +1481,7 @@ export default class Index extends Component {
                         // this.setState({isPageRefresh: true});
                         // document.getElementById("tab").click();
                     }
-                    if(response.data.fields[i].type === "group") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["groupLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["groupName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["groupRequired"] = response.data.fields[i].required; 
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("tab").click();
-                    }
-                    if(response.data.fields[i].type === "repeater") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["repeaterLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["repeaterName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["repeaterRequired"] = response.data.fields[i].required; 
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("tab").click();
-                    }
                 }
-                
-                    // if(response.data.fields[i].type === "oEmbed") {
-                    //     this.context.fieldIdArray[i] = response.data.fields[i].ID;
-                    //     this.context.setFieldIdArray(this.context.fieldIdArray);
-                    //     this.context.fieldLabelArray[i] = response.data.fields[i].label;
-                    //     this.context.setFieldLabelArray(this.context.fieldLabelArray);
-                    //     this.context.fieldNameArray[i] = response.data.fields[i].name;
-                    //     this.context.setFieldNameArray(this.context.fieldNameArray);
-                    //     var fieldType = {"label": response.data.fields[i].type, "value": response.data.fields[i].type};
-                    //     this.context.fieldTypeArray[i] = fieldType;
-                    //     this.context.setFieldTypeArray(this.context.fieldTypeArray);
-                    //     this.context.instructionsArray[i] = response.data.fields[i].instructions
-                    //     this.context.setInstructionsArray(this.context.instructionsArray);
-                    //     this.context.requiredArray[i] = response.data.fields[i].required;
-                    //     this.context.setRequiredArray(this.context.requiredArray);
-                    //     var embedSize = [response.data.fields[i].embed_size[0], response.data.fields[i].embed_size[1]];
-                    //     this.context.embedSizeOembedArray[i] = embedSize;
-                    //     this.context.setEmbedSizeOembedArray(this.context.embedSizeOembedArray);
-                    //     this.context.conditionalLogicOembedArray[i] = response.data.fields[i].conditional_logic;
-                    //     this.context.setConditionalLogicOembedArray(this.context.conditionalLogicOembedArray);
-                    //     var wrapperAttributes = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
-                    //     this.context.wrapperAttributesOembedArray[i] = wrapperAttributes;
-                    //     this.context.setWrapperAttributesOembedArray(this.context.wrapperAttributesOembedArray);
-                    //     this.context.addedFieldsComponentArray.push(i);
-                    //     this.context.setAddedFieldsComponentArray(this.context.addedFieldsComponentArray);
-                    //     this.context.addFieldGroupName = response.data.post_title[0].post_title;
-                    //     this.context.setAddNewFieldGroupName(this.context.addFieldGroupName);
-                    //     this.context.fieldGroupNameStatus = true;
-                    //     this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
-                    //     this.setState({displayFieldGroupStatus: true});
-                    //     this.setState({showFieldDetails: true});  
-                    // }  
             }  
             
         }
@@ -1670,7 +1589,7 @@ export default class Index extends Component {
                                             </li>
                                             <li class="nav-item mr-2">
                                                 {/* <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Accordion"]), selected1: getItems(["Group", "Tab"]) }); }}>Layout</a> */}
-                                                <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Group", "Repeater"]), selected1: getItems([]) }); }}>Layout</a>
+                                                <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message"]), selected1: getItems([]) }); }}>Layout</a>
                                             </li>
                                         </ul>
                                     </div>
@@ -1724,8 +1643,6 @@ export default class Index extends Component {
                                                                     {(item.content === "Message") ? <i className="fa fa-commenting float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""}
                                                                     {(item.content === "Accordion") ? <i className="fa fa-caret-square-o-down float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""}
                                                                     {/* {(item.content === "Tab") ? <i className="fa fa-window-restore float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} */}
-                                                                    {(item.content === "Group") ? <i className="fa fa-users float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} 
-                                                                    {(item.content === "Repeater") ? <i className="fa fa-repeat float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""} 
                                                                     {/* {(item.content === "Gallery") ? <i className="fa fa-camera float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}  */}
                                                                     {item.content}
                                                                 </div>
@@ -1787,8 +1704,6 @@ export default class Index extends Component {
                                                                     {(item.content === "Message") ? <i className="fa fa-commenting float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}
                                                                     {(item.content === "Accordion") ? <i className="fa fa-caret-square-o-down float-left ml-3 mt-1 mr-4" aria-hidden="true"></i> :""} */}
                                                                     {(item.content === "Tab") ? <i className="fa fa-window-restore float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""}
-                                                                    {(item.content === "Group") ? <i className="fa fa-users float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""} 
-                                                                    {(item.content === "Repeater") ? <i className="fa fa-repeat float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""} 
                                                                     {(item.content === "Gallery") ? <i className="fa fa-camera float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""} 
                                                                     {item.content}
                                                                 </div>
@@ -1930,9 +1845,7 @@ export default class Index extends Component {
                                                         (component.field_name === "colorpicker") ? <ColorPickerComponent colorPickerIndex={index}/> : 
                                                         (component.field_name === "message") ? <MessageComponent messageIndex={index}/> : 
                                                         (component.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
-                                                        (component.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
-                                                        (component.field_name === "group") ? <GroupComponent groupFieldIndex={index}/> : 
-                                                        (component.field_name === "repeater") ? <RepeaterComponent repeaterFieldIndex={index}/> : "" }
+                                                        (component.field_name === "tab") ? <TabComponent tabIndex={index}/> : "" }
 
                                                     </div>
                                                 )}

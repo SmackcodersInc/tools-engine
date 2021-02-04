@@ -35,7 +35,6 @@ import ColorPickerComponent from '../jqueryComponents/colorPickerComponent.js';
 import MessageComponent from '../layoutComponents/messageComponent.js';
 import AccordionComponent from '../layoutComponents/accordionComponent.js';
 import TabComponent from '../layoutComponents/tabComponent.js';
-import GroupComponent from '../layoutComponents/groupComponent.js';
 
 const customStyles = {
     content : {
@@ -2227,9 +2226,7 @@ export default class ModalComponent extends Component {
                                                                     (component.field_name === "colorpicker") ? <ColorPickerComponent colorPickerIndex={index}/> : 
                                                                     (component.field_name === "message") ? <MessageComponent messageIndex={index}/> : 
                                                                     (component.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
-                                                                    (component.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
-                                                                    (component.field_name === "group") ? <GroupComponent groupFieldIndex={index}/> :
-                                                                    (component.field_name === "repeater") ? <GroupComponent repeaterFieldIndex={index}/> : "" }
+                                                                    (component.field_name === "tab") ? <TabComponent tabIndex={index}/> : "" }
 
                                                                 </div>
                                                             )}

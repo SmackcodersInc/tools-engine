@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class PostView
 {
-	protected static $instance = null,$widgetInst,$smacktypeInst,$attachInst,$comInst,$plugin,$helperInst,$groupInst,$formTaxInst,$fieldInst,$formmenuInst,$ultimatefield,$userInst;
+	protected static $instance = null,$smacktypeInst,$plugin,$helperInst,$groupInst,$formTaxInst,$fieldInst,$ultimatefield,$userInst;
 	protected static $smackHelperInst = null;
 	public $selected_image = '';
 
@@ -36,15 +36,11 @@ class PostView
 	public static function getInstance() {
 		if ( null == self::$instance ) {
 			self::$instance = new self;
-			self::$widgetInst=Widgets::getInstance();
 			self::$plugin = Plugin::getInstance();
 			self::$groupInst = FieldGroup::getInstance();
-			self::$comInst=Comments::getInstance();
 			self::$helperInst = UltimateHelper::getInstance();
 			self::$formTaxInst=Taxonomy::getInstance();
 			self::$userInst=Users::getInstance();
-			self::$formmenuInst=Taxmenu::getInstance();
-			self::$attachInst=Attachments::getInstance();
 			self::$smacktypeInst=SmackFieldtype::getInstance();
 			self::$ultimatefield=UltimateFields::getInstance();
 			self::$smackHelperInst = SmackFieldHelper::getInstance();
@@ -953,14 +949,6 @@ class PostView
 		$smack_field_label = $field['label'];
 		$smack_field_instructions = $field['instructions'];
 		$smack_field_name = 'wp-smack-'. $field['_name'];
-
-		$is_required = ($field['required']) ? 'true' : 'false';
-		$check_for_required = get_option('wp_smack_required_fields_missing');
-		if(in_array($smack_field_name, $check_for_required)){
-			$required_message = 'true';
-		}else{
-			$required_message = 'false';
-		}
 	
 		self::$smackHelperInst->render_sub_fields($screen, $current_screen, $smack_field_name, $smack_field_label, $postID, $field, $page_type, 'via_post');
 		echo "</$inner_element>" . "\n";
@@ -985,50 +973,26 @@ class PostView
 			$post_id = intval($_POST['ID']);
 		}
 
-		// if(self::$instance->checkRequiredFields($post_id, 'post')){
-		// 	return;
-		// }
-		
 		self::$instance->saveFieldsMeta($post_id, 'post');
 	}
 
-	public function checkRequiredFields(){
-		$get_required_fields = get_option('wp_smack_required_fields');
-
-		$smack_required_fields_missing = [];
-		foreach($get_required_fields as $required_fields){
-			if(empty($_POST[$required_fields])){
-				array_push($smack_required_fields_missing, $required_fields);
-				$has_error = 'true';
-			}
-		}
-		update_option('wp_smack_required_fields_missing', $smack_required_fields_missing);
-		if($has_error == 'true'){
-			return true;
-		}
-		else{
-			return false;
-		}
-	}
-
 	public function saveFieldsMeta($post_id, $type){
+		global $wpdb;
 		$get_array_keys = array_keys($_POST);
 	
 		foreach($get_array_keys as $all_post_values){
-			if (strpos($all_post_values, 'wp-smack-') !== false) {
-
-				if(!is_array($_POST[$all_post_values])){
-					
-					if ((strpos($_POST[$all_post_values], '[\"') !== false) || (strpos($_POST[$all_post_values], '[{\"url\":\"') !== false)) {
-						$result_array =  str_replace("\\" , '' , $_POST[$all_post_values]);
+			if (strpos($all_post_values, 'wp-smack-') !== false) {	
+				$result_value = wp_kses_post($_POST[$all_post_values]);
+			
+				if(!is_array($result_value)){
+					if ((strpos($result_value, '[\"') !== false) || (strpos($result_value, '[{\"url\":\"') !== false)) {
+						$result_array =  str_replace("\\" , '' , $result_value);
 						$result_array = json_decode($result_array, True);
 
-						// self::$instance->updateMetas($post_id, $all_post_values, $result_array, $type);
-						$meta_key = self::$instance->getGroupMetaKey($all_post_values);
-						self::$instance->updateMetas($post_id, $meta_key, $result_array, $type);
+						self::$instance->updateMetas($post_id, $all_post_values, $result_array, $type);
 					}
-					elseif(strpos($_POST[$all_post_values], '[{\"label\":\"') !== false) {
-						$result_array =  str_replace("\\" , '' , $_POST[$all_post_values]);
+					elseif(strpos($result_value, '[{\"label\":\"') !== false) {
+						$result_array =  str_replace("\\" , '' , $result_value);
 						$result_array = json_decode($result_array, True);
 					
 						if($result_array[0]['value']){
@@ -1037,44 +1001,24 @@ class PostView
 						elseif($result_array[0]['id']){
 							$get_ids = array_column($result_array, 'id');
 						}
-						// self::$instance->updateMetas($post_id, $all_post_values, $get_ids, $type);
-						$meta_key = self::$instance->getGroupMetaKey($all_post_values);
-						self::$instance->updateMetas($post_id, $meta_key, $get_ids, $type);
+						
+						self::$instance->updateMetas($post_id, $all_post_values, $get_ids, $type);
 					}
 					else{
-						if($_POST[$all_post_values] != strip_tags($_POST[$all_post_values])){
-							//self::$instance->updateMetas($post_id, $all_post_values, $_POST[$all_post_values], $type);
-							$meta_key = self::$instance->getGroupMetaKey($all_post_values);
-							self::$instance->updateMetas($post_id, $meta_key, $_POST[$all_post_values], $type);
+						if($result_value != strip_tags($result_value)){
+							self::$instance->updateMetas($post_id, $all_post_values, $result_value, $type);
 						}
 						else{
 							//self::$instance->updateMetas($post_id, $all_post_values, sanitize_text_field( $_POST[$all_post_values] ), $type );
-							// self::$instance->updateMetas($post_id, $all_post_values, $_POST[$all_post_values] , $type );
-							$meta_key = self::$instance->getGroupMetaKey($all_post_values);
-							self::$instance->updateMetas($post_id, $meta_key, $_POST[$all_post_values] , $type );
+							self::$instance->updateMetas($post_id, $all_post_values, $result_value , $type );
 						}
 					}
 				}
 				else{ 
-					$meta_key = self::$instance->getGroupMetaKey($all_post_values);
-					self::$instance->updateMetas($post_id, $meta_key, $_POST[$all_post_values], $type);
-					//self::$instance->updateMetas($post_id, $all_post_values, $_POST[$all_post_values], $type);
+					self::$instance->updateMetas($post_id, $all_post_values, $result_value, $type);
 				}
 			}
 		}
-	}
-
-	public function getGroupMetaKey($all_post_values){
-		if(strpos($all_post_values, 'wp-smack-groupField--') !== false){
-			$get_group_names = explode('--', $all_post_values);
-			$all_post_values = "wp-smack-". $get_group_names[1] . "_" .  $get_group_names[2];
-		}
-		elseif(strpos($all_post_values, 'wp-smack-repeaterField--') !== false){
-			$get_repeater_names = explode('--', $all_post_values);
-			$repeater_name = explode('__', $get_repeater_names[2]);
-			$all_post_values = "wp-smack-". $get_repeater_names[1] . "_" .  $repeater_name[1] . "_" . $repeater_name[0];
-		}
-		return $all_post_values;
 	}
 
 	public function updateMetas($post_id, $meta_key, $meta_value, $type){
