@@ -270,6 +270,8 @@ class Admin
 			wp_enqueue_style(self::$plugin->getPluginSlug() . 'react-toastify-css', plugins_url('assets/css/ReactToastify.min.css', __FILE__));
 
 			wp_enqueue_style(self::$plugin->getPluginSlug() . 'rc-timepicker-css', plugins_url('assets/css/rc-timepicker.css', __FILE__));
+		
+			wp_localize_script(self::$plugin->getPluginSlug() . 'tools_engine', 'wpr_te_object', array('imagePath' => plugins_url('assets/images/', __FILE__)));
 		}
 	}
 }

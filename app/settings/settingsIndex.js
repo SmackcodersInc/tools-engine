@@ -3167,10 +3167,11 @@ export default class SettingsIndex extends Component {
                 //     console.log("Inside Url Opening");
                 //     window.open(this.context.url,"_self");
                 // }
+                ((this.context.fieldGroupNameStatus) ? toast.info("Field Group Updated") : toast.info("Field Group Published"))
                 this.context.fieldGroupNameStatus = response.data.success;                
                 this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
                 this.context.addNewFieldGroupName = response.data.field_group_name;
-                this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName);                
+                this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); 
             }
             else {
                 toast.error(response.data.message);

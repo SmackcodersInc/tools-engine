@@ -563,7 +563,6 @@ export default class Index extends Component {
         console.log("Reference", page);
         if((page.post !== "") && (page.action === "edit")) {
             this.sendPostIdAction(page.post, page.action);
-            (this.context.fieldGroupNameStatus) ? toast.info("Field Group Published") : toast.info("Field Group Updated")
         }
 
        
@@ -1800,7 +1799,7 @@ export default class Index extends Component {
                                         ref={provided.innerRef}
                                         style={getListStyle1(snapshot.isDraggingOver)}>
                                         {(this.context.displayComponents.length == 0) ?
-                                                <div style={{fontSize:"large",textAlign:"center",color:"grey"}}> Drop  the custom fields in this dropable area </div> :
+                                            <div style={{fontSize:"x-large",textAlign:"center",color:"grey"}}> Drop  the custom fields in this dropable area </div> :
                                         this.context.displayComponents.map((component, index) => (
                                             <Draggable
                                                 key={component.field_index}
