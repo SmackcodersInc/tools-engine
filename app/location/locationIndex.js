@@ -136,7 +136,7 @@ export default class LocationIndex extends Component {
                 {/* <div className="row justify-content-center">
                     <h1>Location</h1>
                 </div> */}
-                <h6 className="mt-2 ml-2">Assign to</h6>
+                <h5 className="text-center" style={{backgroundColor:"#00a699",color:"white"}}>Assign to</h5>
                     <div className="row d-flex justify-content-end">                    
                         <div className="col-md-4">
                             <div className="btn-group" role="group" aria-label="Basic example" style={{height: "34px",float:"inline-end"}}>
