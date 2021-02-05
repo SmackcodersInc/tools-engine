@@ -748,7 +748,9 @@ export default class Index extends Component {
             
             if(response.status === 200) {
                 console.log("Ajax Response", response.data);
-                this.context.setActiveField(response.data.active);
+                (response.data.active) ? 
+                    this.context.setActiveField({"label" : "Draft", "value": "Draft"}) :
+                    this.context.setActiveField({"label" : "Delete", "value": "Delete"})
                 this.context.setUrl(response.data.url);
                 this.context.fieldGroupNameStatus = response.data.success;                
                 this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
