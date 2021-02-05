@@ -129,6 +129,10 @@ export default class LinkComponent extends Component {
                                             }
                                 }
                     ></i>
+                    <i class="fa fa-arrows px-2" 
+                        style={{cursor:"pointer"}}
+                        aria-hidden="true"
+                    ></i>
                 </div>
                 <br></br>
                 {/* <input 

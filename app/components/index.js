@@ -131,6 +131,8 @@ const getListStyle = isDraggingOver => ({
 const getListStyle1 = isDraggingOver => ({
     background: isDraggingOver ? 'lightblue' : 'ghostwhite',
     padding: grid,
+    border:"dashed",
+    borderWidth:"1px",
     //width: 175,
     
 });
@@ -3107,15 +3109,13 @@ export default class Index extends Component {
     render() {
         return(             
             <div className="container body-container">
-                <div className="row nopadding">
-                    <SettingsIndex showUpdateButtonTop={true} />             
-                </div>
-                <div className="row d-flex nopadding" id="fieldgrouptitle">                    
-                    <div className="col-md-10 nopadding">
-                        <input className="form-control ml-2" type="text" id="textnewfieldgroup" placeholder="Add title" value={this.context.addNewFieldGroupName} onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
+                <div className="row d-flex mt-3" id="fieldgrouptitle">                    
+                    <div className="col-md-9">
+                        <input className="form-control" type="text" id="textnewfieldgroup" placeholder="Add title" value={this.context.addNewFieldGroupName} onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
                         {/* <p className="float-right col-md-3" style={{display: (this.context.fieldGroupNameStatus) ? "block" : "none"}}>Field Group Published <i class="fa fa-times-circle-o" aria-hidden="true" onClick={(event)=>{ this.context.setFieldGroupNameStatus(false); }}></i> </p> */}
                     </div>                     
-                    <SettingsIndex showActiveInactiveButton={true} />                             
+                    <SettingsIndex showActiveInactiveButton={true} />   
+                    <SettingsIndex showUpdateButtonTop={true} />                           
                 </div>
         
                 
@@ -3354,16 +3354,26 @@ export default class Index extends Component {
                                     })}
                                     </div>
                                 </div>
-                                : "" }
+                                : 
+                                <div className = "row flex-column border rounded mt-2">
+                                    <h5 className="text-center" style={{backgroundColor:"#00a699",color:"white"}}>Theme Code</h5>                                
+                                        <div className="col-md-12 nopadding">
+                                            <div style={{fontSize:"small",textAlign:"center",color:"grey"}}> Theme code will be displayed once the field group published </div>
+                                        </div>
+                                </div> 
+                                }
                         </div>
                         <div className="col-md-6 mt-2 pr-0">
                             <Droppable droppableId="droppable">
                                 {(provided, snapshot) => (
                                     <div
-                                        className="col-md-12 scroll w-100"
+                                        className={(this.context.displayComponents.length == 0) ? "h-100 d-flex justify-content-center align-items-center" :  "col-md-12 scroll w-100"}
+                                        //className="col-md-12 scroll w-100"
                                         ref={provided.innerRef}
                                         style={getListStyle1(snapshot.isDraggingOver)}>
-                                        {this.context.displayComponents.map((component, index) => (
+                                        {(this.context.displayComponents.length == 0) ?
+                                            <div style={{fontSize:"initial",textAlign:"center",color:"grey"}}> Drop  the custom fields in this dropable area </div> :
+                                        this.context.displayComponents.map((component, index) => (
                                             <Draggable
                                                 key={component.field_index}
                                                 draggableId={component.field_index}
