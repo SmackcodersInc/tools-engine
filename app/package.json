@@ -35,6 +35,7 @@
         "array-move": "^2.2.2",
         "axios": "^0.19.0",
         "babel-polyfill": "^6.26.0",
+        "classnames": "^2.2.6",
         "moment": "^2.29.1",
         "moment-timezone": "^0.5.31",
         "rc-time-picker": "^3.7.3",

@@ -3210,10 +3210,10 @@ export default class SettingsIndex extends Component {
             : 
             (this.state.showActiveInactiveButton) ?            
             <div className="col-md-2">
-                <div className="btn-group" role="group" aria-label="Basic example" style={{height: "34px"}}>
+                <div className="btn-group" role="group" aria-label="Basic example" style={{height: "30px"}}>
                     <button 
                         type="button" 
-                        class="btn btn-secondary"
+                        class="btn btn-secondary py-1"
                         style={{backgroundColor: (this.context.activeField) ? "rgb(185, 15, 15)" : "lightgray", color: "white"}}
                         value={ this.context.activeField }
                         onClick={(event)=>{
@@ -3226,7 +3226,7 @@ export default class SettingsIndex extends Component {
                     </button>
                     <button 
                         type="button" 
-                        className="btn btn-secondary"
+                        className="btn btn-secondary py-1"
                         style={{backgroundColor: (!this.context.activeField) ? "rgb(185, 15, 15)" : "lightgray", color: "white"}}
                         onClick={(event)=>{
                                         this.context.setActiveField(false);
