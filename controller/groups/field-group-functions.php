@@ -50,10 +50,24 @@ class FieldGroup
 		add_action('wp_ajax_smack_add_groups',array(self::$instance,'smack_add_groups'));
 		add_action('wp_ajax_smack_delete_field',array(self::$instance,'smack_delete_field'));
 		add_action('wp_ajax_ultimate_group_field',array(self::$instance,'ultimate_group_field'));
+
+		add_action('wp_ajax_test_function',array(self::$instance, 'test_function'));
 	}
 	
+
+	public function test_function(){
+		//echo '<label><b><Chandini</b></label>';
+		echo htmlspecialchars('<label><b><Chandini</b></label>');
+		// $response['success'] = true;
+		// $response['data'] = htmlspecialchars('<label><b><Chandini</b></label>');
+		// //$response['data'] = "<label><b><Chandini</b></label>";
+		// echo wp_json_encode($response);
+		wp_die();
+	}
+
+
 	public static function postSave($post_id){
-		
+
 		global $wpdb;
 		$location = str_replace( "\\", "", sanitize_text_field($_POST['ultimate_field_group']));
 		$location = json_decode($location,true);

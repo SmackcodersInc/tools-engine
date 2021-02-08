@@ -7,14 +7,7 @@ export default class PostObjectComponent extends Component {
     constructor(props) {
         super(props);
 	    	this.state = {
-                // selectedOption: "",
                 postobjectFieldData: JSON.parse(this.props.postobjectFieldParams),
-                // selectedOption: JSON.parse(this.props.postobjectFieldValue),
-                // postobjectField: JSON.parse(this.props.postobjectFieldOptions),
-                // postobjectFieldName: this.props.postobjectFieldName,
-                // postobjectFieldLabel: this.props.postobjectFieldLabel,
-                // postobjectFieldInstructions: this.props.postobjectFieldInstructions, 
-                // postobjectFieldPageType: this.props.postobjectFieldPageType, 
             }
     }
 

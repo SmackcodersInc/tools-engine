@@ -12,6 +12,12 @@ export default class SelectComponent extends Component {
         }   
     }
 
+    componentDidUpdate(prevProps){
+        if (prevProps.selectFieldParams !== this.props.selectFieldParams) {
+            this.setState({selectFieldData: JSON.parse(this.props.selectFieldParams)})
+        }
+    }
+
     render() {
         {console.log("Inside select Field")}
         return(

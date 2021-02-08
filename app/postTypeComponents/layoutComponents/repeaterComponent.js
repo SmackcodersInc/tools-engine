@@ -1,7 +1,29 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
+import axios from 'axios';
 import TextComponent from '../basicComponents/textComponent.js';
 import NumberComponent from '../basicComponents/numberComponent.js';
+import TextAreaComponent from '../basicComponents/textareaComponent.js';
+import EmailComponent from '../basicComponents/emailComponent.js';
+import RangeComponent from '../basicComponents/rangeComponent.js';
+import UrlComponent from '../basicComponents/urlComponent.js';
+import PasswordComponent from '../basicComponents/passwordComponent.js';
+import ButtonGroupComponent from '../choiceComponents/buttonGroupComponent.js';
+import CheckboxComponent from '../choiceComponents/checkboxComponent.js';
+import RadioButtonComponent from '../choiceComponents/radioButtonComponent.js';
+import SelectComponent from '../choiceComponents/selectComponent.js';
+import TrueFalseComponent from '../choiceComponents/trueFalseComponent.js';
+import ColorPickerComponent from '../jqueryComponents/colorPickerComponent.js';
+import DateTimePickerComponent from '../jqueryComponents/dateTimePickerComponent.js';
+import DatePickerComponent from '../jqueryComponents/datePickerComponent.js';
+import TimePickerComponent from '../jqueryComponents/timePickerComponent.js';
+import LinkComponent from '../relationalComponents/linkComponent.js';
+import PostObjectComponent from '../relationalComponents/postObjectComponent.js';
+import RelationalComponent from '../relationalComponents/relationalComponent.js';
+import TaxonomyComponent from '../relationalComponents/taxonomyComponent.js';
+import UserComponent from '../relationalComponents/userComponent.js';
+import MessageComponent from '../layoutComponents/messageComponent.js';
+import WysiwygComponent from '../contentComponents/wysiwygComponent.js';
 
 export default class RepeaterComponent extends Component {
     static contextType = AppContext;
@@ -27,33 +49,85 @@ export default class RepeaterComponent extends Component {
                 (fieldIndex == 0 || this.state.repeatFieldsLength == fieldIndex + 1) ?    
                 ""
                 : 
-                this.state.repeatFieldFields[fieldIndex].field_value.splice(rowIndex, 1)
+                this.state.repeatFieldFields[fieldIndex].data_params.field_value.splice(rowIndex, 1)
             
         })  
         this.setState({ repeatFieldFields: this.state.repeatFieldFields}); 
     }
 
-    repeaterFunction(repeaterIndex, repeaterArrayIndex){
+    repeaterFunction(repeaterLabel, repeaterindex, repeaterArrayIndex){
+        console.log("repeater index", repeaterindex)
+        console.log("repeaterarray index", repeaterArrayIndex)
+       // this.testAjaxFunction();
+       
+        //console.log("repeaterindex chand")
         return(
-            (this.state.repeatFieldFields[repeaterIndex].id.includes("tools-engine-innerrepeater-text-")) ? this.textFunction(repeaterIndex, repeaterArrayIndex) :
-            (this.state.repeatFieldFields[repeaterIndex].id.includes("tools-engine-innerrepeater-number-")) ? this.numberFunction(repeaterIndex, repeaterArrayIndex) :
-            ""
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-textfield-")) ? <TextComponent textFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-textarea-")) ? <TextAreaComponent textareaFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-number-")) ? <NumberComponent numberFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-range-")) ? <RangeComponent rangeFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-email-")) ? <EmailComponent emailFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-url-")) ? <UrlComponent urlFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-password-")) ? <PasswordComponent passwordFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-postobject-")) ? <PostObjectComponent postobjectFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-user-")) ? <UserComponent userFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-taxonomy-")) ? <TaxonomyComponent taxonomyFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-link-")) ? this.linkFunction(repeaterLabel.data_params):
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-select-")) ? <SelectComponent selectFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-relational-")) ?  this.relationalFunction(repeaterLabel.data_params) :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-checkbox-")) ? <CheckboxComponent checkboxFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-radioButton-")) ? <RadioButtonComponent radioButtonFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-trueFalse-")) ? <TrueFalseComponent trueFalseFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-buttonGroup-")) ? <ButtonGroupComponent buttonGroupFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-datepicker-")) ? <DatePickerComponent dateFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-datetimepicker-")) ? <DateTimePickerComponent dateTimeFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-time-")) ? <TimePickerComponent timeFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
+            // (repeaterLabel.id.includes("tools-engine-innerrepeater-colorpicker-")) ? <ColorPickerComponent colorFieldParams={JSON.stringify(repeaterLabel.data_params)} /> :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-colorpicker-")) ? <ColorPickerComponent colorFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-message-")) ? <MessageComponent messageFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
+
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-wysiwyg-")) ? <WysiwygComponent/> :
+
+            ""  
         )
     }
 
-    textFunction(repeaterIndex, repeaterArrayIndex){
+    resultFunction(repeaterData, repeaterIndex, repeaterArrayIndex){
+        var testarray = {};
+        testarray = JSON.parse(this.props.repeatFieldFields)[repeaterIndex].data_params;
+        testarray.field_name = testarray.field_name + "__" + repeaterArrayIndex;
+        // if(testarray.field_value == undefined){
+        //     testarray.field_value = [];
+        // }
+        testarray.field_value = this.state.repeatFieldFields[repeaterIndex].data_params.field_value[repeaterArrayIndex];
+        return JSON.stringify(testarray);
+    }
+
+    linkFunction(repeaterData, repeaterIndex, repeaterArrayIndex){
         return(
-            <TextComponent
-                key={repeaterIndex}
-                textFieldName={this.state.repeatFieldFields[repeaterIndex].field_name + "__" + repeaterArrayIndex}
-                textFieldLabel={this.state.repeatFieldFields[repeaterIndex].field_label}
-                textFieldValue={this.state.repeatFieldFields[repeaterIndex].field_value[repeaterArrayIndex]}
-                textFieldPlaceholder={this.state.repeatFieldFields[repeaterIndex].field_placeholder}
-                textFieldInstructions={this.state.repeatFieldFields[repeaterIndex].field_instructions}
-                textFieldPrepend={this.state.repeatFieldFields[repeaterIndex].field_prepend}
-                textFieldAppend={this.state.repeatFieldFields[repeaterIndex].field_append}
-                textFieldPageType={this.state.repeatFieldFields[repeaterIndex].field_page_type}
-                textFieldLimit={this.state.repeatFieldFields[repeaterIndex].field_limit}
+            <LinkComponent
+                linkFieldName={this.state.repeatFieldFields[repeaterIndex].field_name + "__" + repeaterArrayIndex}
+                linkFieldLabel={this.state.repeatFieldFields[repeaterIndex].field_label}
+                linkFieldValue={this.state.repeatFieldFields[repeaterIndex].field_value[repeaterArrayIndex]}
+                linkFieldInstructions={this.state.repeatFieldFields[repeaterIndex].field_instructions}
+                linkFieldOptions={this.state.repeatFieldFields[repeaterIndex].field_options}
+                linkFieldPageType={this.state.repeatFieldFields[repeaterIndex].field_page_type}
+            />
+        )
+    }
+
+    relationalFunction(repeaterData, repeaterIndex, repeaterArrayIndex){
+        return(
+            <RelationalComponent
+                relationalFieldName={this.state.repeatFieldFields[repeaterIndex].field_name + "__" + repeaterArrayIndex}
+                relationalFieldLabel={this.state.repeatFieldFields[repeaterIndex].field_label}
+                relationalFieldValue={this.state.repeatFieldFields[repeaterIndex].field_value[repeaterArrayIndex]}
+                relationalFieldOptions={this.state.repeatFieldFields[repeaterIndex].field_options}
+                relationalFieldTaxos={this.state.repeatFieldFields[repeaterIndex].field_taxos}
+                relationalFieldFilters={this.state.repeatFieldFields[repeaterIndex].field_filters}
+                relationalFieldInstructions={this.state.repeatFieldFields[repeaterIndex].field_instructions}
+                relationalFieldMaximumPosts={this.state.repeatFieldFields[repeaterIndex].field_maximum_posts}
+                relationalFieldPageType={this.state.repeatFieldFields[repeaterIndex].field_page_type}
             />
         )
     }
@@ -75,7 +149,7 @@ export default class RepeaterComponent extends Component {
     }
 
     render() {
-        {console.log("Inside repeater Field")}
+        {console.log("Inside repeater Field", this.state.repeatFieldFields)}
         return(
             (this.state.repeatFieldPageType === "post") ?
             <div className="tools-engine mb-3" id="text">
@@ -87,11 +161,12 @@ export default class RepeaterComponent extends Component {
                         <thead>
                             <tr>
                                 {this.state.repeatFieldFields.map((rowLabel, rowindex) => {
+                                     {console.log("rpeater rows", rowLabel)}
                                     return(
                                         (rowindex == 0 || this.state.repeatFieldsLength == rowindex + 1 ) ? 
                                             <th className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px"}}></th> 
                                         :
-                                        <th className="border text-center" style={{fontWeight: "bold", paddingTop:"7px", paddingBottom: "7px"}} for="text">{rowLabel.field_label}</th> 
+                                        <th className="border text-center" style={{fontWeight: "bold", paddingTop:"7px", paddingBottom: "7px"}} for="text">{rowLabel.data_params.field_label}</th> 
                                     )
                                 })}
                             </tr>
@@ -103,6 +178,7 @@ export default class RepeaterComponent extends Component {
                                         return(
                                             <tr key={rowIndex}>
                                                 {this.state.repeatFieldFields.map((rowLabel, rowindex) => {
+                                                   // console.log('rowindex', rowindex);
                                                     return(
                                                         (rowindex == 0) ? 
                                                         <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td> 
@@ -110,7 +186,7 @@ export default class RepeaterComponent extends Component {
                                                         (this.state.repeatFieldsLength == rowindex + 1) ?
                                                             <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><i className="fa fa-minus-circle" aria-hidden="true" onClick={(event) => {this.minusFunction(rowIndex)}}></i></td> 
                                                         :
-                                                        <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px"}} for="text">{this.repeaterFunction(rowindex, rowIndex)}</td>  
+                                                        <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px"}} for="text">{this.repeaterFunction(rowLabel, rowindex, rowIndex)}</td>  
                                                     )
                                                 }) } 
                                             </tr>

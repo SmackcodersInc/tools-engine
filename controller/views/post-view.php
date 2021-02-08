@@ -962,7 +962,19 @@ class PostView
 			$required_message = 'false';
 		}
 	
-		self::$smackHelperInst->render_sub_fields($screen, $current_screen, $smack_field_name, $smack_field_label, $postID, $field, $page_type, 'via_post');
+		if($screen == 'user'){
+			global $user_id;
+			$smack_field_value = get_user_meta( $user_id, $smack_field_name, true );
+		}
+		elseif($screen == 'taxonomy'){
+			$get_term_id = explode('term_', $postID);
+			$smack_field_value = get_term_meta( $get_term_id[1], $smack_field_name, true );
+		}
+		else{
+			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
+		}	
+
+		self::$smackHelperInst->render_sub_fields($screen, $current_screen, $smack_field_name, $smack_field_label, $smack_field_value, $postID, $field, $page_type, 'via_post');
 		echo "</$inner_element>" . "\n";
 		echo "</$element>" . "\n";
 
@@ -1013,7 +1025,6 @@ class PostView
 
 	public function saveFieldsMeta($post_id, $type){
 		$get_array_keys = array_keys($_POST);
-	
 		foreach($get_array_keys as $all_post_values){
 			if (strpos($all_post_values, 'wp-smack-') !== false) {
 

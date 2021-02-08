@@ -13,8 +13,8 @@ export default class TextComponent extends Component {
     }
 
     componentDidUpdate(prevProps){
-        if (prevProps.textFieldValue !== this.props.textFieldValue) {
-            this.setState({textFieldValue: this.props.textFieldValue})
+        if (prevProps.textFieldParams !== this.props.textFieldParams) {
+            this.setState({textFieldData: JSON.parse(this.props.textFieldParams)})
         }
     }
 

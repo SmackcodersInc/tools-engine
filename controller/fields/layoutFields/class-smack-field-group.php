@@ -34,8 +34,21 @@ class SmackFieldGroup
 		foreach($sub_fields as $sub_field){
 			$field_name = "wp-smack-groupField--". $extract_group_name[1] ."--". $sub_field['name'];
 
+			$field_meta_key =  "wp-smack-". $extract_group_name[1]  . "_" .  $sub_field['name'];
+			if($screen == 'user'){
+				global $user_id;
+				$field_value = get_user_meta( $user_id, $field_meta_key, true );
+			}
+			elseif($screen == 'taxonomy'){
+				$get_term_id = explode('term_', $postID);
+				$field_value = get_term_meta( $get_term_id[1], $field_meta_key, true );
+			}
+			else{
+				$field_value = get_post_meta( get_the_ID(), $field_meta_key, true );
+			}	
+		
 			$sub_field_array[$temp]['id'] = "tools-engine-innergroup-" . $sub_field['field_index'];
-			$sub_field_array[$temp]['data_params'] = self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_field['label'], $postID, $sub_field, $page_type, 'via_group');
+			$sub_field_array[$temp]['data_params'] = self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_field['label'], $field_value, $postID, $sub_field, $page_type, 'via_group');
 		
 			$temp++;
 		}

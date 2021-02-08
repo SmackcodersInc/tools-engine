@@ -1,48 +1,64 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
-// import { CKEditor } from '@ckeditor/ckeditor5-react';
-// import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+import axios from 'axios';
 
 export default class WysiwygComponent extends Component {
     static contextType = AppContext;
 
     constructor(props) {
-        super(props);
-        this.state = {
-            wysiwygFieldLabel: this.props.wysiwygFieldLabel,
-            wysiwygFieldName: this.props.wysiwygFieldName,
-            wysiwygFieldValue: this.props.wysiwygFieldValue,
-            wysiwygFieldInstructions: this.props.wysiwygFieldInstructions,              
+        super(props); 
+        this.state = { 
+            siwygData: '<b>chand</b>',     
         }    
     }
+
+    componentDidMount() {
+        this.siwygFunction();
+    }
+
+    async siwygFunction() {
+       
+        var formData = new FormData();
+        formData.set('action', 'test_function');
+     
+        try {
+            const response = await axios({
+                method: 'post',
+                url: ajaxurl,
+                data: formData,
+                config: { headers: { 'Content-Type': 'multipart/form-data' } }
+            });
+
+            if(response.status === 200) {
+                console.log('data', response.data);
+                this.setState({siwygData: response.data.data})
+                
+                // <div>{response.data.data}</div>
+               // this.setState({siwygData: response.data});
+              
+            }
+        }
+        catch(e) {
+            console.log("Exception",e)
+        }
+    }
+
+    // returnHtml(){
+    //     return <p dangerouslySetInnerHTML={{__html: this.state.messageFieldData.field_value}}></p>;
+    // }
+
+
+    // returnHtml1(data){
+    //     console.log('data 2', data);
+    //     return <p dangerouslySetInnerHTML={{__html: data}}></p>;
+    // }
+
 
     render() {
         {console.log("Inside wysiwyg Field")}
         return(
             <div className="tools-engine" id="wysiwyg">
-                <label style={{fontWeight: "bold"}} for="wysiwyg">{this.state.wysiwygFieldLabel}</label><br></br>                
-                {(this.state.wysiwygFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.wysiwygFieldInstructions}</p> : ""}
-                <CKEditor
-                    editor={ ClassicEditor }
-                    data={this.state.wysiwygFieldValue}
-                    // onReady={ editor => {
-                    //     // You can store the "editor" and use when it is needed.
-                    //     console.log( 'Editor is ready to use!', editor );
-                    // } }
-                    onChange={ ( event, editor ) => {
-                        const data = editor.getData();
-                        console.log( 'editor', data );
-                        //console.log( { event, editor, data } );
-                        this.setState({ wysiwygFieldValue: data });
-                    } }
-                    // onBlur={ ( event, editor ) => {
-                    //     console.log( 'Blur.', editor );
-                    // } }
-                    // onFocus={ ( event, editor ) => {
-                    //     console.log( 'Focus.', editor );
-                    // } }
-                />
-                 <input type="hidden" id="wysiwyg-hidden" name={this.state.wysiwygFieldName}  value={this.state.wysiwygFieldValue}></input>
+               <p dangerouslySetInnerHTML={{__html: this.state.siwygData}}/>
             </div>  
         )
     }

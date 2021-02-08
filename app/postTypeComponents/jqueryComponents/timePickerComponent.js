@@ -17,6 +17,12 @@ export default class TimePickerComponent extends Component {
         this.onChange = this.onChange.bind(this);    
     }
 
+    componentDidUpdate(prevProps){
+        if (prevProps.timeFieldParams !== this.props.timeFieldParams) {
+            this.setState({timeFieldData: JSON.parse(this.props.timeFieldParams)})
+        }
+    }
+
     onChange(time) {
         console.log('time', time);
         //this.setState({ timeFieldValue: time });
