@@ -4,7 +4,10 @@ import Select from 'react-select';
 import { toast } from 'react-toastify';
 import axios from 'axios';
 
-
+const activeoptions = [
+        {label: "Draft", value: "Draft"},
+        {label: "Delete", value: "Delete"}
+]
 
 
 export default class SettingsIndex extends Component {
@@ -3136,7 +3139,7 @@ export default class SettingsIndex extends Component {
         formData.set('ultimate_smack_fields', JSON.stringify(this.state.firstData));
         formData.set('type_rule', (this.context.showBasicLocationComponent) ? "basic" : (this.context.showAdvancedLocationComponent) ? "advanced" : "" );
         formData.set('ultimate_field_group', (this.context.showBasicLocationComponent) ? JSON.stringify(this.basicRule) : (this.context.showAdvancedLocationComponent) ? JSON.stringify(this.locationObj) : "");
-        formData.set('active', this.context.activeField);
+        formData.set('active', (this.context.activeField.value === "Draft") ? true : false);
         formData.set('style', JSON.stringify(this.context.styleField));
         formData.set('position', JSON.stringify(this.context.positionField));
         formData.set('label_placement', JSON.stringify(this.context.labelPlacementField));
@@ -3167,6 +3170,7 @@ export default class SettingsIndex extends Component {
                 //     console.log("Inside Url Opening");
                 //     window.open(this.context.url,"_self");
                 // }
+                ((this.context.fieldGroupNameStatus) ? toast.info("Field Group Updated") : toast.info("Field Group Published"))
                 this.context.fieldGroupNameStatus = response.data.success;                
                 this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
                 this.context.addNewFieldGroupName = response.data.field_group_name;
@@ -3184,17 +3188,17 @@ export default class SettingsIndex extends Component {
     render() {
         return(
             (this.state.showUpdateButtonTop) ?
-               <div className="col-md-12 d-flex-row-reverse nopadding">
+               <div className="col-md-1 d-flex-row-reverse">
                     <button 
                         type="button"
                         id="update-top" 
-                        className="smack-btn smack-btn-primary btn-sm float-right mt-2 mb-2 mr-2" 
+                        className="smack-btn smack-btn-primary btn-sm float-right" 
                         onClick={(event)=>{ 
                             this.publish(); 
                         }}>
                             {(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}
                     </button> 
-                    <p className="float-right mt-2 mb-2 pt-1 pb-1 mr-3"
+                    {/* <p className="float-right mt-2 mb-2 pt-1 pb-1 mr-3"
                         id="update-top" 
                         style={{display: (this.context.fieldGroupNameStatus) ? "block" : "none"}}
                     >
@@ -3204,15 +3208,26 @@ export default class SettingsIndex extends Component {
                             id="update-top" 
                             onClick={(event)=>{ this.context.setFieldGroupNameStatus(false); }}>
                         </i> 
-                    </p>                    
+                    </p>                     */}
                 </div>    
             : 
             (this.state.showActiveInactiveButton) ?            
-            <div className="col-md-2 nopadding">
-                <div className="btn-group ml-3" role="group" aria-label="Basic example" style={{height: "34px"}}>
+            <div className="col-md-2">
+                <Select
+                    options={activeoptions}
+                    value={this.context.activeField}
+                    onChange={(value)=>{
+                                        this.context.activeField = value;
+                                        this.context.setActiveField(this.context.activeField);
+                                        console.log("Display inside active", this.context.activeField);
+                                    } 
+                            }
+                >
+                </Select>
+                {/* <div className="btn-group" role="group" aria-label="Basic example" style={{height: "30px"}}>
                     <button 
                         type="button" 
-                        class="btn btn-secondary"
+                        class="btn btn-secondary py-1"
                         style={{backgroundColor: (this.context.activeField) ? "rgb(185, 15, 15)" : "lightgray", color: "white"}}
                         value={ this.context.activeField }
                         onClick={(event)=>{
@@ -3225,7 +3240,7 @@ export default class SettingsIndex extends Component {
                     </button>
                     <button 
                         type="button" 
-                        className="btn btn-secondary"
+                        className="btn btn-secondary py-1"
                         style={{backgroundColor: (!this.context.activeField) ? "rgb(185, 15, 15)" : "lightgray", color: "white"}}
                         onClick={(event)=>{
                                         this.context.setActiveField(false);
@@ -3236,7 +3251,7 @@ export default class SettingsIndex extends Component {
                     >
                         Inactive
                     </button>
-                </div>
+                </div> */}
             </div>
             : 
             (this.state.showUpdateButtonBottom) ?

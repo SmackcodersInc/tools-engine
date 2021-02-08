@@ -646,6 +646,10 @@ export default class RepeaterComponent extends Component {
                                         }
                                 }
                     ></i>
+                    <i class="fa fa-arrows px-2" 
+                        style={{cursor:"pointer"}}
+                        aria-hidden="true"
+                    ></i>
                 </div> 
                                
                 <br></br>
@@ -741,7 +745,7 @@ export default class RepeaterComponent extends Component {
                                 />                                    
                                 <br></br>
                             </div>
-                        </div>`
+                        </div>
                     </div>
                     <div className="row nopadding">
                         <h2>Repeater</h2>

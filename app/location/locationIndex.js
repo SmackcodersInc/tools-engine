@@ -136,13 +136,13 @@ export default class LocationIndex extends Component {
                 {/* <div className="row justify-content-center">
                     <h1>Location</h1>
                 </div> */}
-                <h6 className="mt-2 ml-2">Assign to</h6>
+                <h5 className="text-center" style={{backgroundColor:"#00a699",color:"white"}}>Assign to</h5>
                     <div className="row d-flex justify-content-end">                    
                         <div className="col-md-4">
-                            <div className="btn-group" role="group" aria-label="Basic example" style={{height: "34px",float:"inline-end"}}>
+                            <div className="btn-group" role="group" aria-label="Basic example" style={{height: "30px",float:"inline-end"}}>
                                 <button 
                                     type="button" 
-                                    class="btn btn-secondary"
+                                    class="btn btn-secondary py-1"
                                     style={{backgroundColor: (this.context.showBasicLocationComponent) ? "#00a699" : "rgb(185, 15, 15)", color: "white"}}
                                     value={ this.context.showBasicLocationComponent }
                                     onClick={(event)=>{
@@ -158,7 +158,7 @@ export default class LocationIndex extends Component {
                                 </button>
                                 <button 
                                     type="button" 
-                                    className="btn btn-secondary"
+                                    className="btn btn-secondary py-1"
                                     style={{backgroundColor: (!this.context.showAdvancedLocationComponent) ? "rgb(185, 15, 15)" : "#00a699", color: "white"}}
                                     onClick={(event)=>{
                                                     this.context.showAdvancedLocationComponent = true;
