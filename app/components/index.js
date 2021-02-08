@@ -596,12 +596,13 @@ export default class Index extends Component {
         var page = this.parseQueryString("?", ref);
         console.log("Reference", page);
         if((page.post !== "") && (page.action === "edit")) {
+            this.context.activeOptions.push({"label": "Delete", "value": "Delete"});
+            this.context.setActiveOptions(this.context.activeOptions);
             this.sendPostIdAction(page.post, page.action);
         }
-
        
-            var headingLine = document.getElementsByClassName("wp-heading-inline");
-            console.log("Head Line", headingLine);
+        var headingLine = document.getElementsByClassName("wp-heading-inline");
+        console.log("Head Line", headingLine);
         // if(headingLine[0].getAttribute("style") == null || groupName[0].getAttribute("style") == "") {
         //     headingLine[0].setAttribute("style", "display: none;");
         // }

@@ -539,7 +539,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if(divTagNames[i].id.includes("tools-engine-radiobutton")) {
             ReactDOM.render(
-                <div className='checkbox-container'>
+                <div className='radiobutton-container'>
                     <ToastContainer
                         position='top-right'
                         autoClose={4000}
@@ -554,7 +554,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <RadioButtonComponent 
-                        radioButtonFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                            radioButtonFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
                         />
                     </AppProvider>
                             

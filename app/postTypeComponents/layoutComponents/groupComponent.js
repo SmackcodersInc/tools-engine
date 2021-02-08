@@ -44,7 +44,7 @@ export default class GroupComponent extends Component {
                     (groupFields.id.includes("tools-engine-innergroup-textfield-")) ? this.textFunction(groupFields) :
                     (groupFields.id.includes("tools-engine-innergroup-textarea-")) ? this.textareaFunction(groupFields) :
                     (groupFields.id.includes("tools-engine-innergroup-number-")) ? this.numberFunction(groupFields) :
-                    (groupFields.id.includes("tools-engine-innergroup-range-")) ? this.rangerFunction(groupFields) :
+                    (groupFields.id.includes("tools-engine-innergroup-range-")) ? this.rangeFunction(groupFields) :
                     (groupFields.id.includes("tools-engine-innergroup-email-")) ? this.emailFunction(groupFields) :
                     (groupFields.id.includes("tools-engine-innergroup-url-")) ? this.urlFunction(groupFields) :
                     (groupFields.id.includes("tools-engine-innergroup-password-")) ? this.passwordFunction(groupFields) :
@@ -59,7 +59,7 @@ export default class GroupComponent extends Component {
                     (groupFields.id.includes("tools-engine-innergroup-trueFalse-")) ? this.trueFalseFunction(groupFields) :
                     (groupFields.id.includes("tools-engine-innergroup-buttonGroup-")) ? this.buttonGroupFunction(groupFields) :
                     (groupFields.id.includes("tools-engine-innergroup-datepicker-")) ? this.datepickerFunction(groupFields) :
-                    (groupFields.id.includes("tools-engine-innergroup-dateTime-")) ? this.numberFunction(groupFields) :
+                    (groupFields.id.includes("tools-engine-innergroup-dateTime-")) ? this.dateTimeFunction(groupFields) :
                     (groupFields.id.includes("tools-engine-innergroup-time-")) ? this.timeFunction(groupFields) :
                     (groupFields.id.includes("tools-engine-innergroup-color-")) ? this.colorFunction(groupFields) :
                     (groupFields.id.includes("tools-engine-innergroup-message-")) ? this.messageFunction(groupFields) :
@@ -182,12 +182,13 @@ export default class GroupComponent extends Component {
     postobjectFunction(groupFields){
         return(
             <PostObjectComponent
-                postobjectFieldName={groupFields.field_name}
-                postobjectFieldLabel={groupFields.field_label}
-                postobjectFieldValue={groupFields.field_value}
-                postobjectFieldInstructions={groupFields.field_instructions}
-                postobjectFieldOptions={groupFields.field_options}
-                postobjectFieldPageType={groupFields.field_page_type}
+                postobjectFieldParams = {JSON.stringify(groupFields.data_params)}
+                // postobjectFieldName={groupFields.field_name}
+                // postobjectFieldLabel={groupFields.field_label}
+                // postobjectFieldValue={groupFields.field_value}
+                // postobjectFieldInstructions={groupFields.field_instructions}
+                // postobjectFieldOptions={groupFields.field_options}
+                // postobjectFieldPageType={groupFields.field_page_type}
             />
         )
     }
@@ -264,13 +265,14 @@ export default class GroupComponent extends Component {
     checkboxFunction(groupFields){
         return(
             <CheckboxComponent
-                checkboxFieldName={groupFields.field_name}
-                checkboxFieldLabel={groupFields.field_label}
-                checkboxFieldValue={groupFields.field_value}
-                checkboxFieldOptions={groupFields.field_options}
-                checkboxFieldInstructions={groupFields.field_instructions}
-                checkboxFieldLayout={groupFields.field_layout}
-                checkboxFieldPageType={groupFields.field_page_type}
+                checkboxFieldParams = {JSON.stringify(groupFields.data_params)}
+                // checkboxFieldName={groupFields.field_name}
+                // checkboxFieldLabel={groupFields.field_label}
+                // checkboxFieldValue={groupFields.field_value}
+                // checkboxFieldOptions={groupFields.field_options}
+                // checkboxFieldInstructions={groupFields.field_instructions}
+                // checkboxFieldLayout={groupFields.field_layout}
+                // checkboxFieldPageType={groupFields.field_page_type}
             />
         )
     }
@@ -278,13 +280,14 @@ export default class GroupComponent extends Component {
     radioButtonFunction(groupFields){
         return(
             <RadioButtonComponent
-                radioButtonFieldName={groupFields.field_name}
-                radioButtonFieldLabel={groupFields.field_label}
-                radioButtonFieldValue={groupFields.field_value}
-                radioButtonFieldOptions={groupFields.field_options}
-                radioButtonFieldInstructions={groupFields.field_instructions}
-                radioButtonFieldLayout={groupFields.field_layout}
-                radioButtonFieldPageType={groupFields.field_page_type}
+                radioButtonFieldParams = {JSON.stringify(groupFields.data_params)}
+                // radioButtonFieldName={groupFields.field_name}
+                // radioButtonFieldLabel={groupFields.field_label}
+                // radioButtonFieldValue={groupFields.field_value}
+                // radioButtonFieldOptions={groupFields.field_options}
+                // radioButtonFieldInstructions={groupFields.field_instructions}
+                // radioButtonFieldLayout={groupFields.field_layout}
+                // radioButtonFieldPageType={groupFields.field_page_type}
             />
         )
     }
@@ -292,6 +295,7 @@ export default class GroupComponent extends Component {
     trueFalseFunction(groupFields){
         return(
             <TrueFalseComponent
+                //trueFalseFieldParams = {JSON.stringify(groupFields.data_params)}
                 trueFalseFieldName={groupFields.field_name}
                 trueFalseFieldLabel={groupFields.field_label}
                 trueFalseFieldValue={groupFields.field_value}
@@ -305,6 +309,7 @@ export default class GroupComponent extends Component {
     buttonGroupFunction(groupFields){
         return(
             <ButtonGroupComponent
+                //buttonGroupFieldParams = {JSON.stringify(groupFields.data_params)}
                 buttonGroupFieldName={groupFields.field_name}
                 buttonGroupFieldLabel={groupFields.field_label}
                 buttonGroupFieldValue={groupFields.field_value}
@@ -318,12 +323,13 @@ export default class GroupComponent extends Component {
     datepickerFunction(groupFields){
         return(
             <DatePickerComponent
-                dateFieldName={groupFields.field_name}
-                dateFieldLabel={groupFields.field_label}
-                dateFieldValue={groupFields.field_value}
-                dateFieldDisplayFormat={groupFields.field_display_format}
-                dateFieldInstructions={groupFields.field_instructions}
-                dateFieldPageType={groupFields.field_page_type}
+                dateFieldParams = {JSON.stringify(groupFields.data_params)}
+                // dateFieldName={groupFields.field_name}
+                // dateFieldLabel={groupFields.field_label}
+                // dateFieldValue={groupFields.field_value}
+                // dateFieldDisplayFormat={groupFields.field_display_format}
+                // dateFieldInstructions={groupFields.field_instructions}
+                // dateFieldPageType={groupFields.field_page_type}
             />
         )
     }
@@ -331,14 +337,15 @@ export default class GroupComponent extends Component {
     dateTimeFunction(groupFields){
         return(
             <DateTimePickerComponent
-                dateTimeFieldName={groupFields.field_name}
-                dateTimeFieldLabel={groupFields.field_label}
-                dateTimeFieldValue={groupFields.field_value}
-                dateTimeFieldDisplayType={groupFields.field_display_type}
-                dateTimeFieldInstructions={groupFields.field_instructions}
-                dateTimeFieldDisplayDate={groupFields.field_display_date}
-                dateTimeFieldDisplayTime={groupFields.field_display_time}
-                dateTimeFieldPageType={groupFields.field_page_type}
+                dateTimeFieldParams = {JSON.stringify(groupFields.data_params)}
+                // dateTimeFieldName={groupFields.field_name}
+                // dateTimeFieldLabel={groupFields.field_label}
+                // dateTimeFieldValue={groupFields.field_value}
+                // dateTimeFieldDisplayType={groupFields.field_display_type}
+                // dateTimeFieldInstructions={groupFields.field_instructions}
+                // dateTimeFieldDisplayDate={groupFields.field_display_date}
+                // dateTimeFieldDisplayTime={groupFields.field_display_time}
+                // dateTimeFieldPageType={groupFields.field_page_type}
             />
         )
     }
@@ -346,12 +353,13 @@ export default class GroupComponent extends Component {
     timeFunction(groupFields){
         return(
             <TimePickerComponent
-                timeFieldName={groupFields.field_name}
-                timeFieldLabel={groupFields.field_label}
-                timeFieldValue={groupFields.field_value}
-                timeFieldDisplayFormat={groupFields.field_display_format}
-                timeFieldInstructions={groupFields.field_instructions}
-                timeFieldPageType={groupFields.field_page_type}
+                timeFieldParams = {JSON.stringify(groupFields.data_params)}
+                // timeFieldName={groupFields.field_name}
+                // timeFieldLabel={groupFields.field_label}
+                // timeFieldValue={groupFields.field_value}
+                // timeFieldDisplayFormat={groupFields.field_display_format}
+                // timeFieldInstructions={groupFields.field_instructions}
+                // timeFieldPageType={groupFields.field_page_type}
             />
         )
     }
@@ -359,11 +367,12 @@ export default class GroupComponent extends Component {
     colorFunction(groupFields){
         return(
             <ColorPickerComponent 
-                colorFieldName={groupFields.field_name}
-                colorFieldLabel={groupFields.field_label}
-                colorFieldValue={groupFields.field_value}
-                colorFieldInstructions={groupFields.field_instructions}
-                colorFieldPageType={groupFields.field_page_type}
+                colorFieldParams = {JSON.stringify(groupFields.data_params)}
+                // colorFieldName={groupFields.field_name}
+                // colorFieldLabel={groupFields.field_label}
+                // colorFieldValue={groupFields.field_value}
+                // colorFieldInstructions={groupFields.field_instructions}
+                // colorFieldPageType={groupFields.field_page_type}
             />
         )
     }
@@ -371,10 +380,11 @@ export default class GroupComponent extends Component {
     messageFunction(groupFields){
         return(
             <MessageComponent
-                messageFieldLabel={groupFields.field_label}
-                messageFieldValue={groupFields.field_value}
-                messageFieldEscapeHtml={groupFields.field_escape_html}
-                messageFieldPageType={groupFields.field_page_type}
+                messageFieldParams = {JSON.stringify(groupFields.data_params)}
+                // messageFieldLabel={groupFields.field_label}
+                // messageFieldValue={groupFields.field_value}
+                // messageFieldEscapeHtml={groupFields.field_escape_html}
+                // messageFieldPageType={groupFields.field_page_type}
             />
         )
     }
@@ -387,7 +397,7 @@ export default class GroupComponent extends Component {
                 <label style={{fontWeight: "bold"}} for="text">{this.props.groupFieldLabel}</label><br></br>                
                 {(this.state.groupFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.groupFieldInstructions}</p> : ""}
                    {/* <div style={{border: "1px solid blue", width: "200px", height: "80px"}}></div>       */}
-                    <div className="border">
+                    <div className="border col-md-12">
                         {this.groupFunction(this.state.groupFieldFields)}   
                     </div>      
             </div>
@@ -395,7 +405,10 @@ export default class GroupComponent extends Component {
             (this.state.groupFieldPageType === "taxonomy") ?
             <div className="tools-engine mb-3" id="text">
                 <label style={{fontWeight: "bold"}} for="text">{this.props.groupFieldLabel}</label>               
-                {(this.state.groupFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.groupFieldInstructions}</p> : ""}     
+                {(this.state.groupFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.groupFieldInstructions}</p> : ""}   
+                <div className="border col-md-12">
+                    {this.groupFunction(this.state.groupFieldFields)}   
+                </div>   
             </div>
             :
             (this.state.groupFieldPageType === "user") ?
@@ -403,8 +416,10 @@ export default class GroupComponent extends Component {
                 <tr>
                     <th style={{fontWeight: "bold"}} for="text">{this.props.groupFieldLabel}</th>                
                     {(this.state.groupFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.groupFieldInstructions}</p> : ""}
-                    <td>
-                        
+                </tr>
+                <tr>
+                    <td className="border col-md-12">
+                        {this.groupFunction(this.state.groupFieldFields)}  
                     </td>
                 </tr>
             </table>
@@ -412,10 +427,12 @@ export default class GroupComponent extends Component {
             (this.state.groupFieldPageType === "taxonomy-edit") ?
             <table className="form-table">
                 <tr>
-                <th style={{fontWeight: "bold"}} for="text">{this.props.groupFieldLabel}</th> 
-                {(this.state.groupFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.groupFieldInstructions}</p> : ""}
-                    <td>
-                        
+                    <th style={{fontWeight: "bold"}} for="text">{this.props.groupFieldLabel}</th> <br></br>
+                    {(this.state.groupFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.groupFieldInstructions}</p> : ""}
+                </tr>
+                <tr>
+                    <td className="border col-md-12">
+                        {this.groupFunction(this.state.groupFieldFields)}  
                     </td>
                 </tr>
             </table>

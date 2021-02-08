@@ -61,7 +61,7 @@ export default class TextAreaComponent extends Component {
                 <textarea 
                     //rows="3" 
                     rows={(this.state.textareaFieldData.field_rows) !== "" ? this.state.textareaFieldData.field_rows : "3"} 
-                    cols="35"  
+                    cols="34"  
                     id="textarea" 
                     name={this.state.textareaFieldData.field_name} 
                     value={this.state.textareaFieldData.field_value} 

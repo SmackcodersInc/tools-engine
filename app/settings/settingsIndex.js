@@ -4,12 +4,6 @@ import Select from 'react-select';
 import { toast } from 'react-toastify';
 import axios from 'axios';
 
-const activeoptions = [
-        {label: "Draft", value: "Draft"},
-        {label: "Delete", value: "Delete"}
-]
-
-
 export default class SettingsIndex extends Component {
     static contextType = AppContext;     
 
@@ -3214,7 +3208,7 @@ export default class SettingsIndex extends Component {
             (this.state.showActiveInactiveButton) ?            
             <div className="col-md-2">
                 <Select
-                    options={activeoptions}
+                    options={this.context.activeOptions}
                     value={this.context.activeField}
                     onChange={(value)=>{
                                         this.context.activeField = value;

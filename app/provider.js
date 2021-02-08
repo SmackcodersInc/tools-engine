@@ -196,6 +196,9 @@ export default class AppProviderFields extends Component {
     categoriesField: false,
     tagsField: false,
     sendTrackbacksField: false,
+    activeOptions : [
+      {label: "Draft", value: "Draft"},
+    ],
 
     setAddNewFieldGroupName: (addNewFieldGroup) => {
       this.setState({addNewFieldGroupName: addNewFieldGroup})
@@ -338,7 +341,10 @@ export default class AppProviderFields extends Component {
     },
     setSendTrackbacksField: (sendTrackbacks) => {
       this.setState({sendTrackbacksField: sendTrackbacks});
-    }
+    },
+    setActiveOptions: (selectedOptions) => {
+      this.setState({activeOptions: selectedOptions});
+    },
   };
 
   render() {
