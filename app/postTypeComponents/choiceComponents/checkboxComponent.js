@@ -13,6 +13,12 @@ export default class CheckboxComponent extends Component {
         }   
     }
 
+    componentDidUpdate(prevProps){
+        if (prevProps.checkboxFieldParams !== this.props.checkboxFieldParams) {
+            this.setState({checkboxFieldData: JSON.parse(this.props.checkboxFieldParams)})
+        }
+    }
+
     checkSelectedOptions(field) {
         console.log("Checkbox valuess", this.state.checkboxFieldData.field_value);
         for(var i=0; i<this.state.checkboxFieldData.field_value.length; i++) {
@@ -29,8 +35,7 @@ export default class CheckboxComponent extends Component {
                 this.state.checkboxFieldData.field_value.splice(i,1);
             }
         }
-        //this.setState({checkboxFieldValue: this.state.checkboxFieldData.field_value});
-
+        
         this.setState({checkboxFieldData: this.state.checkboxFieldData});
         this.checkSelectedOptions(field);
     }

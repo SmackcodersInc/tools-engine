@@ -71,10 +71,6 @@ document.addEventListener('DOMContentLoaded', function() {
     for(var i=0; i<divTagNames.length; i++) {
         console.log("Div Tag Names", divTagNames[i].id.includes("tools-engine-"));
     
-        // if(tagId.includes("tools-engine-")) {
-        //     console.log("Div Tag Names Starts with Tools Engine", divTagNames[i])
-        // }
-
         if(divTagNames[i].id.includes("tools-engine-add-group-fields")) {
             ReactDOM.render(
                 <div className='text-container'>
@@ -368,12 +364,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <UserComponent 
-                        userFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                        userFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                        userFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
-                        userFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
-                        userFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                        userFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                        userFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')} 
                         />
                     </AppProvider>
                             
@@ -400,12 +391,13 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <TaxonomyComponent 
-                        taxonomyFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                        taxonomyFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                        taxonomyFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
-                        taxonomyFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
-                        taxonomyFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                        taxonomyFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                        taxonomyFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')} 
+                        // taxonomyFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
+                        // taxonomyFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                        // taxonomyFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        // taxonomyFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        // taxonomyFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        // taxonomyFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             

@@ -227,19 +227,8 @@ class SmackFieldHelper
 		return $taxo_arr;
 	}
 
-	public static function render_sub_fields($screen, $current_screen, $smack_field_name, $smack_field_label, $postID, $field, $page_type, $source){
-		if($screen == 'user'){
-			global $user_id;
-			$smack_field_value = get_user_meta( $user_id, $smack_field_name, true );
-		}
-		elseif($screen == 'taxonomy'){
-			$get_term_id = explode('term_', $postID);
-			$smack_field_value = get_term_meta( $get_term_id[1], $smack_field_name, true );
-		}
-		else{
-			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
-		}	
-	
+	public static function render_sub_fields($screen, $current_screen, $smack_field_name, $smack_field_label, $smack_field_value, $postID, $field, $page_type, $source){
+		
 		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'url' || $field['type'] == 'colorpicker' || $field['type'] == 'range' || $field['type'] == 'radiobutton' || $field['type'] == 'truefalse' || $field['type'] == 'wysiwyg'){
 			if($current_screen->action == 'add'){
 				$smack_field_value = $field['default_value'];
@@ -361,13 +350,13 @@ class SmackFieldHelper
 			$field_result = self::$smackRelationshipInst->render_relationship_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type);
 		}
 		if($field['type'] == 'message'){
-			$field_result = self::$smackMessageInst->render_message_field($field, $smack_field_label, $page_type);
+			$field_result = self::$smackMessageInst->render_message_field($field, $smack_field_label, $page_type, $source);
 		}
 		if($field['type'] == 'group'){
 			$field_result = self::$smackGroupInst->render_group_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $screen, $current_screen, $postID);
 		}
 		if($field['type'] == 'repeater'){
-			$field_result = self::$smackRepeaterInst->render_repeater_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $screen, $postID);
+			$field_result = self::$smackRepeaterInst->render_repeater_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $screen, $current_screen, $postID);
 		}
 
 		if($source == 'via_group'){

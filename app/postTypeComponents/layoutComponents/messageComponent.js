@@ -12,6 +12,12 @@ export default class MessageComponent extends Component {
         }    
     }
 
+    componentDidUpdate(prevProps){
+        if (prevProps.messageFieldParams !== this.props.messageFieldParams) {
+            this.setState({messageFieldData: JSON.parse(this.props.messageFieldParams)})
+        }
+    }
+
     returnHtml(){
         if(this.state.messageFieldData.field_escapehtml == 'true'){
             return <p dangerouslySetInnerHTML={{__html: this.state.messageFieldData.field_value}}></p>;

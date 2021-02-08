@@ -12,6 +12,12 @@ export default class TrueFalseComponent extends Component {
         }   
     }
 
+    componentDidUpdate(prevProps){
+        if (prevProps.trueFalseFieldParams !== this.props.trueFalseFieldParams) {
+            this.setState({trueFalseFieldData: JSON.parse(this.props.trueFalseFieldParams)})
+        }
+    }
+
     render() {
         {console.log("Inside true/false Field")}
 
@@ -30,14 +36,10 @@ export default class TrueFalseComponent extends Component {
                             checked = {this.state.trueFalseFieldData.field_check}               
                             onChange={(event)=>{
                                 if(!event.target.checked) {
-                                    // this.setState({trueFalseFieldValue: 0}); 
-                                    // this.setState({trueFalseCheck: false});
                                     this.state.trueFalseFieldData.field_value = 0;
                                     this.state.trueFalseFieldData.field_check = false;
                                     this.setState({trueFalseFieldData: this.state.trueFalseFieldData});
                                 } else{
-                                    // this.setState({trueFalseFieldValue: 1}); 
-                                    // this.setState({trueFalseCheck: true});
                                     this.state.trueFalseFieldData.field_value = 1; 
                                     this.state.trueFalseFieldData.field_check = true;
                                     this.setState({trueFalseFieldData: this.state.trueFalseFieldData});
@@ -65,14 +67,10 @@ export default class TrueFalseComponent extends Component {
                                 checked = {this.state.trueFalseFieldData.field_check}               
                                 onChange={(event)=>{
                                     if(!event.target.checked) {
-                                        // this.setState({trueFalseFieldValue: 0}); 
-                                        // this.setState({trueFalseCheck: false});
                                         this.state.trueFalseFieldData.field_value = 0;
                                         this.state.trueFalseFieldData.field_check = false;
                                         this.setState({trueFalseFieldData: this.state.trueFalseFieldData});
                                     } else{
-                                        // this.setState({trueFalseFieldValue: 1}); 
-                                        // this.setState({trueFalseCheck: true});
                                         this.state.trueFalseFieldData.field_value = 1;
                                         this.state.trueFalseFieldData.field_check = true;
                                         this.setState({trueFalseFieldData: this.state.trueFalseFieldData});
@@ -99,14 +97,10 @@ export default class TrueFalseComponent extends Component {
                             checked = {this.state.trueFalseFieldData.field_check}               
                             onChange={(event)=>{
                                 if(!event.target.checked) {
-                                    // this.setState({trueFalseFieldValue: 0}); 
-                                    // this.setState({trueFalseCheck: false});
                                     this.state.trueFalseFieldData.field_value = 0;
                                     this.state.trueFalseFieldData.field_check = false;
                                     this.setState({trueFalseFieldData: this.state.trueFalseFieldData});
                                 } else{
-                                    // this.setState({trueFalseFieldValue: 1}); 
-                                    // this.setState({trueFalseCheck: true});
                                     this.state.trueFalseFieldData.field_value = 1;
                                     this.state.trueFalseFieldData.field_check = true;
                                     this.setState({trueFalseFieldData: this.state.trueFalseFieldData});
@@ -134,14 +128,10 @@ export default class TrueFalseComponent extends Component {
                                 checked = {this.state.trueFalseFieldData.field_check}               
                                 onChange={(event)=>{
                                     if(!event.target.checked) {
-                                        // this.setState({trueFalseFieldValue: 0}); 
-                                        // this.setState({trueFalseCheck: false});
                                         this.state.trueFalseFieldData.field_value = 0;
                                         this.state.trueFalseFieldData.field_check = false;
                                         this.setState({trueFalseFieldData: this.state.trueFalseFieldData});
                                     } else{
-                                        // this.setState({trueFalseFieldValue: 1}); 
-                                        // this.setState({trueFalseCheck: true});
                                         this.state.trueFalseFieldData.field_value = 1;
                                         this.state.trueFalseFieldData.field_check = true;
                                         this.setState({trueFalseFieldData: this.state.trueFalseFieldData});

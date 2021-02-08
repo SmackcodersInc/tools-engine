@@ -16,6 +16,12 @@ export default class ColorPickerComponent extends Component {
         this.handleChange = this.handleChange.bind(this);   
     }
 
+    componentDidUpdate(prevProps){
+        if (prevProps.colorFieldParams !== this.props.colorFieldParams) {
+            this.setState({colorFieldData: JSON.parse(this.props.colorFieldParams)})
+        }
+    }
+
     handleChange(color, c) {
         //this.setState({ colorFieldValue: color.hex });
         this.state.colorFieldData.field_value = color.hex;
@@ -32,9 +38,10 @@ export default class ColorPickerComponent extends Component {
                 <div>
                     <input type="text" className="colorpicker-color" style={{backgroundColor: this.state.colorFieldData.field_value}}/>
                     <button className="colorpicker-select-button" type="button" onClick={(event)=>{this.setState({showColorPicker: true}); }}>Select Color</button>               
-
+           
                     { (this.state.showColorPicker) ? 
                         <>
+                         {console.log('finally', this.state.colorFieldData)}
                             <input className="colorpicker-text ml-2" type="text" name={this.state.colorFieldData.field_name} value={this.state.colorFieldData.field_value}/>
                             <SketchPicker
                                 id="colorpicker"

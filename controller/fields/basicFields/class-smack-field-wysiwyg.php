@@ -22,8 +22,19 @@ class SmackFieldSiwyg
 		return self::$instance;
 	}
 
-	public function render_siwyg_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
+	public function render_siwyg_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
 	
+		$siwyg_field_array = array(
+			'field_name' => $smack_field_name,
+			'field_label' => $smack_field_label,
+			'field_pagetype' => $page_type,
+		);
+		
+		if($source == 'via_group'){
+			return $siwyg_field_array;
+		}
+
+		
 		if($field['show_media_upload_buttons']){
 			$show_media = true;
 		}

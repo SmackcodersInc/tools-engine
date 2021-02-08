@@ -7,48 +7,43 @@ export default class UserComponent extends Component {
     constructor(props) {
         super(props);
 	    	this.state = {
-                selectedOption: JSON.parse(this.props.userFieldValue),
-                userField: JSON.parse(this.props.userFieldOptions),
-                userFieldName: this.props.userFieldName,
-                userFieldLabel: this.props.userFieldLabel,
-                userFieldInstructions: this.props.userFieldInstructions, 
-                userFieldPageType: this.props.userFieldPageType, 
+                userFieldData: JSON.parse(this.props.userFieldParams),
             }
     }
 
     render() {
-        {console.log("Inside User Field", this.state.selectedOption)}
+        {console.log("Inside User Field", this.state.userFieldData.field_value)}
     
         return(
-          (this.state.userFieldPageType === "post") ?
+          (this.state.userFieldData.field_pagetype === "post") ?
           <div className='form-group mb-3'>
-            <label style={{fontWeight: "bold"}} for="user">{this.state.userFieldLabel}</label><br></br>
-            {(this.state.userFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.userFieldInstructions}</p> : ""}
-            <input type="hidden" id="user-hidden" name={this.state.userFieldName}  value={JSON.stringify(this.state.selectedOption)}></input>   
+            <label style={{fontWeight: "bold"}} for="user">{this.state.userFieldData.field_label}</label><br></br>
+            {(this.state.userFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.userFieldData.field_instructions}</p> : ""}
+            <input type="hidden" id="user-hidden" name={this.state.userFieldData.field_name}  value={JSON.stringify(this.state.userFieldData.field_value)}></input>   
             <Select
-                onChange={(value) => {this.setState({selectedOption: value})}}
+                onChange={(value) => {this.state.userFieldData.field_value = value; this.setState({userFieldData: this.state.userFieldData}); }}
                 isMulti = {true}
-                //name={this.state.userFieldName}
-                options={this.state.userField}
-                value = {this.state.selectedOption}
+                //name={this.state.userFieldData.field_name}
+                options={this.state.userFieldData.field_params}
+                value = {this.state.userFieldData.field_value}
                 className="basic-multi-select"
                 classNamePrefix="select"
             />
           </div> 
           :
-          (this.state.userFieldPageType === "user") ?
+          (this.state.userFieldData.field_pagetype === "user") ?
           <table className="form-table">
                 <tr>
-                  <th style={{fontWeight: "bold"}} for="user">{this.state.userFieldLabel}</th>
-                  {(this.state.userFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.userFieldInstructions}</p> : ""}
+                  <th style={{fontWeight: "bold"}} for="user">{this.state.userFieldData.field_label}</th>
+                  {(this.state.userFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.userFieldData.field_instructions}</p> : ""}
                   <td>
-                    <input type="hidden" id="user-hidden" name={this.state.userFieldName}  value={JSON.stringify(this.state.selectedOption)}></input>   
+                    <input type="hidden" id="user-hidden" name={this.state.userFieldData.field_name}  value={JSON.stringify(this.state.userFieldData.field_value)}></input>   
                     <Select
-                        onChange={(value) => {this.setState({selectedOption: value})}}
+                        onChange={(value) => {this.state.userFieldData.field_value = value; this.setState({userFieldData: this.state.userFieldData}); }}
                         isMulti = {true}
-                        //name={this.state.userFieldName}
-                        options={this.state.userField}
-                        value = {this.state.selectedOption}
+                        //name={this.state.userFieldData.field_name}
+                        options={this.state.userFieldData.field_params}
+                        value = {this.state.userFieldData.field_value}
                         className="basic-multi-select regular-text"
                         classNamePrefix="select"
                     />
@@ -56,35 +51,35 @@ export default class UserComponent extends Component {
                 </tr>
           </table>
           :
-          (this.state.userFieldPageType === "taxonomy") ?
+          (this.state.userFieldData.field_pagetype === "taxonomy") ?
           <div className='form-group mb-3'>
-            <label style={{fontWeight: "bold"}} for="user">{this.state.userFieldLabel}</label>
-            {(this.state.userFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.userFieldInstructions}</p> : ""}
-            <input type="hidden" id="user-hidden" name={this.state.userFieldName}  value={JSON.stringify(this.state.selectedOption)}></input>   
+            <label style={{fontWeight: "bold"}} for="user">{this.state.userFieldData.field_label}</label>
+            {(this.state.userFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.userFieldData.field_instructions}</p> : ""}
+            <input type="hidden" id="user-hidden" name={this.state.userFieldData.field_name}  value={JSON.stringify(this.state.userFieldData.field_value)}></input>   
             <Select
-                onChange={(value) => {this.setState({selectedOption: value})}}
+                onChange={(value) => {this.state.userFieldData.field_value = value; this.setState({userFieldData: this.state.userFieldData}); }}
                 isMulti = {true}
-                //name={this.state.userFieldName}
-                options={this.state.userField}
-                value = {this.state.selectedOption}
+                //name={this.state.userFieldData.field_name}
+                options={this.state.userFieldData.field_params}
+                value = {this.state.userFieldData.field_value}
                 className="basic-multi-select"
                 classNamePrefix="select"
             />
           </div> 
           :
-          (this.state.userFieldPageType === "taxonomy-edit") ?
+          (this.state.userFieldData.field_pagetype === "taxonomy-edit") ?
           <table className="form-table">
             <tr>
-              <th style={{fontWeight: "bold"}} for="user">{this.state.userFieldLabel}</th>
-              {(this.state.userFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.userFieldInstructions}</p> : ""}
+              <th style={{fontWeight: "bold"}} for="user">{this.state.userFieldData.field_label}</th>
+              {(this.state.userFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.userFieldData.field_instructions}</p> : ""}
               <td>
-                <input type="hidden" id="user-hidden" name={this.state.userFieldName}  value={JSON.stringify(this.state.selectedOption)}></input>   
+                <input type="hidden" id="user-hidden" name={this.state.userFieldData.field_name}  value={JSON.stringify(this.state.userFieldData.field_value)}></input>   
                 <Select
-                    onChange={(value) => {this.setState({selectedOption: value})}}
+                    onChange={(value) => {this.state.userFieldData.field_value = value; this.setState({userFieldData: this.state.userFieldData}); }}
                     isMulti = {true}
-                    //name={this.state.userFieldName}
-                    options={this.state.userField}
-                    value = {this.state.selectedOption}
+                    //name={this.state.userFieldData.field_name}
+                    options={tthis.state.userFieldData.field_params}
+                    value = {this.state.userFieldData.field_value}
                     className="basic-multi-select"
                     classNamePrefix="select"
                 />

@@ -13,8 +13,8 @@ export default class NumberComponent extends Component {
     }
     
     componentDidUpdate(prevProps){
-        if (prevProps.numberFieldValue !== this.props.numberFieldValue) {
-            this.setState({numberFieldValue: this.props.numberFieldValue})
+        if (prevProps.numberFieldParams !== this.props.numberFieldParams) {
+            this.setState({numberFieldData: JSON.parse(this.props.numberFieldParams)})
         }
     }
 

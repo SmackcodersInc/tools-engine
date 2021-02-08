@@ -14,48 +14,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 class SmackFieldRepeater
 {
 	protected static $instance = null;
+	protected static $smackHelperInst = null;
 
 	public static function getInstance() {
 		if ( null == self::$instance ) {
 			self::$instance = new self;
+			self::$smackHelperInst = SmackFieldHelper::getInstance();
 		}
 		return self::$instance;
 	}
-
-	public function render_repeater_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $screen, $postID){
-        global $wpdb;
-		//$sub_fields = $field['sub_fields'];
 	
+	public function render_repeater_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $screen, $current_screen, $postID){
+        global $wpdb;
+		$sub_fields = $field['sub_fields'];
 		$extract_repeater_name = explode('wp-smack-', $smack_field_name);
 		
-		$sub_fields = array(
-			0 => array(
-					'id' => 'tools-engine-innerrepeater-number-ijkol',
-					'field_name' => "number",
-					'field_label' => 'Number',
-					'field_value' => '',
-					'field_placeholder' => '',
-					'field_instructions' => '',
-					'field_prepend' => '',
-					'field_append' => '',
-					'field_page_type' => 'post',
-					'field_index' => 'number-abcde',
-				),
-			1 => array(
-				'id' => 'tools-engine-innerrepeater-text-ijkol',
-				'field_name' => "text",
-				'field_label' => 'Text',
-				'field_value' => '',
-				'field_placeholder' => '',
-				'field_instructions' => '',
-				'field_prepend' => '',
-				'field_append' => '',
-				'field_page_type' => 'post',
-				'field_limit' => '',
-				'field_index' => 'text-fghij',
-			),
-		);
-
 		$get_repeater_rows = 0;
 		if($screen == 'user'){
 			global $user_id;
@@ -74,17 +47,16 @@ class SmackFieldRepeater
 			$repeater_row_array = array_fill(0, $get_repeater_rows ,0);
 		}
 
-		
-		
 		$sub_field_array = [];
 		$sub_field_array[0] = [];
 		$temp = 1;
 	
 		foreach($sub_fields as $sub_field){
-		
+			$field_name = "wp-smack-repeaterField--". $extract_repeater_name[1] ."--". $sub_field['name'];
+
 			$field_value = [];
 			for($i = 0; $i < $get_repeater_rows; $i++){
-				$field_meta_key =  "wp-smack-". $extract_repeater_name[1]  . "_" . $i . "_" . $sub_field['field_name'];
+				$field_meta_key =  "wp-smack-". $extract_repeater_name[1]  . "_" . $i . "_" . $sub_field['name'];
 				
 				if($screen == 'user'){
 					global $user_id;
@@ -100,16 +72,8 @@ class SmackFieldRepeater
 			}
 
 			$sub_field_array[$temp]['id'] = "tools-engine-innerrepeater-" . $sub_field['field_index'];
-			$sub_field_array[$temp]['field_name'] = "wp-smack-repeaterField--". $extract_repeater_name[1] ."--". $sub_field['field_name'];         
-			$sub_field_array[$temp]['field_label'] = $sub_field['field_label'];
-			$sub_field_array[$temp]['field_value'] = $field_value;
-			$sub_field_array[$temp]['field_placeholder'] = $sub_field['field_placeholder'];
-			$sub_field_array[$temp]['field_instructions'] = $sub_field['field_instructions'];
-			$sub_field_array[$temp]['field_prepend'] = $sub_field['field_prepend'];
-			$sub_field_array[$temp]['field_append'] = $sub_field['field_append'];
-			$sub_field_array[$temp]['field_page_type'] = $sub_field['field_page_type'];
-			$sub_field_array[$temp]['field_limit'] = '';
-			
+			$sub_field_array[$temp]['data_params'] = self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_field['label'], $field_value, $postID, $sub_field, $page_type, 'via_group');
+		
 			$temp++;
 		}
 
@@ -124,7 +88,6 @@ class SmackFieldRepeater
                 data-instructions="<?php echo $smack_field_instructions ?>"
 				data-subfields="<?php echo htmlspecialchars(json_encode($sub_field_array), ENT_QUOTES, 'UTF-8'); ?>"
 				data-rowArray="<?php echo htmlspecialchars(json_encode($repeater_row_array), ENT_QUOTES, 'UTF-8'); ?>">
-				
 			</div>
 		<?php
 	}

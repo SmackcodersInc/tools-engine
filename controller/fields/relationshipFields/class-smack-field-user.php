@@ -22,18 +22,26 @@ class SmackFieldUser
 		return self::$instance;
 	}
 
-	public function render_user_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $field_array, $page_type){
-		//$users_id = "tools-engine-user-" . $field['key'];
+	public function render_user_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $field_array, $page_type, $source){
 		$users_id = "tools-engine-" . $field['field_index'];
 		$get_users = self::$instance->get_all_users($field['filter_by_role']);
+
+		$user_field_array = array(
+			'field_name' => $smack_field_name,
+			'field_label' => $smack_field_label,
+			'field_value' => $field_array,
+			'field_instructions' => $smack_field_instructions,
+			'field_params' => $get_users,
+			'field_pagetype' => $page_type,
+		);
+		
+		if($source == 'via_group'){
+			return $user_field_array;
+		}
+
 		?><div 
 				id="<?php echo $users_id ?>" 
-				data-name="<?php echo $smack_field_name ?>" 
-				data-label="<?php echo $smack_field_label ?>" 
-				data-value="<?php echo htmlspecialchars(json_encode($field_array), ENT_QUOTES, 'UTF-8'); ?>" 
-				data-instructions="<?php echo $smack_field_instructions ?>"
-				data-params="<?php echo htmlspecialchars(json_encode($get_users), ENT_QUOTES, 'UTF-8'); ?>"
-				data-page-type="<?php echo $page_type ?>">
+				data-params="<?php echo htmlspecialchars(json_encode($user_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 			</div>
 		<?php
 	}

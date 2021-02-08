@@ -81,7 +81,7 @@ class UltimateFields
 		//remove_filter( 'content_save_pre', 'wp_targeted_link_rel' );
 		$save = wp_slash( $save );
 		$url1= admin_url('post.php?post=' . $field['parent'] . '&action=edit');
-
+	
 		if($action == 'edit'){
 			if( $field['ID'] != 0) {
 				$update_result = wp_update_post( $save );
@@ -100,7 +100,7 @@ class UltimateFields
 			$field['ID'] = wp_insert_post( $save );
 		}       
 		
-		if($field['type'] == 'group'){
+		if($field['type'] == 'group' || $field['type'] == 'repeater'){
 			$subArray = array();
 			$j = 0;
 			
@@ -262,7 +262,7 @@ class UltimateFields
 		$field = self::$instance->validateField( $field );
 		$field['prefix'] = 'smack-field';
 
-		if($field['type'] == 'group'){
+		if($field['type'] == 'group' || $field['type'] == 'repeater'){
 			if(is_array($field['sub_fields'])){
 				global $wpdb;
 			 	$get_sub_fields = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_parent = $id AND post_type = 'smack-field' ", ARRAY_A);
