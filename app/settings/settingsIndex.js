@@ -3110,7 +3110,7 @@ export default class SettingsIndex extends Component {
                     {"name":(typeof this.context.displayComponents[i].repeaterName !== "undefined") ? this.context.displayComponents[i].repeaterName : "" },
                     {"type": "repeater"},
                     {"required":(typeof this.context.displayComponents[i].repeaterRequired !== "undefined") ? this.context.displayComponents[i].repeaterRequired : ""},
-                    {"sub_fields": (this.context.displayRepeaterComponents.length > 0) ? this.state.repeaterData : ""}
+                    {"sub_fields": (this.context.displayRepeaterComponents.length > 0) ? JSON.stringify(this.state.repeaterData) : ""}
                 ]
                 var obj = {};
                 var createdID = this.makeid(5);

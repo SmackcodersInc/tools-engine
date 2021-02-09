@@ -21,8 +21,8 @@ export default class BasicView extends Component {
 
     render() {
         return(
-            <div className="row mt-2">
-                <div className = "col-md-4">
+            <div className="d-flex mt-2">
+                <div className = "col-md-4 nopadding">
                     <ul className="nav nav-pills flex-column">
                         <li className="nav-item">
                             <a className={`nav-link ${(this.context.showPostTypes) ? "active" : ""}`} href="#" onClick={(event)=>{ this.context.setShowPostTypes(true); this.context.setShowUsers(false); this.context.setShowTaxonomies(false); }}>Post Types</a>
@@ -35,7 +35,7 @@ export default class BasicView extends Component {
                         </li>
                     </ul>
                 </div>
-                <div className="col-md-8 d-flex flex-wrap">
+                <div className="col-md-8 d-flex flex-wrap scroll-assign-to nopadding">
                     {(this.context.showPostTypes && this.context.postTypesFields.length > 0) ? 
                         this.context.postTypesFields.map((postTypes, indexPostTypes) => {
                             return(
