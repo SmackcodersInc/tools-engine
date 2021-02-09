@@ -272,6 +272,11 @@ Author: Jebakumar Gomer Rajadurai
   height: 100px !important;
 }
 
+.scroll-assign-to {
+  overflow: auto;
+  height: 120px !important;
+}
+
 .container.body-container{
   padding: 0px;
   /* background-color: #FF0000; */
