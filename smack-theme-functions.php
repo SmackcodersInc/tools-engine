@@ -18,12 +18,11 @@ class TEFunctions {
     }
 
     public static function get_te_field($fieldname, $post_id = null){
-
         $get_post_id_type = self::$instance->get_post_id_type($post_id);
         $post_id = $get_post_id_type['post_id'];
         $post_type = $get_post_id_type['post_type'];
        
-        $result = self::$instance->returnFieldValues($post_id, $fieldname, 'array', $post_type);
+        $result = self::$instance->returnFieldValues($post_id, $fieldname, 'array', 'basic', $post_type);
         return $result;
     }
 
@@ -85,7 +84,7 @@ class TEFunctions {
         $post_id = $get_post_id_type['post_id'];
         $post_type = $get_post_id_type['post_type'];
        
-        $result = self::$instance->returnFieldValues($post_id, $fieldname, 'string', $post_type);
+        $result = self::$instance->returnFieldValues($post_id, $fieldname, 'string', 'basic', $post_type);
         if(is_array($result)){
             $result = implode(', ', $result);
         }
@@ -120,26 +119,46 @@ class TEFunctions {
         $get_all_values = [];
         foreach($get_all_ucf_metakeys as $all_ucf_values){
             $get_ucf_metakey = explode('wp-smack-', $all_ucf_values['meta_key']);
-            $get_ucf_metavalue = self::$instance->returnFieldValues($post_id, $get_ucf_metakey[1], 'array', $post_type);
+            $get_ucf_metavalue = self::$instance->returnFieldValues($post_id, $get_ucf_metakey[1], 'array', 'basic', $post_type);
             $get_all_values[$get_ucf_metakey[1]] = $get_ucf_metavalue;
         } 
         return $get_all_values;
     }
 
-    public function returnFieldValues($post_id, $field, $return_type, $post_type = null){
+    public function returnFieldValues($post_id, $field, $return_type, $source = null, $post_type = null){
         global $wpdb;
 
-        if($post_type == 'term'){
-            $get_value = get_term_meta($post_id, 'wp-smack-'.$field, true);
+        if($source == 'basic'){
+            if($post_type == 'term'){
+                $get_value = get_term_meta($post_id, 'wp-smack-'.$field, true);
+            }
+            elseif($post_type == 'user'){
+                $get_value = get_user_meta($post_id, 'wp-smack-'.$field, true);
+            }
+            elseif($post_type == 'comment'){
+                $get_value = get_comment_meta($post_id, 'wp-smack-'.$field, true);
+            }
+            else{
+                $get_value = get_post_meta($post_id, 'wp-smack-'.$field, true);
+            }
         }
-        elseif($post_type == 'user'){
-            $get_value = get_user_meta($post_id, 'wp-smack-'.$field, true);
-        }
-        elseif($post_type == 'comment'){
-            $get_value = get_comment_meta($post_id, 'wp-smack-'.$field, true);
-        }
-        else{
-            $get_value = get_post_meta($post_id, 'wp-smack-'.$field, true);
+        elseif($source == 'group'){
+            $group_id = $wpdb->get_var("SELECT post_parent FROM {$wpdb->prefix}posts WHERE post_name = '$field' AND post_type = 'smack-field' ");
+            $get_group_name = $wpdb->get_var("SELECT post_excerpt FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'smack-field' ");
+            $field_meta_key = 'wp-smack-'. $get_group_name . '_' . $field;
+          
+            if($post_type == 'term'){
+                $get_value = get_term_meta($post_id, $field_meta_key, true);
+            }
+            elseif($post_type == 'user'){
+                $get_value = get_user_meta($post_id, $field_meta_key, true);
+            }
+            elseif($post_type == 'comment'){
+                $get_value = get_comment_meta($post_id, $field_meta_key, true);
+            }
+            else{
+                $get_value = get_post_meta($post_id, $field_meta_key, true);
+            }
         }
 
         if(empty($get_value)){
@@ -279,6 +298,41 @@ class TEFunctions {
             }
         }  
         return $get_value;
+    }
+
+    public static function check_rows($group_name){
+        global $wpdb;
+        $group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_excerpt = '$group_name' ");
+        $check_sub_fields = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $group_id ", ARRAY_A);
+        
+        if(!empty($check_sub_fields) && is_array($check_sub_fields)){
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
+
+    public function get_te_sub_field($field_name, $post_id = null){
+        $get_post_id_type = self::$instance->get_post_id_type($post_id);
+        $post_id = $get_post_id_type['post_id'];
+        $post_type = $get_post_id_type['post_type'];
+      
+        $result = self::$instance->returnFieldValues($post_id, $field_name, 'array', 'group', $post_type);
+        return $result;
+    }
+
+    public static function the_te_sub_field($fieldname, $post_id = null){
+
+        $get_post_id_type = self::$instance->get_post_id_type($post_id);
+        $post_id = $get_post_id_type['post_id'];
+        $post_type = $get_post_id_type['post_type'];
+       
+        $result = self::$instance->returnFieldValues($post_id, $fieldname, 'string', 'group', $post_type);
+        if(is_array($result)){
+            $result = implode(', ', $result);
+        }
+        echo $result;
     }
 }
 
