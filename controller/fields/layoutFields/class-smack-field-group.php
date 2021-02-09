@@ -25,15 +25,59 @@ class SmackFieldGroup
 	}
 
 	public function render_group_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $screen, $current_screen, $postID){
-        global $wpdb;
+		global $wpdb;
 		$sub_fields = $field['sub_fields'];
 		$extract_group_name = explode('wp-smack-', $smack_field_name);
-		
+		if($page_type == "post"){
+			?>
+				<div class="mb-3">
+					<label><b><?php echo $smack_field_label ?></b></label><br>
+					<div class="border col-md-12">
+						<?php
+							self::$instance->sub_group_fields_function($sub_fields,  $extract_group_name, $screen, $current_screen, $postID, $page_type);
+						?>
+					</div>
+				</div>
+			<?php 
+		} 	
+
+		if($page_type == "user" || $page_type == "taxonomy-edit"){
+			?>
+				<table class="form-table">
+					<tr>
+						<th>
+							<label><b><?php echo $smack_field_label ?></b></label>
+						</th>
+						<td>	
+							<div class="border col-md-12">
+								<?php
+									self::$instance->sub_group_fields_function($sub_fields,  $extract_group_name, $screen, $current_screen, $postID, 'post');
+								?>
+							</div>
+						</td>
+					</tr>
+				</table>
+			<?php 
+		}
+
+		if($page_type == "taxonomy"){
+			?>
+				<div class="mb-3">
+					<label><b><?php echo $smack_field_label ?></b></label>
+					<div class="border col-md-12">
+						<?php
+							self::$instance->sub_group_fields_function($sub_fields,  $extract_group_name, $screen, $current_screen, $postID, $page_type);
+						?>
+					</div>
+				</div>
+			<?php
+		}
+	}
+
+	public function sub_group_fields_function($sub_fields,  $extract_group_name, $screen, $current_screen, $postID, $page_type){
 		$temp = 0;
-		$sub_field_array = [];
 		foreach($sub_fields as $sub_field){
 			$field_name = "wp-smack-groupField--". $extract_group_name[1] ."--". $sub_field['name'];
-
 			$field_meta_key =  "wp-smack-". $extract_group_name[1]  . "_" .  $sub_field['name'];
 			if($screen == 'user'){
 				global $user_id;
@@ -47,21 +91,8 @@ class SmackFieldGroup
 				$field_value = get_post_meta( get_the_ID(), $field_meta_key, true );
 			}	
 		
-			$sub_field_array[$temp]['id'] = "tools-engine-innergroup-" . $sub_field['field_index'];
-			$sub_field_array[$temp]['data_params'] = self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_field['label'], $field_value, $postID, $sub_field, $page_type, 'via_group');
-		
+			self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_field['label'], $field_value, $postID, $sub_field, $page_type, 'via_post');
 			$temp++;
 		}
-
-        $group_id = "tools-engine-" . $field['field_index'];
-		
-		?><div 
-				id="<?php echo $group_id ?>"  
-				data-label="<?php echo $smack_field_label ?>" 
-				data-page-type="<?php echo $page_type ?>"
-                data-instructions="<?php echo $smack_field_instructions ?>"
-				data-subfields="<?php echo htmlspecialchars(json_encode($sub_field_array), ENT_QUOTES, 'UTF-8'); ?>">
-			</div>
-		<?php
 	}
 }
