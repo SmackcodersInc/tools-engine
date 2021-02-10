@@ -16,7 +16,7 @@ export default class SettingsIndex extends Component {
             showUpdateButtonBottom: this.props.showUpdateButtonBottom,
             loading: false,
             showFieldDetails: false,
-            active: "yes",
+            //active: "yes",
             // styleOptionValue: { label: "Standard (WP metabox)", value: "Standard (WP metabox)"},
             // positionOptionValue: {label: "Normal (after content)", value: "Normal (after content)"},
             // labelPlacementValue: { label: "Top aligned", value: "Top aligned" },
@@ -101,16 +101,16 @@ export default class SettingsIndex extends Component {
         } 
     }
 
-    checkActiveSettings(index) {
-        if(this.context.activeField == 1) {
-            this.state.active = "yes";
-            return true;
-        }
-        if(this.context.activeField == 0) {
-            this.state.active = "no";
-            return false;
-        }
-    }
+    // checkActiveSettings(index) {
+    //     if(this.context.activeField == 1) {
+    //         this.state.active = "yes";
+    //         return true;
+    //     }
+    //     if(this.context.activeField == 0) {
+    //         this.state.active = "no";
+    //         return false;
+    //     }
+    // }
 
     makeid(length) {
         var result           = '';
@@ -3134,7 +3134,7 @@ export default class SettingsIndex extends Component {
         formData.set('ultimate_smack_fields', JSON.stringify(this.state.firstData));
         formData.set('type_rule', (this.context.showBasicLocationComponent) ? "basic" : (this.context.showAdvancedLocationComponent) ? "advanced" : "" );
         formData.set('ultimate_field_group', (this.context.showBasicLocationComponent) ? JSON.stringify(this.basicRule) : (this.context.showAdvancedLocationComponent) ? JSON.stringify(this.locationObj) : "");
-        formData.set('active', (this.context.activeField.value === "Draft") ? true : false);
+        formData.set('active', this.context.activeField.value);
         formData.set('style', JSON.stringify(this.context.styleField));
         formData.set('position', JSON.stringify(this.context.positionField));
         formData.set('label_placement', JSON.stringify(this.context.labelPlacementField));
@@ -3191,17 +3191,18 @@ export default class SettingsIndex extends Component {
                         onClick={(event)=>{ 
                             this.publish(); 
                         }}>
-                            <div className= "d-flex">
+                        <div className= "d-flex">
                             <div className="mr-1">
-                            {(this.state.loading) && 
-                                <i
-                                    className="fa fa-spinner fa-spin"
-                                />}
+                                {(this.state.loading) && 
+                                    <i
+                                        className="fa fa-spinner fa-spin"
+                                    />
+                                }
                             </div>
                             <div>
-                            {(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}
+                                {(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}
                             </div>
-                            </div>
+                        </div>
                     </button> 
                     {/* <p className="float-right mt-2 mb-2 pt-1 pb-1 mr-3"
                         id="update-top" 
