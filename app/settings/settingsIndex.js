@@ -124,6 +124,7 @@ export default class SettingsIndex extends Component {
      
     async publish() {
         console.log("Inside Settings Section");
+        this.setState({ loading : true });
         var ref = window.location.href;        
        // var page = this.parseQueryString("?", ref);
        // console.log("Reference1", ref);
@@ -3151,7 +3152,7 @@ export default class SettingsIndex extends Component {
                 data: formData,
                 config: { headers: { 'Content-Type': 'multipart/form-data' } }
             });
-            
+            this.setState({ loading : false });
             if(response.status === 200 && response.data.success) {
                 console.log("Ajax Settings Response", response.data);
                 for(var i=0; i<response.data.fields.length; i++) {
@@ -3182,7 +3183,7 @@ export default class SettingsIndex extends Component {
     render() {
         return(
             (this.state.showUpdateButtonTop) ?
-               <div className="col-md-1 d-flex-row-reverse">
+               <div className="d-flex-row-reverse" style={{width:'90px'}}>
                     <button 
                         type="button"
                         id="update-top" 
@@ -3190,7 +3191,17 @@ export default class SettingsIndex extends Component {
                         onClick={(event)=>{ 
                             this.publish(); 
                         }}>
+                            <div className= "d-flex">
+                            <div className="mr-1">
+                            {(this.state.loading) && 
+                                <i
+                                    className="fa fa-spinner fa-spin"
+                                />}
+                            </div>
+                            <div>
                             {(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}
+                            </div>
+                            </div>
                     </button> 
                     {/* <p className="float-right mt-2 mb-2 pt-1 pb-1 mr-3"
                         id="update-top" 
@@ -3206,7 +3217,7 @@ export default class SettingsIndex extends Component {
                 </div>    
             : 
             (this.state.showActiveInactiveButton) ?            
-            <div className="col-md-2">
+            <div style={{width:'160px'}}>
                 <Select
                     options={this.context.activeOptions}
                     value={this.context.activeField}
