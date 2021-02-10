@@ -466,7 +466,7 @@ document.addEventListener('DOMContentLoaded', function() {
             )     
         }
 
-        if(divTagNames[i].id.includes("tools-engine-relational")) {
+        if(divTagNames[i].id.includes("tools-engine-relationship")) {
             ReactDOM.render(
                 <div className='relational-container'>
                     <ToastContainer
