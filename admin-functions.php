@@ -142,7 +142,9 @@ class Admin
 			'Tools Engine',
 			'Tools Engine', 
 			'manage_options', 
-			'edit.php?post_type=tools-engine'
+			'edit.php?post_type=tools-engine',
+			'',
+			plugins_url('assets/images/tools-engine-logo.png', __FILE__)
 			);
 		add_submenu_page('edit.php?post_type=tools-engine', 'Field Groups','Field Groups', "administrator", 'edit.php?post_type=tools-engine' );
 		add_submenu_page('edit.php?post_type=tools-engine', 'Add New','Add New', "administrator", 'post-new.php?post_type=tools-engine' );

@@ -855,9 +855,13 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <ImageComponent 
-                            imageFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                            imageFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                            imageFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                            // imageFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
+                            // imageFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                            // imageFieldId={document.getElementById(divTagNames[i].id).getAttribute('data-id')}
+                            // imageFieldUrl={document.getElementById(divTagNames[i].id).getAttribute('data-url')}
+                            // imageFieldHeight={document.getElementById(divTagNames[i].id).getAttribute('data-height')}
+                            // imageFieldWidth={document.getElementById(divTagNames[i].id).getAttribute('data-width')}
+                            imageFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
                         />
                     </AppProvider>
                             
