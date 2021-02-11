@@ -13,7 +13,7 @@ export default class WysiwygComponent extends Component {
             showAdvancedView: false,
             toggleDisplay: "no",
             showCloseField: false,
-            deletedCustomFieldStatus: false,
+            deletedCustomSubFieldStatus: false,
         },
         this.optionsToolBar = [
             {
@@ -35,20 +35,21 @@ export default class WysiwygComponent extends Component {
         ];
     }
 
-    async deleteCustomFields(deletedFieldIndex, fieldName){
+    async deleteCustomSubFields(deletedFieldIndex, fieldName){
         this.context.groupFields.map(
             (fields, index) => {
                 if(fields.field_index === deletedFieldIndex) {
-                    this.state.deletedCustomFieldStatus = true;
-                    this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                    this.state.deletedCustomSubFieldStatus = true;
+                    this.setState({deletedCustomSubFieldStatus: this.state.deletedCustomSubFieldStatus});
                 }
             }
         )
-        if(this.state.deletedCustomFieldStatus) {
+        if(this.state.deletedCustomSubFieldStatus) {
             var formData = new FormData();
-            formData.set('action', 'smack_delete_field');
+            formData.set('action', 'smack_delete_sub_field');
             formData.set('group_name', this.context.addNewFieldGroupName);
             formData.set('field_name', fieldName);
+            formData.set('type', 'group');
             try {
                 const response = await axios({
                     method: 'post',
@@ -106,7 +107,7 @@ export default class WysiwygComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                            this.deleteCustomFields(this.context.displayGroupComponents[this.props.wysiwygIndex].field_index, this.context.displayGroupComponents[this.props.wysiwygIndex].wysiwygName);
+                                            this.deleteCustomSubFields(this.context.displayGroupComponents[this.props.wysiwygIndex].field_index, this.context.displayGroupComponents[this.props.wysiwygIndex].wysiwygName);
                                             this.context.displayGroupComponents.splice(this.props.wysiwygIndex, 1); 
                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                         }
