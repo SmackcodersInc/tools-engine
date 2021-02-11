@@ -3282,10 +3282,11 @@ export default class Index extends Component {
                                     <LocationIndex/>
                                 </div>
                                 {(this.context.themeCode !== "") ?
-                                <div className={`row flex-column border rounded mt-2 ${(Object.keys(this.context.themeCode).length < 2) ? `scroll-theme-code-low` : `scroll-theme-code-actual`}`}>                               
+                                <div className="row flex-column border rounded mt-2">                               
                                     <div className="col-md-12 nopadding">
                                     <h5 className="text-center" style={{backgroundColor:"#00a699",color:"white"}}>Theme Code</h5>
                                     {/* <hr/> */}
+                                    <div className = {`${(Object.keys(this.context.themeCode).length < 2) ? `scroll-theme-code-low` : `scroll-theme-code-actual`}`}>
                                     {Object.keys(this.context.themeCode).map((themeCode, index) => {
                                         return(
                                             <div className="row col-md-12 nopadding">
@@ -3320,14 +3321,13 @@ export default class Index extends Component {
                                                 <div className="col-md-12" style={{backgroundColor: "#f6f6f6"}}>
                                                     
                                                     {this.context.themeCode[themeCode].split("\n").map((codeLine,key) => {
-                                                             console.log('theme codee', codeLine);
                                                             return(                                                                
                                                                 <div className="ml-2 d-flex"key={key}>
                                                                     <div className="ml-2 mr-2">
                                                                         {key+1}
                                                                     </div>
                                                                     <div className="border-right border-dark"></div>
-                                                                    <div className="ml-2" style={{fontWeight:"500", whiteSpace: "pre-wrap"}}>
+                                                                    <div className="ml-2" style={{fontWeight:"500"}}>
                                                                     {codeLine}
                                                                     </div>
                                                                 </div>
@@ -3340,6 +3340,7 @@ export default class Index extends Component {
                                             </div>                                                                                          
                                         )                                    
                                     })}
+                                    </div>
                                     </div>
                                 </div>
                                 : 

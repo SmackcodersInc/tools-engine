@@ -12,24 +12,25 @@ export default class RepeaterComponent extends Component {
             showCloseField: false,
             showSmartView: false,
             showAdvancedView: false,
-            deletedCustomFieldStatus: false,
+            deletedCustomSubFieldStatus: false,
         }
     }
 
-    async deleteCustomFields(deletedFieldIndex, fieldName){
+    async deleteCustomSubFields(deletedFieldIndex, fieldName){
         this.context.groupFields.map(
             (fields, index) => {
                 if(fields.field_index === deletedFieldIndex) {
-                    this.state.deletedCustomFieldStatus = true;
-                    this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                    this.state.deletedCustomSubFieldStatus = true;
+                    this.setState({deletedCustomSubFieldStatus: this.state.deletedCustomSubFieldStatus});
                 }
             }
         )
-        if(this.state.deletedCustomFieldStatus) {
+        if(this.state.deletedCustomSubFieldStatus) {
             var formData = new FormData();
-            formData.set('action', 'smack_delete_field');
+            formData.set('action', 'smack_delete_sub_field');
             formData.set('group_name', this.context.addNewFieldGroupName);
             formData.set('field_name', fieldName);
+            formData.set('type', 'group');
             try {
                 const response = await axios({
                     method: 'post',
@@ -90,7 +91,7 @@ export default class RepeaterComponent extends Component {
                         style={{cursor: "pointer"}} 
                         aria-hidden="true" 
                         onClick={(event) => {
-                                            this.deleteCustomFields(this.context.displayGroupComponents[this.props.repeaterFieldIndex].field_index, this.context.displayGroupComponents[this.props.repeaterFieldIndex].repeaterName);
+                                            this.deleteCustomSubFields(this.context.displayGroupComponents[this.props.repeaterFieldIndex].field_index, this.context.displayGroupComponents[this.props.repeaterFieldIndex].repeaterName);
                                             this.context.displayGroupComponents.splice(this.props.repeaterFieldIndex, 1); 
                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);                                    
                                         }
