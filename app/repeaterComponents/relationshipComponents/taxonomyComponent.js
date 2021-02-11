@@ -16,7 +16,7 @@ export default class TaxonomyComponent extends Component {
             saveTermsRelation: "no",
             loadTermsRelation: "no",
             conditionalLogic: "no",
-            deletedCustomFieldStatus: false,
+            deletedCustomSubFieldStatus: false,
         }
         // this.optionsRelationTaxonomy = [
         //     {
@@ -82,20 +82,21 @@ export default class TaxonomyComponent extends Component {
         }
     }
 
-    async deleteCustomFields(deletedFieldIndex, fieldName){
+    async deleteCustomSubFields(deletedFieldIndex, fieldName){
         this.context.groupFields.map(
             (fields, index) => {
                 if(fields.field_index === deletedFieldIndex) {
-                    this.state.deletedCustomFieldStatus = true;
-                    this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                    this.state.deletedCustomSubFieldStatus = true;
+                    this.setState({deletedCustomSubFieldStatus: this.state.deletedCustomSubFieldStatus});
                 }
             }
         )
-        if(this.state.deletedCustomFieldStatus) {
+        if(this.state.deletedCustomSubFieldStatus) {
             var formData = new FormData();
-            formData.set('action', 'smack_delete_field');
+            formData.set('action', 'smack_delete_sub_field');
             formData.set('group_name', this.context.addNewFieldGroupName);
             formData.set('field_name', fieldName);
+            formData.set('type', 'group');
             try {
                 const response = await axios({
                     method: 'post',
@@ -154,7 +155,7 @@ export default class TaxonomyComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                                this.deleteCustomFields(this.context.displayRepeaterComponents[this.props.taxonomyIndex].field_index, this.context.displayRepeaterComponents[this.props.taxonomyIndex].taxonomyName);
+                                                this.deleteCustomSubFields(this.context.displayRepeaterComponents[this.props.taxonomyIndex].field_index, this.context.displayRepeaterComponents[this.props.taxonomyIndex].taxonomyName);
                                                 this.context.displayRepeaterComponents.splice(this.props.taxonomyIndex, 1); 
                                                 this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
                                             }
