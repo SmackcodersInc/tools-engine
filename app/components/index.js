@@ -562,6 +562,8 @@ export default class Index extends Component {
         var page = this.parseQueryString("?", ref);
         console.log("Reference", page);
         if((page.post !== "") && (page.action === "edit")) {
+            this.context.activeOptions.push({"label": "Delete", "value": "Delete"});
+            this.context.setActiveOptions(this.context.activeOptions);
             this.sendPostIdAction(page.post, page.action);
         }
 
@@ -714,7 +716,9 @@ export default class Index extends Component {
             
             if(response.status === 200) {
                 console.log("Ajax Response", response.data);
-                this.context.setActiveField(response.data.active);
+                (response.data.active) ? 
+                    this.context.setActiveField({"label" : "Draft", "value": "Draft"}) :
+                    this.context.setActiveField({"label" : "Delete", "value": "Delete"})
                 this.context.setUrl(response.data.url);
                 this.context.fieldGroupNameStatus = response.data.success;                
                 this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);
@@ -1722,10 +1726,11 @@ export default class Index extends Component {
                                     <LocationIndex/>
                                 </div>
                                 {(this.context.themeCode !== "") ?
-                                <div className={`row flex-column border rounded mt-2 ${(Object.keys(this.context.themeCode).length < 2) ? `scroll-theme-code-low` : `scroll-theme-code-actual`}`}>                               
+                                <div className="row flex-column border rounded mt-2">                               
                                     <div className="col-md-12 nopadding">
                                     <h5 className="text-center" style={{backgroundColor:"#00a699",color:"white"}}>Theme Code</h5>
                                     {/* <hr/> */}
+                                    <div className = {`${(Object.keys(this.context.themeCode).length < 2) ? `scroll-theme-code-low` : `scroll-theme-code-actual`}`}>
                                     {Object.keys(this.context.themeCode).map((themeCode, index) => {
                                         return(
                                             <div className="row col-md-12 nopadding">
@@ -1779,6 +1784,7 @@ export default class Index extends Component {
                                             </div>                                                                                          
                                         )                                    
                                     })}
+                                    </div>
                                     </div>
                                 </div>
                                 : 
