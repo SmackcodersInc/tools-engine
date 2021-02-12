@@ -562,8 +562,6 @@ export default class Index extends Component {
         var page = this.parseQueryString("?", ref);
         console.log("Reference", page);
         if((page.post !== "") && (page.action === "edit")) {
-            this.context.activeOptions.push({"label": "Delete", "value": "Delete"});
-            this.context.setActiveOptions(this.context.activeOptions);
             this.sendPostIdAction(page.post, page.action);
         }
 
@@ -716,9 +714,7 @@ export default class Index extends Component {
             
             if(response.status === 200) {
                 console.log("Ajax Response", response.data);
-                (response.data.active) ? 
-                    this.context.setActiveField({"label" : "Draft", "value": "Draft"}) :
-                    this.context.setActiveField({"label" : "Delete", "value": "Delete"})
+                this.context.setActiveField(response.data.active);
                 this.context.setUrl(response.data.url);
                 this.context.fieldGroupNameStatus = response.data.success;                
                 this.context.setFieldGroupNameStatus(this.context.fieldGroupNameStatus);

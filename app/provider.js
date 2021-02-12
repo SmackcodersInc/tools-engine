@@ -174,7 +174,7 @@ export default class AppProviderFields extends Component {
       },
     ],
       
-    activeField:{label:"Publish",value:"Publish"},
+    activeField:1,
     styleField: { label: "Standard (WP metabox)", value: "Standard (WP metabox)" },
     positionField: {label: "Normal (after content)", value: "Normal (after content)"},
     labelPlacementField: { label: "Top aligned", value: "Top aligned" },
@@ -196,9 +196,6 @@ export default class AppProviderFields extends Component {
     categoriesField: false,
     tagsField: false,
     sendTrackbacksField: false,
-    activeOptions : [
-      {label: "Draft", value: "Draft"},
-    ],
 
     setAddNewFieldGroupName: (addNewFieldGroup) => {
       this.setState({addNewFieldGroupName: addNewFieldGroup})
@@ -341,9 +338,6 @@ export default class AppProviderFields extends Component {
     },
     setSendTrackbacksField: (sendTrackbacks) => {
       this.setState({sendTrackbacksField: sendTrackbacks});
-    },
-    setActiveOptions: (selectedOptions) => {
-      this.setState({activeOptions: selectedOptions});
     },
   };
 
