@@ -38,7 +38,7 @@ class SmackFieldUser
 		if($source == 'via_group'){
 			return $user_field_array;
 		}
-
+		
 		?><div 
 				id="<?php echo $users_id ?>" 
 				data-params="<?php echo htmlspecialchars(json_encode($user_field_array), ENT_QUOTES, 'UTF-8'); ?>" >

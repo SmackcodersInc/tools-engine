@@ -579,6 +579,10 @@ export default class ModalComponent extends Component {
 
             if(response.status === 200) {
                 console.log("Ajax Response", response.data);
+                this.context.setFieldGroupFields(response.data.fields);
+                this.context.addNewFieldGroupName = this.state.groupName;
+                this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName);
+
                 for(var i=0; i<response.data.fields.length; i++) {
                     console.log('data type', response.data.fields[i].type);
                     if(response.data.fields[i].type === "textfield") {
@@ -2104,7 +2108,7 @@ export default class ModalComponent extends Component {
                                                 </li>
                                                 <li class="nav-item">
                                                     {/* <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Accordion", "Tab", "Group"])}); }}>Layout</a> */}
-                                                    <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Group", "Repeater"])}); }}>Layout</a>
+                                                    <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message"])}); }}>Layout</a>
                                                 </li>
                                             </ul>
                                         </div>

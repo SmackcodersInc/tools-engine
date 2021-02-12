@@ -17,8 +17,13 @@ export default class EmailComponent extends Component {
     }
 
     async deleteCustomFields(deletedFieldIndex, fieldName){
+        console.log('inside delete');
+       
+      
         this.context.groupFields.map(
             (fields, index) => {
+                console.log('ifield_index',fields.field_index );
+                console.log('deletedFieldIndex',deletedFieldIndex);
                 if(fields.field_index === deletedFieldIndex) {
                     this.state.deletedCustomFieldStatus = true;
                     this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});

@@ -175,10 +175,11 @@ class UltimateFields
 		if( is_array($field) && !empty($field['_valid']) ) {
 			return $field;
 		}
-       
+
 		$field = wp_parse_args($field, array(
 			'ID'				=> 0,
-			'key'				=> sanitize_text_field($_POST['key']),
+			//'key'				=> sanitize_text_field($_POST['key']),
+			'key'				=> isset($_POST['key']) ? sanitize_text_field($_POST['key']) : '',
 			'label'				=> '',
 			'name'				=> '',
 			'prefix'			=> '',

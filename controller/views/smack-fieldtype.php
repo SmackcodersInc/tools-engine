@@ -44,7 +44,7 @@ class SmackFieldtype{
 		if( get_post_type($post_id) != 'tools-engine' ) {
 			return;
 		}
-    
+
         global $wpdb;
         $check_for_fields = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE post_parent = $post_id AND post_type = 'smack-field' ", ARRAY_A);
         if(!empty($check_for_fields)){

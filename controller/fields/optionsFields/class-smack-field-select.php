@@ -24,6 +24,7 @@ class SmackFieldSelect
 
 	public function render_select_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
 		$select_id = "tools-engine-" . $field['field_index'];
+		$current_screen = get_current_screen();
 		$get_choices = explode("\n", $field['choices']);
 
 		$temp = 0;
@@ -39,15 +40,16 @@ class SmackFieldSelect
 			}
 		}
 
+		$field_array = [];
 		$temps = 0;
-		if(!empty($smack_field_value)){
+		if(!empty($smack_field_value) && is_array($smack_field_value)){
 			foreach($smack_field_value as $field_value){
 				$field_array[$temps]['label'] = $field_value;
 				$field_array[$temps]['value'] = $field_value;
 				$temps++;
 			}
 		}
-
+		
 		$select_field_array = array(
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,

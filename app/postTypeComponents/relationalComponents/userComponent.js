@@ -12,7 +12,7 @@ export default class UserComponent extends Component {
     }
 
     render() {
-        {console.log("Inside User Field", this.state.userFieldData.field_value)}
+        {console.log("Inside User Field", this.state.userFieldData)}
     
         return(
           (this.state.userFieldData.field_pagetype === "post") ?
@@ -78,7 +78,7 @@ export default class UserComponent extends Component {
                     onChange={(value) => {this.state.userFieldData.field_value = value; this.setState({userFieldData: this.state.userFieldData}); }}
                     isMulti = {true}
                     //name={this.state.userFieldData.field_name}
-                    options={tthis.state.userFieldData.field_params}
+                    options={this.state.userFieldData.field_params}
                     value = {this.state.userFieldData.field_value}
                     className="basic-multi-select"
                     classNamePrefix="select"

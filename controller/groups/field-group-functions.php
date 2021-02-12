@@ -135,12 +135,18 @@ class FieldGroup
 		);
 	
 		$url = esc_url_raw($_POST['url']);
-		
 		$parse = parse_url($url, PHP_URL_QUERY);
 		$par = explode("=",$parse);
 		$par1 = explode("&",$par[1]);
 		$id = $par1[0];
-		$action = $par[2];
+
+		if(isset($par[2])){
+			$action = $par[2];
+		}
+		else{
+			$action = 'new';
+		}
+		
 		$grp = self::$instance->updateFieldGroup( $fieldGroup,$url,$id);
 		
 		$Id = $grp['ID'];
@@ -175,7 +181,8 @@ class FieldGroup
 							);
 						}
 						
-						if( !$newArray['parent'] ) {
+						// if( !$newArray['parent'] ) {
+						if( !isset($newArray['parent']) ) {
 							$newArray['parent'] = $Id;
 						}
 					}
@@ -514,9 +521,14 @@ class FieldGroup
 			$field = str_replace( "\\", "", $fields );
 			$field = json_decode( $field, true );
 		
-			$key=str_replace("\\","",sanitize_text_field($_POST['key']));
-			$key=json_decode($key,true);
-		
+			if(isset($_POST['key'])){
+				$key=str_replace("\\","",sanitize_text_field($_POST['key']));
+				$key=json_decode($key,true);
+			}
+			else{
+				$key = '';
+			}
+
 			for($i=0;$i<count($field);$i++){
 			
 				foreach ($field[$i] as $fieldkey1){
@@ -537,7 +549,7 @@ class FieldGroup
 							);
 						}
 						
-						if( !$newArray['parent'] ) {
+						if( !isset($newArray['parent'] )) {
 							$newArray['parent'] = $Id;
 						}
 					}
@@ -564,7 +576,7 @@ class FieldGroup
 		global $wpdb;
 		$group_name = sanitize_text_field($_POST['group_name']);
 		$field_name = sanitize_text_field($_POST['field_name']);
-	
+
 		$get_group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'tools-engine' AND post_title = '$group_name' ");
 		$get_field_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_group_id AND post_name = '$field_name' ");
 		wp_delete_post($get_field_id);

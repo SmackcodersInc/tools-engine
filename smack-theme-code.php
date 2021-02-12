@@ -39,22 +39,22 @@ class SmackThemeCode {
 
             if($get_content_details['type'] == 'image'){
                 $image_code = '';
-                if($get_content_details['return_format'][0]['imageId']){
+                if($get_content_details['return_format'][0]['imageArray']){
                     $image_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::get_te_field" . "( '" . $get_field['post_excerpt'] . "' ); ?>\n";
-                    $image_code .= "<?php $"."size = 'full'; ?>\n";
                     $image_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
-                    $image_code .= " <?php echo wp_get_attachment_image( $". $get_field['post_excerpt']. ", $" ."size ); ?>\n";
+                    $image_code .= "    <img src=\"<?php echo esc_url($". $get_field['post_excerpt']. "['url']); ?>\" alt=\"<?php echo esc_attr($". $get_field['post_excerpt']."['alt']); ?>\" />\n";
                     $image_code .= "<?php endif; ?>";
                 }
                 elseif($get_content_details['return_format'][1]['imageUrl']){
                     $image_code .= "<?php if ( \Smackcoders\TOOLSENGINE\TEFunctions::get_te_field( '".$get_field['post_excerpt']."' )) : ?>\n";
-                    $image_code .= " <img src=\"<?php \Smackcoders\TOOLSENGINE\TEFunctions::the_te_field( '". $get_field['post_excerpt'] ."'); ?>\" />\n";
+                    $image_code .= "    <img src=\"<?php \Smackcoders\TOOLSENGINE\TEFunctions::the_te_field( '". $get_field['post_excerpt'] ."'); ?>\" />\n";
                     $image_code .= "<?php endif; ?>";
                 }
                 else{
                     $image_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::get_te_field" . "( '" . $get_field['post_excerpt'] . "' ); ?>\n";
+                    $image_code .= "<?php $"."size = 'full'; ?>\n";
                     $image_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
-                    $image_code .= "  <img src=\"<?php echo esc_url($". $get_field['post_excerpt']. "['url']); ?>\" alt=\"<?php echo esc_attr($". $get_field['post_excerpt']."['alt']); ?>\" />\n";
+                    $image_code .= "    <?php echo wp_get_attachment_image( $". $get_field['post_excerpt']. ", $" ."size ); ?>\n";
                     $image_code .= "<?php endif; ?>";
                 }
                 $field_code[$get_field['post_title']] = $image_code;
@@ -62,22 +62,22 @@ class SmackThemeCode {
 
             if($get_content_details['type'] == 'file'){
                 $file_code = '';
-                if($get_content_details['return_format'][0]['fileId']){
+                if($get_content_details['return_format'][0]['fileArray']){
                     $file_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::get_te_field" . "( '" . $get_field['post_excerpt'] . "' ); ?>\n";
                     $file_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
-                    $file_code .= " <?php $"."url = wp_get_attachment_url( $". $get_field['post_excerpt']. " ); ?>\n";
-                    $file_code .= " <a href=\"<?php echo esc_url( $"."url ); ?>\">Download File</a>\n";
+                    $file_code .= "   <a href=\"<?php echo esc_url($". $get_field['post_excerpt']. "['url']); ?>\"><?php echo esc_html( $".$get_field['post_excerpt']."['filename']); ?></a>\n";
                     $file_code .= "<?php endif; ?>";
                 }
                 elseif($get_content_details['return_format'][1]['fileUrl']){
                     $file_code .= "<?php if ( \Smackcoders\TOOLSENGINE\TEFunctions::get_te_field( '".$get_field['post_excerpt']."' )) : ?>\n";
-                    $file_code .= " <a href=\"<?php \Smackcoders\TOOLSENGINE\TEFunctions::the_te_field( '". $get_field['post_excerpt'] ."'); ?>\">Download File</a>\n";
+                    $file_code .= "    <a href=\"<?php \Smackcoders\TOOLSENGINE\TEFunctions::the_te_field( '". $get_field['post_excerpt'] ."'); ?>\">Download File</a>\n";
                     $file_code .= "<?php endif; ?>";
                 }
                 else{
                     $file_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::get_te_field" . "( '" . $get_field['post_excerpt'] . "' ); ?>\n";
                     $file_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
-                    $file_code .= " <a href=\"<?php echo esc_url($". $get_field['post_excerpt']. "['url']); ?>\"><?php echo esc_html( $".$get_field['post_excerpt']."['filename']); ?></a>\n";
+                    $file_code .= "    <?php $"."url = wp_get_attachment_url( $". $get_field['post_excerpt']. " ); ?>\n";
+                    $file_code .= "    <a href=\"<?php echo esc_url( $"."url ); ?>\">Download File</a>\n";
                     $file_code .= "<?php endif; ?>";
                 }
                 $field_code[$get_field['post_title']] = $file_code;
@@ -87,9 +87,9 @@ class SmackThemeCode {
                 $choice_code = '';
                 $choice_code .= "<?php $" . $get_field['post_excerpt'] . "_values = \Smackcoders\TOOLSENGINE\TEFunctions::get_te_field" . "( '" . $get_field['post_excerpt'] . "' ); ?>\n";
                 $choice_code .= "<?php if ( $".$get_field['post_excerpt']."_values ) : ?>\n";
-                $choice_code .= " <?php foreach ( $".$get_field['post_excerpt']."_values as $". $get_field['post_excerpt']."_value ) : ?>\n";
-                $choice_code .= "  <?php echo esc_html( $".$get_field['post_excerpt']."_value ); ?>\n";
-                $choice_code .= " <?php endforeach; ?>\n";
+                $choice_code .= "   <?php foreach ( $".$get_field['post_excerpt']."_values as $". $get_field['post_excerpt']."_value ) : ?>\n";
+                $choice_code .= "       <?php echo esc_html( $".$get_field['post_excerpt']."_value ); ?>\n";
+                $choice_code .= "   <?php endforeach; ?>\n";
                 $choice_code .= "<?php endif; ?>";
 
                 $field_code[$get_field['post_title']] = $choice_code;
@@ -98,9 +98,9 @@ class SmackThemeCode {
             if($get_content_details['type'] == 'truefalse'){
                 $truefalse_code = '';
                 $truefalse_code .= "<?php if ( \Smackcoders\TOOLSENGINE\TEFunctions::get_te_field ( '" . $get_field['post_excerpt'] . "' ); == 1 ) : ?>\n";
-                $truefalse_code .= " <?php // echo 'true'; ?>\n";
+                $truefalse_code .= "    <?php // echo 'true'; ?>\n";
                 $truefalse_code .= "<?php else : ?>\n";
-                $truefalse_code .= " <?php // echo 'false'; ?>\n"; 
+                $truefalse_code .= "    <?php // echo 'false'; ?>\n"; 
                 $truefalse_code .= "<?php endif; ?>";
 
                 $field_code[$get_field['post_title']] = $truefalse_code;
@@ -110,7 +110,7 @@ class SmackThemeCode {
                 $link_code = '';
                 $link_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::get_te_field( '" . $get_field['post_excerpt'] . "' ); ?>\n";
                 $link_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
-                $link_code .= " <a href=\"<?php echo esc_url($". $get_field['post_excerpt'] ."['url'] ); ?>\" target=\"<?php echo esc_attr( $". $get_field['post_excerpt'] ."['target'] ); ?>\"><?php echo esc_html( ". $get_field['post_excerpt'] ."['title'] ); ?></a>\n";
+                $link_code .= "    <a href=\"<?php echo esc_url($". $get_field['post_excerpt'] ."['url'] ); ?>\" target=\"<?php echo esc_attr( $". $get_field['post_excerpt'] ."['target'] ); ?>\"><?php echo esc_html( ". $get_field['post_excerpt'] ."['title'] ); ?></a>\n";
                 $link_code .= "<?php endif; ?>";
 
                 $field_code[$get_field['post_title']] = $link_code;
@@ -120,7 +120,7 @@ class SmackThemeCode {
                 $pagelink_code = '';
                 $pagelink_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::get_te_field( '" . $get_field['post_excerpt'] . "' ); ?>\n";
                 $pagelink_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
-                $pagelink_code .= " <a href=\"<?php echo esc_url( $". $get_field['post_excerpt'] ."); ?>\"><?php echo esc_html( $". $get_field['post_excerpt'] ." ); ?></a>\n";
+                $pagelink_code .= "    <a href=\"<?php echo esc_url( $". $get_field['post_excerpt'] ."); ?>\"><?php echo esc_html( $". $get_field['post_excerpt'] ." ); ?></a>\n";
                 $pagelink_code .= "<?php endif; ?>";
 
                 $field_code[$get_field['post_title']] = $pagelink_code;
@@ -131,17 +131,17 @@ class SmackThemeCode {
                 if($get_content_details['return_format'][0]['userarray']){
                     $user_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::get_te_field( '" . $get_field['post_excerpt'] . "' ); ?>\n";
                     $user_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
-                    $user_code .= " <?php foreach ( $".$get_field['post_excerpt']." as $". $get_field['post_excerpt']."_value ) : ?>\n";
-                    $user_code .= "   <a href=\"<?php echo get_author_posts_url( $". $get_field['post_excerpt'] ."_value['ID'] ); ?>\"><?php echo esc_html( $". $get_field['post_excerpt'] ."_value['display_name'] ); ?></a>\n";
-                    $user_code .= " <?php endforeach; ?>\n";
+                    $user_code .= "    <?php foreach ( $".$get_field['post_excerpt']." as $". $get_field['post_excerpt']."_value ) : ?>\n";
+                    $user_code .= "        <a href=\"<?php echo get_author_posts_url( $". $get_field['post_excerpt'] ."_value['ID'] ); ?>\"><?php echo esc_html( $". $get_field['post_excerpt'] ."_value['display_name'] ); ?></a>\n";
+                    $user_code .= "    <?php endforeach; ?>\n";
                     $user_code .= "<?php endif; ?>";
                 }
                 elseif($get_content_details['return_format'][1]['userobject']){
                     $user_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::get_te_field( '" . $get_field['post_excerpt'] . "' ); ?>\n";
                     $user_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
-                    $user_code .= " <?php foreach ( $".$get_field['post_excerpt']." as $". $get_field['post_excerpt']."_value ) : ?>\n";
-                    $user_code .= "   <a href=\"<?php echo get_author_posts_url( $". $get_field['post_excerpt'] ."_value->ID ); ?>\"><?php echo esc_html( $". $get_field['post_excerpt'] ."_value->display_name ); ?></a>\n";
-                    $user_code .= " <?php endforeach; ?>\n";
+                    $user_code .= "    <?php foreach ( $".$get_field['post_excerpt']." as $". $get_field['post_excerpt']."_value ) : ?>\n";
+                    $user_code .= "        <a href=\"<?php echo get_author_posts_url( $". $get_field['post_excerpt'] ."_value->ID ); ?>\"><?php echo esc_html( $". $get_field['post_excerpt'] ."_value->display_name ); ?></a>\n";
+                    $user_code .= "    <?php endforeach; ?>\n";
                     $user_code .= "<?php endif; ?>";
                 }
                 else{

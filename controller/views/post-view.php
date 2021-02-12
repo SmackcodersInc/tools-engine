@@ -908,9 +908,9 @@ class PostView
 		$wrapper['class'] = str_replace( '_', '-', $wrapper['class'] );
 		$wrapper['class'] = str_replace( 'field-field-', 'field-', $wrapper['class'] );
 		
-		if( $field['wrapper'] ) {
-			$wrapper = self::$instance->smack_merge_attributes( $wrapper, $field['wrapper'] );
-		}
+		// if( $field['wrapper'] ) {
+		// 	$wrapper = self::$instance->smack_merge_attributes( $wrapper, $field['wrapper'] );
+		// }
 		
 		$width = self::$groupInst->extractVar( $wrapper, 'width' );
 		$wrapper = array_map( 'trim', $wrapper );

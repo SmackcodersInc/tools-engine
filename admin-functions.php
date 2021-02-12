@@ -219,14 +219,19 @@ class Admin
 		$posttype = [];
 		if(!empty($fieldGroups)){
 			foreach($fieldGroups as $fieldGroup){ 
-
+			
 				if($fieldGroup['type_rule'] == 'basic'){
 					foreach($fieldGroup['location'] as $field_groups_value){
 						foreach($field_groups_value as $field_group_key => $field_group_value){
-							if($field_group_key == 'posttype'){
+							if($field_group_key == 'postTypes'){
 								foreach($field_group_value as $post_type_field_group){
 									if($post_type_field_group['selected']){
-										$posttype[] = $post_type_field_group['label'];
+										if($post_type_field_group['label'] == 'All'){
+											$locationInst = LocationRule::getInstance();
+											$posttype = $locationInst->getAllPostTypes([]);
+										}else{
+											$posttype[] = $post_type_field_group['label'];
+										}
 									}
 								}
 							}
@@ -251,7 +256,7 @@ class Admin
 				}
 			}
 		}
-		
+
 		$acceptable_screens_arr = array_merge($acceptable_screens, $posttype);
 	
 		if($this->pluginScreenHookSuffix == $screen->id || in_array($screen->id, $acceptable_screens_arr) ){

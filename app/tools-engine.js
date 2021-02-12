@@ -366,12 +366,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <UserComponent 
-                        userFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                        userFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                        userFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
-                        userFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
-                        userFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                        userFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                        userFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')} 
                         />
                     </AppProvider>
                             
@@ -397,13 +392,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     />  
                             
                     <AppProvider>
-                        <TaxonomyComponent 
-                        taxonomyFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                        taxonomyFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                        taxonomyFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
-                        taxonomyFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
-                        taxonomyFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                        taxonomyFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                        <TaxonomyComponent
+                        taxonomyFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')} 
                         />
                     </AppProvider>
                             
@@ -472,9 +462,9 @@ document.addEventListener('DOMContentLoaded', function() {
             )     
         }
 
-        if(divTagNames[i].id.includes("tools-engine-relational")) {
+        if(divTagNames[i].id.includes("tools-engine-relationship")) {
             ReactDOM.render(
-                <div className='relational-container'>
+                <div className='relationship-container'>
                     <ToastContainer
                         position='top-right'
                         autoClose={4000}
