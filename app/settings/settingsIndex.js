@@ -3137,7 +3137,7 @@ export default class SettingsIndex extends Component {
         formData.set('ultimate_smack_fields', JSON.stringify(this.state.firstData));
         formData.set('type_rule', (this.context.showBasicLocationComponent) ? "basic" : (this.context.showAdvancedLocationComponent) ? "advanced" : "" );
         formData.set('ultimate_field_group', (this.context.showBasicLocationComponent) ? JSON.stringify(this.basicRule) : (this.context.showAdvancedLocationComponent) ? JSON.stringify(this.locationObj) : "");
-        formData.set('active', this.context.activeField.value);
+        formData.set('active', this.context.activeField);
         formData.set('style', JSON.stringify(this.context.styleField));
         formData.set('position', JSON.stringify(this.context.positionField));
         formData.set('label_placement', JSON.stringify(this.context.labelPlacementField));
@@ -3211,17 +3211,34 @@ export default class SettingsIndex extends Component {
             : 
             (this.state.showActiveInactiveButton) ?            
             <div style={{width:'160px'}}>
-                <Select
-                    options={this.context.activeOptions}
-                    value={this.context.activeField}
-                    onChange={(value)=>{
-                                        this.context.activeField = value;
-                                        this.context.setActiveField(this.context.activeField);
+                <div className="btn-group" role="group" aria-label="Basic example" style={{height: "30px"}}>
+                    <button 
+                        type="button" 
+                        class="btn btn-secondary py-1"
+                        style={{backgroundColor: (this.context.activeField) ? "rgb(185, 15, 15)" : "lightgray", color: "white"}}
+                        value={ this.context.activeField }
+                        onClick={(event)=>{
+                                        this.context.setActiveField(true);
+                                        console.log("Display inside active", this.context.activeField);
+                                    }                                    
+                                }
+                    >
+                        Active
+                    </button>
+                    <button 
+                        type="button" 
+                        className="btn btn-secondary py-1"
+                        style={{backgroundColor: (!this.context.activeField) ? "rgb(185, 15, 15)" : "lightgray", color: "white"}}
+                        onClick={(event)=>{
+                                        this.context.setActiveField(false);
                                         console.log("Display inside active", this.context.activeField);
                                     } 
-                            }
-                >
-                </Select>
+                                    
+                                }
+                    >
+                        Inactive
+                    </button>
+                </div>
             </div>
             : 
             (this.state.showUpdateButtonBottom) ?
