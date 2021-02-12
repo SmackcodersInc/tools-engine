@@ -339,6 +339,7 @@ class FieldGroup
 		}
 	
 		$get_group_status = $wpdb->get_var("SELECT post_status FROM {$wpdb->prefix}posts WHERE ID = $id ");
+		error_log(print_r(array('url' => $get_group_status), true), 3, '/var/log/mani.log');
 		if($get_group_status == 'publish'){
 			$active_status = 'Publish';
 		}

@@ -3134,7 +3134,7 @@ export default class SettingsIndex extends Component {
         formData.set('ultimate_smack_fields', JSON.stringify(this.state.firstData));
         formData.set('type_rule', (this.context.showBasicLocationComponent) ? "basic" : (this.context.showAdvancedLocationComponent) ? "advanced" : "" );
         formData.set('ultimate_field_group', (this.context.showBasicLocationComponent) ? JSON.stringify(this.basicRule) : (this.context.showAdvancedLocationComponent) ? JSON.stringify(this.locationObj) : "");
-        formData.set('active', this.context.activeField.value);
+        formData.set('active',(this.context.activeField.value === "Draft" ? "Draft":  this.context.activeField.value === "Delete" ? "Delete" : "Publish"));
         formData.set('style', JSON.stringify(this.context.styleField));
         formData.set('position', JSON.stringify(this.context.positionField));
         formData.set('label_placement', JSON.stringify(this.context.labelPlacementField));
@@ -3172,7 +3172,9 @@ export default class SettingsIndex extends Component {
                 this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName);                
             }
             else {
-                toast.error(response.data.message);
+                this.context.url = response.data.url;
+                this.context.setUrl(this.context.url);
+                ((this.context.url) ? window.open(this.context.url,"_self") : toast.error(response.data.message));
             }
         }
         catch (e) {
