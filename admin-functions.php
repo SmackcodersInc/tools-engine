@@ -43,10 +43,9 @@ class Admin
 	 * Admin Hooks
 	 */
 	public function doHooks(){
-
-		add_action('admin_menu', array($this,'addpluginAdminmenu'));
 		add_action('init',	array(self::$instance, 'register_post_types'), 5);
 		add_action( 'init', array(self::$instance, 'register_post_status'), 5 );
+		add_action('admin_menu', array($this,'addpluginAdminmenu'));
 		add_action('current_screen',array(self::$instance, 'current_screen'));
 		add_action('admin_enqueue_scripts',array($this,'enqueueAdminScripts'));
 
@@ -142,14 +141,12 @@ class Admin
 			'Tools Engine',
 			'Tools Engine', 
 			'manage_options', 
-			'edit.php?post_type=tools-engine'
+			'edit.php?post_type=tools-engine',
+			'',
+			plugins_url('assets/images/tools-engine-logo.png', __FILE__)
 			);
 		add_submenu_page('edit.php?post_type=tools-engine', 'Field Groups','Field Groups', "administrator", 'edit.php?post_type=tools-engine' );
 		add_submenu_page('edit.php?post_type=tools-engine', 'Add New','Add New', "administrator", 'post-new.php?post_type=tools-engine' );
-	}
-
-	public function display_plugin_admin_page(){
-		wp_redirect(admin_url(). 'edit.php?post_type=tools-engine');
 	}
 
 	public function current_screen() {

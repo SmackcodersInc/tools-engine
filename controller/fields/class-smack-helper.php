@@ -338,28 +338,28 @@ class SmackFieldHelper
 			$field_result = self::$smackTaxonomyInst->render_taxonomy_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
 		}
 		if($field['type']== 'image'){
-			$field_result = self::$smackImageInst->render_image_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+			self::$smackImageInst->render_image_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type);
 		}
 		if($field['type']== 'gallery'){
-			$field_result = self::$smackGalleryInst->render_gallery_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+			self::$smackGalleryInst->render_gallery_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type);
 		}
 		if($field['type'] == 'file'){
-			$field_result = self::$smackFileInst->render_file_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+			self::$smackFileInst->render_file_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type);
 		}
 		if($field['type'] == 'wysiwyg'){
-			$field_result = self::$smackSiwygInst->render_siwyg_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+			self::$smackSiwygInst->render_siwyg_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type);
 		}
 		if($field['type']=='oEmbed'){
-			$field_result = self::$smackEmbedInst->render_embed_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions']);
+			self::$smackEmbedInst->render_embed_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type);
 		}
 		if($field['type'] == 'link'){
-			$field_result = self::$smackLinkInst->render_link_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type);
+			$field_result = self::$smackLinkInst->render_link_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
 		}
 		if($field['type'] == 'relationship'){
-			$field_result = self::$smackRelationshipInst->render_relationship_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type);
+			$field_result = self::$smackRelationshipInst->render_relationship_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
 		}
 		if($field['type'] == 'message'){
-			$field_result = self::$smackMessageInst->render_message_field($field, $smack_field_label, $page_type);
+			$field_result = self::$smackMessageInst->render_message_field($field, $smack_field_label, $page_type, $source);
 		}
 
 		if($source == 'via_group'){

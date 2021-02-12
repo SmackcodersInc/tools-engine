@@ -27,7 +27,7 @@ class SmackFieldEmbed
 		return self::$instance;
 	}
 
-	public function render_embed_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions){
+	public function render_embed_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
 	
 		$oembed_width = isset($field['embed_size'][0]['width']) ? $field['embed_size'][0]['width'] : 640;
 		$oembed_height = isset($field['embed_size'][0]['height']) ? $field['embed_size'][0]['height'] : 320;

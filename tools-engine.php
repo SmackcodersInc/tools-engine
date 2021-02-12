@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Tools Engine.
  *
@@ -127,7 +126,7 @@ function remove_row_actions( $actions, $post )
         unset( $actions['Quick Edit'] );
 		unset( $actions['inline hide-if-no-js'] );
 
-		$get_edit_data = $actions['edit'];
+		//$get_edit_data = $actions['edit'];
 		$get_post_id = $post->ID;
 		$actions['Duplicate'] = '<a href="#" title="" onclick="theFunction('.$get_post_id.');" rel="permalink">Duplicate</a>';
 		

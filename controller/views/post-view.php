@@ -964,7 +964,7 @@ class PostView
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
 
 		// return if tools engine publish / update is clicked
-		if(sanitize_text_field($_POST['action']) == 'saveFields'){
+		if(isset($_POST['action']) && sanitize_text_field($_POST['action']) == 'saveFields'){
 			return;
 		}
 	

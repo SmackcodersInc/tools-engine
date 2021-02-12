@@ -22,8 +22,7 @@ class SmackFieldDate
 		return self::$instance;
 	}
 
-	public function render_date_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
-		//$datepicker_id = "tools-engine-datepicker-" . $field['key'];
+	public function render_date_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
 		$datepicker_id = "tools-engine-" . $field['field_index'];
 
 		if(!empty($field['display_format']) && !empty($smack_field_value)){ 
