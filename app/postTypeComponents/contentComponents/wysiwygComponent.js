@@ -13,7 +13,7 @@ export default class WysiwygComponent extends Component {
     }
 
     componentDidMount() {
-        this.siwygFunction();
+       // this.siwygFunction();
     }
 
     async siwygFunction() {

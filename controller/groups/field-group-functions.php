@@ -51,24 +51,30 @@ class FieldGroup
 		add_action('wp_ajax_smack_delete_field',array(self::$instance,'smack_delete_field'));
 		add_action('wp_ajax_ultimate_group_field',array(self::$instance,'ultimate_group_field'));
 
-		add_action('wp_ajax_test_function',array(self::$instance, 'test_function'));
+		add_action('wp_ajax_smack_delete_sub_field',array(self::$instance, 'smack_delete_subfield'));
 	}
-	
-
-	public function test_function(){
-		//echo '<label><b><Chandini</b></label>';
-		echo htmlspecialchars('<label><b><Chandini</b></label>');
-		// $response['success'] = true;
-		// $response['data'] = htmlspecialchars('<label><b><Chandini</b></label>');
-		// //$response['data'] = "<label><b><Chandini</b></label>";
-		// echo wp_json_encode($response);
-		wp_die();
-	}
-
 
 	public static function postSave($post_id){
-
 		global $wpdb;
+
+		if(sanitize_text_field($_POST['active']) == 'Delete'){
+			$group_name = sanitize_text_field($_POST['field_group_name']);
+			$get_group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'tools-engine' AND post_title = '$group_name' ");
+			$check_for_fields = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE post_parent = $get_group_id AND post_type = 'smack-field' ", ARRAY_A);
+			if(!empty($check_for_fields)){
+				foreach($check_for_fields as $fields){
+					wp_trash_post($fields['ID']);
+				}
+			}
+			wp_trash_post($get_group_id);
+			// wp_redirect(admin_url(). 'edit.php?post_type=tools-engine');
+			
+			$response['success'] = false;
+			$response['url'] = admin_url(). 'edit.php?post_type=tools-engine';
+			echo wp_json_encode($response);
+			wp_die();
+		}
+
 		$location = str_replace( "\\", "", sanitize_text_field($_POST['ultimate_field_group']));
 		$location = json_decode($location,true);
 		$position = wp_unslash(sanitize_text_field($_POST['position']));
@@ -244,7 +250,6 @@ class FieldGroup
 	   	$result['location']=$grp['location'];
 		$result['url']=$url;	
 		$result['code'] = self::$themeCodeInst->smack_theme_code($grp['ID']);
-
 		echo wp_json_encode($result);
 		wp_die();			
 	}
@@ -261,7 +266,8 @@ class FieldGroup
 		if(is_numeric($id)){
 			$save = array(
 				'ID'			=> $id,
-				'post_status'	=> $field_group['active'] == 'true' ? 'publish' : 'smack-disabled',
+				//'post_status'	=> $field_group['active'] == 'true' ? 'publish' : 'smack-disabled',
+				'post_status'	=> $field_group['active'] == 'Publish' ? 'publish' : 'smack-disabled',
 				'post_type'		=> 'tools-engine',
 				'post_title'	=> $field_group['title'],
 				'post_name'		=> $field_group['key'],
@@ -275,7 +281,8 @@ class FieldGroup
 		else{
 			$save = array(
 				'ID'			=> $field_group['ID'],
-				'post_status'	=> $field_group['active'] ? 'publish' : 'smack-disabled',
+				// 'post_status'	=> $field_group['active'] ? 'publish' : 'smack-disabled',
+				'post_status'	=> $field_group['active'] == 'Publish' ? 'publish' : 'smack-disabled',
 				'post_type'		=> 'tools-engine',
 				'post_title'	=> $field_group['title'],
 				'post_name'		=> $field_group['key'],
@@ -331,22 +338,30 @@ class FieldGroup
 			}
 		}
 	
+		$get_group_status = $wpdb->get_var("SELECT post_status FROM {$wpdb->prefix}posts WHERE ID = $id ");
+		if($get_group_status == 'publish'){
+			$active_status = 'Publish';
+		}
+		elseif($get_group_status == 'smack-disabled'){
+			$active_status = 'Draft';
+		}
+
 		$result['post_title']=$fieldgrp_title;
-		$result['fields']=$fields;
-		$result['location']=$fieldGroup['location'];
-		$result['active']=$fieldGroup['active'];
-		$result['style']=$fieldGroup['style'];
-		$result['position']=$fieldGroup['position'];
-		$result['label_placement']=$fieldGroup['label_placement'];
-		$result['instruction_placement']=$fieldGroup['instruction_placement'];
-		$result['menu_order']=$fieldGroup['menu_order'];
-		$result['description']=$fieldGroup['description'];
-		$result['type_rule']=$fieldGroup['type_rule'];
-		$result['hide_on_screen']=$fieldGroup['hide_on_screen'];
-		$result['key']=$fieldGroup['key'];
+		$result['fields'] = $fields;
+		$result['location'] = $fieldGroup['location'];
+		// $result['active']=$fieldGroup['active'];
+		$result['active'] = $active_status;
+		$result['style'] = $fieldGroup['style'];
+		$result['position'] = $fieldGroup['position'];
+		$result['label_placement'] = $fieldGroup['label_placement'];
+		$result['instruction_placement'] = $fieldGroup['instruction_placement'];
+		$result['menu_order'] = $fieldGroup['menu_order'];
+		$result['description'] = $fieldGroup['description'];
+		$result['type_rule'] = $fieldGroup['type_rule'];
+		$result['hide_on_screen'] = $fieldGroup['hide_on_screen'];
+		$result['key'] = $fieldGroup['key'];
 		//$result['url']=$url;
 		$result['code'] = self::$themeCodeInst->smack_theme_code($id);
-	
 		echo wp_json_encode($result);
 		wp_die();		
 	}
@@ -581,6 +596,20 @@ class FieldGroup
 	
 		$get_group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'tools-engine' AND post_title = '$group_name' ");
 		$get_field_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_group_id AND post_name = '$field_name' ");
+		wp_delete_post($get_field_id);
+
+		$result['success'] = true;
+		echo wp_json_encode($result);
+		wp_die();
+	}
+
+	public function smack_delete_subfield(){
+		global $wpdb;
+		$group_name = sanitize_text_field($_POST['group_name']);
+		$field_name = sanitize_text_field($_POST['field_name']);
+	
+		$get_group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'tools-engine' AND post_title = '$group_name' ");
+		$get_field_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_name = '$field_name' ");
 		wp_delete_post($get_field_id);
 
 		$result['success'] = true;
