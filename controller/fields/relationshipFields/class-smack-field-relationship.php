@@ -43,7 +43,8 @@ class SmackFieldRelationship
 		}
 
 		$temps = 0;
-		if(!empty($smack_field_value)){
+		$field_arr = [];
+		if(!empty($smack_field_value) && is_array($smack_field_value)){
 			global $wpdb;
 			foreach($smack_field_value as $field_value){
 				$get_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $field_value");
@@ -52,10 +53,7 @@ class SmackFieldRelationship
 				$temps++;
 			}
 		}
-		else{
-			$field_arr = [];
-		}
-
+	
 		$smack_relationship_maximum_posts = 0;
 		//$smack_relationship_minimum_posts = 0;
 		if(!empty($field['maximum_posts'])){

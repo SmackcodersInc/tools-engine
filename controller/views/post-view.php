@@ -980,6 +980,7 @@ class PostView
 	}
 
 	public function saveFieldsMeta($post_id, $type){
+	
 		global $wpdb;
 		$get_array_keys = array_keys($_POST);
 	

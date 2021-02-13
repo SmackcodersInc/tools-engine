@@ -207,6 +207,22 @@ export default class CheckboxComponent extends Component {
                             />
                             <br></br>
                         </div> 
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto"><b>Choices</b></label>
+                            <textarea 
+                                        className="form-control col-md-8" 
+                                        id="checkoxTextarea2" 
+                                        rows="3"
+                                        value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxChoices"] } 
+                                        placeholder="Enter each choice on a new line."
+                                        onChange={(event)=> {
+                                                                this.context.displayComponents[this.props.checkboxIndex]["checkboxChoices"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                            }
+                                                }
+                            />
+                        </div>
                         <span>------------------Advanced </span>
                             {(!this.state.showAdvancedView) ?
                                 <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
@@ -238,22 +254,6 @@ export default class CheckboxComponent extends Component {
                                                     } 
                                 />
                                 <br></br>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Choices</b></label>
-                                <textarea 
-                                            className="form-control col-md-8" 
-                                            id="checkoxTextarea2" 
-                                            rows="3"
-                                            value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxChoices"] } 
-                                            placeholder="Enter each choice on a new line."
-                                            onChange={(event)=> {
-                                                                    this.context.displayComponents[this.props.checkboxIndex]["checkboxChoices"] = event.target.value; 
-                                                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents);
-                                                                }
-                                                    }
-                                />
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Allow 'custom' values to be added</b></label>

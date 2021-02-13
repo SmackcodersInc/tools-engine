@@ -32,7 +32,8 @@ export default class ColorPickerComponent extends Component {
                 <div>
                     <input type="text" className="colorpicker-color" style={{backgroundColor: this.state.colorFieldData.field_value}}/>
                     <button className="colorpicker-select-button" type="button" onClick={(event)=>{this.setState({showColorPicker: true}); }}>Select Color</button>               
-
+                    <input type="hidden" id="color-hidden" name={this.state.colorFieldData.field_name}  value={this.state.colorFieldData.field_value}></input>
+                    
                     { (this.state.showColorPicker) ? 
                         <>
                             <input className="colorpicker-text ml-2" type="text" name={this.state.colorFieldData.field_name} value={this.state.colorFieldData.field_value}/><br></br>
@@ -59,7 +60,8 @@ export default class ColorPickerComponent extends Component {
                     <td>
                         <input type="text" style={{backgroundColor: this.state.colorFieldData.field_value, position: 'inherit', width:'5%'}}/>
                         <button className="colorpicker-select-button ml-2" type="button" style={{height:'30px'}} onClick={(event)=>{this.setState({showColorPicker: true}); }}>Select Color</button>                
-                 
+                        <input type="hidden" id="color-hidden" name={this.state.colorFieldData.field_name}  value={this.state.colorFieldData.field_value}></input>
+                    
                         { (this.state.showColorPicker) ? 
                             <>
                                 {/* <input className="colorpicker-text ml-5" type="text" name={this.state.colorFieldData.field_name} value={this.state.colorFieldData.field_value}/> */}
@@ -87,7 +89,7 @@ export default class ColorPickerComponent extends Component {
                 <div>
                     <input type="text" className="colorpicker-color" style={{backgroundColor: this.state.colorFieldData.field_value, height:'25px'}}/>
                     <button className="colorpicker-select-button" type="button" style={{marginLeft:'50px'}} onClick={(event)=>{this.setState({showColorPicker: true}); }}>Select Color</button>               
-                
+                    <input type="hidden" id="color-hidden" name={this.state.colorFieldData.field_name}  value={this.state.colorFieldData.field_value}></input>
 
                 { (this.state.showColorPicker) ? 
                     <>
@@ -115,7 +117,7 @@ export default class ColorPickerComponent extends Component {
                     <td>
                         <input type="text" style={{backgroundColor: this.state.colorFieldData.field_value, position: 'inherit', width:'5%'}}/>
                         <button className="colorpicker-select-button ml-2" type="button" style={{marginLeft: 'inherit'}} onClick={(event)=>{this.setState({showColorPicker: true}); }}>Select Color</button>                
-                 
+                        <input type="hidden" id="color-hidden" name={this.state.colorFieldData.field_name}  value={this.state.colorFieldData.field_value}></input>
                   
                         { (this.state.showColorPicker) ? 
                             <>
