@@ -2,8 +2,8 @@
 Contributors: smackcoders, smacksupport
 Requires at least: 5.0 
 Tested up to: 5.6
-Stable tag: 1.0
-Version: 1.0
+Stable tag: 1.0.1
+Version: 1.0.1
 Requires PHP: 5.2.4
 Author: smackcoders
 Author URI: http://profiles.wordpress.org/smackcoders/
@@ -16,6 +16,10 @@ Simple and powerful tool to create custom fields for any post type in WordPress.
 Tools engine provides an easy to use interface for registering and managing custom fields for your website.
 
 Fields can be added all over WP including posts, users, taxonomy terms and even custom post types.
+
+* How to Create Custom Fields in Tools Engine Plugin
+
+ [youtube https://youtu.be/U4T1dZzC-FU]
 
 = Highlights = 
 
@@ -75,6 +79,10 @@ We have group of fields that you can build the perfect content structure for you
 * You can add shortcode to anywhere under page or post content, gutenberg shrotcode block or page builder shortcode element or sidebar widgets.
 * Example - [toolsengine field='field_name']
 
+= HELPFUL LINKS =
+
+[Documentation](https://www.smackcoders.com/documentation/tools-engine/all-in-one-custom-fields?utm_source=web&utm_medium=wp_org&utm_campaign=readme)
+
 == Screenshots ==
 
 1. Add new custom fields under field group.
@@ -89,9 +97,13 @@ We have group of fields that you can build the perfect content structure for you
 * Initial beta release version.
 = 1.0 =
 * Initial release version with UI Modifications.
+= 1.0.1 =
+* Updated Documentation, Video Links in readme.
 
 == Upgrade Notice ==
 = 0.1 =
 * Initial beta release of plugin.
 = 1.0 =
 * Initial release of plugin.
+= 1.0.1 =
+* Upgrade now for latest updates.
