@@ -33,6 +33,7 @@ import TimePickerComponent  from './postTypeComponents/jqueryComponents/timePick
 import ColorPickerComponent  from './postTypeComponents/jqueryComponents/colorPickerComponent.js'
 import WysiwygComponent  from './postTypeComponents/contentComponents/wysiwygComponent.js'
 import ImageComponent  from './postTypeComponents/contentComponents/imageComponent.js'
+import FileComponent  from './postTypeComponents/contentComponents/fileComponent.js'
 import GalleryComponent  from './postTypeComponents/contentComponents/galleryComponent.js'
 import MessageComponent  from './postTypeComponents/layoutComponents/messageComponent.js'
 import ModalComponent  from './components/modalComponents/modalComponent.js'
@@ -887,5 +888,31 @@ document.addEventListener('DOMContentLoaded', function() {
             )     
         }
 
+        if(divTagNames[i].id.includes("tools-engine-file")) {
+            ReactDOM.render(
+                <div className='file-container'>
+                    <ToastContainer
+                        position='top-right'
+                        autoClose={4000}
+                        hideProgressBar
+                        newestOnTop
+                        closeOnClick
+                        rtl={false}
+                        pauseOnVisibilityChange
+                        draggable
+                        pauseOnHover
+                    />  
+                            
+                    <AppProvider>
+                        <FileComponent 
+                            fileFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        />
+                    </AppProvider>
+                            
+                </div>,
+    
+                document.getElementById(divTagNames[i].id) 
+            )     
+        }
     }
 });

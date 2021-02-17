@@ -28,6 +28,9 @@ export default class ImageComponent extends Component {
                 text: 'Select',
             },
             multiple: false, // Set to true to allow multiple files to be selected  
+            library: {
+                type: test.state.imageFieldData.file_types
+            },
         })
 
         frame.on('select', function() {

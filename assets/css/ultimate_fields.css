@@ -351,3 +351,36 @@ Author: Jebakumar Gomer Rajadurai
   right:0;
   margin: 10px;
 }
+
+.file-info {
+  padding: 10px;
+  margin-left: 69px;
+}
+
+.file-icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  padding: 10px;
+  background: #F1F1F1;
+  border-right: #d5d9dd solid 1px;
+}
+
+.file-info p {
+  margin: 0 0 2px;
+  font-size: 13px;
+  line-height: 1.4em;
+  word-break: break-all;
+}
+
+.file-wrap {
+  position: relative;
+  margin: 0;
+  padding: 10px 30px;
+  border-top: #EEEEEE solid 1px;
+}
+
+.file-close {
+  float: right;
+}

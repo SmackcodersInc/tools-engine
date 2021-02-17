@@ -76,6 +76,7 @@ class SmackFieldImage
 			'field_instructions' => $smack_field_instructions,
 			'field_width' => $image_width,
 			'field_height' => $image_height,
+			'file_types' => $image_file_types,
 			'field_pagetype' => $page_type,
 		);
 
