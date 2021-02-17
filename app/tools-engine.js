@@ -33,6 +33,7 @@ import TimePickerComponent  from './postTypeComponents/jqueryComponents/timePick
 import ColorPickerComponent  from './postTypeComponents/jqueryComponents/colorPickerComponent.js'
 import WysiwygComponent  from './postTypeComponents/contentComponents/wysiwygComponent.js'
 import ImageComponent  from './postTypeComponents/contentComponents/imageComponent.js'
+import GalleryComponent  from './postTypeComponents/contentComponents/galleryComponent.js'
 import MessageComponent  from './postTypeComponents/layoutComponents/messageComponent.js'
 import ModalComponent  from './components/modalComponents/modalComponent.js'
 import GroupComponent  from './postTypeComponents/layoutComponents/groupComponent.js'
@@ -392,12 +393,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     <AppProvider>
                         <TaxonomyComponent 
                         taxonomyFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')} 
-                        // taxonomyFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                        // taxonomyFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                        // taxonomyFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
-                        // taxonomyFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
-                        // taxonomyFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                        // taxonomyFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>
                             
@@ -468,7 +463,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if(divTagNames[i].id.includes("tools-engine-relationship")) {
             ReactDOM.render(
-                <div className='relational-container'>
+                <div className='relationship-container'>
                     <ToastContainer
                         position='top-right'
                         autoClose={4000}
@@ -855,13 +850,34 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <ImageComponent 
-                            // imageFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                            // imageFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                            // imageFieldId={document.getElementById(divTagNames[i].id).getAttribute('data-id')}
-                            // imageFieldUrl={document.getElementById(divTagNames[i].id).getAttribute('data-url')}
-                            // imageFieldHeight={document.getElementById(divTagNames[i].id).getAttribute('data-height')}
-                            // imageFieldWidth={document.getElementById(divTagNames[i].id).getAttribute('data-width')}
                             imageFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        />
+                    </AppProvider>
+                            
+                </div>,
+    
+                document.getElementById(divTagNames[i].id) 
+            )     
+        }
+
+        if(divTagNames[i].id.includes("tools-engine-gallery-")) {
+            ReactDOM.render(
+                <div className='gallery-container'>
+                    <ToastContainer
+                        position='top-right'
+                        autoClose={4000}
+                        hideProgressBar
+                        newestOnTop
+                        closeOnClick
+                        rtl={false}
+                        pauseOnVisibilityChange
+                        draggable
+                        pauseOnHover
+                    />  
+                            
+                    <AppProvider>
+                        <GalleryComponent 
+                            galleryFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
                         />
                     </AppProvider>
                             

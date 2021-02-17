@@ -61,7 +61,7 @@ export default class PostObjectComponent extends Component {
           <div className='form-group mb-3'>
             <label style={{fontWeight: "bold"}} for="postobject">{this.state.postobjectFieldData.field_label}</label>
             {(this.state.postobjectFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.postobjectFieldData.field_instructions}</p> : ""}
-            <input type="hidden" id="postobject-hidden" name={this.state.postobjectFieldData.field_name}  value={JSON.stringify(tthis.state.postobjectFieldData.field_value)}></input>   
+            <input type="hidden" id="postobject-hidden" name={this.state.postobjectFieldData.field_name}  value={JSON.stringify(this.state.postobjectFieldData.field_value)}></input>   
             <Select
                 //onChange={(value) => {this.setState({selectedOption: value})}}
                 onChange={(value) => {this.state.postobjectFieldData.field_value = value; this.setState({postobjectFieldData: this.state.postobjectFieldData});}}

@@ -22,7 +22,7 @@ class SmackFieldUrl
 		return self::$instance;
 	}
 
-	public function render_url_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
+	public function render_url_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
 		$url_id = "tools-engine-" . $field['field_index'];
 
 		$url_field_array = array(
@@ -32,6 +32,10 @@ class SmackFieldUrl
 			'field_instructions' => $smack_field_instructions,
 			'field_pagetype' => $page_type,
 		);
+
+		if($source == 'via_group'){
+			return $url_field_array;
+		}
 		
 		?><div 
 				id="<?php echo $url_id ?>" 

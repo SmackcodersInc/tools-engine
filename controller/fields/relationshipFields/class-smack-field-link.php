@@ -24,7 +24,7 @@ class SmackFieldLink
 		return self::$instance;
 	}
 
-	public function render_link_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
+	public function render_link_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
 		$link_id = "tools-engine-" . $field['field_index'];
 		if(empty($smack_field_value)){
 			$smack_field_value = array(array('url' => ''),

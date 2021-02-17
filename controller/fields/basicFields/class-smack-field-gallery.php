@@ -25,51 +25,7 @@ class SmackFieldGallery
 	}
 
 	public function render_gallery_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
-		?>
-		<head>
-			<style>
-				.galleryAppend {
-					height: 300px;
-					border: #EEEEEE solid 1px;
-				}
-
-				.show-gallery {
-					position: relative;
-					float:left;
-					margin:5px;
-				}
-				.show-gallery:hover{
-					opacity:0.8;
-					/* transform: translateY(-10px); */
-				}
-				.show-gallery:hover .delete{
-					display: block;
-				}
-				.delete {
-					color: white;
-					cursor: pointer;
-					font-size: 30px;
-					position:absolute;
-					display:none;
-					top:0;
-					right:0;
-					margin: 10px;
-				}
-
-				/* .galleryyy{
-					box-shadow:0 0 0 3px #fff inset, 0 0 0 7px #0073aa inset !important;
-					opacity:0.25 !important;
-				} */
-				
-			</style>
-		</head>
-		<?php
 		global $wpdb;
-
-		$add_gallery_id = 'upload_gallery_button' . $field['field_index'];
-		$upload_gallery_id = 'upload_gallery' . $field['field_index'];
-		$upload_gallery_hidden_id = 'upload_gallery_hidden' . $field['field_index'];
-		wp_enqueue_media();
 
 		if(!empty($field['preview_size']['value'])){
 			if($field['preview_size']['value'] == 'thumbnail'){
@@ -108,237 +64,37 @@ class SmackFieldGallery
 
 			foreach($smack_field_values as $field_value){
 				$get_gallery_url = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $field_value");
-				
-				?>
-				<script>
-					jQuery(document).ready(function($){
-						
-						var galleryUrl = "<?php echo $get_gallery_url; ?>";
-						var galleryId = "<?php echo $field_value; ?>";
-						var galleryHeight = "<?php echo $gallery_height; ?>";
-						var galleryWidth = "<?php echo $gallery_width; ?>";
-						var uploadGalleryId = "<?php echo $upload_gallery_id; ?>";
-
-						var elem = document.createElement("img");
-						elem.setAttribute("src", galleryUrl);
-						elem.setAttribute("id", 'img'+ galleryId);
-						elem.style.paddingLeft = "10px";
-						elem.style.height = galleryHeight;
-						elem.style.width = galleryWidth;
-
-						var imgdiv = document.createElement("div");
-						imgdiv.setAttribute('class','show-gallery');
-						imgdiv.append(elem);
-
-						$('#'+uploadGalleryId+' ').append(imgdiv);
-
-						var imgspan = document.createElement("span");
-						imgspan.setAttribute('class','delete');
-						imgspan.setAttribute('id', galleryId);
-						imgspan.innerHTML = "×";
-						imgdiv.append(imgspan);
-	
-					});	
-				</script>
-				<?php
 			}
-
-			?>
-			<script>
-				jQuery(document).ready(function($){
-					var attachmentIds = <?php echo json_encode($smack_field_values); ?>;
-					var attachmentUrl = <?php echo json_encode($smack_field_values); ?>;
-					var galleryHiddenId = "<?php echo $upload_gallery_hidden_id; ?>";
-					
-					$('#'+galleryHiddenId+' ').val(attachmentIds);
-						$('.delete').click(function() {
-							attachmentIds = jQuery.grep(attachmentIds, function(value) {
-								return value != event.srcElement.id;
-							});
-
-							attachmentUrl = jQuery.grep(attachmentUrl, function(value) {
-								return value != event.srcElement.id;
-							});
-							
-							$('#'+galleryHiddenId+' ').val(attachmentIds);
-							document.getElementById('img'+event.srcElement.id).style.display = "none";
-						});
-						
-				});					
-			</script>
-		<?php
-		
 		}else{
 			$get_gallery_url = '';
 			$smack_field_values = [];
-			?>
-				<script>
-					jQuery(document).ready(function($){
-						var addGalleryId = "<?php echo $add_gallery_id; ?>";
-						$('#'+addGalleryId+' ').show();
-					});					
-				</script>
-			<?php
-		}
-		
-		if(!empty($smack_field_instructions)){
-			?>
-				<p style="color:gray;"><?php echo $smack_field_instructions ?></p>
-			<?php
 		}
 
-		?>
-		
-		<script>
-			
-			jQuery(document).ready(function($){
-				var custom_uploader;
+		$gallery_id = "tools-engine-" . $field['field_index'];
+		$gallery_upload_id = 'gallery-upload'. $field['field_index'];
+		$gallery_hidden_id = 'gallery-hidden'. $field['field_index'];
 
-				var attachmentUrl = <?php echo json_encode($smack_field_values); ?>;
-				if (attachmentUrl == null){
-					var attachmentUrl = [];
-				}
-				var attachmentIds = <?php echo json_encode($smack_field_values); ?>;
-				if (attachmentIds == null){
-					var attachmentIds = [];
-				}
-	
-				var allowedFileType = "<?php echo $gallery_file_types; ?>";
-				var addGalleryId = "<?php echo $add_gallery_id; ?>";
-				var galleryHiddenId = "<?php echo $upload_gallery_hidden_id; ?>";
-				var uploadGalleryId = "<?php echo $upload_gallery_id; ?>";
-				
-				$('#'+addGalleryId+' ').click(function(e) {
-					e.preventDefault();
-					
-					//If the uploader object has already been created, reopen the dialog
-					if (custom_uploader) {
-						custom_uploader.open();
-						return;
-					}
-			
-					//Extend the wp.media object
-					custom_uploader = wp.media.frames.file_frame = wp.media({
-						title: 'Select',
-						button: {
-							text: 'Select'
-						},
-						multiple: true,
-						library: {
-							type: allowedFileType , post__not_in : attachmentUrl
-						},
-					});
+        $gallery_field_array = array(
+			'field_upload_id' => $gallery_upload_id,
+			'field_hidden_id' => $gallery_hidden_id,
+			'field_name' => $smack_field_name,
+			'field_label' => $smack_field_label,
+			'field_value' => $smack_field_values,
+			'field_instructions' => $smack_field_instructions,
+			'field_width' => $gallery_width,
+			'field_height' => $gallery_height,
+			'field_pagetype' => $page_type,
+		);
 
-					custom_uploader.on('select', function() {
-					
-						var attachments = custom_uploader.state().get('selection').map( 
-							function( attachment ) {	
-								attachment.toJSON();
-								attachmentUrl.push(attachment.attributes.id);
-								return attachment;
-							}
-						);
-					
-						if(attachmentUrl.length > 0){
-							var arr = document.querySelectorAll('li');
-							arr.forEach((a) => {
-								for(i=0;i<attachmentUrl.length;i++){
-									if(a.getAttribute('data-id') == attachmentUrl[i]){
-										a.style.display = "none";
-									}
-								}
-							})
-						}
-				
-						for (i = 0; i < attachments.length; ++i) {
-				
-							var galleryHeight = "<?php echo $gallery_height; ?>";
-							var galleryWidth = "<?php echo $gallery_width; ?>";
+		if($source == 'via_group'){
+			return $image_field_array;
+		}
 
-							var elem = document.createElement("img");
-							elem.setAttribute("src", attachments[i].attributes.url);
-							elem.setAttribute('id','img'+ attachments[i].attributes.id);
-							elem.setAttribute('class','smackImg');
-							elem.style.paddingLeft = "10px";
-
-							elem.style.height = galleryHeight;
-							elem.style.width = galleryWidth;
-
-							var imgdiv = document.createElement("div");
-							imgdiv.setAttribute('class','show-gallery');
-							imgdiv.append(elem);
-							
-							$('#'+uploadGalleryId+' ').append(imgdiv);
-
-							var imgspan = document.createElement("span");
-							imgspan.setAttribute('class','delete');
-							imgspan.setAttribute('id', attachments[i].attributes.id);
-							imgspan.innerHTML = "×";
-							imgdiv.append(imgspan);
-
-							attachmentIds.push(attachments[i].attributes.id);
-						}
-					
-						$('#'+galleryHiddenId+' ').val(attachmentIds);
-						
-						$('.delete').click(function() {
-							attachmentIds = jQuery.grep(attachmentIds, function(value) {
-								return value != event.srcElement.id;
-							});
-
-							attachmentUrl = jQuery.grep(attachmentUrl, function(value) {
-								return value != event.srcElement.id;
-							});
-						
-							var arr = document.querySelectorAll('li');
-							arr.forEach((a) => {
-								if(a.getAttribute('data-id') == event.srcElement.id){
-									a.style.display = "block";
-								}
-							})
-				
-							$('#'+galleryHiddenId+' ').val(attachmentIds);
-							document.getElementById('img'+event.srcElement.id).style.display = "none";
-						});
-					});
-					custom_uploader.open();
-				});
-			});
-
-		</script>
-
-		<?php if($page_type == "post"){
-			?>
-			<div class="mb-3">
-				<label><b><?php echo $smack_field_label ?></b></label><br>
-				<div class="galleryAppend" id="<?php echo $upload_gallery_id ?>"></div>
-				<input id="<?php echo $add_gallery_id ?>" class="button" type="button" value="Add Gallery" />
-			</div>
-		<?php } ?>
-
-		<?php if($page_type == "user" || $page_type == "taxonomy-edit"){?>
-			<table class="form-table">
-				<tr>
-					<th>
-						<label><b><?php echo $smack_field_label ?></b></label>
-					</th>
-					<td>	
-					<div class="galleryAppend" id="<?php echo $upload_gallery_id ?>"></div>
-						<input id="<?php echo $add_gallery_id ?>" class="button" type="button" value="Add Gallery" />
-					</td>
-				</tr>
-			</table>
-		<?php } ?>
-
-		<?php if($page_type == "taxonomy"){?>
-			<div class="mb-3">
-				<label><b><?php echo $smack_field_label ?></b></label>
-				<div class="galleryAppend" id="<?php echo $upload_gallery_id ?>"></div>
-				<input id="<?php echo $add_gallery_id ?>" class="button" type="button" value="Add Gallery" />
-			</div>
-		<?php } ?>
-	
-		<input type="hidden" id="<?php echo $upload_gallery_hidden_id ?>" name="<?php echo $smack_field_name?>" />
-		<?php
+        ?>
+            <div 
+                id="<?php echo $gallery_id ?>" 
+                data-params="<?php echo htmlspecialchars(json_encode($gallery_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
+            </div>
+        <?php
 	}
 }

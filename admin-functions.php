@@ -43,10 +43,9 @@ class Admin
 	 * Admin Hooks
 	 */
 	public function doHooks(){
-
-		add_action('admin_menu', array($this,'addpluginAdminmenu'));
 		add_action('init',	array(self::$instance, 'register_post_types'), 5);
 		add_action( 'init', array(self::$instance, 'register_post_status'), 5 );
+		add_action('admin_menu', array($this,'addpluginAdminmenu'));
 		add_action('current_screen',array(self::$instance, 'current_screen'));
 		add_action('admin_enqueue_scripts',array($this,'enqueueAdminScripts'));
 
@@ -228,10 +227,15 @@ class Admin
 				if($fieldGroup['type_rule'] == 'basic'){
 					foreach($fieldGroup['location'] as $field_groups_value){
 						foreach($field_groups_value as $field_group_key => $field_group_value){
-							if($field_group_key == 'posttype'){
+							if($field_group_key == 'postTypes'){
 								foreach($field_group_value as $post_type_field_group){
 									if($post_type_field_group['selected']){
-										$posttype[] = $post_type_field_group['label'];
+										if($post_type_field_group['label'] == 'All'){
+											$locationInst = LocationRule::getInstance();
+											$posttype = $locationInst->getAllPostTypes([]);
+										}else{
+											$posttype[] = $post_type_field_group['label'];
+										}
 									}
 								}
 							}

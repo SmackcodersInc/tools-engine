@@ -48,11 +48,10 @@ class SmackThemeCode {
 
             if($get_content_details['type'] == 'image'){
                 $image_code = '';
-                if($get_content_details['return_format'][0]['imageId']){
-                    $image_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name. "( '" . $get_field['post_excerpt'] . "' ); ?>\n";
-                    $image_code .= "<?php $"."size = 'full'; ?>\n";
+                if($get_content_details['return_format'][0]['imageArray']){
+                    $image_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name."( '" . $get_field['post_excerpt'] . "' ); ?>\n";
                     $image_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
-                    $image_code .= "    <?php echo wp_get_attachment_image( $". $get_field['post_excerpt']. ", $" ."size ); ?>\n";
+                    $image_code .= "    <img src=\"<?php echo esc_url($". $get_field['post_excerpt']. "['url']); ?>\" alt=\"<?php echo esc_attr($". $get_field['post_excerpt']."['alt']); ?>\" />\n";
                     $image_code .= "<?php endif; ?>";
                 }
                 elseif($get_content_details['return_format'][1]['imageUrl']){
@@ -61,9 +60,10 @@ class SmackThemeCode {
                     $image_code .= "<?php endif; ?>";
                 }
                 else{
-                    $image_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name."( '" . $get_field['post_excerpt'] . "' ); ?>\n";
+                    $image_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name. "( '" . $get_field['post_excerpt'] . "' ); ?>\n";
+                    $image_code .= "<?php $"."size = 'full'; ?>\n";
                     $image_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
-                    $image_code .= "    <img src=\"<?php echo esc_url($". $get_field['post_excerpt']. "['url']); ?>\" alt=\"<?php echo esc_attr($". $get_field['post_excerpt']."['alt']); ?>\" />\n";
+                    $image_code .= "    <?php echo wp_get_attachment_image( $". $get_field['post_excerpt']. ", $" ."size ); ?>\n";
                     $image_code .= "<?php endif; ?>";
                 }
                 $field_code[$get_field['post_title']] = $image_code;
@@ -71,11 +71,10 @@ class SmackThemeCode {
 
             if($get_content_details['type'] == 'file'){
                 $file_code = '';
-                if($get_content_details['return_format'][0]['fileId']){
-                    $file_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name. "( '" . $get_field['post_excerpt'] . "' ); ?>\n";
+                if($get_content_details['return_format'][0]['fileArray']){
+                    $file_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name."( '" . $get_field['post_excerpt'] . "' ); ?>\n";
                     $file_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
-                    $file_code .= "     <?php $"."url = wp_get_attachment_url( $". $get_field['post_excerpt']. " ); ?>\n";
-                    $file_code .= "     <a href=\"<?php echo esc_url( $"."url ); ?>\">Download File</a>\n";
+                    $file_code .= "     <a href=\"<?php echo esc_url($". $get_field['post_excerpt']. "['url']); ?>\"><?php echo esc_html( $".$get_field['post_excerpt']."['filename']); ?></a>\n";
                     $file_code .= "<?php endif; ?>";
                 }
                 elseif($get_content_details['return_format'][1]['fileUrl']){
@@ -83,10 +82,11 @@ class SmackThemeCode {
                     $file_code .= "     <a href=\"<?php \Smackcoders\TOOLSENGINE\TEFunctions::".$the_function_name."( '". $get_field['post_excerpt'] ."'); ?>\">Download File</a>\n";
                     $file_code .= "<?php endif; ?>";
                 }
-                else{
-                    $file_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name."( '" . $get_field['post_excerpt'] . "' ); ?>\n";
+                else{   
+                    $file_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name. "( '" . $get_field['post_excerpt'] . "' ); ?>\n";
                     $file_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
-                    $file_code .= "     <a href=\"<?php echo esc_url($". $get_field['post_excerpt']. "['url']); ?>\"><?php echo esc_html( $".$get_field['post_excerpt']."['filename']); ?></a>\n";
+                    $file_code .= "     <?php $"."url = wp_get_attachment_url( $". $get_field['post_excerpt']. " ); ?>\n";
+                    $file_code .= "     <a href=\"<?php echo esc_url( $"."url ); ?>\">Download File</a>\n";
                     $file_code .= "<?php endif; ?>";
                 }
                 $field_code[$get_field['post_title']] = $file_code;

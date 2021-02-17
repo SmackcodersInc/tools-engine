@@ -266,13 +266,13 @@ class SmackFieldHelper
 			$field_result = self::$smackPasswordInst->render_password_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $smack_field_placeholder, $smack_field_prepend, $smack_field_append, $page_type, $source);
 		}
 		if($field['type'] == 'datepicker'){
-			$field_result = self::$smackDateInst->render_date_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+			$field_result = self::$smackDateInst->render_date_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type);
 		}
 		if($field['type'] == 'datetimepicker'){
 			$field_result = self::$smackDateTimeInst->render_datetime_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
 		}
 		if($field['type'] == 'timepicker'){
-			$field_result = self::$smackTimeInst->render_time_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+			$field_result = self::$smackTimeInst->render_time_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type);
 		}
 		if($field['type'] == 'colorpicker'){
 			$field_result = self::$smackColorInst->render_color_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
@@ -341,10 +341,10 @@ class SmackFieldHelper
 			$field_result = self::$smackSiwygInst->render_siwyg_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
 		}
 		if($field['type']=='oEmbed'){
-			$field_result = self::$smackEmbedInst->render_embed_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions']);
+			$field_result = self::$smackEmbedInst->render_embed_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type);
 		}
 		if($field['type'] == 'link'){
-			$field_result = self::$smackLinkInst->render_link_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+			$field_result = self::$smackLinkInst->render_link_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type);
 		}
 		if($field['type'] == 'relationship'){
 			$field_result = self::$smackRelationshipInst->render_relationship_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);

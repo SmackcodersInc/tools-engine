@@ -3327,7 +3327,7 @@ export default class Index extends Component {
                                                                         {key+1}
                                                                     </div>
                                                                     <div className="border-right border-dark"></div>
-                                                                    <div className="ml-2" style={{fontWeight:"500"}}>
+                                                                    <div className="ml-2" style={{fontWeight:"500", whiteSpace: "pre-wrap"}}>
                                                                     {codeLine}
                                                                     </div>
                                                                 </div>

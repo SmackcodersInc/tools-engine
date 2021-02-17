@@ -160,7 +160,14 @@ class FieldGroup
 		$par = explode("=",$parse);
 		$par1 = explode("&",$par[1]);
 		$id = $par1[0];
-		$action = $par[2];
+	
+		if(isset($par[2])){
+			$action = $par[2];
+		}
+		else{
+			$action = 'new';
+		}
+
 		$grp = self::$instance->updateFieldGroup( $fieldGroup,$url,$id);
 		
 		$Id = $grp['ID'];
@@ -195,7 +202,7 @@ class FieldGroup
 							);
 						}
 						
-						if( !$newArray['parent'] ) {
+						if( !isset($newArray['parent']) ) {
 							$newArray['parent'] = $Id;
 						}
 					}
@@ -250,6 +257,7 @@ class FieldGroup
 	   	$result['location']=$grp['location'];
 		$result['url']=$url;	
 		$result['code'] = self::$themeCodeInst->smack_theme_code($grp['ID']);
+	
 		echo wp_json_encode($result);
 		wp_die();			
 	}
@@ -339,7 +347,7 @@ class FieldGroup
 		}
 	
 		$get_group_status = $wpdb->get_var("SELECT post_status FROM {$wpdb->prefix}posts WHERE ID = $id ");
-		error_log(print_r(array('url' => $get_group_status), true), 3, '/var/log/mani.log');
+		
 		if($get_group_status == 'publish'){
 			$active_status = 'Publish';
 		}
@@ -363,6 +371,7 @@ class FieldGroup
 		$result['key'] = $fieldGroup['key'];
 		//$result['url']=$url;
 		$result['code'] = self::$themeCodeInst->smack_theme_code($id);
+	
 		echo wp_json_encode($result);
 		wp_die();		
 	}
@@ -544,8 +553,16 @@ class FieldGroup
 			$field = str_replace( "\\", "", $fields );
 			$field = json_decode( $field, true );
 		
-			$key=str_replace("\\","",sanitize_text_field($_POST['key']));
-			$key=json_decode($key,true);
+			// $key=str_replace("\\","",sanitize_text_field($_POST['key']));
+			// $key=json_decode($key,true);
+
+			if(isset($_POST['key'])){
+				$key=str_replace("\\","",sanitize_text_field($_POST['key']));
+				$key=json_decode($key,true);
+			}
+			else{
+				$key = '';
+			}
 		
 			for($i=0;$i<count($field);$i++){
 			
@@ -567,7 +584,7 @@ class FieldGroup
 							);
 						}
 						
-						if( !$newArray['parent'] ) {
+						if( !isset($newArray['parent'] )) {
 							$newArray['parent'] = $Id;
 						}
 					}

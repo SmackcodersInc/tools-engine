@@ -37,8 +37,11 @@ class SmackFieldDateTime
 			$display_type = 'datetime';	
 		}
 
+		$index = explode('-', $field['field_index']);
+
 		if($display_type == 'datetime'){
-			$datetimepicker_id = "tools-engine-" . $field['field_index'];
+			//$datetimepicker_id = "tools-engine-" . $field['field_index'];
+			$datetimepicker_id = "tools-engine-datetimepicker-" . $index[0];
 
 			if(empty($smack_field_value)){
 				$currentDate = date("Y-m-d");
@@ -96,7 +99,8 @@ class SmackFieldDateTime
 		}
 
 		elseif($display_type == 'date'){
-			$datepicker_id = "tools-engine-" . $field['field_index'];
+			//$datepicker_id = "tools-engine-" . $field['field_index'];
+			$datepicker_id = "tools-engine-datepicker-" . $index[0];
 
 			if(!empty($field['display_format']) && !empty($smack_field_value)){ 
 				$date_timestamp = strtotime($smack_field_value);
@@ -139,7 +143,8 @@ class SmackFieldDateTime
 		}
 
 		elseif($display_type == 'time'){
-			$timepicker_id = "tools-engine-" . $field['field_index'];
+			//$timepicker_id = "tools-engine-" . $field['field_index'];
+			$timepicker_id = "tools-engine-timepicker-" . $index[0];
 
 			if(empty($smack_field_value)){
 				$smack_field_value = '12:00 am';

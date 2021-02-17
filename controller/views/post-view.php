@@ -806,6 +806,9 @@ class PostView
 							if($field_groups_value['label'] == 'Product'){
 								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),'product', $context, $priority, array('field_group' => $fieldGroup) );
 							}
+							if($field_groups_value['label'] == 'All'){
+                                add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+                            }
 							else{
 								add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$field_groups_value['label'], $context, $priority, array('field_group' => $fieldGroup) );
 							}
@@ -909,9 +912,9 @@ class PostView
 		$wrapper['class'] = str_replace( '_', '-', $wrapper['class'] );
 		$wrapper['class'] = str_replace( 'field-field-', 'field-', $wrapper['class'] );
 		
-		if( $field['wrapper'] ) {
-			$wrapper = self::$instance->smack_merge_attributes( $wrapper, $field['wrapper'] );
-		}
+		// if( $field['wrapper'] ) {
+		// 	$wrapper = self::$instance->smack_merge_attributes( $wrapper, $field['wrapper'] );
+		// }
 		
 		$width = self::$groupInst->extractVar( $wrapper, 'width' );
 		$wrapper = array_map( 'trim', $wrapper );

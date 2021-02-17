@@ -326,3 +326,28 @@ Author: Jebakumar Gomer Rajadurai
   padding: 2px 23px 2px 30px;
   outline: 0;
 }
+
+.show-gallery {
+  position: relative;
+  float:left;
+  margin:5px;
+}
+
+.show-gallery:hover{
+  opacity:0.8;
+}
+
+.show-gallery:hover .delete{
+  display: block;
+}
+
+.delete {
+  color: white;
+  cursor: pointer;
+  font-size: 30px;
+  position:absolute;
+  display:none;
+  top:0;
+  right:0;
+  margin: 10px;
+}

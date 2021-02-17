@@ -27,15 +27,12 @@ class SmackFieldEmbed
 		return self::$instance;
 	}
 
-	public function render_embed_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions){
+	public function render_embed_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
 	
 		$oembed_width = isset($field['embed_size'][0]['width']) ? $field['embed_size'][0]['width'] : 640;
 		$oembed_height = isset($field['embed_size'][0]['height']) ? $field['embed_size'][0]['height'] : 320;
 		//echo '<input type="url"  id="smack_oembed_field" name="smack_oembed_field" value="'.get_post_meta( get_the_ID(), 'smack_oembed_field', true ).'"/>';
 		
-		// $oembed_append_id = 'embedAppend' . $field['key'];
-		// $embed_div_id = 'embedDiv' . $field['key'];
-
 		$oembed_append_id = 'embedAppend' . $field['field_index'];
 		$embed_div_id = 'embedDiv' . $field['field_index'];
 		
