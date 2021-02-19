@@ -266,7 +266,7 @@ class UltimateFields
 		if($field['type'] == 'group'){
 			if(is_array($field['sub_fields'])){
 				global $wpdb;
-			 	$get_sub_fields = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_parent = $id AND post_type = 'smack-field' ", ARRAY_A);
+			 	$get_sub_fields = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_parent = $id AND post_type = 'smack-field' ORDER BY menu_order ", ARRAY_A);
 				$sub_fields = [];
 				foreach($get_sub_fields as $get_sub_field){
 					$sub_fields[] = self::$instance->getField($get_sub_field['ID']);

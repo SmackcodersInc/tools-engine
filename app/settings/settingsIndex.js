@@ -4,9 +4,6 @@ import Select from 'react-select';
 import { toast } from 'react-toastify';
 import axios from 'axios';
 
-
-
-
 export default class SettingsIndex extends Component {
     static contextType = AppContext;     
 
@@ -569,6 +566,8 @@ export default class SettingsIndex extends Component {
             if(this.context.displayGroupComponents[i].field_name === "truefalse") {
                 var val = [
                     {"ID": (typeof this.context.displayGroupComponents[i].ID !== "undefined") ? this.context.displayGroupComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayGroupComponents[i].field_index !== "undefined") ? this.context.displayGroupComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayGroupComponents[i].field_name !== "undefined") ? this.context.displayGroupComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayGroupComponents[i].trueFalseLabel !== "undefined") ? this.context.displayGroupComponents[i].trueFalseLabel : "" },
                     {"name": (typeof this.context.displayGroupComponents[i].trueFalseName !== "undefined") ? this.context.displayGroupComponents[i].trueFalseName : "" },
                     {"type": "truefalse"},
@@ -1302,6 +1301,8 @@ export default class SettingsIndex extends Component {
             if(this.context.displayRepeaterComponents[i].field_name === "truefalse") {
                 var val = [
                     {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayRepeaterComponents[i].trueFalseLabel !== "undefined") ? this.context.displayRepeaterComponents[i].trueFalseLabel : "" },
                     {"name": (typeof this.context.displayRepeaterComponents[i].trueFalseName !== "undefined") ? this.context.displayRepeaterComponents[i].trueFalseName : "" },
                     {"type": "truefalse"},

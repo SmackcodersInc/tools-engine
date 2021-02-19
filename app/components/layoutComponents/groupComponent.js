@@ -155,8 +155,7 @@ export default class GroupComponent extends Component {
             showJqueryFields: false,
             showLayoutFields: false,
             items: getItems(0),
-            selected: getItems(["Text", "TextArea", "Wysiwyg", "Number"]),
-            selected1: getItems(["Email", "Image","Gallery"])
+            selected: getItems(["Text", "TextArea", "Wysiwyg", "Number", "Email", "Image","Gallery"]),
         }
     }
 
@@ -767,7 +766,7 @@ export default class GroupComponent extends Component {
                                             } 
                                 /><br></br>
                             </div> 
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Layout</b></label><br></br>
                                 
                                     <input 
@@ -826,7 +825,7 @@ export default class GroupComponent extends Component {
                                             } 
                                 />
                                 <label className="mx-auto my-auto" for="grouplayoutrow">Row</label>
-                                </div>
+                                </div> */}
                                 
                                 
                             
@@ -974,7 +973,7 @@ export default class GroupComponent extends Component {
                                             </li>
                                             <li class="nav-item">
                                                 {/* <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Accordion"]), selected1: getItems(["Group", "Tab"]) }); }}>Layout</a> */}
-                                                <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message","Repeater"]) }); }}>Layout</a>
+                                                <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message"]) }); }}>Layout</a>
                                             </li>
                                         </ul>
                                     </div>

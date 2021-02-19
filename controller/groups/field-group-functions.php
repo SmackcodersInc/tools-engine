@@ -503,7 +503,6 @@ class FieldGroup
 		
 		$result['success']=true;
 		$result['fields']=$fields;
-
 		echo wp_json_encode($result);
 		wp_die();
 	}

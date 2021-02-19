@@ -953,7 +953,19 @@ class PostView
 		$smack_field_instructions = $field['instructions'];
 		$smack_field_name = 'wp-smack-'. $field['_name'];
 	
-		self::$smackHelperInst->render_sub_fields($screen, $current_screen, $smack_field_name, $smack_field_label, $postID, $field, $page_type, 'via_post');
+		if($screen == 'user'){
+			global $user_id;
+			$smack_field_value = get_user_meta( $user_id, $smack_field_name, true );
+		}
+		elseif($screen == 'taxonomy'){
+			$get_term_id = explode('term_', $postID);
+			$smack_field_value = get_term_meta( $get_term_id[1], $smack_field_name, true );
+		}
+		else{
+			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
+		}	
+
+		self::$smackHelperInst->render_sub_fields($screen, $current_screen, $smack_field_name, $smack_field_label, $smack_field_value, $postID, $field, $page_type, 'via_post');
 		echo "</$inner_element>" . "\n";
 		echo "</$element>" . "\n";
 
@@ -981,22 +993,22 @@ class PostView
 
 	public function saveFieldsMeta($post_id, $type){
 	
-		global $wpdb;
 		$get_array_keys = array_keys($_POST);
-	
 		foreach($get_array_keys as $all_post_values){
-			if (strpos($all_post_values, 'wp-smack-') !== false) {	
-				$result_value = wp_kses_post($_POST[$all_post_values]);
-			
-				if(!is_array($result_value)){
-					if ((strpos($result_value, '[\"') !== false) || (strpos($result_value, '[{\"url\":\"') !== false)) {
-						$result_array =  str_replace("\\" , '' , $result_value);
+			if (strpos($all_post_values, 'wp-smack-') !== false) {
+
+				if(!is_array($_POST[$all_post_values])){
+					
+					if ((strpos($_POST[$all_post_values], '[\"') !== false) || (strpos($_POST[$all_post_values], '[{\"url\":\"') !== false)) {
+						$result_array =  str_replace("\\" , '' , $_POST[$all_post_values]);
 						$result_array = json_decode($result_array, True);
 
-						self::$instance->updateMetas($post_id, $all_post_values, $result_array, $type);
+						// self::$instance->updateMetas($post_id, $all_post_values, $result_array, $type);
+						$meta_key = self::$instance->getGroupMetaKey($all_post_values);
+						self::$instance->updateMetas($post_id, $meta_key, $result_array, $type);
 					}
-					elseif(strpos($result_value, '[{\"label\":\"') !== false) {
-						$result_array =  str_replace("\\" , '' , $result_value);
+					elseif(strpos($_POST[$all_post_values], '[{\"label\":\"') !== false) {
+						$result_array =  str_replace("\\" , '' , $_POST[$all_post_values]);
 						$result_array = json_decode($result_array, True);
 					
 						if($result_array[0]['value']){
@@ -1005,24 +1017,39 @@ class PostView
 						elseif($result_array[0]['id']){
 							$get_ids = array_column($result_array, 'id');
 						}
-						
-						self::$instance->updateMetas($post_id, $all_post_values, $get_ids, $type);
+						// self::$instance->updateMetas($post_id, $all_post_values, $get_ids, $type);
+						$meta_key = self::$instance->getGroupMetaKey($all_post_values);
+						self::$instance->updateMetas($post_id, $meta_key, $get_ids, $type);
 					}
 					else{
-						if($result_value != strip_tags($result_value)){
-							self::$instance->updateMetas($post_id, $all_post_values, $result_value, $type);
+						if($_POST[$all_post_values] != strip_tags($_POST[$all_post_values])){
+							//self::$instance->updateMetas($post_id, $all_post_values, $_POST[$all_post_values], $type);
+							$meta_key = self::$instance->getGroupMetaKey($all_post_values);
+							self::$instance->updateMetas($post_id, $meta_key, $_POST[$all_post_values], $type);
 						}
 						else{
 							//self::$instance->updateMetas($post_id, $all_post_values, sanitize_text_field( $_POST[$all_post_values] ), $type );
-							self::$instance->updateMetas($post_id, $all_post_values, $result_value , $type );
+							// self::$instance->updateMetas($post_id, $all_post_values, $_POST[$all_post_values] , $type );
+							$meta_key = self::$instance->getGroupMetaKey($all_post_values);
+							self::$instance->updateMetas($post_id, $meta_key, $_POST[$all_post_values] , $type );
 						}
 					}
 				}
 				else{ 
-					self::$instance->updateMetas($post_id, $all_post_values, $result_value, $type);
+					$meta_key = self::$instance->getGroupMetaKey($all_post_values);
+					self::$instance->updateMetas($post_id, $meta_key, $_POST[$all_post_values], $type);
+					//self::$instance->updateMetas($post_id, $all_post_values, $_POST[$all_post_values], $type);
 				}
 			}
 		}
+	}
+
+	public function getGroupMetaKey($all_post_values){
+		if(strpos($all_post_values, 'wp-smack-groupField--') !== false){
+			$get_group_names = explode('--', $all_post_values);
+			$all_post_values = "wp-smack-". $get_group_names[1] . "_" .  $get_group_names[2];
+		}
+		return $all_post_values;
 	}
 
 	public function updateMetas($post_id, $meta_key, $meta_value, $type){
