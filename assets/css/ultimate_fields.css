@@ -384,3 +384,19 @@ Author: Jebakumar Gomer Rajadurai
 .file-close {
   float: right;
 }
+
+.show_close_div{
+  position: absolute;
+  top:0px;
+  right:0px;
+  height:35px;
+  display:none !important;
+}
+
+.display_close:hover+.show_close_div{
+  display:block !important;
+}
+
+.input-group-addon{
+  padding-right: 18px !important;
+}

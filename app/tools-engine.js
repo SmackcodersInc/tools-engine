@@ -34,6 +34,7 @@ import ColorPickerComponent  from './postTypeComponents/jqueryComponents/colorPi
 import WysiwygComponent  from './postTypeComponents/contentComponents/wysiwygComponent.js'
 import ImageComponent  from './postTypeComponents/contentComponents/imageComponent.js'
 import FileComponent  from './postTypeComponents/contentComponents/fileComponent.js'
+import OembedComponent  from './postTypeComponents/contentComponents/oembedComponent.js'
 import GalleryComponent  from './postTypeComponents/contentComponents/galleryComponent.js'
 import MessageComponent  from './postTypeComponents/layoutComponents/messageComponent.js'
 import ModalComponent  from './components/modalComponents/modalComponent.js'
@@ -906,6 +907,33 @@ document.addEventListener('DOMContentLoaded', function() {
                     <AppProvider>
                         <FileComponent 
                             fileFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        />
+                    </AppProvider>
+                            
+                </div>,
+    
+                document.getElementById(divTagNames[i].id) 
+            )     
+        }
+
+        if(divTagNames[i].id.includes("tools-engine-oEmbed")) {
+            ReactDOM.render(
+                <div className='oembed-container'>
+                    <ToastContainer
+                        position='top-right'
+                        autoClose={4000}
+                        hideProgressBar
+                        newestOnTop
+                        closeOnClick
+                        rtl={false}
+                        pauseOnVisibilityChange
+                        draggable
+                        pauseOnHover
+                    />  
+                            
+                    <AppProvider>
+                        <OembedComponent 
+                            oembedFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
                         />
                     </AppProvider>
                             
