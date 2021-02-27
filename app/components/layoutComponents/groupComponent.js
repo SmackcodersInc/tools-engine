@@ -2,9 +2,11 @@ import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
 import Index from '../index.js';
 import axios from 'axios';
+import Select from 'react-select';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
-import TextFieldComponent from '../../groupComponents/basicComponents/textComponent.js';
-import TextAreaComponent from '../../groupComponents/basicComponents/textAreaComponent.js';
+import TextFieldComponent from '../basicComponents/textFieldComponent.js';
+// import TextFieldComponent from '../../groupComponents/basicComponents/textComponent.js';
+import TextAreaComponent from '../basicComponents/textAreaComponent.js';
 import NumberComponent from '../../groupComponents/basicComponents/numberComponent.js';
 import RangeComponent from '../../groupComponents/advancedComponents/rangeComponent.js';
 import EmailComponent from '../../groupComponents/basicComponents/emailComponent.js';
@@ -154,8 +156,63 @@ export default class GroupComponent extends Component {
             showRelationalFields: false,
             showJqueryFields: false,
             showLayoutFields: false,
+            subGroupElements: [],
             items: getItems(0),
             selected: getItems(["Text", "TextArea", "Wysiwyg", "Number", "Email", "Image","Gallery"]),
+            options : [
+                {
+                    label : "Basic",
+                    options : [
+                        { label: "textfield", value: "textfield" },
+                        { label: "TextArea", value: "TextArea" },
+                        { label: "Wysiwyg", value: "Wysiwyg" },
+                        { label: "Number", value: "Number" },
+                        { label: "Email", value: "Email" },
+                        { label: "Image", value: "Image" },
+                        { label: "Gallery", value: "Gallery" },
+                    ]
+                },
+                {
+                    label : "Advanced",
+                    options : [
+                        { label: "File", value: "File" },
+                        { label: "oEmbed", value: "oEmbed" },
+                        { label: "Color Picker", value: "Color Picker" },
+                        { label: "DateTime Picker", value: "DateTime Picker" },
+                        { label: "Range", value: "Range" },
+                        { label: "Password", value: "Password" },   
+                    ]
+                },
+                {
+                    label : "Options",
+                    options : [
+                        { label: "Select", value: "Select" },
+                        { label: "Checkbox", value: "Checkbox" },
+                        { label: "Button Group", value: "Button Group" },
+                        { label: "Radio Button", value: "Radio Button" },
+                        { label: "True/False", value: "True/False" },
+                    ]
+                },
+                {
+                    label : "Relationship",
+                    options : [
+                        { label: "Link", value: "Link" },
+                        { label: "Post Object", value: "Post Object" },
+                        { label: "Url", value: "Url" },
+                        { label: "Relationship", value: "Relationship" },
+                        { label: "Taxonomy", value: "Taxonomy" },
+                        { label: "User", value: "User" },
+                    ]
+                },
+                {
+                    label : "Layout",
+                    options : [
+                        { label: "Message", value: "Message" },
+                        { label: "Group", value: "Group" },
+                        { label: "Repeater", value: "Repeater" },
+                    ]
+                },
+            ]
         }
     }
 
@@ -214,13 +271,14 @@ export default class GroupComponent extends Component {
 
         if ((source.droppableId === destination.droppableId) && (JSON.stringify(source) != JSON.stringify(destination))) {
             if(destination.droppableId === 'groupdroppable'){
-                this.context.displayGroupComponents = reorder(
+                console.log("Reordering");
+                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] = reorder(
                     // this.getList(source.droppableId),
-                    this.context.displayGroupComponents,
+                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"],
                     source.index,
                     destination.index
                 );
-                this.context.setDisplayGroupComponents( this.context.displayGroupComponents);
+                this.context.setDisplayComponents(this.context.displayGroupComponents);
                 
                 // let state = { items };
     
@@ -237,7 +295,6 @@ export default class GroupComponent extends Component {
                 //     source,
                 //     destination
                 // );
-
                 if(this.context.displayGroupComponents.length == 0) {
 
                     if(result.draggableId === "Text") {
@@ -410,14 +467,14 @@ export default class GroupComponent extends Component {
                 else {
 
                     if(result.draggableId === "Text") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}` });
-                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);           
+                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(destination.index, 0, {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}` });
+                        this.context.setDisplayComponents(this.context.displayComponents); 
+                        console.log("Context Display Components", this.context.displayComponents);           
                     }
                     if(result.draggableId === "TextArea") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}` });
-                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
+                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(destination.index, 0, {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}` });
+                        this.context.setDisplayComponents(this.context.displayComponents);
+                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Number") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "number", "field_index": `number-${this.makeid(5)}` });
@@ -586,7 +643,7 @@ export default class GroupComponent extends Component {
                         // selected1: this.state.selected1
                     });
 
-                }
+            }
 
                 }            
         };
@@ -766,7 +823,125 @@ export default class GroupComponent extends Component {
                                             } 
                                 /><br></br>
                             </div> 
+                        </div> 
+                        <div className="form-group col-md-12  pl-0">
                             <div className="form-group col-md-12 d-flex pl-0">
+                                <label for="groupsubgroup" className="col-md-4 text-left ml-3 my-auto"><b>Sub Group</b></label>
+                                <div className="col-md-8 nopadding">
+                                    <Select
+                                        className="text-align-left select"
+                                        options={this.state.options}
+                                        onChange={(value) => {
+                                            this.state.subGroupElements.push(value.value);
+                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] = this.state.subGroupElements;
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                            console.log("Display Components", this.context.displayComponents);
+                                            for(var i = 0; i < this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length; i++) {
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "textfield") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`}
+                                                }
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "TextArea") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`}
+                                                }
+                                            }
+                                        }}
+                                    >
+                                    </Select>
+                                </div>
+                            </div>
+                            <br></br>
+                            
+                                { (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] !== undefined) && 
+                                    (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length > 0) ? 
+                                                     
+                                        <DragDropContext onDragEnd={this.onDragEnd}>
+                                            <div className="col-md-12 nopadding d-flex">
+                                                <div className="col-md-12 nopadding">
+                                                    <Droppable droppableId="groupdroppable">
+                                                        {(provided, snapshot) => (
+                                                            <div
+                                                                className="col-md-12 w-100 h-100"
+                                                                ref={provided.innerRef}
+                                                                style={getListStyle1(snapshot.isDraggingOver)}>
+                                                                   
+                                                                    {this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].map((subGroupElement, index) => {
+                                                                    return(
+                                                                    <Draggable
+                                                                        key={subGroupElement.field_index}
+                                                                        draggableId={subGroupElement.field_index}
+                                                                        index={index}>
+                                                                        {(provided, snapshot) => (
+                                                                            <div
+                                                                                ref={provided.innerRef}
+                                                                                {...provided.draggableProps}
+                                                                                {...provided.dragHandleProps}
+                                                                                style={getItemStyle1(
+                                                                                    snapshot.isDragging,
+                                                                                    provided.draggableProps.style
+                                                                                )}>
+                                                                                {(subGroupElement.field_name === "textfield") ? <TextFieldComponent groupTextFieldIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> : 
+                                                                                (subGroupElement.field_name === "textarea") ? <TextAreaComponent groupTextAreaIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> : 
+                                                                                (subGroupElement.field_name === "number") ? <NumberComponent numberIndex={index} /> : 
+                                                                                (subGroupElement.field_name === "range") ? <RangeComponent rangeIndex={index} /> :
+                                                                                (subGroupElement.field_name === "email") ? <EmailComponent emailIndex={index} /> :
+                                                                                (subGroupElement.field_name === "url") ? <UrlComponent urlIndex={index} /> :
+                                                                                (subGroupElement.field_name === "password") ? <PasswordComponent passwordIndex={index} /> : 
+                                                                                (subGroupElement.field_name === "image") ? <ImageComponent imageIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "gallery") ? <GalleryComponent galleryIndex={index} /> :
+                                                                                (subGroupElement.field_name === "file") ? <FileComponent fileIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "wysiwyg") ? <WysiwygComponent wysiwygIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "oEmbed") ? <OembedComponent oEmbedIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "select") ? <SelectComponent selectIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "checkbox") ? <CheckboxComponent checkboxIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "radiobutton") ? <RadioButtonComponent radioButtonIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "buttongroup") ? <ButtonGroupComponent buttonGroupIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "truefalse") ? <TrueFalseComponent trueFalseIndex={index}/> :
+                                                                                (subGroupElement.field_name === "link") ? <LinkComponent linkIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "postobject") ? <PostObjectComponent postObjectIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "relationship") ? <RelationshipComponent relationshipIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "taxonomy") ? <TaxonomyComponent taxonomyIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "user") ? <UserComponent userIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "googlemap") ? <GoogleMapComponent googleMapIndex={index}/> :
+                                                                                (subGroupElement.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "datetimepicker") ? <DateTimePickerComponent dateTimePickerIndex={index}/> :
+                                                                                (subGroupElement.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index}/> :
+                                                                                (subGroupElement.field_name === "colorpicker") ? <ColorPickerComponent colorPickerIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "message") ? <MessageComponent messageIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
+                                                                                (subGroupElement.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "repeater") ? <RepeaterComponent repeaterFieldIndex={index}/> : 
+                                                                                "" }
+
+                                                                            </div>
+                                                                        )}
+                                                                    </Draggable>
+                                                                    
+                                                                    ) } ) } 
+                                                                {provided.placeholder}
+                                                            </div>
+                                                        )}
+                                                    </Droppable> 
+                                                </div>
+                                            </div>                                           
+                                        </DragDropContext> 
+                                : "" }
+                                    
+                                                         
+                            
+                            <br></br>
+                        </div>           
+                        
+                    </div>
+                    
+                </div>
+                               
+                : "" } 
+            </div>
+        );
+    }
+}
+                            {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Layout</b></label><br></br>
                                 
                                     <input 
@@ -825,7 +1000,7 @@ export default class GroupComponent extends Component {
                                             } 
                                 />
                                 <label className="mx-auto my-auto" for="grouplayoutrow">Row</label>
-                                </div>
+                                </div> */}
                                 
                                 
                             
@@ -951,18 +1126,15 @@ export default class GroupComponent extends Component {
                             >
                                 Close Field
                             </button> */}
-                        </div> 
-                    </div>
-                    <div className="row nopadding">
-                        <h2>Sub Group</h2>
-                        <DragDropContext onDragEnd={this.onDragEnd}>
+                       
+
+                        {/* <DragDropContext onDragEnd={this.onDragEnd}>
                                     <div className="col-md-12 nopadding">
                                         <ul className="nav nav-pills mt-2">
                                             <li class="nav-item ml-2">
                                                 <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false }); this.setState({ selected: getItems(["Text", "TextArea", "Wysiwyg", "Number", "Email", "Image", "Gallery"]) }); }}>Basic</a>
                                             </li>
                                             <li class="nav-item">
-                                                {/* <a className={`nav-link ${(this.state.showAdvancedFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: true, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Google Map", "File", "oEmbed", "Color Picker"]), selected1: getItems(["DateTime Picker", "Range", "Password"]) }); }}>Advanced</a> */}
                                                 <a className={`nav-link ${(this.state.showAdvancedFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: true, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["File", "oEmbed", "Color Picker", "DateTime Picker", "Range", "Password"]) }); }}>Advanced</a>
                                             </li>
                                             <li class="nav-item">
@@ -972,7 +1144,6 @@ export default class GroupComponent extends Component {
                                                 <a className={`nav-link ${(this.state.showRelationshipFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: true, showLayoutFields: false}); this.setState({selected: getItems(["Link", "Post Object", "Url", "Relationship", "Taxonomy", "User"]) }); }}>Relationship</a>
                                             </li>
                                             <li class="nav-item">
-                                                {/* <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Accordion"]), selected1: getItems(["Group", "Tab"]) }); }}>Layout</a> */}
                                                 <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message"]) }); }}>Layout</a>
                                             </li>
                                         </ul>
@@ -1028,7 +1199,6 @@ export default class GroupComponent extends Component {
                                                                         {(item.content === "Message") ? <i className="fa fa-commenting float-left mr-2 p-1" aria-hidden="true"></i> :""}
                                                                         {(item.content === "Accordion") ? <i className="fa fa-caret-square-o-down float-left mr-2 p-1" aria-hidden="true"></i> :""}
                                                                         {(item.content === "Tab") ? <i className="fa fa-window-restore float-left mr-2 mt-1" aria-hidden="true"></i> :""} 
-                                                                        {/* {(item.content === "Group") ? <i className="fa fa-users float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}  */}
                                                                         {(item.content === "Repeater") ? <i className="fa fa-repeat float-left mr-2 p-1" aria-hidden="true"></i> :""} 
                                                                         {(item.content === "Gallery") ? <i className="fa fa-camera float-left mr-2 mt-1" aria-hidden="true"></i> :""}  
                                                                         {item.content}
@@ -1095,7 +1265,6 @@ export default class GroupComponent extends Component {
                                                                         (component.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
                                                                         (component.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
                                                                         (component.field_name === "repeater") ? <RepeaterComponent repeaterFieldIndex={index}/> : 
-                                                                        //(component.field_name === "group") ? <GroupComponent groupFieldIndex={index}/> : 
                                                                         "" }
 
                                                                     </div>
@@ -1108,12 +1277,5 @@ export default class GroupComponent extends Component {
                                             </Droppable>
                                         </div>
                                     </div>
-                                </DragDropContext>
-                            </div>           
-                </div>
-                               
-                : "" } 
-            </div>
-        );
-    }
-}
+                                </DragDropContext> */}
+                          
