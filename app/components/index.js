@@ -389,6 +389,7 @@ export default class Index extends Component {
                     }
 
                     else {
+                        console.log("Inside Group")
 
                         if(result.draggableId === "Text") {
                             this.context.displayComponents.splice(destination.index, 0, {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}` });

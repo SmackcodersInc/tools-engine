@@ -278,7 +278,7 @@ export default class GroupComponent extends Component {
                     source.index,
                     destination.index
                 );
-                this.context.setDisplayComponents(this.context.displayGroupComponents);
+                this.context.setDisplayComponents(this.context.displayComponents);
                 
                 // let state = { items };
     
