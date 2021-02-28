@@ -12,6 +12,12 @@ export default class TextAreaComponent extends Component {
         }    
     }
 
+    componentDidUpdate(prevProps){
+        if (prevProps.textareaFieldParams !== this.props.textareaFieldParams) {
+            this.setState({textareaFieldData: JSON.parse(this.props.textareaFieldParams)})
+        }
+    }
+
     render() {
         {console.log("Inside Textarea Field", this.state.textareaFieldData.field_value)}
         return(

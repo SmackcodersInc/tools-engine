@@ -1049,6 +1049,11 @@ class PostView
 			$get_group_names = explode('--', $all_post_values);
 			$all_post_values = "wp-smack-". $get_group_names[1] . "_" .  $get_group_names[2];
 		}
+		elseif(strpos($all_post_values, 'wp-smack-repeaterField--') !== false){
+			$get_repeater_names = explode('--', $all_post_values);
+			$repeater_name = explode('__', $get_repeater_names[2]);
+			$all_post_values = "wp-smack-". $get_repeater_names[1] . "_" .  $repeater_name[1] . "_" . $repeater_name[0];
+		}
 		return $all_post_values;
 	}
 

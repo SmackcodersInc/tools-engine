@@ -27,100 +27,38 @@ class SmackFieldEmbed
 		return self::$instance;
 	}
 
-	public function render_embed_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
-	
+	public function render_embed_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
 		$oembed_width = isset($field['embed_size'][0]['width']) ? $field['embed_size'][0]['width'] : 640;
 		$oembed_height = isset($field['embed_size'][0]['height']) ? $field['embed_size'][0]['height'] : 320;
-		//echo '<input type="url"  id="smack_oembed_field" name="smack_oembed_field" value="'.get_post_meta( get_the_ID(), 'smack_oembed_field', true ).'"/>';
 		
+		$oembed_id = "tools-engine-" . $field['field_index'];
 
-		$oembed_append_id = 'embedAppend' . $field['field_index'];
-		$embed_div_id = 'embedDiv' . $field['field_index'];
-		
-		?>
-			<label for="oembed"><b><?php echo $smack_field_label ?></b></label>
-			
-		<?php
-			if(!empty($smack_field_instructions)){
-			?>
-				<p style="color:gray;"><?php echo $smack_field_instructions ?></p>
-			<?php
-			}
-		?>
+		$smack_field_frame = '';
+		if(!empty($smack_field_value)){
+			$smack_field_frame = self::$instance->wp_oembed_get($smack_field_value, $oembed_width, $oembed_height);
+		}
 
-		<div class="form-group mb-3">
-			<input class="form-control" type="text" id="oembed_input" placeholder="Enter Url.." name="<?php echo $smack_field_name?>" value="<?php echo $smack_field_value?>"/>
-				
-			<div id="<?php echo $embed_div_id ?>" class="border" style="text-align:center; height:100px; line-height:120px;">
-				<svg width="3em" height="3em" viewBox="0 0 16 16" class="bi bi-card-image" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-				<path fill-rule="evenodd" d="M14.5 3h-13a.5.5 0 0 0-.5.5v9c0 .013 0 .027.002.04V12l2.646-2.354a.5.5 0 0 1 .63-.062l2.66 1.773 3.71-3.71a.5.5 0 0 1 .577-.094L15 9.499V3.5a.5.5 0 0 0-.5-.5zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13zm4.502 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/>
-				</svg>
-			</div>
+        $oembed_field_array = array(
+			'field_name' => $smack_field_name,
+			'field_label' => $smack_field_label,
+			'field_value' => $smack_field_value,
+			'field_frame' => $smack_field_frame,						
+			'field_instructions' => $smack_field_instructions,
+			'embed_width' => $oembed_width,
+			'embed_height' => $oembed_height,																																																																																																																																																																																													
+			'field_pagetype' => $page_type,
+		);
 
-			<?php 
-			if( $smack_field_value ) {
-				?>
-					<script>
-						jQuery(document).ready(function($){
-							var embedDiv = "<?php echo $embed_div_id; ?>";
-							$('#'+embedDiv+' ').hide();
-						});					
-					</script>
-				<?php
-		
-				echo self::$instance->wp_oembed_get($smack_field_value, $oembed_width, $oembed_height);
-			}else{ 
-				?>
-					<script>
-						jQuery(document).ready(function($){
-							var embedDiv = "<?php echo $embed_div_id; ?>";
-							$('#'+embedDiv+' ').show();
-						});					
-					</script>
-				<?php
-			}
-			?>
-		</div>
-
-		<div id="<?php echo $oembed_append_id ?>"></div>
-
-		<script>
-			jQuery(document).ready(function($){
-				$("#oembed_input").change(function(){
-					var embedUrl = $("#oembed_input").val();
-					var embedWidth = "<?php echo $oembed_width; ?>";
-					var embedHeight = "<?php echo $oembed_height; ?>";
-					var embedAppend = "<?php echo $oembed_append_id; ?>";
-					var embedDiv = "<?php echo $embed_div_id; ?>";
-
-					$.ajax({
-						type: "POST",
-						url: ajaxurl,
-
-						data: {"action":"smack_get_oembed_link",
-							"embedUrl": embedUrl,
-							"embedWidth": embedWidth,
-							"embedHeight": embedHeight
-						},
-						
-						success: function(data){
-							var embedLink = JSON.parse(data);
-							console.log('embedLink', embedLink);
-							if(embedLink.embedLink){
-								$('#'+embedDiv+' ').hide();
-								$('#'+embedAppend+' ').append(embedLink.embedLink);
-							}
-							else{
-								$('#'+embedAppend+' ').hide();
-								$('#'+embedDiv+' ').show();
-							}	
-						}
-					});
-				});
-			});
-		</script>
-		
-		<?php
+		if($source == 'via_group'){
+			return $oembed_field_array;
+		}
+	
+        ?>
+            <div 
+                id="<?php echo $oembed_id ?>" 
+                data-params="<?php echo htmlspecialchars(json_encode($oembed_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
+            </div>
+        <?php
 	}
 
 	public static function wp_oembed_get( $url = '', $width = 0, $height = 0 ) {	
@@ -129,10 +67,10 @@ class SmackFieldEmbed
 			'width'		=> $width,
 			'height'	=> $height
 		);
-	
+		
 		// get emebed
 		$embed = @wp_oembed_get( $url, $res );
-	
+		
 		// try shortcode
 		if( !$embed ) {
 			global $wp_embed;

@@ -33,8 +33,13 @@ import TimePickerComponent  from './postTypeComponents/jqueryComponents/timePick
 import ColorPickerComponent  from './postTypeComponents/jqueryComponents/colorPickerComponent.js'
 import WysiwygComponent  from './postTypeComponents/contentComponents/wysiwygComponent.js'
 import ImageComponent  from './postTypeComponents/contentComponents/imageComponent.js'
+import FileComponent  from './postTypeComponents/contentComponents/fileComponent.js'
+import OembedComponent  from './postTypeComponents/contentComponents/oembedComponent.js'
+import GalleryComponent  from './postTypeComponents/contentComponents/galleryComponent.js'
 import MessageComponent  from './postTypeComponents/layoutComponents/messageComponent.js'
 import ModalComponent  from './components/modalComponents/modalComponent.js'
+import GroupComponent  from './postTypeComponents/layoutComponents/groupComponent.js'
+import RepeaterComponent  from './postTypeComponents/layoutComponents/repeaterComponent.js'
 
 document.addEventListener('DOMContentLoaded', function() {
     if((document.getElementById('root') !== null) && (document.getElementById('root').getAttribute("id") === "root"))  {
@@ -789,9 +794,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <ImageComponent 
-                            imageFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                            imageFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                            imageFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                            imageFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
                         />
                     </AppProvider>
                             
@@ -801,5 +804,144 @@ document.addEventListener('DOMContentLoaded', function() {
             )     
         }
 
+        if(divTagNames[i].id.includes("tools-engine-gallery-")) {
+            ReactDOM.render(
+                <div className='gallery-container'>
+                    <ToastContainer
+                        position='top-right'
+                        autoClose={4000}
+                        hideProgressBar
+                        newestOnTop
+                        closeOnClick
+                        rtl={false}
+                        pauseOnVisibilityChange
+                        draggable
+                        pauseOnHover
+                    />  
+                            
+                    <AppProvider>
+                        <GalleryComponent 
+                            galleryFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        />
+                    </AppProvider>
+                            
+                </div>,
+    
+                document.getElementById(divTagNames[i].id) 
+            )     
+        }
+
+        if(divTagNames[i].id.includes("tools-engine-file")) {
+            ReactDOM.render(
+                <div className='file-container'>
+                    <ToastContainer
+                        position='top-right'
+                        autoClose={4000}
+                        hideProgressBar
+                        newestOnTop
+                        closeOnClick
+                        rtl={false}
+                        pauseOnVisibilityChange
+                        draggable
+                        pauseOnHover
+                    />  
+                            
+                    <AppProvider>
+                        <FileComponent 
+                            fileFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        />
+                    </AppProvider>
+                            
+                </div>,
+    
+                document.getElementById(divTagNames[i].id) 
+            )     
+        }
+
+        if(divTagNames[i].id.includes("tools-engine-oEmbed")) {
+            ReactDOM.render(
+                <div className='oembed-container'>
+                    <ToastContainer
+                        position='top-right'
+                        autoClose={4000}
+                        hideProgressBar
+                        newestOnTop
+                        closeOnClick
+                        rtl={false}
+                        pauseOnVisibilityChange
+                        draggable
+                        pauseOnHover
+                    />  
+                            
+                    <AppProvider>
+                        <OembedComponent 
+                            oembedFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        />
+                    </AppProvider>
+                            
+                </div>,
+    
+                document.getElementById(divTagNames[i].id) 
+            )     
+        }
+
+        if(divTagNames[i].id.includes("tools-engine-buttongroup")) {
+            ReactDOM.render(
+                <div className='buttongroup-container'>
+                    <ToastContainer
+                        position='top-right'
+                        autoClose={4000}
+                        hideProgressBar
+                        newestOnTop
+                        closeOnClick
+                        rtl={false}
+                        pauseOnVisibilityChange
+                        draggable
+                        pauseOnHover
+                    />  
+                            
+                    <AppProvider>
+                        <ButtonGroupComponent 
+                        buttonGroupFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        />
+                    </AppProvider>
+                            
+                </div>,
+    
+                document.getElementById(divTagNames[i].id) 
+            )     
+        }
+
+        if(divTagNames[i].id.includes("tools-engine-repeater")) {
+            ReactDOM.render(
+                <div className='repeater-container'>
+                    <ToastContainer
+                        position='top-right'
+                        autoClose={4000}
+                        hideProgressBar
+                        newestOnTop
+                        closeOnClick
+                        rtl={false}
+                        pauseOnVisibilityChange
+                        draggable
+                        pauseOnHover
+                    />  
+                            
+                    <AppProvider>
+                        <RepeaterComponent 
+                        repeatFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                        repeatFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
+                        repeatFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        repeatFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                        repeatFieldFields={document.getElementById(divTagNames[i].id).getAttribute('data-subfields')}
+                        repeatRowArray={document.getElementById(divTagNames[i].id).getAttribute('data-rowArray')}
+                        />
+                    </AppProvider>
+                            
+                </div>,
+    
+                document.getElementById(divTagNames[i].id) 
+            )     
+        }
     }
 });

@@ -19,7 +19,7 @@ class SmackFieldHelper
 									$smackSelectInst, $smackCheckboxInst, $smackRadioButtonInst, $smackButtonGroupInst, $smackTrueFalseInst, 
 									$smackLinkInst, $smackPostObjectInst, $smackPageLinkInst, $smackRelationshipInst, $smackTaxonomyInst, $smackUserInst, 
 									$smackDateInst, $smackDateTimeInst, $smackTimeInst, $smackColorInst, 
-									$smackMessageInst, $smackGroupInst;
+									$smackMessageInst, $smackGroupInst, $smackRepeaterInst;
 	
 	public static function getInstance() {
 		if ( null == self::$instance ) {
@@ -53,6 +53,7 @@ class SmackFieldHelper
 			self::$smackColorInst = SmackFieldColor::getInstance();
 			self::$smackMessageInst = SmackFieldMessage::getInstance();
 			self::$smackGroupInst = SmackFieldGroup::getInstance();
+			self::$smackRepeaterInst = SmackFieldRepeater::getInstance();
 		}
 		return self::$instance;
 	}
@@ -328,19 +329,19 @@ class SmackFieldHelper
 			$field_result = self::$smackTaxonomyInst->render_taxonomy_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
 		}
 		if($field['type']== 'image'){
-			self::$smackImageInst->render_image_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type);
+			$field_result = self::$smackImageInst->render_image_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
 		}
 		if($field['type']== 'gallery'){
 			self::$smackGalleryInst->render_gallery_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type);
 		}
 		if($field['type'] == 'file'){
-			self::$smackFileInst->render_file_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type);
+			$field_result = self::$smackFileInst->render_file_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
 		}
 		if($field['type'] == 'wysiwyg'){
 			self::$smackSiwygInst->render_siwyg_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type);
 		}
 		if($field['type']=='oEmbed'){
-			self::$smackEmbedInst->render_embed_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type);
+			$field_result = self::$smackEmbedInst->render_embed_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
 		}
 		if($field['type'] == 'link'){
 			$field_result = self::$smackLinkInst->render_link_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type);
@@ -353,6 +354,9 @@ class SmackFieldHelper
 		}
 		if($field['type'] == 'group'){
 			$field_result = self::$smackGroupInst->render_group_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $screen, $current_screen, $postID);
+		}
+		if($field['type'] == 'repeater'){
+			$field_result = self::$smackRepeaterInst->render_repeater_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $screen, $current_screen, $postID);
 		}
 
 		if($source == 'via_group'){

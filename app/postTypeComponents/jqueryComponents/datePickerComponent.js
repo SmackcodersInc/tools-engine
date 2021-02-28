@@ -15,6 +15,12 @@ export default class DatePickerComponent extends Component {
         this.handleDateChange = this.handleDateChange.bind(this);
     }
 
+    componentDidUpdate(prevProps){
+        if (prevProps.dateFieldParams !== this.props.dateFieldParams) {
+            this.setState({dateFieldData: JSON.parse(this.props.dateFieldParams)})
+        }
+    }
+    
     handleDateChange(selectedDate) {
         console.log('selectedDate', selectedDate);
         this.setState({ selectedDate: selectedDate });

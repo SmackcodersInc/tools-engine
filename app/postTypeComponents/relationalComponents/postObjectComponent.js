@@ -9,13 +9,13 @@ export default class PostObjectComponent extends Component {
 	    	this.state = {
                 // selectedOption: "",
                 postobjectFieldData: JSON.parse(this.props.postobjectFieldParams),
-                // selectedOption: JSON.parse(this.props.postobjectFieldValue),
-                // postobjectField: JSON.parse(this.props.postobjectFieldOptions),
-                // postobjectFieldName: this.props.postobjectFieldName,
-                // postobjectFieldLabel: this.props.postobjectFieldLabel,
-                // postobjectFieldInstructions: this.props.postobjectFieldInstructions, 
-                // postobjectFieldPageType: this.props.postobjectFieldPageType, 
             }
+    }
+
+    componentDidUpdate(prevProps){
+      if (prevProps.postobjectFieldParams !== this.props.postobjectFieldParams) {
+          this.setState({postobjectFieldData: JSON.parse(this.props.postobjectFieldParams)})
+      }
     }
 
     render() {

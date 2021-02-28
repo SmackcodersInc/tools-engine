@@ -11,6 +11,12 @@ export default class UserComponent extends Component {
             }
     }
 
+    componentDidUpdate(prevProps){
+      if (prevProps.userFieldParams !== this.props.userFieldParams) {
+          this.setState({userFieldData: JSON.parse(this.props.userFieldParams)})
+      }
+    }
+
     render() {
         {console.log("Inside User Field", this.state.userFieldData)}
     

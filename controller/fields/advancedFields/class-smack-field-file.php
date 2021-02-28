@@ -24,224 +24,52 @@ class SmackFieldFile
 		return self::$instance;
 	}
 
-	public function render_file_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
+	public function render_file_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
 	
-		$file_wrap_css = '.file-wrap' . $field['field_index'];
-		$file_wrap_id = 'file-wrap' . $field['field_index'];
-		$add_file_id = 'add_file_button' . $field['field_index'];
-		$upload_file_hidden_id = 'upload_file_hidden' . $field['field_index'];
-		$file_title_id = 'file_title' . $field['field_index'];
-		$file_link_id = 'file_link' . $field['field_index'];
-		$file_size_id = 'file_size' . $field['field_index'];
-		$file_close_id = 'file_close' . $field['field_index'];
-		wp_enqueue_media();
-
-		?>
-
-		<head>
-			<style>
-				.file-info {
-					padding: 10px;
-					margin-left: 69px;
-				}
-				.file-icon {
-					position: absolute;
-					top: 0;
-					left: 0;
-					bottom: 0;
-					padding: 10px;
-					background: #F1F1F1;
-					border-right: #d5d9dd solid 1px;
-				}
-				.file-info p {
-					margin: 0 0 2px;
-					font-size: 13px;
-					line-height: 1.4em;
-					word-break: break-all;
-				}
-				<?php echo $file_wrap_css;?> {
-					position: relative;
-					margin: 0;
-					padding: 15px 12px;
-					border-top: #EEEEEE solid 1px;
-				}
-				.file-close {
-					float: right;
-				}
-			</style>
-		</head>
-
-		<?php
-
 		$file_types = '';
+		$get_file_title = '';
+		$get_file_path = '';
+		$get_filesize_kb = '';
+
 		if(!empty($field['allowed_file_types'])){
 			$file_types = array_column($field['allowed_file_types'], 'value');
 			$file_types = implode(',', $file_types); 
 		}
-
-		if(!empty($smack_field_instructions)){
-			?>
-				<p style="color:gray;"><?php echo $smack_field_instructions ?></p>
-			<?php
-		}
-
-		$file_dummy_image = plugins_url("../../../assets/images/file-upload.png", __FILE__);
 
 		if(!empty($smack_field_value)){
 			global $wpdb;
 			$get_file_guid = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $smack_field_value");
 			$get_file_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $smack_field_value");
 			$get_file_name = basename($get_file_guid);
-			$get_file_path = wp_get_original_image_path($smack_field_value);
+			$get_file_path = get_attached_file($smack_field_value);
 			$get_file_size = filesize($get_file_path);
 			$get_filesize_kb = round($get_file_size / 1024) . ' KB';
-		
-			?>
-			<script>
-				jQuery(document).ready(function($){
-					var filePath = "<?php echo $get_file_path; ?>";
-					var fileTitle = "<?php echo $get_file_title; ?>";
-					var fileName = "<?php echo $get_file_name;?>";
-					var fileSize = "<?php echo $get_filesize_kb; ?>";
-					var fileId = "<?php echo $smack_field_value; ?>";
-					var fileWrapId = "<?php echo $file_wrap_id; ?>";
-					var uploadFileHiddenId = "<?php echo $upload_file_hidden_id; ?>";
-					var fileTitleId = "<?php echo $file_title_id; ?>";
-					var fileLinkId = "<?php echo $file_link_id; ?>";
-					var fileSizeId = "<?php echo $file_size_id; ?>";
-					var addFileId = "<?php echo $add_file_id; ?>";
-	
-					$('#'+fileTitleId+' ').text(fileTitle);
-					$('#'+fileLinkId+' ').attr("href", filePath).text(fileName);
-					$('#'+fileSizeId+' ').text(fileSize);
-
-					$('#'+uploadFileHiddenId+' ').val(fileId);
-					$('#'+addFileId+' ').hide();
-					$('.'+fileWrapId+' ').show();
-
-				});	
-			</script>
-			<?php
 		}
-		else{
-			?>
-			<script>
-				jQuery(document).ready(function($){
-					var fileWrapId = "<?php echo $file_wrap_id; ?>";
-					var addFileId = "<?php echo $add_file_id; ?>";
-					$('.'+fileWrapId+' ').hide();
-					$('#'+addFileId+' ').show();
-				});					
-			</script>
-			<?php
+	
+		$file_id = "tools-engine-" . $field['field_index'];
+
+        $file_field_array = array(
+			'field_name' => $smack_field_name,
+			'field_label' => $smack_field_label,
+			'field_value' => $smack_field_value,
+			'field_instructions' => $smack_field_instructions,
+			'file_name' => $get_file_name,
+			'file_title' => $get_file_title,
+			'file_link' => $get_file_guid,
+			'file_size' => $get_filesize_kb,
+			'file_types' => $file_types,
+			'field_pagetype' => $page_type,
+		);
+
+		if($source == 'via_group'){
+			return $file_field_array;
 		}
 
-		?>
-		<script>
-			jQuery(document).ready(function($){
-				var custom_uploader;
-				var allowedFileType = "<?php echo $file_types; ?>";
-				var addFileId = "<?php echo $add_file_id; ?>";
-				var fileWrapId = "<?php echo $file_wrap_id; ?>";
-				var uploadFileHiddenId = "<?php echo $upload_file_hidden_id; ?>";
-				var fileTitleId = "<?php echo $file_title_id; ?>";
-				var fileLinkId = "<?php echo $file_link_id; ?>";
-				var fileSizeId = "<?php echo $file_size_id; ?>";
-				var fileCloseId = "<?php echo $file_close_id; ?>";
-
-				$('#'+addFileId+' ').click(function(e) {
-					e.preventDefault();
-
-					//If the uploader object has already been created, reopen the dialog
-					if (custom_uploader) {
-						custom_uploader.open();
-						return;
-					}
-
-					//Extend the wp.media object
-					custom_uploader = wp.media.frames.file_frame = wp.media({
-						title: 'Select',
-						button: {
-							text: 'Select'
-						},
-						multiple: true,
-						library: {
-							type: allowedFileType
-						},
-					});
-					custom_uploader.on('select', function() {
-						console.log(custom_uploader.state().get('selection').toJSON());
-						attachment = custom_uploader.state().get('selection').first().toJSON();
-						
-						$('#'+fileTitleId+' ').text(attachment.title);
-						$('#'+fileLinkId+' ').attr("href", attachment.url).text(attachment.filename);
-						$('#'+fileSizeId+' ').text(attachment.filesizeHumanReadable);
-
-						$('#'+uploadFileHiddenId+' ').val(attachment.id);
-						$('#'+addFileId+' ').hide();
-						$('.'+fileWrapId+' ').show();
-
-					});
-
-					//Open the uploader dialog
-					custom_uploader.open();
-				});
-
-				$('#'+fileCloseId+' ').click(function(e) {
-					$('.'+fileWrapId+' ').hide();
-					$('#'+addFileId+' ').show();
-					$('#'+uploadFileHiddenId+' ').val('');
-				});
-			});		
-	
-		</script>
-		
-		<?php if($page_type == "post"){?>
-			<div class="mb-3">
-				<label for="upload_file"><b><?php echo $smack_field_label ?></b></label><br>
-				<input id="<?php echo $add_file_id ?>" class="button" type="button" value="Add File" />
-			</div>
-		<?php } ?>
-		
-		<?php if($page_type == "user" || $page_type == "taxonomy-edit"){?>
-			<table class="form-table">
-				<tr>
-					<th>
-						<label for="upload_file"><b><?php echo $smack_field_label ?></b></label>
-					</th>
-					<td>
-						<input id="<?php echo $add_file_id ?>" class="button" type="button" value="Add File" />
-					</td>
-				</tr>
-			</table>
-		<?php } ?>
-		
-		<?php if($page_type == "taxonomy"){?>
-			<div class="mb-3">
-				<label for="upload_file"><b><?php echo $smack_field_label ?></b></label>
-				<input id="<?php echo $add_file_id ?>" class="button" type="button" value="Add File" />
-			</div>
-		<?php } ?>
-		
-		<div class="<?php echo $file_wrap_id ?>">
-			<button type="button" class="file-close" aria-label="Close" id="<?php echo $file_close_id ?>" >
-				<span aria-hidden="true">&times;</span>
-			</button>
-			<div class="file-icon">
-				<img data-name="icon" src="<?php echo $file_dummy_image; ?>" alt="" title="smackupwork1">
-			</div>
-			<div class="file-info">
-				<p><strong id="<?php echo $file_title_id ?>">woocommerce-placeholder</strong></p>
-				<p><strong>File name:</strong>
-					<a id="<?php echo $file_link_id ?>" href="" target="_blank">woocommerce-placeholder.png</a>
-				</p>
-				<p><strong>File size:</strong>
-					<span id="<?php echo $file_size_id ?>">553 B</span>
-				</p>
-			</div>	
-		</div>
-
-		<input type="hidden" id="<?php echo $upload_file_hidden_id ?>" name=<?php echo $smack_field_name?> />
-		<?php
+        ?>
+            <div 
+                id="<?php echo $file_id ?>" 
+                data-params="<?php echo htmlspecialchars(json_encode($file_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
+            </div>
+        <?php
 	}
 }

@@ -14,6 +14,12 @@ export default class RangeComponent extends Component {
         }    
     }
 
+    componentDidUpdate(prevProps){
+        if (prevProps.rangeFieldParams !== this.props.rangeFieldParams) {
+            this.setState({rangeFieldData: JSON.parse(this.props.rangeFieldParams)})
+        }
+    }
+
     render() {
         {console.log("Inside Range Field")}
         return(

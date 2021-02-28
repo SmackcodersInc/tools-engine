@@ -12,6 +12,12 @@ export default class TrueFalseComponent extends Component {
         }   
     }
 
+    componentDidUpdate(prevProps){
+        if (prevProps.trueFalseFieldParams !== this.props.trueFalseFieldParams) {
+            this.setState({trueFalseFieldData: JSON.parse(this.props.trueFalseFieldParams)})
+        }
+    }
+    
     render() {
         {console.log("Inside true/false Field")}
 

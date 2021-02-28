@@ -13,6 +13,12 @@ export default class TaxonomyComponent extends Component {
         }   
     }
 
+    componentDidUpdate(prevProps){
+        if (prevProps.taxonomyFieldParams !== this.props.taxonomyFieldParams) {
+            this.setState({taxonomyFieldData: JSON.parse(this.props.taxonomyFieldParams)})
+        }
+    }
+
     checkSelectedOptions(field) {
         for(var i=0; i<this.state.taxonomyFieldData.field_value.length; i++) {
             if(field.id === this.state.taxonomyFieldData.field_value[i].id) {

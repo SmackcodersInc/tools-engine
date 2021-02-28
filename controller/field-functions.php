@@ -100,7 +100,7 @@ class UltimateFields
 			$field['ID'] = wp_insert_post( $save );
 		}       
 		
-		if($field['type'] == 'group'){
+		if($field['type'] == 'group' || $field['type'] == 'repeater'){
 			$subArray = array();
 			$j = 0;
 			
@@ -263,7 +263,7 @@ class UltimateFields
 		$field = self::$instance->validateField( $field );
 		$field['prefix'] = 'smack-field';
 
-		if($field['type'] == 'group'){
+		if($field['type'] == 'group' || $field['type'] == 'repeater'){
 			if(is_array($field['sub_fields'])){
 				global $wpdb;
 			 	$get_sub_fields = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_parent = $id AND post_type = 'smack-field' ORDER BY menu_order ", ARRAY_A);

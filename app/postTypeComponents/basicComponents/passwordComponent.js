@@ -12,6 +12,12 @@ export default class PasswordComponent extends Component {
         }    
     }
 
+    componentDidUpdate(prevProps){
+        if (prevProps.passwordFieldParams !== this.props.passwordFieldParams) {
+            this.setState({passwordFieldData: JSON.parse(this.props.passwordFieldParams)})
+        }
+    }
+
     calculatePrependWidth(){ 
         return (this.state.passwordFieldData.field_prepend.length + 1) * 12;
     }

@@ -151,8 +151,8 @@ export default class RepeaterComponent extends Component {
             showJqueryFields: false,
             showLayoutFields: false,
             items: getItems(0),
-            selected: getItems(["Text", "TextArea", "Wysiwyg", "Number"]),
-            selected1: getItems(["Email", "Image","Gallery"])
+            selected: getItems(["Text", "TextArea", "Wysiwyg", "Number", "Email", "Image","Gallery"]),
+            //selected1: getItems(["Email", "Image","Gallery"])
         }
     }
 

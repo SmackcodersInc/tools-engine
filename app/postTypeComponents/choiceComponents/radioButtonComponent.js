@@ -12,6 +12,12 @@ export default class RadioButtonComponent extends Component {
         }    
     }
 
+    componentDidUpdate(prevProps){
+        if (prevProps.radioButtonFieldParams !== this.props.radioButtonFieldParams) {
+            this.setState({radioButtonFieldData: JSON.parse(this.props.radioButtonFieldParams)})
+        }
+    }
+
     checkSelectedOptions(field) {
         if(field === this.state.radioButtonFieldData.field_value) {
             return true;
@@ -39,7 +45,6 @@ export default class RadioButtonComponent extends Component {
                                         style= {{marginLeft: (this.state.radioButtonFieldData.field_layout) ? "10px": ""}}  
                                         name={this.state.radioButtonFieldData.field_name}
                                         value={this.state.radioButtonFieldData.field_value}  
-                                        //onClick={(event)=>{this.setState({radioButtonFieldValue: field}); }} 
                                         onClick={(event)=>{this.state.radioButtonFieldData.field_value = field; this.setState({radioButtonFieldData: this.state.radioButtonFieldData}); }} 
                                         checked = {this.checkSelectedOptions(field)} 
                                     />
@@ -69,7 +74,6 @@ export default class RadioButtonComponent extends Component {
                                                 style= {{marginLeft: (this.state.radioButtonFieldData.field_layout) ? "10px": ""}}  
                                                 name={this.state.radioButtonFieldData.field_name}
                                                 value={this.state.radioButtonFieldData.field_value}  
-                                                //onClick={(event)=>{this.setState({radioButtonFieldValue: field}); }} 
                                                 onClick={(event)=>{this.state.radioButtonFieldData.field_value = field; this.setState({radioButtonFieldData: this.state.radioButtonFieldData}); }} 
                                                 checked = {this.checkSelectedOptions(field)} 
                                             />

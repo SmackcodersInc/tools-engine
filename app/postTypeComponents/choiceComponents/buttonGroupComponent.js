@@ -12,23 +12,25 @@ export default class ButtonGroupComponent extends Component {
         }   
     }
 
+    componentDidUpdate(prevProps){
+        if (prevProps.buttonGroupFieldParams !== this.props.buttonGroupFieldParams) {
+            this.setState({buttonGroupFieldData: JSON.parse(this.props.buttonGroupFieldParams)})
+        }
+    }
+
     setSelectedButton(field, index) {
         {console.log("indexx", field)}
         this.state.buttonGroupFieldData.field_value = field.label;
         this.setState({buttonGroupFieldData: this.state.buttonGroupFieldData});
-       // this.setState({buttonGroupFieldValue: field.label});
+    
         for(var i=0; i<this.state.buttonGroupFieldData.field_params.length; i++) {
             if(index == i) {
                 this.state.buttonGroupFieldData.field_params[i].selected = true;
-               
                 this.setState({buttonGroupFieldData: this.state.buttonGroupFieldData});
-                // this.setState({buttonGroupFieldOptions: this.state.buttonGroupFieldData.field_params});
             }
             else {
                 this.state.buttonGroupFieldData.field_params[i].selected = false;
-
                 this.setState({buttonGroupFieldData: this.state.buttonGroupFieldData});
-                //this.setState({buttonGroupFieldOptions: this.state.buttonGroupFieldData.field_params});
             }
         }
     }

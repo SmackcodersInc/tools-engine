@@ -53,7 +53,7 @@ class FieldGroup
 	}
 	
 	public static function postSave($post_id){
-		
+	
 		global $wpdb;
 		$location = str_replace( "\\", "", sanitize_text_field($_POST['ultimate_field_group']));
 		$location = json_decode($location,true);

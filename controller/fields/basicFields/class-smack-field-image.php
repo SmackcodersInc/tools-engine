@@ -24,53 +24,24 @@ class SmackFieldImage
 		return self::$instance;
 	}
 
-	public function render_image_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
+	public function render_image_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
 	
-		$add_image_id = 'upload_image_button' . $field['field_index'];
-		$close_image_id = 'image_close_button' . $field['field_index'];
-		$upload_image_id = 'upload_image' . $field['field_index'];
-		$upload_image_hidden_id = 'upload_image_hidden' . $field['field_index'];
-		wp_enqueue_media();
-
 		global $wpdb;
 		if(!empty($smack_field_value)){
-			$get_image_url = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $smack_field_value");
-		
-			?>
-			<script>
-				jQuery(document).ready(function($){
-					var imageButtonId = "<?php echo $add_image_id; ?>";
-					var closeButtonId = "<?php echo $close_image_id; ?>";
-					$('#'+imageButtonId+' ').hide();
-					$('#'+closeButtonId+' ').show();
-				});					
-			</script>
-		<?php
-
+			if($source == 'via_group' && is_array($smack_field_value)){
+				foreach($smack_field_value as $field_value){
+					if(!empty($field_value)){
+						$get_image_url[] = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $field_value");
+					}
+				}
+			}
+			else{
+				$get_image_url = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $smack_field_value");
+			}
+			
 		}else{
 			$get_image_url = '';
-
-			?>
-				<script>
-					jQuery(document).ready(function($){
-						var imageButtonId = "<?php echo $add_image_id; ?>";
-						var closeButtonId = "<?php echo $close_image_id; ?>";
-						$('#'+imageButtonId+' ').show();
-						$('#'+closeButtonId+' ').hide();
-					});					
-				</script>
-			<?php
 		}
-
-		?>
-			<script>
-				var imageId = "<?php echo $smack_field_value; ?>";
-				var imageHiddenId = "<?php echo $upload_image_hidden_id; ?>";
-				jQuery(document).ready(function($){
-					$('#'+imageHiddenId+' ').val(imageId);
-				});					
-			</script>
-		<?php
 
 		if(!empty($field['preview_size']['value'])){
 			if($field['preview_size']['value'] == 'thumbnail'){
@@ -104,129 +75,29 @@ class SmackFieldImage
 			$image_file_types = implode(',', $image_file_types); 
 		}
 	
-		if(!empty($smack_field_instructions)){
-			?>
-				<p style="color:gray;"><?php echo $smack_field_instructions ?></p>
-			<?php
+        $image_id = "tools-engine-" . $field['field_index'];
+
+        $image_field_array = array(
+			'field_name' => $smack_field_name,
+			'field_label' => $smack_field_label,
+			'field_id' => $smack_field_value,
+            'field_value' => $get_image_url,
+			'field_instructions' => $smack_field_instructions,
+			'field_width' => $image_width,
+			'field_height' => $image_height,
+			'file_types' => $image_file_types,
+			'field_pagetype' => $page_type,
+		);
+
+		if($source == 'via_group'){
+			return $image_field_array;
 		}
-	
-		?>
 
-		<script>
-			jQuery(document).ready(function($){
-				var custom_uploader;
-				var allowedFileType = "<?php echo $image_file_types; ?>";
-				var imageWidth = "<?php echo $image_width; ?>";
-				var imageHeight = "<?php echo $image_height; ?>";
-
-				var imageButtonId = "<?php echo $add_image_id; ?>";
-				var closeButtonId = "<?php echo $close_image_id; ?>";
-				var updateImageId = "<?php echo $upload_image_id; ?>";
-				var imageHiddenId = "<?php echo $upload_image_hidden_id; ?>";
-
-				$('#'+imageButtonId+' ').click(function(e) {
-					e.preventDefault();
-
-					//If the uploader object has already been created, reopen the dialog
-					if (custom_uploader) {
-						custom_uploader.open();
-						return;
-					}
-				
-					//Extend the wp.media object
-					custom_uploader = wp.media.frames.file_frame = wp.media({
-						title: 'Select',
-						button: {
-							text: 'Select'
-						},
-						multiple: true,
-						library: {
-							type: allowedFileType
-						},
-					});
-					custom_uploader.on('select', function() {
-						console.log('custom uploader', custom_uploader.state().get('selection').toJSON());
-						attachment = custom_uploader.state().get('selection').first().toJSON();
-						
-						$('#'+updateImageId+' ').show();
-						// $("#upload_image").attr("src", attachment.url).val(attachment.url);
-						$('#'+updateImageId+' ').attr("src", attachment.url);
-						$('#'+updateImageId+' ').attr("width", imageWidth);
-						$('#'+updateImageId+' ').attr("height", imageHeight);
-						$('#'+imageHiddenId+' ').val(attachment.id);
-						
-						$('#'+imageButtonId+' ').hide();
-						$('#'+closeButtonId+' ').show();
-					});
-					//Open the uploader dialog
-					custom_uploader.open();
-				});
-
-				$('#'+closeButtonId+' ').click(function(e) {
-					$('#'+updateImageId+' ').hide();
-					$('#'+closeButtonId+' ').hide();
-					$('#'+imageButtonId+' ').show();
-					$('#'+imageHiddenId+' ').val('');
-				});
-			});
-
-		</script>
-		
-		<?php if($page_type == "post"){?>
-			<div class="mb-3">
-				<label><b><?php echo $smack_field_label ?></b></label><br>
-				<?php
-					if(!empty($get_image_url)){
-						echo '<img type="image" id="'.$upload_image_id.'" name="ad_image" src= "'.$get_image_url.'" width="'.$image_width.'" height="'.$image_height.'"/>';
-					}
-					else{
-						echo '<img type="image" id="'.$upload_image_id.'" name="ad_image" src= "'.$get_image_url.'"/>';
-					}
-				?>
-				<input id="<?php echo $add_image_id ?>" class="button" type="button" value="Add Image" />
-				<input id="<?php echo $close_image_id ?>" class="button" type="button" value="Clear Image" />
-			</div>
-		<?php } ?>
-
-		<?php if($page_type == "user" || $page_type == "taxonomy-edit"){?>
-			<table class="form-table">
-				<tr>
-					<th>
-						<label><b><?php echo $smack_field_label ?></b></label>
-					</th>
-					<td>
-					<?php
-						if(!empty($get_image_url)){
-							echo '<img type="image" id="'.$upload_image_id.'" name="ad_image" src= "'.$get_image_url.'" width="'.$image_width.'" height="'.$image_height.'"/>';
-						}
-						else{
-							echo '<img type="image" id="'.$upload_image_id.'" name="ad_image" src= "'.$get_image_url.'"/>';
-						}
-					?>
-						<input id="<?php echo $add_image_id ?>" class="button" type="button" value="Add Image" />
-						<input id="<?php echo $close_image_id ?>" class="button" type="button" value="Clear Image" />
-					</td>
-				</tr>
-			</table>
-		<?php } ?>
-
-		<?php if($page_type == "taxonomy"){?>
-			<div class="mb-3">
-				<label><b><?php echo $smack_field_label ?></b></label>
-				<?php
-					if(!empty($get_image_url)){
-						echo '<img type="image" id="'.$upload_image_id.'" name="ad_image" src= "'.$get_image_url.'" width="'.$image_width.'" height="'.$image_height.'"/>';
-					}
-					else{
-						echo '<img type="image" id="'.$upload_image_id.'" name="ad_image" src= "'.$get_image_url.'"/>';
-					}
-				?>
-				<input id="<?php echo $add_image_id ?>" class="button" type="button" value="Add Image" />
-				<input id="<?php echo $close_image_id ?>" class="button" type="button" value="Clear Image" />
-			</div>
-		<?php } ?>
-	
-		<input type="hidden" id="<?php echo $upload_image_hidden_id ?>" name=<?php echo $smack_field_name?> />
-		<?php
+        ?>
+            <div 
+                id="<?php echo $image_id ?>" 
+                data-params="<?php echo htmlspecialchars(json_encode($image_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
+            </div>
+        <?php
 	}
 }

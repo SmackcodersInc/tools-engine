@@ -12,6 +12,12 @@ export default class UrlComponent extends Component {
         }    
     }
 
+    componentDidUpdate(prevProps){
+        if (prevProps.urlFieldParams !== this.props.urlFieldParams) {
+            this.setState({urlFieldData: JSON.parse(this.props.urlFieldParams)})
+        }
+    }
+    
     render() {
         {console.log("Inside URL Field")}
         return(

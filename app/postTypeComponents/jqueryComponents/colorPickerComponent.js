@@ -16,6 +16,12 @@ export default class ColorPickerComponent extends Component {
         this.handleChange = this.handleChange.bind(this);   
     }
 
+    componentDidUpdate(prevProps){
+        if (prevProps.colorFieldParams !== this.props.colorFieldParams) {
+            this.setState({colorFieldData: JSON.parse(this.props.colorFieldParams)})
+        }
+    }
+
     handleChange(color, c) {
         //this.setState({ colorFieldValue: color.hex });
         this.state.colorFieldData.field_value = color.hex;

@@ -12,6 +12,12 @@ export default class EmailComponent extends Component {
         }    
     }
 
+    componentDidUpdate(prevProps){
+        if (prevProps.emailFieldParams !== this.props.emailFieldParams) {
+            this.setState({emailFieldData: JSON.parse(this.props.emailFieldParams)})
+        }
+    }
+    
     calculatePrependWidth(){ 
         return (this.state.emailFieldData.field_prepend.length + 1) * 12;
     }
