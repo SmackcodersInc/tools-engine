@@ -7,15 +7,15 @@ import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import TextFieldComponent from '../basicComponents/textFieldComponent.js';
 // import TextFieldComponent from '../../groupComponents/basicComponents/textComponent.js';
 import TextAreaComponent from '../basicComponents/textAreaComponent.js';
-import NumberComponent from '../../groupComponents/basicComponents/numberComponent.js';
-import RangeComponent from '../../groupComponents/advancedComponents/rangeComponent.js';
-import EmailComponent from '../../groupComponents/basicComponents/emailComponent.js';
-import UrlComponent from '../../groupComponents/relationshipComponents/urlComponent.js';
+import NumberComponent from '../basicComponents/numberComponent.js';
+import RangeComponent from '../basicComponents/rangeComponent.js';
+import EmailComponent from '../basicComponents/emailComponent.js';
+import UrlComponent from '../basicComponents/urlComponent.js';
 import PasswordComponent from '../../groupComponents/advancedComponents/passwordComponent.js';
 import ImageComponent from '../../groupComponents/basicComponents/imageComponent.js';
 import GalleryComponent from '../../groupComponents/basicComponents/galleryComponent.js';
 import FileComponent from '../../groupComponents/advancedComponents/fileComponent.js';
-import WysiwygComponent from '../../groupComponents/basicComponents/wysiwygComponent.js';
+import WysiwygComponent from '../contentComponents/wysiwygComponent.js';
 import OembedComponent from '../../groupComponents/advancedComponents/oEmbedComponent.js';
 import SelectComponent from '../../groupComponents/optionComponents/selectCompoent.js';
 import CheckboxComponent from '../../groupComponents/optionComponents/checkBoxComponent.js';
@@ -843,6 +843,12 @@ export default class GroupComponent extends Component {
                                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "TextArea") {
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`}
                                                 }
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Number") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "number", "field_index": `number-${this.makeid(5)}`}
+                                                }
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Wysiwyg") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`}
+                                                }                                     
                                             }
                                         }}
                                     >
@@ -881,15 +887,15 @@ export default class GroupComponent extends Component {
                                                                                 )}>
                                                                                 {(subGroupElement.field_name === "textfield") ? <TextFieldComponent groupTextFieldIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> : 
                                                                                 (subGroupElement.field_name === "textarea") ? <TextAreaComponent groupTextAreaIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> : 
-                                                                                (subGroupElement.field_name === "number") ? <NumberComponent numberIndex={index} /> : 
+                                                                                (subGroupElement.field_name === "number") ? <NumberComponent groupNumberIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> : 
                                                                                 (subGroupElement.field_name === "range") ? <RangeComponent rangeIndex={index} /> :
-                                                                                (subGroupElement.field_name === "email") ? <EmailComponent emailIndex={index} /> :
+                                                                                (subGroupElement.field_name === "email") ? <EmailComponent groupEmailIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> :
                                                                                 (subGroupElement.field_name === "url") ? <UrlComponent urlIndex={index} /> :
                                                                                 (subGroupElement.field_name === "password") ? <PasswordComponent passwordIndex={index} /> : 
                                                                                 (subGroupElement.field_name === "image") ? <ImageComponent imageIndex={index}/> : 
                                                                                 (subGroupElement.field_name === "gallery") ? <GalleryComponent galleryIndex={index} /> :
                                                                                 (subGroupElement.field_name === "file") ? <FileComponent fileIndex={index}/> : 
-                                                                                (subGroupElement.field_name === "wysiwyg") ? <WysiwygComponent wysiwygIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "wysiwyg") ? <WysiwygComponent groupWysiwygIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "oEmbed") ? <OembedComponent oEmbedIndex={index}/> : 
                                                                                 (subGroupElement.field_name === "select") ? <SelectComponent selectIndex={index}/> : 
                                                                                 (subGroupElement.field_name === "checkbox") ? <CheckboxComponent checkboxIndex={index}/> : 
