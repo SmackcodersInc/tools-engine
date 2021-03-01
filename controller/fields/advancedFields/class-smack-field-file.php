@@ -30,7 +30,9 @@ class SmackFieldFile
 		$get_file_title = '';
 		$get_file_path = '';
 		$get_filesize_kb = '';
-
+		$get_file_name = '';
+		$get_file_guid = '';
+		
 		if(!empty($field['allowed_file_types'])){
 			$file_types = array_column($field['allowed_file_types'], 'value');
 			$file_types = implode(',', $file_types); 

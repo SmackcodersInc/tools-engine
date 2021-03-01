@@ -151,7 +151,7 @@ export default class RepeaterComponent extends Component {
             showJqueryFields: false,
             showLayoutFields: false,
             items: getItems(0),
-            selected: getItems(["Text", "TextArea", "Wysiwyg", "Number", "Email", "Image","Gallery"]),
+            selected: getItems(["Text", "TextArea", "Number", "Email", "Image"]),
             //selected1: getItems(["Email", "Image","Gallery"])
         }
     }
@@ -753,7 +753,7 @@ export default class RepeaterComponent extends Component {
                             <div className="col-md-12 nopadding">
                                 <ul className="nav nav-pills mt-2">
                                     <li class="nav-item ml-2">
-                                        <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false }); this.setState({ selected: getItems(["Text", "TextArea", "Wysiwyg", "Number", "Email", "Image", "Gallery"]) }); }}>Basic</a>
+                                        <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false }); this.setState({ selected: getItems(["Text", "TextArea", "Number", "Email", "Image"]) }); }}>Basic</a>
                                     </li>
                                     <li class="nav-item">
                                         {/* <a className={`nav-link ${(this.state.showAdvancedFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: true, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Google Map", "File", "oEmbed", "Color Picker"]), selected1: getItems(["DateTime Picker", "Range", "Password"]) }); }}>Advanced</a> */}
@@ -763,7 +763,7 @@ export default class RepeaterComponent extends Component {
                                         <a className={`nav-link ${(this.state.showOptionsFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: true, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Select", "Checkbox", "Radio Button", "Button Group", "True/False"]) }); }} >Options</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a className={`nav-link ${(this.state.showRelationshipFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: true, showLayoutFields: false}); this.setState({selected: getItems(["Link", "Post Object", "Url", "Relationship", "Taxonomy", "User"]) }); }}>Relationship</a>
+                                        <a className={`nav-link ${(this.state.showRelationshipFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: true, showLayoutFields: false}); this.setState({selected: getItems(["Post Object", "Url", "Taxonomy", "User"]) }); }}>Relationship</a>
                                     </li>
                                     <li class="nav-item">
                                         {/* <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Accordion"]), selected1: getItems(["Group", "Tab"]) }); }}>Layout</a> */}

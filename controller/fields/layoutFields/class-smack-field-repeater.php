@@ -53,30 +53,38 @@ class SmackFieldRepeater
 	
 		foreach($sub_fields as $sub_field){
 			$field_name = "wp-smack-repeaterField--". $extract_repeater_name[1] ."--". $sub_field['name'];
+			$field_values = [];
 
-			$field_value = [];
-			for($i = 0; $i < $get_repeater_rows; $i++){
-				$field_meta_key =  "wp-smack-". $extract_repeater_name[1]  . "_" . $i . "_" . $sub_field['name'];
-				
-				if($screen == 'user'){
-					global $user_id;
-					$field_value[] = get_user_meta( $user_id, $field_meta_key, true );
+			if(!empty($get_repeater_rows)){
+				for($i = 0; $i < $get_repeater_rows; $i++){
+					$field_meta_key =  "wp-smack-". $extract_repeater_name[1]  . "_" . $i . "_" . $sub_field['name'];
+					
+					if($screen == 'user'){
+						global $user_id;
+						$field_value = get_user_meta( $user_id, $field_meta_key, true );
+					}
+					elseif($screen == 'taxonomy'){
+						$get_term_id = explode('term_', $postID);
+						$field_value = get_term_meta( $get_term_id[1], $field_meta_key, true );
+					}
+					else{
+						$field_value = get_post_meta( get_the_ID(), $field_meta_key, true );
+					}	
+
+					$field_values[] = self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_field['label'], $field_value, $postID, $sub_field, $page_type, 'via_group');
 				}
-				elseif($screen == 'taxonomy'){
-					$get_term_id = explode('term_', $postID);
-					$field_value[] = get_term_meta( $get_term_id[1], $field_meta_key, true );
-				}
-				else{
-					$field_value[] = get_post_meta( get_the_ID(), $field_meta_key, true );
-				}	
+			}
+			else{
+				$field_values[] = self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_field['label'], '', $postID, $sub_field, $page_type, 'via_group');
 			}
           
 			$sub_field_array[$temp]['id'] = "tools-engine-innerrepeater-" . $sub_field['field_index'];
-			$sub_field_array[$temp]['data_params'] = self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_field['label'], $field_value, $postID, $sub_field, $page_type, 'via_group');
+			// $sub_field_array[$temp]['data_params'] = self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_field['label'], $field_value, $postID, $sub_field, $page_type, 'via_group');
+			$sub_field_array[$temp]['data_params'] = $field_values;
 		
 			$temp++;
 		}
-
+	
 		$sub_field_array[$temp] = [];
         $repeater_id = "tools-engine-" . $field['field_index'];
      

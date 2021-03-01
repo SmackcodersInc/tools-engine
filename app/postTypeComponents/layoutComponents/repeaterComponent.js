@@ -25,6 +25,7 @@ import UserComponent from '../relationalComponents/userComponent.js';
 import MessageComponent from '../layoutComponents/messageComponent.js';
 import ImageComponent from '../contentComponents/imageComponent.js';
 import FileComponent from '../contentComponents/fileComponent.js';
+import OembedComponent from '../contentComponents/oembedComponent.js';
 import WysiwygComponent from '../contentComponents/wysiwygComponent.js';
 
 export default class RepeaterComponent extends Component {
@@ -51,9 +52,22 @@ export default class RepeaterComponent extends Component {
                 (fieldIndex == 0 || this.state.repeatFieldsLength == fieldIndex + 1) ?    
                 ""
                 : 
-                this.state.repeatFieldFields[fieldIndex].data_params.field_value.splice(rowIndex, 1)
+                
+                this.deleteFunction(fieldIndex, rowIndex);
+                
+            
+                //this.state.repeatFieldFields[fieldIndex].data_params.field_value.splice(rowIndex, 1)
             
         })  
+        this.setState({ repeatFieldFields: this.state.repeatFieldFields}); 
+    }
+
+    deleteFunction(fieldIndex, rowIndex){
+        if(this.state.repeatFieldFields[fieldIndex].data_params.length == 1){
+
+        }else{
+            this.state.repeatFieldFields[fieldIndex].data_params.splice(rowIndex, 1)
+        }
         this.setState({ repeatFieldFields: this.state.repeatFieldFields}); 
     }
 
@@ -76,7 +90,7 @@ export default class RepeaterComponent extends Component {
             (repeaterLabel.id.includes("tools-engine-innerrepeater-taxonomy-")) ? <TaxonomyComponent taxonomyFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex, 'taxonomy')} /> :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-link-")) ? this.linkFunction(repeaterLabel.data_params):
             (repeaterLabel.id.includes("tools-engine-innerrepeater-select-")) ? <SelectComponent selectFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex, 'select')} /> :
-            (repeaterLabel.id.includes("tools-engine-innerrepeater-relational-")) ?  this.relationalFunction(repeaterLabel.data_params) :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-relationship-")) ?  this.relationalFunction(repeaterLabel.data_params) :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-checkbox-")) ? <CheckboxComponent checkboxFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex, 'checkbox')} /> :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-radiobutton-")) ? <RadioButtonComponent radioButtonFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex, 'radiobutton')} /> :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-truefalse-")) ? <TrueFalseComponent trueFalseFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex, 'truefalse')} /> :
@@ -89,6 +103,7 @@ export default class RepeaterComponent extends Component {
             (repeaterLabel.id.includes("tools-engine-innerrepeater-message-")) ? <MessageComponent messageFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex, 'message')} /> :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-image-")) ? <ImageComponent imageFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex, 'image')} /> :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-file-")) ? <FileComponent fileFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex, 'file')} /> :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-oEmbed-")) ? <OembedComponent oembedFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex, 'oembed')} /> :
 
             (repeaterLabel.id.includes("tools-engine-innerrepeater-wysiwyg-")) ? <WysiwygComponent/> :
 
@@ -97,39 +112,18 @@ export default class RepeaterComponent extends Component {
     }
 
     resultFunction(repeaterData, repeaterIndex, repeaterArrayIndex, type){
-        var testarray = {};
+        var testarray = [];
         testarray = JSON.parse(this.props.repeatFieldFields)[repeaterIndex].data_params;
-        console.log('testarray 1', testarray)
-        testarray.field_name = testarray.field_name + "__" + repeaterArrayIndex;
-        // if(testarray.field_value == undefined){
-        //     testarray.field_value = [];
-        // }
-        console.log('repeatFieldFields', this.state.repeatFieldFields)
-
-        if(this.state.repeatFieldFields[repeaterIndex].data_params.field_value !== null){
-            testarray.field_value = this.state.repeatFieldFields[repeaterIndex].data_params.field_value[repeaterArrayIndex];
+      
+        if(testarray.length == 1){
+            console.log('comes')
+            testarray = JSON.parse(this.props.repeatFieldFields)[repeaterIndex].data_params[0];
+            testarray.field_name = testarray.field_name + "__" + repeaterArrayIndex;
         }
-
-        if(type == 'image'){
-            testarray.field_id = this.state.repeatFieldFields[repeaterIndex].data_params.field_id[repeaterArrayIndex];
+        else{
+            testarray = JSON.parse(this.props.repeatFieldFields)[repeaterIndex].data_params[repeaterArrayIndex];
+            testarray.field_name = testarray.field_name + "__" + repeaterArrayIndex;
         }
-
-        if(type == 'file'){
-            if(Array.isArray(this.state.repeatFieldFields[repeaterIndex].data_params.file_name)){
-                testarray.file_name = this.state.repeatFieldFields[repeaterIndex].data_params.file_name[repeaterArrayIndex];
-            }
-            if(Array.isArray(this.state.repeatFieldFields[repeaterIndex].data_params.file_title)){
-                testarray.file_title = this.state.repeatFieldFields[repeaterIndex].data_params.file_title[repeaterArrayIndex];
-            }
-            testarray.file_link = this.state.repeatFieldFields[repeaterIndex].data_params.file_link[repeaterArrayIndex];
-            testarray.file_size = this.state.repeatFieldFields[repeaterIndex].data_params.file_size[repeaterArrayIndex];
-        }
-
-        if($type == 'truefalse'){
-            testarray.field_check = this.state.repeatFieldFields[repeaterIndex].data_params.field_check[repeaterArrayIndex];
-        }
-
-        console.log('testarray', testarray)
         return JSON.stringify(testarray);
     }
 
@@ -162,22 +156,6 @@ export default class RepeaterComponent extends Component {
         )
     }
 
-    numberFunction(repeaterIndex, repeaterArrayIndex){
-        return(
-            <NumberComponent
-                key={repeaterIndex}
-                numberFieldName={this.state.repeatFieldFields[repeaterIndex].field_name + "__" + repeaterArrayIndex}
-                numberFieldLabel={this.state.repeatFieldFields[repeaterIndex].field_label}
-                numberFieldValue={this.state.repeatFieldFields[repeaterIndex].field_value[repeaterArrayIndex]}
-                numberFieldPlaceholder={this.state.repeatFieldFields[repeaterIndex].field_placeholder}
-                numberFieldInstructions={this.state.repeatFieldFields[repeaterIndex].field_instructions}
-                numberFieldPrepend={this.state.repeatFieldFields[repeaterIndex].field_prepend}
-                numberFieldAppend={this.state.repeatFieldFields[repeaterIndex].field_append}
-                numberFieldPageType={this.state.repeatFieldFields[repeaterIndex].field_page_type}
-            />
-        )
-    }
-
     render() {
         {console.log("Inside repeater Field", this.state.repeatFieldFields)}
         return(
@@ -197,7 +175,7 @@ export default class RepeaterComponent extends Component {
                                         
                                             <th className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px"}}></th> 
                                         :
-                                        <th className="border text-center" style={{fontWeight: "bold", paddingTop:"7px", paddingBottom: "7px"}} for="text">{rowLabel.data_params.field_label}</th> 
+                                        <th className="border text-center" style={{fontWeight: "bold", paddingTop:"7px", paddingBottom: "7px"}} for="text">{rowLabel.data_params[0].field_label}</th> 
                                     )
                                 })}
                             </tr>
