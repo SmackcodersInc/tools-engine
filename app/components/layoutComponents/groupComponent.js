@@ -832,10 +832,17 @@ export default class GroupComponent extends Component {
                                         className="text-align-left select"
                                         options={this.state.options}
                                         onChange={(value) => {
-                                            this.state.subGroupElements.push(value.value);
-                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] = this.state.subGroupElements;
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                            console.log("Display Components", this.context.displayComponents);
+                                            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] == undefined)  {
+                                                this.state.subGroupElements.push(value.value);
+                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] = this.state.subGroupElements;
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                console.log("Display Components", this.context.displayComponents);
+                                            }
+                                            else {
+                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].push(value.value)
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                console.log("Display Components", this.context.displayComponents);
+                                            }
                                             for(var i = 0; i < this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length; i++) {
                                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "textfield") {
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`}
