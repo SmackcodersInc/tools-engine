@@ -210,7 +210,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                         }
                         
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "textarea") {
@@ -234,7 +234,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                         }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "number") {
                                 var val = [
@@ -259,7 +259,7 @@ export default class SettingsIndex extends Component {
                                 var obj = {};
                                 var createdID = this.makeid(5);
                                 obj[createdID] = val;
-                                this.state.subGroupData[i] = obj;        
+                                this.state.subGroupData[j] = obj;        
                         }            
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "range") {
                             var val = [
@@ -283,7 +283,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;        
+                            this.state.subGroupData[j] = obj;        
                         }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "email") {
                             var val = [
@@ -305,7 +305,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                     
                         }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "url") {
@@ -326,7 +326,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                     
                         }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "password") {
@@ -348,7 +348,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                     
                         }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "image") {
@@ -373,7 +373,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                     
                         }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "gallery") {
@@ -396,7 +396,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                     
                         }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "file") {
@@ -420,7 +420,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;        
+                            this.state.subGroupData[j] = obj;        
                         }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name ==="oEmbed") {
                             var val = [
@@ -439,7 +439,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                         }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "wysiwyg") {
                             var val = [
@@ -462,7 +462,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;        
+                            this.state.subGroupData[j] = obj;        
                         }
                     
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "select") {
@@ -489,7 +489,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                     
                         }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "checkbox") {
@@ -515,7 +515,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                         }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "radiobutton") {
                             var val = [
@@ -540,7 +540,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                         }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "buttongroup") {
                             var val = [
@@ -564,7 +564,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                         }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "truefalse") {
                             var val = [
@@ -583,7 +583,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                         }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "link") {
                             var val = [
@@ -602,7 +602,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                         }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "postobject") {
                             var val = [
@@ -625,7 +625,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                         }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "pagelink") {
                             var val = [
@@ -648,7 +648,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                         }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "relationship") {
                             var val = [
@@ -673,7 +673,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                         }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "taxonomy") {
                             var val = [
@@ -697,7 +697,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                         }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "user") {
                                 var val = [
@@ -719,7 +719,7 @@ export default class SettingsIndex extends Component {
                                 var obj = {};
                                 var createdID = this.makeid(5);
                                 obj[createdID] = val;
-                                this.state.subGroupData[i] = obj;
+                                this.state.subGroupData[j] = obj;
                             }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "googlemap") { 
                             var val = [
@@ -740,7 +740,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                         }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "datepicker") { 
                             var val = [
@@ -761,7 +761,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                         }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "datetimepicker") {     
                             var val = [
@@ -783,7 +783,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                         }  
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "timepicker") {
                             var val = [
@@ -803,7 +803,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                         }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "colorpicker") {
                             var val = [
@@ -822,7 +822,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                         }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "message") {
                             var val = [
@@ -842,7 +842,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                         }
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "accordion") {
                             var val = [
@@ -862,7 +862,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                         }
                         
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "tab") {
@@ -881,7 +881,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                         }
                     
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "group") {
@@ -897,7 +897,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subgroupData[i] = obj;
+                            this.state.subgroupData[j] = obj;
                         }
                     
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "repeater") {
@@ -913,7 +913,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subGroupData[i] = obj;
+                            this.state.subGroupData[j] = obj;
                         }
                         console.log("Count Text Area")
                     }
@@ -3102,7 +3102,7 @@ export default class SettingsIndex extends Component {
                     {"name":(typeof this.context.displayComponents[i].groupName !== "undefined") ? this.context.displayComponents[i].groupName : "" },
                     {"type": "group"},
                     {"required":(typeof this.context.displayComponents[i].groupRequired !== "undefined") ? this.context.displayComponents[i].groupRequired : ""},
-                    {"sub_fields": (this.context.displayComponents[i]["groupSubGroups"] !== "undefined") ? this.state.subGroupData[i] : ""}
+                    {"sub_fields": (this.context.displayComponents[i]["groupSubGroups"] !== "undefined") ? this.state.subGroupData : ""}
                 ]
                 var obj = {};
                 var createdID = this.makeid(5);
