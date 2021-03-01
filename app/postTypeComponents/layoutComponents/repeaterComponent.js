@@ -227,7 +227,66 @@ export default class RepeaterComponent extends Component {
             (this.state.repeatFieldPageType === "taxonomy") ?
             <div className="tools-engine mb-3" id="text">
                 <label style={{fontWeight: "bold"}} for="text">{this.props.repeatFieldLabel}</label>               
-                {(this.state.repeatFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.repeatFieldInstructions}</p> : ""}     
+                {(this.state.repeatFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.repeatFieldInstructions}</p> : ""}  
+
+                <input type="hidden" id="repeater-hidden" name={this.state.repeatFieldName}  value={this.state.showRowArray.length}></input>
+                <div>
+                    <table className="form-table">
+                        <thead>
+                            <tr>
+                                {this.state.repeatFieldFields.map((rowLabel, rowindex) => {
+                                     {console.log("rpeater rows", rowLabel.data_params)}
+                                    return(
+                                        (rowindex == 0 || this.state.repeatFieldsLength == rowindex + 1 ) ? 
+                                        
+                                            <th className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px"}}></th> 
+                                        :
+                                        <th className="border text-center" style={{fontWeight: "bold", paddingTop:"7px", paddingBottom: "7px"}} for="text">{rowLabel.data_params[0].field_label}</th> 
+                                    )
+                                })}
+                            </tr>
+                        </thead>
+                        <tbody> 
+                            {( this.state.showRowArray.length > 0) ?  
+                                    this.state.showRowArray.map((rowArray, rowIndex) => {
+                                        return(
+                                            <tr key={rowIndex}>
+                                                {this.state.repeatFieldFields.map((rowLabel, rowindex) => {
+                                                   // console.log('rowindex', rowindex);
+                                                    return(
+                                                        (rowindex == 0) ? 
+                                                        <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td> 
+                                                        :
+                                                        (this.state.repeatFieldsLength == rowindex + 1) ?
+                                                            <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><i className="fa fa-minus-circle" aria-hidden="true" onClick={(event) => {this.minusFunction(rowIndex)}}></i></td> 
+                                                        :
+                                                        <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px"}} for="text">{this.repeaterFunction(rowLabel, rowindex, rowIndex)}</td>  
+                                                    )
+                                                }) } 
+                                            </tr>
+                                        )
+                                    })   
+                            : "" }
+                        </tbody>     
+                        
+                    </table>
+                </div>
+                    
+                <div className="float-right">    
+                    <button 
+                        type="button" 
+                        style={{backgroundColor: "#00a699",color: "white"}}
+                        // className="btn btn-light btn-sm border float-right text-center" 
+                        className="btn btn-light btn-sm border" 
+                        onClick={(event)=>{ 
+                            this.state.showRowArray.push(0);
+                            this.setState({ showRowArray: this.state.showRowArray}); 
+                        }
+                    } 
+                    >
+                        Add Row
+                    </button>    
+                </div>   
             </div>
             :
             (this.state.repeatFieldPageType === "user") ?
@@ -235,6 +294,64 @@ export default class RepeaterComponent extends Component {
                 <tr>
                     <th style={{fontWeight: "bold"}} for="text">{this.props.repeatFieldLabel}</th>                
                     {(this.state.repeatFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.repeatFieldInstructions}</p> : ""}
+                    <input type="hidden" id="repeater-hidden" name={this.state.repeatFieldName}  value={this.state.showRowArray.length}></input>
+                    <div>
+                        <table className="form-table">
+                            <thead>
+                                <tr>
+                                    {this.state.repeatFieldFields.map((rowLabel, rowindex) => {
+                                        {console.log("rpeater rows", rowLabel.data_params)}
+                                        return(
+                                            (rowindex == 0 || this.state.repeatFieldsLength == rowindex + 1 ) ? 
+                                            
+                                                <th className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px"}}></th> 
+                                            :
+                                            <th className="border text-center" style={{fontWeight: "bold", paddingTop:"7px", paddingBottom: "7px"}} for="text">{rowLabel.data_params[0].field_label}</th> 
+                                        )
+                                    })}
+                                </tr>
+                            </thead>
+                            <tbody> 
+                                {( this.state.showRowArray.length > 0) ?  
+                                        this.state.showRowArray.map((rowArray, rowIndex) => {
+                                            return(
+                                                <tr key={rowIndex}>
+                                                    {this.state.repeatFieldFields.map((rowLabel, rowindex) => {
+                                                    // console.log('rowindex', rowindex);
+                                                        return(
+                                                            (rowindex == 0) ? 
+                                                            <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td> 
+                                                            :
+                                                            (this.state.repeatFieldsLength == rowindex + 1) ?
+                                                                <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><i className="fa fa-minus-circle" aria-hidden="true" onClick={(event) => {this.minusFunction(rowIndex)}}></i></td> 
+                                                            :
+                                                            <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px"}} for="text">{this.repeaterFunction(rowLabel, rowindex, rowIndex)}</td>  
+                                                        )
+                                                    }) } 
+                                                </tr>
+                                            )
+                                        })   
+                                : "" }
+                            </tbody>     
+                            
+                        </table>
+                    </div>
+                        
+                    <div className="float-right">    
+                        <button 
+                            type="button" 
+                            style={{backgroundColor: "#00a699",color: "white"}}
+                            // className="btn btn-light btn-sm border float-right text-center" 
+                            className="btn btn-light btn-sm border" 
+                            onClick={(event)=>{ 
+                                this.state.showRowArray.push(0);
+                                this.setState({ showRowArray: this.state.showRowArray}); 
+                            }
+                        } 
+                        >
+                            Add Row
+                        </button>    
+                    </div>
                     <td>
                         
                     </td>
@@ -246,6 +363,64 @@ export default class RepeaterComponent extends Component {
                 <tr>
                 <th style={{fontWeight: "bold"}} for="text">{this.props.repeatFieldLabel}</th> 
                 {(this.state.repeatFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.repeatFieldInstructions}</p> : ""}
+                <input type="hidden" id="repeater-hidden" name={this.state.repeatFieldName}  value={this.state.showRowArray.length}></input>
+                    <div>
+                        <table className="form-table">
+                            <thead>
+                                <tr>
+                                    {this.state.repeatFieldFields.map((rowLabel, rowindex) => {
+                                        {console.log("rpeater rows", rowLabel.data_params)}
+                                        return(
+                                            (rowindex == 0 || this.state.repeatFieldsLength == rowindex + 1 ) ? 
+                                            
+                                                <th className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px"}}></th> 
+                                            :
+                                            <th className="border text-center" style={{fontWeight: "bold", paddingTop:"7px", paddingBottom: "7px"}} for="text">{rowLabel.data_params[0].field_label}</th> 
+                                        )
+                                    })}
+                                </tr>
+                            </thead>
+                            <tbody> 
+                                {( this.state.showRowArray.length > 0) ?  
+                                        this.state.showRowArray.map((rowArray, rowIndex) => {
+                                            return(
+                                                <tr key={rowIndex}>
+                                                    {this.state.repeatFieldFields.map((rowLabel, rowindex) => {
+                                                    // console.log('rowindex', rowindex);
+                                                        return(
+                                                            (rowindex == 0) ? 
+                                                            <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td> 
+                                                            :
+                                                            (this.state.repeatFieldsLength == rowindex + 1) ?
+                                                                <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><i className="fa fa-minus-circle" aria-hidden="true" onClick={(event) => {this.minusFunction(rowIndex)}}></i></td> 
+                                                            :
+                                                            <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px"}} for="text">{this.repeaterFunction(rowLabel, rowindex, rowIndex)}</td>  
+                                                        )
+                                                    }) } 
+                                                </tr>
+                                            )
+                                        })   
+                                : "" }
+                            </tbody>     
+                            
+                        </table>
+                    </div>
+                        
+                    <div className="float-right">    
+                        <button 
+                            type="button" 
+                            style={{backgroundColor: "#00a699",color: "white"}}
+                            // className="btn btn-light btn-sm border float-right text-center" 
+                            className="btn btn-light btn-sm border" 
+                            onClick={(event)=>{ 
+                                this.state.showRowArray.push(0);
+                                this.setState({ showRowArray: this.state.showRowArray}); 
+                            }
+                        } 
+                        >
+                            Add Row
+                        </button>    
+                    </div>
                     <td>
                         
                     </td>
