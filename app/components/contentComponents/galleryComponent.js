@@ -472,7 +472,7 @@ export default class GalleryComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                            this.deleteSubGroupCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex].galleryName);
+                                            this.deleteSubGroupCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex].galleryName, this.props.groupFieldIndex);
                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupGalleryIndex, 1); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
                                         }

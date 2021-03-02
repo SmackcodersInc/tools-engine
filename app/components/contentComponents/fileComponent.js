@@ -618,7 +618,7 @@ export default class FileComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                            this.deleteSubGroupCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileName);
+                                            this.deleteSubGroupCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileName, this.props.groupFieldIndex);
                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupFileIndex, 1); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
                                         }

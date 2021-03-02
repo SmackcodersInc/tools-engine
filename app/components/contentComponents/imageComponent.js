@@ -780,7 +780,7 @@ export default class ImageComponent extends Component {
                             aria-hidden="true" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
-                                                this.deleteSubGroupCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageName);
+                                                this.deleteSubGroupCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageName, this.props.groupFieldIndex);
                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupImageIndex, 1); 
                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                             }

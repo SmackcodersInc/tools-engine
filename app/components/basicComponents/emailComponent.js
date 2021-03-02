@@ -82,7 +82,7 @@ export default class EmailComponent extends Component {
 
     render() {
         return(
-            (this.context.displayComponents[this.props.numberIndex] !== undefined) ?
+            (this.context.displayComponents[this.props.emailIndex] !== undefined) ?
             <div className="row border rounded mx-auto my-auto" id="text">
                 <div className="col-md-10 float-left nopadding"
                     style={{cursor: "pointer"}}
@@ -457,7 +457,7 @@ export default class EmailComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                                this.deleteSubGroupCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailName);
+                                                this.deleteSubGroupCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailName, this.props.groupFieldIndex);
                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupEmailIndex, 1); 
                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                             }

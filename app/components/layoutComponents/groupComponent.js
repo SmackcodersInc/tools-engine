@@ -864,7 +864,10 @@ export default class GroupComponent extends Component {
                                                 } 
                                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "File") {
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "file", "field_index": `file-${this.makeid(5)}`}
-                                                }                                          
+                                                }  
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Email") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "email", "field_index": `email-${this.makeid(5)}`}
+                                                }                                              
                                             }
                                         }}
                                     >
