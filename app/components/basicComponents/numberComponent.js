@@ -46,6 +46,40 @@ export default class NumberComponent extends Component {
 
     }
 
+    async deleteSubGroupCustomFields(deletedFieldIndex, fieldName, groupIndex) {
+        this.context.groupFields.map(
+            (fields, index) => {
+                if(fields.type === 'group' && groupIndex == index) {
+                    fields.sub_fields.map((subfields, subfieldsIndex) => {
+                        if(subfields.field_index === deletedFieldIndex) {
+                            this.state.deletedCustomFieldStatus = true;
+                            this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                        }
+                    })
+                }
+            })
+
+        if(this.state.deletedCustomFieldStatus) {
+            var formData = new FormData();
+            formData.set('action', 'smack_delete_sub_field');
+            formData.set('parent_group_name', this.context.addNewFieldGroupName);
+            formData.set('group_name', this.context.groupFields[groupIndex].field_name);
+            formData.set('field_name', fieldName);
+            try {
+                const response = await axios({
+                    method: 'post',
+                    url: ajaxurl,
+                    data: formData,
+                    config: { headers: { 'Content-Type': 'multipart/form-data' } }
+                });
+                console.log("Delete Field Response", response);
+            }        
+            catch(e) {
+                console.log("Exception", e);
+            }
+        }
+    }
+
 
     render() {
         return(
@@ -468,7 +502,7 @@ export default class NumberComponent extends Component {
                     aria-hidden="true" 
                     style={{cursor: "pointer"}}
                     onClick={(event) => {
-                                        this.deleteCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex].numberName);
+                                        this.deleteSubGroupCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex].numberName);
                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.numberIndex, 1); 
                                         this.context.setDisplayComponents(this.context.displayComponents);
                                     }

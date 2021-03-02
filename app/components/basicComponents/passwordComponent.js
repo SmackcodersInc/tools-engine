@@ -43,10 +43,8 @@ export default class PasswordComponent extends Component {
                 console.log("Exception", e);
             }
         }
-
     }
-
-
+    
     render() {
         return(
             <div className="row border rounded mx-auto my-auto" id="text">
