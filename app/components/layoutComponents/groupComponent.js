@@ -14,7 +14,7 @@ import UrlComponent from '../basicComponents/urlComponent.js';
 import PasswordComponent from '../../groupComponents/advancedComponents/passwordComponent.js';
 import ImageComponent from '../contentComponents/imageComponent.js';
 import GalleryComponent from '../contentComponents/galleryComponent.js';
-import FileComponent from '../../groupComponents/advancedComponents/fileComponent.js';
+import FileComponent from '../contentComponents/fileComponent.js';
 import WysiwygComponent from '../contentComponents/wysiwygComponent.js';
 import OembedComponent from '../../groupComponents/advancedComponents/oEmbedComponent.js';
 import SelectComponent from '../../groupComponents/optionComponents/selectCompoent.js';
@@ -861,7 +861,10 @@ export default class GroupComponent extends Component {
                                                 } 
                                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Gallery") {
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`}
-                                                }                                      
+                                                } 
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "File") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "file", "field_index": `file-${this.makeid(5)}`}
+                                                }                                          
                                             }
                                         }}
                                     >
@@ -907,7 +910,7 @@ export default class GroupComponent extends Component {
                                                                                 (subGroupElement.field_name === "password") ? <PasswordComponent passwordIndex={index} /> : 
                                                                                 (subGroupElement.field_name === "image") ? <ImageComponent groupImageIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "gallery") ? <GalleryComponent groupGalleryIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> :
-                                                                                (subGroupElement.field_name === "file") ? <FileComponent fileIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "file") ? <FileComponent groupFileIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "wysiwyg") ? <WysiwygComponent groupWysiwygIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "oEmbed") ? <OembedComponent oEmbedIndex={index}/> : 
                                                                                 (subGroupElement.field_name === "select") ? <SelectComponent selectIndex={index}/> : 
