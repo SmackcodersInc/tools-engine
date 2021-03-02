@@ -62,7 +62,7 @@ export default class EmailComponent extends Component {
             var formData = new FormData();
             formData.set('action', 'smack_delete_sub_field');
             formData.set('parent_group_name', this.context.addNewFieldGroupName);
-            formData.set('group_name', this.context.groupFields[groupIndex].field_name);
+            formData.set('group_name', this.context.groupFields[groupIndex].name);
             formData.set('field_name', fieldName);
             try {
                 const response = await axios({
@@ -490,7 +490,7 @@ export default class EmailComponent extends Component {
                                 name="emaillabel" 
                                 value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"]["emailLabel"]}
                                 onChange={(event) => { 
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"]["emailLabel"][this.props.groupEmailIndex] = event.target.value; 
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex]["emailLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
