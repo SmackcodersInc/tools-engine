@@ -13,9 +13,9 @@ import RangeComponent from '../basicComponents/rangeComponent.js';
 import EmailComponent from '../basicComponents/emailComponent.js';
 import UrlComponent from '../basicComponents/urlComponent.js';
 import PasswordComponent from '../../groupComponents/advancedComponents/passwordComponent.js';
-import ImageComponent from '../../groupComponents/basicComponents/imageComponent.js';
-import GalleryComponent from '../../groupComponents/basicComponents/galleryComponent.js';
-import FileComponent from '../../groupComponents/advancedComponents/fileComponent.js';
+import ImageComponent from '../contentComponents/imageComponent.js';
+import GalleryComponent from '../contentComponents/galleryComponent.js';
+import FileComponent from '../contentComponents/fileComponent.js';
 import WysiwygComponent from '../contentComponents/wysiwygComponent.js';
 import OembedComponent from '../../groupComponents/advancedComponents/oEmbedComponent.js';
 //import SelectComponent from '../../groupComponents/optionComponents/selectCompoent.js';
@@ -833,10 +833,17 @@ export default class GroupComponent extends Component {
                                         className="text-align-left select"
                                         options={this.state.options}
                                         onChange={(value) => {
-                                            this.state.subGroupElements.push(value.value);
-                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] = this.state.subGroupElements;
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                            console.log("Display Components", this.context.displayComponents);
+                                            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] == undefined)  {
+                                                this.state.subGroupElements.push(value.value);
+                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] = this.state.subGroupElements;
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                console.log("Display Components", this.context.displayComponents);
+                                            }
+                                            else {
+                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].push(value.value)
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                console.log("Display Components", this.context.displayComponents);
+                                            }
                                             for(var i = 0; i < this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length; i++) {
                                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "textfield") {
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`}
@@ -853,6 +860,18 @@ export default class GroupComponent extends Component {
                                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Select") {
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "select", "field_index": `select-${this.makeid(5)}`}
                                                 }                                     
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Image") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "image", "field_index": `image-${this.makeid(5)}`}
+                                                } 
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Gallery") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`}
+                                                } 
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "File") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "file", "field_index": `file-${this.makeid(5)}`}
+                                                }  
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Email") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "email", "field_index": `email-${this.makeid(5)}`}
+                                                }                                              
                                             }
                                         }}
                                     >
@@ -896,9 +915,9 @@ export default class GroupComponent extends Component {
                                                                                 (subGroupElement.field_name === "email") ? <EmailComponent groupEmailIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> :
                                                                                 (subGroupElement.field_name === "url") ? <UrlComponent urlIndex={index} /> :
                                                                                 (subGroupElement.field_name === "password") ? <PasswordComponent passwordIndex={index} /> : 
-                                                                                (subGroupElement.field_name === "image") ? <ImageComponent imageIndex={index}/> : 
-                                                                                (subGroupElement.field_name === "gallery") ? <GalleryComponent galleryIndex={index} /> :
-                                                                                (subGroupElement.field_name === "file") ? <FileComponent fileIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "image") ? <ImageComponent groupImageIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
+                                                                                (subGroupElement.field_name === "gallery") ? <GalleryComponent groupGalleryIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> :
+                                                                                (subGroupElement.field_name === "file") ? <FileComponent groupFileIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "wysiwyg") ? <WysiwygComponent groupWysiwygIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "oEmbed") ? <OembedComponent oEmbedIndex={index}/> : 
                                                                                 (subGroupElement.field_name === "select") ? <SelectComponent groupSelectIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 

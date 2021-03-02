@@ -184,6 +184,7 @@ export default class SettingsIndex extends Component {
             if(this.context.displayComponents[i].field_name === "group") {
                 if(this.context.displayComponents[i]["groupSubGroups"] !== undefined) {
                     for(var j=0; j<this.context.displayComponents[i]["groupSubGroups"].length; j++) {
+                        this.state.subGroupData.push(0);
                         console.log("Count", this.context.displayComponents[i]["groupSubGroups"].length)
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "textfield") {
                             // // console.log("Display Components during publish", this.context.displayGroupComponents.textName);
@@ -897,7 +898,7 @@ export default class SettingsIndex extends Component {
                             var obj = {};
                             var createdID = this.makeid(5);
                             obj[createdID] = val;
-                            this.state.subgroupData[j] = obj;
+                            this.state.subGroupData[j] = obj;
                         }
                     
                         if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "repeater") {

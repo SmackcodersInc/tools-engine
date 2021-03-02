@@ -66,26 +66,75 @@ export default class ImageComponent extends Component {
                 console.log("Exception", e);
             }
         }
+    }
 
+    async deleteSubGroupCustomFields(deletedFieldIndex, fieldName, groupIndex) {
+        this.context.groupFields.map(
+            (fields, index) => {
+                if(fields.type === 'group' && groupIndex == index) {
+                    fields.sub_fields.map((subfields, subfieldsIndex) => {
+                        if(subfields.field_index === deletedFieldIndex) {
+                            this.state.deletedCustomFieldStatus = true;
+                            this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                        }
+                    })
+                }
+            })
+
+        if(this.state.deletedCustomFieldStatus) {
+            var formData = new FormData();
+            formData.set('action', 'smack_delete_sub_field');
+            formData.set('parent_group_name', this.context.addNewFieldGroupName);
+            formData.set('group_name', this.context.groupFields[groupIndex].field_name);
+            formData.set('field_name', fieldName);
+            try {
+                const response = await axios({
+                    method: 'post',
+                    url: ajaxurl,
+                    data: formData,
+                    config: { headers: { 'Content-Type': 'multipart/form-data' } }
+                });
+                console.log("Delete Field Response", response);
+            }        
+            catch(e) {
+                console.log("Exception", e);
+            }
+        }
     }
 
     componentDidMount(){
-        if(this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"] == undefined){
-            this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"] = true; 
-            this.context.displayComponents[this.props.imageIndex]["radiobuttonImageUrl"] = false; 
-            this.context.displayComponents[this.props.imageIndex]["radiobuttonImageId"] = false; 
-            this.context.displayComponents[this.props.imageIndex]["imageReturnFormat"] = [
-                { "imageArray": this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"] },
-                { "imageUrl": this.context.displayComponents[this.props.imageIndex]["radiobuttonImageUrl"] },
-                { "imageId": this.context.displayComponents[this.props.imageIndex]["radiobuttonImageId"] }
-            ]
-            this.context.setDisplayComponents(this.context.displayComponents);
+        if(this.context.displayComponents[this.props.imageIndex] !== undefined)  {
+            if(this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"] == undefined){
+                this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"] = true; 
+                this.context.displayComponents[this.props.imageIndex]["radiobuttonImageUrl"] = false; 
+                this.context.displayComponents[this.props.imageIndex]["radiobuttonImageId"] = false; 
+                this.context.displayComponents[this.props.imageIndex]["imageReturnFormat"] = [
+                    { "imageArray": this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"] },
+                    { "imageUrl": this.context.displayComponents[this.props.imageIndex]["radiobuttonImageUrl"] },
+                    { "imageId": this.context.displayComponents[this.props.imageIndex]["radiobuttonImageId"] }
+                ]
+                this.context.setDisplayComponents(this.context.displayComponents);
+            }
         }
+        if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] !== undefined) {
+            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["radiobuttonImageArray"] == undefined){
+                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["radiobuttonImageArray"] = true; 
+                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["radiobuttonImageUrl"] = false; 
+                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["radiobuttonImageId"] = false; 
+                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["imageReturnFormat"] = [
+                    { "imageArray": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["radiobuttonImageArray"] },
+                    { "imageUrl": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["radiobuttonImageUrl"] },
+                    { "imageId": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["radiobuttonImageId"] }
+                ]
+                this.context.setDisplayComponents(this.context.displayComponents);
+            }
+        }
+
     }
 
     render() {
         return(
-            (this.context.displayComponents[this.props.textFieldIndex] !== undefined)  ?
+            (this.context.displayComponents[this.props.imageIndex] !== undefined)  ?
             <div className="row border rounded mx-auto my-auto" id="text">
                     <div className="col-md-10 float-left nopadding"
                         style={{cursor: "pointer"}}
@@ -731,7 +780,7 @@ export default class ImageComponent extends Component {
                             aria-hidden="true" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
-                                                this.deleteCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageName);
+                                                this.deleteSubGroupCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageName, this.props.groupFieldIndex);
                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupImageIndex, 1); 
                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                             }
@@ -802,7 +851,7 @@ export default class ImageComponent extends Component {
                                 className="mt-1 ml-2"
                                 id="imagerequired" 
                                 name="imagerequired" 
-                                value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["imageRequired"] } 
+                                checked={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["imageRequired"] } 
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["imageRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
@@ -848,7 +897,7 @@ export default class ImageComponent extends Component {
                                         className="mx-auto my-auto"
                                         id="imagearrayreturnvalue" 
                                         value="imagearrayreturnvalue" 
-                                        checked={(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["radiobuttonImageArray"] == undefined) ? true : this.context.displayComponents[this.props.imageIndex]["radiobuttonImageArray"] } 
+                                        checked={(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["radiobuttonImageArray"] == undefined) ? true : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["radiobuttonImageArray"] } 
                                         onClick={(event) => { 
                                                             if(event.target.checked){
                                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["radiobuttonImageArray"] = event.target.checked; 
@@ -911,6 +960,7 @@ export default class ImageComponent extends Component {
                                                         }
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }
+
                                             } 
                                 />
                                 <label for="imageidarrayreturnvalue" className="mx-auto my-auto">Image id</label>
