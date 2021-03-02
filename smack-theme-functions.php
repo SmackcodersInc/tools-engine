@@ -128,6 +128,17 @@ class TEFunctions {
     public function returnFieldValues($post_id, $field, $return_type, $source = null, $post_type = null, $rows = null){
         global $wpdb;
 
+        $source_from = '';
+        $exp_field = explode('__', $field);
+        if(count($exp_field) == 3){
+            $source = "repeater";
+            $source_from = 'via_shortcode';
+        }
+        elseif(count($exp_field) == 2){
+            $source = "group";
+            $source_from = 'via_shortcode';
+        }
+
         if($source == 'basic'){
             if($post_type == 'term'){
                 $get_value = get_term_meta($post_id, 'wp-smack-'.$field, true);
@@ -143,10 +154,15 @@ class TEFunctions {
             }
         }
         elseif($source == 'group'){
-            $group_id = $wpdb->get_var("SELECT post_parent FROM {$wpdb->prefix}posts WHERE post_name = '$field' AND post_type = 'smack-field' ");
-            $get_group_name = $wpdb->get_var("SELECT post_excerpt FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'smack-field' ");
-            $field_meta_key = 'wp-smack-'. $get_group_name . '_' . $field;
-          
+            if($source_from == 'via_shortcode'){
+                $field_meta_key = 'wp-smack-'. $exp_field[0] . '_' . $exp_field[1];
+            }
+            else{
+                $group_id = $wpdb->get_var("SELECT post_parent FROM {$wpdb->prefix}posts WHERE post_name = '$field' AND post_type = 'smack-field' ");
+                $get_group_name = $wpdb->get_var("SELECT post_excerpt FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'smack-field' ");
+                $field_meta_key = 'wp-smack-'. $get_group_name . '_' . $field;
+            }
+
             if($post_type == 'term'){
                 $get_value = get_term_meta($post_id, $field_meta_key, true);
             }
@@ -161,10 +177,15 @@ class TEFunctions {
             }
         }
         elseif($source == 'repeater'){
-            $rep_id = $wpdb->get_var("SELECT post_parent FROM {$wpdb->prefix}posts WHERE post_name = '$field' AND post_type = 'smack-field' ");
-            $get_rep_name = $wpdb->get_var("SELECT post_excerpt FROM {$wpdb->prefix}posts WHERE ID = $rep_id AND post_type = 'smack-field' ");
-            $field_meta_key = 'wp-smack-'. $get_rep_name . '_' .$rows. '_'. $field;
-       
+            if($source_from == 'via_shortcode'){
+                $field_meta_key = 'wp-smack-'. $exp_field[0] . '_' .$exp_field[1]. '_'. $exp_field[2];
+            }
+            else{
+                $rep_id = $wpdb->get_var("SELECT post_parent FROM {$wpdb->prefix}posts WHERE post_name = '$field' AND post_type = 'smack-field' ");
+                $get_rep_name = $wpdb->get_var("SELECT post_excerpt FROM {$wpdb->prefix}posts WHERE ID = $rep_id AND post_type = 'smack-field' ");
+                $field_meta_key = 'wp-smack-'. $get_rep_name . '_' .$rows. '_'. $field;    
+            }
+            
             if($post_type == 'term'){
                 $get_value = get_term_meta($post_id, $field_meta_key, true);
             }
