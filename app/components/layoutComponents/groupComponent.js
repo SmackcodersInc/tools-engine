@@ -6,6 +6,10 @@ import Select from 'react-select';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import TextFieldComponent from '../basicComponents/textFieldComponent.js';
 import SelectComponent from '../choiceComponents/selectComponent.js';
+import ButtonGroupComponent from '../choiceComponents/buttonGroupComponent.js';
+import CheckboxComponent from '../choiceComponents/checkboxComponent.js';
+import RadioButtonComponent from '../choiceComponents/radioButtonComponent.js';
+import TrueFalseComponent from '../choiceComponents/trueFalseComponent.js';
 // import TextFieldComponent from '../../groupComponents/basicComponents/textComponent.js';
 import TextAreaComponent from '../basicComponents/textAreaComponent.js';
 import NumberComponent from '../basicComponents/numberComponent.js';
@@ -19,10 +23,10 @@ import FileComponent from '../contentComponents/fileComponent.js';
 import WysiwygComponent from '../contentComponents/wysiwygComponent.js';
 import OembedComponent from '../../groupComponents/advancedComponents/oEmbedComponent.js';
 //import SelectComponent from '../../groupComponents/optionComponents/selectCompoent.js';
-import CheckboxComponent from '../../groupComponents/optionComponents/checkBoxComponent.js';
-import RadioButtonComponent from '../../groupComponents/optionComponents/radioButtonComponent.js';
-import ButtonGroupComponent from '../../groupComponents/optionComponents/buttonGroupComponent.js';
-import TrueFalseComponent from '../../groupComponents/optionComponents/trueFalseComponent.js';
+//import CheckboxComponent from '../../groupComponents/optionComponents/checkBoxComponent.js';
+//import RadioButtonComponent from '../../groupComponents/optionComponents/radioButtonComponent.js';
+//import ButtonGroupComponent from '../../groupComponents/optionComponents/buttonGroupComponent.js';
+//import TrueFalseComponent from '../../groupComponents/optionComponents/trueFalseComponent.js';
 import LinkComponent from '../../groupComponents/relationshipComponents/linkComponent.js';
 import PostObjectComponent from '../../groupComponents/relationshipComponents/postObjectComponent.js';
 //import PageLinkComponent from '../relationalComponents/pageLinkComponent.js';
@@ -859,6 +863,18 @@ export default class GroupComponent extends Component {
                                                 }  
                                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Select") {
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "select", "field_index": `select-${this.makeid(5)}`}
+                                                }  
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Button Group") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`}
+                                                }  
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Radio Button") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`}
+                                                }  
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Checkbox") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`}
+                                                }  
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "True/False") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`}
                                                 }                                     
                                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Image") {
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "image", "field_index": `image-${this.makeid(5)}`}
@@ -921,10 +937,10 @@ export default class GroupComponent extends Component {
                                                                                 (subGroupElement.field_name === "wysiwyg") ? <WysiwygComponent groupWysiwygIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "oEmbed") ? <OembedComponent oEmbedIndex={index}/> : 
                                                                                 (subGroupElement.field_name === "select") ? <SelectComponent groupSelectIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "checkbox") ? <CheckboxComponent checkboxIndex={index}/> : 
-                                                                                (subGroupElement.field_name === "radiobutton") ? <RadioButtonComponent radioButtonIndex={index}/> : 
-                                                                                (subGroupElement.field_name === "buttongroup") ? <ButtonGroupComponent buttonGroupIndex={index}/> : 
-                                                                                (subGroupElement.field_name === "truefalse") ? <TrueFalseComponent trueFalseIndex={index}/> :
+                                                                                (subGroupElement.field_name === "checkbox") ? <CheckboxComponent groupCheckboxIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
+                                                                                (subGroupElement.field_name === "radiobutton") ? <RadioButtonComponent groupRadioButtonIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
+                                                                                (subGroupElement.field_name === "buttongroup") ? <ButtonGroupComponent groupButtonGroupIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
+                                                                                (subGroupElement.field_name === "truefalse") ? <TrueFalseComponent groupTrueFalseIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> :
                                                                                 (subGroupElement.field_name === "link") ? <LinkComponent linkIndex={index}/> : 
                                                                                 (subGroupElement.field_name === "postobject") ? <PostObjectComponent postObjectIndex={index}/> : 
                                                                                 (subGroupElement.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index}/> : 
