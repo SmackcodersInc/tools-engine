@@ -5,6 +5,7 @@ import axios from 'axios';
 import Select from 'react-select';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import TextFieldComponent from '../basicComponents/textFieldComponent.js';
+import SelectComponent from '../choiceComponents/selectComponent.js';
 // import TextFieldComponent from '../../groupComponents/basicComponents/textComponent.js';
 import TextAreaComponent from '../basicComponents/textAreaComponent.js';
 import NumberComponent from '../basicComponents/numberComponent.js';
@@ -17,7 +18,7 @@ import GalleryComponent from '../../groupComponents/basicComponents/galleryCompo
 import FileComponent from '../../groupComponents/advancedComponents/fileComponent.js';
 import WysiwygComponent from '../contentComponents/wysiwygComponent.js';
 import OembedComponent from '../../groupComponents/advancedComponents/oEmbedComponent.js';
-import SelectComponent from '../../groupComponents/optionComponents/selectCompoent.js';
+//import SelectComponent from '../../groupComponents/optionComponents/selectCompoent.js';
 import CheckboxComponent from '../../groupComponents/optionComponents/checkBoxComponent.js';
 import RadioButtonComponent from '../../groupComponents/optionComponents/radioButtonComponent.js';
 import ButtonGroupComponent from '../../groupComponents/optionComponents/buttonGroupComponent.js';
@@ -848,6 +849,9 @@ export default class GroupComponent extends Component {
                                                 }
                                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Wysiwyg") {
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`}
+                                                }  
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Select") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "select", "field_index": `select-${this.makeid(5)}`}
                                                 }                                     
                                             }
                                         }}
@@ -897,7 +901,7 @@ export default class GroupComponent extends Component {
                                                                                 (subGroupElement.field_name === "file") ? <FileComponent fileIndex={index}/> : 
                                                                                 (subGroupElement.field_name === "wysiwyg") ? <WysiwygComponent groupWysiwygIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "oEmbed") ? <OembedComponent oEmbedIndex={index}/> : 
-                                                                                (subGroupElement.field_name === "select") ? <SelectComponent selectIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "select") ? <SelectComponent groupSelectIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "checkbox") ? <CheckboxComponent checkboxIndex={index}/> : 
                                                                                 (subGroupElement.field_name === "radiobutton") ? <RadioButtonComponent radioButtonIndex={index}/> : 
                                                                                 (subGroupElement.field_name === "buttongroup") ? <ButtonGroupComponent buttonGroupIndex={index}/> : 
