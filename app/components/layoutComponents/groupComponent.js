@@ -37,7 +37,7 @@ import UserComponent from '../../groupComponents/relationshipComponents/userComp
 //import DatePickerComponent from '../jqueryComponents/datePickerComponent.js';
 import DateTimePickerComponent from '../../groupComponents/advancedComponents/dataTimePickerComponent.js';
 //import TimePickerComponent from '../jqueryComponents/timePickerComponent.js';
-import ColorPickerComponent from '../../groupComponents/advancedComponents/colorPicker.js';
+import ColorPickerComponent from '../jqueryComponents/colorPickerComponent.js';
 import MessageComponent from '../../groupComponents/layoutComponents/messageComponent.js';
 import RepeaterComponent from '../../groupComponents/layoutComponents/repeaterComponent.js';
 //import AccordionComponent from '../layoutComponents/accordionComponent.js';
@@ -890,7 +890,10 @@ export default class GroupComponent extends Component {
                                                 }  
                                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "oEmbed") {
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`}
-                                                }                                              
+                                                } 
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Color Picker") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`}
+                                                }                                                  
                                             }
                                         }}
                                     >
@@ -954,7 +957,7 @@ export default class GroupComponent extends Component {
                                                                                 (subGroupElement.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index}/> : 
                                                                                 (subGroupElement.field_name === "datetimepicker") ? <DateTimePickerComponent dateTimePickerIndex={index}/> :
                                                                                 (subGroupElement.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index}/> :
-                                                                                (subGroupElement.field_name === "colorpicker") ? <ColorPickerComponent colorPickerIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "colorpicker") ? <ColorPickerComponent groupColorPickerIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "message") ? <MessageComponent messageIndex={index}/> : 
                                                                                 (subGroupElement.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
                                                                                 (subGroupElement.field_name === "tab") ? <TabComponent tabIndex={index}/> : 

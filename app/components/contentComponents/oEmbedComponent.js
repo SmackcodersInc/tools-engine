@@ -445,7 +445,7 @@ export default class OembedComponent extends Component {
                         aria-hidden="true"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
-                                            this.deleteSubGroupCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].oEmbedName);
+                                            this.deleteSubGroupCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].oEmbedName, this.props.groupFieldIndex);
                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupoEmbedIndex, 1); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
                                         }
