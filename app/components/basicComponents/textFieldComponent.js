@@ -567,7 +567,7 @@ export default class TextFieldComponent extends Component {
                                     value={ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex]["textName"] }
                                     onClick = {(event) => {
                                         console.log("Text Name", this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex]["textName"]);
-                                        if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex]["textName"] === "" || this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex] === undefined) {
+                                        if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex]["textName"] === "" || this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex]["textName"] === undefined) {
                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex]["textName"] = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex]["textLabel"].toLowerCase().replace(/ /g,"_");
                                             this.context.setDisplayComponents(this.context.displayComponents);
                                         }

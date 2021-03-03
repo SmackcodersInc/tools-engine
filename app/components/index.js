@@ -1774,6 +1774,11 @@ export default class Index extends Component {
                                     this.context.displayComponents[i]["groupSubGroups"][j]["oembedInstructions"] = response.data.fields[i].sub_fields[j].instructions;
                                     this.context.displayComponents[i]["groupSubGroups"][j]["oEmbedRequired"] = response.data.fields[i].sub_fields[j].required;
                                     this.context.displayComponents[i]["groupSubGroups"][j]["embedSize"] = response.data.fields[i].sub_fields[j].embed_size;
+                                    if(response.data.fields[i].sub_fields[j].embed_size !== undefined && response.data.fields[i].sub_fields[j].embed_size.length > 0) {
+                                        console.log("Inside OEmbed")
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["embedWidth"] = response.data.fields[i].sub_fields[j].embed_size[0].width;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["embedHeight"] = response.data.fields[i].sub_fields[j].embed_size[1].height;
+                                    }
                                     // this.context.displayComponents[i]["groupSubGroups"][j]["oembedConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                     // this.context.displayComponents[i]["groupSubGroups"][j]["imageWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
                                     this.context.setDisplayComponents(this.context.displayComponents);

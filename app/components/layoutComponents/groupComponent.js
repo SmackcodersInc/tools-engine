@@ -21,7 +21,7 @@ import ImageComponent from '../contentComponents/imageComponent.js';
 import GalleryComponent from '../contentComponents/galleryComponent.js';
 import FileComponent from '../contentComponents/fileComponent.js';
 import WysiwygComponent from '../contentComponents/wysiwygComponent.js';
-import OembedComponent from '../../groupComponents/advancedComponents/oEmbedComponent.js';
+import OembedComponent from '../contentComponents/oEmbedComponent.js';
 //import SelectComponent from '../../groupComponents/optionComponents/selectCompoent.js';
 //import CheckboxComponent from '../../groupComponents/optionComponents/checkBoxComponent.js';
 //import RadioButtonComponent from '../../groupComponents/optionComponents/radioButtonComponent.js';
@@ -887,6 +887,9 @@ export default class GroupComponent extends Component {
                                                 }  
                                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Email") {
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "email", "field_index": `email-${this.makeid(5)}`}
+                                                }  
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "oEmbed") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`}
                                                 }                                              
                                             }
                                         }}
@@ -935,7 +938,7 @@ export default class GroupComponent extends Component {
                                                                                 (subGroupElement.field_name === "gallery") ? <GalleryComponent groupGalleryIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> :
                                                                                 (subGroupElement.field_name === "file") ? <FileComponent groupFileIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "wysiwyg") ? <WysiwygComponent groupWysiwygIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "oEmbed") ? <OembedComponent oEmbedIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "oEmbed") ? <OembedComponent groupoEmbedIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "select") ? <SelectComponent groupSelectIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "checkbox") ? <CheckboxComponent groupCheckboxIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "radiobutton") ? <RadioButtonComponent groupRadioButtonIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
