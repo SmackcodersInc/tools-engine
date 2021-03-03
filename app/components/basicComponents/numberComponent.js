@@ -503,7 +503,7 @@ export default class NumberComponent extends Component {
                     style={{cursor: "pointer"}}
                     onClick={(event) => {
                                         this.deleteSubGroupCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex].numberName, this.props.groupFieldIndex);
-                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.numberIndex, 1); 
+                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupNumberIndex, 1); 
                                         this.context.setDisplayComponents(this.context.displayComponents);
                                     }
                             }
