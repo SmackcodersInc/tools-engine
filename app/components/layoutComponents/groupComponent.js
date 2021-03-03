@@ -22,17 +22,22 @@ import GalleryComponent from '../contentComponents/galleryComponent.js';
 import FileComponent from '../contentComponents/fileComponent.js';
 import WysiwygComponent from '../contentComponents/wysiwygComponent.js';
 import OembedComponent from '../contentComponents/oEmbedComponent.js';
+import LinkComponent from '../relationalComponents/linkComponent.js';
+import PostObjectComponent from '../relationalComponents/postObjectComponent.js';
+import RelationshipComponent from '../relationalComponents/relationshipComponent.js';
+import TaxonomyComponent from '../relationalComponents/taxonomyComponent.js';
+import UserComponent from '../relationalComponents/userComponent.js';
 //import SelectComponent from '../../groupComponents/optionComponents/selectCompoent.js';
 //import CheckboxComponent from '../../groupComponents/optionComponents/checkBoxComponent.js';
 //import RadioButtonComponent from '../../groupComponents/optionComponents/radioButtonComponent.js';
 //import ButtonGroupComponent from '../../groupComponents/optionComponents/buttonGroupComponent.js';
 //import TrueFalseComponent from '../../groupComponents/optionComponents/trueFalseComponent.js';
-import LinkComponent from '../../groupComponents/relationshipComponents/linkComponent.js';
-import PostObjectComponent from '../../groupComponents/relationshipComponents/postObjectComponent.js';
+//import LinkComponent from '../../groupComponents/relationshipComponents/linkComponent.js';
+//import PostObjectComponent from '../../groupComponents/relationshipComponents/postObjectComponent.js';
 //import PageLinkComponent from '../relationalComponents/pageLinkComponent.js';
-import RelationshipComponent from '../../groupComponents/relationshipComponents/relationshipComponent.js';
-import TaxonomyComponent from '../../groupComponents/relationshipComponents/taxonomyComponent.js';
-import UserComponent from '../../groupComponents/relationshipComponents/userComponent.js';
+//import RelationshipComponent from '../../groupComponents/relationshipComponents/relationshipComponent.js';
+//import TaxonomyComponent from '../../groupComponents/relationshipComponents/taxonomyComponent.js';
+//import UserComponent from '../../groupComponents/relationshipComponents/userComponent.js';
 //import GoogleMapComponent from '../jqueryComponents/googleMapComponent.js';
 //import DatePickerComponent from '../jqueryComponents/datePickerComponent.js';
 import DateTimePickerComponent from '../../groupComponents/advancedComponents/dataTimePickerComponent.js';
@@ -893,7 +898,22 @@ export default class GroupComponent extends Component {
                                                 } 
                                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Color Picker") {
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`}
-                                                }                                                  
+                                                } 
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Link") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "link", "field_index": `link-${this.makeid(5)}`}
+                                                }
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Post Object") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`}
+                                                } 
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Relationship") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`}
+                                                } 
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Taxonomy") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`}
+                                                } 
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "User") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "user", "field_index": `user-${this.makeid(5)}`}
+                                                }  
                                             }
                                         }}
                                     >
@@ -947,12 +967,12 @@ export default class GroupComponent extends Component {
                                                                                 (subGroupElement.field_name === "radiobutton") ? <RadioButtonComponent groupRadioButtonIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "buttongroup") ? <ButtonGroupComponent groupButtonGroupIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "truefalse") ? <TrueFalseComponent groupTrueFalseIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> :
-                                                                                (subGroupElement.field_name === "link") ? <LinkComponent linkIndex={index}/> : 
-                                                                                (subGroupElement.field_name === "postobject") ? <PostObjectComponent postObjectIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "link") ? <LinkComponent groupLinkIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
+                                                                                (subGroupElement.field_name === "postobject") ? <PostObjectComponent groupPostObjectIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index}/> : 
-                                                                                (subGroupElement.field_name === "relationship") ? <RelationshipComponent relationshipIndex={index}/> : 
-                                                                                (subGroupElement.field_name === "taxonomy") ? <TaxonomyComponent taxonomyIndex={index}/> : 
-                                                                                (subGroupElement.field_name === "user") ? <UserComponent userIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "relationship") ? <RelationshipComponent groupRelationshipIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
+                                                                                (subGroupElement.field_name === "taxonomy") ? <TaxonomyComponent groupTaxonomyIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
+                                                                                (subGroupElement.field_name === "user") ? <UserComponent groupUserIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "googlemap") ? <GoogleMapComponent googleMapIndex={index}/> :
                                                                                 (subGroupElement.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index}/> : 
                                                                                 (subGroupElement.field_name === "datetimepicker") ? <DateTimePickerComponent dateTimePickerIndex={index}/> :
