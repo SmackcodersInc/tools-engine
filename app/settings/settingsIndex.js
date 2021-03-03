@@ -121,6 +121,749 @@ export default class SettingsIndex extends Component {
         }
         return result;
      }
+
+     assignSubGroupData(i) {  
+        this.state.subGroupData = [];  
+        if(this.context.displayComponents[i]["groupSubGroups"] !== undefined) {
+            for(var j=0; j<this.context.displayComponents[i]["groupSubGroups"].length; j++) {
+                this.state.subGroupData.push(0);
+                console.log("Count", this.context.displayComponents[i]["groupSubGroups"].length)
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "textfield") {
+                    // // console.log("Display Components during publish", this.context.displayGroupComponents.textName);
+                    var val = [
+                        {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textName: "" },
+                        {"type": "textfield"},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textInstructions : "" },
+                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textRequired : "" },
+                        {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textDefaultValue : "" },
+                        {"placeholder": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textPlaceholderText !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textPlaceholderText : "" },
+                        {"prepend": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textPrepend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textPrepend : "" },
+                        {"append": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAppend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAppend : "" },
+                        {"maxlength": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textCharacterLimit !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textCharacterLimit : ""},
+                        // {"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textConditionalLogic : ""},
+                        // {"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textWrapperAttributes : ""}
+                    ] 
+            
+                    console.log("Value Inside in Publish", val);
+                                    
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+                }
+                
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "textarea") {
+                    var val = [
+                        {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaName: "" },
+                        {"type": "textarea"},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaInstructions : "" },
+                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaRequired : "" },
+                        {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaDefaultValue : "" },
+                        {"placeholder": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaPlaceholderText !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaPlaceholderText : "" },
+                        {"character_limit": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaCharacterLimit !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaCharacterLimit : "" },
+                        {"rows": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaRows !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaRows : "" },
+                        //{"newlines": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaNewLines !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaNewLines : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaConditionalLogic : "" },
+                        // {"wrapper": this.context.wrapperAttributesTextAreaArray[i]},
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+                }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "number") {
+                        var val = [
+                            {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                            {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                            {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                            {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberLabel : "" },
+                            {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberName: "" },
+                            {"type": "number"},
+                            {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberInstructions : "" },
+                            {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberRequired : "" },
+                            {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberDefaultValue : "" },
+                            {"placeholder": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberPlaceholderText !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberPlaceholderText : "" },
+                            {"prepend": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberPrepend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberPrepend : "" },
+                            {"append": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberAppend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberAppend : "" },
+                            // {"minimum_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberMinimumValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberMinimumValue : "" },
+                            // {"maximum_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberMaximumValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberMaximumValue : "" },
+                            // {"step_size": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberStepSize !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberStepSize : "" },
+                            // {"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberConditionalLogic : "" },
+                            // {"wrapper": this.context.wrapperAttributesNumberArray[i]},
+                        ]
+                        var obj = {};
+                        var createdID = this.makeid(5);
+                        obj[createdID] = val;
+                        this.state.subGroupData[j] = obj;        
+                }            
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "range") {
+                    var val = [
+                        {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.contxt.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeName: "" },
+                        {"type": "range" },
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeInstructions : "" },
+                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberRequired : "" },
+                        {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeDefaultValue : "" },
+                        // {"minimum_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeMinimumValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeMinimumValue : "" },
+                        // {"maximum_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeMaximumValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeMaximumValue : "" },
+                        // {"step_size": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeStepSize !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeStepSize : "" },
+                        {"prepend": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangePrepend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangePrepend : "" },
+                        {"append": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeAppend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeAppend : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeConditionalLogic : "" },
+                        // {"wrapper": this.context.wrapperAttributesRangeArray[i]},
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;        
+                }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "email") {
+                    var val = [
+                        {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailName: "" },
+                        {"type": "email"},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailInstructions : "" },
+                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailRequired : "" },
+                        {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailDefaultValue : "" },
+                        {"placeholder": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailPlaceholderText !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailPlaceholderText : "" },
+                        {"prepend": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailPrepend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailPrepend : "" },
+                        {"append": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailAppend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailAppend : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailConditionalLogic : "" },
+                        // {"wrapper": this.context.wrapperAttributesEmailArray[i]},
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+            
+                }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "url") {
+                    var val = [
+                        {"ID":(typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].urlLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].urlLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].urlName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].urlName: "" },
+                        {"type": "url"},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].urlInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].urlInstructions : "" },
+                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].urlRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].urlRequired : "" },
+                        {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].urlDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].urlDefaultValue : "" },
+                        {"placeholder": (typeof this.context.displayComponents[i]["groupSubGroups"][j].urlPlaceholderText !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].urlPlaceholderText : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].urlConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].urlConditionalLogic : "" },
+                        // {"wrapper": this.context.wrapperAttributesUrlArray[i]},
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+            
+                }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "password") {
+                    var val = [
+                        {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].passwordLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].passwordLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].passwordName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].passwordName: "" },
+                        {"type": "password"},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].passwordInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].passwordInstructions : "" },
+                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].passwordRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].passwordRequired : "" },
+                        {"placeholder": (typeof this.context.displayComponents[i]["groupSubGroups"][j].passwordPlaceholderText !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].passwordPlaceholderText : "" },
+                        {"prepend": (typeof this.context.displayComponents[i]["groupSubGroups"][j].passwordPrepend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].passwordPrepend : "" },
+                        {"append": (typeof this.context.displayComponents[i]["groupSubGroups"][j].passwordAppend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].passwordAppend : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].passwordConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].passwordConditionalLogic : "" },
+                        // {"wrapper": this.context.wrapperAttributesPasswordArray[i]},
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+            
+                }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "image") {
+                    var val = [
+                        {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label":(typeof this.context.displayComponents[i]["groupSubGroups"][j].imageLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imageLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].imageName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imageName: "" },
+                        {"type": "image"},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].imageInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imageInstructions : "" },
+                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].imageRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imageRequired : "" },
+                        {"return_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].imageReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imageReturnFormat : "" },
+                        {"preview_size": (typeof this.context.displayComponents[i]["groupSubGroups"][j].imagePreviewSize !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imagePreviewSize : ""},
+                        //{"library": (typeof this.context.displayComponents[i]["groupSubGroups"][j].imageLibrary !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imageLibrary : "" },
+                        //{"minimum": (typeof this.context.displayComponents[i]["groupSubGroups"][j].imageMinimum !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imageMinimum : "" },
+                        //{"maximum": (typeof this.context.displayComponents[i]["groupSubGroups"][j].imageMaximum !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imageMaximum : "" },
+                        {"allowed_file_types": (typeof this.context.displayComponents[i]["groupSubGroups"][j].imageFileType !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imageFileType : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].imageConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imageConditionalLogic : "" },
+                        //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].imageWrapperAttributes!== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imageWrapperAttributes : "" },
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+            
+                }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "gallery") {
+                    var val = [
+                        {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label":(typeof this.context.displayComponents[i]["groupSubGroups"][j].galleryLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].galleryLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].galleryName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].galleryName: "" },
+                        {"type": "gallery"},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].galleryInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].galleryInstructions : "" },
+                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].galleryRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].galleryRequired : "" },
+                        {"return_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].galleryReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].galleryReturnFormat : "" },
+                        {"preview_size": (typeof this.context.displayComponents[i]["groupSubGroups"][j].galleryPreviewSize !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].galleryPreviewSize : ""},
+                        //{"library": (typeof this.context.displayComponents[i]["groupSubGroups"][j].galleryLibrary !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].galleryLibrary : "" },
+                        //{"minimum": (typeof this.context.displayComponents[i]["groupSubGroups"][j].galleryMinimum !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].galleryMinimum : "" },
+                        //{"maximum": (typeof this.context.displayComponents[i]["groupSubGroups"][j].galleryMaximum !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].galleryMaximum : "" },
+                        {"allowed_file_types": (typeof this.context.displayComponents[i]["groupSubGroups"][j].galleryFileType !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].galleryFileType : "" },
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+            
+                }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "file") {
+                    var val = [
+                        {"ID":(typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label":(typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileLabel"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileName"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileName: "" },
+                        {"type": "file"},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileInstructions"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileInstructions : "" },
+                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileRequired"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileRequired : "" },
+                        {"return_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileReturnFormat"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileReturnFormat : "" },
+                        //{"library": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileLibrary"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileLibrary : "" },
+                        //{"minimum": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileMinimum"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileMinimum : "" },
+                        //{"maximum": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileMaximum"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileMaximum : "" },
+                        {"allowed_file_types": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileFileType"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileFileType : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileConditionalLogic"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileConditionalLogic : "" },
+                        //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileWrapperAttributes"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileWrapperAttributes : "" },
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;        
+                }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name ==="oEmbed") {
+                    var val = [
+                        {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].oEmbedLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].oEmbedLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].oEmbedName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].oEmbedName : "" },
+                        {"type": "oEmbed"},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].oembedInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].oembedInstructions : "" },
+                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].oEmbedRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].oEmbedRequired : "" },
+                        {"embed_size": (typeof this.context.displayComponents[i]["groupSubGroups"][j].embedSize !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].embedSize : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].oembedConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].oembedConditionalLogic : "" },
+                        //{"wrapper": this.context.wrapperAttributesOembedArray[i]},
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+                }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "wysiwyg") {
+                    var val = [
+                        {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label":(typeof this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygLabel"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].wysiwygLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygName"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].wysiwygName: "" },
+                        {"type": "wysiwyg"},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygInstructions"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].wysiwygInstructions : "" },
+                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygRequired"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].wysiwygRequired : "" },
+                        {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygDefaultValue"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].wysiwygDefaultValue : "" },
+                        {"show_media_upload_buttons": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygShowMediaUploadButtons"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].wysiwygShowMediaUploadButtons : "" },
+                        // {"toolbar": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygToolbar"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].wysiwygToolbar : "" },
+                        // {"tabs": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygTabs"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].wysiwygTabs : "" },
+                        //{"delay_intialization": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygDelayInitialization"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].wysiwygDelayInitialization : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygConditionalLogic"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].wysiwygConditionalLogic : "" },
+                        //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygWrapperAttributes"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].wysiwygWrapperAttributes : "" },
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;        
+                }
+            
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "select") {
+                    var val = [
+                        {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectName : "" },
+                        {"type": "select"},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectInstructions : "" },
+                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectRequired : "" },
+                        //{"choices": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectChoices !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectChoices : "" },
+                        {"choices": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectChoices !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectChoices.replace(/\n/g, "<br />") : "" },
+                        //{"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectDefaultValue : "" },
+                        {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectDefaultValue.replace(/\n/g, "<br />") : "" },
+                        //{"allow_null": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectAllowNull !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectAllowNull : "" },
+                        //{"select_multiple_values": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectMultipleValues !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectMultipleValues : "" },
+                        //{"stylish_ui": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectStylisedUI !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectStylisedUI : "" },
+                        //{"return_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectReturnFormat : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectConditionalLogic : "" },
+                        //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectWrapperAttributes : "" },
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+            
+                }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "checkbox") {
+                    var val = [
+                        {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxLabel : "" },
+                        {"name":(typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxName : "" },
+                        {"type": "checkbox"},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxInstructions : "" },
+                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxRequired : "" },
+                        //{"choices": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxChoices !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxChoices : "" },
+                        {"choices": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxChoices !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxChoices.replace(/\n/g, "<br />") : "" },
+                        //{"allow_custom": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxAllowCustom !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxAllowCustom : "" },
+                        {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxDefaultValue : "" },
+                        {"layout": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxLayout !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxLayout : "" },
+                        //{"toggle": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxToggle !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxToggle : "" },
+                        //{"return_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxReturnFormat : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxConditionalLogic : "" },
+                        //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxWrapperAttributes : "" },           
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+                }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "radiobutton") {
+                    var val = [
+                        {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonName : "" },
+                        {"type": "radiobutton"},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonInstructions : "" },
+                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonRequired : "" },
+                    //{"choices": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonChoices !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonChoices : "" },
+                        {"choices": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonChoices !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonChoices.replace(/\n/g, "<br />") : "" },
+                        //{"allow_null": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonAllownull !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonAllownull : "" },
+                        //{"other": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonOther !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonOther : "" },
+                        {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonDefault !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonDefault : "" },
+                        {"layout": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonLayout !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonLayout : "" },
+                        //{"return_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonReturnFormat : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonConditionalLogic : "" },
+                        //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonWrapperAttributes : "" },             
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+                }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "buttongroup") {
+                    var val = [
+                        {"ID":(typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupName : "" },
+                        {"type": "buttongroup"},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupInstructions : "" },
+                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupRequired : "" },
+                        //{"choices": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupChoices !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupChoices : "" },
+                        {"choices": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupChoices !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupChoices.replace(/\n/g, "<br />") : "" },
+                        //{"allow_null": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupAllowNull !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupAllowNull : "" },
+                        {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupDefaultValue : "" },
+                        //{"layout": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupLayout !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupLayout : "" },
+                        //{"return_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupReturnValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupReturnValue : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupConditionalLogic : "" },
+                        //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupWrapperAttributes : "" },            
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+                }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "truefalse") {
+                    var val = [
+                        {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].trueFalseLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].trueFalseLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].trueFalseName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].trueFalseName : "" },
+                        {"type": "truefalse"},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].trueFalseInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].trueFalseInstructions : "" },
+                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].trueFalseRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].trueFalseRequired : "" },
+                        {"message": (typeof this.context.displayComponents[i]["groupSubGroups"][j].trueFalseMessage !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].trueFalseMessage : "" },
+                        {"default": (typeof this.context.displayComponents[i]["groupSubGroups"][j].trueFalseDefault !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].trueFalseDefault : "" },
+                        //{"stylised_ui": (typeof this.context.displayComponents[i]["groupSubGroups"][j].trueFalseStylisedUi !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].trueFalseStylisedUi : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].trueFalseConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].trueFalseConditionalLogic : "" },
+                        //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].trueFalseWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].trueFalseWrapperAttributes : "" },             
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+                }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "link") {
+                    var val = [
+                        {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].linkLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].linkLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].linkName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].linkName : "" },
+                        {"type": "link"},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].linkInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].linkInstructions : "" },
+                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].linkRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].linkRequired : "" },
+                        {"return_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].linkReturnValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].linkReturnValue : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].linkConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].linkConditionalLogic : "" },
+                        //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].linkWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].linkWrapperAttributes : "" },            
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+                }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "postobject") {
+                    var val = [
+                        {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].postObjectLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].postObjectLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].postObjectName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].postObjectName : "" },
+                        {"type": "postobject"},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].postObjectInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].postObjectInstructions : "" },
+                        {"required":(typeof this.context.displayComponents[i]["groupSubGroups"][j].postObjectRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].postObjectRequired : "" },
+                        {"filter_by_post_type":(typeof this.context.displayComponents[i]["groupSubGroups"][j].postObjectFilterByPostType !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].postObjectFilterByPostType : "" },
+                        {"filter_by_taxonomy":(typeof this.context.displayComponents[i]["groupSubGroups"][j].postObjectFilterByTaxonomy !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].postObjectFilterByTaxonomy : "" },
+                        //{"allow_null": (typeof this.context.displayComponents[i]["groupSubGroups"][j].postObjectAllowNull !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].postObjectAllowNull : "" },
+                        //{"select_multiple_values": (typeof this.context.displayComponents[i]["groupSubGroups"][j].postObjectSelectMultipleValues !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].postObjectSelectMultipleValues : "" },
+                        {"return_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].postObjectReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].postObjectReturnFormat : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].postObjectConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].postObjectConditionalLogic : "" },
+                        //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].postObjectAreaWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].postObjectAreaWrapperAttributes : "" },           
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+                }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "pagelink") {
+                    var val = [
+                        {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].pageLinkLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].pageLinkLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].pageLinkName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].pageLinkName : "" },
+                        {"type": "pagelink"},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].pageLinkInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].pageLinkInstructions : "" },
+                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].pageLinkRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].pageLinkRequired : "" },
+                        {"filter_by_post_type":(typeof this.context.displayComponents[i]["groupSubGroups"][j].pageLinkFilterByPostType !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].pageLinkFilterByPostType : "" },
+                        {"filter_by_taxonomy":(typeof this.context.displayComponents[i]["groupSubGroups"][j].pageLinkFilterByTaxonomy !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].pageLinkFilterByTaxonomy : "" },
+                        {"allow_null": (typeof this.context.displayComponents[i]["groupSubGroups"][j].pageLinkAllowNull !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].pageLinkAllowNull : "" },
+                        //{"allow_archives_urls": (typeof this.context.displayComponents[i]["groupSubGroups"][j].pageLinkAllowArchives !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].pageLinkAllowArchives : "" },
+                        {"select_multiple_values": (typeof this.context.displayComponents[i]["groupSubGroups"][j].pageLinkSelectMultipleValues !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].pageLinkSelectMultipleValues : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].pageLinkConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].pageLinkConditionalLogic : "" },
+                        //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].pageLinkareaWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].pageLinkareaWrapperAttributes : "" },          
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+                }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "relationship") {
+                    var val = [
+                        {"ID":(typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipName : "" },
+                        {"type": "relationship"},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipInstructions : "" },
+                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipRequired : "" },
+                        {"filter_by_post_type":(typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipFilterByPostType !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipFilterByPostType : "" },
+                        {"filter_by_taxonomy":(typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipFilterByTaxonomy !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipFilterByTaxonomy : "" },
+                        //{"filters": (typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipFilters !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipFilters : "" },
+                        //{"elements": (typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipElements !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipElements : "" },
+                        {"minimum_posts":(typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipMinimumPosts !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipMinimumPosts : "" },
+                        {"maximum_posts": (typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipMaximumPosts !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipMaximumPosts : "" },
+                        {"return_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipReturnFormat : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipConditionalLogic : "" },
+                        //{"wrapper":(typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipAreaWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipAreaWrapperAttributes : "" },             
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+                }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "taxonomy") {
+                    var val = [
+                        {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomyLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomyLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomyName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomyName : "" },
+                        {"type":"taxonomy" },
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomyInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomyInstructions : "" },
+                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomyRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomyRequired : "" },
+                        {"taxonomy":(typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomyTaxonomy !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomyTaxonomy : "" },
+                        //{"appearance":(typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomyAppearance !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomyAppearance : "" },
+                        //{"create_terms": (typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomyCreateTerms !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomyCreateTerms : "" },
+                        //{"save_terms": (typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomySaveTerms !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomySaveTerms : "" },
+                        //{"load_terms": (typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomyLoadTerms !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomyLoadTerms : "" },
+                        {"return_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomyObject !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomyObject : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomyConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomyConditionalLogic : "" },
+                        //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomyAreaWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomyAreaWrapperAttributes : "" },           
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+                }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "user") {
+                        var val = [
+                            {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                            {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                            {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                            {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].userLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].userLabel : "" },
+                            {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].userName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].userName : "" },
+                            {"type": "user"},
+                            {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].userInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].userInstructions : "" },
+                            {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].userRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].userRequired : "" },
+                            {"filter_by_role": (typeof this.context.displayComponents[i]["groupSubGroups"][j].userAreaNewLines !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].userAreaNewLines : "" },
+                            //{"allow_null": (typeof this.context.displayComponents[i]["groupSubGroups"][j].userAllowNull !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].userAllowNull : "" },
+                            //{"select_multiple_values": (typeof this.context.displayComponents[i]["groupSubGroups"][j].userSelectMultipleValues !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].userSelectMultipleValues : "" },
+                            {"return_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].userRadioButtonReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].userRadioButtonReturnFormat : "" },
+                            //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].userAreaConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].userAreaConditionalLogic : "" },
+                            //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].userAreaWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].userAreaWrapperAttributes : "" },             
+                        ]
+                        var obj = {};
+                        var createdID = this.makeid(5);
+                        obj[createdID] = val;
+                        this.state.subGroupData[j] = obj;
+                    }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "googlemap") { 
+                    var val = [
+                        {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].googleMapLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].googleMapLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].googleMapName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].googleMapName : "" },
+                        {"type": "googlemap"},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].googleMapInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].googleMapInstructions : "" },
+                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].googleMapRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].googleMapRequired : "" },
+                        {"center": (typeof this.context.displayComponents[i]["groupSubGroups"][j].googleMapCenter !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].googleMapCenter : "" },
+                        {"zoom": (typeof this.context.displayComponents[i]["groupSubGroups"][j].googleMapZoom !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].googleMapZoom : "" },
+                        {"height": (typeof this.context.displayComponents[i]["groupSubGroups"][j].googleMapHeight !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].googleMapHeight : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].googleMapConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].googleMapConditionalLogic : "" },
+                        //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].googleMapWrapperAttiributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].googleMapWrapperAttiributes : "" },           
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+                }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "datepicker") { 
+                    var val = [
+                        {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].datePickerLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].datePickerLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].datePickerName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].datePickerName : "" },
+                        {"type": "datepicker"},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].datePickerInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].datePickerInstructions : "" },
+                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].datePickerRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].datePickerRequired : "" },
+                        {"display_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].datePickerDateMonthYearDisplayFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].datePickerDateMonthYearDisplayFormat : "" },
+                        {"return_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].datePickerDateMonthYearReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].datePickerDateMonthYearReturnFormat : "" },
+                        //{"week_starts_on": (typeof this.context.displayComponents[i]["groupSubGroups"][j].datePickerWeekStartsOn !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].datePickerWeekStartsOn : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].datePickerConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].datePickerConditionalLogic : "" },
+                        //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].datePickerWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].datePickerWrapperAttributes : "" },              
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+                }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "datetimepicker") {     
+                    var val = [
+                        {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerName : "" },
+                        {"type": "datetimepicker"},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerInstructions : "" },
+                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerRequired : "" },
+                        {"display_type": (typeof this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerDisplayType !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerDisplayType : "" },
+                        {"display_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerDateMonthYearDisplayFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerDateMonthYearDisplayFormat : "" },
+                        {"return_format":(typeof this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerDateMonthYearReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerDateMonthYearReturnFormat : "" },
+                        //{"week_starts_on": (typeof this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerWeekStartsOn !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerWeekStartsOn : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerConditionalLogic : "" },
+                        //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerWrapperAttiributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerWrapperAttiributes : "" },             
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+                }  
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "timepicker") {
+                    var val = [
+                        {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].timePickerLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].timePickerLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].timePickerName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].timePickerName : "" },
+                        {"type": "timepicker"},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].timePickerInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].timePickerInstructions : "" },
+                        {"required":(typeof this.context.displayComponents[i]["groupSubGroups"][j].timePickerRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].timePickerRequired : "" },
+                        {"display_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].timePickerHourMinuteDisplayFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].timePickerHourMinuteDisplayFormat : "" },
+                        {"return_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].timePickerHourMinuteReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].timePickerHourMinuteReturnFormat : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].timePickerConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].timePickerConditionalLogic : "" },
+                        //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].timePickerWrapperAttiributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].timePickerWrapperAttiributes : "" },             
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+                }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "colorpicker") {
+                    var val = [
+                        {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].colorPickerLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].colorPickerLabel : "" },
+                        {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].colorPickerName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].colorPickerName : "" },
+                        {"type": "colorpicker"},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].colorPickerInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].colorPickerInstructions : "" },
+                        {"required":(typeof this.context.displayComponents[i]["groupSubGroups"][j].colorPickerRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].colorPickerRequired : "" },
+                        {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].colorPickerDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].colorPickerDefaultValue : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].colorPickerConditional !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].colorPickerConditional : "" },
+                        //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].colorPickerWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].colorPickerWrapperAttributes : "" },             
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+                }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "message") {
+                    var val = [
+                        {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].messageLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].messageLabel : "" },
+                        // {"name" :(typeof this.context.displayComponents[i]["groupSubGroups"][j].messageName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].messageName : "" },
+                        {"type": "message"},
+                    // {"required" :(typeof this.context.displayComponents[i]["groupSubGroups"][j].messageRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].messageRequired : "" },
+                        {"message": (typeof this.context.displayComponents[i]["groupSubGroups"][j].messageArea !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].messageArea : "" },
+                        {"new_lines": (typeof this.context.displayComponents[i]["groupSubGroups"][j].messageNewLines !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].messageNewLines : "" },
+                        {"escape_html": (typeof this.context.displayComponents[i]["groupSubGroups"][j].messageAreaEscapeHtml !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].messageAreaEscapeHtml : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].messageAreaConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].messageAreaConditionalLogic : "" },
+                        //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].messageAreaWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].messageAreaWrapperAttributes : "" },             
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+                }
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "accordion") {
+                    var val = [
+                        {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].accordionLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].accordionLabel : "" },
+                        {"name":(typeof this.context.displayComponents[i]["groupSubGroups"][j].accordionName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].accordionName : "" },
+                        {"type": "accordion"},
+                        {"required":(typeof this.context.displayComponents[i]["groupSubGroups"][j].accordionRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].accordionRequired : ""},
+                        {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].accordionInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].accordionInstructions : "" },
+                        {"open": (typeof this.context.displayComponents[i]["groupSubGroups"][j].accordionOpen !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].accordionOpen : "" },
+                        {"multi_expand": (typeof this.context.displayComponents[i]["groupSubGroups"][j].accordionMultiExpand !=="undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].accordionMultiExpand : ""},
+                        {"endpoint": (typeof this.context.displayComponents[i]["groupSubGroups"][j].accordionEndPoint !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].accordionEndPoint : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].accordionConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].tabConditionalLogic : "" },
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+                }
+                
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "tab") {
+                    var val = [
+                        {"ID":(typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].tabLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].tabLabel : "" },
+                        {"name":(typeof this.context.displayComponents[i]["groupSubGroups"][j].tabName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].tabName : "" },
+                        {"type": "tab"},
+                        {"required":(typeof this.context.displayComponents[i]["groupSubGroups"][j].tabRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].tabRequired : ""},
+                        {"placement": (typeof this.context.displayComponents[i]["groupSubGroups"][j].tabPlacement !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].tabPlacement : "" },
+                        {"endpoint": (typeof this.context.displayComponents[i]["groupSubGroups"][j].tabEndPoint !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].tabEndPoint : "" },
+                        //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].tabConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].tabConditionalLogic : "" },
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+                }
+            
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "group") {
+                    var val = [
+                        {"ID":(typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].groupLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].groupLabel : "" },
+                        {"name":(typeof this.context.displayComponents[i]["groupSubGroups"][j].groupName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].groupName : "" },
+                        {"type": "group"},
+                        {"required":(typeof this.context.displayComponents[i]["groupSubGroups"][j].groupRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].groupRequired : ""},
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+                }
+            
+                if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "repeater") {
+                    var val = [
+                        {"ID":(typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
+                        {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].repeaterLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].repeaterLabel : "" },
+                        {"name":(typeof this.context.displayComponents[i]["groupSubGroups"][j].repeaterName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].repeaterName : "" },
+                        {"type": "repeater"},
+                        {"required":(typeof this.context.displayComponents[i]["groupSubGroups"][j].repeaterRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].repeaterRequired : ""},
+                    ]
+                    var obj = {};
+                    var createdID = this.makeid(5);
+                    obj[createdID] = val;
+                    this.state.subGroupData[j] = obj;
+                }
+                console.log("Count Text Area")
+                
+            }
+        }              
+        return this.state.subGroupData;
+    }
      
     async publish() {
         console.log("Inside Settings Section");
@@ -180,747 +923,11 @@ export default class SettingsIndex extends Component {
         var val=[];
         val.push(this.groupObj);
         this.locationObj[this.locationKey] = val;
-        for(var i=0; i<this.context.displayComponents.length; i++) {            
-            if(this.context.displayComponents[i].field_name === "group") {
-                if(this.context.displayComponents[i]["groupSubGroups"] !== undefined) {
-                    for(var j=0; j<this.context.displayComponents[i]["groupSubGroups"].length; j++) {
-                        this.state.subGroupData.push(0);
-                        console.log("Count", this.context.displayComponents[i]["groupSubGroups"].length)
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "textfield") {
-                            // // console.log("Display Components during publish", this.context.displayGroupComponents.textName);
-                            var val = [
-                                {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textName: "" },
-                                {"type": "textfield"},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textInstructions : "" },
-                                {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textRequired : "" },
-                                {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textDefaultValue : "" },
-                                {"placeholder": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textPlaceholderText !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textPlaceholderText : "" },
-                                {"prepend": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textPrepend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textPrepend : "" },
-                                {"append": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAppend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAppend : "" },
-                                {"maxlength": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textCharacterLimit !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textCharacterLimit : ""},
-                                // {"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textConditionalLogic : ""},
-                                // {"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textWrapperAttributes : ""}
-                            ] 
+
+        // for(var i=0; i<this.context.displayComponents.length; i++) {            
+        //     if(this.context.displayComponents[i].field_name === "group") {
+        //         if(this.context.displayComponents[i]["groupSubGroups"] !== undefined) {
                     
-                            console.log("Value Inside in Publish", val);
-                                            
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                        }
-                        
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "textarea") {
-                            var val = [
-                                {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaName: "" },
-                                {"type": "textarea"},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaInstructions : "" },
-                                {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaRequired : "" },
-                                {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaDefaultValue : "" },
-                                {"placeholder": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaPlaceholderText !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaPlaceholderText : "" },
-                                {"character_limit": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaCharacterLimit !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaCharacterLimit : "" },
-                                {"rows": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaRows !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaRows : "" },
-                                //{"newlines": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaNewLines !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaNewLines : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaConditionalLogic : "" },
-                                // {"wrapper": this.context.wrapperAttributesTextAreaArray[i]},
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                        }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "number") {
-                                var val = [
-                                    {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                    {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                    {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                    {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberLabel : "" },
-                                    {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberName: "" },
-                                    {"type": "number"},
-                                    {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberInstructions : "" },
-                                    {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberRequired : "" },
-                                    {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberDefaultValue : "" },
-                                    {"placeholder": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberPlaceholderText !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberPlaceholderText : "" },
-                                    {"prepend": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberPrepend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberPrepend : "" },
-                                    {"append": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberAppend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberAppend : "" },
-                                    // {"minimum_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberMinimumValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberMinimumValue : "" },
-                                    // {"maximum_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberMaximumValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberMaximumValue : "" },
-                                    // {"step_size": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberStepSize !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberStepSize : "" },
-                                    // {"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberConditionalLogic : "" },
-                                    // {"wrapper": this.context.wrapperAttributesNumberArray[i]},
-                                ]
-                                var obj = {};
-                                var createdID = this.makeid(5);
-                                obj[createdID] = val;
-                                this.state.subGroupData[j] = obj;        
-                        }            
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "range") {
-                            var val = [
-                                {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.contxt.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeName: "" },
-                                {"type": "range" },
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeInstructions : "" },
-                                {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberRequired : "" },
-                                {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeDefaultValue : "" },
-                                // {"minimum_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeMinimumValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeMinimumValue : "" },
-                                // {"maximum_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeMaximumValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeMaximumValue : "" },
-                                // {"step_size": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeStepSize !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeStepSize : "" },
-                                {"prepend": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangePrepend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangePrepend : "" },
-                                {"append": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeAppend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeAppend : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeConditionalLogic : "" },
-                                // {"wrapper": this.context.wrapperAttributesRangeArray[i]},
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;        
-                        }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "email") {
-                            var val = [
-                                {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailName: "" },
-                                {"type": "email"},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailInstructions : "" },
-                                {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailRequired : "" },
-                                {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailDefaultValue : "" },
-                                {"placeholder": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailPlaceholderText !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailPlaceholderText : "" },
-                                {"prepend": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailPrepend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailPrepend : "" },
-                                {"append": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailAppend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailAppend : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailConditionalLogic : "" },
-                                // {"wrapper": this.context.wrapperAttributesEmailArray[i]},
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                    
-                        }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "url") {
-                            var val = [
-                                {"ID":(typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].urlLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].urlLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].urlName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].urlName: "" },
-                                {"type": "url"},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].urlInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].urlInstructions : "" },
-                                {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].urlRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].urlRequired : "" },
-                                {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].urlDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].urlDefaultValue : "" },
-                                {"placeholder": (typeof this.context.displayComponents[i]["groupSubGroups"][j].urlPlaceholderText !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].urlPlaceholderText : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].urlConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].urlConditionalLogic : "" },
-                                // {"wrapper": this.context.wrapperAttributesUrlArray[i]},
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                    
-                        }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "password") {
-                            var val = [
-                                {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].passwordLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].passwordLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].passwordName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].passwordName: "" },
-                                {"type": "password"},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].passwordInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].passwordInstructions : "" },
-                                {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].passwordRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].passwordRequired : "" },
-                                {"placeholder": (typeof this.context.displayComponents[i]["groupSubGroups"][j].passwordPlaceholderText !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].passwordPlaceholderText : "" },
-                                {"prepend": (typeof this.context.displayComponents[i]["groupSubGroups"][j].passwordPrepend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].passwordPrepend : "" },
-                                {"append": (typeof this.context.displayComponents[i]["groupSubGroups"][j].passwordAppend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].passwordAppend : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].passwordConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].passwordConditionalLogic : "" },
-                                // {"wrapper": this.context.wrapperAttributesPasswordArray[i]},
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                    
-                        }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "image") {
-                            var val = [
-                                {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label":(typeof this.context.displayComponents[i]["groupSubGroups"][j].imageLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imageLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].imageName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imageName: "" },
-                                {"type": "image"},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].imageInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imageInstructions : "" },
-                                {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].imageRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imageRequired : "" },
-                                {"return_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].imageReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imageReturnFormat : "" },
-                                {"preview_size": (typeof this.context.displayComponents[i]["groupSubGroups"][j].imagePreviewSize !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imagePreviewSize : ""},
-                                //{"library": (typeof this.context.displayComponents[i]["groupSubGroups"][j].imageLibrary !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imageLibrary : "" },
-                                //{"minimum": (typeof this.context.displayComponents[i]["groupSubGroups"][j].imageMinimum !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imageMinimum : "" },
-                                //{"maximum": (typeof this.context.displayComponents[i]["groupSubGroups"][j].imageMaximum !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imageMaximum : "" },
-                                {"allowed_file_types": (typeof this.context.displayComponents[i]["groupSubGroups"][j].imageFileType !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imageFileType : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].imageConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imageConditionalLogic : "" },
-                                //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].imageWrapperAttributes!== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imageWrapperAttributes : "" },
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                    
-                        }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "gallery") {
-                            var val = [
-                                {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label":(typeof this.context.displayComponents[i]["groupSubGroups"][j].galleryLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].galleryLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].galleryName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].galleryName: "" },
-                                {"type": "gallery"},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].galleryInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].galleryInstructions : "" },
-                                {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].galleryRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].galleryRequired : "" },
-                                {"return_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].galleryReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].galleryReturnFormat : "" },
-                                {"preview_size": (typeof this.context.displayComponents[i]["groupSubGroups"][j].galleryPreviewSize !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].galleryPreviewSize : ""},
-                                //{"library": (typeof this.context.displayComponents[i]["groupSubGroups"][j].galleryLibrary !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].galleryLibrary : "" },
-                                //{"minimum": (typeof this.context.displayComponents[i]["groupSubGroups"][j].galleryMinimum !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].galleryMinimum : "" },
-                                //{"maximum": (typeof this.context.displayComponents[i]["groupSubGroups"][j].galleryMaximum !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].galleryMaximum : "" },
-                                {"allowed_file_types": (typeof this.context.displayComponents[i]["groupSubGroups"][j].galleryFileType !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].galleryFileType : "" },
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                    
-                        }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "file") {
-                            var val = [
-                                {"ID":(typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label":(typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileLabel"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileName"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileName: "" },
-                                {"type": "file"},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileInstructions"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileInstructions : "" },
-                                {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileRequired"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileRequired : "" },
-                                {"return_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileReturnFormat"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileReturnFormat : "" },
-                                //{"library": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileLibrary"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileLibrary : "" },
-                                //{"minimum": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileMinimum"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileMinimum : "" },
-                                //{"maximum": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileMaximum"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileMaximum : "" },
-                                {"allowed_file_types": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileFileType"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileFileType : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileConditionalLogic"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileConditionalLogic : "" },
-                                //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileWrapperAttributes"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileWrapperAttributes : "" },
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;        
-                        }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name ==="oEmbed") {
-                            var val = [
-                                {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].oEmbedLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].oEmbedLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].oEmbedName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].oEmbedName : "" },
-                                {"type": "oEmbed"},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].oembedInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].oembedInstructions : "" },
-                                {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].oEmbedRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].oEmbedRequired : "" },
-                                {"embed_size": (typeof this.context.displayComponents[i]["groupSubGroups"][j].embedSize !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].embedSize : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].oembedConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].oembedConditionalLogic : "" },
-                                //{"wrapper": this.context.wrapperAttributesOembedArray[i]},
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                        }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "wysiwyg") {
-                            var val = [
-                                {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label":(typeof this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygLabel"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].wysiwygLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygName"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].wysiwygName: "" },
-                                {"type": "wysiwyg"},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygInstructions"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].wysiwygInstructions : "" },
-                                {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygRequired"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].wysiwygRequired : "" },
-                                {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygDefaultValue"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].wysiwygDefaultValue : "" },
-                                {"show_media_upload_buttons": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygShowMediaUploadButtons"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].wysiwygShowMediaUploadButtons : "" },
-                                // {"toolbar": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygToolbar"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].wysiwygToolbar : "" },
-                                // {"tabs": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygTabs"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].wysiwygTabs : "" },
-                                //{"delay_intialization": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygDelayInitialization"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].wysiwygDelayInitialization : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygConditionalLogic"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].wysiwygConditionalLogic : "" },
-                                //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygWrapperAttributes"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].wysiwygWrapperAttributes : "" },
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;        
-                        }
-                    
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "select") {
-                            var val = [
-                                {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectName : "" },
-                                {"type": "select"},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectInstructions : "" },
-                                {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectRequired : "" },
-                                //{"choices": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectChoices !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectChoices : "" },
-                                {"choices": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectChoices !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectChoices.replace(/\n/g, "<br />") : "" },
-                                //{"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectDefaultValue : "" },
-                                {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectDefaultValue.replace(/\n/g, "<br />") : "" },
-                                //{"allow_null": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectAllowNull !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectAllowNull : "" },
-                                //{"select_multiple_values": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectMultipleValues !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectMultipleValues : "" },
-                                //{"stylish_ui": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectStylisedUI !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectStylisedUI : "" },
-                                //{"return_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectReturnFormat : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectConditionalLogic : "" },
-                                //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectWrapperAttributes : "" },
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                    
-                        }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "checkbox") {
-                            var val = [
-                                {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxLabel : "" },
-                                {"name":(typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxName : "" },
-                                {"type": "checkbox"},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxInstructions : "" },
-                                {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxRequired : "" },
-                                //{"choices": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxChoices !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxChoices : "" },
-                                {"choices": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxChoices !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxChoices.replace(/\n/g, "<br />") : "" },
-                                //{"allow_custom": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxAllowCustom !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxAllowCustom : "" },
-                                {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxDefaultValue : "" },
-                                {"layout": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxLayout !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxLayout : "" },
-                                //{"toggle": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxToggle !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxToggle : "" },
-                                //{"return_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxReturnFormat : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxConditionalLogic : "" },
-                                //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxWrapperAttributes : "" },           
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                        }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "radiobutton") {
-                            var val = [
-                                {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonName : "" },
-                                {"type": "radiobutton"},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonInstructions : "" },
-                                {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonRequired : "" },
-                            //{"choices": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonChoices !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonChoices : "" },
-                                {"choices": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonChoices !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonChoices.replace(/\n/g, "<br />") : "" },
-                                //{"allow_null": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonAllownull !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonAllownull : "" },
-                                //{"other": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonOther !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonOther : "" },
-                                {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonDefault !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonDefault : "" },
-                                {"layout": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonLayout !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonLayout : "" },
-                                //{"return_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonReturnFormat : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonConditionalLogic : "" },
-                                //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonWrapperAttributes : "" },             
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                        }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "buttongroup") {
-                            var val = [
-                                {"ID":(typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupName : "" },
-                                {"type": "buttongroup"},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupInstructions : "" },
-                                {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupRequired : "" },
-                                //{"choices": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupChoices !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupChoices : "" },
-                                {"choices": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupChoices !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupChoices.replace(/\n/g, "<br />") : "" },
-                                //{"allow_null": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupAllowNull !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupAllowNull : "" },
-                                {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupDefaultValue : "" },
-                                //{"layout": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupLayout !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupLayout : "" },
-                                //{"return_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupReturnValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupReturnValue : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupConditionalLogic : "" },
-                                //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupWrapperAttributes : "" },            
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                        }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "truefalse") {
-                            var val = [
-                                {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].trueFalseLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].trueFalseLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].trueFalseName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].trueFalseName : "" },
-                                {"type": "truefalse"},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].trueFalseInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].trueFalseInstructions : "" },
-                                {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].trueFalseRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].trueFalseRequired : "" },
-                                {"message": (typeof this.context.displayComponents[i]["groupSubGroups"][j].trueFalseMessage !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].trueFalseMessage : "" },
-                                {"default": (typeof this.context.displayComponents[i]["groupSubGroups"][j].trueFalseDefault !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].trueFalseDefault : "" },
-                                //{"stylised_ui": (typeof this.context.displayComponents[i]["groupSubGroups"][j].trueFalseStylisedUi !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].trueFalseStylisedUi : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].trueFalseConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].trueFalseConditionalLogic : "" },
-                                //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].trueFalseWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].trueFalseWrapperAttributes : "" },             
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                        }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "link") {
-                            var val = [
-                                {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].linkLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].linkLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].linkName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].linkName : "" },
-                                {"type": "link"},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].linkInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].linkInstructions : "" },
-                                {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].linkRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].linkRequired : "" },
-                                {"return_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].linkReturnValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].linkReturnValue : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].linkConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].linkConditionalLogic : "" },
-                                //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].linkWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].linkWrapperAttributes : "" },            
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                        }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "postobject") {
-                            var val = [
-                                {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].postObjectLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].postObjectLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].postObjectName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].postObjectName : "" },
-                                {"type": "postobject"},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].postObjectInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].postObjectInstructions : "" },
-                                {"required":(typeof this.context.displayComponents[i]["groupSubGroups"][j].postObjectRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].postObjectRequired : "" },
-                                {"filter_by_post_type":(typeof this.context.displayComponents[i]["groupSubGroups"][j].postObjectFilterByPostType !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].postObjectFilterByPostType : "" },
-                                {"filter_by_taxonomy":(typeof this.context.displayComponents[i]["groupSubGroups"][j].postObjectFilterByTaxonomy !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].postObjectFilterByTaxonomy : "" },
-                                //{"allow_null": (typeof this.context.displayComponents[i]["groupSubGroups"][j].postObjectAllowNull !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].postObjectAllowNull : "" },
-                                //{"select_multiple_values": (typeof this.context.displayComponents[i]["groupSubGroups"][j].postObjectSelectMultipleValues !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].postObjectSelectMultipleValues : "" },
-                                {"return_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].postObjectReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].postObjectReturnFormat : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].postObjectConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].postObjectConditionalLogic : "" },
-                                //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].postObjectAreaWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].postObjectAreaWrapperAttributes : "" },           
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                        }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "pagelink") {
-                            var val = [
-                                {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].pageLinkLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].pageLinkLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].pageLinkName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].pageLinkName : "" },
-                                {"type": "pagelink"},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].pageLinkInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].pageLinkInstructions : "" },
-                                {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].pageLinkRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].pageLinkRequired : "" },
-                                {"filter_by_post_type":(typeof this.context.displayComponents[i]["groupSubGroups"][j].pageLinkFilterByPostType !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].pageLinkFilterByPostType : "" },
-                                {"filter_by_taxonomy":(typeof this.context.displayComponents[i]["groupSubGroups"][j].pageLinkFilterByTaxonomy !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].pageLinkFilterByTaxonomy : "" },
-                                {"allow_null": (typeof this.context.displayComponents[i]["groupSubGroups"][j].pageLinkAllowNull !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].pageLinkAllowNull : "" },
-                                //{"allow_archives_urls": (typeof this.context.displayComponents[i]["groupSubGroups"][j].pageLinkAllowArchives !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].pageLinkAllowArchives : "" },
-                                {"select_multiple_values": (typeof this.context.displayComponents[i]["groupSubGroups"][j].pageLinkSelectMultipleValues !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].pageLinkSelectMultipleValues : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].pageLinkConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].pageLinkConditionalLogic : "" },
-                                //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].pageLinkareaWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].pageLinkareaWrapperAttributes : "" },          
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                        }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "relationship") {
-                            var val = [
-                                {"ID":(typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipName : "" },
-                                {"type": "relationship"},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipInstructions : "" },
-                                {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipRequired : "" },
-                                {"filter_by_post_type":(typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipFilterByPostType !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipFilterByPostType : "" },
-                                {"filter_by_taxonomy":(typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipFilterByTaxonomy !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipFilterByTaxonomy : "" },
-                                //{"filters": (typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipFilters !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipFilters : "" },
-                                //{"elements": (typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipElements !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipElements : "" },
-                                {"minimum_posts":(typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipMinimumPosts !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipMinimumPosts : "" },
-                                {"maximum_posts": (typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipMaximumPosts !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipMaximumPosts : "" },
-                                {"return_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipReturnFormat : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipConditionalLogic : "" },
-                                //{"wrapper":(typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipAreaWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipAreaWrapperAttributes : "" },             
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                        }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "taxonomy") {
-                            var val = [
-                                {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomyLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomyLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomyName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomyName : "" },
-                                {"type":"taxonomy" },
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomyInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomyInstructions : "" },
-                                {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomyRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomyRequired : "" },
-                                {"taxonomy":(typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomyTaxonomy !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomyTaxonomy : "" },
-                                //{"appearance":(typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomyAppearance !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomyAppearance : "" },
-                                //{"create_terms": (typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomyCreateTerms !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomyCreateTerms : "" },
-                                //{"save_terms": (typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomySaveTerms !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomySaveTerms : "" },
-                                //{"load_terms": (typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomyLoadTerms !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomyLoadTerms : "" },
-                                {"return_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomyObject !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomyObject : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomyConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomyConditionalLogic : "" },
-                                //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomyAreaWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomyAreaWrapperAttributes : "" },           
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                        }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "user") {
-                                var val = [
-                                    {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                    {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                    {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                    {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].userLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].userLabel : "" },
-                                    {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].userName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].userName : "" },
-                                    {"type": "user"},
-                                    {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].userInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].userInstructions : "" },
-                                    {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].userRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].userRequired : "" },
-                                    {"filter_by_role": (typeof this.context.displayComponents[i]["groupSubGroups"][j].userAreaNewLines !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].userAreaNewLines : "" },
-                                    //{"allow_null": (typeof this.context.displayComponents[i]["groupSubGroups"][j].userAllowNull !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].userAllowNull : "" },
-                                    //{"select_multiple_values": (typeof this.context.displayComponents[i]["groupSubGroups"][j].userSelectMultipleValues !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].userSelectMultipleValues : "" },
-                                    {"return_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].userRadioButtonReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].userRadioButtonReturnFormat : "" },
-                                    //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].userAreaConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].userAreaConditionalLogic : "" },
-                                    //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].userAreaWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].userAreaWrapperAttributes : "" },             
-                                ]
-                                var obj = {};
-                                var createdID = this.makeid(5);
-                                obj[createdID] = val;
-                                this.state.subGroupData[j] = obj;
-                            }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "googlemap") { 
-                            var val = [
-                                {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].googleMapLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].googleMapLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].googleMapName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].googleMapName : "" },
-                                {"type": "googlemap"},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].googleMapInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].googleMapInstructions : "" },
-                                {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].googleMapRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].googleMapRequired : "" },
-                                {"center": (typeof this.context.displayComponents[i]["groupSubGroups"][j].googleMapCenter !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].googleMapCenter : "" },
-                                {"zoom": (typeof this.context.displayComponents[i]["groupSubGroups"][j].googleMapZoom !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].googleMapZoom : "" },
-                                {"height": (typeof this.context.displayComponents[i]["groupSubGroups"][j].googleMapHeight !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].googleMapHeight : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].googleMapConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].googleMapConditionalLogic : "" },
-                                //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].googleMapWrapperAttiributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].googleMapWrapperAttiributes : "" },           
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                        }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "datepicker") { 
-                            var val = [
-                                {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].datePickerLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].datePickerLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].datePickerName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].datePickerName : "" },
-                                {"type": "datepicker"},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].datePickerInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].datePickerInstructions : "" },
-                                {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].datePickerRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].datePickerRequired : "" },
-                                {"display_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].datePickerDateMonthYearDisplayFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].datePickerDateMonthYearDisplayFormat : "" },
-                                {"return_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].datePickerDateMonthYearReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].datePickerDateMonthYearReturnFormat : "" },
-                                //{"week_starts_on": (typeof this.context.displayComponents[i]["groupSubGroups"][j].datePickerWeekStartsOn !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].datePickerWeekStartsOn : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].datePickerConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].datePickerConditionalLogic : "" },
-                                //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].datePickerWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].datePickerWrapperAttributes : "" },              
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                        }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "datetimepicker") {     
-                            var val = [
-                                {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerName : "" },
-                                {"type": "datetimepicker"},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerInstructions : "" },
-                                {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerRequired : "" },
-                                {"display_type": (typeof this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerDisplayType !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerDisplayType : "" },
-                                {"display_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerDateMonthYearDisplayFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerDateMonthYearDisplayFormat : "" },
-                                {"return_format":(typeof this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerDateMonthYearReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerDateMonthYearReturnFormat : "" },
-                                //{"week_starts_on": (typeof this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerWeekStartsOn !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerWeekStartsOn : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerConditionalLogic : "" },
-                                //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerWrapperAttiributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerWrapperAttiributes : "" },             
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                        }  
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "timepicker") {
-                            var val = [
-                                {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].timePickerLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].timePickerLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].timePickerName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].timePickerName : "" },
-                                {"type": "timepicker"},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].timePickerInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].timePickerInstructions : "" },
-                                {"required":(typeof this.context.displayComponents[i]["groupSubGroups"][j].timePickerRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].timePickerRequired : "" },
-                                {"display_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].timePickerHourMinuteDisplayFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].timePickerHourMinuteDisplayFormat : "" },
-                                {"return_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].timePickerHourMinuteReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].timePickerHourMinuteReturnFormat : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].timePickerConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].timePickerConditionalLogic : "" },
-                                //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].timePickerWrapperAttiributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].timePickerWrapperAttiributes : "" },             
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                        }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "colorpicker") {
-                            var val = [
-                                {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].colorPickerLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].colorPickerLabel : "" },
-                                {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].colorPickerName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].colorPickerName : "" },
-                                {"type": "colorpicker"},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].colorPickerInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].colorPickerInstructions : "" },
-                                {"required":(typeof this.context.displayComponents[i]["groupSubGroups"][j].colorPickerRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].colorPickerRequired : "" },
-                                {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].colorPickerDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].colorPickerDefaultValue : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].colorPickerConditional !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].colorPickerConditional : "" },
-                                //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].colorPickerWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].colorPickerWrapperAttributes : "" },             
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                        }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "message") {
-                            var val = [
-                                {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].messageLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].messageLabel : "" },
-                                // {"name" :(typeof this.context.displayComponents[i]["groupSubGroups"][j].messageName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].messageName : "" },
-                                {"type": "message"},
-                            // {"required" :(typeof this.context.displayComponents[i]["groupSubGroups"][j].messageRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].messageRequired : "" },
-                                {"message": (typeof this.context.displayComponents[i]["groupSubGroups"][j].messageArea !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].messageArea : "" },
-                                {"new_lines": (typeof this.context.displayComponents[i]["groupSubGroups"][j].messageNewLines !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].messageNewLines : "" },
-                                {"escape_html": (typeof this.context.displayComponents[i]["groupSubGroups"][j].messageAreaEscapeHtml !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].messageAreaEscapeHtml : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].messageAreaConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].messageAreaConditionalLogic : "" },
-                                //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].messageAreaWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].messageAreaWrapperAttributes : "" },             
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                        }
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "accordion") {
-                            var val = [
-                                {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].accordionLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].accordionLabel : "" },
-                                {"name":(typeof this.context.displayComponents[i]["groupSubGroups"][j].accordionName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].accordionName : "" },
-                                {"type": "accordion"},
-                                {"required":(typeof this.context.displayComponents[i]["groupSubGroups"][j].accordionRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].accordionRequired : ""},
-                                {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].accordionInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].accordionInstructions : "" },
-                                {"open": (typeof this.context.displayComponents[i]["groupSubGroups"][j].accordionOpen !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].accordionOpen : "" },
-                                {"multi_expand": (typeof this.context.displayComponents[i]["groupSubGroups"][j].accordionMultiExpand !=="undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].accordionMultiExpand : ""},
-                                {"endpoint": (typeof this.context.displayComponents[i]["groupSubGroups"][j].accordionEndPoint !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].accordionEndPoint : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].accordionConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].tabConditionalLogic : "" },
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                        }
-                        
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "tab") {
-                            var val = [
-                                {"ID":(typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].tabLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].tabLabel : "" },
-                                {"name":(typeof this.context.displayComponents[i]["groupSubGroups"][j].tabName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].tabName : "" },
-                                {"type": "tab"},
-                                {"required":(typeof this.context.displayComponents[i]["groupSubGroups"][j].tabRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].tabRequired : ""},
-                                {"placement": (typeof this.context.displayComponents[i]["groupSubGroups"][j].tabPlacement !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].tabPlacement : "" },
-                                {"endpoint": (typeof this.context.displayComponents[i]["groupSubGroups"][j].tabEndPoint !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].tabEndPoint : "" },
-                                //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].tabConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].tabConditionalLogic : "" },
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                        }
-                    
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "group") {
-                            var val = [
-                                {"ID":(typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].groupLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].groupLabel : "" },
-                                {"name":(typeof this.context.displayComponents[i]["groupSubGroups"][j].groupName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].groupName : "" },
-                                {"type": "group"},
-                                {"required":(typeof this.context.displayComponents[i]["groupSubGroups"][j].groupRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].groupRequired : ""},
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                        }
-                    
-                        if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "repeater") {
-                            var val = [
-                                {"ID":(typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                                {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
-                                {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
-                                {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].repeaterLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].repeaterLabel : "" },
-                                {"name":(typeof this.context.displayComponents[i]["groupSubGroups"][j].repeaterName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].repeaterName : "" },
-                                {"type": "repeater"},
-                                {"required":(typeof this.context.displayComponents[i]["groupSubGroups"][j].repeaterRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].repeaterRequired : ""},
-                            ]
-                            var obj = {};
-                            var createdID = this.makeid(5);
-                            obj[createdID] = val;
-                            this.state.subGroupData[j] = obj;
-                        }
-                        console.log("Count Text Area")
-                    }
-                }
-            }
-        }
 
         for(var i=0; i<this.context.displayRepeaterComponents.length; i++) {
             
@@ -2358,742 +2365,6 @@ export default class SettingsIndex extends Component {
             }
 
             if(this.context.displayComponents[i].field_name === "group") {
-                var val = [
-                    {"ID":(typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].groupLabel !== "undefined") ? this.context.displayComponents[i].groupLabel : "" },
-                    {"name":(typeof this.context.displayComponents[i].groupName !== "undefined") ? this.context.displayComponents[i].groupName : "" },
-                    {"type": "group"},
-                    {"required":(typeof this.context.displayComponents[i].groupRequired !== "undefined") ? this.context.displayComponents[i].groupRequired : ""},
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-
-            if(this.context.displayComponents[i].field_name === "repeater") {
-                var val = [
-                    {"ID":(typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].repeaterLabel !== "undefined") ? this.context.displayComponents[i].repeaterLabel : "" },
-                    {"name":(typeof this.context.displayComponents[i].repeaterName !== "undefined") ? this.context.displayComponents[i].repeaterName : "" },
-                    {"type": "repeater"},
-                    {"required":(typeof this.context.displayComponents[i].repeaterRequired !== "undefined") ? this.context.displayComponents[i].repeaterRequired : ""},
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-        }
-
-
-        for(var i=0; i<this.context.displayComponents.length; i++) {
-            
-            if(this.context.displayComponents[i].field_name === "textfield") {
-                // // console.log("Display Components during publish", this.context.displayComponents.textName);
-                var val = [
-                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].textLabel !== "undefined") ? this.context.displayComponents[i].textLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i].textName !== "undefined") ? this.context.displayComponents[i].textName: "" },
-                    {"type": "textfield"},
-                    {"instructions": (typeof this.context.displayComponents[i].textInstructions !== "undefined") ? this.context.displayComponents[i].textInstructions : "" },
-                    {"required": (typeof this.context.displayComponents[i].textRequired !== "undefined") ? this.context.displayComponents[i].textRequired : "" },
-                    {"default_value": (typeof this.context.displayComponents[i].textDefaultValue !== "undefined") ? this.context.displayComponents[i].textDefaultValue : "" },
-                    {"placeholder": (typeof this.context.displayComponents[i].textPlaceholderText !== "undefined") ? this.context.displayComponents[i].textPlaceholderText : "" },
-                    {"prepend": (typeof this.context.displayComponents[i].textPrepend !== "undefined") ? this.context.displayComponents[i].textPrepend : "" },
-                    {"append": (typeof this.context.displayComponents[i].textAppend !== "undefined") ? this.context.displayComponents[i].textAppend : "" },
-                    {"maxlength": (typeof this.context.displayComponents[i].textCharacterLimit !== "undefined") ? this.context.displayComponents[i].textCharacterLimit : ""},
-                    // {"conditional_logic": (typeof this.context.displayComponents[i].textConditionalLogic !== "undefined") ? this.context.displayComponents[i].textConditionalLogic : ""},
-                    // {"wrapper": (typeof this.context.displayComponents[i].textWrapperAttributes !== "undefined") ? this.context.displayComponents[i].textWrapperAttributes : ""}
-                ] 
-
-                console.log("Value Inside in Publish", val);
-                                
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.displayComponents[i].field_name === "textarea") {
-                var val = [
-                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].textAreaLabel !== "undefined") ? this.context.displayComponents[i].textAreaLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i].textAreaName !== "undefined") ? this.context.displayComponents[i].textAreaName: "" },
-                    {"type": "textarea"},
-                    {"instructions": (typeof this.context.displayComponents[i].textAreaInstructions !== "undefined") ? this.context.displayComponents[i].textAreaInstructions : "" },
-                    {"required": (typeof this.context.displayComponents[i].textAreaRequired !== "undefined") ? this.context.displayComponents[i].textAreaRequired : "" },
-                    {"default_value": (typeof this.context.displayComponents[i].textAreaDefaultValue !== "undefined") ? this.context.displayComponents[i].textAreaDefaultValue : "" },
-                    {"placeholder": (typeof this.context.displayComponents[i].textAreaPlaceholderText !== "undefined") ? this.context.displayComponents[i].textAreaPlaceholderText : "" },
-                    {"character_limit": (typeof this.context.displayComponents[i].textAreaCharacterLimit !== "undefined") ? this.context.displayComponents[i].textAreaCharacterLimit : "" },
-                    {"rows": (typeof this.context.displayComponents[i].textAreaRows !== "undefined") ? this.context.displayComponents[i].textAreaRows : "" },
-                    //{"newlines": (typeof this.context.displayComponents[i].textAreaNewLines !== "undefined") ? this.context.displayComponents[i].textAreaNewLines : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].textAreaConditionalLogic !== "undefined") ? this.context.displayComponents[i].textAreaConditionalLogic : "" },
-                    // {"wrapper": this.context.wrapperAttributesTextAreaArray[i]},
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.displayComponents[i].field_name === "number") {
-                    var val = [
-                        {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                        {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                        {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                        {"label": (typeof this.context.displayComponents[i].numberLabel !== "undefined") ? this.context.displayComponents[i].numberLabel : "" },
-                        {"name": (typeof this.context.displayComponents[i].numberName !== "undefined") ? this.context.displayComponents[i].numberName: "" },
-                        {"type": "number"},
-                        {"instructions": (typeof this.context.displayComponents[i].numberInstructions !== "undefined") ? this.context.displayComponents[i].numberInstructions : "" },
-                        {"required": (typeof this.context.displayComponents[i].numberRequired !== "undefined") ? this.context.displayComponents[i].numberRequired : "" },
-                        {"default_value": (typeof this.context.displayComponents[i].numberDefaultValue !== "undefined") ? this.context.displayComponents[i].numberDefaultValue : "" },
-                        {"placeholder": (typeof this.context.displayComponents[i].numberPlaceholderText !== "undefined") ? this.context.displayComponents[i].numberPlaceholderText : "" },
-                        {"prepend": (typeof this.context.displayComponents[i].numberPrepend !== "undefined") ? this.context.displayComponents[i].numberPrepend : "" },
-                        {"append": (typeof this.context.displayComponents[i].numberAppend !== "undefined") ? this.context.displayComponents[i].numberAppend : "" },
-                        // {"minimum_value": (typeof this.context.displayComponents[i].numberMinimumValue !== "undefined") ? this.context.displayComponents[i].numberMinimumValue : "" },
-                        // {"maximum_value": (typeof this.context.displayComponents[i].numberMaximumValue !== "undefined") ? this.context.displayComponents[i].numberMaximumValue : "" },
-                        // {"step_size": (typeof this.context.displayComponents[i].numberStepSize !== "undefined") ? this.context.displayComponents[i].numberStepSize : "" },
-                        // {"conditional_logic": (typeof this.context.displayComponents[i].numberConditionalLogic !== "undefined") ? this.context.displayComponents[i].numberConditionalLogic : "" },
-                        // {"wrapper": this.context.wrapperAttributesNumberArray[i]},
-                    ]
-                    var obj = {};
-                    var createdID = this.makeid(5);
-                    obj[createdID] = val;
-                    this.state.firstData[i] = obj;        
-            }            
-            if(this.context.displayComponents[i].field_name === "range") {
-                var val = [
-                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].rangeLabel !== "undefined") ? this.context.displayComponents[i].rangeLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i].rangeName !== "undefined") ? this.context.displayComponents[i].rangeName: "" },
-                    {"type": "range" },
-                    {"instructions": (typeof this.context.displayComponents[i].rangeInstructions !== "undefined") ? this.context.displayComponents[i].rangeInstructions : "" },
-                    {"required": (typeof this.context.displayComponents[i].rangeRequired !== "undefined") ? this.context.displayComponents[i].numberRequired : "" },
-                    {"default_value": (typeof this.context.displayComponents[i].rangeDefaultValue !== "undefined") ? this.context.displayComponents[i].rangeDefaultValue : "" },
-                    // {"minimum_value": (typeof this.context.displayComponents[i].rangeMinimumValue !== "undefined") ? this.context.displayComponents[i].rangeMinimumValue : "" },
-                    // {"maximum_value": (typeof this.context.displayComponents[i].rangeMaximumValue !== "undefined") ? this.context.displayComponents[i].rangeMaximumValue : "" },
-                    // {"step_size": (typeof this.context.displayComponents[i].rangeStepSize !== "undefined") ? this.context.displayComponents[i].rangeStepSize : "" },
-                    {"prepend": (typeof this.context.displayComponents[i].rangePrepend !== "undefined") ? this.context.displayComponents[i].rangePrepend : "" },
-                    {"append": (typeof this.context.displayComponents[i].rangeAppend !== "undefined") ? this.context.displayComponents[i].rangeAppend : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].rangeConditionalLogic !== "undefined") ? this.context.displayComponents[i].rangeConditionalLogic : "" },
-                    // {"wrapper": this.context.wrapperAttributesRangeArray[i]},
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;        
-            }
-            if(this.context.displayComponents[i].field_name === "email") {
-                var val = [
-                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].emailLabel !== "undefined") ? this.context.displayComponents[i].emailLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i].emailName !== "undefined") ? this.context.displayComponents[i].emailName: "" },
-                    {"type": "email"},
-                    {"instructions": (typeof this.context.displayComponents[i].emailInstructions !== "undefined") ? this.context.displayComponents[i].emailInstructions : "" },
-                    {"required": (typeof this.context.displayComponents[i].emailRequired !== "undefined") ? this.context.displayComponents[i].emailRequired : "" },
-                    {"default_value": (typeof this.context.displayComponents[i].emailDefaultValue !== "undefined") ? this.context.displayComponents[i].emailDefaultValue : "" },
-                    {"placeholder": (typeof this.context.displayComponents[i].emailPlaceholderText !== "undefined") ? this.context.displayComponents[i].emailPlaceholderText : "" },
-                    {"prepend": (typeof this.context.displayComponents[i].emailPrepend !== "undefined") ? this.context.displayComponents[i].emailPrepend : "" },
-                    {"append": (typeof this.context.displayComponents[i].emailAppend !== "undefined") ? this.context.displayComponents[i].emailAppend : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].emailConditionalLogic !== "undefined") ? this.context.displayComponents[i].emailConditionalLogic : "" },
-                    // {"wrapper": this.context.wrapperAttributesEmailArray[i]},
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-
-            }
-            if(this.context.displayComponents[i].field_name === "url") {
-                var val = [
-                    {"ID":(typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].urlLabel !== "undefined") ? this.context.displayComponents[i].urlLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i].urlName !== "undefined") ? this.context.displayComponents[i].urlName: "" },
-                    {"type": "url"},
-                    {"instructions": (typeof this.context.displayComponents[i].urlInstructions !== "undefined") ? this.context.displayComponents[i].urlInstructions : "" },
-                    {"required": (typeof this.context.displayComponents[i].urlRequired !== "undefined") ? this.context.displayComponents[i].urlRequired : "" },
-                    {"default_value": (typeof this.context.displayComponents[i].urlDefaultValue !== "undefined") ? this.context.displayComponents[i].urlDefaultValue : "" },
-                    {"placeholder": (typeof this.context.displayComponents[i].urlPlaceholderText !== "undefined") ? this.context.displayComponents[i].urlPlaceholderText : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].urlConditionalLogic !== "undefined") ? this.context.displayComponents[i].urlConditionalLogic : "" },
-                    // {"wrapper": this.context.wrapperAttributesUrlArray[i]},
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-
-            }
-            if(this.context.displayComponents[i].field_name === "password") {
-                var val = [
-                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].passwordLabel !== "undefined") ? this.context.displayComponents[i].passwordLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i].passwordName !== "undefined") ? this.context.displayComponents[i].passwordName: "" },
-                    {"type": "password"},
-                    {"instructions": (typeof this.context.displayComponents[i].passwordInstructions !== "undefined") ? this.context.displayComponents[i].passwordInstructions : "" },
-                    {"required": (typeof this.context.displayComponents[i].passwordRequired !== "undefined") ? this.context.displayComponents[i].passwordRequired : "" },
-                    {"placeholder": (typeof this.context.displayComponents[i].passwordPlaceholderText !== "undefined") ? this.context.displayComponents[i].passwordPlaceholderText : "" },
-                    {"prepend": (typeof this.context.displayComponents[i].passwordPrepend !== "undefined") ? this.context.displayComponents[i].passwordPrepend : "" },
-                    {"append": (typeof this.context.displayComponents[i].passwordAppend !== "undefined") ? this.context.displayComponents[i].passwordAppend : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].passwordConditionalLogic !== "undefined") ? this.context.displayComponents[i].passwordConditionalLogic : "" },
-                    // {"wrapper": this.context.wrapperAttributesPasswordArray[i]},
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-
-            }
-            if(this.context.displayComponents[i].field_name === "image") {
-                var val = [
-                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label":(typeof this.context.displayComponents[i].imageLabel !== "undefined") ? this.context.displayComponents[i].imageLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i].imageName !== "undefined") ? this.context.displayComponents[i].imageName: "" },
-                    {"type": "image"},
-                    {"instructions": (typeof this.context.displayComponents[i].imageInstructions !== "undefined") ? this.context.displayComponents[i].imageInstructions : "" },
-                    {"required": (typeof this.context.displayComponents[i].imageRequired !== "undefined") ? this.context.displayComponents[i].imageRequired : "" },
-                    {"return_format": (typeof this.context.displayComponents[i].imageReturnFormat !== "undefined") ? this.context.displayComponents[i].imageReturnFormat : "" },
-                    {"preview_size": (typeof this.context.displayComponents[i].imagePreviewSize !== "undefined") ? this.context.displayComponents[i].imagePreviewSize : ""},
-                    //{"library": (typeof this.context.displayComponents[i].imageLibrary !== "undefined") ? this.context.displayComponents[i].imageLibrary : "" },
-                    //{"minimum": (typeof this.context.displayComponents[i].imageMinimum !== "undefined") ? this.context.displayComponents[i].imageMinimum : "" },
-                    //{"maximum": (typeof this.context.displayComponents[i].imageMaximum !== "undefined") ? this.context.displayComponents[i].imageMaximum : "" },
-                    {"allowed_file_types": (typeof this.context.displayComponents[i].imageFileType !== "undefined") ? this.context.displayComponents[i].imageFileType : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].imageConditionalLogic !== "undefined") ? this.context.displayComponents[i].imageConditionalLogic : "" },
-                    //{"wrapper": (typeof this.context.displayComponents[i].imageWrapperAttributes!== "undefined") ? this.context.displayComponents[i].imageWrapperAttributes : "" },
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-
-            }
-            if(this.context.displayComponents[i].field_name === "gallery") {
-                var val = [
-                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label":(typeof this.context.displayComponents[i].galleryLabel !== "undefined") ? this.context.displayComponents[i].galleryLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i].galleryName !== "undefined") ? this.context.displayComponents[i].galleryName: "" },
-                    {"type": "gallery"},
-                    {"instructions": (typeof this.context.displayComponents[i].galleryInstructions !== "undefined") ? this.context.displayComponents[i].galleryInstructions : "" },
-                    {"required": (typeof this.context.displayComponents[i].galleryRequired !== "undefined") ? this.context.displayComponents[i].galleryRequired : "" },
-                    {"return_format": (typeof this.context.displayComponents[i].galleryReturnFormat !== "undefined") ? this.context.displayComponents[i].galleryReturnFormat : "" },
-                    {"preview_size": (typeof this.context.displayComponents[i].galleryPreviewSize !== "undefined") ? this.context.displayComponents[i].galleryPreviewSize : ""},
-                    //{"library": (typeof this.context.displayComponents[i].galleryLibrary !== "undefined") ? this.context.displayComponents[i].galleryLibrary : "" },
-                    //{"minimum": (typeof this.context.displayComponents[i].galleryMinimum !== "undefined") ? this.context.displayComponents[i].galleryMinimum : "" },
-                    //{"maximum": (typeof this.context.displayComponents[i].galleryMaximum !== "undefined") ? this.context.displayComponents[i].galleryMaximum : "" },
-                    {"allowed_file_types": (typeof this.context.displayComponents[i].galleryFileType !== "undefined") ? this.context.displayComponents[i].galleryFileType : "" },
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-
-            }
-            if(this.context.displayComponents[i].field_name === "file") {
-                var val = [
-                    {"ID":(typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label":(typeof this.context.displayComponents[i]["fileLabel"] !== "undefined") ? this.context.displayComponents[i].fileLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i]["fileName"] !== "undefined") ? this.context.displayComponents[i].fileName: "" },
-                    {"type": "file"},
-                    {"instructions": (typeof this.context.displayComponents[i]["fileInstructions"] !== "undefined") ? this.context.displayComponents[i].fileInstructions : "" },
-                    {"required": (typeof this.context.displayComponents[i]["fileRequired"] !== "undefined") ? this.context.displayComponents[i].fileRequired : "" },
-                    {"return_format": (typeof this.context.displayComponents[i]["fileReturnFormat"] !== "undefined") ? this.context.displayComponents[i].fileReturnFormat : "" },
-                    //{"library": (typeof this.context.displayComponents[i]["fileLibrary"] !== "undefined") ? this.context.displayComponents[i].fileLibrary : "" },
-                    //{"minimum": (typeof this.context.displayComponents[i]["fileMinimum"] !== "undefined") ? this.context.displayComponents[i].fileMinimum : "" },
-                    //{"maximum": (typeof this.context.displayComponents[i]["fileMaximum"] !== "undefined") ? this.context.displayComponents[i].fileMaximum : "" },
-                    {"allowed_file_types": (typeof this.context.displayComponents[i]["fileFileType"] !== "undefined") ? this.context.displayComponents[i].fileFileType : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i]["fileConditionalLogic"] !== "undefined") ? this.context.displayComponents[i].fileConditionalLogic : "" },
-                    //{"wrapper": (typeof this.context.displayComponents[i]["fileWrapperAttributes"] !== "undefined") ? this.context.displayComponents[i].fileWrapperAttributes : "" },
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;        
-            }
-            if(this.context.displayComponents[i].field_name ==="oEmbed") {
-                var val = [
-                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].oEmbedLabel !== "undefined") ? this.context.displayComponents[i].oEmbedLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i].oEmbedName !== "undefined") ? this.context.displayComponents[i].oEmbedName : "" },
-                    {"type": "oEmbed"},
-                    {"instructions": (typeof this.context.displayComponents[i].oembedInstructions !== "undefined") ? this.context.displayComponents[i].oembedInstructions : "" },
-                    {"required": (typeof this.context.displayComponents[i].oEmbedRequired !== "undefined") ? this.context.displayComponents[i].oEmbedRequired : "" },
-                    {"embed_size": (typeof this.context.displayComponents[i].embedSize !== "undefined") ? this.context.displayComponents[i].embedSize : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].oembedConditionalLogic !== "undefined") ? this.context.displayComponents[i].oembedConditionalLogic : "" },
-                    //{"wrapper": this.context.wrapperAttributesOembedArray[i]},
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.displayComponents[i].field_name === "wysiwyg") {
-                var val = [
-                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label":(typeof this.context.displayComponents[i]["wysiwygLabel"] !== "undefined") ? this.context.displayComponents[i].wysiwygLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i]["wysiwygName"] !== "undefined") ? this.context.displayComponents[i].wysiwygName: "" },
-                    {"type": "wysiwyg"},
-                    {"instructions": (typeof this.context.displayComponents[i]["wysiwygInstructions"] !== "undefined") ? this.context.displayComponents[i].wysiwygInstructions : "" },
-                    {"required": (typeof this.context.displayComponents[i]["wysiwygRequired"] !== "undefined") ? this.context.displayComponents[i].wysiwygRequired : "" },
-                    {"default_value": (typeof this.context.displayComponents[i]["wysiwygDefaultValue"] !== "undefined") ? this.context.displayComponents[i].wysiwygDefaultValue : "" },
-                    {"show_media_upload_buttons": (typeof this.context.displayComponents[i]["wysiwygShowMediaUploadButtons"] !== "undefined") ? this.context.displayComponents[i].wysiwygShowMediaUploadButtons : "" },
-                    // {"toolbar": (typeof this.context.displayComponents[i]["wysiwygToolbar"] !== "undefined") ? this.context.displayComponents[i].wysiwygToolbar : "" },
-                    // {"tabs": (typeof this.context.displayComponents[i]["wysiwygTabs"] !== "undefined") ? this.context.displayComponents[i].wysiwygTabs : "" },
-                    //{"delay_intialization": (typeof this.context.displayComponents[i]["wysiwygDelayInitialization"] !== "undefined") ? this.context.displayComponents[i].wysiwygDelayInitialization : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i]["wysiwygConditionalLogic"] !== "undefined") ? this.context.displayComponents[i].wysiwygConditionalLogic : "" },
-                    //{"wrapper": (typeof this.context.displayComponents[i]["wysiwygWrapperAttributes"] !== "undefined") ? this.context.displayComponents[i].wysiwygWrapperAttributes : "" },
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;        
-            }
-        
-            if(this.context.displayComponents[i].field_name === "select") {
-                var val = [
-                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].selectLabel !== "undefined") ? this.context.displayComponents[i].selectLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i].selectName !== "undefined") ? this.context.displayComponents[i].selectName : "" },
-                    {"type": "select"},
-                    {"instructions": (typeof this.context.displayComponents[i].selectInstructions !== "undefined") ? this.context.displayComponents[i].selectInstructions : "" },
-                    {"required": (typeof this.context.displayComponents[i].selectRequired !== "undefined") ? this.context.displayComponents[i].selectRequired : "" },
-                    //{"choices": (typeof this.context.displayComponents[i].selectChoices !== "undefined") ? this.context.displayComponents[i].selectChoices : "" },
-                    {"choices": (typeof this.context.displayComponents[i].selectChoices !== "undefined") ? this.context.displayComponents[i].selectChoices.replace(/\n/g, "<br />") : "" },
-                    //{"default_value": (typeof this.context.displayComponents[i].selectDefaultValue !== "undefined") ? this.context.displayComponents[i].selectDefaultValue : "" },
-                    {"default_value": (typeof this.context.displayComponents[i].selectDefaultValue !== "undefined") ? this.context.displayComponents[i].selectDefaultValue.replace(/\n/g, "<br />") : "" },
-                    //{"allow_null": (typeof this.context.displayComponents[i].selectAllowNull !== "undefined") ? this.context.displayComponents[i].selectAllowNull : "" },
-                    //{"select_multiple_values": (typeof this.context.displayComponents[i].selectMultipleValues !== "undefined") ? this.context.displayComponents[i].selectMultipleValues : "" },
-                    //{"stylish_ui": (typeof this.context.displayComponents[i].selectStylisedUI !== "undefined") ? this.context.displayComponents[i].selectStylisedUI : "" },
-                    //{"return_format": (typeof this.context.displayComponents[i].selectReturnFormat !== "undefined") ? this.context.displayComponents[i].selectReturnFormat : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].selectConditionalLogic !== "undefined") ? this.context.displayComponents[i].selectConditionalLogic : "" },
-                    //{"wrapper": (typeof this.context.displayComponents[i].selectWrapperAttributes !== "undefined") ? this.context.displayComponents[i].selectWrapperAttributes : "" },
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-
-            }
-            if(this.context.displayComponents[i].field_name === "checkbox") {
-                var val = [
-                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].checkboxLabel !== "undefined") ? this.context.displayComponents[i].checkboxLabel : "" },
-                    {"name":(typeof this.context.displayComponents[i].checkboxName !== "undefined") ? this.context.displayComponents[i].checkboxName : "" },
-                    {"type": "checkbox"},
-                    {"instructions": (typeof this.context.displayComponents[i].checkboxInstructions !== "undefined") ? this.context.displayComponents[i].checkboxInstructions : "" },
-                    {"required": (typeof this.context.displayComponents[i].checkboxRequired !== "undefined") ? this.context.displayComponents[i].checkboxRequired : "" },
-                    //{"choices": (typeof this.context.displayComponents[i].checkboxChoices !== "undefined") ? this.context.displayComponents[i].checkboxChoices : "" },
-                    {"choices": (typeof this.context.displayComponents[i].checkboxChoices !== "undefined") ? this.context.displayComponents[i].checkboxChoices.replace(/\n/g, "<br />") : "" },
-                    //{"allow_custom": (typeof this.context.displayComponents[i].checkboxAllowCustom !== "undefined") ? this.context.displayComponents[i].checkboxAllowCustom : "" },
-                    {"default_value": (typeof this.context.displayComponents[i].checkboxDefaultValue !== "undefined") ? this.context.displayComponents[i].checkboxDefaultValue : "" },
-                    {"layout": (typeof this.context.displayComponents[i].checkboxLayout !== "undefined") ? this.context.displayComponents[i].checkboxLayout : "" },
-                    //{"toggle": (typeof this.context.displayComponents[i].checkboxToggle !== "undefined") ? this.context.displayComponents[i].checkboxToggle : "" },
-                    //{"return_value": (typeof this.context.displayComponents[i].checkboxReturnFormat !== "undefined") ? this.context.displayComponents[i].checkboxReturnFormat : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].checkboxConditionalLogic !== "undefined") ? this.context.displayComponents[i].checkboxConditionalLogic : "" },
-                    //{"wrapper": (typeof this.context.displayComponents[i].checkboxWrapperAttributes !== "undefined") ? this.context.displayComponents[i].checkboxWrapperAttributes : "" },           
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.displayComponents[i].field_name === "radiobutton") {
-                var val = [
-                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].radiobuttonLabel !== "undefined") ? this.context.displayComponents[i].radiobuttonLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i].radiobuttonName !== "undefined") ? this.context.displayComponents[i].radiobuttonName : "" },
-                    {"type": "radiobutton"},
-                    {"instructions": (typeof this.context.displayComponents[i].radiobuttonInstructions !== "undefined") ? this.context.displayComponents[i].radiobuttonInstructions : "" },
-                    {"required": (typeof this.context.displayComponents[i].radiobuttonRequired !== "undefined") ? this.context.displayComponents[i].radiobuttonRequired : "" },
-                   //{"choices": (typeof this.context.displayComponents[i].radiobuttonChoices !== "undefined") ? this.context.displayComponents[i].radiobuttonChoices : "" },
-                    {"choices": (typeof this.context.displayComponents[i].radiobuttonChoices !== "undefined") ? this.context.displayComponents[i].radiobuttonChoices.replace(/\n/g, "<br />") : "" },
-                    //{"allow_null": (typeof this.context.displayComponents[i].radiobuttonAllownull !== "undefined") ? this.context.displayComponents[i].radiobuttonAllownull : "" },
-                    //{"other": (typeof this.context.displayComponents[i].radiobuttonOther !== "undefined") ? this.context.displayComponents[i].radiobuttonOther : "" },
-                    {"default_value": (typeof this.context.displayComponents[i].radiobuttonDefault !== "undefined") ? this.context.displayComponents[i].radiobuttonDefault : "" },
-                    {"layout": (typeof this.context.displayComponents[i].radiobuttonLayout !== "undefined") ? this.context.displayComponents[i].radiobuttonLayout : "" },
-                    //{"return_value": (typeof this.context.displayComponents[i].radiobuttonReturnFormat !== "undefined") ? this.context.displayComponents[i].radiobuttonReturnFormat : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].radiobuttonConditionalLogic !== "undefined") ? this.context.displayComponents[i].radiobuttonConditionalLogic : "" },
-                    //{"wrapper": (typeof this.context.displayComponents[i].radiobuttonWrapperAttributes !== "undefined") ? this.context.displayComponents[i].radiobuttonWrapperAttributes : "" },             
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.displayComponents[i].field_name === "buttongroup") {
-                var val = [
-                    {"ID":(typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].buttonGroupLabel !== "undefined") ? this.context.displayComponents[i].buttonGroupLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i].buttonGroupName !== "undefined") ? this.context.displayComponents[i].buttonGroupName : "" },
-                    {"type": "buttongroup"},
-                    {"instructions": (typeof this.context.displayComponents[i].buttonGroupInstructions !== "undefined") ? this.context.displayComponents[i].buttonGroupInstructions : "" },
-                    {"required": (typeof this.context.displayComponents[i].buttonGroupRequired !== "undefined") ? this.context.displayComponents[i].buttonGroupRequired : "" },
-                    //{"choices": (typeof this.context.displayComponents[i].buttonGroupChoices !== "undefined") ? this.context.displayComponents[i].buttonGroupChoices : "" },
-                    {"choices": (typeof this.context.displayComponents[i].buttonGroupChoices !== "undefined") ? this.context.displayComponents[i].buttonGroupChoices.replace(/\n/g, "<br />") : "" },
-                    //{"allow_null": (typeof this.context.displayComponents[i].buttonGroupAllowNull !== "undefined") ? this.context.displayComponents[i].buttonGroupAllowNull : "" },
-                    {"default_value": (typeof this.context.displayComponents[i].buttonGroupDefaultValue !== "undefined") ? this.context.displayComponents[i].buttonGroupDefaultValue : "" },
-                    //{"layout": (typeof this.context.displayComponents[i].buttonGroupLayout !== "undefined") ? this.context.displayComponents[i].buttonGroupLayout : "" },
-                    //{"return_value": (typeof this.context.displayComponents[i].buttonGroupReturnValue !== "undefined") ? this.context.displayComponents[i].buttonGroupReturnValue : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].buttonGroupConditionalLogic !== "undefined") ? this.context.displayComponents[i].buttonGroupConditionalLogic : "" },
-                    //{"wrapper": (typeof this.context.displayComponents[i].buttonGroupWrapperAttributes !== "undefined") ? this.context.displayComponents[i].buttonGroupWrapperAttributes : "" },            
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.displayComponents[i].field_name === "truefalse") {
-                var val = [
-                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].trueFalseLabel !== "undefined") ? this.context.displayComponents[i].trueFalseLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i].trueFalseName !== "undefined") ? this.context.displayComponents[i].trueFalseName : "" },
-                    {"type": "truefalse"},
-                    {"instructions": (typeof this.context.displayComponents[i].trueFalseInstructions !== "undefined") ? this.context.displayComponents[i].trueFalseInstructions : "" },
-                    {"required": (typeof this.context.displayComponents[i].trueFalseRequired !== "undefined") ? this.context.displayComponents[i].trueFalseRequired : "" },
-                    {"message": (typeof this.context.displayComponents[i].trueFalseMessage !== "undefined") ? this.context.displayComponents[i].trueFalseMessage : "" },
-                    {"default": (typeof this.context.displayComponents[i].trueFalseDefault !== "undefined") ? this.context.displayComponents[i].trueFalseDefault : "" },
-                    //{"stylised_ui": (typeof this.context.displayComponents[i].trueFalseStylisedUi !== "undefined") ? this.context.displayComponents[i].trueFalseStylisedUi : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].trueFalseConditionalLogic !== "undefined") ? this.context.displayComponents[i].trueFalseConditionalLogic : "" },
-                    //{"wrapper": (typeof this.context.displayComponents[i].trueFalseWrapperAttributes !== "undefined") ? this.context.displayComponents[i].trueFalseWrapperAttributes : "" },             
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.displayComponents[i].field_name === "link") {
-                var val = [
-                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].linkLabel !== "undefined") ? this.context.displayComponents[i].linkLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i].linkName !== "undefined") ? this.context.displayComponents[i].linkName : "" },
-                    {"type": "link"},
-                    {"instructions": (typeof this.context.displayComponents[i].linkInstructions !== "undefined") ? this.context.displayComponents[i].linkInstructions : "" },
-                    {"required": (typeof this.context.displayComponents[i].linkRequired !== "undefined") ? this.context.displayComponents[i].linkRequired : "" },
-                    {"return_value": (typeof this.context.displayComponents[i].linkReturnValue !== "undefined") ? this.context.displayComponents[i].linkReturnValue : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].linkConditionalLogic !== "undefined") ? this.context.displayComponents[i].linkConditionalLogic : "" },
-                    //{"wrapper": (typeof this.context.displayComponents[i].linkWrapperAttributes !== "undefined") ? this.context.displayComponents[i].linkWrapperAttributes : "" },            
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.displayComponents[i].field_name === "postobject") {
-                var val = [
-                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].postObjectLabel !== "undefined") ? this.context.displayComponents[i].postObjectLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i].postObjectName !== "undefined") ? this.context.displayComponents[i].postObjectName : "" },
-                    {"type": "postobject"},
-                    {"instructions": (typeof this.context.displayComponents[i].postObjectInstructions !== "undefined") ? this.context.displayComponents[i].postObjectInstructions : "" },
-                    {"required":(typeof this.context.displayComponents[i].postObjectRequired !== "undefined") ? this.context.displayComponents[i].postObjectRequired : "" },
-                    {"filter_by_post_type":(typeof this.context.displayComponents[i].postObjectFilterByPostType !== "undefined") ? this.context.displayComponents[i].postObjectFilterByPostType : "" },
-                    {"filter_by_taxonomy":(typeof this.context.displayComponents[i].postObjectFilterByTaxonomy !== "undefined") ? this.context.displayComponents[i].postObjectFilterByTaxonomy : "" },
-                    //{"allow_null": (typeof this.context.displayComponents[i].postObjectAllowNull !== "undefined") ? this.context.displayComponents[i].postObjectAllowNull : "" },
-                    //{"select_multiple_values": (typeof this.context.displayComponents[i].postObjectSelectMultipleValues !== "undefined") ? this.context.displayComponents[i].postObjectSelectMultipleValues : "" },
-                    {"return_format": (typeof this.context.displayComponents[i].postObjectReturnFormat !== "undefined") ? this.context.displayComponents[i].postObjectReturnFormat : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].postObjectConditionalLogic !== "undefined") ? this.context.displayComponents[i].postObjectConditionalLogic : "" },
-                    //{"wrapper": (typeof this.context.displayComponents[i].postObjectAreaWrapperAttributes !== "undefined") ? this.context.displayComponents[i].postObjectAreaWrapperAttributes : "" },           
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.displayComponents[i].field_name === "pagelink") {
-                var val = [
-                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].pageLinkLabel !== "undefined") ? this.context.displayComponents[i].pageLinkLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i].pageLinkName !== "undefined") ? this.context.displayComponents[i].pageLinkName : "" },
-                    {"type": "pagelink"},
-                    {"instructions": (typeof this.context.displayComponents[i].pageLinkInstructions !== "undefined") ? this.context.displayComponents[i].pageLinkInstructions : "" },
-                    {"required": (typeof this.context.displayComponents[i].pageLinkRequired !== "undefined") ? this.context.displayComponents[i].pageLinkRequired : "" },
-                    {"filter_by_post_type":(typeof this.context.displayComponents[i].pageLinkFilterByPostType !== "undefined") ? this.context.displayComponents[i].pageLinkFilterByPostType : "" },
-                    {"filter_by_taxonomy":(typeof this.context.displayComponents[i].pageLinkFilterByTaxonomy !== "undefined") ? this.context.displayComponents[i].pageLinkFilterByTaxonomy : "" },
-                    {"allow_null": (typeof this.context.displayComponents[i].pageLinkAllowNull !== "undefined") ? this.context.displayComponents[i].pageLinkAllowNull : "" },
-                    //{"allow_archives_urls": (typeof this.context.displayComponents[i].pageLinkAllowArchives !== "undefined") ? this.context.displayComponents[i].pageLinkAllowArchives : "" },
-                    {"select_multiple_values": (typeof this.context.displayComponents[i].pageLinkSelectMultipleValues !== "undefined") ? this.context.displayComponents[i].pageLinkSelectMultipleValues : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].pageLinkConditionalLogic !== "undefined") ? this.context.displayComponents[i].pageLinkConditionalLogic : "" },
-                    //{"wrapper": (typeof this.context.displayComponents[i].pageLinkareaWrapperAttributes !== "undefined") ? this.context.displayComponents[i].pageLinkareaWrapperAttributes : "" },          
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.displayComponents[i].field_name === "relationship") {
-                var val = [
-                    {"ID":(typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].relationshipLabel !== "undefined") ? this.context.displayComponents[i].relationshipLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i].relationshipName !== "undefined") ? this.context.displayComponents[i].relationshipName : "" },
-                    {"type": "relationship"},
-                    {"instructions": (typeof this.context.displayComponents[i].relationshipInstructions !== "undefined") ? this.context.displayComponents[i].relationshipInstructions : "" },
-                    {"required": (typeof this.context.displayComponents[i].relationshipRequired !== "undefined") ? this.context.displayComponents[i].relationshipRequired : "" },
-                    {"filter_by_post_type":(typeof this.context.displayComponents[i].relationshipFilterByPostType !== "undefined") ? this.context.displayComponents[i].relationshipFilterByPostType : "" },
-                    {"filter_by_taxonomy":(typeof this.context.displayComponents[i].relationshipFilterByTaxonomy !== "undefined") ? this.context.displayComponents[i].relationshipFilterByTaxonomy : "" },
-                    //{"filters": (typeof this.context.displayComponents[i].relationshipFilters !== "undefined") ? this.context.displayComponents[i].relationshipFilters : "" },
-                    //{"elements": (typeof this.context.displayComponents[i].relationshipElements !== "undefined") ? this.context.displayComponents[i].relationshipElements : "" },
-                    {"minimum_posts":(typeof this.context.displayComponents[i].relationshipMinimumPosts !== "undefined") ? this.context.displayComponents[i].relationshipMinimumPosts : "" },
-                    {"maximum_posts": (typeof this.context.displayComponents[i].relationshipMaximumPosts !== "undefined") ? this.context.displayComponents[i].relationshipMaximumPosts : "" },
-                    {"return_format": (typeof this.context.displayComponents[i].relationshipReturnFormat !== "undefined") ? this.context.displayComponents[i].relationshipReturnFormat : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].relationshipConditionalLogic !== "undefined") ? this.context.displayComponents[i].relationshipConditionalLogic : "" },
-                    //{"wrapper":(typeof this.context.displayComponents[i].relationshipAreaWrapperAttributes !== "undefined") ? this.context.displayComponents[i].relationshipAreaWrapperAttributes : "" },             
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.displayComponents[i].field_name === "taxonomy") {
-                var val = [
-                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].taxonomyLabel !== "undefined") ? this.context.displayComponents[i].taxonomyLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i].taxonomyName !== "undefined") ? this.context.displayComponents[i].taxonomyName : "" },
-                    {"type":"taxonomy" },
-                    {"instructions": (typeof this.context.displayComponents[i].taxonomyInstructions !== "undefined") ? this.context.displayComponents[i].taxonomyInstructions : "" },
-                    {"required": (typeof this.context.displayComponents[i].taxonomyRequired !== "undefined") ? this.context.displayComponents[i].taxonomyRequired : "" },
-                    {"taxonomy":(typeof this.context.displayComponents[i].taxonomyTaxonomy !== "undefined") ? this.context.displayComponents[i].taxonomyTaxonomy : "" },
-                    //{"appearance":(typeof this.context.displayComponents[i].taxonomyAppearance !== "undefined") ? this.context.displayComponents[i].taxonomyAppearance : "" },
-                    //{"create_terms": (typeof this.context.displayComponents[i].taxonomyCreateTerms !== "undefined") ? this.context.displayComponents[i].taxonomyCreateTerms : "" },
-                    //{"save_terms": (typeof this.context.displayComponents[i].taxonomySaveTerms !== "undefined") ? this.context.displayComponents[i].taxonomySaveTerms : "" },
-                    //{"load_terms": (typeof this.context.displayComponents[i].taxonomyLoadTerms !== "undefined") ? this.context.displayComponents[i].taxonomyLoadTerms : "" },
-                    {"return_value": (typeof this.context.displayComponents[i].taxonomyObject !== "undefined") ? this.context.displayComponents[i].taxonomyObject : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].taxonomyConditionalLogic !== "undefined") ? this.context.displayComponents[i].taxonomyConditionalLogic : "" },
-                    //{"wrapper": (typeof this.context.displayComponents[i].taxonomyAreaWrapperAttributes !== "undefined") ? this.context.displayComponents[i].taxonomyAreaWrapperAttributes : "" },           
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.displayComponents[i].field_name === "user") {
-                    var val = [
-                        {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                        {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                        {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                        {"label": (typeof this.context.displayComponents[i].userLabel !== "undefined") ? this.context.displayComponents[i].userLabel : "" },
-                        {"name": (typeof this.context.displayComponents[i].userName !== "undefined") ? this.context.displayComponents[i].userName : "" },
-                        {"type": "user"},
-                        {"instructions": (typeof this.context.displayComponents[i].userInstructions !== "undefined") ? this.context.displayComponents[i].userInstructions : "" },
-                        {"required": (typeof this.context.displayComponents[i].userRequired !== "undefined") ? this.context.displayComponents[i].userRequired : "" },
-                        {"filter_by_role": (typeof this.context.displayComponents[i].userAreaNewLines !== "undefined") ? this.context.displayComponents[i].userAreaNewLines : "" },
-                        //{"allow_null": (typeof this.context.displayComponents[i].userAllowNull !== "undefined") ? this.context.displayComponents[i].userAllowNull : "" },
-                        //{"select_multiple_values": (typeof this.context.displayComponents[i].userSelectMultipleValues !== "undefined") ? this.context.displayComponents[i].userSelectMultipleValues : "" },
-                        {"return_format": (typeof this.context.displayComponents[i].userRadioButtonReturnFormat !== "undefined") ? this.context.displayComponents[i].userRadioButtonReturnFormat : "" },
-                        //{"conditional_logic": (typeof this.context.displayComponents[i].userAreaConditionalLogic !== "undefined") ? this.context.displayComponents[i].userAreaConditionalLogic : "" },
-                        //{"wrapper": (typeof this.context.displayComponents[i].userAreaWrapperAttributes !== "undefined") ? this.context.displayComponents[i].userAreaWrapperAttributes : "" },             
-                    ]
-                    var obj = {};
-                    var createdID = this.makeid(5);
-                    obj[createdID] = val;
-                    this.state.firstData[i] = obj;
-                }
-            if(this.context.displayComponents[i].field_name === "googlemap") { 
-                var val = [
-                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].googleMapLabel !== "undefined") ? this.context.displayComponents[i].googleMapLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i].googleMapName !== "undefined") ? this.context.displayComponents[i].googleMapName : "" },
-                    {"type": "googlemap"},
-                    {"instructions": (typeof this.context.displayComponents[i].googleMapInstructions !== "undefined") ? this.context.displayComponents[i].googleMapInstructions : "" },
-                    {"required": (typeof this.context.displayComponents[i].googleMapRequired !== "undefined") ? this.context.displayComponents[i].googleMapRequired : "" },
-                    {"center": (typeof this.context.displayComponents[i].googleMapCenter !== "undefined") ? this.context.displayComponents[i].googleMapCenter : "" },
-                    {"zoom": (typeof this.context.displayComponents[i].googleMapZoom !== "undefined") ? this.context.displayComponents[i].googleMapZoom : "" },
-                    {"height": (typeof this.context.displayComponents[i].googleMapHeight !== "undefined") ? this.context.displayComponents[i].googleMapHeight : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].googleMapConditionalLogic !== "undefined") ? this.context.displayComponents[i].googleMapConditionalLogic : "" },
-                    //{"wrapper": (typeof this.context.displayComponents[i].googleMapWrapperAttiributes !== "undefined") ? this.context.displayComponents[i].googleMapWrapperAttiributes : "" },           
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.displayComponents[i].field_name === "datepicker") { 
-                var val = [
-                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].datePickerLabel !== "undefined") ? this.context.displayComponents[i].datePickerLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i].datePickerName !== "undefined") ? this.context.displayComponents[i].datePickerName : "" },
-                    {"type": "datepicker"},
-                    {"instructions": (typeof this.context.displayComponents[i].datePickerInstructions !== "undefined") ? this.context.displayComponents[i].datePickerInstructions : "" },
-                    {"required": (typeof this.context.displayComponents[i].datePickerRequired !== "undefined") ? this.context.displayComponents[i].datePickerRequired : "" },
-                    {"display_format": (typeof this.context.displayComponents[i].datePickerDateMonthYearDisplayFormat !== "undefined") ? this.context.displayComponents[i].datePickerDateMonthYearDisplayFormat : "" },
-                    {"return_format": (typeof this.context.displayComponents[i].datePickerDateMonthYearReturnFormat !== "undefined") ? this.context.displayComponents[i].datePickerDateMonthYearReturnFormat : "" },
-                    //{"week_starts_on": (typeof this.context.displayComponents[i].datePickerWeekStartsOn !== "undefined") ? this.context.displayComponents[i].datePickerWeekStartsOn : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].datePickerConditionalLogic !== "undefined") ? this.context.displayComponents[i].datePickerConditionalLogic : "" },
-                    //{"wrapper": (typeof this.context.displayComponents[i].datePickerWrapperAttributes !== "undefined") ? this.context.displayComponents[i].datePickerWrapperAttributes : "" },              
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.displayComponents[i].field_name === "datetimepicker") {     
-                var val = [
-                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].dateTimePickerLabel !== "undefined") ? this.context.displayComponents[i].dateTimePickerLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i].dateTimePickerName !== "undefined") ? this.context.displayComponents[i].dateTimePickerName : "" },
-                    {"type": "datetimepicker"},
-                    {"instructions": (typeof this.context.displayComponents[i].dateTimePickerInstructions !== "undefined") ? this.context.displayComponents[i].dateTimePickerInstructions : "" },
-                    {"required": (typeof this.context.displayComponents[i].dateTimePickerRequired !== "undefined") ? this.context.displayComponents[i].dateTimePickerRequired : "" },
-                    {"display_type": (typeof this.context.displayComponents[i].dateTimePickerDisplayType !== "undefined") ? this.context.displayComponents[i].dateTimePickerDisplayType : "" },
-                    {"display_format": (typeof this.context.displayComponents[i].dateTimePickerDateMonthYearDisplayFormat !== "undefined") ? this.context.displayComponents[i].dateTimePickerDateMonthYearDisplayFormat : "" },
-                    {"return_format":(typeof this.context.displayComponents[i].dateTimePickerDateMonthYearReturnFormat !== "undefined") ? this.context.displayComponents[i].dateTimePickerDateMonthYearReturnFormat : "" },
-                    //{"week_starts_on": (typeof this.context.displayComponents[i].dateTimePickerWeekStartsOn !== "undefined") ? this.context.displayComponents[i].dateTimePickerWeekStartsOn : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].dateTimePickerConditionalLogic !== "undefined") ? this.context.displayComponents[i].dateTimePickerConditionalLogic : "" },
-                    //{"wrapper": (typeof this.context.displayComponents[i].dateTimePickerWrapperAttiributes !== "undefined") ? this.context.displayComponents[i].dateTimePickerWrapperAttiributes : "" },             
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }  
-            if(this.context.displayComponents[i].field_name === "timepicker") {
-                var val = [
-                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].timePickerLabel !== "undefined") ? this.context.displayComponents[i].timePickerLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i].timePickerName !== "undefined") ? this.context.displayComponents[i].timePickerName : "" },
-                    {"type": "timepicker"},
-                    {"instructions": (typeof this.context.displayComponents[i].timePickerInstructions !== "undefined") ? this.context.displayComponents[i].timePickerInstructions : "" },
-                    {"required":(typeof this.context.displayComponents[i].timePickerRequired !== "undefined") ? this.context.displayComponents[i].timePickerRequired : "" },
-                    {"display_format": (typeof this.context.displayComponents[i].timePickerHourMinuteDisplayFormat !== "undefined") ? this.context.displayComponents[i].timePickerHourMinuteDisplayFormat : "" },
-                    {"return_format": (typeof this.context.displayComponents[i].timePickerHourMinuteReturnFormat !== "undefined") ? this.context.displayComponents[i].timePickerHourMinuteReturnFormat : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].timePickerConditionalLogic !== "undefined") ? this.context.displayComponents[i].timePickerConditionalLogic : "" },
-                    //{"wrapper": (typeof this.context.displayComponents[i].timePickerWrapperAttiributes !== "undefined") ? this.context.displayComponents[i].timePickerWrapperAttiributes : "" },             
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.displayComponents[i].field_name === "colorpicker") {
-                var val = [
-                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].colorPickerLabel !== "undefined") ? this.context.displayComponents[i].colorPickerLabel : "" },
-                    {"name": (typeof this.context.displayComponents[i].colorPickerName !== "undefined") ? this.context.displayComponents[i].colorPickerName : "" },
-                    {"type": "colorpicker"},
-                    {"instructions": (typeof this.context.displayComponents[i].colorPickerInstructions !== "undefined") ? this.context.displayComponents[i].colorPickerInstructions : "" },
-                    {"required":(typeof this.context.displayComponents[i].colorPickerRequired !== "undefined") ? this.context.displayComponents[i].colorPickerRequired : "" },
-                    {"default_value": (typeof this.context.displayComponents[i].colorPickerDefaultValue !== "undefined") ? this.context.displayComponents[i].colorPickerDefaultValue : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].colorPickerConditional !== "undefined") ? this.context.displayComponents[i].colorPickerConditional : "" },
-                    //{"wrapper": (typeof this.context.displayComponents[i].colorPickerWrapperAttributes !== "undefined") ? this.context.displayComponents[i].colorPickerWrapperAttributes : "" },             
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.displayComponents[i].field_name === "message") {
-                var val = [
-                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].messageLabel !== "undefined") ? this.context.displayComponents[i].messageLabel : "" },
-                    // {"name" :(typeof this.context.displayComponents[i].messageName !== "undefined") ? this.context.displayComponents[i].messageName : "" },
-                    {"type": "message"},
-                   // {"required" :(typeof this.context.displayComponents[i].messageRequired !== "undefined") ? this.context.displayComponents[i].messageRequired : "" },
-                    {"message": (typeof this.context.displayComponents[i].messageArea !== "undefined") ? this.context.displayComponents[i].messageArea : "" },
-                    {"new_lines": (typeof this.context.displayComponents[i].messageNewLines !== "undefined") ? this.context.displayComponents[i].messageNewLines : "" },
-                    {"escape_html": (typeof this.context.displayComponents[i].messageAreaEscapeHtml !== "undefined") ? this.context.displayComponents[i].messageAreaEscapeHtml : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].messageAreaConditionalLogic !== "undefined") ? this.context.displayComponents[i].messageAreaConditionalLogic : "" },
-                    //{"wrapper": (typeof this.context.displayComponents[i].messageAreaWrapperAttributes !== "undefined") ? this.context.displayComponents[i].messageAreaWrapperAttributes : "" },             
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            if(this.context.displayComponents[i].field_name === "accordion") {
-                var val = [
-                    {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].accordionLabel !== "undefined") ? this.context.displayComponents[i].accordionLabel : "" },
-                    {"name":(typeof this.context.displayComponents[i].accordionName !== "undefined") ? this.context.displayComponents[i].accordionName : "" },
-                    {"type": "accordion"},
-                    {"required":(typeof this.context.displayComponents[i].accordionRequired !== "undefined") ? this.context.displayComponents[i].accordionRequired : ""},
-                    {"instructions": (typeof this.context.displayComponents[i].accordionInstructions !== "undefined") ? this.context.displayComponents[i].accordionInstructions : "" },
-                    {"open": (typeof this.context.displayComponents[i].accordionOpen !== "undefined") ? this.context.displayComponents[i].accordionOpen : "" },
-                    {"multi_expand": (typeof this.context.displayComponents[i].accordionMultiExpand !=="undefined") ? this.context.displayComponents[i].accordionMultiExpand : ""},
-                    {"endpoint": (typeof this.context.displayComponents[i].accordionEndPoint !== "undefined") ? this.context.displayComponents[i].accordionEndPoint : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].accordionConditionalLogic !== "undefined") ? this.context.displayComponents[i].tabConditionalLogic : "" },
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-            
-            if(this.context.displayComponents[i].field_name === "tab") {
-                var val = [
-                    {"ID":(typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].tabLabel !== "undefined") ? this.context.displayComponents[i].tabLabel : "" },
-                    {"name":(typeof this.context.displayComponents[i].tabName !== "undefined") ? this.context.displayComponents[i].tabName : "" },
-                    {"type": "tab"},
-                    {"required":(typeof this.context.displayComponents[i].tabRequired !== "undefined") ? this.context.displayComponents[i].tabRequired : ""},
-                    {"placement": (typeof this.context.displayComponents[i].tabPlacement !== "undefined") ? this.context.displayComponents[i].tabPlacement : "" },
-                    {"endpoint": (typeof this.context.displayComponents[i].tabEndPoint !== "undefined") ? this.context.displayComponents[i].tabEndPoint : "" },
-                    //{"conditional_logic": (typeof this.context.displayComponents[i].tabConditionalLogic !== "undefined") ? this.context.displayComponents[i].tabConditionalLogic : "" },
-                ]
-                var obj = {};
-                var createdID = this.makeid(5);
-                obj[createdID] = val;
-                this.state.firstData[i] = obj;
-            }
-
-            if(this.context.displayComponents[i].field_name === "group") {
                 console.log("Inside Sub Groups");
                 var val = [
                     {"ID":(typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
@@ -3103,7 +2374,7 @@ export default class SettingsIndex extends Component {
                     {"name":(typeof this.context.displayComponents[i].groupName !== "undefined") ? this.context.displayComponents[i].groupName : "" },
                     {"type": "group"},
                     {"required":(typeof this.context.displayComponents[i].groupRequired !== "undefined") ? this.context.displayComponents[i].groupRequired : ""},
-                    {"sub_fields": (this.context.displayComponents[i]["groupSubGroups"] !== "undefined") ? this.state.subGroupData : ""}
+                    {"sub_fields": (this.context.displayComponents[i]["groupSubGroups"] !== "undefined") ? this.assignSubGroupData(i) : ""}
                 ]
                 var obj = {};
                 var createdID = this.makeid(5);
