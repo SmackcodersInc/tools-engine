@@ -205,15 +205,16 @@ export default class SettingsIndex extends Component {
                         this.state.subGroupData[j] = obj;        
                 }            
                 if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "range") {
+                    console.log("Range", this.context.displayComponents[i]["groupSubGroups"][j])
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
-                        {"field_index": (typeof this.contxt.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeName: "" },
                         {"type": "range" },
                         {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeInstructions : "" },
-                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberRequired : "" },
+                        {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeRequired : "" },
                         {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeDefaultValue : "" },
                         // {"minimum_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeMinimumValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeMinimumValue : "" },
                         // {"maximum_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeMaximumValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeMaximumValue : "" },
@@ -226,7 +227,7 @@ export default class SettingsIndex extends Component {
                     var obj = {};
                     var createdID = this.makeid(5);
                     obj[createdID] = val;
-                    this.state.subGroupData[j] = obj;        
+                    this.state.subGroupData[j] = obj; 
                 }
                 if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "email") {
                     var val = [

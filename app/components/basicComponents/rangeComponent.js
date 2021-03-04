@@ -487,7 +487,7 @@ export default class RangeComponent extends Component {
                     aria-hidden="true" 
                     style={{cursor: "pointer"}}
                     onClick={(event) => {
-                                        this. deleteSubGroupCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeName);
+                                        this. deleteSubGroupCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeName, this.props.groupFieldIndex);
                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupRangeIndex, 1); 
                                         this.context.setDisplayComponents(this.context.displayComponents);
                                     }

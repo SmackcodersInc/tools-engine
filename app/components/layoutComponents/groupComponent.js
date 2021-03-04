@@ -35,7 +35,7 @@ import TaxonomyComponent from '../../groupComponents/relationshipComponents/taxo
 import UserComponent from '../../groupComponents/relationshipComponents/userComponent.js';
 //import GoogleMapComponent from '../jqueryComponents/googleMapComponent.js';
 //import DatePickerComponent from '../jqueryComponents/datePickerComponent.js';
-import DateTimePickerComponent from '../../groupComponents/advancedComponents/dataTimePickerComponent.js';
+import DateTimePickerComponent from '../jqueryComponents/dateTimePickerComponent.js';
 //import TimePickerComponent from '../jqueryComponents/timePickerComponent.js';
 import ColorPickerComponent from '../jqueryComponents/colorPickerComponent.js';
 import MessageComponent from '../../groupComponents/layoutComponents/messageComponent.js';
@@ -893,7 +893,13 @@ export default class GroupComponent extends Component {
                                                 } 
                                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Color Picker") {
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`}
-                                                }                                                  
+                                                }
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "DateTime Picker") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`}
+                                                }   
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Range") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "range", "field_index": `range-${this.makeid(5)}`}
+                                                }                                                     
                                             }
                                         }}
                                     >
@@ -933,7 +939,7 @@ export default class GroupComponent extends Component {
                                                                                 {(subGroupElement.field_name === "textfield") ? <TextFieldComponent groupTextFieldIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> : 
                                                                                 (subGroupElement.field_name === "textarea") ? <TextAreaComponent groupTextAreaIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> : 
                                                                                 (subGroupElement.field_name === "number") ? <NumberComponent groupNumberIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> : 
-                                                                                (subGroupElement.field_name === "range") ? <RangeComponent rangeIndex={index} /> :
+                                                                                (subGroupElement.field_name === "range") ? <RangeComponent groupRangeIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> :
                                                                                 (subGroupElement.field_name === "email") ? <EmailComponent groupEmailIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> :
                                                                                 (subGroupElement.field_name === "url") ? <UrlComponent urlIndex={index} /> :
                                                                                 (subGroupElement.field_name === "password") ? <PasswordComponent passwordIndex={index} /> : 
@@ -955,7 +961,7 @@ export default class GroupComponent extends Component {
                                                                                 (subGroupElement.field_name === "user") ? <UserComponent userIndex={index}/> : 
                                                                                 (subGroupElement.field_name === "googlemap") ? <GoogleMapComponent googleMapIndex={index}/> :
                                                                                 (subGroupElement.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index}/> : 
-                                                                                (subGroupElement.field_name === "datetimepicker") ? <DateTimePickerComponent dateTimePickerIndex={index}/> :
+                                                                                (subGroupElement.field_name === "datetimepicker") ? <DateTimePickerComponent groupDateTimePickerIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> :
                                                                                 (subGroupElement.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index}/> :
                                                                                 (subGroupElement.field_name === "colorpicker") ? <ColorPickerComponent groupColorPickerIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "message") ? <MessageComponent messageIndex={index}/> : 
