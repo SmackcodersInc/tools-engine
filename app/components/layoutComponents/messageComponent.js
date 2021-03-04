@@ -456,8 +456,8 @@ export default class MessageComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                            this.deleteSubGroupCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex].field_index, this.context.displayComponents[this.props.messageIndex].messageLabel, this.props.groupMessageIndex);
-                                            this.context.displayComponents.splice(this.props.messageIndex, 1); 
+                                            this.deleteSubGroupCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex].messageLabel, this.props.groupFieldIndex);
+                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupMessageIndex, 1); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
                                         }
                                 }
