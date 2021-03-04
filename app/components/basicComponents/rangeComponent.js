@@ -62,7 +62,7 @@ export default class RangeComponent extends Component {
             var formData = new FormData();
             formData.set('action', 'smack_delete_sub_field');
             formData.set('parent_group_name', this.context.addNewFieldGroupName);
-            formData.set('group_name', this.context.groupFields[groupIndex].field_name);
+            formData.set('group_name', this.context.groupFields[groupIndex].name);
             formData.set('field_name', fieldName);
             try {
                 const response = await axios({

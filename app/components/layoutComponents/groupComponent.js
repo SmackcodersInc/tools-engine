@@ -43,7 +43,7 @@ import UserComponent from '../relationalComponents/userComponent.js';
 import DateTimePickerComponent from '../jqueryComponents/dateTimePickerComponent.js';
 //import TimePickerComponent from '../jqueryComponents/timePickerComponent.js';
 import ColorPickerComponent from '../jqueryComponents/colorPickerComponent.js';
-import MessageComponent from '../../groupComponents/layoutComponents/messageComponent.js';
+import MessageComponent from '../layoutComponents/messageComponent.js';
 import RepeaterComponent from '../../groupComponents/layoutComponents/repeaterComponent.js';
 //import AccordionComponent from '../layoutComponents/accordionComponent.js';
 //import TabComponent from '../layoutComponents/tabComponent.js';
@@ -926,6 +926,9 @@ export default class GroupComponent extends Component {
                                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "User") {
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "user", "field_index": `user-${this.makeid(5)}`}
                                                 }  
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Message") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`}
+                                                }  
                                             }
                                         }}
                                     >
@@ -990,7 +993,7 @@ export default class GroupComponent extends Component {
                                                                                 (subGroupElement.field_name === "datetimepicker") ? <DateTimePickerComponent groupDateTimePickerIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> :
                                                                                 (subGroupElement.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index}/> :
                                                                                 (subGroupElement.field_name === "colorpicker") ? <ColorPickerComponent groupColorPickerIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "message") ? <MessageComponent messageIndex={index}/> : 
+                                                                                (subGroupElement.field_name === "message") ? <MessageComponent groupMessageIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
                                                                                 (subGroupElement.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
                                                                                 (subGroupElement.field_name === "repeater") ? <RepeaterComponent repeaterFieldIndex={index}/> : 
