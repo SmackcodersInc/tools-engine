@@ -121,8 +121,42 @@ export default class TaxonomyComponent extends Component {
                 console.log("Exception", e);
             }
         }
-
     }
+
+    async deleteSubGroupCustomFields(deletedFieldIndex, fieldName, groupIndex) {
+        this.context.groupFields.map(
+            (fields, index) => {
+                if(fields.type === 'group' && groupIndex == index) {
+                    fields.sub_fields.map((subfields, subfieldsIndex) => {
+                        if(subfields.field_index === deletedFieldIndex) {
+                            this.state.deletedCustomFieldStatus = true;
+                            this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                        }
+                    })
+                }
+            })
+
+        if(this.state.deletedCustomFieldStatus) {
+            var formData = new FormData();
+            formData.set('action', 'smack_delete_sub_field');
+            formData.set('parent_group_name', this.context.addNewFieldGroupName);
+            formData.set('group_name', this.context.groupFields[groupIndex].name);
+            formData.set('field_name', fieldName);
+            try {
+                const response = await axios({
+                    method: 'post',
+                    url: ajaxurl,
+                    data: formData,
+                    config: { headers: { 'Content-Type': 'multipart/form-data' } }
+                });
+                console.log("Delete Field Response", response);
+            }        
+            catch(e) {
+                console.log("Exception", e);
+            }
+        }
+    }
+
 
     render() {
         return(
@@ -597,7 +631,7 @@ export default class TaxonomyComponent extends Component {
                             aria-hidden="true" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
-                                                    this.deleteCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex].taxonomyName);
+                                                    this.deleteSubGroupCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex].taxonomyName, this.props.groupFieldIndex);
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupTaxonomyIndex, 1); 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                 }
@@ -666,7 +700,7 @@ export default class TaxonomyComponent extends Component {
                                     type="checkbox" 
                                     id="taxonomyrequired" 
                                     name="taxonomyrequired" 
-                                    value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex]["taxonomyRequired"]}
+                                    checked={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex]["taxonomyRequired"]}
                                     onClick={(event)=>{ 
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex]["taxonomyRequired"] = event.target.checked; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);

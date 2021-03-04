@@ -68,7 +68,40 @@ export default class LinkComponent extends Component {
                 console.log("Exception", e);
             }
         }
+    }
 
+    async deleteSubGroupCustomFields(deletedFieldIndex, fieldName, groupIndex) {
+        this.context.groupFields.map(
+            (fields, index) => {
+                if(fields.type === 'group' && groupIndex == index) {
+                    fields.sub_fields.map((subfields, subfieldsIndex) => {
+                        if(subfields.field_index === deletedFieldIndex) {
+                            this.state.deletedCustomFieldStatus = true;
+                            this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                        }
+                    })
+                }
+            })
+
+        if(this.state.deletedCustomFieldStatus) {
+            var formData = new FormData();
+            formData.set('action', 'smack_delete_sub_field');
+            formData.set('parent_group_name', this.context.addNewFieldGroupName);
+            formData.set('group_name', this.context.groupFields[groupIndex].name);
+            formData.set('field_name', fieldName);
+            try {
+                const response = await axios({
+                    method: 'post',
+                    url: ajaxurl,
+                    data: formData,
+                    config: { headers: { 'Content-Type': 'multipart/form-data' } }
+                });
+                console.log("Delete Field Response", response);
+            }        
+            catch(e) {
+                console.log("Exception", e);
+            }
+        }
     }
 
     render() {
@@ -448,7 +481,7 @@ export default class LinkComponent extends Component {
                             aria-hidden="true" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
-                                                this.deleteCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].linkName);
+                                                this.deleteSubGroupCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].linkName, this.props.groupFieldIndex);
                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupLinkIndex, 1); 
                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                             }
@@ -517,7 +550,7 @@ export default class LinkComponent extends Component {
                                     type="checkbox" 
                                     id="linkrequired" 
                                     name="linkrequired" 
-                                    value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex]["linkRequired"]}
+                                    checked={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex]["linkRequired"]}
                                     onClick={(event)=>{ 
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex]["linkRequired"] = event.target.checked; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
