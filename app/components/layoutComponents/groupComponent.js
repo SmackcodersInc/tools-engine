@@ -16,7 +16,7 @@ import NumberComponent from '../basicComponents/numberComponent.js';
 import RangeComponent from '../basicComponents/rangeComponent.js';
 import EmailComponent from '../basicComponents/emailComponent.js';
 import UrlComponent from '../basicComponents/urlComponent.js';
-import PasswordComponent from '../../groupComponents/advancedComponents/passwordComponent.js';
+import PasswordComponent from '../basicComponents/passwordComponent.js';
 import ImageComponent from '../contentComponents/imageComponent.js';
 import GalleryComponent from '../contentComponents/galleryComponent.js';
 import FileComponent from '../contentComponents/fileComponent.js';
@@ -904,8 +904,10 @@ export default class GroupComponent extends Component {
                                                 }   
                                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Range") {
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "range", "field_index": `range-${this.makeid(5)}`}
-                                                }                                                     
-                                                } 
+                                                }  
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Password") {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "password", "field_index": `password-${this.makeid(5)}`}
+                                                }                                                      
                                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Link") {
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "link", "field_index": `link-${this.makeid(5)}`}
                                                 }
@@ -922,7 +924,7 @@ export default class GroupComponent extends Component {
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "user", "field_index": `user-${this.makeid(5)}`}
                                                 }  
                                             }
-                                        }
+                                        }}
                                     >
                                     </Select>
                                 </div>
@@ -963,7 +965,7 @@ export default class GroupComponent extends Component {
                                                                                 (subGroupElement.field_name === "range") ? <RangeComponent groupRangeIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> :
                                                                                 (subGroupElement.field_name === "email") ? <EmailComponent groupEmailIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> :
                                                                                 (subGroupElement.field_name === "url") ? <UrlComponent urlIndex={index} /> :
-                                                                                (subGroupElement.field_name === "password") ? <PasswordComponent passwordIndex={index} /> : 
+                                                                                (subGroupElement.field_name === "password") ? <PasswordComponent groupPasswordIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> : 
                                                                                 (subGroupElement.field_name === "image") ? <ImageComponent groupImageIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "gallery") ? <GalleryComponent groupGalleryIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> :
                                                                                 (subGroupElement.field_name === "file") ? <FileComponent groupFileIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 

@@ -573,7 +573,7 @@ export default class NumberComponent extends Component {
                                 className="mt-1 ml-2"
                                 id="numberrequired" 
                                 name="numberrequired" 
-                                value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex]["numberRequired"]}
+                                checked={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex]["numberRequired"]}
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex]["numberRequired"] = event.target.checked;
                                                     this.context.setDisplayComponents(this.context.displayComponents); 

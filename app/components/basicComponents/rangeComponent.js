@@ -558,7 +558,7 @@ export default class RangeComponent extends Component {
                                 className="mt-1 ml-2"
                                 id="rangerequired" 
                                 name="rangerequired" 
-                                value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeRequired"]}
+                                checked={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeRequired"]}
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeRequired"] = event.target.checked;
                                                     this.context.setDisplayComponents(this.context.displayComponents);
