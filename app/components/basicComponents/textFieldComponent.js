@@ -56,6 +56,31 @@ export default class TextFieldComponent extends Component {
                         }
                     })
                 }
+            })
+        if(this.state.deletedCustomFieldStatus) {
+            var formData = new FormData();
+            formData.set('action', 'smack_delete_sub_field');
+            formData.set('parent_group_name', this.context.addNewFieldGroupName);
+            formData.set('group_name', this.context.groupFields[groupIndex].name);
+            formData.set('field_name', fieldName);
+            try {
+                const response = await axios({
+                    method: 'post',
+                    url: ajaxurl,
+                    data: formData,
+                    config: { headers: { 'Content-Type': 'multipart/form-data' } }
+                });
+                console.log("Delete Field Response", response);
+            }        
+            catch(e) {
+                console.log("Exception", e);
+            }
+        }
+    }
+
+    async deleteSubRepeaterCustomFields(deletedFieldIndex, fieldName, repeaterIndex) {
+        this.context.groupFields.map(
+            (fields, index) => {
                 if(fields.type === 'repeater' && repeaterIndex == index) {
                     fields.sub_fields.map((subfields, subfieldsIndex) => {
                         if(subfields.field_index === deletedFieldIndex) {
@@ -65,12 +90,11 @@ export default class TextFieldComponent extends Component {
                     })
                 }
             })
-
         if(this.state.deletedCustomFieldStatus) {
             var formData = new FormData();
             formData.set('action', 'smack_delete_sub_field');
             formData.set('parent_group_name', this.context.addNewFieldGroupName);
-            formData.set('group_name', this.context.groupFields[groupIndex].name);
+            formData.set('group_name', this.context.groupFields[repeaterIndex].name);
             formData.set('field_name', fieldName);
             try {
                 const response = await axios({
@@ -749,8 +773,8 @@ export default class TextFieldComponent extends Component {
                             style={{cursor: "pointer"}} 
                             aria-hidden="true" 
                             onClick={(event) => {
-                                                this.deleteSubGroupCustomFields(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextFieldIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextFieldIndex].textName, this.props.repeaterFieldIndex);
-                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubGroups"].splice(this.props.repeaterTextFieldIndex, 1); 
+                                                this.deleteSubRepeaterCustomFields(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextFieldIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextFieldIndex].textName, this.props.repeaterFieldIndex);
+                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].splice(this.props.repeaterTextFieldIndex, 1); 
                                                 this.context.setDisplayComponents(this.context.displayComponents);                                    
                                             }
                                     }
@@ -883,7 +907,8 @@ export default class TextFieldComponent extends Component {
                                         type="text" 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         id="textplaceholdertext" 
-                                        name="textplaceholdertext" 
+                                        name="textplaceholdertext"
+                                        value={ this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextFieldIndex]["textPlaceholderText"]} 
                                         onChange={(event) => { 
                                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextFieldIndex]["textPlaceholderText"] = event.target.value; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
