@@ -1,9 +1,10 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
 import axios from 'axios';
+import Select from 'react-select';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
-import TextFieldComponent from '../../repeaterComponents/basicComponents/textComponent.js';
-import TextAreaComponent from '../../repeaterComponents/basicComponents/textAreaComponent.js';
+import TextFieldComponent from '../basicComponents/textFieldComponent.js';
+import TextAreaComponent from '../basicComponents/textAreaComponent.js';
 import NumberComponent from '../../repeaterComponents/basicComponents/numberComponent.js';
 import RangeComponent from '../../repeaterComponents/advancedComponents/rangeComponent.js';
 import EmailComponent from '../../repeaterComponents/basicComponents/emailComponent.js';
@@ -150,8 +151,63 @@ export default class RepeaterComponent extends Component {
             showRelationalFields: false,
             showJqueryFields: false,
             showLayoutFields: false,
+            subRepeaterElements: [],
             items: getItems(0),
             selected: getItems(["Text", "TextArea", "Wysiwyg", "Number", "Email", "Image","Gallery"]),
+            options : [
+                {
+                    label : "Basic",
+                    options : [
+                        { label: "textfield", value: "textfield" },
+                        { label: "TextArea", value: "TextArea" },
+                        { label: "Wysiwyg", value: "Wysiwyg" },
+                        { label: "Number", value: "Number" },
+                        { label: "Email", value: "Email" },
+                        { label: "Image", value: "Image" },
+                        { label: "Gallery", value: "Gallery" },
+                    ]
+                },
+                {
+                    label : "Advanced",
+                    options : [
+                        { label: "File", value: "File" },
+                        { label: "oEmbed", value: "oEmbed" },
+                        { label: "Color Picker", value: "Color Picker" },
+                        { label: "DateTime Picker", value: "DateTime Picker" },
+                        { label: "Range", value: "Range" },
+                        { label: "Password", value: "Password" },   
+                    ]
+                },
+                {
+                    label : "Options",
+                    options : [
+                        { label: "Select", value: "Select" },
+                        { label: "Checkbox", value: "Checkbox" },
+                        { label: "Button Group", value: "Button Group" },
+                        { label: "Radio Button", value: "Radio Button" },
+                        { label: "True/False", value: "True/False" },
+                    ]
+                },
+                {
+                    label : "Relationship",
+                    options : [
+                        { label: "Link", value: "Link" },
+                        { label: "Post Object", value: "Post Object" },
+                        { label: "Url", value: "Url" },
+                        { label: "Relationship", value: "Relationship" },
+                        { label: "Taxonomy", value: "Taxonomy" },
+                        { label: "User", value: "User" },
+                    ]
+                },
+                {
+                    label : "Layout",
+                    options : [
+                        { label: "Message", value: "Message" },
+                        { label: "Group", value: "Group" },
+                        { label: "Repeater", value: "Repeater" },
+                    ]
+                },
+            ]
         }
     }
 
@@ -746,165 +802,189 @@ export default class RepeaterComponent extends Component {
                             </div>
                         </div>
                     </div>
-                    <div className="row nopadding">
-                        <h2>Repeater</h2>
-                        <DragDropContext onDragEnd={this.onDragEnd}>
-                            <div className="col-md-12 nopadding">
-                                <ul className="nav nav-pills mt-2">
-                                    <li class="nav-item ml-2">
-                                        <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false }); this.setState({ selected: getItems(["Text", "TextArea", "Wysiwyg", "Number", "Email", "Image", "Gallery"]) }); }}>Basic</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        {/* <a className={`nav-link ${(this.state.showAdvancedFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: true, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Google Map", "File", "oEmbed", "Color Picker"]), selected1: getItems(["DateTime Picker", "Range", "Password"]) }); }}>Advanced</a> */}
-                                        <a className={`nav-link ${(this.state.showAdvancedFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: true, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["File", "oEmbed", "Color Picker", "DateTime Picker", "Range", "Password"]) }); }}>Advanced</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a className={`nav-link ${(this.state.showOptionsFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: true, showRelationshipFields: false, showLayoutFields: false}); this.setState({selected: getItems(["Select", "Checkbox", "Radio Button", "Button Group", "True/False"]) }); }} >Options</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a className={`nav-link ${(this.state.showRelationshipFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: true, showLayoutFields: false}); this.setState({selected: getItems(["Link", "Post Object", "Url", "Relationship", "Taxonomy", "User"]) }); }}>Relationship</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        {/* <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Accordion"]), selected1: getItems(["Group", "Tab"]) }); }}>Layout</a> */}
-                                        <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message"]) }); }}>Layout</a>
-                                    </li>
-                                </ul>
-                            </div>
-                            <div className="col-md-12 nopadding d-flex">
-                                <div className="col-md-3 nopadding">
-                                    <Droppable droppableId="repeaterdroppable1">
-                                        {(provided, snapshot) => (
-                                            <div                                                        
-                                                ref={provided.innerRef}
-                                                style={getListStyle(snapshot.isDraggingOver)}>
-                                                {this.state.selected.map((item, index) => (
-                                                    <Draggable
-                                                        key={item.content}
-                                                        draggableId={item.content}
-                                                        index={index}>
-                                                        {(provided, snapshot) => (
-                                                            <div
-                                                                ref={provided.innerRef}
-                                                                {...provided.draggableProps}
-                                                                {...provided.dragHandleProps}
-                                                                style={getItemStyle(
-                                                                    snapshot.isDragging,
-                                                                    provided.draggableProps.style
-                                                                )}>
-                                                                {(item.content === "Text") ? <svg className="float-left mr-2" xmlns="http://www.w3.org/2000/svg" width="15" height="18" viewBox="0 0 26 26" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg> : ""}
-                                                                {(item.content === "TextArea") ? <i className="fa fa-bars float-left mr-2 p-1" aria-hidden="true"></i> :""}
-                                                                {(item.content === "Number") ? <i className="fa fa-tencent-weibo float-left mr-2 p-1" aria-hidden="true"></i> :""}
-                                                                {(item.content === "Range") ? <i className="fa fa-tasks float-left mr-3 py-1" aria-hidden="true"></i> :""}
-                                                                {(item.content === "Email") ? <i className="fa fa-envelope float-left mr-2 mt-1" aria-hidden="true"></i> :""}
-                                                                {(item.content === "Url") ? <i className="fa fa-globe float-left mr-2 p-1" aria-hidden="true"></i> :""}
-                                                                {(item.content === "Password") ? <i className="fa fa-expeditedssl float-left mr-3 py-1" aria-hidden="true"></i> :""}
-                                                                {(item.content === "Image") ? <i className="fa fa-picture-o float-left mr-2 mt-1" aria-hidden="true"></i> :""} 
-                                                                {(item.content === "File") ? <i className="fa fa-file float-left mr-2 p-1" aria-hidden="true"></i> :""}
-                                                                {(item.content === "Wysiwyg") ? <i className="fa fa-xing-square float-left mr-2 p-1" aria-hidden="true"></i> :""}
-                                                                {(item.content === "oEmbed") ? <i className="fa fa-anchor float-left mr-2 p-1" aria-hidden="true"></i> :""}
-                                                                {(item.content === "Select") ? <i className="fa fa-check float-left mr-2 p-1" aria-hidden="true"></i> :""}
-                                                                {(item.content === "Checkbox") ? <i className="fa fa-check-square float-left mr-2 p-1" aria-hidden="true"></i> :""}
-                                                                {(item.content === "Radio Button") ? <i className="fa fa-dot-circle-o float-left mr-2 p-1" aria-hidden="true"></i> :""}
-                                                                {(item.content === "Button Group") ? <i className="fa fa-square-o float-left mr-2 mt-1" aria-hidden="true"></i> :""}
-                                                                {(item.content === "True/False") ? <i className="fa fa-check-circle float-left mr-2 mt-1" aria-hidden="true"></i> :""} 
-                                                                {(item.content === "Link") ? <svg className="float-left mr-2" xmlns="http://www.w3.org/2000/svg" width="15" height="18" viewBox="0 0 26 26" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> :""}
-                                                                {(item.content === "Post Object") ? <i className="fa fa-modx float-left mr-2 p-1" aria-hidden="true"></i> :""}
-                                                                {(item.content === "Page Link") ? <i className="fa fa-link float-left mr-2 mt-1" aria-hidden="true"></i> :""}
-                                                                {(item.content === "Relationship") ? <i className="fa fa-handshake-o float-left mt-1 mr-2" aria-hidden="true"></i> :""}
-                                                                {(item.content === "Taxonomy") ? <i className="fa fa-share-alt float-left mr-4 mt-1" aria-hidden="true"></i> :""}
-                                                                {(item.content === "User") ? <i className="fa fa-user-circle float-left mr-4 mt-1" aria-hidden="true"></i> :""} 
-                                                                {(item.content === "Google Map") ? <svg className="float-left mr-2" xmlns="http://www.w3.org/2000/svg" width="15" height="18" viewBox="0 0 26 26" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg> :""}
-                                                                {(item.content === "Date Picker") ? <i className="fa fa-calendar float-left mt-1 mr-2" aria-hidden="true"></i> :""}
-                                                                {(item.content === "DateTime Picker") ? <i className="fa fa-clock-o float-left mr-3 py-1" aria-hidden="true"></i> :""}
-                                                                {(item.content === "Time Picker") ? <i className="fa fa-hourglass-half float-left mt-1 mr-2" aria-hidden="true"></i> :""} 
-                                                                {(item.content === "Color Picker") ? <i className="fa fa-paint-brush float-left mr-2 p-1" aria-hidden="true"></i> :""}
-                                                                {(item.content === "Message") ? <i className="fa fa-commenting float-left mr-2 p-1" aria-hidden="true"></i> :""}
-                                                                {(item.content === "Accordion") ? <i className="fa fa-caret-square-o-down float-left mr-2 p-1" aria-hidden="true"></i> :""}
-                                                                {(item.content === "Tab") ? <i className="fa fa-window-restore float-left mr-4 mt-1" aria-hidden="true"></i> :""} 
-                                                                {/* {(item.content === "Group") ? <i className="fa fa-users float-left ml-3 mr-4 mt-1" aria-hidden="true"></i> :""}  */}
-                                                                {(item.content === "Repeater") ? <i className="fa fa-repeat float-left mr-2 p-1" aria-hidden="true"></i> :""} 
-                                                                {(item.content === "Gallery") ? <i className="fa fa-camera float-left mr-2 mt-1" aria-hidden="true"></i> :""}  
-                                                                {item.content}
-                                                            </div>
-                                                        )}
-                                                    </Draggable>
-                                                ))}
-                                                {provided.placeholder}
-                                            </div>
-                                        )}
-                                    </Droppable>
+                    <div className="form-group col-md-12  pl-0">
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label for="repeatersubgroup" className="col-md-4 text-left ml-3 my-auto"><b>Sub Fields</b></label>
+                                <div className="col-md-8 nopadding">
+                                    <Select
+                                        className="text-align-left select"
+                                        options={this.state.options}
+                                        onChange={(value) => {
+                                            if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] == undefined)  {
+                                                this.state.subRepeaterElements.push(value.value);
+                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] = this.state.subRepeaterElements;
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                console.log("Display Components", this.context.displayComponents);
+                                            }
+                                            else {
+                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].push(value.value)
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                console.log("Display Components", this.context.displayComponents);
+                                            }
+                                            for(var i = 0; i < this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length; i++) {
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "textfield") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`}
+                                                }
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "TextArea") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`}
+                                                }
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Number") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "number", "field_index": `number-${this.makeid(5)}`}
+                                                }
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Wysiwyg") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`}
+                                                }  
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Select") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "select", "field_index": `select-${this.makeid(5)}`}
+                                                }  
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Button Group") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`}
+                                                }  
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Radio Button") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`}
+                                                }  
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Checkbox") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`}
+                                                }  
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "True/False") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`}
+                                                }                                     
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Image") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "image", "field_index": `image-${this.makeid(5)}`}
+                                                } 
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Gallery") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`}
+                                                } 
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "File") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "file", "field_index": `file-${this.makeid(5)}`}
+                                                }  
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Email") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "email", "field_index": `email-${this.makeid(5)}`}
+                                                }  
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "oEmbed") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`}
+                                                } 
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Color Picker") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`}
+                                                }
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "DateTime Picker") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`}
+                                                }   
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Range") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "range", "field_index": `range-${this.makeid(5)}`}
+                                                }  
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Password") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "password", "field_index": `password-${this.makeid(5)}`}
+                                                }                                                      
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Link") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "link", "field_index": `link-${this.makeid(5)}`}
+                                                }
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Post Object") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`}
+                                                } 
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Url") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "url", "field_index": `url-${this.makeid(5)}`}
+                                                } 
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Relationship") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`}
+                                                } 
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Taxonomy") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`}
+                                                } 
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "User") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "user", "field_index": `user-${this.makeid(5)}`}
+                                                }  
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Message") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`}
+                                                }  
+                                            }
+                                        }}
+                                    >
+                                    </Select>
                                 </div>
+                            </div>
+                            <br></br>
                             
-                                <div className="col-md-9 pr-0">
-                                    <Droppable droppableId="repeaterdroppable">
-                                        {(provided, snapshot) => (
-                                            <div
-                                                className="col-md-12 w-100 h-100"
-                                                ref={provided.innerRef}
-                                                style={getListStyle1(snapshot.isDraggingOver)}>
-                                                {this.context.displayRepeaterComponents.map((component, index) => (
-                                                    <Draggable
-                                                        key={component.field_index}
-                                                        draggableId={component.field_index}
-                                                        index={index}>
+                                { (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] !== undefined) && 
+                                    (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length > 0) ?                                                     
+                                        <DragDropContext onDragEnd={this.onDragEnd}>
+                                            <div className="col-md-12 nopadding d-flex">
+                                                <div className="col-md-12 nopadding">
+                                                    <Droppable droppableId="repeaterdroppable">
                                                         {(provided, snapshot) => (
                                                             <div
+                                                                className="col-md-12 w-100 h-100"
                                                                 ref={provided.innerRef}
-                                                                {...provided.draggableProps}
-                                                                {...provided.dragHandleProps}
-                                                                style={getItemStyle1(
-                                                                    snapshot.isDragging,
-                                                                    provided.draggableProps.style
-                                                                )}>
-                                                                {(component.field_name === "textfield") ? <TextFieldComponent textFieldIndex={index}/> : 
-                                                                (component.field_name === "textarea") ? <TextAreaComponent textAreaIndex={index}/> : 
-                                                                (component.field_name === "number") ? <NumberComponent numberIndex={index} /> : 
-                                                                (component.field_name === "range") ? <RangeComponent rangeIndex={index} /> :
-                                                                (component.field_name === "email") ? <EmailComponent emailIndex={index} /> :
-                                                                (component.field_name === "url") ? <UrlComponent urlIndex={index} /> :
-                                                                (component.field_name === "password") ? <PasswordComponent passwordIndex={index} /> : 
-                                                                (component.field_name === "image") ? <ImageComponent imageIndex={index}/> : 
-                                                                (component.field_name === "gallery") ? <GalleryComponent galleryIndex={index} /> :
-                                                                (component.field_name === "file") ? <FileComponent fileIndex={index}/> : 
-                                                                (component.field_name === "wysiwyg") ? <WysiwygComponent wysiwygIndex={index}/> : 
-                                                                (component.field_name === "oEmbed") ? <OembedComponent oEmbedIndex={index}/> : 
-                                                                (component.field_name === "select") ? <SelectComponent selectIndex={index}/> : 
-                                                                (component.field_name === "checkbox") ? <CheckboxComponent checkboxIndex={index}/> : 
-                                                                (component.field_name === "radiobutton") ? <RadioButtonComponent radioButtonIndex={index}/> : 
-                                                                (component.field_name === "buttongroup") ? <ButtonGroupComponent buttonGroupIndex={index}/> : 
-                                                                (component.field_name === "truefalse") ? <TrueFalseComponent trueFalseIndex={index}/> :
-                                                                (component.field_name === "link") ? <LinkComponent linkIndex={index}/> : 
-                                                                (component.field_name === "postobject") ? <PostObjectComponent postObjectIndex={index}/> : 
-                                                                (component.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index}/> : 
-                                                                (component.field_name === "relationship") ? <RelationshipComponent relationshipIndex={index}/> : 
-                                                                (component.field_name === "taxonomy") ? <TaxonomyComponent taxonomyIndex={index}/> : 
-                                                                (component.field_name === "user") ? <UserComponent userIndex={index}/> : 
-                                                                (component.field_name === "googlemap") ? <GoogleMapComponent googleMapIndex={index}/> :
-                                                                (component.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index}/> : 
-                                                                (component.field_name === "datetimepicker") ? <DateTimePickerComponent dateTimePickerIndex={index}/> :
-                                                                (component.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index}/> :
-                                                                (component.field_name === "colorpicker") ? <ColorPickerComponent colorPickerIndex={index}/> : 
-                                                                (component.field_name === "message") ? <MessageComponent messageIndex={index}/> : 
-                                                                (component.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
-                                                                (component.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
-                                                                (component.field_name === "repeater") ? <RepeaterComponent repeaterFieldIndex={index}/> : 
-                                                                //(component.field_name === "group") ? <GroupComponent groupFieldIndex={index}/> : 
-                                                                "" }
+                                                                style={getListStyle1(snapshot.isDraggingOver)}>
+                                                                   
+                                                                    {this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].map((subRepeaterElement, index) => {
+                                                                    return(
+                                                                    <Draggable
+                                                                        key={subRepeaterElement.field_index}
+                                                                        draggableId={subRepeaterElement.field_index}
+                                                                        index={index}>
+                                                                        {(provided, snapshot) => (
+                                                                            <div
+                                                                                ref={provided.innerRef}
+                                                                                {...provided.draggableProps}
+                                                                                {...provided.dragHandleProps}
+                                                                                style={getItemStyle1(
+                                                                                    snapshot.isDragging,
+                                                                                    provided.draggableProps.style
+                                                                                )}>
+                                                                                {(subRepeaterElement.field_name === "textfield") ? <TextFieldComponent repeaterTextFieldIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> : 
+                                                                                (subRepeaterElement.field_name === "textarea") ? <TextAreaComponent repeaterTextAreaIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> : 
+                                                                                (subRepeaterElement.field_name === "number") ? <NumberComponent repeaterNumberIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> : 
+                                                                                (subRepeaterElement.field_name === "range") ? <RangeComponent repeaterRangeIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> :
+                                                                                (subRepeaterElement.field_name === "email") ? <EmailComponent repeaterEmailIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> :
+                                                                                (subRepeaterElement.field_name === "url") ? <UrlComponent repeaterUrlIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> :
+                                                                                (subRepeaterElement.field_name === "password") ? <PasswordComponent repeaterPasswordIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> : 
+                                                                                (subRepeaterElement.field_name === "image") ? <ImageComponent repeaterImageIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "gallery") ? <GalleryComponent repeaterGalleryIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> :
+                                                                                (subRepeaterElement.field_name === "file") ? <FileComponent repeaterFileIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "wysiwyg") ? <WysiwygComponent repeaterIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "oEmbed") ? <OembedComponent repeateroEmbedIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "select") ? <SelectComponent repeaterSelectIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "checkbox") ? <CheckboxComponent repeaterCheckboxIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "radiobutton") ? <RadioButtonComponent repeaterRadioButtonIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "buttongroup") ? <ButtonGroupComponent repeaterButtonGroupIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "truefalse") ? <TrueFalseComponent repeaterTrueFalseIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> :
+                                                                                (subRepeaterElement.field_name === "link") ? <LinkComponent repeaterLinkIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "postobject") ? <PostObjectComponent repeaterPostObjectIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index}/> : 
+                                                                                (subRepeaterElement.field_name === "relationship") ? <RelationshipComponent repeaterRelationshipIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "taxonomy") ? <TaxonomyComponent repeaterTaxonomyIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "user") ? <UserComponent repeaterUserIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "googlemap") ? <GoogleMapComponent googleMapIndex={index}/> :
+                                                                                (subRepeaterElement.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index}/> : 
+                                                                                (subRepeaterElement.field_name === "datetimepicker") ? <DateTimePickerComponent repeaterDateTimePickerIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> :
+                                                                                (subRepeaterElement.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index}/> :
+                                                                                (subRepeaterElement.field_name === "colorpicker") ? <ColorPickerComponent repeaterColorPickerIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "message") ? <MessageComponent repeaterMessageIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
+                                                                                (subRepeaterElement.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
+                                                                                (subRepeaterElement.field_name === "repeater") ? <RepeaterComponent repeaterFieldIndex={index}/> : 
+                                                                                "" }
 
+                                                                            </div>
+                                                                        )}
+                                                                    </Draggable>
+                                                                    
+                                                                    ) } ) } 
+                                                                {provided.placeholder}
                                                             </div>
                                                         )}
-                                                    </Draggable>
-                                                ))}
-                                                {provided.placeholder}
-                                            </div>
-                                        )}
-                                    </Droppable>
-                                </div>
-                            </div>
-                        </DragDropContext>
+                                                    </Droppable> 
+                                                </div>
+                                            </div>                                           
+                                        </DragDropContext> 
+                                : "" }                
+                            <br></br>
+                        </div>           
+                        
                     </div>        
-                </div>
-                : "" }                
+                               
+                : "" } 
             </div>
         );
     }
