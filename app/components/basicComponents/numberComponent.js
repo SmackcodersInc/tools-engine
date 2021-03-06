@@ -80,6 +80,39 @@ export default class NumberComponent extends Component {
         }
     }
 
+    async deleteSubRepeaterCustomFields(deletedFieldIndex, fieldName, repeaterIndex) {
+        this.context.groupFields.map(
+            (fields, index) => {
+                if(fields.type === 'repeater' && repeaterIndex == index) {
+                    fields.sub_fields.map((subfields, subfieldsIndex) => {
+                        if(subfields.field_index === deletedFieldIndex) {
+                            this.state.deletedCustomFieldStatus = true;
+                            this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                        }
+                    })
+                }
+            })
+        if(this.state.deletedCustomFieldStatus) {
+            var formData = new FormData();
+            formData.set('action', 'smack_delete_sub_field');
+            formData.set('parent_group_name', this.context.addNewFieldGroupName);
+            formData.set('group_name', this.context.groupFields[repeaterIndex].name);
+            formData.set('field_name', fieldName);
+            try {
+                const response = await axios({
+                    method: 'post',
+                    url: ajaxurl,
+                    data: formData,
+                    config: { headers: { 'Content-Type': 'multipart/form-data' } }
+                });
+                console.log("Delete Field Response", response);
+            }        
+            catch(e) {
+                console.log("Exception", e);
+            }
+        }
+    }
+
 
     render() {
         return(
@@ -461,7 +494,7 @@ export default class NumberComponent extends Component {
                 : ""}
             </div>
             :
-            (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] !== undefined) ?
+            (this.context.displayComponents[this.props.groupFieldIndex] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length > 0) ?
             <div className="row border rounded mx-auto my-auto" id="text">
             <div className="col-md-10 float-left nopadding"
                 style={{cursor: "pointer"}}
@@ -666,6 +699,223 @@ export default class NumberComponent extends Component {
                                     value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex]["numberAppend"]}
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex]["numberAppend"] = event.target.value;
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                            } 
+                                />
+                            </div>  
+                            </div>
+                    </div>
+                </div>
+                : ""}
+            </div>
+            : 
+            (this.context.displayComponents[this.props.repeaterFieldIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length > 0) ?
+            <div className="row border rounded mx-auto my-auto" id="text">
+            <div className="col-md-10 float-left nopadding"
+                style={{cursor: "pointer"}}
+                onClick={(event)=>{ 
+                        if(this.state.showSmartView) {
+                            this.setState({showSmartView: false})
+                            this.setState({showAdvancedView: false})
+                        }
+                        else {
+                            this.setState({showSmartView: true})
+                        }
+                    }
+                }
+            >                
+                <label className="nopadding" for="number"><i className="fa fa-tencent-weibo float-left ml-3 mr-3" aria-hidden="true"></i> <b>Number: {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberLabel"] : ""}</b></label><br></br>
+            </div>
+            <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
+                {(!this.state.showSmartView) ?
+                    <i class="fa fa-caret-down px-2"
+                        aria-hidden="true" 
+                        style={{cursor: "pointer"}}
+                        onClick={(event) => {
+                                                this.setState({showSmartView: true});
+                                            }
+                                }
+                    ></i> :
+                    (this.state.showSmartView) ?
+                    <i class="fa fa-caret-up px-2"
+                        aria-hidden="true" 
+                        style={{cursor: "pointer"}}
+                        onClick={(event) => {
+                                            this.setState({showSmartView: false, showAdvancedView: false});
+                                            }
+                                }
+                    ></i>
+                : "" }
+                <i className="fa fa-times-circle px-2" 
+                    aria-hidden="true" 
+                    style={{cursor: "pointer"}}
+                    onClick={(event) => {
+                                        this.deleteSubRepeaterCustomFields(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex].numberName, this.props.repeaterFieldIndex);
+                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].splice(this.props.repeaterNumberIndex, 1); 
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                            }
+                ></i> 
+                <i className="fa fa-clone px-2" 
+                        style={{cursor: "pointer"}}
+                        onClick={(event) => {
+                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].splice(this.props.repeaterNumberIndex, 0, {"field_name": "number"});
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                            }
+                                }
+                    ></i>
+                    <i class="fa fa-arrows px-2" 
+                        style={{cursor:"pointer"}}
+                        aria-hidden="true"
+                    ></i>
+                </div>
+                <br></br> 
+                {(this.state.showSmartView) ?
+                <div className="container bg-light mt-2 pt-3 justify-content-md-center">
+                    <div className="text-center ">
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="numberfieldlabel"><b>Field Label</b></label>
+                            <input 
+                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                type="text" 
+                                placeholder="Field Label"
+                                id="numberfieldlabel" 
+                                name="numberlabel" 
+                                value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberLabel"]}
+                                onChange={(event) => {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberLabel"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                        }
+                            /><br></br>
+                        </div>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="numberfieldname"><b>Field Name</b></label>
+                            <input 
+                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                type="text" 
+                                id="numberfieldname" 
+                                placeholder="Field Name"
+                                name="numberfieldname"
+                                value={ this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberName"]} 
+                                onClick = {(event) => {
+                                    console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberName"]);
+                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberName"] === undefined) {
+                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberLabel"].toLowerCase().replace(/ /g,"_");
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                                }}
+                                onChange={(event) => {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberName"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                        }
+                            /><br></br>
+                        </div>
+                        <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-4 text-left ml-3 my-auto" for="numberrequired"><b>Mandatory</b></label>
+                            <input 
+                                type="checkbox" 
+                                className="mt-1 ml-2"
+                                id="numberrequired" 
+                                name="numberrequired" 
+                                checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberRequired"]}
+                                onClick={(event)=>{ 
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberRequired"] = event.target.checked;
+                                                    this.context.setDisplayComponents(this.context.displayComponents); 
+                                                    console.log("Display Components", this.context.displayComponents);
+                                                }
+                                        }
+                            /><br></br>
+                        </div>
+                        <span>------------------Advanced </span>
+                            {(!this.state.showAdvancedView) ?
+                            <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                            : (this.state.showAdvancedView) ?
+                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            : ""}
+                        <span>--------------------</span>
+                    </div>
+                </div>
+                : "" }
+                {(this.state.showAdvancedView) ? 
+                <div className="container bg-light">
+                    <div className="row justify-content-md-center">
+                        <div className="col-md-12 text-center">
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label for="numberinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <textarea 
+                                    className="form-control float-left col-md-8"
+                                    id="numberinstructions" 
+                                    name="numberinstructions" rows="4" cols="25" 
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberInstructions"]}
+                                    onChange={(event)=>{ 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberInstructions"] = event.target.value;
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                            } 
+                                />                                    
+                                <br></br>
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="numberdefaultvalue"><b>Default Value</b></label>
+                                <input 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                    type="text" 
+                                    id="numberdefaultvalue" 
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberDefaultValue"]}
+                                    onChange={(event) => { 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberDefaultValue"] = event.target.value;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                        }
+                                            } 
+                                />
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Placeholder Text</b></label>
+                                <input 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                    type="text" 
+                                    id="numberplaceholdertext" 
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberPlaceholderText"]}
+                                    onChange={(event) => { 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberPlaceholderText"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                        }
+                                            } 
+                                />
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Prepend</b></label>
+                                <input 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                    type="text" 
+                                    id="numberprepend" 
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberPrepend"]}
+                                    onChange={(event)=>{ 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberPrepend"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                            }
+                                ></input>
+                            </div>  
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Append</b></label>
+                                <input 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                    type="text" 
+                                    id="numberappend" 
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberAppend"]}
+                                    onChange={(event)=>{ 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberAppend"] = event.target.value;
                                                         this.context.setDisplayComponents(this.context.displayComponents); 
                                                         console.log("Display Components", this.context.displayComponents); 
                                                     }

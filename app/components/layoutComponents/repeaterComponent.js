@@ -5,7 +5,7 @@ import Select from 'react-select';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import TextFieldComponent from '../basicComponents/textFieldComponent.js';
 import TextAreaComponent from '../basicComponents/textAreaComponent.js';
-import NumberComponent from '../../repeaterComponents/basicComponents/numberComponent.js';
+import NumberComponent from '../basicComponents/numberComponent.js';
 import RangeComponent from '../../repeaterComponents/advancedComponents/rangeComponent.js';
 import EmailComponent from '../../repeaterComponents/basicComponents/emailComponent.js';
 import UrlComponent from '../../repeaterComponents/relationshipComponents/urlComponent.js';
@@ -13,7 +13,7 @@ import PasswordComponent from '../../repeaterComponents/advancedComponents/passw
 import ImageComponent from '../../repeaterComponents/basicComponents/imageComponent.js';
 import GalleryComponent from '../../repeaterComponents/basicComponents/galleryComponent.js';
 import FileComponent from '../../repeaterComponents/advancedComponents/fileComponent.js';
-import WysiwygComponent from '../../repeaterComponents/basicComponents/wysiwygComponent.js';
+import WysiwygComponent from '../contentComponents/wysiwygComponent.js';
 import OembedComponent from '../../repeaterComponents/advancedComponents/oEmbedComponent.js';
 import SelectComponent from '../../repeaterComponents/optionComponents/selectCompoent.js';
 import CheckboxComponent from '../../repeaterComponents/optionComponents/checkBoxComponent.js';
@@ -761,7 +761,7 @@ export default class RepeaterComponent extends Component {
                                 className="mt-1 ml-2"
                                 id="repeaterrequired" 
                                 name="repeaterrequired" 
-                                value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterRequired"]}
+                                checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterRequired"]}
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterRequired"] = event.target.checked;
                                                     this.context.setDisplayComponents(this.context.displayComponents); 
@@ -942,7 +942,7 @@ export default class RepeaterComponent extends Component {
                                                                                 (subRepeaterElement.field_name === "image") ? <ImageComponent repeaterImageIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "gallery") ? <GalleryComponent repeaterGalleryIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> :
                                                                                 (subRepeaterElement.field_name === "file") ? <FileComponent repeaterFileIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
-                                                                                (subRepeaterElement.field_name === "wysiwyg") ? <WysiwygComponent repeaterIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "wysiwyg") ? <WysiwygComponent repeaterWysiwygIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "oEmbed") ? <OembedComponent repeateroEmbedIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "select") ? <SelectComponent repeaterSelectIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "checkbox") ? <CheckboxComponent repeaterCheckboxIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
