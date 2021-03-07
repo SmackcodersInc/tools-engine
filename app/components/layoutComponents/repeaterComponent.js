@@ -11,7 +11,7 @@ import EmailComponent from '../basicComponents/emailComponent.js';
 import UrlComponent from '../../repeaterComponents/relationshipComponents/urlComponent.js';
 import PasswordComponent from '../../repeaterComponents/advancedComponents/passwordComponent.js';
 import ImageComponent from '../contentComponents/imageComponent.js';
-import GalleryComponent from '../../repeaterComponents/basicComponents/galleryComponent.js';
+import GalleryComponent from '../contentComponents/galleryComponent.js';
 import FileComponent from '../../repeaterComponents/advancedComponents/fileComponent.js';
 import WysiwygComponent from '../contentComponents/wysiwygComponent.js';
 import OembedComponent from '../../repeaterComponents/advancedComponents/oEmbedComponent.js';
