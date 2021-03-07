@@ -7,10 +7,10 @@ import TextFieldComponent from '../basicComponents/textFieldComponent.js';
 import TextAreaComponent from '../basicComponents/textAreaComponent.js';
 import NumberComponent from '../basicComponents/numberComponent.js';
 import RangeComponent from '../../repeaterComponents/advancedComponents/rangeComponent.js';
-import EmailComponent from '../../repeaterComponents/basicComponents/emailComponent.js';
+import EmailComponent from '../basicComponents/emailComponent.js';
 import UrlComponent from '../../repeaterComponents/relationshipComponents/urlComponent.js';
 import PasswordComponent from '../../repeaterComponents/advancedComponents/passwordComponent.js';
-import ImageComponent from '../../repeaterComponents/basicComponents/imageComponent.js';
+import ImageComponent from '../contentComponents/imageComponent.js';
 import GalleryComponent from '../../repeaterComponents/basicComponents/galleryComponent.js';
 import FileComponent from '../../repeaterComponents/advancedComponents/fileComponent.js';
 import WysiwygComponent from '../contentComponents/wysiwygComponent.js';
@@ -459,7 +459,6 @@ export default class RepeaterComponent extends Component {
                 }
 
                 else {
-
                     if(result.draggableId === "Text") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
