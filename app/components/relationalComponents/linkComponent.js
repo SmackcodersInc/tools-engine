@@ -115,7 +115,7 @@ export default class LinkComponent extends Component {
         }
     }
 
-    async deleteSubGroupCustomFields(deletedFieldIndex, fieldName, groupIndex) {
+    async deleteSubRepeaterCustomFields(deletedFieldIndex, fieldName, groupIndex) {
         this.context.groupFields.map(
             (fields, index) => {
                 if(fields.type === 'group' && groupIndex == index) {
@@ -148,6 +148,39 @@ export default class LinkComponent extends Component {
             }
         }
     }
+
+    async deleteSubRepeaterCustomFields(deletedFieldIndex, fieldName, repeaterIndex) {
+        this.context.groupFields.map(
+            (fields, index) => {
+                if(fields.type === 'repeater' && repeaterIndex == index) {
+                    fields.sub_fields.map((subfields, subfieldsIndex) => {
+                        if(subfields.field_index === deletedFieldIndex) {
+                            this.state.deletedCustomFieldStatus = true;
+                            this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                        }
+                    })
+                }
+            })
+        if(this.state.deletedCustomFieldStatus) {
+            var formData = new FormData();
+            formData.set('action', 'smack_delete_sub_field');
+            formData.set('parent_group_name', this.context.addNewFieldGroupName);
+            formData.set('group_name', this.context.groupFields[repeaterIndex].name);
+            formData.set('field_name', fieldName);
+            try {
+                const response = await axios({
+                    method: 'post',
+                    url: ajaxurl,
+                    data: formData,
+                    config: { headers: { 'Content-Type': 'multipart/form-data' } }
+                });
+                console.log("Delete Field Response", response);
+            }        
+            catch(e) {
+                console.log("Exception", e);
+            }
+        }
+    }   
 
     render() {
         return(
@@ -730,7 +763,7 @@ export default class LinkComponent extends Component {
                             aria-hidden="true" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
-                                                this.deleteSubGroupCustomFields(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterLinkIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterLinkIndex].linkName, this.props.repeaterFieldIndex);
+                                                this.deleteSubRepeaterCustomFields(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterLinkIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterLinkIndex].linkName, this.props.repeaterFieldIndex);
                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].splice(this.props.repeaterLinkIndex, 1); 
                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                             }

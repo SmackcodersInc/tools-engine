@@ -31,7 +31,7 @@ import UserComponent from '../relationalComponents/userComponent.js';
 import DateTimePickerComponent from '../jqueryComponents/dateTimePickerComponent.js';
 //import TimePickerComponent from '../jqueryComponents/timePickerComponent.js';
 import ColorPickerComponent from '../jqueryComponents/colorPickerComponent.js';
-import MessageComponent from '../../repeaterComponents/layoutComponents/messageComponent';
+import MessageComponent from '../layoutComponents/messageComponent.js';
 //import RepeaterComponent from '../../repeaterComponents/layoutComponents/repeaterComponent.js';
 //import AccordionComponent from '../layoutComponents/accordionComponent.js';
 //import TabComponent from '../layoutComponents/tabComponent.js';
