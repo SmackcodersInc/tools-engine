@@ -36,13 +36,24 @@ export default class PostObjectComponent extends Component {
                 this.context.setDisplayComponents(this.context.displayComponents);
             }
         }
-        else if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] !== undefined){
+        else if(this.context.displayComponents[this.props.groupFieldIndex] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length > 0) {
             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPostObjectIndex]["postObjectPostObject"] == undefined){
                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPostObjectIndex]["postObjectPostObject"] = true; 
                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPostObjectIndex]["postObjectPostId"] = false; 
                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPostObjectIndex]["postObjectReturnFormat"] =  [   
                     {"postobject": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPostObjectIndex]["postObjectPostObject"]},
                     {"postid": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPostObjectIndex]["postObjectPostId"]},
+                ]
+                this.context.setDisplayComponents(this.context.displayComponents);
+            }
+        }
+        else if(this.context.displayComponents[this.props.repeaterFieldIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length > 0) {
+            if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectPostObject"] == undefined){
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectPostObject"] = true; 
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectPostId"] = false; 
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectReturnFormat"] =  [   
+                    {"postobject": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectPostObject"]},
+                    {"postid": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectPostId"]},
                 ]
                 this.context.setDisplayComponents(this.context.displayComponents);
             }
@@ -163,6 +174,39 @@ export default class PostObjectComponent extends Component {
             }
         }
     }
+
+    async deleteSubRepeaterCustomFields(deletedFieldIndex, fieldName, repeaterIndex) {
+        this.context.groupFields.map(
+            (fields, index) => {
+                if(fields.type === 'repeater' && repeaterIndex == index) {
+                    fields.sub_fields.map((subfields, subfieldsIndex) => {
+                        if(subfields.field_index === deletedFieldIndex) {
+                            this.state.deletedCustomFieldStatus = true;
+                            this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                        }
+                    })
+                }
+            })
+        if(this.state.deletedCustomFieldStatus) {
+            var formData = new FormData();
+            formData.set('action', 'smack_delete_sub_field');
+            formData.set('parent_group_name', this.context.addNewFieldGroupName);
+            formData.set('group_name', this.context.groupFields[repeaterIndex].name);
+            formData.set('field_name', fieldName);
+            try {
+                const response = await axios({
+                    method: 'post',
+                    url: ajaxurl,
+                    data: formData,
+                    config: { headers: { 'Content-Type': 'multipart/form-data' } }
+                });
+                console.log("Delete Field Response", response);
+            }        
+            catch(e) {
+                console.log("Exception", e);
+            }
+        }
+    }   
 
     render() {
         return(
@@ -583,7 +627,7 @@ export default class PostObjectComponent extends Component {
                     : "" } 
                 </div>
             : 
-            (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] !== undefined) ?
+            (this.context.displayComponents[this.props.groupFieldIndex] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length > 0) ? 
                 <div className="row border rounded mx-auto my-auto" id="text">
                     <div className="col-md-10 float-left nopadding"
                         style={{cursor: "pointer"}}
@@ -822,7 +866,247 @@ export default class PostObjectComponent extends Component {
                     </div>
                 : "" } 
                 </div>
-            : "" 
+            : 
+            (this.context.displayComponents[this.props.repeaterFieldIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length > 0) ? 
+                <div className="row border rounded mx-auto my-auto" id="text">
+                    <div className="col-md-10 float-left nopadding"
+                        style={{cursor: "pointer"}}
+                        onClick={(event)=>{ 
+                            if(this.state.showSmartView) {
+                                this.setState({showSmartView: false})
+                                this.setState({showAdvancedView: false})
+                            }
+                            else {
+                                this.setState({showSmartView: true})
+                            }
+                        }
+                    }>
+                        {/* <label className="nopadding" for="postobject"><i className="fa fa-modx float-left ml-3 mr-3" aria-hidden="true"></i> <b>Post Object</b></label><br></br> */}
+                        <label className="nopadding" for="postobject"><i className="fa fa-modx float-left ml-3 mr-3" aria-hidden="true"></i> <b>Post Object : {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectLabel"] : "" }</b></label><br></br>
+                    </div>
+                    <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
+                        {(!this.state.showSmartView) ?
+                            <i class="fa fa-caret-down px-2"
+                                aria-hidden="true" 
+                                style={{cursor: "pointer"}}
+                                onClick={(event) => {
+                                                        this.setState({showSmartView: true});
+                                                    }
+                                        }
+                            ></i> :
+                            (this.state.showSmartView) ?
+                            <i class="fa fa-caret-up px-2"
+                                aria-hidden="true"
+                                style={{cursor: "pointer"}} 
+                                onClick={(event) => {
+                                                    this.setState({showSmartView: false, showAdvancedView: false});
+                                                    }
+                                        }
+                            ></i>
+                        : "" }
+                        <i className="fa fa-times-circle px-2"  
+                            aria-hidden="true" 
+                            style={{cursor: "pointer"}}
+                            onClick={(event) => {
+                                                    this.deleteSubRepeaterCustomFields(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex].postObjectName, this.props.repeaterFieldIndex);
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].splice(this.props.repeaterPostObjectIndex, 1); 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                }
+                                    }
+                        ></i>
+                        <i className="fa fa-clone px-2" 
+                            style={{cursor: "pointer"}}
+                            onClick={(event) => {
+                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].splice(this.props.repeaterPostObjectIndex, 0, {"field_name": "postobject"}); 
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                }
+                                    }
+                        ></i>
+                        <i class="fa fa-arrows px-2" 
+                            style={{cursor:"pointer"}}
+                            aria-hidden="true"
+                        ></i>
+                    </div>
+                    <br></br>
+                    {(this.state.showSmartView) ?
+                    <div className="container justify-content-md-center bg-light mt-2 pt-3">
+                        <div className="text-center">
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="postobjectlabel"><b>Field Label</b></label>
+                                <input 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
+                                    type="text" 
+                                    id="postobjectlabel" 
+                                    name="postobjectlabel" 
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectLabel"]}
+                                    onChange={(event) => {
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectLabel"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                        }
+                                            }
+                                /><br></br>
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="postobjectname"><b>Field Name</b></label>
+                                <input 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
+                                    type="text" 
+                                    id="postobjectname" 
+                                    name="postobjectname" 
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectName"]}
+                                    onClick = {(event) => {
+                                        console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectName"]);
+                                        if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectName"] === undefined) {
+                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectLabel"].toLowerCase().replace(/ /g,"_");
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }
+                                    }}
+                                    onChange={(event) => {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectName"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
+                                                    }
+                                            }
+                                /><br></br>
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label for="postobjectrequired" className="col-md-4 text-left ml-3 my-auto"><b>Mandatory</b></label>
+                                <input 
+                                    className="mt-1 ml-2"
+                                    type="checkbox" 
+                                    id="postobjectrequired" 
+                                    name="postobjectrequired" 
+                                    checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectRequired"]}
+                                    onClick={(event)=>{ 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectRequired"] = event.target.checked; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents);
+                                                    }
+                                            } 
+                                /><br></br>
+                            </div>
+                            <span>------------------Advanced </span>
+                                {(!this.state.showAdvancedView) ?
+                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                : (this.state.showAdvancedView) ?
+                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                                : ""}
+                            <span>--------------------</span>
+                        </div>
+                    </div>
+                    : "" }
+                    {(this.state.showAdvancedView) ? 
+                    <div className="container bg-light">
+                        <div className="row justify-content-md-center">
+                            <div className="col-md-12">
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label for="postobjectinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                    <textarea 
+                                        className="form-control col-md-8" 
+                                        id="postobjectinstructions" 
+                                        name="postobjectinstructions" rows="4" cols="25" 
+                                        value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectInstructions"]}
+                                        onChange={(event)=>{ 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectInstructions"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents); 
+                                                        }
+                                                } 
+                                /><br></br>
+                                </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Filter by Post Type</b></label>
+                                    <div className="col-md-8 nopadding">
+                                        <Select 
+                                            className="text-align-left select"
+                                            closeMenuOnSelect={false}
+                                            placeholder="All post types"
+                                            // defaultValue={this.optionsFilterByPostType.options[0]}
+                                            isMulti
+                                            options={this.optionsFilterByPostTypePostObject}
+                                            value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectFilterByPostType"]}
+                                            onChange={(options) => { 
+                                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectFilterByPostType"] = options; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    console.log("Display Components", this.context.displayComponents);
+                                                                }
+                                                    }
+                                        />
+                                    </div>
+                                </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Filter by Taxonomy</b></label>
+                                    <div className="col-md-8 nopadding">
+                                        <Select 
+                                            className="text-align-left select"
+                                            closeMenuOnSelect={false}
+                                            placeholder="All taxonomies"
+                                            // defaultValue={this.optionsFilterByPostType.options[0]}
+                                            isMulti
+                                            options={this.optionsFilterByTaxonomyPostObject}
+                                            value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectFilterByTaxonomy"]}
+                                            onChange={(options) => {
+                                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectFilterByTaxonomy"] = options; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    console.log("Display Components", this.context.displayComponents);
+                                                                }
+                                                    }
+                                        />
+                                    </div>
+                                </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
+                                    <input 
+                                        type="radio" 
+                                        className="mr-2 my-auto"
+                                        id="postobjectpostobject" 
+                                        value="postobjectpostobject"
+                                        //checked={this.context.displayComponents[this.props.postObjectIndex]["postObjectPostObject"]} 
+                                        checked={(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectPostObject"] == undefined) ? true : this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectPostObject"] } 
+                                        onClick={(event) => { 
+                                                                if(event.target.checked) {
+                                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectPostObject"] = event.target.checked; 
+                                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectPostId"] = false; 
+                                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectReturnFormat"] =  [   
+                                                                        {"postobject": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectPostObject"]},
+                                                                        {"postid": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectPostId"]},
+                                                                    ]
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                                } 
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                            }
+                                                } 
+                                    />
+                                    <label className="my-auto" for="postobjectpostobject">Post Object</label>
+                                    <input 
+                                        type="radio" 
+                                        className="mr-2 my-auto ml-2"
+                                        id="postobjectpostid" 
+                                        value="postobjectpostid"
+                                        checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectPostId"]} 
+                                        onClick={(event) => { 
+                                                                if(event.target.checked) {
+                                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectPostId"] = event.target.checked; 
+                                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectPostObject"] = false; 
+                                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectReturnFormat"] =  [   
+                                                                        {"postobject": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectPostObject"]},
+                                                                        {"postid": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectPostId"]},
+                                                                    ]
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                                }
+                                                                console.log("Display Components", this.context.displayComponents); 
+                                                            }
+                                                } 
+                                    />
+                                    <label className="my-auto" for="postobjectpostid">Post ID</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                : "" } 
+            </div>
+            : ""  
         );
     }
 }
