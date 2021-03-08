@@ -909,7 +909,7 @@ export default class RadioButtonComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                                this.deleteSubGroupCustomFields(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex].radiobuttonName, this.props.repeaterFieldIndex);
+                                                this.deleteSubRepeaterCustomFields(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex].radiobuttonName, this.props.repeaterFieldIndex);
                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].splice(this.props.repeaterRadioButtonIndex, 1); 
                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                             }

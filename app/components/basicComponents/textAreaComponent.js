@@ -733,8 +733,8 @@ export default class TextAreaComponent extends Component {
                     aria-hidden="true"
                     style={{cursor: "pointer"}} 
                     onClick={(event)=>{
-                                        this. deleteSubGroupCustomFields(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex].textAreaName, this.props.repeaterFieldIndex);
-                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].splice(this.props.repeaterFieldIndex, 1); 
+                                        this. deleteSubRepeaterCustomFields(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex].textAreaName, this.props.repeaterFieldIndex);
+                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].splice(this.props.repeaterTextAreaIndex, 1); 
                                         this.context.setDisplayComponents(this.context.displayComponents); 
                                     }
                             }
