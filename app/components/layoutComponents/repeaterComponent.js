@@ -20,7 +20,7 @@ import CheckboxComponent from '../choiceComponents/checkboxComponent.js';
 import RadioButtonComponent from '../choiceComponents/radioButtonComponent.js';
 import ButtonGroupComponent from '../choiceComponents/buttonGroupComponent.js';
 import TrueFalseComponent from '../choiceComponents/trueFalseComponent.js';
-import LinkComponent from '../../repeaterComponents/relationshipComponents/linkComponent.js';
+import LinkComponent from '../relationalComponents/linkComponent.js';
 import PostObjectComponent from '../../repeaterComponents/relationshipComponents/postObjectComponent.js';
 //import PageLinkComponent from '../relationalComponents/pageLinkComponent.js';
 import RelationshipComponent from '../../repeaterComponents/relationshipComponents/relationshipComponent.js';
