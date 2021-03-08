@@ -12,9 +12,9 @@ import UrlComponent from '../../repeaterComponents/relationshipComponents/urlCom
 import PasswordComponent from '../../repeaterComponents/advancedComponents/passwordComponent.js';
 import ImageComponent from '../contentComponents/imageComponent.js';
 import GalleryComponent from '../contentComponents/galleryComponent.js';
-import FileComponent from '../../repeaterComponents/advancedComponents/fileComponent.js';
+import FileComponent from '../contentComponents/fileComponent.js';
 import WysiwygComponent from '../contentComponents/wysiwygComponent.js';
-import OembedComponent from '../../repeaterComponents/advancedComponents/oEmbedComponent.js';
+import OembedComponent from '../contentComponents/oEmbedComponent.js';
 import SelectComponent from '../../repeaterComponents/optionComponents/selectCompoent.js';
 import CheckboxComponent from '../../repeaterComponents/optionComponents/checkBoxComponent.js';
 import RadioButtonComponent from '../../repeaterComponents/optionComponents/radioButtonComponent.js';
@@ -28,9 +28,9 @@ import TaxonomyComponent from '../../repeaterComponents/relationshipComponents/t
 import UserComponent from '../../repeaterComponents/relationshipComponents/userComponent.js';
 //import GoogleMapComponent from '../jqueryComponents/googleMapComponent.js';
 //import DatePickerComponent from '../jqueryComponents/datePickerComponent.js';
-import DateTimePickerComponent from '../../repeaterComponents/advancedComponents/dataTimePickerComponent.js';
+import DateTimePickerComponent from '../jqueryComponents/dateTimePickerComponent.js';
 //import TimePickerComponent from '../jqueryComponents/timePickerComponent.js';
-import ColorPickerComponent from '../../repeaterComponents/advancedComponents/colorPicker.js';
+import ColorPickerComponent from '../jqueryComponents/colorPickerComponent.js';
 import MessageComponent from '../../repeaterComponents/layoutComponents/messageComponent';
 //import RepeaterComponent from '../../repeaterComponents/layoutComponents/repeaterComponent.js';
 //import AccordionComponent from '../layoutComponents/accordionComponent.js';

@@ -2398,6 +2398,7 @@ export default class SettingsIndex extends Component {
                     {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayRepeaterComponents[i].repeaterLabel !== "undefined") ? this.context.displayRepeaterComponents[i].repeaterLabel : "" },
                     {"name":(typeof this.context.displayRepeaterComponents[i].repeaterName !== "undefined") ? this.context.displayRepeaterComponents[i].repeaterName : "" },
+                    // {"instructions": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].accordionInstructions !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].accordionInstructions : "" },
                     {"type": "repeater"},
                     {"required":(typeof this.context.displayRepeaterComponents[i].repeaterRequired !== "undefined") ? this.context.displayRepeaterComponents[i].repeaterRequired : ""},
                 ]
@@ -3136,6 +3137,7 @@ export default class SettingsIndex extends Component {
                     {"label": (typeof this.context.displayComponents[i].repeaterLabel !== "undefined") ? this.context.displayComponents[i].repeaterLabel : "" },
                     {"name":(typeof this.context.displayComponents[i].repeaterName !== "undefined") ? this.context.displayComponents[i].repeaterName : "" },
                     {"type": "repeater"},
+                    {"instructions": (typeof this.context.displayComponents.repeaterInstructions !== "undefined") ? this.context.displayComponents[i].repeaterInstructions : "" },
                     {"required":(typeof this.context.displayComponents[i].repeaterRequired !== "undefined") ? this.context.displayComponents[i].repeaterRequired : ""},
                     {"sub_fields": (this.context.displayComponents[i]["repeaterSubGroups"] !== "undefined") ? this.assignSubRepeaterData(i) : ""}
                 ]
