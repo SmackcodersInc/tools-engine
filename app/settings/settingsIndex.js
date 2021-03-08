@@ -3137,7 +3137,7 @@ export default class SettingsIndex extends Component {
                     {"label": (typeof this.context.displayComponents[i].repeaterLabel !== "undefined") ? this.context.displayComponents[i].repeaterLabel : "" },
                     {"name":(typeof this.context.displayComponents[i].repeaterName !== "undefined") ? this.context.displayComponents[i].repeaterName : "" },
                     {"type": "repeater"},
-                    {"instructions": (typeof this.context.displayComponents.repeaterInstructions !== "undefined") ? this.context.displayComponents[i].repeaterInstructions : "" },
+                    {"instructions": (typeof this.context.displayComponents[i].repeaterInstructions !== "undefined") ? this.context.displayComponents[i].repeaterInstructions : "" },
                     {"required":(typeof this.context.displayComponents[i].repeaterRequired !== "undefined") ? this.context.displayComponents[i].repeaterRequired : ""},
                     {"sub_fields": (this.context.displayComponents[i]["repeaterSubGroups"] !== "undefined") ? this.assignSubRepeaterData(i) : ""}
                 ]
