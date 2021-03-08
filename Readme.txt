@@ -2,8 +2,8 @@
 Contributors: smackcoders, smacksupport
 Requires at least: 5.0 
 Tested up to: 5.6
-Stable tag: 1.0.2
-Version: 1.0.2
+Stable tag: 1.0.3
+Version: 1.0.3
 Requires PHP: 5.2.4
 Author: smackcoders
 Author URI: http://profiles.wordpress.org/smackcoders/
@@ -101,6 +101,8 @@ We have group of fields that you can build the perfect content structure for you
 * Updated Documentation, Video Links in readme.
 = 1.0.2 =
 * Added : Single Group Field Support.
+= 1.0.3 =
+* Added : Repeater Field (Single) Support.
 
 == Upgrade Notice ==
 = 0.1 =
@@ -111,3 +113,6 @@ We have group of fields that you can build the perfect content structure for you
 * Upgrade now for latest updates.
 = 1.0.2 =
 * Upgrade now for latest updates.
+= 1.0.3 =
+* Upgrade now for latest updates.
+

@@ -16,7 +16,7 @@ class Plugin
 {
 	protected static $instance = null;
 	protected $pluginSlug = 'tools-engine';
-	protected $pluginVersion = '1.0.2';
+	protected $pluginVersion = '1.0.3';
 
 	public static function getInstance() {
 		if ( null == self::$instance ) {
