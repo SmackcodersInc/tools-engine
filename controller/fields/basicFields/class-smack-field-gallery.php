@@ -60,13 +60,15 @@ class SmackFieldGallery
 		}
 
 		if(!empty($smack_field_value)){
-			$smack_field_values = explode(',', $smack_field_value);
-
-			foreach($smack_field_values as $field_value){
-				$get_gallery_url = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $field_value");
+			$field_values = explode(',', $smack_field_value);
+			$get_gallery_url = [];
+			$smack_field_values = [];
+			foreach($field_values as $field_value){
+				$smack_field_values[] = intval($field_value);
+				$get_gallery_url[] = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $field_value");
 			}
 		}else{
-			$get_gallery_url = '';
+			$get_gallery_url = [];
 			$smack_field_values = [];
 		}
 
@@ -80,10 +82,12 @@ class SmackFieldGallery
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
 			'field_value' => $smack_field_values,
+			'image_source' => $get_gallery_url,
 			'field_instructions' => $smack_field_instructions,
 			'field_width' => $gallery_width,
 			'field_height' => $gallery_height,
 			'field_pagetype' => $page_type,
+			'file_types' => $gallery_file_types,
 		);
 
 		if($source == 'via_group'){

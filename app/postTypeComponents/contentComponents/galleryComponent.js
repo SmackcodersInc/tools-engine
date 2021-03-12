@@ -8,97 +8,232 @@ export default class GalleryComponent extends Component {
         super(props);
         this.state = {
             galleryFieldData: JSON.parse(this.props.galleryFieldParams),
-        }  
+        }
+        this.imageElement = "";
+        this.imageDiv = "";
+        this.imageSpan = "";
     }
+
+    componentDidMount() {
+        {(this.state.galleryFieldData.field_value.length > 0) ? 
+            this.displayGalleryImages() 
+            : ""             
+        }
+       
+    }
+
+    displayGalleryImages() {
+        for(var i = 0; i< this.state.galleryFieldData.field_value.length; i++) {
+            this.imageElement = document.createElement("img");
+            this.imageElement.setAttribute("src", this.state.galleryFieldData.image_source[i]);
+            this.imageElement.setAttribute('id','img'+ parseInt(this.state.galleryFieldData.field_value[i]));
+            this.imageElement.setAttribute('class','smackImg');
+            this.imageElement.style.paddingLeft = "10px";
+            this.imageElement.style.height = this.state.galleryFieldData.field_height;
+            this.imageElement.style.width = this.state.galleryFieldData.field_width;
+            this.imageDiv = document.createElement("div");
+            this.imageDiv.setAttribute('class','show-gallery');
+            this.imageDiv.setAttribute('id', 'gallery'+ parseInt(this.state.galleryFieldData.field_value[i]));
+            this.imageDiv.append(this.imageElement);
+            this.imageSpan = document.createElement("span");
+            this.imageSpan.setAttribute('class','delete');
+            this.imageSpan.setAttribute('id',parseInt(this.state.galleryFieldData.field_value[i]));
+            this.imageSpan.innerHTML = "×";
+            this.imageDiv.append(this.imageSpan);
+            document.getElementById(this.state.galleryFieldData.field_upload_id).append(this.imageDiv);
+            this.imageSpan.addEventListener('click', e => {
+                console.log("Event", e.target.id);
+                var imageTagId = 'img'+parseInt(e.target.id);
+                var galleryDivId = 'gallery'+parseInt(e.target.id);
+                var gallery_x = document.getElementById(galleryDivId);
+                var image_x = document.getElementById(imageTagId);
+                var image_span = document.getElementById(parseInt(e.target.id));
+                for(var j=0; j<this.state.galleryFieldData.field_value.length; j++) { 
+                    console.log("Gallery Field", this.state.galleryFieldData.field_value[j], j);
+                    console.log("Image Span Id", parseInt(e.target.id));                   
+                    if(this.state.galleryFieldData.field_value[j] == parseInt(e.target.id)) {
+                        console.log("Gallery Field Check", this.state.galleryFieldData.field_value[j], parseInt(e.target.id))
+                        this.state.galleryFieldData.field_value.splice(j,1);
+                        this.setState({galleryFieldData: this.state.galleryFieldData});
+                        console.log("Text Gallery Field Data", this.state.galleryFieldData.field_value);
+                        console.log("WP Media", wp.media);
+                    }
+                }
+                console.log("Gallery Image Span Div", gallery_x, image_x, image_span);                  
+                gallery_x.removeChild(image_x);
+                gallery_x.removeChild(image_span);
+                gallery_x.parentNode.removeChild(gallery_x);
+                // console.log("Gallery Frame", galleryFrame);                   
+            })
+            
+            // console.log("Image Span", imageSpan);
+            // console.log("Image Div", imageDiv); 
+        }       
+    }
+
 
     galleryRunUploader(event, test) {
         let galleryFrame
-        console.log('value', test.state.galleryFieldData.field_values);
-        var attachmentIds = test.state.galleryFieldData.field_values !== undefined ? test.state.galleryFieldData.field_values : [];
-        var attachmentUrl = test.state.galleryFieldData.field_values !== undefined ? test.state.galleryFieldData.field_values : [];
+        // console.log('Gallery Field Data', test.state.galleryFieldData);
+        console.log('value', test.state.galleryFieldData.field_value);
+        var attachmentIds = test.state.galleryFieldData.field_value !== undefined ? test.state.galleryFieldData.field_value : [];
+        var attachmentUrl = test.state.galleryFieldData.field_value !== undefined ? test.state.galleryFieldData.field_value : [];
+        var postNotInArray = (test.state.galleryFieldData.field_value.length > 0) ? test.state.galleryFieldData.field_value : [];
+        var imageType = ["image/jpg", "image/png"];
+        console.log("Post Not In Array", postNotInArray);
         event.preventDefault()
 
-        // If the media frame already exists, reopen it.
-        if (galleryFrame) {
-            galleryFrame.open()
-            return
-        }
-
+        // // If the media frame already exists, reopen it.
+        // if (galleryFrame) {
+        //     console.log("Gallery Opening");
+        //     galleryFrame.open()
+        //     return
+        // }
+        
+        console.log("Data", test.state.galleryFieldData.field_value);
         // Create a new media frame
-        galleryFrame = wp.media.frames.file_frame = wp.media({
-            title: 'Select',
+        // galleryFrame = wp.media.frames.file_frame = wp.media({
+
+
+        galleryFrame = null;
+        
+        galleryFrame = wp.media({
+            title: 'Add to Gallery',
             button: {
                 text: 'Select',
             },
-            multiple: true, // Set to true to allow multiple files to be selected  
-        })
-
+            multiple: true, // Set to true to allow multiple files to be selected 
+            library: {
+                // type: test.state.galleryFieldData.file_types,
+                type: imageType,
+                post__not_in: postNotInArray,
+                // post__not_in: (test.state.galleryFieldData.field_value.length > 0) ? test.state.galleryFieldData.field_value : []
+            },
+        });
+        console.log("WP Frame", wp.media.frames.items);
         galleryFrame.on('select', function() {
             // console.log('custom uploader', frame.state().get('selection').toJSON());
             //attachment = frame.state().get('selection').first().toJSON();
-
+            console.log("Gallery Frame Start", galleryFrame);
             var attachments = galleryFrame.state().get('selection').map( 
                 function( attachment ) {	
                     attachment.toJSON();
-                    attachmentUrl.push(attachment.attributes.id);
+                    test.setState({galleryFieldData: test.state.galleryFieldData});
                     return attachment;
                 }
             );
-                
-            if(attachmentUrl.length > 0){
+               
+            
+            console.log('attachments', attachments);
+            console.log("Data Inside Gallery Frame", test.state.galleryFieldData.field_value);
+            if(test.state.galleryFieldData.field_value.length > 0){
                 var arr = document.querySelectorAll('li');
                 arr.forEach((a) => {
-                    for(i=0;i<attachmentUrl.length;i++){
-                        if(a.getAttribute('data-id') == attachmentUrl[i]){
+                    for(i=0;i<test.state.galleryFieldData.field_value.length;i++){
+                        if(a.getAttribute('data-id') == parseInt(test.state.galleryFieldData.field_value[i])){
+                            console.log("list element", a);
                             a.style.display = "none";
                         }
                     }
                 })
             }
-            console.log('attachments', attachments);
+            
             for (var i=0; i<attachments.length; i++) {
+                console.log("Index", i);
 				
                 var galleryHeight = test.state.galleryFieldData.field_height;
                 var galleryWidth = test.state.galleryFieldData.field_width;
                 
-                var elem = document.createElement("img");
-                console.log('elem', elem);
-                elem.setAttribute("src", attachments[i].attributes.url);
-                elem.setAttribute('id','img'+ attachments[i].attributes.id);
-                elem.setAttribute('class','smackImg');
-                elem.style.paddingLeft = "10px";
-                elem.style.height = galleryHeight;
-                elem.style.width = galleryWidth;
+                this.imageElement = document.createElement("img");
+                // console.log('elem', elem);
+                this.imageElement.setAttribute("src", attachments[i].attributes.url);
+                this.imageElement.setAttribute('id','img'+ attachments[i].attributes.id);
+                this.imageElement.setAttribute('class','smackImg');
+                this.imageElement.style.paddingLeft = "10px";
+                this.imageElement.style.height = galleryHeight;
+                this.imageElement.style.width = galleryWidth;
 
-                var imgdiv = document.createElement("div");
-                imgdiv.setAttribute('class','show-gallery');
-                imgdiv.append(elem);
+                this.imageDiv = document.createElement("div");
+                this.imageDiv.setAttribute('class','show-gallery');
+                this.imageDiv.setAttribute('id', 'gallery'+ attachments[i].attributes.id);
+                this.imageDiv.append(this.imageElement);
+                
                
-                document.getElementById(test.state.galleryFieldData.field_upload_id).append(imgdiv);
+                // document.getElementById(test.state.galleryFieldData.field_upload_id).append(this.imageDiv);
 
-                var imgspan = document.createElement("span");
-                imgspan.setAttribute('class','delete');
-                imgspan.setAttribute('id', attachments[i].attributes.id);
-                imgspan.innerHTML = "×";
+                
+                this.imageSpan = document.createElement("span");
+                this.imageSpan.setAttribute('class','delete');
+                this.imageSpan.setAttribute('id', attachments[i].attributes.id);
+                this.imageSpan.innerHTML = "×";
+                this.imageDiv.append(this.imageSpan);
+                document.getElementById(test.state.galleryFieldData.field_upload_id).append(this.imageDiv);
+                console.log("Image Div This", this.imageElement);
+                console.log("Gallery Div This", this.imageDiv);
+                console.log("Span Div This", this.imageSpan);
+                this.imageSpan.addEventListener('click', e => {
+                    console.log("Event", e.target.id);
+                    var imageTagId = 'img'+parseInt(e.target.id);
+                    var galleryDivId = 'gallery'+parseInt(e.target.id);
+                    var gallery_x = document.getElementById(galleryDivId);
+                    var image_x = document.getElementById(imageTagId);
+                    var image_span = document.getElementById(parseInt(e.target.id));
+                    for(var j=0; j<test.state.galleryFieldData.field_value.length; j++) { 
+                        console.log("Gallery Field", test.state.galleryFieldData.field_value[j], j);
+                        console.log("Image Span Id", parseInt(e.target.id));                   
+                        if(test.state.galleryFieldData.field_value[j] == parseInt(e.target.id)) {
+                            console.log("Gallery Field Check", test.state.galleryFieldData.field_value[j], parseInt(e.target.id))
+                            test.state.galleryFieldData.field_value.splice(j,1);
+                            test.setState({galleryFieldData: test.state.galleryFieldData});
+                            console.log("Text Gallery Field Data", test.state.galleryFieldData.field_value);
+                            console.log("WP Media", wp.media);
+                        }
+                    }
+                    console.log("Gallery Image Span Div", gallery_x, image_x, image_span);                  
+                    gallery_x.removeChild(image_x);
+                    gallery_x.removeChild(image_span);
+                    gallery_x.parentNode.removeChild(gallery_x);
+                    // console.log("Gallery Frame", galleryFrame);                   
+                })
+                
+                
+                // this.imageSpan.setAttribute('onclick',this.doSomething()); // for FF
+                
 
-                imgspan.setAttribute('onclick','doSomething();'); // for FF
-                imgspan.onclick = function() {doSomething(
-                    console.log('chandini')
-                );}; // for IE
+                
+                //   this.imageSpan.addEventListener('click',this.deleteSelectedImage())
+                // this.imageSpan.onclick = function() {doSomething(
+                //     console.log('chandini')
+                // );}; // for IE
 
-               // imgspan.setAttribute('onclick', "deleteFunction()");
+               // this.imageSpan.setAttribute('onclick', "deleteFunction()");
                // var deleteElement = document.getElementsByClassName('delete'); // grab a reference to your element
-                //imgspan.addEventListener('click', this.deleteFunction()); // associate the function above with the click event
+                //this.imageSpan.addEventListener('click', this.deleteFunction()); // associate the function above with the click event
 
-                imgdiv.append(imgspan);
+                
 
                 attachmentIds.push(attachments[i].attributes.id);
 
-                console.log('attachmentIds before',attachmentIds );
+                // console.log('attachmentIds before',attachmentIds );
             }
 
-            
-            test.state.galleryFieldData.field_values = attachmentIds;
+
+                      
+                
+               
+                // var attachments = galleryFrame.state().get('selection').map( 
+                //     function( attachment ) {	
+                //         attachment.toJSON();
+                //         if(attachment.attributes.id === this.imageSpan.id) {
+                //             attachmentUrl.splice(0, attachment.attributes.id);
+                //         }
+                //         return attachment;
+                //     }
+                // );
+                
+                
+           
+            // test.state.galleryFieldData.field_values = attachmentIds;
             test.setState({galleryFieldData: test.state.galleryFieldData});
 
 
@@ -181,28 +316,35 @@ export default class GalleryComponent extends Component {
             // test.setState({galleryFieldData: test.state.galleryFieldData});
         });
 
-        // Finally, open the modal on click
-        galleryFrame.open()
+               // Finally, open the modal on click
+                galleryFrame.open()
     }
 
+    
+    handleSpanDelete = e => {
+        console.log("Handle Span Delete");
+        this.deleteSpan();
+    }            
+    
     deleteFunction(){
         console.log('inside delete function');
     }
 
     render() {
-        {console.log("Inside gallery Field")}
-
+        {console.log("Gallery Field Values Render", this.state.galleryFieldData)}
         return(
             (this.state.galleryFieldData.field_pagetype ==="post") ?
                 <div className="tools-engine mb-3" id="image">
                     <label style={{fontWeight: "bold"}} for="image">{this.state.galleryFieldData.field_label}</label><br></br>                
                     {(this.state.galleryFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.galleryFieldData.field_instructions}</p> : ""}
 
-                    <input type="hidden" id={this.state.galleryFieldData.field_hidden_id} name={this.state.galleryFieldData.field_name}  value={this.state.galleryFieldData.field_values} ></input> 
+                    <input type="hidden" id={this.state.galleryFieldData.field_hidden_id} name={this.state.galleryFieldData.field_name}  value={this.state.galleryFieldData.field_value} ></input> 
                     
-                    <div class="galleryAppend" id={this.state.galleryFieldData.field_upload_id} style={{height: "300px", border: "#EEEEEE solid 1px"}}></div>
+                    <div class="galleryAppend" id={this.state.galleryFieldData.field_upload_id} style={{height: "300px", border: "#EEEEEE solid 1px"}}>
+                        
+                    </div> 
                     
-                    <button className="image-button" style={{backgroundColor: "#00a699",color: "white"}} type="button" onClick={(event) => this.galleryRunUploader(event, this)}>Add to Gallery</button>               
+                    <button className="image-button" style={{backgroundColor: "#00a699",color: "white"}} type="button" onClick={(event) => { this.galleryRunUploader(event, this); }}>Add to Gallery</button>               
                     
                     
                     {/* {this.state.galleryFieldData.field_url === "" ?
