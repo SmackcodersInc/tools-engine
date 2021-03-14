@@ -8,6 +8,8 @@ export default class GalleryComponent extends Component {
         super(props);
         this.state = {
             galleryFieldData: JSON.parse(this.props.galleryFieldParams),
+            galleryFrame: '',
+            wpMediaOptions: '',
         }
         this.imageElement = "";
         this.imageDiv = "";
@@ -73,7 +75,7 @@ export default class GalleryComponent extends Component {
 
 
     galleryRunUploader(event, test) {
-        let galleryFrame
+        
         // console.log('Gallery Field Data', test.state.galleryFieldData);
         console.log('value', test.state.galleryFieldData.field_value);
         var attachmentIds = test.state.galleryFieldData.field_value !== undefined ? test.state.galleryFieldData.field_value : [];
@@ -83,38 +85,58 @@ export default class GalleryComponent extends Component {
         console.log("Post Not In Array", postNotInArray);
         event.preventDefault()
 
-        // // If the media frame already exists, reopen it.
-        // if (galleryFrame) {
-        //     console.log("Gallery Opening");
-        //     galleryFrame.open()
-        //     return
-        // }
+        // If the media frame already exists, reopen it.
+        if (test.state.galleryFrame) {
+            console.log("Gallery Opening");
+            test.state.galleryFrame.dispose()
+            test.state.wpMediaOptions =
+            {
+                title: 'Add to Gallery',
+                button: {
+                    text: 'Select',
+                },
+                multiple: true, // Set to true to allow multiple files to be selected 
+                frame: 'post',
+                library: {
+                    // type: test.state.galleryFieldData.file_types,
+                    type: 'image',
+                    post__not_in: test.state.galleryFieldData.field_value.map((excludeIds) => { return excludeIds }),
+                    // post__not_in: (test.state.galleryFieldData.field_value.length > 0) ? test.state.galleryFieldData.field_value : []
+                },
+            }
+            test.setState({wpMediaOptions: test.state.wpMediaOptions, galleryFrame: test.state.galleryFrame})
+            test.state.galleryFrame = wp.media(test.state.wpMediaOptions);
+            test.state.galleryFrame.open()
+            return
+        }
         
         console.log("Data", test.state.galleryFieldData.field_value);
         // Create a new media frame
         // galleryFrame = wp.media.frames.file_frame = wp.media({
-
-
-        galleryFrame = null;
-        
-        galleryFrame = wp.media({
-            title: 'Add to Gallery',
-            button: {
-                text: 'Select',
-            },
-            multiple: true, // Set to true to allow multiple files to be selected 
-            library: {
-                // type: test.state.galleryFieldData.file_types,
-                type: imageType,
-                post__not_in: postNotInArray,
-                // post__not_in: (test.state.galleryFieldData.field_value.length > 0) ? test.state.galleryFieldData.field_value : []
-            },
-        });
-        console.log("WP Frame", wp.media.frames.items);
-        galleryFrame.on('select', function() {
+        // test.state.galleryFrame.close()
+        this.state.wpMediaOptions =
+            {
+                title: 'Add to Gallery',
+                button: {
+                    text: 'Select',
+                },
+                multiple: true, // Set to true to allow multiple files to be selected 
+                library: {
+                    // type: test.state.galleryFieldData.file_types,
+                    type: 'image',
+                    exclude: test.state.galleryFieldData.field_value.map((excludeIds) => { return excludeIds }),
+                    // post__not_in: (test.state.galleryFieldData.field_value.length > 0) ? test.state.galleryFieldData.field_value : []
+                },
+            }
+        console.log("WP Media Options", test.state.wpMediaOptions);
+        test.setState({wpMediaOptions: test.state.wpMediaOptions, galleryFrame: test.state.galleryFrame});
+        test.state.galleryFrame = wp.media(test.state.wpMediaOptions);
+        var galleryFrame = test.state.galleryFrame;
+        // console.log("WP Frame", wp.media.frames.items);
+        test.state.galleryFrame.on('select', function() {
             // console.log('custom uploader', frame.state().get('selection').toJSON());
             //attachment = frame.state().get('selection').first().toJSON();
-            console.log("Gallery Frame Start", galleryFrame);
+            console.log("Gallery Frame Start", test.state.galleryFrame);
             var attachments = galleryFrame.state().get('selection').map( 
                 function( attachment ) {	
                     attachment.toJSON();
@@ -126,17 +148,17 @@ export default class GalleryComponent extends Component {
             
             console.log('attachments', attachments);
             console.log("Data Inside Gallery Frame", test.state.galleryFieldData.field_value);
-            if(test.state.galleryFieldData.field_value.length > 0){
-                var arr = document.querySelectorAll('li');
-                arr.forEach((a) => {
-                    for(i=0;i<test.state.galleryFieldData.field_value.length;i++){
-                        if(a.getAttribute('data-id') == parseInt(test.state.galleryFieldData.field_value[i])){
-                            console.log("list element", a);
-                            a.style.display = "none";
-                        }
-                    }
-                })
-            }
+            // if(test.state.galleryFieldData.field_value.length > 0){
+            //     var arr = document.querySelectorAll('li');
+            //     arr.forEach((a) => {
+            //         for(i=0;i<test.state.galleryFieldData.field_value.length;i++){
+            //             if(a.getAttribute('data-id') == parseInt(test.state.galleryFieldData.field_value[i])){
+            //                 console.log("list element", a);
+            //                 a.style.display = "none";
+            //             }
+            //         }
+            //     })
+            // }
             
             for (var i=0; i<attachments.length; i++) {
                 console.log("Index", i);
@@ -193,6 +215,20 @@ export default class GalleryComponent extends Component {
                     gallery_x.removeChild(image_x);
                     gallery_x.removeChild(image_span);
                     gallery_x.parentNode.removeChild(gallery_x);
+                    test.state.wpMediaOptions = {
+                            title: 'Add to Gallery',
+                            button: {
+                                text: 'Select',
+                            },
+                            multiple: true, // Set to true to allow multiple files to be selected 
+                            library: {
+                                // type: test.state.galleryFieldData.file_types,
+                                type: imageType,
+                                post__not_in: test.state.galleryFieldData.field_value,
+                                // post__not_in: (test.state.galleryFieldData.field_value.length > 0) ? test.state.galleryFieldData.field_value : []
+                            },
+                        }
+                    test.setState({wpMediaOptions: test.state.wpMediaOptions});
                     // console.log("Gallery Frame", galleryFrame);                   
                 })
                 
@@ -317,7 +353,7 @@ export default class GalleryComponent extends Component {
         });
 
                // Finally, open the modal on click
-                galleryFrame.open()
+                test.state.galleryFrame.open()
     }
 
     
