@@ -44,8 +44,11 @@ export default class WysiwygComponent extends Component {
         }
     }
 
-    displayWpEditor(editor, element) {
-        console.log("editor", editor);
+    
+
+
+
+        
         // console.log(window.wp.editor);
         // tinyMCE.init({
         //         mode : "none",
@@ -57,29 +60,24 @@ export default class WysiwygComponent extends Component {
         //         },
         //     });
         //     tinyMCE.execCommand('mceAddEditor', false, 'test');
-    
-            var el = element.createElement,
-                BlockControls = editor.BlockControls,
-                AlignmentToolbar = editor.AlignmentToolbar;
-        
-            function edit( props ) {
-                return [
-                    // Controls: (only visible when block is selected)
-                    el( BlockControls, { key: 'controls' },
-                        el( AlignmentToolbar, {
-                            value: props.align,
-                            onChange: function( nextAlign ) {
-                                props.setAttributes( { align: nextAlign } )
-                            }
-                        } )
-                    ),
-        
-                    // Block content: (with alignment as attribute)
-                    el( 'p', { key: 'text', style: { textAlign: props.align } },
-                        'Hello World!'
-                    ),
-                ];
-            }
+        displayWpEditor(editor_id) {
+            console.log("WP Editor", wp.editor);
+            wp.editor.initialize(
+                editor_id,
+                {
+                tinymce: {
+                    wpautop: true,
+                    plugins : 'charmap colorpicker compat3x directionality fullscreen hr image lists media paste tabfocus textcolor wordpress wpautoresize wpdialogs wpeditimage wpemoji wpgallery wplink wptextpattern wpview',
+                    toolbar1: 'bold italic underline strikethrough | bullist numlist | blockquote hr wp_more | alignleft aligncenter alignright | link unlink | fullscreen | wp_adv',
+                    toolbar2: 'formatselect alignjustify forecolor | pastetext removeformat charmap | outdent indent | undo redo | wp_help'
+                },
+                quicktags: true,
+                mediaButtons: true,
+                }
+            );
+            // Save id for removal later on
+            // active_editors.push(editor_id);
+
     }
 
     // returnHtml(){
@@ -100,9 +98,8 @@ export default class WysiwygComponent extends Component {
             //    <p dangerouslySetInnerHTML={{__html: this.state.siwygData}}/>
             // </div>  
             <div>
-                {/* <textarea id="test"></textarea> */}
-                <p></p>
-                <button type="button" class="btn btn-primary" onClick={(event) => { this.displayWpEditor(window.wp.editor, window.wp.element); }}>Primary </button>
+                <textarea id="test"></textarea>               
+                <button type="button" class="btn btn-primary" onClick={(event) => { this.displayWpEditor("test"); }}>Primary </button>
             </div>
         )
     }

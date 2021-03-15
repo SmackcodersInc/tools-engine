@@ -28,6 +28,7 @@ class PostView
 	{
 		add_action('wp_ajax_smack_posttype_based_filter',array($this,'smack_posttype_based_filter'));
 		add_action('wp_ajax_smack_taxo_based_filter',array($this,'smack_taxo_based_filter'));
+		add_action( 'admin_enqueue_scripts', array($this, 'load_admin_scripts'));		
 	}
 
 	/**
@@ -51,8 +52,13 @@ class PostView
 			self::$instance->doHooks();
 		}
 		return self::$instance;
-	}
+	}	
 
+	public function load_admin_scripts() {
+		// Do NOT load it on every admin page, create some logic to only load on your pages
+		 wp_enqueue_editor();		
+	}
+	
 	public static function doHooks(){
 		add_action('load-post.php',		array(self::$instance, 'startView'));
 		add_action('load-post-new.php',	array(self::$instance, 'startView'));

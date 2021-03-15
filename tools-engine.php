@@ -54,6 +54,8 @@ require_once(__DIR__.'/plugin.php');
 require_once(__DIR__.'/smack-theme-functions.php');
 require_once(__DIR__.'/smack-theme-code.php');
 
+require_once(__DIR__.'/controller/helper/tinymce.php');
+
 add_filter( 'page_row_actions', 'Smackcoders\\TOOLSENGINE\\remove_row_actions', 10, 2 );
 add_action('wp_ajax_smack_duplicate','Smackcoders\\TOOLSENGINE\\smack_duplicate');
 

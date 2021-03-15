@@ -11,6 +11,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	die;
 }
 
+
+wp_enqueue_editor();	
+
+
 class SmackFieldSiwyg
 {
 	protected static $instance = null;
@@ -22,8 +26,9 @@ class SmackFieldSiwyg
 		return self::$instance;
 	}
 
-	public function render_siwyg_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
 	
+	public function render_siwyg_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
+		// wp_enqueue_editor();
 		$siwyg_id = "tools-engine-" . $field['field_index'];
 
 		$siwyg_field_array = array(
