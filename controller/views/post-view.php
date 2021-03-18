@@ -1039,7 +1039,7 @@ class PostView
 			if (strpos($all_post_values, 'wp-smack-') !== false) {
 
 				if(!is_array($_POST[$all_post_values])){
-					
+
 					if ((strpos($_POST[$all_post_values], '[\"') !== false) || (strpos($_POST[$all_post_values], '[{\"url\":\"') !== false)) {
 						$result_array =  str_replace("\\" , '' , $_POST[$all_post_values]);
 						$result_array = json_decode($result_array, True);

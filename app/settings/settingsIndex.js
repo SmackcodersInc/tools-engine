@@ -3299,7 +3299,18 @@ export default class SettingsIndex extends Component {
                     onClick={(event)=>{
                         this.publish(); 
                     }}>
-                        {(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}
+                    <div className= "d-flex">
+                        <div className="mr-1">
+                            {(this.state.loading) && 
+                                <i
+                                    className="fa fa-spinner fa-spin"
+                                />
+                            }
+                        </div>
+                        <div>
+                            {(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}
+                        </div>
+                    </div>
                 </button>        
             </div> 
             : ""        

@@ -1,7 +1,6 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
 
-
 export default class TextComponent extends Component {
     static contextType = AppContext;
 

@@ -19,7 +19,7 @@ class SmackFieldHelper
 									$smackSelectInst, $smackCheckboxInst, $smackRadioButtonInst, $smackButtonGroupInst, $smackTrueFalseInst, 
 									$smackLinkInst, $smackPostObjectInst, $smackPageLinkInst, $smackRelationshipInst, $smackTaxonomyInst, $smackUserInst, 
 									$smackDateInst, $smackDateTimeInst, $smackTimeInst, $smackColorInst, 
-									$smackMessageInst, $smackGroupInst, $smackRepeaterInst;
+									$smackMessageInst, $smackGroupInst, $smackRepeaterInst,$smackGoogleMapInst;
 	
 	public static function getInstance() {
 		if ( null == self::$instance ) {
@@ -54,6 +54,7 @@ class SmackFieldHelper
 			self::$smackMessageInst = SmackFieldMessage::getInstance();
 			self::$smackGroupInst = SmackFieldGroup::getInstance();
 			self::$smackRepeaterInst = SmackFieldRepeater::getInstance();
+			self::$smackGoogleMapInst = SmackFieldGoogleMap::getInstance();
 		}
 		return self::$instance;
 	}
@@ -291,6 +292,9 @@ class SmackFieldHelper
 		}
 		if($field['type'] == 'checkbox'){
 			$field_result = self::$smackCheckboxInst->render_checkbox_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+		}
+		if($field['type'] == 'googlemap'){
+			$field_result = self::$smackGoogleMapInst->render_googlemap_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
 		}
 
 		if($field['type'] == 'postobject' || $field['type'] == 'pagelink' || $field['type'] == 'user'){
