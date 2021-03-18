@@ -125,6 +125,7 @@ export default class TextAreaComponent extends Component {
         return(
             (this.context.displayComponents[this.props.textAreaIndex] !== undefined) ?
             <div className="row border rounded mx-auto my-auto" id="text">
+                {console.log("Text Area")}
                 <div className="col-md-10 float-left nopadding"
                     style={{cursor: "pointer"}}
                     onClick={(event)=>{ 
@@ -475,6 +476,7 @@ export default class TextAreaComponent extends Component {
             :
             (this.context.displayComponents[this.props.groupFieldIndex] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length > 0) ?
             <div className="row border rounded mx-auto my-auto" id="text">
+                {console.log("Text Area Repeater")}
             <div className="col-md-10 float-left nopadding"
                 style={{cursor: "pointer"}}
                 onClick={(event)=>{ 
@@ -694,6 +696,7 @@ export default class TextAreaComponent extends Component {
             : 
             (this.context.displayComponents[this.props.repeaterFieldIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length > 0) ?
             <div className="row border rounded mx-auto my-auto" id="text">
+                {console.log("Repeater of Repeater")}
             <div className="col-md-10 float-left nopadding"
                 style={{cursor: "pointer"}}
                 onClick={(event)=>{ 
@@ -911,6 +914,6 @@ export default class TextAreaComponent extends Component {
                     : ""}
             </div>
             : ""
-       );
+        );
     }
 }
