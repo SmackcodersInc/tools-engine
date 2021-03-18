@@ -40,6 +40,7 @@ import MessageComponent  from './postTypeComponents/layoutComponents/messageComp
 import ModalComponent  from './components/modalComponents/modalComponent.js'
 import GroupComponent  from './postTypeComponents/layoutComponents/groupComponent.js'
 import RepeaterComponent  from './postTypeComponents/layoutComponents/repeaterComponent.js'
+import GoogleMapComponent from './postTypeComponents/jqueryComponents/googleMapComponent.js'
 
 document.addEventListener('DOMContentLoaded', function() {
     if((document.getElementById('root') !== null) && (document.getElementById('root').getAttribute("id") === "root"))  {
@@ -934,6 +935,33 @@ document.addEventListener('DOMContentLoaded', function() {
                     <AppProvider>
                         <OembedComponent 
                             oembedFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
+                        />
+                    </AppProvider>
+                            
+                </div>,
+    
+                document.getElementById(divTagNames[i].id) 
+            )     
+        }
+
+        if(divTagNames[i].id.includes("tools-engine-googlemap")) {
+            ReactDOM.render(
+                <div className='oembed-container'>
+                    <ToastContainer
+                        position='top-right'
+                        autoClose={4000}
+                        hideProgressBar
+                        newestOnTop
+                        closeOnClick
+                        rtl={false}
+                        pauseOnVisibilityChange
+                        draggable
+                        pauseOnHover
+                    />  
+                            
+                    <AppProvider>
+                        <GoogleMapComponent 
+                            googleMapFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
                         />
                     </AppProvider>
                             
