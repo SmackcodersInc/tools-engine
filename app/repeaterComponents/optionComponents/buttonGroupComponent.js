@@ -52,457 +52,200 @@ export default class ButtonGroupComponent extends Component {
 
     render() {
         return(
-            <div className="row border rounded mx-auto my-auto" id="text">
-                <div className="col-md-10 float-left nopadding"
-                    style={{cursor: "pointer"}}
-                    onClick={(event)=>{ 
-                        if(this.state.showSmartView) {
-                                this.setState({showSmartView: false})
-                                this.setState({showAdvancedView: false})
-                            }
-                            else {
-                                this.setState({showSmartView: true})
+            (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].length > 0) ?
+                <div className="row border rounded mx-auto my-auto" id="text">
+                    <div className="col-md-10 float-left nopadding"
+                        style={{cursor: "pointer"}}
+                        onClick={(event)=>{ 
+                            if(this.state.showSmartView) {
+                                    this.setState({showSmartView: false})
+                                    this.setState({showAdvancedView: false})
+                                }
+                                else {
+                                    this.setState({showSmartView: true})
+                                }
                             }
                         }
-                    }
-                > 
-                    <label className="nopadding" for="buttongroup"><i className="fa fa-object-group float-left ml-3 mr-3" aria-hidden="true"></i> <b>Button Group: {(this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupLabel"] !== undefined) ? this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupLabel"] : ""}</b></label><br></br>
-                </div>
-                <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
-                    {(!this.state.showSmartView) ?
-                        <i class="fa fa-caret-down px-2"
+                    > 
+                        <label className="nopadding" for="buttongroup"><i className="fa fa-object-group float-left ml-3 mr-3" aria-hidden="true"></i> <b>Button Group: {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterButtonGroupIndex]["buttonGroupLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterButtonGroupIndex]["buttonGroupLabel"] : ""}</b></label><br></br>
+                    </div>
+                    <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
+                        {(!this.state.showSmartView) ?
+                            <i class="fa fa-caret-down px-2"
+                                aria-hidden="true" 
+                                style={{cursor: "pointer"}}
+                                onClick={(event) => {
+                                                        this.setState({showSmartView: true});
+                                                    }
+                                        }
+                            ></i> :
+                            (this.state.showSmartView) ?
+                            <i class="fa fa-caret-up px-2"
+                                aria-hidden="true" 
+                                style={{cursor: "pointer"}}
+                                onClick={(event) => {
+                                                    this.setState({showSmartView: false, showAdvancedView: false});
+                                                    }
+                                        }
+                            ></i>
+                        : "" }
+                        <i className="fa fa-times-circle px-2"  
                             aria-hidden="true" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
-                                                    this.setState({showSmartView: true});
+                                                    this.deleteSubRepeaterCustomFields(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterButtonGroupIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterButtonGroupIndex].buttonGroupName, this.props.repeaterRepeaterIndex);
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].splice(this.props.repeaterRepeaterButtonGroupIndex, 1); 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
                                                 }
                                     }
-                        ></i> :
-                        (this.state.showSmartView) ?
-                        <i class="fa fa-caret-up px-2"
-                            aria-hidden="true" 
+                        />
+                        <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
-                                                this.setState({showSmartView: false, showAdvancedView: false});
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].splice(this.props.repeaterRepeaterButtonGroupIndex, 0, {"field_name": "buttongroup"}); 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
                                                 }
                                     }
+                        />
+                        <i class="fa fa-arrows px-2" 
+                            style={{cursor:"pointer"}}
+                            aria-hidden="true"
                         ></i>
-                    : "" }
-                    <i className="fa fa-times-circle px-2"  
-                        aria-hidden="true" 
-                        style={{cursor: "pointer"}}
-                        onClick={(event) => {
-                                                this.deleteCustomSubFields(this.context.displayRepeaterComponents[this.props.buttonGroupIndex].field_index, this.context.displayRepeaterComponents[this.props.buttonGroupIndex].buttonGroupName);
-                                                this.context.displayRepeaterComponents.splice(this.props.buttonGroupIndex, 1); 
-                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                            }
-                                }
-                    />
-                    {/* <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1"
-                        aria-hidden="true" 
-                        onClick={(event) => { 
-                                                if(this.state.showCloseField) { 
-                                                    this.setState({showCloseField: false}); 
-                                                } 
-                                                else { 
-                                                    this.setState({showCloseField: true}); 
-                                                } 
-                                                (this.state.showButtonGroupComponentFields) ? 
-                                                    this.setState({showButtonGroupComponentFields: false}) : 
-                                                    this.setState({showButtonGroupComponentFields: true})
-                                            }
-                                } 
-                    /> */}
-                    <i className="fa fa-clone px-2" 
-                        style={{cursor: "pointer"}}
-                        onClick={(event) => {
-                                                this.context.displayRepeaterComponents.splice(this.props.buttonGroupIndex, 0, {"field_name": "buttongroup"}); 
-                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                            }
-                                }
-                    />
-                </div>
-                <br></br>
-                {/* <input className="form-control" 
-                        type="text" 
-                        id="buttongroup" 
-                        name="buttongroup" 
-                        style={{display: (this.state.showButtonGroupComponentFields) ? "none" : "block"}} 
-                />
-                {(this.state.showButtonGroupComponentFields) ? */}
-                {(this.state.showSmartView) ?
-                <div className="container bg-light justify-content-md-center mt-2 pt-3">
-                    <div className="text-center ">
-                        <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="buttongrouplabel"><b>Field Label</b></label>
-                            <input 
-                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                type="text" 
-                                id="buttongrouplabel" 
-                                name="buttongrouplabel"
-                                placeholder="Field Label"
-                                value={ this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupLabel"] } 
-                                onChange={(event) =>    { 
-                                                            this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupLabel"] = event.target.value;
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); 
-                                                        }
-                                        }
-                            />
-                            <br></br>
-                        </div>
-                        <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="buttongroupname"><b>Field Name</b></label>
-                            <input 
-                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                type="text" 
-                                id="buttongroupname" 
-                                name="buttongroupname"
-                                placeholder="Field Name"
-                                value={ this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupName"] } 
-                                onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupName"]);
-                                    if(this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupName"] === "" || this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupName"] === undefined) {
-                                        this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupName"] = this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupLabel"].toLowerCase().replace(/ /g,"_");
-                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                    }
-                                }}
-                                onChange={(event) =>    {
-                                                            this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupName"] = event.target.value; 
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); 
-                                                        }
-                                        }
-                            />
-                            <br></br>
-                        </div>
-                        <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="buttongrouprequired"><b>Mandatory</b></label>
-                            <input 
-                                className="mt-1 ml-2"
-                                type="checkbox" 
-                                id="buttongrouprequired" 
-                                name="buttongrouprequired"
-                                checked={ this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupRequired"] } 
-                                onClick={(event)=>  { 
-                                                        this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupRequired"] = event.target.checked; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents);
-                                                    }
-                                        } 
-                            />
-                            <br></br>
-                        </div> 
-                        <span>------------------Advanced </span>
-                            {(!this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                            : (this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                            : ""}
-                        <span>--------------------</span>
                     </div>
-                </div>
-                : "" }
-                {(this.state.showAdvancedView) ? 
-                <div className="container bg-light">
-                    <div className="row justify-content-md-center">
-                        <div className="col-md-12 text-center">
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="buttongroupinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
-                                <textarea 
-                                    className="form-control col-md-8" 
-                                    id="buttongroupinstructions" 
-                                    name="buttongroupinstructions" 
-                                    rows="4" 
-                                    cols="25"
-                                    value = { this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupInstructions"] } 
-                                    onChange={(event)=>  { 
-                                                            this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupInstructions"] = event.target.value; 
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); 
-                                                        }
-                                            } 
-                                />
-                                <br></br>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Choices</b></label>
-                                <textarea 
-                                    className="form-control col-md-8"
-                                    id="buttongroupTextarea" 
-                                    rows="3"
-                                    value={ this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupChoices"] } 
-                                    placeholder="Enter each choice on a new line."
-                                    onChange={(event)=>{ 
-                                                            this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupChoices"] = event.target.value;
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                            console.log("Display Components", this.context.displayRepeaterComponents);
-                                                        }
-                                            }
-                                />                           
-                            </div>
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null?</b></label> 
-                                <div className="col-md-8 mx-auto my-auto">
-                                    <label className="switch">
-                                        <input 
-                                            type="checkbox"
-                                            checked={ this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupAllowNull"] } 
-                                            onClick={(event)=>  {
-                                                                    this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupAllowNull"] = event.target.checked; 
-                                                                    console.log("Display Components", this.context.displayRepeaterComponents);
-                                                                    if(event.target.checked){
-                                                                        this.setState({allowNullButtonGroup: "yes"});  
-                                                                    } 
-                                                                    else {
-                                                                        this.setState({allowNullButtonGroup: "no"}); 
-                                                                    } 
+                    <br></br>
+               
+                    {(this.state.showSmartView) ?
+                        <div className="container bg-light justify-content-md-center mt-2 pt-3">
+                            <div className="text-center ">
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="buttongrouplabel"><b>Field Label</b></label>
+                                    <input 
+                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                        type="text" 
+                                        id="buttongrouplabel" 
+                                        name="buttongrouplabel"
+                                        placeholder="Field Label"
+                                        value={ this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterButtonGroupIndex]["buttonGroupLabel"] } 
+                                        onChange={(event) =>    { 
+                                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterButtonGroupIndex]["buttonGroupLabel"] = event.target.value;
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                 }
-                                                    }
-                                        />
-                                        <span className="slider" style={{textAlign: (this.state.allowNullButtonGroup == "yes") ? "left" : "right"}}>{this.state.allowNullButtonGroup}</span>  
-                                    </label>
+                                                }
+                                    />
+                                    <br></br>
                                 </div>
-                            </div> */}
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
-                                <input 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                    type="text" 
-                                    id="defaultvalue"
-                                    value={ this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupDefaultValue"] } 
-                                    onChange={(event) => {
-                                                            this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupDefaultValue"] = event.target.value; 
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                            console.log("Display Components", this.context.displayRepeaterComponents);
-                                                        }
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="buttongroupname"><b>Field Name</b></label>
+                                    <input 
+                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                        type="text" 
+                                        id="buttongroupname" 
+                                        name="buttongroupname"
+                                        placeholder="Field Name"
+                                        value={ this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterButtonGroupIndex]["buttonGroupName"] } 
+                                        onClick = {(event) => {
+                                            console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterButtonGroupIndex]["buttonGroupName"]);
+                                            if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterButtonGroupIndex]["buttonGroupName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterButtonGroupIndex]["buttonGroupName"] === undefined) {
+                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterButtonGroupIndex]["buttonGroupName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterButtonGroupIndex]["buttonGroupLabel"].toLowerCase().replace(/ /g,"_");
+                                                this.context.setDisplayComponents(this.context.displayComponents);
                                             }
-                            />                                   
-                            </div>
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Layout</b></label><br></br>                                    
-                                    <input
-                                        type="radio" 
-                                        className="mt-1 ml-2"
-                                        id="horizontalbuttongroup"  
-                                        value="horizontalbuttongroup" 
-                                        checked={ this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupLayoutHorizontal"] } 
-                                        onClick={(event)=>  { 
-                                                                if(event.target.checked) {
-                                                                    this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupLayoutHorizontal"] = event.target.checked;
-                                                                    this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupLayoutVertical"] = false;
-                                                                    this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupLayout"] =  [   
-                                                                        {"vertical": this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupLayoutVertical"]},
-                                                                        {"horizontal": this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupLayoutHorizontal"]},
-                                                                    ]
-                                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                    console.log("Display Components", this.context.displayRepeaterComponents);
+                                        }}
+                                        onChange={(event) =>    {
+                                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterButtonGroupIndex]["buttonGroupName"] = event.target.value; 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                 }
-                                                            } }                                                   
-                                    />
-                                    <label for="horizontalbuttongroup">Horizontal</label>
-                                    <input 
-                                        type="radio"
-                                        className="mt-1 ml-2" 
-                                        id="verticalbuttongroup" 
-                                        value="verticalbuttongroup" 
-                                        checked={ this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupLayoutVertical"] } 
-                                        onClick={(event)=>  { 
-                                                                if(event.target.checked) {
-                                                                    this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupLayoutHorizontal"] = false;
-                                                                    this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupLayoutVertical"] = event.target.checked;
-                                                                    this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupLayout"] =  [   
-                                                                        {"vertical": this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupLayoutVertical"]},
-                                                                        {"horizontal": this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupLayoutHorizontal"]},
-                                                                    ]
-                                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                    console.log("Display Components", this.context.displayRepeaterComponents);
-                                                                }
-                                                            } }                                                   
-                                    />
-                                    <label for="verticalbuttongroup">Vertical</label>
-                                
-                            </div> */}
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
-                                    <input 
-                                        type="radio" 
-                                        className="mt-1 ml-2"
-                                        id="valuebuttongroup"  
-                                        value="valuebuttongroup" 
-                                        checked={ this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueValue"] } 
-                                        onClick={(event) => { 
-                                                                if(event.target.checked) {
-                                                                    this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueValue"] = event.target.checked;
-                                                                    this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueLabel"] = false;  
-                                                                    this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueBothArray"] = false; 
-                                                                    this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupReturnValue"] =  [   
-                                                                        {"value": this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueValue"]},
-                                                                        {"label": this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueLabel"]},
-                                                                        {"bothArray": this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueBothArray"]}
-                                                                    ]
-                                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);                                                                                                                                            
-                                                                    console.log("Display Components", this.context.displayRepeaterComponents);                                                                         
-                                                                } 
-                                                            }
-                                                } 
-                                    />
-                                    <label for="valuebuttongroup">Value</label>
-                                    <input 
-                                        type="radio" 
-                                        className="mt-1 ml-2"
-                                        id="idbuttongroup"  
-                                        value="idbuttongroup" 
-                                        checked={ this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueLabel"] } 
-                                        onClick={(event) => { 
-                                                                if(event.target.checked) { 
-                                                                    this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueValue"] = false;
-                                                                    this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueLabel"] = event.target.checked;  
-                                                                    this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueBothArray"] = false;
-                                                                    this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupReturnValue"] =  [   
-                                                                        {"value": this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueValue"]},
-                                                                        {"label": this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueLabel"]},
-                                                                        {"bothArray": this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueBothArray"]}
-                                                                    ]
-                                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                    console.log("Display Components", this.context.displayRepeaterComponents); 
-                                                                } 
-                                                            }
                                                 }
                                     />
-                                    <label for="idbuttongroup">Label</label>
+                                    <br></br>
+                                </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="buttongrouprequired"><b>Mandatory</b></label>
                                     <input 
-                                        type="radio" 
                                         className="mt-1 ml-2"
-                                        id="botharraybuttongroup"  
-                                        value="botharraybuttongroup"  
-                                        checked={ this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueBothArray"] } 
-                                        onClick={(event) => { 
-                                                                if(event.target.checked) { 
-                                                                    this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueValue"] = false;
-                                                                    this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueLabel"] = false;  
-                                                                    this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueBothArray"] = event.target.checked;
-                                                                    this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupReturnValue"] =  [   
-                                                                        {"value": this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueValue"]},
-                                                                        {"label": this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueLabel"]},
-                                                                        {"bothArray": this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueBothArray"]}
-                                                                    ]
-                                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                                                                    console.log("Display Components", this.context.displayRepeaterComponents);
-                                                                }                                                          
-                                                            }
-                                                }
-                                    />
-                                    <label for="botharraybuttongroup">Both (Array)</label>
-                            </div> */}
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
-                                <div className="col-md-8 mx-auto my-auto">
-                                <label className="switch">
-                                    <input 
                                         type="checkbox" 
-                                        checked = { this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupConditionalLogic"] }
-                                        onClick={(event)=>{
-                                                            this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupConditionalLogic"] = event.target.checked; 
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                            if(event.target.checked){
-                                                                this.setState({conditionalLogic: "yes"});                                                                   
-                                                            } else {
-                                                                this.setState({conditionalLogic: "no"}); 
-                                                            } 
-                                                        }
-                                                }
+                                        id="buttongrouprequired" 
+                                        name="buttongrouprequired"
+                                        checked={ this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterButtonGroupIndex]["buttonGroupRequired"] } 
+                                        onClick={(event)=>  { 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterButtonGroupIndex]["buttonGroupRequired"] = event.target.checked; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                            }
+                                                } 
                                     />
-                                    <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>  
-                                </label>
-                                </div>
+                                    <br></br>
+                                </div> 
+                                <span>------------------Advanced </span>
+                                    {(!this.state.showAdvancedView) ?
+                                        <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                    : (this.state.showAdvancedView) ?
+                                        <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                                    : ""}
+                                <span>--------------------</span>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
-                                    <div className="col-md-8 d-flex">
-                                        <div className="ml-2">
-                                            <label className="border mb-0">width</label>
-                                                <input className="form-control" 
-                                                        type="number" 
-                                                        id="buttongroupwrapperattributeswidth" 
-                                                        name="buttongroupwrapperattributeswidth" 
-                                                        value={ this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesWidth"] } 
-                                                        onChange={(event)=> { 
-                                                                                this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesWidth"] =event.target.value; 
-                                                                                this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributes"] =  [   
-                                                                                    {"width": this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesWidth"]},
-                                                                                    {"class": this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesClass"]},
-                                                                                    {"id": this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesId"]}
-                                                                                ]
-                                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                                            }
-                                                                }
-                                                />
-                                            <label className="border mb-0 ">%</label><br></br>
-                                        </div>
-                                        <div className="ml-2">
-                                            <label className="border mb-0">class</label>
-                                                <input className="form-control" 
-                                                        type="text" 
-                                                        id="buttongroupwrapperattributesclass" 
-                                                        name="buttongroupwrapperattributesclass" 
-                                                        value={this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesClass"]}
-                                                        onChange={(event)=> { 
-                                                                                this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesClass"] = event.target.value; 
-                                                                                this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributes"] =  [   
-                                                                                    {"width": this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesWidth"]},
-                                                                                    {"class": this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesClass"]},
-                                                                                    {"id": this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesId"]}
-                                                                                ]
-                                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                                console.log("Display Components", this.context.displayRepeaterComponents);                                                                                    
-                                                                            }
-                                                                }
-                                                />
-                                                <br></br>
-                                        </div>
-                                        <div className="ml-2">
-                                            <label className="border mb-0">id</label>
-                                                <input className="form-control" 
-                                                        type="text" 
-                                                        id="buttongroupwrapperattributesid" 
-                                                        name="buttongroupwrapperattributesid"
-                                                        value={this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesId"]} 
-                                                        onChange={(event)=> { 
-                                                                                this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesId"] =event.target.value;
-                                                                                this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributes"] =  [   
-                                                                                    {"width": this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesWidth"]},
-                                                                                    {"class": this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesClass"]},
-                                                                                    {"id": this.context.displayRepeaterComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesId"]}
-                                                                                ]
-                                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                                            }
-                                                                }
-                                                />
-                                        </div>
-                                    </div>
-                            </div>  */}
-                            {/* <button 
-                                    type="button" 
-                                    style={{backgroundColor: "#00a699",color: "white"}}
-                                    className="btn btn-light btn-sm border float-right text-center" 
-                                    onClick={(event)=>  { 
-                                                            this.setState({ showCloseField: false}); 
-                                                            (this.state.showButtonGroupComponentFields) ? 
-                                                                this.setState({showButtonGroupComponentFields: false}) : 
-                                                                this.setState({showButtonGroupComponentFields: true}); 
-                                                        }
-                                            } 
-                            >   
-                            Close Field
-                            </button>   */}
-                        </div>         
+                        </div>
+                    : "" }
+                    {(this.state.showAdvancedView) ? 
+                    <div className="container bg-light">
+                        <div className="row justify-content-md-center">
+                            <div className="col-md-12 text-center">
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label for="buttongroupinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                    <textarea 
+                                        className="form-control col-md-8" 
+                                        id="buttongroupinstructions" 
+                                        name="buttongroupinstructions" 
+                                        rows="4" 
+                                        cols="25"
+                                        value = { this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterButtonGroupIndex]["buttonGroupInstructions"] } 
+                                        onChange={(event)=>  { 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterButtonGroupIndex]["buttonGroupInstructions"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                                console.log("Display Components", this.context.displayComponents); 
+                                                            }
+                                                } 
+                                    />
+                                    <br></br>
+                                </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Choices</b></label>
+                                    <textarea 
+                                        className="form-control col-md-8"
+                                        id="buttongroupTextarea" 
+                                        rows="3"
+                                        value={ this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterButtonGroupIndex]["buttonGroupChoices"] } 
+                                        placeholder="Enter each choice on a new line."
+                                        onChange={(event)=>{ 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterButtonGroupIndex]["buttonGroupChoices"] = event.target.value;
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                            }
+                                                }
+                                    />                           
+                                </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
+                                    <input 
+                                        className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                        type="text" 
+                                        id="defaultvalue"
+                                        value={ this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterButtonGroupIndex]["buttonGroupDefaultValue"] } 
+                                        onChange={(event) => {
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterButtonGroupIndex]["buttonGroupDefaultValue"] = event.target.value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                            }
+                                                }
+                                />                                   
+                                </div>
+                            </div>         
+                        </div>
                     </div>
-                </div>
                 :""}
-            </div>  
+            </div>
+            : "" 
         );
     }
 }
