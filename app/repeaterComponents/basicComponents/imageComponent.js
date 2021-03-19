@@ -71,21 +71,24 @@ export default class ImageComponent extends Component {
     }
 
     componentDidMount(){
-        if(this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageArray"] == undefined){
-            this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageArray"] = true; 
-            this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageUrl"] = false; 
-            this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageId"] = false; 
-            this.context.displayRepeaterComponents[this.props.imageIndex]["imageReturnFormat"] = [
-                { "imageArray": this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageArray"] },
-                { "imageUrl": this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageUrl"] },
-                { "imageId": this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageId"] }
-            ]
-            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+        if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].length > 0) {
+            if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageArray"] == undefined){
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageArray"] = true; 
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageUrl"] = false; 
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageId"] = false; 
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["imageReturnFormat"] = [
+                    { "imageArray": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageArray"] },
+                    { "imageUrl": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageUrl"] },
+                    { "imageId": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageId"] }
+                ]
+                this.context.setDisplayComponents(this.context.displayComponents);
+            }
         }
     }
 
     render() {
         return(
+            (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].length > 0) ?
             <div className="row border rounded mx-auto my-auto" id="text">
                     <div className="col-md-10 float-left nopadding"
                         style={{cursor: "pointer"}}
@@ -99,7 +102,7 @@ export default class ImageComponent extends Component {
                             }
                         }
                     }>
-                        <label className="nopadding" for="image"><i className="fa fa-picture-o float-left ml-3 mr-3" aria-hidden="true"></i> <b>Image: {(this.context.displayRepeaterComponents[this.props.imageIndex]["imageLabel"] !== undefined) ? this.context.displayRepeaterComponents[this.props.imageIndex]["imageLabel"] : ""}</b></label><br></br>
+                        <label className="nopadding" for="image"><i className="fa fa-picture-o float-left ml-3 mr-3" aria-hidden="true"></i> <b>Image: {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["imageLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["imageLabel"] : ""}</b></label><br></br>
                     </div>
                     <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                         {(!this.state.showSmartView) ?
@@ -125,45 +128,26 @@ export default class ImageComponent extends Component {
                             aria-hidden="true" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
-                                                this.deleteCustomSubFields(this.context.displayRepeaterComponents[this.props.imageIndex].field_index, this.context.displayRepeaterComponents[this.props.imageIndex].imageName);
-                                                this.context.displayRepeaterComponents.splice(this.props.imageIndex, 1); 
-                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                this.deleteSubRepeaterCustomFields(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex].imageName, this.props.repeaterRepeaterFieldIndex);
+                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].splice(this.props.repeaterRepeaterImageIndex, 1); 
+                                                this.context.setDisplayComponents(this.context.displayComponents);
                                             }
                                     }
                         ></i>
-                        {/* <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
-                            aria-hidden="true" 
-                            onClick={(event) => { 
-                                                    if(this.state.showCloseField) { 
-                                                        this.setState({showCloseField: false}); 
-                                                    } 
-                                                    else { 
-                                                        this.setState({showCloseField: true}); 
-                                                    } 
-                                                    (this.state.showImageComponentFields) ? 
-                                                        this.setState({showImageComponentFields: false}) : 
-                                                        this.setState({showImageComponentFields: true})
-                                                }
-                                    } 
-                        ></i> */}
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
-                                                this.context.displayRepeaterComponents.splice(this.props.imageIndex, 0, {"field_name": "image"}); 
-                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].splice(this.props.repeaterRepeaterImageIndex, 0, {"field_name": "image"}); 
+                                                this.context.setDisplayComponents(this.context.displayComponents);
                                             }
                                     }
                         ></i>
+                        <i class="fa fa-arrows px-2" 
+                            style={{cursor:"pointer"}}
+                            aria-hidden="true"
+                        ></i>
                     </div>
                 <br></br>
-                {/* <input 
-                    className="form-control" 
-                    type="text" 
-                    id="image" 
-                    name="image" 
-                    style={{display: (this.state.showImageComponentFields) ? "none" : "block"}} 
-                />
-                {(this.state.showImageComponentFields) ? */}
                 {(this.state.showSmartView) ?
                 <div className="container bg-light justify-content-md-center mt-2 pt-3">
                     <div className="text-center">
@@ -175,11 +159,11 @@ export default class ImageComponent extends Component {
                                 id="imagelabel" 
                                 name="imagelabel"
                                 placeholder="Field Label"
-                                value={this.context.displayRepeaterComponents[this.props.imageIndex]["imageLabel"] } 
+                                value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["imageLabel"] } 
                                 onChange={(event) => {
-                                                        this.context.displayRepeaterComponents[this.props.imageIndex]["imageLabel"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["imageLabel"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -192,18 +176,18 @@ export default class ImageComponent extends Component {
                                 id="imagename" 
                                 placeholder="Field Name"
                                 name="imagename" 
-                                value={this.context.displayRepeaterComponents[this.props.imageIndex]["imageName"] } 
+                                value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["imageName"] } 
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayRepeaterComponents[this.props.imageIndex]["imageName"]);
-                                    if(this.context.displayRepeaterComponents[this.props.imageIndex]["imageName"] === "" || this.context.displayRepeaterComponents[this.props.imageIndex]["imageName"] === undefined) {
-                                        this.context.displayRepeaterComponents[this.props.imageIndex]["imageName"] = this.context.displayRepeaterComponents[this.props.imageIndex]["imageLabel"].toLowerCase().replace(/ /g,"_");
-                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                    console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["imageName"]);
+                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["imageName"] === "" || this.context.displayComponents["imageName"] === undefined) {
+                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["imageName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["imageLabel"].toLowerCase().replace(/ /g,"_");
+                                        this.context.setDisplayComponents(this.context.displayComponents);[this.props.imageIndex]
                                     }
                                 }}
                                 onChange={(event) => {
-                                                        this.context.displayRepeaterComponents[this.props.imageIndex]["imageName"] = event.target.value;
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["imageName"] = event.target.value;
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -215,11 +199,11 @@ export default class ImageComponent extends Component {
                                 className="mt-1 ml-2"
                                 id="imagerequired" 
                                 name="imagerequired" 
-                                value={this.context.displayRepeaterComponents[this.props.imageIndex]["imageRequired"] } 
+                                checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["imageRequired"] } 
                                 onClick={(event)=>{ 
-                                                    this.context.displayRepeaterComponents[this.props.imageIndex]["imageRequired"] = event.target.checked; 
-                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                    console.log("Display Components", this.context.displayRepeaterComponents);
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["imageRequired"] = event.target.checked; 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
                                         } 
                             /><br></br>
@@ -244,11 +228,11 @@ export default class ImageComponent extends Component {
                                     className="form-control col-md-8" 
                                     id="imageinstructions" 
                                     name="imageinstructions" rows="4" cols="25"
-                                    value={this.context.displayRepeaterComponents[this.props.imageIndex]["imageInstructions"] } 
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["imageInstructions"] } 
                                     onChange={(event)=>{ 
-                                                        this.context.displayRepeaterComponents[this.props.imageIndex]["imageInstructions"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["imageInstructions"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -261,20 +245,20 @@ export default class ImageComponent extends Component {
                                         className="mx-auto my-auto"
                                         id="imagearrayreturnvalue" 
                                         value="imagearrayreturnvalue" 
-                                        checked={(this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageArray"] == undefined) ? true : this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageArray"] } 
+                                        checked={(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageArray"] == undefined) ? true : this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageArray"] } 
                                         onClick={(event) => { 
                                                             if(event.target.checked){
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageArray"] = event.target.checked; 
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageUrl"] = false; 
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageId"] = false; 
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["imageReturnFormat"] = [
-                                                                    { "imageArray": this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageArray"] },
-                                                                    { "imageUrl": this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageUrl"] },
-                                                                    { "imageId": this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageId"] }
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageArray"] = event.target.checked; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageUrl"] = false; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageId"] = false; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["imageReturnFormat"] = [
+                                                                    { "imageArray": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageArray"] },
+                                                                    { "imageUrl": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageUrl"] },
+                                                                    { "imageId": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageId"] }
                                                                 ]
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 }
                                     />
@@ -285,20 +269,20 @@ export default class ImageComponent extends Component {
                                     className="mx-auto my-auto"
                                     id="imageurlreturnvalue" 
                                     value="imageurlreturnvalue"
-                                    checked={this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageUrl"]}
+                                    checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageUrl"]}
                                     onClick={(event) => { 
                                                             if(event.target.checked) { 
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageUrl"] = event.target.checked; 
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageId"] = false; 
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageArray"] = false; 
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["imageReturnFormat"] = [
-                                                                    { "imageArray": this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageArray"] },
-                                                                    { "imageUrl": this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageUrl"] },
-                                                                    { "imageId": this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageId"] }
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageUrl"] = event.target.checked; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageId"] = false; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageArray"] = false; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["imageReturnFormat"] = [
+                                                                    { "imageArray": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageArray"] },
+                                                                    { "imageUrl": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageUrl"] },
+                                                                    { "imageId": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageId"] }
                                                                 ]
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             } 
                                 />
@@ -309,21 +293,22 @@ export default class ImageComponent extends Component {
                                     className="mx-auto my-auto"
                                     id="imageidarrayreturnvalue" 
                                     value="imageidarrayreturnvalue"
-                                    checked={this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageId"]} 
+                                    checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageId"]} 
                                     onClick={(event) => { 
                                                         if(event.target.checked){
-                                                            this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageId"] = event.target.checked; 
-                                                            this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageArray"] = false; 
-                                                            this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageUrl"] = false; 
-                                                            this.context.displayRepeaterComponents[this.props.imageIndex]["imageReturnFormat"] = [
-                                                                { "imageArray": this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageArray"] },
-                                                                { "imageUrl": this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageUrl"] },
-                                                                { "imageId": this.context.displayRepeaterComponents[this.props.imageIndex]["radiobuttonImageId"] }
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageId"] = event.target.checked; 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageArray"] = false; 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageUrl"] = false; 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["imageReturnFormat"] = [
+                                                                { "imageArray": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageArray"] },
+                                                                { "imageUrl": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageUrl"] },
+                                                                { "imageId": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["radiobuttonImageId"] }
                                                             ]
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                         }
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
+
                                             } 
                                 />
                                 <label for="imageidarrayreturnvalue" className="mx-auto my-auto">Image id</label>
@@ -334,358 +319,37 @@ export default class ImageComponent extends Component {
                                     <Select 
                                         className="text-align-left select"
                                         options={this.optionsImagePreviewSize} 
-                                        value={this.context.displayRepeaterComponents[this.props.imageIndex]["imagePreviewSize"] }
+                                        value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["imagePreviewSize"] }
                                         onChange={(value) => { 
-                                                            this.context.displayRepeaterComponents[this.props.imageIndex]["imagePreviewSize"] = value; 
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); }}>
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["imagePreviewSize"] = value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents); }}>
                                     </Select>
                                 </div>
                             </div>
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Library</b></label><br></br>
-                                <input 
-                                    type="radio" 
-                                    className="mt-1 ml-2"
-                                    id="libraryall" 
-                                    value="libraryall" 
-                                    checked={this.context.displayRepeaterComponents[this.props.imageIndex]["libraryAll"]} 
-                                    onClick={(event)=>{ 
-                                                        if(event.target.checked) { 
-                                                            this.context.displayRepeaterComponents[this.props.imageIndex]["libraryAll"] = event.target.checked; 
-                                                            this.context.displayRepeaterComponents[this.props.imageIndex]["libararyUploadtoPost"] = false;
-                                                            this.context.displayRepeaterComponents[this.props.imageIndex]["imageLibrary"] = [
-                                                                { "all": this.context.displayRepeaterComponents[this.props.imageIndex]["libraryAll"] },
-                                                                { "uploadedToPost": this.context.displayRepeaterComponents[this.props.imageIndex]["libararyUploadtoPost"] }
-                                                            ]
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                                                        } 
-                                                        console.log("Display Components", this.context.displayRepeaterComponents);  
-                                                    }
-                                            }
-                                />
-                                <label for="libraryall">All</label>
-
-                                <input 
-                                    type="radio" 
-                                    className="mt-1 ml-2"
-                                    id="libraryall" 
-                                    value="libraryall"
-                                    checked={this.context.displayRepeaterComponents[this.props.imageIndex]["libararyUploadtoPost"]} 
-                                    onClick={(event)=>{ 
-                                                        if(event.target.checked) { 
-                                                            this.context.displayRepeaterComponents[this.props.imageIndex]["libararyUploadtoPost"] = event.target.value; 
-                                                            this.context.displayRepeaterComponents[this.props.imageIndex]["libraryAll"] = false;
-                                                            this.context.displayRepeaterComponents[this.props.imageIndex]["imageLibrary"] = [
-                                                                { "all": this.context.displayRepeaterComponents[this.props.imageIndex]["libraryAll"] },
-                                                                { "uploadedToPost": this.context.displayRepeaterComponents[this.props.imageIndex]["libararyUploadtoPost"] }
-                                                            ]
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                                                        }
-                                                        console.log("Display Components", this.context.displayRepeaterComponents);  
-                                                    }
-                                            }
-                                />
-                                <label for="libraryall">Uploaded to post</label>
-                            </div>
-                            
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum</b></label><br></br>
-                                <div className="col-md-8 d-flex">
-                                    <div className="ml-2">
-                                        <label className="border mb-0">width</label>
-                                        <input 
-                                            className="form-control"
-                                            type="number" 
-                                            id="imageminimumwidth" 
-                                            name="imageminimumwidth" 
-                                            value={this.context.displayRepeaterComponents[this.props.imageIndex]["imageMinimumWidth"] } 
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["imageMinimumWidth"] =event.target.value; 
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["imageMinimum"] = [
-                                                                    {"width": this.context.displayRepeaterComponents[this.props.imageIndex]["imageMinimumWidth"]},
-                                                                    {"height": this.context.displayRepeaterComponents[this.props.imageIndex]["imageMinimumHeight"]},
-                                                                    {"filesize": this.context.displayRepeaterComponents[this.props.imageIndex]["imageMinimumFileSize"]}
-                                                                ]
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        >
-                                        </input>
-                                        <label className="border mb-0 ">px</label><br></br>
-                                    </div>
-                                    <div className="ml-2">
-                                        <label className="border mb-0">Height</label>
-                                        <input 
-                                            className="form-control"
-                                            type="number" 
-                                            id="imageminimumheight" 
-                                            name="imageminimumheight" 
-                                            value={this.context.displayRepeaterComponents[this.props.imageIndex]["imageMinimumHeight"] } 
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["imageMinimumHeight"] = event.target.value; 
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["imageMinimum"] = [
-                                                                    {"width": this.context.displayRepeaterComponents[this.props.imageIndex]["imageMinimumWidth"]},
-                                                                    {"height": this.context.displayRepeaterComponents[this.props.imageIndex]["imageMinimumHeight"]},
-                                                                    {"filesize": this.context.displayRepeaterComponents[this.props.imageIndex]["imageMinimumFileSize"]}
-                                                                ]
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        >
-                                        </input>
-                                        <label className="border mb-0 ">px</label><br></br>
-                                    </div>
-                                    <div className="ml-2">
-                                        <label className="border mb-0">File Size</label>
-                                        <input 
-                                            className="form-control"
-                                            type="number" 
-                                            id="imageminimumfilesize" 
-                                            name="imageminimumfilesize" 
-                                            value={this.context.displayRepeaterComponents[this.props.imageIndex]["imageMinimumFileSize"] } 
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["imageMinimumFileSize"] =event.target.value; 
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["imageMinimum"] = [
-                                                                    {"width": this.context.displayRepeaterComponents[this.props.imageIndex]["imageMinimumWidth"]},
-                                                                    {"height": this.context.displayRepeaterComponents[this.props.imageIndex]["imageMinimumHeight"]},
-                                                                    {"filesize": this.context.displayRepeaterComponents[this.props.imageIndex]["imageMinimumFileSize"]}
-                                                                ]
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        >
-                                        </input>
-                                        <label className="border mb-0 ">MB</label><br></br>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Maximum</b></label><br></br>
-                                <div className="col-md-8 d-flex">
-                                    <div className="ml-2">
-                                        <label className="border mb-0">width</label>
-                                        <input 
-                                            className="form-control"
-                                            type="number" 
-                                            id="imagemaximumwidth" 
-                                            name="imagemaximumwidth" 
-                                            value={this.context.displayRepeaterComponents[this.props.imageIndex]["imageMaximumWidth"] } 
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["imageMaximumWidth"] =event.target.value; 
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["imageMinimum"] = [
-                                                                    {"width": this.context.displayRepeaterComponents[this.props.imageIndex]["imageMinimumWidth"]},
-                                                                    {"height": this.context.displayRepeaterComponents[this.props.imageIndex]["imageMinimumHeight"]},
-                                                                    {"filesize": this.context.displayRepeaterComponents[this.props.imageIndex]["imageMinimumFileSize"]}
-                                                                ]
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        >
-                                        </input>
-                                        <label className="border mb-0 ">px</label><br></br>
-                                    </div>
-                                    <div className="ml-2">
-                                        <label className="border mb-0">Height</label>
-                                        <input 
-                                            className="form-control"
-                                            type="number" 
-                                            id="imagemaximumheight" 
-                                            name="imagemaximumheight" 
-                                            value={this.context.displayRepeaterComponents[this.props.imageIndex]["imageMaximumHeight"] } 
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["imageMaximumHeight"] = event.target.value;
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["imageMaximum"] = [
-                                                                    {"width": this.context.displayRepeaterComponents[this.props.imageIndex]["imageMaximumWidth"]},
-                                                                    {"height": this.context.displayRepeaterComponents[this.props.imageIndex]["imageMaximumHeight"]},
-                                                                    {"filesize": this.context.displayRepeaterComponents[this.props.imageIndex]["imageMaximumFileSize"]}
-                                                                ] 
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        >
-                                        </input>
-                                        <label className="border mb-0 ">px</label><br></br>
-                                    </div>
-                                    <div className="ml-2">
-                                        <label className="border mb-0">File Size</label>
-                                        <input 
-                                            className="form-control"
-                                            type="number" 
-                                            id="imagemaximumfilesize" 
-                                            name="imagemaximumfilesize" 
-                                            value={this.context.displayRepeaterComponents[this.props.imageIndex]["imageMaximumFileSize"] } 
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["imageMaximumFileSize"] =event.target.value;
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["imageMaximum"] = [
-                                                                    {"width": this.context.displayRepeaterComponents[this.props.imageIndex]["imageMaximumWidth"]},
-                                                                    {"height": this.context.displayRepeaterComponents[this.props.imageIndex]["imageMaximumHeight"]},
-                                                                    {"filesize": this.context.displayRepeaterComponents[this.props.imageIndex]["imageMaximumFileSize"]}
-                                                                ]  
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        >
-                                        </input>
-                                        <label className="border mb-0 ">MB</label><br></br>
-                                    </div>
-                                </div>
-                            </div> */}
-        
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="imagefiletype"><b>Allowed file types</b></label>
-                                {/* <input 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                    type="text" 
-                                    id="imagefiletype" 
-                                    name="imagefiletype"
-                                    value={this.context.displayRepeaterComponents[this.props.imageIndex]["imageFileType"] }  
-                                    onChange={(event) => {
-                                                            this.context.displayRepeaterComponents[this.props.imageIndex]["imageFileType"] = event.target.value;
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); 
-                                                        }
-                                            }
-                                /> */}
                                 <div className="col-md-8 nopadding">
                                     <Select 
                                         className="text-align-left select"
                                         options={this.optionsImageAllowedFileTypes} 
-                                        value={this.context.displayRepeaterComponents[this.props.imageIndex]["imageFileType"] }
+                                        value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["imageFileType"] }
                                         isMulti={true}
                                         onChange={(value) => { 
-                                                            this.context.displayRepeaterComponents[this.props.imageIndex]["imageFileType"] = value; 
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterImageIndex]["imageFileType"] = value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents); 
                                                             }}>
                                     </Select>
                                 </div>
-
                                 <br></br>
                             </div>
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="imageconditional"><b>Conditional Logic</b></label><br></br>
-                                <div className="col-md-8 mx-auto my-auto">
-                                    <label className="switch" for="imageconditionallogic">
-                                    <input 
-                                        type="checkbox" 
-                                        id="imageconditionallogic" 
-                                        name="imageconditionallogic" 
-                                        value={this.context.displayRepeaterComponents[this.props.imageIndex]["imageConditionalLogic"] } 
-                                        onClick={(event)=>{
-                                                            this.context.displayRepeaterComponents[this.props.imageIndex]["imageConditionalLogic"] = event.target.checked;  
-                                                            console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            if(event.target.checked) { 
-                                                                this.setState({toggleDisplay: "yes"}); 
-                                                            } 
-                                                            else {
-                                                                this.setState({toggleDisplay: "no"}); 
-                                                            }
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                    </label>
-                                </div>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
-                                <div className="col-md-8 d-flex">
-                                    <div className="ml-2">
-                                        <label className="border mb-0">width</label>
-                                        <input 
-                                            className="form-control" 
-                                            type="number" 
-                                            id="imagewrapperattributeswidth" 
-                                            name="imagewrapperattributeswidth" 
-                                            value={this.context.displayRepeaterComponents[this.props.imageIndex]["imageWrapperAttributesWidth"] } 
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["imageWrapperAttributesWidth"] =event.target.value; 
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["imageWrapperAttributes"] = [
-                                                                    { "width": this.context.displayRepeaterComponents[this.props.imageIndex]["imageWrapperAttributesWidth"] },
-                                                                    { "class": this.context.displayRepeaterComponents[this.props.imageIndex]["imageWrapperAttributesClass"] },
-                                                                    { "id": this.context.displayRepeaterComponents[this.props.imageIndex]["imageWrapperAttributesId"] }
-                                                                ]
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        >
-                                        </input>
-                                        <label className="border mb-0 ">%</label><br></br>
-                                    </div>
-                                    <div className="ml-2">
-                                        <label className="border mb-0">class</label>
-                                        <input 
-                                            className="form-control" 
-                                            type="text" 
-                                            id="imagewrapperattributesclass" 
-                                            name="imagewrapperattributesclass" 
-                                            value={this.context.displayRepeaterComponents[this.props.imageIndex]["imageWrapperAttributesClass"] } 
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["imageWrapperAttributesClass"] = event.target.value; 
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["imageWrapperAttributes"] = [
-                                                                    { "width": this.context.displayRepeaterComponents[this.props.imageIndex]["imageWrapperAttributesWidth"] },
-                                                                    { "class": this.context.displayRepeaterComponents[this.props.imageIndex]["imageWrapperAttributesClass"] },
-                                                                    { "id": this.context.displayRepeaterComponents[this.props.imageIndex]["imageWrapperAttributesId"] }
-                                                                ]
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        >
-                                        </input><br></br>
-                                    </div>
-                                    <div className="ml-2">
-                                        <label className="border mb-0">id</label>
-                                        <input 
-                                            className="form-control" 
-                                            type="text" 
-                                            id="imagewrapperattributesid" 
-                                            name="imagewrapperattributesid" 
-                                            value={this.context.displayRepeaterComponents[this.props.imageIndex]["imageWrapperAttributesId"] } 
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["imageWrapperAttributesId"] =event.target.value; 
-                                                                this.context.displayRepeaterComponents[this.props.imageIndex]["imageWrapperAttributes"] = [
-                                                                    { "width": this.context.displayRepeaterComponents[this.props.imageIndex]["imageWrapperAttributesWidth"] },
-                                                                    { "class": this.context.displayRepeaterComponents[this.props.imageIndex]["imageWrapperAttributesClass"] },
-                                                                    { "id": this.context.displayRepeaterComponents[this.props.imageIndex]["imageWrapperAttributesId"] }
-                                                                ]
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        >
-                                        </input>
-                                    </div>
-                                </div>
-                            </div> */}
-                            {/* <button 
-                                type="button" 
-                                className="btn btn-light btn-sm border float-right text-center" 
-                                style={{backgroundColor: "#00a699",color: "white"}}
-                                onClick={(event)=>{ 
-                                                    this.setState({ showCloseField: false}); 
-                                                    (this.state.showImageComponentFields) ? 
-                                                        this.setState({showImageComponentFields: false}) : 
-                                                        this.setState({showImageComponentFields: true}); 
-                                                }
-                                        } 
-                            >
-                                Close Field
-                            </button> */}
                         </div>
                     </div>
                 </div>
                 : "" }  
             </div> 
+            : ""
         );
     }
 }

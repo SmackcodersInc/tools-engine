@@ -3,17 +3,17 @@ import { AppContext } from '../../context.js';
 import axios from 'axios';
 import Select from 'react-select';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
-import TextFieldComponent from '../../components/basicComponents/textFieldComponent.js';
+import TextFieldComponent from '../basicComponents/textFieldComponent.js';
 import TextAreaComponent from '../basicComponents/textAreaComponent.js';
-import NumberComponent from '../../components/basicComponents/numberComponent.js';
+import NumberComponent from '../basicComponents/numberComponent.js';
 import RangeComponent from '../../components/basicComponents/rangeComponent.js';
-import EmailComponent from '../../components/basicComponents/emailComponent.js';
+import EmailComponent from '../basicComponents/emailComponent.js';
 import UrlComponent from '../../components/basicComponents/urlComponent.js';
 import PasswordComponent from '../../components/basicComponents/passwordComponent.js';
-import ImageComponent from '../../components/contentComponents/imageComponent.js';
-import GalleryComponent from '../../components/contentComponents/galleryComponent.js';
+import ImageComponent from '../basicComponents/imageComponent.js';
+import GalleryComponent from '../basicComponents/galleryComponent.js';
 import FileComponent from '../../components/contentComponents/fileComponent.js';
-import WysiwygComponent from '../../components/contentComponents/wysiwygComponent.js';
+import WysiwygComponent from '../basicComponents/wysiwygComponent.js';
 import OembedComponent from '../../components/contentComponents/oEmbedComponent.js';
 import SelectComponent from '../../components/choiceComponents/selectComponent.js';
 import CheckboxComponent from '../../components/choiceComponents/checkboxComponent.js';
@@ -931,17 +931,17 @@ export default class RepeaterUnderRepeaterComponent extends Component {
                                                                                     snapshot.isDragging,
                                                                                     provided.draggableProps.style
                                                                                 )}>
-                                                                                {(subRepeaterElement.field_name === "textfield") ? <TextFieldComponent repeaterTextFieldIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> : 
+                                                                                {(subRepeaterElement.field_name === "textfield") ? <TextFieldComponent repeaterRepeaterTextFieldIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "textarea") ? <TextAreaComponent repeaterRepeaterTextAreaIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex} /> : 
-                                                                                (subRepeaterElement.field_name === "number") ? <NumberComponent repeaterNumberIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> : 
+                                                                                (subRepeaterElement.field_name === "number") ? <NumberComponent repeaterRepeaterNumberIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex} /> : 
                                                                                 (subRepeaterElement.field_name === "range") ? <RangeComponent repeaterRangeIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> :
-                                                                                (subRepeaterElement.field_name === "email") ? <EmailComponent repeaterEmailIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> :
+                                                                                (subRepeaterElement.field_name === "email") ? <EmailComponent repeaterRepeaterEmailIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex}/> :
                                                                                 (subRepeaterElement.field_name === "url") ? <UrlComponent repeaterUrlIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> :
                                                                                 (subRepeaterElement.field_name === "password") ? <PasswordComponent repeaterPasswordIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> : 
-                                                                                (subRepeaterElement.field_name === "image") ? <ImageComponent repeaterImageIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
-                                                                                (subRepeaterElement.field_name === "gallery") ? <GalleryComponent repeaterGalleryIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> :
+                                                                                (subRepeaterElement.field_name === "image") ? <ImageComponent repeaterRepeaterImageIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "gallery") ? <GalleryComponent repeaterRepeaterGalleryIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex}/> :
                                                                                 (subRepeaterElement.field_name === "file") ? <FileComponent repeaterFileIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
-                                                                                (subRepeaterElement.field_name === "wysiwyg") ? <WysiwygComponent repeaterWysiwygIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "wysiwyg") ? <WysiwygComponent repeaterRepeaterWysiwygIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex} /> : 
                                                                                 (subRepeaterElement.field_name === "oEmbed") ? <OembedComponent repeateroEmbedIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "select") ? <SelectComponent repeaterSelectIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "checkbox") ? <CheckboxComponent repeaterCheckboxIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 

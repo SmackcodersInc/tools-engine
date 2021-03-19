@@ -50,6 +50,7 @@ export default class EmailComponent extends Component {
 
     render() {
         return(
+            (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].length > 0) ?
             <div className="row border rounded mx-auto my-auto" id="text">
                 <div className="col-md-10 float-left nopadding"
                     style={{cursor: "pointer"}}
@@ -64,7 +65,7 @@ export default class EmailComponent extends Component {
                         }
                     }
                 >        
-                    <label className="nopadding" for="email"><i className="fa fa-envelope float-left ml-3 mr-3" aria-hidden="true"></i><b>Email: {(this.context.displayRepeaterComponents[this.props.emailIndex]["emailLabel"] !== undefined) ? this.context.displayRepeaterComponents[this.props.emailIndex]["emailLabel"] : ""}</b></label><br></br>
+                    <label className="nopadding" for="email"><i className="fa fa-envelope float-left ml-3 mr-3" aria-hidden="true"></i><b>Email: {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -90,46 +91,26 @@ export default class EmailComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                                this.deleteCustomSubFields(this.context.displayRepeaterComponents[this.props.emailIndex].field_index, this.context.displayRepeaterComponents[this.props.emailIndex].emailName);
-                                                this.context.displayRepeaterComponents.splice(this.props.emailIndex, 1); 
-                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                this.deleteSubRepeaterCustomFields(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex].emailName, this.props.repeaterFieldIndex);
+                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].splice(this.props.repeaterRepeaterEmailIndex, 1); 
+                                                this.context.setDisplayComponents(this.context.displayComponents);
                                             }
                                 }
                     ></i>
-                    {/* <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
-                        aria-hidden="true" 
-                        onClick={(event) => { 
-                                                if(this.state.showCloseField) { 
-                                                    this.setState({showCloseField: false}); 
-                                                } 
-                                                else { 
-                                                    this.setState({showCloseField: true}) 
-                                                } 
-                                                (this.state.showEmailComponentFields) ? 
-                                                    this.setState({showEmailComponentFields: false}) : 
-                                                    this.setState({showEmailComponentFields: true})
-                                            }
-                                } 
-                    ></i> */}
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                            this.context.displayRepeaterComponents.splice(this.props.emailIndex, 0, {"field_name": "email"}); 
-                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].splice(this.props.repeaterRepeaterEmailIndex, 0, {"field_name": "email"}); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
                                         }
                                 }
                     ></i>
+                    <i class="fa fa-arrows px-2" 
+                        style={{cursor:"pointer"}}
+                        aria-hidden="true"
+                    ></i>
                 </div>
                 <br></br>
-                {/* <input 
-                    className="form-control" 
-                    type="text" 
-                    id="email" 
-                    name="email" 
-                    style={{display: (this.state.showEmailComponentFields) ? "none" : "block"}} 
-                />
-                
-                {(this.state.showEmailComponentFields) ? */}
                 {(this.state.showSmartView) ?
                 <div className="container bg-light justify-content-md-center mt-2 pt-3">
                     <div className="text-center">
@@ -141,11 +122,11 @@ export default class EmailComponent extends Component {
                                 id="emaillabel" 
                                 placeholder="Field Label"
                                 name="emaillabel" 
-                                value={this.context.displayRepeaterComponents[this.props.emailIndex]["emailLabel"]}
+                                value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"]["emailLabel"]}
                                 onChange={(event) => { 
-                                                        this.context.displayRepeaterComponents[this.props.emailIndex]["emailLabel"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailLabel"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -158,18 +139,18 @@ export default class EmailComponent extends Component {
                                 id="emailname" 
                                 placeholder="Field Name"
                                 name="emailname" 
-                                value={this.context.displayRepeaterComponents[this.props.emailIndex]["emailName"]}
+                                value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayRepeaterComponents[this.props.emailIndex]["emailName"]);
-                                    if(this.context.displayRepeaterComponents[this.props.emailIndex]["emailName"] === "" || this.context.displayRepeaterComponents[this.props.emailIndex]["emailName"] === undefined) {
-                                        this.context.displayRepeaterComponents[this.props.emailIndex]["emailName"] = this.context.displayRepeaterComponents[this.props.emailIndex]["emailLabel"].toLowerCase().replace(/ /g,"_");
-                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                    console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailName"]);
+                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailName"] === undefined) {
+                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailLabel"].toLowerCase().replace(/ /g,"_");
+                                        this.context.setDisplayComponents(this.context.displayComponents);
                                     }
                                 }}
                                 onChange={(event) => { 
-                                                        this.context.displayRepeaterComponents[this.props.emailIndex]["emailName"] = event.target.value;
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailName"] = event.target.value;
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -181,11 +162,11 @@ export default class EmailComponent extends Component {
                                 className="mt-1 ml-2"
                                 id="emailrequired" 
                                 name="emailrequired" 
-                                value={this.context.displayRepeaterComponents[this.props.emailIndex]["emailRequired"]}
+                                checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailRequired"]}
                                 onClick={(event)=>{ 
-                                                    this.context.displayRepeaterComponents[this.props.emailIndex]["emailRequired"] = event.target.checked;
-                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                                                    console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailRequired"] = event.target.checked;
+                                                    this.context.setDisplayComponents(this.context.displayComponents); 
+                                                    console.log("Display Components", this.context.displayComponents); 
                                                 }
                                         } 
                             /><br></br>
@@ -210,11 +191,11 @@ export default class EmailComponent extends Component {
                                     className="form-control float-left col-md-8"
                                     id="emailinstructions" 
                                     name="emailinstructions" rows="4" cols="25" 
-                                    value={this.context.displayRepeaterComponents[this.props.emailIndex]["emailInstructions"] }
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailInstructions"] }
                                     onChange={(event)=>{ 
-                                                        this.context.displayRepeaterComponents[this.props.emailIndex]["emailInstructions"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailInstructions"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -225,11 +206,11 @@ export default class EmailComponent extends Component {
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
                                     id="emaildefaultvalue" 
-                                    value={this.context.displayRepeaterComponents[this.props.emailIndex]["emailDefaultValue"]}
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailDefaultValue"]}
                                     onChange={(event)=> { 
-                                                            this.context.displayRepeaterComponents[this.props.emailIndex]["emailDefaultValue"] = event.target.value;
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailDefaultValue"] = event.target.value;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             } 
                                 />
@@ -240,11 +221,11 @@ export default class EmailComponent extends Component {
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
                                     id="emailplaceholdertext" 
-                                    value={this.context.displayRepeaterComponents[this.props.emailIndex]["emailPlaceholderText"]}
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailPlaceholderText"]}
                                     onChange={(event)=>{ 
-                                                        this.context.displayRepeaterComponents[this.props.emailIndex]["emailPlaceholderText"] = event.target.value;
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailPlaceholderText"] = event.target.value;
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 />
@@ -255,11 +236,11 @@ export default class EmailComponent extends Component {
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
                                     id="emailprepend" 
-                                    value={ this.context.displayRepeaterComponents[this.props.emailIndex]["emailPrepend"]}
+                                    value={ this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailPrepend"]}
                                     onChange={(event) => { 
-                                                            this.context.displayRepeaterComponents[this.props.emailIndex]["emailPrepend"] = event.target.value;
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailPrepend"] = event.target.value;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             } 
                                 />
@@ -270,114 +251,21 @@ export default class EmailComponent extends Component {
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
                                     id="emailappend" 
-                                    value={this.context.displayRepeaterComponents[this.props.emailIndex]["emailAppend"]}
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailAppend"]}
                                     onChange={(event) => { 
-                                                            this.context.displayRepeaterComponents[this.props.emailIndex]["emailAppend"] = event.target.value;
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailAppend"] = event.target.value;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
                                 ></input>
                             </div>
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="emailconditionallogic"><b>Conditional Logic</b></label><br></br>
-                                <div className="col-md-8 mx-auto my-auto">
-                                    <label className="switch" for="emailconditionallogic">
-                                    <input 
-                                        type="checkbox" 
-                                        id="emailconditionallogic" 
-                                        name="emailconditionallogic" 
-                                        value={this.context.displayRepeaterComponents[this.props.emailIndex]["emailConditionalLogic"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayRepeaterComponents[this.props.emailIndex]["emailConditionalLogic"] = event.target.checked;
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                                                            console.log("Display Components", this.context.displayRepeaterComponents);  
-                                                            if(event.target.checked) { 
-                                                                this.setState({toggleDisplay: "yes"}); 
-                                                            } 
-                                                            else {
-                                                                    this.setState({toggleDisplay: "no"}); 
-                                                            }
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                    </label>
-                                </div>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
-                                <div className="col-md-8 d-flex">
-                                    <div className="ml-2">
-                                        <label className="border mb-0">width</label>
-                                            <input 
-                                                className="form-control" 
-                                                type="number" 
-                                                id="emailwrapperattributeswidth" 
-                                                name="emailwrapperattributeswidth" 
-                                                value={this.context.displayRepeaterComponents[this.props.emailIndex]["emailWrapperAttributesWidth"]}
-                                                onChange={(event)=>{ 
-                                                                    this.context.displayRepeaterComponents[this.props.emailIndex]["emailWrapperAttributesWidth"] =event.target.value; 
-                                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                    console.log("Display Components", this.context.displayRepeaterComponents);
-                                                                }
-                                                        }
-                                            ></input>
-                                        <label className="border mb-0 ">%</label><br></br>
-                                    </div>
-                                    <div className="ml-2">
-                                        <label className="border mb-0">class</label>
-                                        <input 
-                                            className="form-control" 
-                                            type="text" 
-                                            id="emailwrapperattributesclass" 
-                                            name="emailwrapperattributesclass" 
-                                            value={this.context.displayRepeaterComponents[this.props.emailIndex]["emailWrapperAttributesClass"]}
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.emailIndex]["emailWrapperAttributesClass"] = event.target.value; 
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        ></input><br></br>
-                                    </div>
-                                    <div className="ml-2">
-                                        <label className="border mb-0">id</label>
-                                        <input 
-                                            className="form-control" 
-                                            type="text" 
-                                            id="emailwrapperattributesid" 
-                                            name="emailwrapperattributesid" 
-                                            value={this.context.displayRepeaterComponents[this.props.emailIndex]["emailWrapperAttributesId"]}
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.emailIndex]["emailWrapperAttributesId"] =event.target.value; 
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        ></input>
-                                    </div>
-                                </div>
-                            </div> */}
-                            {/* <button 
-                                type="button" 
-                                style={{backgroundColor: "#00a699",color: "white"}}
-                                className="btn btn-light btn-sm border float-right text-center" 
-                                onClick={(event)=>{ 
-                                                    this.setState({ showCloseField: false}); 
-                                                    (this.state.showEmailComponentFields) ? 
-                                                        this.setState({showEmailComponentFields: false}) : 
-                                                        this.setState({showEmailComponentFields: true}); 
-                                                }
-                                        } 
-                            >
-                                Close Field
-                            </button> */}
-                        </div>
-                     </div>
+                    </div>
                 </div>
                 : ""}
             </div>
+            : ""
         );
     }
 }
