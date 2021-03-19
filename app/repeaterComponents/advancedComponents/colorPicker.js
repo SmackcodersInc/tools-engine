@@ -50,6 +50,7 @@ export default class ColorPickerComponent extends Component {
 
     render() {
         return(
+            (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].length > 0) ?
             <div className="row border rounded mx-auto my-auto" id="text">
                 <div className="col-md-10 float-left nopadding"
                     style={{cursor: "pointer"}}
@@ -63,7 +64,7 @@ export default class ColorPickerComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="colorpicker"><i className="fa fa-paint-brush float-left ml-3 mr-3" aria-hidden="true"></i><b>Color Picker: {(this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerLabel"] !== undefined) ? this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerLabel"] : ""}</b></label><br></br>
+                    <label className="nopadding" for="colorpicker"><i className="fa fa-paint-brush float-left ml-3 mr-3" aria-hidden="true"></i><b>Color Picker: {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterColorPickerIndex]["colorPickerLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterColorPickerIndex]["colorPickerLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -89,45 +90,26 @@ export default class ColorPickerComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                                this.deleteCustomSubFields(this.context.displayRepeaterComponents[this.props.colorPickerIndex].field_index, this.context.displayRepeaterComponents[this.props.colorPickerIndex].colorPickerName);
-                                                this.context.displayRepeaterComponents.splice(this.props.colorPickerIndex, 1); 
-                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                this.deleteSubRepeaterCustomFields(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterColorPickerIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterColorPickerIndex].colorPickerName, this.props.repeaterFieldIndex);
+                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].splice(this.props.repeaterRepeaterColorPickerIndex, 1); 
+                                                this.context.setDisplayComponents(this.context.displayComponents);
                                             }
                                 }
                     ></i>
-                    {/* <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
-                        aria-hidden="true" 
-                        onClick={(event) => { 
-                                            if(this.state.showCloseField) { 
-                                                this.setState({showCloseField: false}); 
-                                            } 
-                                            else { 
-                                                this.setState({showCloseField: true}); 
-                                            } 
-                                            (this.state.showColorPickerComponentFields) ? 
-                                                this.setState({showColorPickerComponentFields: false}) : 
-                                                this.setState({showColorPickerComponentFields: true})
-                                        }
-                                } 
-                    ></i> */}
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                            this.context.displayRepeaterComponents.splice(this.props.colorPickerIndex, 0, {"field_name": "colorpicker"}); 
-                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].splice(this.props.repeaterRepeaterColorPickerIndex, 0, {"field_name": "colorpicker"}); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
                                         }
                                 }
                     ></i>
+                    <i class="fa fa-arrows px-2" 
+                        style={{cursor:"pointer"}}
+                        aria-hidden="true"
+                    ></i>
                 </div>
                 <br></br>
-                {/* <input 
-                    className="form-control" 
-                    type="text" 
-                    id="colorpicker" 
-                    name="colorpicker" 
-                    style={{display: (this.state.showColorPickerComponentFields) ? "none" : "block"}} 
-                />
-                {(this.state.showColorPickerComponentFields) ? */}
                 {(this.state.showSmartView) ?
                 <div className="container bg-light justify-content-md-center mt-2 pt-3">
                     <div className="text-center">
@@ -139,11 +121,11 @@ export default class ColorPickerComponent extends Component {
                                 id="colorpickerlabel" 
                                 name="colorpickerlabel" 
                                 placeholder="Field Label"
-                                value={this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerLabel"]}
+                                value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterColorPickerIndex]["colorPickerLabel"]}
                                 onChange={(event) => {
-                                                        this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerLabel"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterColorPickerIndex]["colorPickerLabel"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -156,18 +138,18 @@ export default class ColorPickerComponent extends Component {
                                 id="colorpickername" 
                                 name="colorpickername" 
                                 placeholder="Field Name"
-                                value={this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerName"]}
+                                value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterColorPickerIndex]["colorPickerName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerName"]);
-                                    if(this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerName"] === "" || this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerName"] === undefined) {
-                                        this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerName"] = this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerLabel"].toLowerCase().replace(/ /g,"_");
-                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                    console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterColorPickerIndex]["colorPickerName"]);
+                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterColorPickerIndex]["colorPickerName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterColorPickerIndex]["colorPickerName"] === undefined) {
+                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterColorPickerIndex]["colorPickerName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterColorPickerIndex]["colorPickerLabel"].toLowerCase().replace(/ /g,"_");
+                                        this.context.setDisplayComponents(this.context.displayComponents);
                                     }
                                 }}
                                 onChange={(event) => {
-                                                        this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerName"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterColorPickerIndex]["colorPickerName"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -179,11 +161,11 @@ export default class ColorPickerComponent extends Component {
                                 type="checkbox" 
                                 id="colorpickerrequired" 
                                 name="colorpickerrequired" 
-                                value={this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerRequired"]}
+                                checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterColorPickerIndex]["colorPickerRequired"]}
                                 onClick={(event)=>{ 
-                                                    this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerRequired"] = event.target.checked; 
-                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                    console.log("Display Components", this.context.displayRepeaterComponents);
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterColorPickerIndex]["colorPickerRequired"] = event.target.checked; 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
                                         } 
                             /><br></br>
@@ -208,11 +190,11 @@ export default class ColorPickerComponent extends Component {
                                     className="form-control col-md-8" 
                                     id="colorpickerinstructions" 
                                     name="colorpickerinstructions" rows="4" cols="25"
-                                    value={this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerInstructions"]}
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterColorPickerIndex]["colorPickerInstructions"]}
                                     onChange={(event)=>{ 
-                                                        this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerInstructions"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterColorPickerIndex]["colorPickerInstructions"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -225,145 +207,21 @@ export default class ColorPickerComponent extends Component {
                                     id="colorpickerdefaultvalue" 
                                     name="colorpickerdefaultvalue"
                                     placeholder='#FFFFFF' 
-                                    value={this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerDefaultValue"]}
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterColorPickerIndex]["colorPickerDefaultValue"]}
                                     onChange={(event)=>{ 
-                                                        this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerDefaultValue"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents);
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterColorPickerIndex]["colorPickerDefaultValue"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents);
                                                     }
                                             } 
                                 /><br></br>
                             </div>
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="colorpickerconditional"><b>Conditional Logic</b></label><br></br>
-                                <div className="col-md-8 mx-auto my-auto">
-                                    <label className="switch" for="colorpickerconditional">
-                                    <input 
-                                        type="checkbox" 
-                                        id="colorpickerconditional" 
-                                        name="colorpickerconditional" 
-                                        value={this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerConditional"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerConditional"] = event.target.checked; 
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); 
-                                                            if(event.target.checked) { 
-                                                                this.setState({toggleDisplay: "yes"}); 
-                                                            } 
-                                                            else {
-                                                                this.setState({toggleDisplay: "no"}); 
-                                                            }
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                    </label>
-                                </div>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
-                                    <div className="col-md-8 d-flex">
-                                        <div className="ml-2">
-                                            <label className="border mb-0">width</label>
-                                                <input 
-                                                    className="form-control" 
-                                                    type="number" 
-                                                    id="colorpickerwrapperattributeswidth" 
-                                                    name="colorpickerwrapperattributeswidth" 
-                                                    value={this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerWrapperAttributesWidth"]}
-                                                    onChange={(event)=>{ 
-                                                                        this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerWrapperAttributesWidth"] =event.target.value; 
-                                                                        this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerWrapperAttributes"] =  [   
-                                                                            {"width": this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerWrapperAttributesWidth"]},
-                                                                            {"class": this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerWrapperAttributesClass"]},
-                                                                            {"id": this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerWrapperAttributesId"]}
-                                                                        ]
-                                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                        console.log("Display Components", this.context.displayRepeaterComponents);
-                                                                    }
-                                                            }
-                                                >
-                                                </input>
-                                                <label className="border mb-0 ">%</label><br></br>
-                                        </div>
-                                        <div className="ml-2">
-                                                <label className="border mb-0">class</label>
-                                                <input 
-                                                    className="form-control" 
-                                                    type="text" 
-                                                    id="colorpickerwrapperattributesclass" 
-                                    <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="colorpickerinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
-                                <textarea 
-                                    className="form-control text-center" 
-                                    id="colorpickerinstructions" 
-                                    name="colorpickerinstructions" rows="4" cols="25"
-                                    value={this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerInstructions"]}
-                                    onChange={(event)=>{ 
-                                                        this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerInstructions"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
-                                                    }
-                                            } 
-                                /><br></br>
-                            </div>                         name="colorpickerwrapperattributesclass" 
-                                                    value={this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerWrapperAttributesClass"]}
-                                                    onChange={(event)=>{ 
-                                                                        this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerWrapperAttributesClass"] = event.target.value; 
-                                                                        this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerWrapperAttributes"] =  [   
-                                                                            {"width": this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerWrapperAttributesWidth"]},
-                                                                            {"class": this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerWrapperAttributesClass"]},
-                                                                            {"id": this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerWrapperAttributesId"]}
-                                                                        ]
-                                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                        console.log("Display Components", this.context.displayRepeaterComponents);
-                                                                    }
-                                                            }
-                                                >
-                                                </input><br></br>
-                                        </div>
-                                        <div className="ml-2">
-                                                <label className="border mb-0">id</label>
-                                                <input 
-                                                    className="form-control" 
-                                                    type="text" 
-                                                    id="colorpickerwrapperattributesid" 
-                                                    name="colorpickerwrapperattributesid" 
-                                                    value={this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerWrapperAttributesId"]}
-                                                    onChange={(event)=>{ 
-                                                                        this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerWrapperAttributesId"] =event.target.value; 
-                                                                        this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerWrapperAttributes"] =  [   
-                                                                            {"width": this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerWrapperAttributesWidth"]},
-                                                                            {"class": this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerWrapperAttributesClass"]},
-                                                                            {"id": this.context.displayRepeaterComponents[this.props.colorPickerIndex]["colorPickerWrapperAttributesId"]}
-                                                                        ]
-                                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                        console.log("Display Components", this.context.displayRepeaterComponents);
-                                                                    }
-                                                            }
-                                                >
-                                                </input>
-                                        </div>
-                                    </div>
-                            </div> */}
-                            {/* <button 
-                                type="button" 
-                                className="btn btn-light btn-sm border float-right text-center" 
-                                style={{backgroundColor: "#00a699",color: "white"}}
-                                onClick={(event)=>{ 
-                                                    this.setState({ showCloseField: false}); 
-                                                    (this.state.showColorPickerComponentFields) ? 
-                                                        this.setState({showColorPickerComponentFields: false}) : 
-                                                        this.setState({showColorPickerComponentFields: true}); 
-                                                }
-                                        } 
-                            >
-                                Close Field
-                            </button> */}
-                        </div>
                     </div>
                 </div>
                 : "" }  
             </div>
+            : ""
         );
     }
 }

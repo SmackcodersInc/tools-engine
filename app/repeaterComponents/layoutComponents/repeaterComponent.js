@@ -6,15 +6,15 @@ import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import TextFieldComponent from '../basicComponents/textFieldComponent.js';
 import TextAreaComponent from '../basicComponents/textAreaComponent.js';
 import NumberComponent from '../basicComponents/numberComponent.js';
-import RangeComponent from '../../components/basicComponents/rangeComponent.js';
+import RangeComponent from '../advancedComponents/rangeComponent.js';
 import EmailComponent from '../basicComponents/emailComponent.js';
 import UrlComponent from '../../components/basicComponents/urlComponent.js';
-import PasswordComponent from '../../components/basicComponents/passwordComponent.js';
+import PasswordComponent from '../advancedComponents/passwordComponent.js';
 import ImageComponent from '../basicComponents/imageComponent.js';
 import GalleryComponent from '../basicComponents/galleryComponent.js';
-import FileComponent from '../../components/contentComponents/fileComponent.js';
+import FileComponent from '../advancedComponents/fileComponent.js';
 import WysiwygComponent from '../basicComponents/wysiwygComponent.js';
-import OembedComponent from '../../components/contentComponents/oEmbedComponent.js';
+import OembedComponent from '../advancedComponents/oEmbedComponent.js';
 import SelectComponent from '../../components/choiceComponents/selectComponent.js';
 import CheckboxComponent from '../../components/choiceComponents/checkboxComponent.js';
 import RadioButtonComponent from '../../components/choiceComponents/radioButtonComponent.js';
@@ -28,9 +28,9 @@ import TaxonomyComponent from '../../components/relationalComponents/taxonomyCom
 import UserComponent from '../../components/relationalComponents/userComponent.js';
 //import GoogleMapComponent from '../jqueryComponents/googleMapComponent.js';
 //import DatePickerComponent from '../jqueryComponents/datePickerComponent.js';
-import DateTimePickerComponent from '../../components/jqueryComponents/dateTimePickerComponent.js';
+import DateTimePickerComponent from '../advancedComponents/dataTimePickerComponent.js';
 //import TimePickerComponent from '../jqueryComponents/timePickerComponent.js';
-import ColorPickerComponent from '../../components/jqueryComponents/colorPickerComponent.js';
+import ColorPickerComponent from '../advancedComponents/colorPicker.js';
 import MessageComponent from '../../components/layoutComponents/messageComponent.js';
 //import RepeaterComponent from '../../repeaterComponents/layoutComponents/repeaterComponent.js';
 //import AccordionComponent from '../layoutComponents/accordionComponent.js';
@@ -934,15 +934,15 @@ export default class RepeaterUnderRepeaterComponent extends Component {
                                                                                 {(subRepeaterElement.field_name === "textfield") ? <TextFieldComponent repeaterRepeaterTextFieldIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "textarea") ? <TextAreaComponent repeaterRepeaterTextAreaIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex} /> : 
                                                                                 (subRepeaterElement.field_name === "number") ? <NumberComponent repeaterRepeaterNumberIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex} /> : 
-                                                                                (subRepeaterElement.field_name === "range") ? <RangeComponent repeaterRangeIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> :
+                                                                                (subRepeaterElement.field_name === "range") ? <RangeComponent repeaterRepeaterRangeIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex} /> :
                                                                                 (subRepeaterElement.field_name === "email") ? <EmailComponent repeaterRepeaterEmailIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex}/> :
                                                                                 (subRepeaterElement.field_name === "url") ? <UrlComponent repeaterUrlIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> :
-                                                                                (subRepeaterElement.field_name === "password") ? <PasswordComponent repeaterPasswordIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> : 
+                                                                                (subRepeaterElement.field_name === "password") ? <PasswordComponent repeaterRepeaterPasswordIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "image") ? <ImageComponent repeaterRepeaterImageIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "gallery") ? <GalleryComponent repeaterRepeaterGalleryIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex}/> :
-                                                                                (subRepeaterElement.field_name === "file") ? <FileComponent repeaterFileIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "file") ? <FileComponent repeaterRepeaterFileIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex} /> : 
                                                                                 (subRepeaterElement.field_name === "wysiwyg") ? <WysiwygComponent repeaterRepeaterWysiwygIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex} /> : 
-                                                                                (subRepeaterElement.field_name === "oEmbed") ? <OembedComponent repeateroEmbedIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "oEmbed") ? <OembedComponent repeaterRepeateroEmbedIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex} /> : 
                                                                                 (subRepeaterElement.field_name === "select") ? <SelectComponent repeaterSelectIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "checkbox") ? <CheckboxComponent repeaterCheckboxIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "radiobutton") ? <RadioButtonComponent repeaterRadioButtonIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
@@ -956,10 +956,10 @@ export default class RepeaterUnderRepeaterComponent extends Component {
                                                                                 (subRepeaterElement.field_name === "user") ? <UserComponent repeaterUserIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "googlemap") ? <GoogleMapComponent googleMapIndex={index}/> :
                                                                                 (subRepeaterElement.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index}/> : 
-                                                                                (subRepeaterElement.field_name === "datetimepicker") ? <DateTimePickerComponent repeaterDateTimePickerIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> :
+                                                                                (subRepeaterElement.field_name === "datetimepicker") ? <DateTimePickerComponent repeaterRepeaterDateTimePickerIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex}/> :
                                                                                 (subRepeaterElement.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index}/> :
-                                                                                (subRepeaterElement.field_name === "colorpicker") ? <ColorPickerComponent repeaterColorPickerIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
-                                                                                (subRepeaterElement.field_name === "message") ? <MessageComponent repeaterMessageIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "colorpicker") ? <ColorPickerComponent repeaterRepeaterColorPickerIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "message") ? <MessageComponent repeaterMessageIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
                                                                                 (subRepeaterElement.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
                                                                                 (subRepeaterElement.field_name === "repeater") ? <RepeaterComponent repeaterFieldIndex={index}/> : 

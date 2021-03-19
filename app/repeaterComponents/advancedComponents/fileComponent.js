@@ -59,21 +59,25 @@ export default class FileComponent extends Component {
     }
 
     componentDidMount(){
-        if(this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileArray"] == undefined){
-            this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileArray"] = true; 
-            this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileUrl"] = false; 
-            this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileId"] = false; 
-            this.context.displayRepeaterComponents[this.props.fileIndex]["fileReturnFormat"] = [
-                { "fileArray": this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileArray"] },
-                { "fileUrl": this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileUrl"] },
-                { "fileId": this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileId"] }
-            ]
-            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+        if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].length > 0) {
+            if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileArray"] == undefined){
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileArray"] = true; 
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileUrl"] = false; 
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileId"] = false; 
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileReturnFormat"] = [
+                    { "fileArray": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileArray"] },
+                    { "fileUrl": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileUrl"] },
+                    { "fileId": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileId"] }
+                ]
+                this.context.setDisplayComponents(this.context.displayComponents);
+            }
         }
     }
 
+
     render() {
         return(
+            (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].length > 0) ?
             <div className="row border rounded mx-auto my-auto" id="text">
                 <div className="col-md-10 float-left nopadding"
                     style={{cursor: "pointer"}}
@@ -87,7 +91,7 @@ export default class FileComponent extends Component {
                         }
                     }
                  }>
-                    <label className="nopadding" for="file"><i className="fa fa-file float-left ml-3 mr-3" aria-hidden="true"></i> <b>File: {(this.context.displayRepeaterComponents[this.props.fileIndex]["fileLabel"] !== undefined) ? this.context.displayRepeaterComponents[this.props.fileIndex]["fileLabel"] : ""}</b></label><br></br>
+                    <label className="nopadding" for="file"><i className="fa fa-file float-left ml-3 mr-3" aria-hidden="true"></i> <b>File: {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -113,46 +117,26 @@ export default class FileComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                            this.deleteCustomSubFields(this.context.displayRepeaterComponents[this.props.fileIndex].field_index, this.context.displayRepeaterComponents[this.props.fileIndex].fileName);
-                                            this.context.displayRepeaterComponents.splice(this.props.fileIndex, 1); 
-                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                            this.deleteSubRepeaterCustomFields(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex].fileName, this.props.repeaterRepeaterFieldIndex);
+                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].splice(this.props.repeaterRepeaterFileIndex, 1); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
                                         }
                                 }
                     ></i>
-                    {/* <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
-                        aria-hidden="true" 
-                        onClick={(event) => { 
-                                                if(this.state.showCloseField) { 
-                                                    this.setState({showCloseField: false}); 
-                                                } 
-                                                else { 
-                                                    this.setState({showCloseField: true}); 
-                                                }
-                                                (this.state.showFileComponentFields) ? 
-                                                    this.setState({showFileComponentFields: false}) : 
-                                                    this.setState({showFileComponentFields: true})
-                                            }
-                                } 
-                    ></i> */}
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                            this.context.displayRepeaterComponents.splice(this.props.fileIndex, 0, {"field_name": "file"}); 
-                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].splice(this.props.repeaterRepeaterFileIndex, 0, {"field_name": "file"}); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
                                         }
                                 }
                     ></i>
+                    <i class="fa fa-arrows px-2" 
+                        style={{cursor:"pointer"}}
+                        aria-hidden="true"
+                    ></i>
                 </div>
                 <br></br>
-                {/* <input 
-                    className="form-control" 
-                    type="text" 
-                    id="file" 
-                    name="file" 
-                    style={{display: (this.state.showFileComponentFields) ? "none" : "block"}} 
-                />
-                
-                {(this.state.showFileComponentFields) ? */}
                 {(this.state.showSmartView) ?
                 <div className="container bg-light justify-content-md-center mt-2 pt-3">
                     <div className="text-center">
@@ -164,11 +148,11 @@ export default class FileComponent extends Component {
                                 id="filelabel" 
                                 name="filelabel"
                                 placeholder="Field Label"
-                                value={this.context.displayRepeaterComponents[this.props.fileIndex]["fileLabel"]} 
+                                value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileLabel"]} 
                                 onChange={(event) => {
-                                                        this.context.displayRepeaterComponents[this.props.fileIndex]["fileLabel"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileLabel"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -181,18 +165,18 @@ export default class FileComponent extends Component {
                                 id="filename" 
                                 placeholder="Field Name"
                                 name="filename" 
-                                value={this.context.displayRepeaterComponents[this.props.fileIndex]["fileName"]}
+                                value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayRepeaterComponents[this.props.fileIndex]["fileName"]);
-                                    if(this.context.displayRepeaterComponents[this.props.fileIndex]["fileName"] === "" || this.context.displayRepeaterComponents[this.props.fileIndex]["fileName"] === undefined) {
-                                        this.context.displayRepeaterComponents[this.props.fileIndex]["fileName"] = this.context.displayRepeaterComponents[this.props.fileIndex]["fileLabel"].toLowerCase().replace(/ /g,"_");
-                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                    console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileName"]);
+                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileName"] === undefined) {
+                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileLabel"].toLowerCase().replace(/ /g,"_");
+                                        this.context.setDisplayComponents(this.context.displayComponents);
                                     }
                                 }}
                                 onChange={(event) => {
-                                                        this.context.displayRepeaterComponents[this.props.fileIndex]["fileName"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileName"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -204,11 +188,11 @@ export default class FileComponent extends Component {
                                 type="checkbox" 
                                 id="filerequired" 
                                 name="filerequired" 
-                                value={this.context.displayRepeaterComponents[this.props.fileIndex]["fileRequired"]}
+                                checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileRequired"]}
                                 onClick={(event)=>{ 
-                                                    this.context.displayRepeaterComponents[this.props.fileIndex]["fileRequired"] = event.target.checked; 
-                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                    console.log("Display Components", this.context.displayRepeaterComponents);
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileRequired"] = event.target.checked; 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
                                         } 
                             /><br></br>
@@ -233,11 +217,11 @@ export default class FileComponent extends Component {
                                     className="form-control col-md-8" 
                                     id="fileinstructions" 
                                     name="fileinstructions" rows="4" cols="25"
-                                    value={this.context.displayRepeaterComponents[this.props.fileIndex]["fileInstructions"]}
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileInstructions"]}
                                     onChange={(event)=>{ 
-                                                        this.context.displayRepeaterComponents[this.props.fileIndex]["fileInstructions"] = event.target.value;
-                                                        this.context.setDisplsetDisplayRepeaterComponentsayComponents(this.context.displayRepeaterComponents); 
-                                                        console.log("Display setDisplayRepeaterComponents", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileInstructions"] = event.target.value;
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -249,21 +233,21 @@ export default class FileComponent extends Component {
                                         className="mx-auto my-auto"
                                         id="filearrayreturnvalue" 
                                         value="fileidarrayreturnvalue"
-                                        //checked={this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileArray"]} 
-                                        checked={(this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileArray"] == undefined) ? true : this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileArray"] } 
+                                        //checked={this.context.displayComponents[this.props.fileIndex]["radiobuttonFileArray"]} 
+                                        checked={(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileArray"] == undefined) ? true : this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileArray"] } 
                                         onClick={(event) => { 
                                                             if(event.target.checked){
-                                                                this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileArray"] = event.target.checked; 
-                                                                this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileUrl"] = false; 
-                                                                this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileId"] = false; 
-                                                                this.context.displayRepeaterComponents[this.props.fileIndex]["fileReturnFormat"] = [
-                                                                    { "fileArray": this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileArray"] },
-                                                                    { "fileUrl": this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileUrl"] },
-                                                                    { "fileId": this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileId"] }
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileArray"] = event.target.checked; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileUrl"] = false; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileId"] = false; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileReturnFormat"] = [
+                                                                    { "fileArray": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileArray"] },
+                                                                    { "fileUrl": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileUrl"] },
+                                                                    { "fileId": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileId"] }
                                                                 ]
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 }
                                     />
@@ -274,20 +258,20 @@ export default class FileComponent extends Component {
                                     className="mx-auto my-auto"
                                     id="fileurlreturnvalue" 
                                     value="fileidarrayreturnvalue" 
-                                    checked={this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileUrl"]}
+                                    checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileUrl"]}
                                     onClick={(event) => { 
                                                         if(event.target.checked) { 
-                                                            this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileUrl"] = event.target.checked; 
-                                                            this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileId"] = false; 
-                                                            this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileArray"] = false; 
-                                                            this.context.displayRepeaterComponents[this.props.fileIndex]["fileReturnFormat"] = [
-                                                                { "fileArray": this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileArray"] },
-                                                                { "fileUrl": this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileUrl"] },
-                                                                { "fileId": this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileId"] }
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileUrl"] = event.target.checked; 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileId"] = false; 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileArray"] = false; 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileReturnFormat"] = [
+                                                                { "fileArray": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileArray"] },
+                                                                { "fileUrl": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileUrl"] },
+                                                                { "fileId": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileId"] }
                                                             ]
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                         }
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 />
@@ -298,233 +282,48 @@ export default class FileComponent extends Component {
                                     className="mx-auto my-auto"
                                     id="fileidarrayreturnvalue" 
                                     value="fileidarrayreturnvalue"
-                                    checked={this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileId"]} 
+                                    checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileId"]} 
                                     onClick={(event) => { 
                                                         if(event.target.checked){
-                                                        this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileId"] = event.target.checked; 
-                                                        this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileArray"] = false; 
-                                                        this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileUrl"] = false;
-                                                        this.context.displayRepeaterComponents[this.props.fileIndex]["fileReturnFormat"] = [
-                                                            { "fileArray": this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileArray"] },
-                                                            { "fileUrl": this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileUrl"] },
-                                                            { "fileId": this.context.displayRepeaterComponents[this.props.fileIndex]["radiobuttonFileId"] }
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileId"] = event.target.checked; 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileArray"] = false; 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileUrl"] = false;
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileReturnFormat"] = [
+                                                            { "fileArray": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileArray"] },
+                                                            { "fileUrl": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileUrl"] },
+                                                            { "fileId": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["radiobuttonFileId"] }
                                                         ]
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
                                                         }
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 />
                                 <label className="mx-auto my-auto" for="fileidarrayreturnvalue">File id</label>
                             </div>
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Library</b></label><br></br>
-                                <input 
-                                    type="radio" 
-                                    className="mt-1 ml-2"
-                                    id="libraryall" 
-                                    value="libraryall"
-                                    checked={this.context.displayRepeaterComponents[this.props.fileIndex]["libraryAll"]} 
-                                    onClick={(event)=>{ 
-                                                        if(event.target.checked) { 
-                                                            this.context.displayRepeaterComponents[this.props.fileIndex]["libraryAll"] = event.target.value; 
-                                                            this.context.displayRepeaterComponents[this.props.fileIndex]["libararyUploadtoPost"] = false; 
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                                                        }
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
-                                                    }
-                                            }
-                                />
-                                <label for="libraryall">All</label>
-
-                                <input 
-                                    type="radio" 
-                                    className="mt-1 ml-2"
-                                    id="libraryall" 
-                                    value="libraryall" 
-                                    checked={this.context.displayRepeaterComponents[this.props.fileIndex]["libararyUploadtoPost"]} 
-                                    onClick={(event)=>{ 
-                                                    if(event.target.checked) { 
-                                                        this.context.displayRepeaterComponents[this.props.fileIndex]["libararyUploadtoPost"] = event.target.value; 
-                                                        this.context.displayRepeaterComponents[this.props.fileIndex]["libraryAll"] = false; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                                                    }
-                                                    console.log("Display Components", this.context.displayRepeaterComponents); 
-                                                }
-                                            }
-                                />
-                                <label for="libraryall">Uploaded to post</label>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">  
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum</b></label><br></br>
-                                    <label>File size</label> 
-                                    <input 
-                                        type="number" 
-                                        id="fileminimumsize" 
-                                        className="form-control ml-2"
-                                        name="fileminimumsize" 
-                                        value={this.context.displayRepeaterComponents[this.props.fileIndex]["fileMinimumSize"]}
-                                        onChange={(event)=>{ 
-                                                            this.context.displayRepeaterComponents[this.props.fileIndex]["fileMinimumSize"] =event.target.value; 
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                            console.log("Display Components", this.context.displayRepeaterComponents);
-                                                        }
-                                                }
-                                    >
-                                    </input>
-                                    <label className="ml-1">MB</label><br></br>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Maximum</b></label><br></br>
-                                    <label>File size</label>
-                                    <input 
-                                        type="number" 
-                                        className="form-control ml-2"
-                                        id="filemaximumsize" 
-                                        name="filemaximumsize" 
-                                        value={this.context.displayRepeaterComponents[this.props.fileIndex]["fileMaximumSize"]}
-                                        onChange={(event)=>{ 
-                                                            this.context.displayRepeaterComponents[this.props.fileIndex]["fileMaximumSize"] =event.target.value; 
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                            console.log("Display Components", this.context.displayRepeaterComponents);
-                                                        }
-                                                }
-                                    >
-                                    </input>
-                                    <label className="ml-1">MB</label><br></br>
-                            </div> */}
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="filefiletype"><b>Allowed file types</b></label>
-                                {/* <input 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
-                                    type="text" 
-                                    id="filefiletype" 
-                                    name="filefiletype" 
-                                    value={this.context.displayRepeaterComponents[this.props.fileIndex]["fileFileType"]}
-                                    onChange={(event) => {
-                                                        this.context.displayRepeaterComponents[this.props.fileIndex]["fileFileType"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents);
-                                                    }
-                                            }
-                                /> */}
-
                                 <div className="col-md-8 nopadding">
                                     <Select 
                                         className="text-align-left select"
                                         options={this.optionsAllowedFileTypes} 
-                                        value={this.context.displayRepeaterComponents[this.props.fileIndex]["fileFileType"] }
+                                        value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileFileType"] }
                                         isMulti={true}
                                         onChange={(value) => { 
-                                                            this.context.displayRepeaterComponents[this.props.fileIndex]["fileFileType"] = value; 
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileFileType"] = value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents); 
                                                             }}>
                                     </Select>
                                 </div>
                                 <br></br>
                             </div>
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="fileconditional"><b>Conditional Logic</b></label><br></br>
-                                <div className="col-md-8 mx-auto my-auto">
-                                    <label className="switch" for="fileconditionallogic">
-                                    <input 
-                                        type="checkbox" 
-                                        id="fileconditionallogic" 
-                                        name="fileconditionallogic" 
-                                        value={this.context.displayRepeaterComponents[this.props.fileIndex]["fileConditionalLogic"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayRepeaterComponents[this.props.fileIndex]["fileConditionalLogic"] = event.target.checked;  
-                                                            console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            if(event.target.checked) { 
-                                                                this.setState({toggleDisplay: "yes"}); 
-                                                            } 
-                                                            else {
-                                                                this.setState({toggleDisplay: "no"}); 
-                                                            }
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                    </label>
-                                </div>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
-                                <div className="col-md-8 d-flex">
-                                    <div className="ml-2">
-                                        <label className="border mb-0">width</label>
-                                        <input 
-                                            className="form-control" 
-                                            type="number" 
-                                            id="filewrapperattributeswidth" 
-                                            name="filewrapperattributeswidth" 
-                                            value={this.context.displayRepeaterComponents[this.props.fileIndex]["fileWrapperAttributesWidth"]}
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.fileIndex]["fileWrapperAttributesWidth"] =event.target.value; 
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        >
-                                        </input>
-                                        <label className="border mb-0 ">%</label><br></br>
-                                    </div>
-                                    <div className="ml-2">
-                                        <label className="border mb-0">class</label>
-                                        <input 
-                                            className="form-control" 
-                                            type="text" 
-                                            id="filewrapperattributesclass" 
-                                            name="filewrapperattributesclass" 
-                                            value={this.context.displayRepeaterComponents[this.props.fileIndex]["fileWrapperAttributesClass"]}
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.fileIndex]["fileWrapperAttributesClass"] = event.target.value; 
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        >
-                                        </input><br></br>
-                                    </div>
-                                    <div className="ml-2">
-                                        <label className="border mb-0">id</label>
-                                        <input 
-                                            className="form-control" 
-                                            type="text" 
-                                            id="filewrapperattributesid" 
-                                            name="filewrapperattributesid" 
-                                            value={this.context.displayRepeaterComponents[this.props.fileIndex]["fileWrapperAttributesId"]}
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.fileIndex]["fileWrapperAttributesId"] =event.target.value; 
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        >
-                                        </input>
-                                    </div>
-                                </div>
-                            </div> */}
-                            {/* <button 
-                                type="button" 
-                                className="btn btn-light btn-sm border float-right text-center" 
-                                style={{backgroundColor: "#00a699",color: "white"}}
-                                onClick={(event)=>{ 
-                                                    this.setState({ showCloseField: false}); 
-                                                    (this.state.showFileComponentFields) ? 
-                                                        this.setState({showFileComponentFields: false}) : 
-                                                        this.setState({showFileComponentFields: true}); 
-                                                }
-                                        } 
-                            >
-                                Close Field
-                            </button> */}
-                        </div>
                     </div>
                 </div> 
                 : "" }  
             </div> 
+            : ""
         );
     }
 }
