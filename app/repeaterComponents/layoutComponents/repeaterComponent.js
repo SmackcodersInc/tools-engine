@@ -23,9 +23,9 @@ import TrueFalseComponent from '../optionComponents/trueFalseComponent.js';
 import LinkComponent from '../relationshipComponents/linkComponent.js';
 import PostObjectComponent from '../relationshipComponents/postObjectComponent.js';
 //import PageLinkComponent from '../relationalComponents/pageLinkComponent.js';
-import RelationshipComponent from '../../components/relationalComponents/relationshipComponent.js';
-import TaxonomyComponent from '../../components/relationalComponents/taxonomyComponent.js';
-import UserComponent from '../../components/relationalComponents/userComponent.js';
+import RelationshipComponent from '../relationshipComponents/relationshipComponent.js';
+import TaxonomyComponent from '../relationshipComponents/taxonomyComponent.js';
+import UserComponent from '../relationshipComponents/userComponent.js';
 //import GoogleMapComponent from '../jqueryComponents/googleMapComponent.js';
 //import DatePickerComponent from '../jqueryComponents/datePickerComponent.js';
 import DateTimePickerComponent from '../advancedComponents/dataTimePickerComponent.js';
@@ -951,9 +951,9 @@ export default class RepeaterUnderRepeaterComponent extends Component {
                                                                                 (subRepeaterElement.field_name === "link") ? <LinkComponent repeaterRepeaterLinkIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex} /> : 
                                                                                 (subRepeaterElement.field_name === "postobject") ? <PostObjectComponent repeaterRepeaterPostObjectIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index}/> : 
-                                                                                (subRepeaterElement.field_name === "relationship") ? <RelationshipComponent repeaterRelationshipIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
-                                                                                (subRepeaterElement.field_name === "taxonomy") ? <TaxonomyComponent repeaterTaxonomyIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
-                                                                                (subRepeaterElement.field_name === "user") ? <UserComponent repeaterUserIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "relationship") ? <RelationshipComponent repeaterRepeaterRelationshipIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex} /> : 
+                                                                                (subRepeaterElement.field_name === "taxonomy") ? <TaxonomyComponent repeaterRepeaterTaxonomyIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex} /> : 
+                                                                                (subRepeaterElement.field_name === "user") ? <UserComponent repeaterRepeaterUserIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex} /> : 
                                                                                 (subRepeaterElement.field_name === "googlemap") ? <GoogleMapComponent googleMapIndex={index}/> :
                                                                                 (subRepeaterElement.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index}/> : 
                                                                                 (subRepeaterElement.field_name === "datetimepicker") ? <DateTimePickerComponent repeaterRepeaterDateTimePickerIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex}/> :

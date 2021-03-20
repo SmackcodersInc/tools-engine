@@ -31,17 +31,19 @@ export default class UserComponent extends Component {
     }
 
     componentDidMount(){
-        if(this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserArray"] == undefined){
-            this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserArray"] = true; 
-            this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserObject"] = false; 
-            this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserId"] = false;
-            this.context.displayRepeaterComponents[this.props.userIndex]["userRadioButtonReturnFormat"]=[
-                {"userarray": this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserArray"]},
-                {"userobject": this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserObject"]},
-                {"userid": this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserId"]},
-            ];  
-            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-        }
+        if(this.context.displayComponents[this.props.repeaterFieldIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length > 0) {
+            if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserArray"] == undefined){
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserArray"] = true; 
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserObject"] = false; 
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserId"] = false;
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userRadioButtonReturnFormat"]=[
+                    {"userarray": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserArray"]},
+                    {"userobject": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserObject"]},
+                    {"userid": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserId"]},
+                ];  
+                this.context.setDisplayComponents(this.context.displayComponents);
+            }
+        }  
     }
 
     async deleteCustomSubFields(deletedFieldIndex, fieldName){
@@ -77,6 +79,7 @@ export default class UserComponent extends Component {
 
     render() {
         return(
+            (this.context.displayComponents[this.props.repeaterFieldIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length > 0) ? 
             <div className="row border rounded mx-auto my-auto" id="text">
                 <div className="col-md-10 float-left nopadding"
                     style={{cursor: "pointer"}}
@@ -91,7 +94,7 @@ export default class UserComponent extends Component {
                     }
                 }>
                     {/* <label className="nopadding" for="user"> <i className="fa fa-user-circle float-left ml-3 mr-3" aria-hidden="true"></i> <b>User</b></label><br></br> */}
-                    <label className="nopadding" for="user"> <i className="fa fa-user-circle float-left ml-3 mr-3" aria-hidden="true"></i> <b>User : {(this.context.displayRepeaterComponents[this.props.userIndex]["userLabel"] !== undefined) ? this.context.displayRepeaterComponents[this.props.userIndex]["userLabel"] : "" }</b></label><br></br>
+                    <label className="nopadding" for="user"> <i className="fa fa-user-circle float-left ml-3 mr-3" aria-hidden="true"></i> <b>User : {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userLabel"] : "" }</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -117,46 +120,26 @@ export default class UserComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                                this.deleteCustomSubFields(this.context.displayRepeaterComponents[this.props.userIndex].field_index, this.context.displayRepeaterComponents[this.props.userIndex].userName);
-                                                this.context.displayRepeaterComponents.splice(this.props.userIndex, 1); 
-                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                this.deleteSubRepeaterCustomFields(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex].userName, this.props.repeaterRepeaterIndex);
+                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].splice(this.props.repeaterRepeaterUserIndex, 1); 
+                                                this.context.setDisplayComponents(this.context.displayComponents);
                                             }
                                 }
                     ></i>
-                    {/* <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
-                        aria-hidden="true" 
-                        onClick={(event) => { 
-                                                if(this.state.showCloseField) { 
-                                                    this.setState({showCloseField: false}); 
-                                                } 
-                                                else { 
-                                                    this.setState({showCloseField: true}); 
-                                                } 
-                                                (this.state.showUserComponentFields) ? 
-                                                    this.setState({showUserComponentFields: false}) : 
-                                                    this.setState({showUserComponentFields: true})
-                                            }
-                                } 
-                    ></i> */}
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                                this.context.displayRepeaterComponents.splice(this.props.userIndex, 0, {"field_name": "user"}); 
-                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].splice(this.props.repeaterRepeaterUserIndex, 0, {"field_name": "user"}); 
+                                                this.context.setDisplayComponents(this.context.displayComponents);
                                             }
                                 }
                     ></i>
+                    <i class="fa fa-arrows px-2" 
+                        style={{cursor:"pointer"}}
+                        aria-hidden="true"
+                    ></i>
                 </div>
                 <br></br>
-                {/* <input 
-                    className="form-control" 
-                    type="text" 
-                    id="user" 
-                    name="user" 
-                    style={{display: (this.state.showUserComponentFields) ? "none" : "block"}} 
-                />
-                
-                {(this.state.showUserComponentFields) ? */}
                 {(this.state.showSmartView) ?
                 <div className="container bg-light justify-content-md-center mt-2 pt-3">
                     <div className="text-center">
@@ -167,11 +150,11 @@ export default class UserComponent extends Component {
                                 type="text" 
                                 id="userlabel" 
                                 name="userlabel" 
-                                value={this.context.displayRepeaterComponents[this.props.userIndex]["userLabel"]}
+                                value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userLabel"]}
                                 onChange={(event) => {
-                                                    this.context.displayRepeaterComponents[this.props.userIndex]["userLabel"] = event.target.value; 
-                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                    console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userLabel"] = event.target.value; 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents); 
                                                 }
                                         }
                             /><br></br>
@@ -183,18 +166,18 @@ export default class UserComponent extends Component {
                                 type="text" 
                                 id="username" 
                                 name="username" 
-                                value={this.context.displayRepeaterComponents[this.props.userIndex]["userName"]}
+                                value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayRepeaterComponents[this.props.userIndex]["userName"]);
-                                    if(this.context.displayRepeaterComponents[this.props.userIndex]["userName"] === "" || this.context.displayRepeaterComponents[this.props.userIndex]["userName"] === undefined) {
-                                        this.context.displayRepeaterComponents[this.props.userIndex]["userName"] = this.context.displayRepeaterComponents[this.props.userIndex]["userLabel"].toLowerCase().replace(/ /g,"_");
-                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                    console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userName"]);
+                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userName"] === undefined) {
+                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userLabel"].toLowerCase().replace(/ /g,"_");
+                                        this.context.setDisplayComponents(this.context.displayComponents);
                                     }
                                 }}
                                 onChange={(event) => {
-                                                        this.context.displayRepeaterComponents[this.props.userIndex]["userName"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userName"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -206,11 +189,11 @@ export default class UserComponent extends Component {
                                 type="checkbox" 
                                 id="userrequired" 
                                 name="userrequired" 
-                                value={this.context.displayRepeaterComponents[this.props.userIndex]["userRequired"]}
+                                checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userRequired"]}
                                 onChange={(event) => {
-                                                        this.context.displayRepeaterComponents[this.props.userIndex]["userRequired"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userRequired"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -235,11 +218,11 @@ export default class UserComponent extends Component {
                                     className="form-control col-md-8" 
                                     id="userinstructions" 
                                     name="userinstructions" rows="4" cols="25" 
-                                    value={this.context.displayRepeaterComponents[this.props.userIndex]["userInstructions"]}
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userInstructions"]}
                                     onChange={(event)=>{ 
-                                                        this.context.displayRepeaterComponents[this.props.userIndex]["userInstructions"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userInstructions"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -249,63 +232,19 @@ export default class UserComponent extends Component {
                                 <div className="col-md-8 nopadding">
                                     <Select 
                                     className="text-align-left select"
-                                    value={this.context.displayRepeaterComponents[this.props.userIndex]["userAreaNewLines"]}
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userAreaNewLines"]}
                                     options={this.optionsUserRole} 
                                     isMulti = {true}
                                     onChange={(value) => { 
-                                                            this.context.displayRepeaterComponents[this.props.userIndex]["userAreaNewLines"] = value; 
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userAreaNewLines"] = value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
                                     >
                                     </Select>
                                 </div>
                             </div>
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null</b></label>
-                                <div className="col-md-8 mx-auto my-auto">
-                                    <label className ="switch">
-                                    <input 
-                                        type="checkbox"
-                                        value={this.context.displayRepeaterComponents[this.props.userIndex]["userAllowNull"]} 
-                                        onClick={(event)=>{
-                                                            this.context.displayRepeaterComponents[this.props.userIndex]["userAllowNull"] = event.target.checked; 
-                                                            console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            if(event.target.checked){
-                                                                this.setState({conditionalLogic: "yes"}); 
-                                                            }else{
-                                                                this.setState({conditionalLogic: "no"}); 
-                                                            }
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
-                                    </label>
-                                </div>
-                            </div> */}
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Select Multiple Values</b></label>
-                                <div className="col-md-8 mx-auto my-auto">
-                                    <label className ="switch">
-                                    <input 
-                                        type="checkbox" 
-                                        value={this.context.displayRepeaterComponents[this.props.userIndex]["userSelectMultipleValues"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayRepeaterComponents[this.props.userIndex]["userSelectMultipleValues"] = event.target.checked; 
-                                                            console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            if(event.target.checked){   
-                                                                this.setState({conditionalLogic: "yes"}); 
-                                                            }else{
-                                                                this.setState({conditionalLogic: "no"}); 
-                                                            }
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
-                                    </label>
-                                </div>
-                            </div> */}
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
                                 
@@ -314,21 +253,21 @@ export default class UserComponent extends Component {
                                     className="mx-auto my-auto" 
                                     id="valuereturnvalue" 
                                     value="valuereturnvalue"
-                                    //checked={this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserArray"]} 
-                                    checked={(this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserArray"] == undefined) ? true : this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserArray"] } 
+                                    //checked={this.context.displayComponents[this.props.userIndex]["radiobuttonUserArray"]} 
+                                    checked={(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserArray"] == undefined) ? true : this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserArray"] } 
                                     onClick={(event) => { 
                                                             if(event.target.checked){
-                                                                this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserArray"] = event.target.checked; 
-                                                                this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserObject"] = false; 
-                                                                this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserId"] = false;
-                                                                this.context.displayRepeaterComponents[this.props.userIndex]["userRadioButtonReturnFormat"]=[
-                                                                    {"userarray": this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserArray"]},
-                                                                    {"userobject": this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserObject"]},
-                                                                    {"userid": this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserId"]},
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserArray"] = event.target.checked; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserObject"] = false; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserId"] = false;
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userRadioButtonReturnFormat"]=[
+                                                                    {"userarray": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserArray"]},
+                                                                    {"userobject": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserObject"]},
+                                                                    {"userid": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserId"]},
                                                                 ];  
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
                                 />
@@ -339,20 +278,20 @@ export default class UserComponent extends Component {
                                     className="mx-auto my-auto" 
                                     id="labelreturnvalue" 
                                     value="labelreturnvalue"
-                                    checked={this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserObject"]}
+                                    checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserObject"]}
                                     onClick={(event) => { 
                                                             if(event.target.checked) { 
-                                                                this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserObject"] = event.target.checked; 
-                                                                this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserId"] = false; 
-                                                                this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserArray"] = false; 
-                                                                this.context.displayRepeaterComponents[this.props.userIndex]["userRadioButtonReturnFormat"]=[
-                                                                    {"userarray": this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserArray"]},
-                                                                    {"userobject": this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserObject"]},
-                                                                    {"userid": this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserId"]},
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserObject"] = event.target.checked; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserId"] = false; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserArray"] = false; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userRadioButtonReturnFormat"]=[
+                                                                    {"userarray": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserArray"]},
+                                                                    {"userobject": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserObject"]},
+                                                                    {"userid": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserId"]},
                                                                 ]; 
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                             } 
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             } 
                                 />
@@ -363,142 +302,32 @@ export default class UserComponent extends Component {
                                     className="mx-auto my-auto" 
                                     id="botharrayreturnvalue" 
                                     value="botharrayreturnvalue"
-                                    checked={this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserId"]} 
+                                    checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserId"]} 
                                     onClick={(event) => { 
                                                             if(event.target.checked){
-                                                                this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserId"] = event.target.checked; 
-                                                                this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserArray"] = false; 
-                                                                this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserObject"] = false; 
-                                                                this.context.displayRepeaterComponents[this.props.userIndex]["userRadioButtonReturnFormat"]=[
-                                                                    {"userarray": this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserArray"]},
-                                                                    {"userobject": this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserObject"]},
-                                                                    {"userid": this.context.displayRepeaterComponents[this.props.userIndex]["radiobuttonUserId"]},
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserId"] = event.target.checked; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserArray"] = false; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserObject"] = false; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userRadioButtonReturnFormat"]=[
+                                                                    {"userarray": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserArray"]},
+                                                                    {"userobject": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserObject"]},
+                                                                    {"userid": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["radiobuttonUserId"]},
                                                                 ]; 
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             } 
                                 />
                                 <label className="mx-auto my-auto" for="botharrayreturnvalue">User Id</label>
                             
                             </div>
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="userareaconditional"><b>Conditional Logic</b></label><br></br>
-                                <div className="col-md-8 mx-auto my-auto">
-                                    <label className="switch" for="userareaconditionallogic">
-                                    <input 
-                                        type="checkbox" 
-                                        id="userareaconditionallogic" 
-                                        name="userareaconditionallogic" 
-                                        value={this.context.displayRepeaterComponents[this.props.userIndex]["userAreaConditionalLogic"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayRepeaterComponents[this.props.userIndex]["userAreaConditionalLogic"] = event.target.checked;  
-                                                            console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            if(event.target.checked) { 
-                                                                this.setState({toggleDisplay: "yes"}); 
-                                                            } 
-                                                            else {
-                                                                this.setState({toggleDisplay: "no"}); 
-                                                            }
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                    </label>
-                                </div>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
-                                    <div className="col-md-8 d-flex">
-                                        <div className="ml-2">
-                                            <label className="border mb-0">width</label>
-                                            <input 
-                                                className="form-control" 
-                                                type="number" 
-                                                id="userareawrapperattributeswidth" 
-                                                name="userareawrapperattributeswidth" 
-                                                value={this.context.displayRepeaterComponents[this.props.userIndex]["userAreaWrapperAttributesWidth"]}
-                                                onChange={(event)=>{ 
-                                                                    this.context.displayRepeaterComponents[this.props.userIndex]["userAreaWrapperAttributesWidth"] =event.target.value; 
-                                                                    this.context.displayRepeaterComponents[this.props.userIndex]["userAreaWrapperAttributes"] =  [   
-                                                                        {"width": this.context.displayRepeaterComponents[this.props.userIndex]["userAreaWrapperAttributesWidth"]},
-                                                                        {"class": this.context.displayRepeaterComponents[this.props.userIndex]["userAreaWrapperAttributesClass"]},
-                                                                        {"id": this.context.displayRepeaterComponents[this.props.userIndex]["userAreaWrapperAttributesId"]}
-                                                                    ] 
-                                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                    console.log("Display Components", this.context.displayRepeaterComponents);
-                                                                }
-                                                        }
-                                            >
-                                            </input>
-                                            <label className="border mb-0 ">%</label><br></br>
-                                        </div>
-                                        <div className="ml-2">
-                                            <label className="border mb-0">class</label>
-                                            <input 
-                                                className="form-control" 
-                                                type="text" 
-                                                id="userareawrapperattributesclass" 
-                                                name="userareawrapperattributesclass" 
-                                                value={this.context.displayRepeaterComponents[this.props.userIndex]["userAreaWrapperAttributesClass"]}
-                                                onChange={(event)=>{ 
-                                                                    this.context.displayRepeaterComponents[this.props.userIndex]["userAreaWrapperAttributesClass"] = event.target.value; 
-                                                                    this.context.displayRepeaterComponents[this.props.userIndex]["userAreaWrapperAttributes"] =  [   
-                                                                        {"width": this.context.displayRepeaterComponents[this.props.userIndex]["userAreaWrapperAttributesWidth"]},
-                                                                        {"class": this.context.displayRepeaterComponents[this.props.userIndex]["userAreaWrapperAttributesClass"]},
-                                                                        {"id": this.context.displayRepeaterComponents[this.props.userIndex]["userAreaWrapperAttributesId"]}
-                                                                    ] 
-                                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                    console.log("Display Components", this.context.displayRepeaterComponents);
-                                                                }
-                                                        }
-                                            >
-                                            </input><br></br>
-                                        </div>
-                                        <div className="ml-2">
-                                            <label className="border mb-0">id</label>
-                                            <input 
-                                                className="form-control" 
-                                                type="text" 
-                                                id="userareawrapperattributesid" 
-                                                name="userareawrapperattributesid" 
-                                                value={this.context.displayRepeaterComponents[this.props.userIndex]["userAreaWrapperAttributesId"]}
-                                                onChange={(event)=>{ 
-                                                                    this.context.displayRepeaterComponents[this.props.userIndex]["userAreaWrapperAttributesId"] =event.target.value; 
-                                                                    this.context.displayRepeaterComponents[this.props.userIndex]["userAreaWrapperAttributes"] =  [   
-                                                                        {"width": this.context.displayRepeaterComponents[this.props.userIndex]["userAreaWrapperAttributesWidth"]},
-                                                                        {"class": this.context.displayRepeaterComponents[this.props.userIndex]["userAreaWrapperAttributesClass"]},
-                                                                        {"id": this.context.displayRepeaterComponents[this.props.userIndex]["userAreaWrapperAttributesId"]}
-                                                                    ] 
-                                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                    console.log("Display Components", this.context.displayRepeaterComponents);
-                                                                }
-                                                        }
-                                            >
-                                            </input>
-                                        </div>
-                                    </div>
-                            </div> */}
-                            {/* <button 
-                                type="button" 
-                                className="btn btn-light btn-sm border float-right text-center" 
-                                style={{backgroundColor: "#00a699",color: "white"}}
-                                onClick={(event)=>{ 
-                                                    this.setState({ showCloseField: false}); 
-                                                    (this.state.showUserComponentFields) ? 
-                                                        this.setState({showUserComponentFields: false}) : 
-                                                        this.setState({showUserComponentFields: true}); 
-                                                }
-                                        } 
-                            >
-                                Close Field
-                            </button> */}
                         </div>
                     </div>
                 </div>
                 : "" } 
             </div>
+            : "" 
         );
     }
 }
