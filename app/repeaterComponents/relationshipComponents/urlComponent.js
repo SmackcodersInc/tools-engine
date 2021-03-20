@@ -48,6 +48,7 @@ export default class UrlComponent extends Component {
 
     render() {
         return(
+            (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].length > 0) ?
             <div className="row border rounded mx-auto my-auto" id="text">
                 <div className="col-md-10 float-left nopadding"
                     style={{cursor: "pointer"}}
@@ -62,7 +63,7 @@ export default class UrlComponent extends Component {
                         }
                     }
                 >
-                    <label className="nopadding" for="url"><i className="fa fa-globe float-left ml-3 mr-3" aria-hidden="true"></i><b>Url: {(this.context.displayRepeaterComponents[this.props.urlIndex]["urlLabel"] !== undefined) ? this.context.displayRepeaterComponents[this.props.urlIndex]["urlLabel"] : ""}</b></label><br></br>
+                    <label className="nopadding" for="url"><i className="fa fa-globe float-left ml-3 mr-3" aria-hidden="true"></i><b>Url: {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUrlIndex]["urlLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUrlIndex]["urlLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -88,45 +89,26 @@ export default class UrlComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                            this.deleteCustomSubFields(this.context.displayRepeaterComponents[this.props.urlIndex].field_index, this.context.displayRepeaterComponents[this.props.urlIndex].urlName);
-                                            this.context.displayRepeaterComponents.splice(this.props.urlIndex, 1); 
-                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                            this.deleteSubRepeaterCustomFields(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUrlIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUrlIndex].urlName, this.props.repeaterRepeaterIndex);
+                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].splice(this.props.repeaterRepeaterUrlIndex, 1); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
                                         }
                                 }
                     ></i>
-                    {/* <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
-                        aria-hidden="true" 
-                        onClick={(event) => { 
-                                                if(this.state.showCloseField) { 
-                                                    this.setState({showCloseField: false}); 
-                                                }
-                                                else { 
-                                                    this.setState({showCloseField: true})
-                                                } 
-                                                (this.state.showUrlComponentFields) ? 
-                                                    this.setState({showUrlComponentFields: false}) : 
-                                                    this.setState({showUrlComponentFields: true})
-                                            }
-                                } 
-                    ></i> */}
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                            this.context.displayRepeaterComponents.splice(this.props.urlIndex, 0, {"field_name": "url"}); 
-                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].splice(this.props.repeaterRepeaterUrlIndex, 0, {"field_name": "url"}); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
                                             }
                                 }
                     ></i>
+                    <i class="fa fa-arrows px-2" 
+                        style={{cursor:"pointer"}}
+                        aria-hidden="true"
+                    ></i>
                 </div>
                 <br></br>
-                {/* <input 
-                    className="form-control" 
-                    type="text" 
-                    id="url" 
-                    name="url" 
-                    style={{display: (this.state.showUrlComponentFields) ? "none" : "block"}} 
-                />
-                {(this.state.showUrlComponentFields) ? */}
                 {(this.state.showSmartView) ?
                 <div className="container justify-content-md-center bg-light mt-2 pt-3">
                     <div className="text-center">
@@ -138,11 +120,11 @@ export default class UrlComponent extends Component {
                                 placeholder="Field Label"
                                 id="urllabel" 
                                 name="urllabel" 
-                                value={this.context.displayRepeaterComponents[this.props.urlIndex]["urlLabel"]}
+                                value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUrlIndex]["urlLabel"]}
                                 onChange={(event) => { 
-                                                        this.context.displayRepeaterComponents[this.props.urlIndex]["urlLabel"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUrlIndex]["urlLabel"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -155,18 +137,18 @@ export default class UrlComponent extends Component {
                                 id="urlname" 
                                 name="urlname" 
                                 placeholder="Field Name"
-                                value={this.context.displayRepeaterComponents[this.props.urlIndex]["urlName"]}
+                                value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUrlIndex]["urlName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayRepeaterComponents[this.props.urlIndex]["urlName"]);
-                                    if(this.context.displayRepeaterComponents[this.props.urlIndex]["urlName"] === "" || this.context.displayRepeaterComponents[this.props.urlIndex]["urlName"] === undefined) {
-                                        this.context.displayRepeaterComponents[this.props.urlIndex]["urlName"] = this.context.displayRepeaterComponents[this.props.urlIndex]["urlLabel"].toLowerCase().replace(/ /g,"_");
-                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                    console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUrlIndex]["urlName"]);
+                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUrlIndex]["urlName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUrlIndex]["urlName"] === undefined) {
+                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUrlIndex]["urlName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUrlIndex]["urlLabel"].toLowerCase().replace(/ /g,"_");
+                                        this.context.setDisplayComponents(this.context.displayComponents);
                                     }
                                 }}
                                 onChange={(event) => { 
-                                                        this.context.displayRepeaterComponents[this.props.urlIndex]["urlName"] = event.target.value;
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUrlIndex]["urlName"] = event.target.value;
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -178,11 +160,11 @@ export default class UrlComponent extends Component {
                                 type="checkbox" 
                                 id="urlrequired" 
                                 name="urlrequired" 
-                                value={this.context.displayRepeaterComponents[this.props.urlIndex]["urlRequired"]}
+                                checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUrlIndex]["urlRequired"]}
                                 onClick={(event)=>{ 
-                                                    this.context.displayRepeaterComponents[this.props.urlIndex]["urlRequired"] = event.target.checked; 
-                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                    console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUrlIndex]["urlRequired"] = event.target.checked; 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents); 
                                                 }
                                         } 
                             /><br></br>
@@ -207,11 +189,11 @@ export default class UrlComponent extends Component {
                                     className="form-control float-left col-md-8"
                                     id="urlinstructions" 
                                     name="urlinstructions" rows="4" cols="25" 
-                                    value={this.context.displayRepeaterComponents[this.props.urlIndex]["urlInstructions"]}
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUrlIndex]["urlInstructions"]}
                                     onChange={(event)=>{ 
-                                                        this.context.displayRepeaterComponents[this.props.urlIndex]["urlInstructions"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUrlIndex]["urlInstructions"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -222,11 +204,11 @@ export default class UrlComponent extends Component {
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
                                     id="urldefaultvalue" 
-                                    value={this.context.displayRepeaterComponents[this.props.urlIndex]["urlDefaultValue"]}
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUrlIndex]["urlDefaultValue"]}
                                     onChange={(event)=>{ 
-                                                        this.context.displayRepeaterComponents[this.props.urlIndex]["urlDDefaultValue"] = event.target.value;
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUrlIndex]["urlDefaultValue"] = event.target.value;
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 />
@@ -237,113 +219,21 @@ export default class UrlComponent extends Component {
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
                                     id="urlplaceholdertext" 
-                                    value={this.context.displayRepeaterComponents[this.props.urlIndex]["urlPlaceholderText"]}
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUrlIndex]["urlPlaceholderText"]}
                                     onChange={(event) => { 
-                                                            this.context.displayRepeaterComponents[this.props.urlIndex]["urlPlaceholderText"] = event.target.value; 
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUrlIndex]["urlPlaceholderText"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             } 
                                 />
                             </div>
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="urlconditional"><b>Conditional Logic</b></label><br></br>
-                                <div className="col-md-8 mx-auto my-auto">
-                                    <label className="switch" for="urlconditionallogic">
-                                        <input 
-                                            type="checkbox" 
-                                            id="urlconditionallogic" 
-                                            name="urlconditionallogic" 
-                                            value={this.context.displayRepeaterComponents[this.props.urlIndex]["urlConditionalLogic"]}
-                                            onClick={(event)=>{
-                                                                this.context.displayRepeaterComponents[this.props.urlIndex]["urlConditionalLogic"] = event.target.checked; 
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                if(event.target.checked) { 
-                                                                    this.setState({toggleDisplay: "yes"}); 
-                                                                } 
-                                                                else {
-                                                                    this.setState({toggleDisplay: "no"}); 
-                                                                }
-                                                            }
-                                                    }
-                                        />
-                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                    </label>
-                                </div>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
-                                <div className="col-md-8 d-flex">
-                                    <div className="ml-2">
-                                        <label className="border mb-0">width</label>
-                                            <input 
-                                                className="form-control" 
-                                                type="number" 
-                                                id="urlwrapperattributeswidth" 
-                                                name="urlwrapperattributeswidth" 
-                                                value={this.context.displayRepeaterComponents[this.props.urlIndex]["urlWrapperAttributesWidth"]}
-                                                onChange={(event)=>{ 
-                                                                    this.context.displayRepeaterComponents[this.props.urlIndex]["urlWrapperAttributesWidth"] =event.target.value; 
-                                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                    console.log("Display Components", this.context.displayRepeaterComponents);
-                                                                }
-                                                        }
-                                            ></input>
-                                        <label className="border mb-0 ">%</label><br></br>
-                                    </div>
-                                    <div className="ml-2">
-                                        <label className="border mb-0">class</label>
-                                        <input 
-                                            className="form-control" 
-                                            type="text" 
-                                            id="urlwrapperattributesclass" 
-                                            name="urlwrapperattributesclass" 
-                                            value={this.context.displayRepeaterComponents[this.props.urlIndex]["urlWrapperAttributesClass"] }
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.urlIndex]["urlWrapperAttributesClass"] = event.target.value; 
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        ></input><br></br>
-                                    </div>
-                                    <div className="ml-2">
-                                        <label className="border mb-0">id</label>
-                                        <input 
-                                            className="form-control" 
-                                            type="text" 
-                                            id="urlwrapperattributesid" 
-                                            name="urlwrapperattributesid" 
-                                            value={this.context.displayRepeaterComponents[this.props.urlIndex]["urlWrapperAttributesId"] }
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.urlIndex]["urlWrapperAttributesId"] = event.target.value;
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        ></input>
-                                    </div>
-                                </div>
-                            </div>   */}
-                            {/* <button 
-                                type="button" 
-                                style={{backgroundColor: "#00a699",color: "white"}}
-                                className="btn btn-light btn-sm border float-right text-center" 
-                                onClick={(event)=>{ 
-                                                    this.setState({ showCloseField: false}); 
-                                                    (this.state.showUrlComponentFields) ? 
-                                                        this.setState({showUrlComponentFields: false}) :
-                                                        this.setState({showUrlComponentFields: true}); 
-                                                }
-                                        } 
-                            >
-                                Close Field
-                            </button>  */}
-                        </div> 
+                            </div> 
                     </div>                      
                 </div> 
                 : ""}  
             </div>
+            : ""
         );
     }
 }

@@ -8,7 +8,7 @@ import TextAreaComponent from '../basicComponents/textAreaComponent.js';
 import NumberComponent from '../basicComponents/numberComponent.js';
 import RangeComponent from '../advancedComponents/rangeComponent.js';
 import EmailComponent from '../basicComponents/emailComponent.js';
-import UrlComponent from '../../components/basicComponents/urlComponent.js';
+import UrlComponent from '../relationshipComponents/urlComponent.js';
 import PasswordComponent from '../advancedComponents/passwordComponent.js';
 import ImageComponent from '../basicComponents/imageComponent.js';
 import GalleryComponent from '../basicComponents/galleryComponent.js';
@@ -20,8 +20,8 @@ import CheckboxComponent from '../optionComponents/checkBoxComponent.js';
 import RadioButtonComponent from '../optionComponents/radioButtonComponent.js';
 import ButtonGroupComponent from '../optionComponents/buttonGroupComponent.js';
 import TrueFalseComponent from '../optionComponents/trueFalseComponent.js';
-import LinkComponent from '../../components/relationalComponents/linkComponent.js';
-import PostObjectComponent from '../../components/relationalComponents/postObjectComponent.js';
+import LinkComponent from '../relationshipComponents/linkComponent.js';
+import PostObjectComponent from '../relationshipComponents/postObjectComponent.js';
 //import PageLinkComponent from '../relationalComponents/pageLinkComponent.js';
 import RelationshipComponent from '../../components/relationalComponents/relationshipComponent.js';
 import TaxonomyComponent from '../../components/relationalComponents/taxonomyComponent.js';
@@ -935,8 +935,8 @@ export default class RepeaterUnderRepeaterComponent extends Component {
                                                                                 (subRepeaterElement.field_name === "textarea") ? <TextAreaComponent repeaterRepeaterTextAreaIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex} /> : 
                                                                                 (subRepeaterElement.field_name === "number") ? <NumberComponent repeaterRepeaterNumberIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex} /> : 
                                                                                 (subRepeaterElement.field_name === "range") ? <RangeComponent repeaterRepeaterRangeIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex} /> :
-                                                                                (subRepeaterElement.field_name === "email") ? <EmailComponent repeaterRepeaterEmailIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex}/> :
-                                                                                (subRepeaterElement.field_name === "url") ? <UrlComponent repeaterUrlIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> :
+                                                                                (subRepeaterElement.field_name === "email") ? <EmailComponent repeaterRepeaterEmailIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex} /> :
+                                                                                (subRepeaterElement.field_name === "url") ? <UrlComponent repeaterRepeaterUrlIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex} /> :
                                                                                 (subRepeaterElement.field_name === "password") ? <PasswordComponent repeaterRepeaterPasswordIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "image") ? <ImageComponent repeaterRepeaterImageIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "gallery") ? <GalleryComponent repeaterRepeaterGalleryIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex}/> :
@@ -948,8 +948,8 @@ export default class RepeaterUnderRepeaterComponent extends Component {
                                                                                 (subRepeaterElement.field_name === "radiobutton") ? <RadioButtonComponent repeaterRepeaterRadioButtonIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "buttongroup") ? <ButtonGroupComponent repeaterRepeaterButtonGroupIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "truefalse") ? <TrueFalseComponent repeaterRepeaterTrueFalseIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex} /> :
-                                                                                (subRepeaterElement.field_name === "link") ? <LinkComponent repeaterLinkIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
-                                                                                (subRepeaterElement.field_name === "postobject") ? <PostObjectComponent repeaterPostObjectIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "link") ? <LinkComponent repeaterRepeaterLinkIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex} /> : 
+                                                                                (subRepeaterElement.field_name === "postobject") ? <PostObjectComponent repeaterRepeaterPostObjectIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} repeaterRepeaterIndex={this.props.repeaterRepeaterIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index}/> : 
                                                                                 (subRepeaterElement.field_name === "relationship") ? <RelationshipComponent repeaterRelationshipIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "taxonomy") ? <TaxonomyComponent repeaterTaxonomyIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
