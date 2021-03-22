@@ -50,86 +50,67 @@ export default class RangeComponent extends Component {
 
     render() {
         return(
+            (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].length > 0) ?
             <div className="row border rounded mx-auto my-auto" id="text">  
-                <div className="col-md-10 float-left nopadding"
-                    style={{cursor: "pointer"}}
-                    onClick={(event)=>{ 
-                            if(this.state.showSmartView) {
-                                this.setState({showSmartView: false})
-                                this.setState({showAdvancedView: false})
-                            }
-                            else {
-                                this.setState({showSmartView: true})
-                            }
+            <div className="col-md-10 float-left nopadding"
+                style={{cursor: "pointer"}}
+                onClick={(event)=>{ 
+                        if(this.state.showSmartView) {
+                            this.setState({showSmartView: false})
+                            this.setState({showAdvancedView: false})
+                        }
+                        else {
+                            this.setState({showSmartView: true})
                         }
                     }
-                >
-                    <label className="nopadding" for="range"><i className="fa fa-tasks float-left ml-3 mr-3" aria-hidden="true"></i><b>Range : {(this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeLabel"] !== undefined) ? this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeLabel"] : ""}</b></label><br></br>
-                </div>
-                <div className="nopadding col-md-2 float-right d-flex flex-row-reverse">
-                    {(!this.state.showSmartView) ?
-                        <i class="fa fa-caret-down px-2"
-                            aria-hidden="true"
-                            style={{cursor: "pointer"}} 
-                            onClick={(event) => {
-                                                    this.setState({showSmartView: true});
-                                                }
-                                    }
-                        ></i> :
-                        (this.state.showSmartView) ?
-                        <i class="fa fa-caret-up px-2"
-                            aria-hidden="true" 
-                            style={{cursor: "pointer"}}
-                            onClick={(event) => {
-                                                this.setState({showSmartView: false, showAdvancedView: false});
-                                                }
-                                    }
-                        ></i>
-                    : "" }
-                    <i className="fa fa-times-circle px-2" 
+                }
+            >
+                <label className="nopadding" for="range"><i className="fa fa-tasks float-left ml-3 mr-3" aria-hidden="true"></i><b>Range : {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex]["rangeLabel"] : ""}</b></label><br></br>
+            </div>
+            <div className="nopadding col-md-2 float-right d-flex flex-row-reverse">
+                {(!this.state.showSmartView) ?
+                    <i class="fa fa-caret-down px-2"
+                        aria-hidden="true"
+                        style={{cursor: "pointer"}} 
+                        onClick={(event) => {
+                                                this.setState({showSmartView: true});
+                                            }
+                                }
+                    ></i> :
+                    (this.state.showSmartView) ?
+                    <i class="fa fa-caret-up px-2"
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                            this.deleteCustomSubFields(this.context.displayRepeaterComponents[this.props.rangeIndex].field_index, this.context.displayRepeaterComponents[this.props.rangeIndex].rangeName);
-                                            this.context.displayRepeaterComponents.splice(this.props.rangeIndex, 1); 
-                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                        }
+                                            this.setState({showSmartView: false, showAdvancedView: false});
+                                            }
                                 }
                     ></i>
-                    {/* <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
-                        aria-hidden="true" 
-                        onClick={(event) => { 
-                                                if(this.state.showCloseField) { 
-                                                    this.setState({showCloseField: false}); 
-                                                } 
-                                                else { 
-                                                    this.setState({showCloseField: true})
-                                                } 
-                                                (this.state.showRangeComponentFields) ? 
-                                                    this.setState({showRangeComponentFields: false}) : 
-                                                    this.setState({showRangeComponentFields: true})
-                                            }
-                                } 
-                    ></i> */}
-                    <i className="fa fa-clone px-2" 
+                : "" }
+                <i className="fa fa-times-circle px-2" 
+                    aria-hidden="true" 
+                    style={{cursor: "pointer"}}
+                    onClick={(event) => {
+                                        this. deleteSubRepeaterCustomFields(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex].rangeName, this.props.repeaterRepeaterIndex);
+                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].splice(this.props.repeaterRangeIndex, 1); 
+                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                    }
+                            }
+                ></i>
+                <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                                this.context.displayRepeaterComponents.splice(this.props.rangeIndex, 0, {"field_name": "range"}); 
-                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].splice(this.props.repeaterRepeaterRangeIndex, 0, {"field_name": "range"}); 
+                                                this.context.setDisplayComponents(this.context.displayComponents);
                                             }
                                 }
-                    ></i>
+                ></i>
+                <i class="fa fa-arrows px-2" 
+                    style={{cursor:"pointer"}}
+                    aria-hidden="true"
+                ></i>
                 </div>
                 <br></br>
-                {/* <input 
-                    className="form-control" 
-                    type="text" 
-                    id="range" 
-                    name="range" 
-                    style={{display: (this.state.showRangeComponentFields) ? "none" : "block"}} 
-                />
-                
-                {(this.state.showRangeComponentFields) ? */}
                 {(this.state.showSmartView) ?
                 <div className="container justify-content-md-center bg-light mt-2 pt-3">
                     <div className="text-center ">
@@ -141,11 +122,11 @@ export default class RangeComponent extends Component {
                                 placeholder="Field Label"
                                 id="rangelabel" 
                                 name="rangelabel" 
-                                value={this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeLabel"]}
+                                value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex]["rangeLabel"]}
                                 onChange={(event) => { 
-                                                    this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeLabel"] = event.target.value; 
-                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                    console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex]["rangeLabel"] = event.target.value; 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents); 
                                                 }
                                         }
                             /><br></br>
@@ -158,18 +139,18 @@ export default class RangeComponent extends Component {
                                 id="rangename" 
                                 name="rangename"
                                 placeholder="Field Name" 
-                                value={this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeName"]}
+                                value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex]["rangeName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeName"]);
-                                    if(this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeName"] === "" || this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeName"] === undefined) {
-                                        this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeName"] = this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeLabel"].toLowerCase().replace(/ /g,"_");
-                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                    console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex]["rangeName"]);
+                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex]["rangeName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex]["rangeName"] === undefined) {
+                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex]["rangeName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex]["rangeLabel"].toLowerCase().replace(/ /g,"_");
+                                        this.context.setDisplayComponents(this.context.displayComponents);
                                     }
                                 }}
                                 onChange={(event) => { 
-                                                    this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeName"] = event.target.value; 
-                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                    console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex]["rangeName"] = event.target.value; 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents); 
                                                 }
                                         }
                             /><br></br>
@@ -181,11 +162,11 @@ export default class RangeComponent extends Component {
                                 className="mt-1 ml-2"
                                 id="rangerequired" 
                                 name="rangerequired" 
-                                value={this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeRequired"]}
+                                checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex]["rangeRequired"]}
                                 onClick={(event)=>{ 
-                                                    this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeRequired"] = event.target.checked;
-                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                    console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex]["rangeRequired"] = event.target.checked;
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents); 
                                                 }
                                         } 
                             /><br></br>
@@ -210,11 +191,11 @@ export default class RangeComponent extends Component {
                                     className="form-control float-left col-md-8"
                                     id="rangeinstructions" 
                                     name="rangeinstructions" rows="4" cols="25" 
-                                    value={this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeInstructions"] }
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex]["rangeInstructions"] }
                                     onChange={(event)=> { 
-                                                        this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeInstructions"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex]["rangeInstructions"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -225,74 +206,26 @@ export default class RangeComponent extends Component {
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
                                     id="rangedefaultvalue" 
-                                    value={this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeDefaultValue"] }
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex]["rangeDefaultValue"] }
                                     onChange={(event)=>{ 
-                                                        this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeDefaultValue"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex]["rangeDefaultValue"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             }
                                 ></input>
                             </div>
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum Value</b></label>
-                                <input 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                    placeholder="0" 
-                                    type="number" 
-                                    id="rangeminimumvalue" 
-                                    value={this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeMinimumValue"]}
-                                    onChange={(event)=>{ 
-                                                        this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeMinimumValue"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
-                                                    }
-                                            } 
-                                />
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0"> 
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Maximum Value</b></label>
-                                <input 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                    placeholder="100" 
-                                    type="number" 
-                                    id="rangemaximumvalue" 
-                                    value={this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeMaximumValue"] }
-                                    onChange={(event)=>{ 
-                                                        this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeMaximumValue"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
-                                                    }
-                                            } 
-                                />                                    
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Step Size</b></label>
-                                <input 
-                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                    placeholder="1" 
-                                    type="number" 
-                                    id="rangestepsize" 
-                                    value={this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeStepSize"]}
-                                    onChange={(event)=>{ 
-                                                        this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeStepSize"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
-                                                    }
-                                            } 
-                                />
-                            </div> */}
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Prepend</b></label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
                                     id="rangeprepend" 
-                                    value={this.context.displayRepeaterComponents[this.props.rangeIndex]["rangePrepend"]}
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex]["rangePrepend"]}
                                     onChange={(event) => { 
-                                                        this.context.displayRepeaterComponents[this.props.rangeIndex]["rangePrepend"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents);  
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex]["rangePrepend"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents);  
                                                     }
                                             } 
                                 />
@@ -303,112 +236,20 @@ export default class RangeComponent extends Component {
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
                                     id="rangeappend" 
-                                    value={this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeAppend"]}
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex]["rangeAppend"]}
                                     onChange={(event) => { 
-                                                        this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeAppend"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex]["rangeAppend"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 />
                             </div>
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="rangeconditional"><b>Conditional Logic</b></label><br></br>
-                                <div className="col-md-8 mx-auto my-auto">
-                                    <label className="switch" for="rangeconditionallogic">
-                                    <input type="checkbox" 
-                                        id="rangeconditionallogic" 
-                                        name="rangeconditionallogic" 
-                                        value={this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeConditionalLogic"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeConditionalLogic"] = event.target.checked; 
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); 
-                                                            if(event.target.checked) { 
-                                                                this.setState({toggleDisplay: "yes"}); 
-                                                            }
-                                                            else {
-                                                                this.setState({toggleDisplay: "no"}); 
-                                                            }
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                    </label>
-                                </div>
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
-                                <div className="col-md-8 d-flex">
-                                    <div className="ml-2">
-                                        <label className="border mb-0">width</label>
-                                            <input 
-                                                className="form-control" 
-                                                type="number" 
-                                                id="rangewrapperattributeswidth" 
-                                                name="rangewrapperattributeswidth"
-                                                value={this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeWrapperAttributesWidth"]}
-                                                onChange={(event)=>{ 
-                                                                    this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeWrapperAttributesWidth"] =event.target.value; 
-                                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                    console.log("Display Components", this.context.displayRepeaterComponents);
-                                                                }
-                                                        }
-                                            ></input>
-                                        <label className="border mb-0 ">%</label><br></br>
-                                    </div>
-                                    <div className="ml-2">
-                                        <label className="border mb-0">class</label>
-                                        <input 
-                                            className="form-control" 
-                                            type="text" 
-                                            id="rangewrapperattributesclass" 
-                                            name="rangewrapperattributesclass" 
-                                            value={this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeWrapperAttributesClass"]}
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeWrapperAttributesClass"] = event.target.value; 
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        ></input><br></br>
-                                    </div>
-                                    <div className="ml-2">
-                                        <label className="border mb-0">id</label>
-                                        <input 
-                                            className="form-control" 
-                                            type="text" 
-                                            id="rangewrapperattributesid" 
-                                            name="rangewrapperattributesid" 
-                                            value={this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeWrapperAttributesId"]}
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.rangeIndex]["rangeWrapperAttributesId"] =event.target.value;
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        ></input>
-                                    </div>
-                                </div>
-                            </div> */}
-                            {/* <button 
-                                type="button" 
-                                style={{backgroundColor: "#00a699",color: "white"}}
-                                className="btn btn-light btn-sm border float-right text-center" 
-                                onClick={(event)=>{ 
-                                                    this.setState({ showCloseField: false}); 
-                                                    (this.state.showRangeComponentFields) ? 
-                                                        this.setState({showRangeComponentFields: false}) : 
-                                                        this.setState({showRangeComponentFields: true}); 
-                                                }
-                                        } 
-                            >
-                                Close Field
-                            </button> */}
-                        </div>
                     </div>
                 </div>: ""}
-            </div>   
+            </div> 
+            : ""
         );
     }
 }

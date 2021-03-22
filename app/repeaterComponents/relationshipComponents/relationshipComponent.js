@@ -23,14 +23,16 @@ export default class RelationshipComponent extends Component {
         this.getPostTypes();
         this.getTaxonomyTypes();
 
-        if(this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipPostObject"] == undefined){
-            this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipPostObject"] = true; 
-            this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipPostId"] = false; 
-            this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipReturnFormat"] =  [ 
-                {"postobject": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipPostObject"]},  
-                {"postid": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipPostId"]},
-            ]  
-            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+        if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].length > 0) {
+            if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipPostObject"] == undefined){
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipPostObject"] = true; 
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipPostId"] = false; 
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipReturnFormat"] =  [ 
+                    {"postobject": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipPostObject"]},  
+                    {"postid": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipPostId"]},
+                ]  
+                this.context.setDisplayComponents(this.context.displayComponents);
+            }
         }
     }
 
@@ -119,6 +121,7 @@ export default class RelationshipComponent extends Component {
 
     render() {
         return(
+            (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].length > 0) ?
             <div className="row border rounded mx-auto my-auto" id="text">
                 <div className="col-md-10 float-left nopadding"
                     style={{cursor: "pointer"}}
@@ -133,7 +136,7 @@ export default class RelationshipComponent extends Component {
                     }
                 }>
                     {/* <label className="nopadding" for="relationship"> <i className="fa fa-handshake-o float-left ml-3 mr-3" aria-hidden="true"></i><b>Relationship</b></label><br></br> */}
-                    <label className="nopadding" for="relationship"> <i className="fa fa-handshake-o float-left ml-3 mr-3" aria-hidden="true"></i><b>Relationship : {(this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipLabel"] !== undefined) ? this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipLabel"] : "" }</b></label><br></br>
+                    <label className="nopadding" for="relationship"> <i className="fa fa-handshake-o float-left ml-3 mr-3" aria-hidden="true"></i><b>Relationship : {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipLabel"] : "" }</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -159,46 +162,26 @@ export default class RelationshipComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                            this.deleteCustomSubFields(this.context.displayRepeaterComponents[this.props.relationshipIndex].field_index, this.context.displayRepeaterComponents[this.props.relationshipIndex].relationshipName);
-                                            this.context.displayRepeaterComponents.splice(this.props.relationshipIndex, 1); 
-                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                            this.deleteSubRepeaterCustomFields(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex].relationshipName, this.props.repeaterRepeaterIndex);
+                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].splice(this.props.repeaterRelationshipIndex, 1); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
                                         }
                                 }
                     ></i>
-                    {/* <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
-                        aria-hidden="true" 
-                        onClick={(event) => { 
-                                                if(this.state.showCloseField) { 
-                                                    this.setState({showCloseField: false});
-                                                } 
-                                                else { 
-                                                    this.setState({showCloseField: true}); 
-                                                } 
-                                                (this.state.showRelationshipComponentFields) ? 
-                                                    this.setState({showRelationshipComponentFields: false}) : 
-                                                    this.setState({showRelationshipComponentFields: true})
-                                            }
-                                } 
-                    ></i> */}
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                                this.context.displayRepeaterComponents.splice(this.props.relationshipIndex, 0, {"field_name": "relationship"}); 
-                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].splice(this.props.repeaterRepeaterRelationshipIndex, 0, {"field_name": "relationship"}); 
+                                                this.context.setDisplayComponents(this.context.displayComponents);
                                             }
                                 }
                     ></i>
+                    <i class="fa fa-arrows px-2" 
+                        style={{cursor:"pointer"}}
+                        aria-hidden="true"
+                    ></i>
                 </div>
                 <br></br>
-                {/* <input 
-                    type="text" 
-                    className="form-control" 
-                    id="relationship" 
-                    name="relationship" 
-                    style={{display: (this.state.showRelationshipComponentFields) ? "none" : "block"}} 
-                />
-                
-                {(this.state.showRelationshipComponentFields) ? */}
                 {(this.state.showSmartView) ?
                 <div className="container bg-light justify-content-md-center mt-2 pt-3">
                     <div className="text-center ">
@@ -209,11 +192,11 @@ export default class RelationshipComponent extends Component {
                                 type="text" 
                                 id="relationshiplabel" 
                                 name="relationshiplabel" 
-                                value={this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipLabel"]}
+                                value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipLabel"]}
                                 onChange={(event) => {
-                                                        this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipLabel"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipLabel"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -225,18 +208,18 @@ export default class RelationshipComponent extends Component {
                                 type="text" 
                                 id="relationshipname" 
                                 name="relationshipname" 
-                                value={this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipName"]}
+                                value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipName"]);
-                                    if(this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipName"] === "" || this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipName"] === undefined) {
-                                        this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipName"] = this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipLabel"].toLowerCase().replace(/ /g,"_");
-                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                    console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipName"]);
+                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipName"] === undefined) {
+                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipLabel"].toLowerCase().replace(/ /g,"_");
+                                        this.context.setDisplayComponents(this.context.displayComponents);
                                     }
                                 }}
                                 onChange={(event) => {
-                                                        this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipName"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipName"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -248,11 +231,11 @@ export default class RelationshipComponent extends Component {
                                 type="checkbox" 
                                 id="relationshiprequired" 
                                 name="relationshiprequired" 
-                                value={this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipRequired"]}
+                                checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipRequired"]}
                                 onClick={(event)=>{ 
-                                                    this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipRequired"] = event.target.checked; 
-                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                    console.log("Display Components", this.context.displayRepeaterComponents);
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipRequired"] = event.target.checked; 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
                                         } 
                             /><br></br>
@@ -277,11 +260,11 @@ export default class RelationshipComponent extends Component {
                                     className="form-control col-md-8" 
                                     id="relationshipinstructions" 
                                     name="relationshipinstructions" rows="4" cols="25" 
-                                    value={this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipInstructions"]}
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipInstructions"]}
                                     onChange={(event)=>{ 
-                                                        this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipInstructions"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipInstructions"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -296,10 +279,11 @@ export default class RelationshipComponent extends Component {
                                         // defaultValue={this.optionsFilterByPostType.options[0]}
                                         isMulti
                                         options={this.optionsFilterByPostTypeRelationship}
+                                        value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipFilterByPostType"]}
                                         onChange={(options) => { 
-                                                                this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipFilterByPostType"] = options; 
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipFilterByPostType"] = options; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                                console.log("Display Components", this.context.displayComponents); 
                                                             }
                                                 }
                                     />
@@ -315,123 +299,27 @@ export default class RelationshipComponent extends Component {
                                     // defaultValue={this.optionsFilterByPostType.options[0]}
                                     isMulti
                                     options={this.optionsFilterByTaxonomyRelationship}
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipFilterByTaxonomy"]}                                        
                                     onChange={(options) => {
-                                                            this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipFilterByTaxonomy"] = options; 
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                            console.log("Display Components", this.context.displayRepeaterComponents);
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipFilterByTaxonomy"] = options; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents);
                                                         }
                                             }
                                     />
                                 </div>  
                             </div>
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Filters</b></label><br></br>
-                                    <input 
-                                        type="checkbox" 
-                                        className="ml-1 mt-1" 
-                                        id="relationshipsearch" 
-                                        name="search" 
-                                        value={this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipSearch"]}
-                                        onClick={(event) => { 
-                                                                if(event.target.checked) { 
-                                                                    this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipSearch"] = event.target.checked; 
-                                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                                                                } else{ 
-                                                                    this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipSearch"] = false; 
-                                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                                                                } 
-                                                                this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipFilters"] = [
-                                                                    {"search": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipSearch"]}, 
-                                                                    {"posttype": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipPostType"]}, 
-                                                                    {"taxonomy": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipTaxonomy"]} 
-                                                                ]; 
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                } 
-                                    />
-                                    <label for="search"> Search</label>
-                                    <input 
-                                        type="checkbox" 
-                                        className="ml-1 mt-1" 
-                                        id="relationshipposttype" 
-                                        name="posttype" 
-                                        value={this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipPostType"]}
-                                        onClick={(event) => { 
-                                                                if(event.target.checked) { 
-                                                                    this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipPostType"] = event.target.checked; 
-                                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                                                                } else{ 
-                                                                    this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipPostType"] = false; 
-                                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                                                                } 
-                                                                this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipFilters"] = [
-                                                                    {"search": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipSearch"]}, 
-                                                                    {"posttype": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipPostType"]}, 
-                                                                    {"taxonomy": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipTaxonomy"]} 
-                                                                ]; 
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                } 
-                                    />
-                                    <label for="posttype"> Post Type</label>
-                                    <input 
-                                        type="checkbox" 
-                                        className="ml-1 mt-1" 
-                                        id="relationshiptaxonomy" 
-                                        name="taxonomy" 
-                                        value={this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipTaxonomy"]}
-                                        onClick={(event) => { 
-                                                                if(event.target.checked) { 
-                                                                    this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipTaxonomy"] = event.target.checked; 
-                                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                } else{ 
-                                                                    this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipTaxonomy"] = false; 
-                                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                } 
-                                                                this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipFilters"] = [
-                                                                    {"search": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipSearch"]}, 
-                                                                    {"posttype": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipPostType"]}, 
-                                                                    {"taxonomy": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipTaxonomy"]} 
-                                                                ]; 
-                                                                console.log("Display Components", this.context.displayRepeaterComponents); 
-                                                            }
-                                                } 
-                                    />
-                                    <label for="taxonomy"> Taxonomy</label><br></br>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Elements</b></label><br></br>
-                                <input 
-                                    type="checkbox" 
-                                    className="ml-1 mt-1" 
-                                    id="search" 
-                                    name="search" 
-                                    value={this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipFeaturedImage"]}
-                                    onClick={(event) => { 
-                                                            if(event.target.checked) { 
-                                                                this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipFeaturedImage"] = event.target.checked; 
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                            } 
-                                                            this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipElements"] = [ 
-                                                                {"featuredimage": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipFeaturedImage"]} 
-                                                            ]; 
-                                                            console.log("Display Components", this.context.displayRepeaterComponents);
-                                                        }
-                                            } 
-                                />
-                                <label for="search">Featured Image</label><br></br>
-                            </div> */}
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum posts</b></label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="number" 
                                     id="relationshipminimumposts" 
-                                    value={this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipMinimumPosts"]}
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipMinimumPosts"]}
                                     onChange={(event) => { 
-                                                            this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipMinimumPosts"] = event.target.value; 
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                            console.log("Display Components", this.context.displayRepeaterComponents);
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipMinimumPosts"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents);
                                                         }
                                             } 
                                 > 
@@ -443,11 +331,11 @@ export default class RelationshipComponent extends Component {
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="number" 
                                     id="relationshipmaximumposts" 
-                                    value={this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipMaximumPosts"]}
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipMaximumPosts"]}
                                     onChange={(event) => { 
-                                                            this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipMaximumPosts"] = event.target.value; 
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipMaximumPosts"] = event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             } 
                                 > 
@@ -460,19 +348,19 @@ export default class RelationshipComponent extends Component {
                                     className="mr-2 my-auto"  
                                     id="relationshippostobject" 
                                     value="relationshippostobject"
-                                    //checked={this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipPostObject"]} 
-                                    checked={(this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipPostObject"] == undefined) ? true : this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipPostObject"] } 
+                                    //checked={this.context.displayComponents[this.props.relationshipIndex]["relationshipPostObject"]} 
+                                    checked={(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipPostObject"] == undefined) ? true : this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipPostObject"] } 
                                     onClick ={(event) => { 
                                                             if(event.target.checked) { 
-                                                                this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipPostObject"] = event.target.checked; 
-                                                                this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipPostId"] = false; 
-                                                                this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipReturnFormat"] =  [ 
-                                                                    {"postobject": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipPostObject"]},  
-                                                                    {"postid": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipPostId"]},
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipPostObject"] = event.target.checked; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipPostId"] = false; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipReturnFormat"] =  [ 
+                                                                    {"postobject": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipPostObject"]},  
+                                                                    {"postid": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipPostId"]},
                                                                 ]  
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayRepeaterComponents);
+                                                            console.log("Display Components", this.context.displayComponents);
                                                         }
                                             } 
                                 />
@@ -482,136 +370,29 @@ export default class RelationshipComponent extends Component {
                                     className="mr-2 ml-2 my-auto" 
                                     id="relationsshippostid" 
                                     value="relationsshippostid"
-                                    checked={this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipPostId"]} 
+                                    checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipPostId"]} 
                                     onClick ={(event) => { 
                                                             if(event.target.checked) { 
-                                                                this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipPostId"] = event.target.checked; 
-                                                                this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipPostObject"] = false; 
-                                                                this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipReturnFormat"] =  [  
-                                                                    {"postobject": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipPostObject"]}, 
-                                                                    {"postid": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipPostId"]},
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipPostId"] = event.target.checked; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipPostObject"] = false; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipReturnFormat"] =  [  
+                                                                    {"postobject": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipPostObject"]}, 
+                                                                    {"postid": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRelationshipIndex]["relationshipPostId"]},
                                                                 ]  
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);    
+                                                                this.context.setDisplayComponents(this.context.displayComponents);    
                                                             }  
-                                                            console.log("Display Components", this.context.displayRepeaterComponents);
+                                                            console.log("Display Components", this.context.displayComponents);
                                                         }
                                             } 
                                 />
                                 <label className="my-auto" for="relationsshippostid">Post ID</label>
                             </div>
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
-                                <div className="col-md-8 mx-auto my-auto">
-                                    <label className="switch">
-                                        <input 
-                                            type="checkbox" 
-                                            value={this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipConditionalLogic"]}
-                                            onClick={(event)=>{
-                                                                this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipConditionalLogic"] = event.target.checked; 
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                                if(event.target.checked){
-                                                                    this.setState({conditionalLogic: "yes"}); 
-                                                                } else {
-                                                                    this.setState({conditionalLogic: "no"}); 
-                                                                }
-                                                            }
-                                                    }
-                                        />
-                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
-                                    </label>
-                                </div>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
-                                <div className="col-md-8 d-flex">
-                                    <div className="ml-2">
-                                        <label className="border mb-0">width</label>
-                                        <input 
-                                            className="form-control" 
-                                            type="number" 
-                                            id="relationshipareawrapperattributeswidth" 
-                                            name="relationshipareawrapperattributeswidth" 
-                                            value={this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesWidth"]}
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesWidth"] =event.target.value; 
-                                                                this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributes"] =  [   
-                                                                    {"width": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesWidth"]},
-                                                                    {"class": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesClass"]},
-                                                                    {"id": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesId"]}
-                                                                ] 
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        >
-                                        </input>
-                                        <label className="border mb-0 ">%</label><br></br>
-                                    </div>
-                                    <div className="ml-2">
-                                        <label className="border mb-0">class</label>
-                                        <input 
-                                            className="form-control" 
-                                            type="text" 
-                                            id="relationshipareawrapperattributesclass" 
-                                            name="relationshipareawrapperattributesclass" 
-                                            value={this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesClass"]}
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesClass"] = event.target.value;
-                                                                this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributes"] =  [   
-                                                                    {"width": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesWidth"]},
-                                                                    {"class": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesClass"]},
-                                                                    {"id": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesId"]}
-                                                                ]  
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        >
-                                        </input><br></br>
-                                    </div>
-                                    <div className="ml-2">
-                                        <label className="border mb-0">id</label>
-                                        <input 
-                                            className="form-control" 
-                                            type="text" 
-                                            id="relationshipareawrapperattributesid" 
-                                            name="relationshipareawrapperattributesid" 
-                                            value={this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesId"]}
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesId"] =event.target.value; 
-                                                                this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributes"] =  [   
-                                                                    {"width": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesWidth"]},
-                                                                    {"class": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesClass"]},
-                                                                    {"id": this.context.displayRepeaterComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesId"]}
-                                                                ] 
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        >
-                                        </input>
-                                    </div>
-                                </div>
-                            </div> */}
-                            {/* <button 
-                                type="button" 
-                                className="btn btn-light btn-sm border float-right text-center" 
-                                style={{backgroundColor: "#00a699",color: "white"}}
-                                onClick={(event)=>{ 
-                                                    this.setState({ showCloseField: false}); 
-                                                    (this.state.showRelationshipComponentFields) ? 
-                                                        this.setState({showRelationshipComponentFields: false}) : 
-                                                        this.setState({showRelationshipComponentFields: true}); 
-                                                }
-                                        } 
-                            >
-                                Close Field
-                            </button> */}
                         </div>
                     </div>
                 </div>
                 : "" } 
             </div>
+            : "" 
         );
     }
 }

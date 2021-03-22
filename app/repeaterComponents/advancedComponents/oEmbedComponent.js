@@ -50,6 +50,7 @@ export default class OembedComponent extends Component {
 
     render() {
         return(
+            (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].length > 0) ?
             <div className="row border rounded mx-auto my-auto" id="text">
                 <div className="col-md-10 float-left nopadding"
                     style={{cursor: "pointer"}}
@@ -63,7 +64,7 @@ export default class OembedComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="oEmbed"><i className="fa fa-anchor float-left ml-3 mr-3" aria-hidden="true"></i><b>oEmbed: {(this.context.displayRepeaterComponents[this.props.oEmbedIndex]["oEmbedLabel"] !== undefined) ? this.context.displayRepeaterComponents[this.props.oEmbedIndex]["oEmbedLabel"] : ""}</b></label><br></br>
+                    <label className="nopadding" for="oEmbed"><i className="fa fa-anchor float-left ml-3 mr-3" aria-hidden="true"></i><b>oEmbed: {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["oEmbedLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["oEmbedLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -89,46 +90,26 @@ export default class OembedComponent extends Component {
                         aria-hidden="true"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
-                                            this.deleteCustomSubFields(this.context.displayRepeaterComponents[this.props.oEmbedIndex].field_index, this.context.displayRepeaterComponents[this.props.oEmbedIndex].oEmbedName);
-                                            this.context.displayRepeaterComponents.splice(this.props.oEmbedIndex, 1); 
-                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                            this.deleteSubRepeaterCustomFields(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex].oEmbedName, this.props.repeaterRepeaterFieldIndex);
+                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].splice(this.props.repeaterRepeateroEmbedIndex, 1); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
                                         }
                                 }
                     ></i>
-                    {/* <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
-                        aria-hidden="true" 
-                        onClick={(event) => { 
-                                                if(this.state.showCloseField) { 
-                                                    this.setState({showCloseField: false}); 
-                                                } 
-                                                else { 
-                                                    this.setState({showCloseField: true}); 
-                                                } 
-                                                (this.state.showoEmbedComponentFields) ? 
-                                                    this.setState({showoEmbedComponentFields: false}) : 
-                                                    this.setState({showoEmbedComponentFields: true})
-                                            }
-                                } 
-                    ></i> */}
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                            this.context.displayRepeaterComponents.splice(this.props.oEmbedIndex, 0, {"field_name": "oEmbed"}); 
-                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].splice(this.props.repeaterRepeateroEmbedIndex, 0, {"field_name": "oEmbed"}); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
                                         }
                                 }
                     ></i>
+                    <i class="fa fa-arrows px-2" 
+                        style={{cursor:"pointer"}}
+                        aria-hidden="true"
+                    ></i>
                 </div>
                 <br></br>
-                {/* <input 
-                    className="form-control" 
-                    type="text" 
-                    id="oEmbed" 
-                    name="oEmbed" 
-                    style={{display: (this.state.showoEmbedComponentFields) ? "none" : "block"}} 
-                />
-                
-                {(this.state.showoEmbedComponentFields) ? */}
                 {(this.state.showSmartView) ?
                 <div className="container bg-light justify-content-md-center mt-2 pt-3">
                     <div className="text-center">
@@ -140,11 +121,11 @@ export default class OembedComponent extends Component {
                                 id="oEmbedlabel" 
                                 placeholder="Field Label"
                                 name="oEmbedlabel" 
-                                value={this.context.displayRepeaterComponents[this.props.oEmbedIndex]["oEmbedLabel"]}
+                                value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["oEmbedLabel"]}
                                 onChange={(event) => {
-                                                        this.context.displayRepeaterComponents[this.props.oEmbedIndex]["oEmbedLabel"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["oEmbedLabel"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -157,18 +138,18 @@ export default class OembedComponent extends Component {
                                 id="oEmbedname" 
                                 name="oEmbedname" 
                                 placeholder="Field Name"
-                                value={this.context.displayRepeaterComponents[this.props.oEmbedIndex]["oEmbedName"]}
+                                value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["oEmbedName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayRepeaterComponents[this.props.oEmbedIndex]["oEmbedName"]);
-                                    if(this.context.displayRepeaterComponents[this.props.oEmbedIndex]["oEmbedName"] === "" || this.context.displayRepeaterComponents[this.props.oEmbedIndex]["oEmbedName"] === undefined) {
-                                        this.context.displayRepeaterComponents[this.props.oEmbedIndex]["oEmbedName"] = this.context.displayRepeaterComponents[this.props.oEmbedIndex]["oEmbedLabel"].toLowerCase().replace(/ /g,"_");
-                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                    console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["oEmbedName"]);
+                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["oEmbedName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["oEmbedName"] === undefined) {
+                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["oEmbedName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["oEmbedLabel"].toLowerCase().replace(/ /g,"_");
+                                        this.context.setDisplayComponents(this.context.displayComponents);
                                     }
                                 }}
                                 onChange={(event) => {
-                                                        this.context.displayRepeaterComponents[this.props.oEmbedIndex]["oEmbedName"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents);
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["oEmbedName"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents);
                                                     }
                                         }
                             /><br></br>
@@ -180,11 +161,11 @@ export default class OembedComponent extends Component {
                                 type="checkbox" 
                                 id="oEmbedrequired" 
                                 name="oEmbedrequired" 
-                                value={this.context.displayRepeaterComponents[this.props.oEmbedIndex]["oEmbedRequired"]}
+                                checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["oEmbedRequired"]}
                                 onClick={(event)=>{ 
-                                                    this.context.displayRepeaterComponents[this.props.oEmbedIndex]["oEmbedRequired"] = event.target.checked; 
-                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                    console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["oEmbedRequired"] = event.target.checked; 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents); 
                                                 }
                                         } 
                             /><br></br>
@@ -209,11 +190,11 @@ export default class OembedComponent extends Component {
                                     className="form-control col-md-8" 
                                     id="oembedinstructions" 
                                     name="oembedinstructions" rows="4" cols="25"
-                                    value={this.context.displayRepeaterComponents[this.props.oEmbedIndex]["oembedInstructions"]}
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["oembedInstructions"]}
                                     onChange={(event)=>{ 
-                                                        this.context.displayRepeaterComponents[this.props.oEmbedIndex]["oembedInstructions"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["oembedInstructions"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -228,15 +209,15 @@ export default class OembedComponent extends Component {
                                             className="mr-2 ml-2"
                                             id="embedwidth" 
                                             name="embedwidth" 
-                                            value={this.context.displayRepeaterComponents[this.props.oEmbedIndex]["embedWidth"]}
+                                            value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["embedWidth"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.oEmbedIndex]["embedWidth"] =event.target.value;
-                                                                this.context.displayRepeaterComponents[this.props.oEmbedIndex]["embedSize"] =  [   
-                                                                    {"width": this.context.displayRepeaterComponents[this.props.oEmbedIndex]["embedWidth"]},
-                                                                    {"height": this.context.displayRepeaterComponents[this.props.oEmbedIndex]["embedHeight"]},
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["embedWidth"] =event.target.value;
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["embedSize"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["embedWidth"]},
+                                                                    {"height": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["embedHeight"]},
                                                                 ]
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
+                                                                this.context.setDisplayComponents(this.context.displayComponents); 
+                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         >
@@ -250,15 +231,15 @@ export default class OembedComponent extends Component {
                                             className="mr-2 ml-2"
                                             id="embedheight" 
                                             name="embedheight" 
-                                            value={this.context.displayRepeaterComponents[this.props.oEmbedIndex]["embedHeight"]}
+                                            value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["embedHeight"]}
                                             onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.oEmbedIndex]["embedHeight"] = event.target.value; 
-                                                                this.context.displayRepeaterComponents[this.props.oEmbedIndex]["embedSize"] =  [   
-                                                                    {"width": this.context.displayRepeaterComponents[this.props.oEmbedIndex]["embedWidth"]},
-                                                                    {"height": this.context.displayRepeaterComponents[this.props.oEmbedIndex]["embedHeight"]},
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["embedHeight"] = event.target.value; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["embedSize"] =  [   
+                                                                    {"width": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["embedWidth"]},
+                                                                    {"height": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeateroEmbedIndex]["embedHeight"]},
                                                                 ]
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         >
@@ -267,107 +248,12 @@ export default class OembedComponent extends Component {
                                     </div>
                                 </div>
                             </div>
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="oembedconditional"><b>Conditional Logic</b></label><br></br>
-                                <div className="col-md-8 mx-auto my-auto">
-                                    <label className="switch" for="oembedconditionallogic">
-                                    <input 
-                                        type="checkbox" 
-                                        id="oembedconditionallogic" 
-                                        name="oembedconditionallogic" 
-                                        value={this.context.displayRepeaterComponents[this.props.oEmbedIndex]["oembedConditionalLogic"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayRepeaterComponents[this.props.oEmbedIndex]["oembedConditionalLogic"] = event.target.checked;  
-                                                            console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            if(event.target.checked) { 
-                                                                this.setState({toggleDisplay: "yes"}); 
-                                                            } 
-                                                            else {
-                                                                this.setState({toggleDisplay: "no"}); 
-                                                            }
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                    </label>
-                                </div>    
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
-                                <div className="col-md-8 d-flex">
-                                    <div className="ml-2">
-                                        <label className="border mb-0">width</label>
-                                        <input 
-                                            className="form-control" 
-                                            type="number" 
-                                            id="oembedwrapperattributeswidth" 
-                                            name="oembedwrapperattributeswidth" 
-                                            value={this.context.displayRepeaterComponents[this.props.oEmbedIndex]["oembedWrapperAttributesWidth"]}
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.oEmbedIndex]["oembedWrapperAttributesWidth"] =event.target.value; 
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        >
-                                        </input>
-                                        <label className="border mb-0 ">%</label><br></br>
-                                    </div>
-                                    <div className="ml-2">
-                                        <label className="border mb-0">class</label>
-                                        <input 
-                                            className="form-control" 
-                                            type="text" 
-                                            id="oembedwrapperattributesclass" 
-                                            name="oembedwrapperattributesclass" 
-                                            value={this.context.displayRepeaterComponents[this.props.oEmbedIndex]["oembedWrapperAttributesClass"]}
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.oEmbedIndex]["oembedWrapperAttributesClass"] = event.target.value; 
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        >
-                                        </input><br></br>
-                                    </div>
-                                    <div className="ml-2">
-                                        <label className="border mb-0">id</label>
-                                        <input 
-                                            className="form-control" 
-                                            type="text" 
-                                            id="oembedwrapperattributesid" 
-                                            name="oembedwrapperattributesid" 
-                                            value={this.context.displayRepeaterComponents[this.props.oEmbedIndex]["oembedWrapperAttributesId"]}
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.oEmbedIndex]["oembedWrapperAttributesId"] =event.target.value; 
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        >
-                                        </input>
-                                    </div>
-                                </div>
-                            </div> */}
-                            {/* <button 
-                                type="button" 
-                                className="btn btn-light btn-sm border float-right text-center" 
-                                style={{backgroundColor: "#00a699",color: "white"}}
-                                onClick={(event)=>{ 
-                                                    this.setState({ showCloseField: false}); 
-                                                    (this.state.showoEmbedComponentFields) ? 
-                                                        this.setState({showoEmbedComponentFields: false}) : 
-                                                        this.setState({showoEmbedComponentFields: true}); 
-                                                }
-                                        } 
-                            >
-                                Close Field
-                            </button> */}
-                        </div>
                     </div>
                 </div>
                 : "" }  
-            </div> 
+            </div>
+            : ""
         );
     }
 }

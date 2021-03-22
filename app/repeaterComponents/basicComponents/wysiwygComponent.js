@@ -68,6 +68,7 @@ export default class WysiwygComponent extends Component {
 
     render() {
         return(
+            (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].length > 0) ?
             <div className="row border rounded mx-auto my-auto" id="text">
                 <div className="col-md-10 float-left nopadding"
                     style={{cursor: "pointer"}}
@@ -81,7 +82,7 @@ export default class WysiwygComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="wysiwyg"><i className="fa fa-xing-square float-left ml-3 mr-3" aria-hidden="true"></i> <b>Wysiwyg: {(this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygLabel"] !== undefined) ? this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygLabel"] : ""}</b></label><br></br>
+                    <label className="nopadding" for="wysiwyg"><i className="fa fa-xing-square float-left ml-3 mr-3" aria-hidden="true"></i> <b>Wysiwyg: {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -107,46 +108,26 @@ export default class WysiwygComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                            this.deleteCustomSubFields(this.context.displayRepeaterComponents[this.props.wysiwygIndex].field_index, this.context.displayRepeaterComponents[this.props.wysiwygIndex].wysiwygName);
-                                            this.context.displayRepeaterComponents.splice(this.props.wysiwygIndex, 1); 
-                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                            this.deleteSubRepeaterCustomFields(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex].wysiwygName, this.props.repeaterFieldIndex);
+                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].splice(this.props.repeaterRepeaterWysiwygIndex, 1); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
                                         }
                                 }
                     ></i>
-                    {/* <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
-                        aria-hidden="true" 
-                        onClick={(event) => { 
-                                                if(this.state.showCloseField) { 
-                                                    this.setState({showCloseField: false}); 
-                                                } 
-                                                else { 
-                                                    this.setState({showCloseField: true}); 
-                                                } 
-                                                (this.state.showWysiwygComponentFields) ? 
-                                                    this.setState({showWysiwygComponentFields: false}) : 
-                                                    this.setState({showWysiwygComponentFields: true})
-                                            }
-                                } 
-                    ></i> */}
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                            this.context.displayRepeaterComponents.splice(this.props.wysiwygIndex, 0, {"field_name": "wysiwyg"}); 
-                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].splice(this.props.repeaterRepeaterWysiwygIndex, 0, {"field_name": "wysiwyg"}); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
                                         }
                                 }
                     ></i>
+                    <i class="fa fa-arrows px-2" 
+                        style={{cursor:"pointer"}}
+                        aria-hidden="true"
+                    ></i>
                 </div>
                 <br></br>
-                {/* <input 
-                    className="form-control" 
-                    type="text" 
-                    id="wysiwyg" 
-                    name="wysiwyg" 
-                    style={{display: (this.state.showWysiwygComponentFields) ? "none" : "block"}} 
-                />
-                
-                {(this.state.showWysiwygComponentFields) ? */}
                 {(this.state.showSmartView) ?
                 <div className="container bg-light justify-content-md-center mt-2 pt-3">
                     <div className="text-center">
@@ -158,11 +139,11 @@ export default class WysiwygComponent extends Component {
                                 id="wysiwyglabel" 
                                 name="wysiwyglabel" 
                                 placeholder="Field Label"
-                                value={this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygLabel"]}
+                                value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygLabel"]}
                                 onChange={(event) => {
-                                                        this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygLabel"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygLabel"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -175,18 +156,18 @@ export default class WysiwygComponent extends Component {
                                 id="wysiwygname" 
                                 name="wysiwygname" 
                                 placeholder="Field Name"
-                                value={this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygName"]}
+                                value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygName"]);
-                                    if(this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygName"] === "" || this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygName"] === undefined) {
-                                        this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygName"] = this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygLabel"].toLowerCase().replace(/ /g,"_");
-                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                    console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygName"]);
+                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygName"] === undefined) {
+                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygLabel"].toLowerCase().replace(/ /g,"_");
+                                        this.context.setDisplayComponents(this.context.displayComponents);
                                     }
                                 }}
                                 onChange={(event) => {
-                                                        this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygName"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygName"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -198,11 +179,11 @@ export default class WysiwygComponent extends Component {
                                 className="mt-1 ml-2"
                                 id="wysiwygrequired" 
                                 name="wysiwygrequired"
-                                value={this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygRequired"]} 
+                                checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygRequired"]} 
                                 onClick={(event)=>{ 
-                                                    this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygRequired"] = event.target.checked; 
-                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                    console.log("Display Components", this.context.displayRepeaterComponents);
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygRequired"] = event.target.checked; 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
                                         } 
                             /><br></br>
@@ -227,11 +208,11 @@ export default class WysiwygComponent extends Component {
                                     className="form-control col-md-8" 
                                     id="wysiwyginstructions" 
                                     name="wysiwyginstructions" rows="4" cols="25"
-                                    value={this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygInstructions"]}
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygInstructions"]}
                                     onChange={(event)=>{ 
-                                                        this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygInstructions"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygInstructions"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -242,45 +223,15 @@ export default class WysiwygComponent extends Component {
                                     className="form-control col-md-8"
                                     id="wysiwygdefaultvalue" 
                                     name="wysiwygdefaultvalue" rows="4" cols="25"
-                                    value={this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygDefaultValue"]}
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygDefaultValue"]}
                                     onChange={(event)=>{ 
-                                                        this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygDefaultValue"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygDefaultValue"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
                             </div>
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Tool Bar</b></label>
-                                <Select 
-                                    className="col-md-8"
-                                    options={this.optionsToolBar} 
-                                    value={this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygToolbar"]}
-                                    onChange={(value) => { 
-                                                            this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygToolbar"] = value; 
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                            console.log("Display Components", this.context.displayRepeaterComponents);
-                                                        }
-                                            }
-                                >
-                                </Select>
-                            </div> */}
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Tabs</b></label>
-                                <Select 
-                                    className="col-md-8"
-                                    options={this.optionsTabs} 
-                                    value={this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygTabs"]}
-                                    onChange={(value) => { 
-                                                            this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygTabs"] = value; 
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); 
-                                                        }
-                                            }
-                                >
-                                </Select>
-                            </div> */}
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="wysiwygshowmediauploadbuttons"><b>Show Media Upload Buttons?</b></label><br></br>
                                 <div className="col-md-8 mx-auto my-auto">
@@ -289,11 +240,11 @@ export default class WysiwygComponent extends Component {
                                             type="checkbox" 
                                             id="wysiwygshowmediauploadbuttons" 
                                             name="wysiwygshowmediauploadbuttons" 
-                                            //value={this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygShowMediaUploadButtons"]}
-                                            checked={this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygShowMediaUploadButtons"]}
+                                            //value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygShowMediaUploadButtons"]}
+                                            checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygShowMediaUploadButtons"]}
                                             onClick={(event)=>{
-                                                                this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygShowMediaUploadButtons"] = event.target.checked; 
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygShowMediaUploadButtons"] = event.target.checked; 
+                                                                console.log("Display Components", this.context.displayComponents);
                                                                 if(event.target.checked) { 
                                                                     this.setState({toggleDisplay: "yes"}); 
                                                                 } 
@@ -307,132 +258,12 @@ export default class WysiwygComponent extends Component {
                                     </label>
                                 </div>
                             </div>
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="wysiwygdelayinitialization"><b>Delay initialization?</b></label><br></br>
-                                <div className="col-md-8 mx-auto my-auto">
-                                    <label className="switch" for="wysiwygdelayinitialization">
-                                        <input 
-                                            type="checkbox" 
-                                            id="wysiwygdelayinitialization" 
-                                            name="wysiwygdelayinitialization" 
-                                            value={this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygDelayInitialization"]}
-                                            onClick={(event)=>{
-                                                                this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygDelayInitialization"] = event.target.checked; 
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                                if(event.target.checked) { 
-                                                                    this.setState({toggleDisplay: "yes"}); 
-                                                                } 
-                                                                else {
-                                                                    this.setState({toggleDisplay: "no"}); 
-                                                                }
-                                                            }
-                                                    }
-                                        />
-                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                    </label>
-                                </div>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="wysiwygconditional"><b>Conditional Logic</b></label><br></br>
-                                <div className="col-md-8 mx-auto my-auto">
-                                    <label className="switch" for="wysiwygconditionallogic">
-                                    <input 
-                                        type="checkbox" 
-                                        id="wysiwygconditionallogic" 
-                                        name="wysiwygconditionallogic" 
-                                        value={this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygConditionalLogic"]}
-                                        onClick={(event)=>{
-                                                            this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygConditionalLogic"] = event.target.checked;
-                                                            console.log("Display Components", this.context.displayRepeaterComponents);  
-                                                            if(event.target.checked) { 
-                                                                this.setState({toggleDisplay: "yes"}); 
-                                                            } 
-                                                            else {
-                                                                this.setState({toggleDisplay: "no"}); 
-                                                            }
-                                                        }
-                                                }
-                                    />
-                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
-                                    </label>
-                                </div>
-                            </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
-                                <div className="col-md-8 d-flex">
-                                    <div className="ml-2">
-                                        <label className="border mb-0">width</label>
-                                        <input 
-                                            className="form-control" 
-                                            type="number" 
-                                            id="wysiwygwrapperattributeswidth" 
-                                            name="wysiwygwrapperattributeswidth" 
-                                            value={this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygWrapperAttributesWidth"]}
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygWrapperAttributesWidth"] =event.target.value; 
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        >
-                                        </input>
-                                        <label className="border mb-0 ">%</label><br></br>
-                                    </div>
-                                    <div className="ml-2">
-                                        <label className="border mb-0">class</label>
-                                        <input 
-                                            className="form-control" 
-                                            type="text" 
-                                            id="wysiwygwrapperattributesclass" 
-                                            name="wysiwygwrapperattributesclass" 
-                                            value={this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygWrapperAttributesClass"]}
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygWrapperAttributesClass"] = event.target.value; 
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        >
-                                        </input><br></br>
-                                    </div>
-                                    <div className="ml-2">
-                                        <label className="border mb-0">id</label>
-                                        <input 
-                                            className="form-control" 
-                                            type="text" 
-                                            id="wysiwygwrapperattributesid" 
-                                            name="wysiwygwrapperattributesid" 
-                                            value={this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygWrapperAttributesId"]}
-                                            onChange={(event)=>{ 
-                                                                this.context.displayRepeaterComponents[this.props.wysiwygIndex]["wysiwygWrapperAttributesId"] =event.target.value; 
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                                console.log("Display Components", this.context.displayRepeaterComponents);
-                                                            }
-                                                    }
-                                        >
-                                        </input>
-                                    </div>
-                                </div>
-                            </div> */}
-                            {/* <button 
-                                type="button" 
-                                className="btn btn-light btn-sm border float-right text-center" 
-                                style={{backgroundColor: "#00a699",color: "white"}}
-                                onClick={(event)=>{ 
-                                                    this.setState({ showCloseField: false}); 
-                                                    (this.state.showWysiwygComponentFields) ? 
-                                                        this.setState({showWysiwygComponentFields: false}) : 
-                                                        this.setState({showWysiwygComponentFields: true}); 
-                                                }
-                                        } 
-                            >
-                                Close Field
-                            </button> */}
-                        </div> 
+                            </div> 
                     </div>
                 </div>
                 : "" }    
             </div>
+            : ""
         );
     }
 }

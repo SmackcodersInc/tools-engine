@@ -71,21 +71,24 @@ export default class GalleryComponent extends Component {
     }
 
     componentDidMount(){
-        if(this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryArray"] == undefined){
-            this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryArray"] = true; 
-            this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryUrl"] = false; 
-            this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryId"] = false; 
-            this.context.displayRepeaterComponents[this.props.galleryIndex]["galleryReturnFormat"] = [
-                { "galleryArray": this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryArray"] },
-                { "galleryUrl": this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryUrl"] },
-                { "galleryId": this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryId"] }
-            ]
-            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+        if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].length > 0) {
+            if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryArray"] == undefined){
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryArray"] = true; 
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryUrl"] = false; 
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryId"] = false; 
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["galleryReturnFormat"] = [
+                    { "galleryArray": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryArray"] },
+                    { "galleryUrl": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryUrl"] },
+                    { "galleryId": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryId"] }
+                ]
+                this.context.setDisplayComponents(this.context.displayComponents);
+            }
         }
     }
 
     render() {
         return(
+            (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].length > 0) ?
             <div className="row border rounded mx-auto my-auto" id="text">
                 <div className="col-md-10 float-left nopadding"
                     style={{cursor: "pointer"}}
@@ -99,7 +102,7 @@ export default class GalleryComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="gallery"><i className="fa fa-camera float-left ml-3 mr-3" aria-hidden="true"></i><b>Gallery: {(this.context.displayRepeaterComponents[this.props.galleryIndex]["galleryLabel"] !== undefined) ? this.context.displayRepeaterComponents[this.props.galleryIndex]["galleryLabel"] : ""}</b></label><br></br>
+                    <label className="nopadding" for="gallery"><i className="fa fa-camera float-left ml-3 mr-3" aria-hidden="true"></i><b>Gallery: {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["galleryLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["galleryLabel"] : ""}</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -125,45 +128,26 @@ export default class GalleryComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                            this.deleteCustomSubFields(this.context.displayRepeaterComponents[this.props.galleryIndex].field_index, this.context.displayRepeaterComponents[this.props.galleryIndex].galleryName);
-                                            this.context.displayRepeaterComponents.splice(this.props.galleryIndex, 1); 
-                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                            this.deleteSubRepeaterCustomFields(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex].galleryName, this.props.repeaterRepeaterIndex);
+                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].splice(this.props.repeaterRepeaterGalleryIndex, 1); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
                                         }
                                 }
                     ></i>
-                    {/* <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
-                        aria-hidden="true" 
-                        onClick={(event) => { 
-                                                if(this.state.showCloseField) { 
-                                                    this.setState({showCloseField: false}); 
-                                                } 
-                                                else { 
-                                                    this.setState({showCloseField: true}); 
-                                                } 
-                                                (this.state.showGalleryComponentFields) ? 
-                                                    this.setState({showGalleryComponentFields: false}) : 
-                                                    this.setState({showGalleryComponentFields: true})
-                                            }
-                                } 
-                    ></i> */}
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                            this.context.displayRepeaterComponents.splice(this.props.galleryIndex, 0, {"field_name": "gallery"}); 
-                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex].splice(this.props.repeaterRepeaterGalleryIndex, 0, {"field_name": "gallery"}); 
+                                            this.context.setDisplayComponents(this.context.displayComponents);
                                         }
                                 }
                     ></i>
+                    <i class="fa fa-arrows px-2" 
+                        style={{cursor:"pointer"}}
+                        aria-hidden="true"
+                    ></i>
                 </div>
                 <br></br>
-                {/* <input 
-                    className="form-control" 
-                    type="text" 
-                    id="gallery" 
-                    name="gallery" 
-                    style={{display: (this.state.showGalleryComponentFields) ? "none" : "block"}} 
-                />
-                {(this.state.showGalleryComponentFields) ? */}
                 {(this.state.showSmartView) ?
                 <div className="container bg-light justify-content-md-center mt-2 pt-3">
                     <div className="text-center">
@@ -175,11 +159,11 @@ export default class GalleryComponent extends Component {
                                 id="gallerylabel" 
                                 name="gallerylabel"
                                 placeholder="Field Label"
-                                value={ this.context.displayRepeaterComponents[this.props.galleryIndex]["galleryLabel"] } 
+                                value={ this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["galleryLabel"] } 
                                 onChange={(event) => {
-                                                        this.context.displayRepeaterComponents[this.props.galleryIndex]["galleryLabel"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["galleryLabel"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -192,18 +176,18 @@ export default class GalleryComponent extends Component {
                                 id="galleryname" 
                                 placeholder="Field Name"
                                 name="galleryname" 
-                                value={this.context.displayRepeaterComponents[this.props.galleryIndex]["galleryName"] } 
+                                value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["galleryName"] } 
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayRepeaterComponents[this.props.galleryIndex]["galleryName"]);
-                                    if(this.context.displayRepeaterComponents[this.props.galleryIndex]["galleryName"] === "" || this.context.displayRepeaterComponents[this.props.galleryIndex]["galleryName"] === undefined) {
-                                        this.context.displayRepeaterComponents[this.props.galleryIndex]["galleryName"] = this.context.displayRepeaterComponents[this.props.galleryIndex]["galleryLabel"].toLowerCase().replace(/ /g,"_");
-                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                    console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["galleryName"]);
+                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["galleryName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["galleryName"] === undefined) {
+                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["galleryName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["galleryLabel"].toLowerCase().replace(/ /g,"_");
+                                        this.context.setDisplayComponents(this.context.displayComponents);
                                     }
                                 }}
                                 onChange={(event) => {
-                                                        this.context.displayRepeaterComponents[this.props.galleryIndex]["galleryName"] = event.target.value;
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["galleryName"] = event.target.value;
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -215,11 +199,11 @@ export default class GalleryComponent extends Component {
                                 className="mt-1 ml-2"
                                 id="galleryrequired" 
                                 name="galleryrequired" 
-                                value={this.context.displayRepeaterComponents[this.props.galleryIndex]["galleryRequired"] } 
+                                checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["galleryRequired"] } 
                                 onClick={(event)=>{ 
-                                                    this.context.displayRepeaterComponents[this.props.galleryIndex]["galleryRequired"] = event.target.checked; 
-                                                    this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                    console.log("Display Components", this.context.displayRepeaterComponents);
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["galleryRequired"] = event.target.checked; 
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
                                         } 
                             /><br></br>
@@ -244,11 +228,11 @@ export default class GalleryComponent extends Component {
                                     className="form-control col-md-8" 
                                     id="galleryinstructions" 
                                     name="galleryinstructions" rows="4" cols="25"
-                                    value={this.context.displayRepeaterComponents[this.props.galleryIndex]["galleryInstructions"] } 
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["galleryInstructions"] } 
                                     onChange={(event)=>{ 
-                                                        this.context.displayRepeaterComponents[this.props.galleryIndex]["galleryInstructions"] = event.target.value; 
-                                                        this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["galleryInstructions"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -260,21 +244,21 @@ export default class GalleryComponent extends Component {
                                         className="mx-auto my-auto"
                                         id="galleryarrayreturnvalue" 
                                         value="galleryarrayreturnvalue" 
-                                        //checked={this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryArray"]} 
-                                        checked={(this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryArray"] == undefined) ? true : this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryArray"] } 
+                                        //checked={this.context.displayComponents[this.props.galleryIndex]["radiobuttonGalleryArray"]} 
+                                        checked={(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryArray"] == undefined) ? true : this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryArray"] } 
                                         onClick={(event) => { 
                                                             if(event.target.checked){
-                                                                this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryArray"] = event.target.checked; 
-                                                                this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryUrl"] = false; 
-                                                                this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryId"] = false; 
-                                                                this.context.displayRepeaterComponents[this.props.galleryIndex]["galleryReturnFormat"] = [
-                                                                    { "galleryArray": this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryArray"] },
-                                                                    { "galleryUrl": this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryUrl"] },
-                                                                    { "galleryId": this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryId"] }
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryArray"] = event.target.checked; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryUrl"] = false; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryId"] = false; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["galleryReturnFormat"] = [
+                                                                    { "galleryArray": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryArray"] },
+                                                                    { "galleryUrl": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryUrl"] },
+                                                                    { "galleryId": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryId"] }
                                                                 ]
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 }
                                     />
@@ -285,20 +269,20 @@ export default class GalleryComponent extends Component {
                                     className="mx-auto my-auto"
                                     id="galleryurlreturnvalue" 
                                     value="galleryurlreturnvalue"
-                                    checked={this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryUrl"]}
+                                    checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryUrl"]}
                                     onClick={(event) => { 
                                                             if(event.target.checked) { 
-                                                                this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryUrl"] = event.target.checked; 
-                                                                this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryId"] = false; 
-                                                                this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryArray"] = false; 
-                                                                this.context.displayRepeaterComponents[this.props.galleryIndex]["galleryReturnFormat"] = [
-                                                                    { "galleryArray": this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryArray"] },
-                                                                    { "galleryUrl": this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryUrl"] },
-                                                                    { "galleryId": this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryId"] }
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryUrl"] = event.target.checked; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryId"] = false; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryArray"] = false; 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["galleryReturnFormat"] = [
+                                                                    { "galleryArray": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryArray"] },
+                                                                    { "galleryUrl": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryUrl"] },
+                                                                    { "galleryId": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryId"] }
                                                                 ]
-                                                                this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             } 
                                 />
@@ -309,20 +293,20 @@ export default class GalleryComponent extends Component {
                                     className="mx-auto my-auto"
                                     id="galleryidarrayreturnvalue" 
                                     value="galleryidarrayreturnvalue"
-                                    checked={this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryId"]} 
+                                    checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryId"]} 
                                     onClick={(event) => { 
                                                         if(event.target.checked){
-                                                            this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryId"] = event.target.checked; 
-                                                            this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryArray"] = false; 
-                                                            this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryUrl"] = false; 
-                                                            this.context.displayRepeaterComponents[this.props.galleryIndex]["galleryReturnFormat"] = [
-                                                                { "galleryArray": this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryArray"] },
-                                                                { "galleryUrl": this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryUrl"] },
-                                                                { "galleryId": this.context.displayRepeaterComponents[this.props.galleryIndex]["radiobuttonGalleryId"] }
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryId"] = event.target.checked; 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryArray"] = false; 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryUrl"] = false; 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["galleryReturnFormat"] = [
+                                                                { "galleryArray": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryArray"] },
+                                                                { "galleryUrl": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryUrl"] },
+                                                                { "galleryId": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["radiobuttonGalleryId"] }
                                                             ]
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                         }
-                                                        console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 />
@@ -334,11 +318,11 @@ export default class GalleryComponent extends Component {
                                     <Select 
                                         className="text-align-left select"
                                         options={this.optionsGalleryPreviewSize} 
-                                        value={this.context.displayRepeaterComponents[this.props.galleryIndex]["galleryPreviewSize"] }
+                                        value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["galleryPreviewSize"] }
                                         onChange={(value) => { 
-                                                            this.context.displayRepeaterComponents[this.props.galleryIndex]["galleryPreviewSize"] = value; 
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); }}>
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["galleryPreviewSize"] = value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents); }}>
                                     </Select>
                                 </div>
                             </div>
@@ -348,36 +332,23 @@ export default class GalleryComponent extends Component {
                                     <Select 
                                         className="text-align-left select"
                                         options={this.optionsGalleryAllowedFileTypes} 
-                                        value={this.context.displayRepeaterComponents[this.props.galleryIndex]["galleryFileType"] }
+                                        value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["galleryFileType"] }
                                         isMulti={true}
                                         onChange={(value) => { 
-                                                            this.context.displayRepeaterComponents[this.props.galleryIndex]["galleryFileType"] = value; 
-                                                            this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                                                            console.log("Display Components", this.context.displayRepeaterComponents); 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterGalleryIndex]["galleryFileType"] = value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                            console.log("Display Components", this.context.displayComponents); 
                                                             }}>
                                     </Select>
                                 </div>
                                 <br></br>
                             </div>
-                            {/* <button 
-                                type="button" 
-                                className="btn btn-light btn-sm border float-right text-center" 
-                                style={{backgroundColor: "#00a699",color: "white"}}
-                                onClick={(event)=>{ 
-                                                    this.setState({ showCloseField: false}); 
-                                                    (this.state.showGalleryComponentFields) ? 
-                                                        this.setState({showGalleryComponentFields: false}) : 
-                                                        this.setState({showGalleryComponentFields: true}); 
-                                                }
-                                        } 
-                            >
-                                Close Field
-                            </button> */}
-                        </div>
+                            </div>
                     </div>
                 </div>
                 : "" }  
             </div> 
+            : ""
         );
     }
 }
