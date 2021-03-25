@@ -168,7 +168,7 @@ class TEFunctions {
         $get_postcontent = $wpdb->get_var("SELECT post_content FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_excerpt = '$field' ");
         $get_content = unserialize($get_postcontent);
         $get_type = $get_content['type'];
-
+       
         if($get_type == 'image'){
             if(!empty($get_content['return_format'])){
                 if($get_content['return_format'][0]['imageArray']){
