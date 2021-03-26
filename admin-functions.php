@@ -51,12 +51,6 @@ class Admin
 
 		add_filter('manage_edit-tools-engine_columns',			array(self::$instance, 'smack_group_columns'), 10, 1);
 		add_action('manage_tools-engine_posts_custom_column',	array(self::$instance, 'smack_group_columns_html'), 10, 2);
-		add_action( 'admin_enqueue_scripts', array(self::$instance, 'load_admin_scripts'));
-		if ( ! class_exists( '_WP_Editors', false ) ) {
-			require( ABSPATH . WPINC . '/class-wp-editor.php' );
-		}
-		add_action( 'admin_print_footer_scripts', array( '_WP_Editors', 'print_default_editor_scripts' ) );
-			
 	}
 
 	/**
@@ -157,21 +151,6 @@ class Admin
 
 	public function display_plugin_admin_page(){
 		wp_redirect(admin_url(). 'edit.php?post_type=tools-engine');
-	}
-
-	public function load_admin_scripts() {
-		// Do NOT load it on every admin page, create some logic to only load on your pages
-		// echo "Inside WP Enqueue Script";
-		// wp_register_script( $handle, $src, $deps, $ver, $in_footer );
-		// wp_enqueue_script( $handle, $src, $deps, $ver, $in_footer );
-		wp_enqueue_editor();		
-	}
-
-	public function wp_enqueue_editor() {
-		if ( ! class_exists( '_WP_Editors', false ) ) {
-			require( ABSPATH . WPINC . '/class-wp-editor.php' );
-		}
-		add_action( 'admin_print_footer_scripts', array( '_WP_Editors', 'print_default_editor_scripts' ) );
 	}
 
 	public function current_screen() {
@@ -301,8 +280,7 @@ class Admin
 			wp_enqueue_style(self::$plugin->getPluginSlug() . 'rc-timepicker-css', plugins_url('assets/css/rc-timepicker.css', __FILE__));
 			wp_localize_script(self::$plugin->getPluginSlug().'admin-script', 'wpr_object', array( 'imagePath' => 'assets/images/'));
 			// wp_localize_script(self::$plugin->getPluginSlug().'admin-script', 'wpr_object', array( 'file' => 'assets/images'));
-			wp_register_script( $handle, $src, $deps, $ver, $in_footer );
-			wp_enqueue_editor();
+			
         }
 	}
 }

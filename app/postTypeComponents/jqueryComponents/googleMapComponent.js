@@ -9,15 +9,15 @@ export default class GoogleMapComponent extends Component {
         super(props);
         this.state = {
             defaultLocation:{
-                            lat: (JSON.parse(this.props.googleMapFieldParams).field_latitude) !== "" ? JSON.parse(this.props.googleMapFieldParams).field_latitude : 8.719911, 
-                            lng: (JSON.parse(this.props.googleMapFieldParams).field_longitude) !== "" ? JSON.parse(this.props.googleMapFieldParams).field_longitude: 77.740626
+                            lat: (JSON.parse(this.props.googleMapFieldParams).field_latitude) !== "" ? parseInt(JSON.parse(this.props.googleMapFieldParams).field_latitude) : 8.719911, 
+                            lng: (JSON.parse(this.props.googleMapFieldParams).field_longitude) !== "" ? parseInt(JSON.parse(this.props.googleMapFieldParams).field_longitude): 77.740626
                         }, 
             location:{lat: '', lng: ''}, 
             defaultZoom:  (JSON.parse(this.props.googleMapFieldParams).field_zoom !== "" ) ? parseInt(JSON.parse(this.props.googleMapFieldParams).field_zoom) : 10,
             zoom: (JSON.parse(this.props.googleMapFieldParams).field_zoom !== "" ) ? parseInt(JSON.parse(this.props.googleMapFieldParams).field_zoom) : 10, 
             googleMapFieldData: JSON.parse(this.props.googleMapFieldParams),
             mapValue:["lat","lng","zoom"],
-        }    
+        }   
     }
 
     componentDidMount() {
@@ -56,9 +56,9 @@ export default class GoogleMapComponent extends Component {
             this.setState({googleMapFieldData: JSON.parse(this.props.googleMapFieldParams)})
         }      
     }
-    
+
     handleChangeLocation (lat, lng){
-        this.setState({location:{lat:lat,lng:lng}})
+        this.setState({location:{lat:lat,lng:lng}});
         this.setState({mapValue: {"lat":this.state.location.lat,"lng":this.state.location.lng,"zoom":this.state.zoom}})
     }
     
@@ -77,8 +77,7 @@ export default class GoogleMapComponent extends Component {
 
     render() {
         {console.log("Inside Googlemap Field", this.state.googleMapFieldData)}
-        {console.log("array value",this.state.mapValue)}
-      
+             
         return(
             (this.state.googleMapFieldData.field_pagetype === "post") ?
             <div>
@@ -86,12 +85,12 @@ export default class GoogleMapComponent extends Component {
                 <button className="mb-2" onClick={this.handleResetLocation.bind(this)}>Reset Location</button>
                 <label className="mb-2 ml-3">Latitute : </label><input className="mb-2 ml-3" type='text' value={(this.state.location.lat !=="")? this.state.location.lat : this.state.defaultLocation.lat} disabled/>
                 <label className="mb-2 ml-3">Longitute : </label><input className="mb-2 ml-3" type='text'value={(this.state.location.lng !=="")? this.state.location.lng : this.state.defaultLocation.lng} disabled/>
-                <label className="mb-2 ml-3">Zoom : </label><input className="mb-2 ml-3" type='text' value={(this.state.zoom !== "")? this.state.zoom:this.state.defaultZoom}/>
+                <label className="mb-2 ml-3">Zoom : </label><input className="mb-2 ml-3" type='text' value={(this.state.zoom !== "")? this.state.zoom:this.state.defaultZoom}  disabled/>
                 <input type="hidden" id="google-map-hidden" name={this.state.googleMapFieldData.field_name}  value={JSON.stringify(this.state.mapValue)}/>
                 <MapPicker 
                     defaultLocation={this.state.defaultLocation}
                     zoom={this.state.zoom}
-                    style={{height:'700px'}}
+                    style={{height:'400px'}}
                     onChangeLocation={this.handleChangeLocation.bind(this)} 
                     onChangeZoom={this.handleChangeZoom.bind(this)}
                     apiKey='AIzaSyDAaA41Y0O4dm2LIo5d_xyFL3OX5rZ8gEU'
@@ -99,54 +98,63 @@ export default class GoogleMapComponent extends Component {
             </div>
             :
             (this.state.googleMapFieldData.field_pagetype === "taxonomy-edit") ?
-            <div>
-                <label style={{fontWeight: "bold",marginBottom:"10px"}} for="googlemap">{this.state.googleMapFieldData.field_label}</label><br></br>
-                <button className="mb-2" onClick={this.handleResetLocation.bind(this)}>Reset Location</button>
-                <label className="mb-2 ml-3">Latitute : </label><input className="mb-2 ml-3" type='text' value={(this.state.location.lat !=="")? this.state.location.lat : this.state.defaultLocation.lat} disabled/>
-                <label className="mb-2 ml-3">Longitute : </label><input className="mb-2 ml-3" type='text'value={(this.state.location.lng !=="")? this.state.location.lng : this.state.defaultLocation.lng} disabled/>
-                <label className="mb-2 ml-3">Zoom : </label><input className="mb-2 ml-3" type='text' value={(this.state.zoom !== "")? this.state.zoom:this.state.defaultZoom}/>
-                <input type="hidden" id="google-map-hidden" name={this.state.googleMapFieldData.field_name}  value={JSON.stringify(this.state.mapValue)}/>
-                <MapPicker 
-                    defaultLocation={this.state.defaultLocation}
-                    zoom={this.state.zoom}
-                    style={{height:'700px'}}
-                    onChangeLocation={this.handleChangeLocation.bind(this)} 
-                    onChangeZoom={this.handleChangeZoom.bind(this)}
-                    apiKey='AIzaSyDAaA41Y0O4dm2LIo5d_xyFL3OX5rZ8gEU'
-                />
-            </div>
+            <table className="form-table">
+                <tr>
+                    <th><label style={{fontWeight: "bold",marginBottom:"10px"}} for="googlemap">{this.state.googleMapFieldData.field_label}</label><br></br></th>
+                    <td>
+                        <button className="mb-2" onClick={this.handleResetLocation.bind(this)}>Reset Location</button>
+                        <label className="mb-2 ml-2">Latitute : </label><input className="mb-2 ml-2" type='text' style={{width:'60px'}} value={(this.state.location.lat !=="")? this.state.location.lat : this.state.defaultLocation.lat} disabled/>
+                        <label className="mb-2 ml-2">Longitute : </label><input className="mb-2 ml-2" type='text' style={{width:'60px'}} value={(this.state.location.lng !=="")? this.state.location.lng : this.state.defaultLocation.lng} disabled/>
+                        <label className="mb-2 ml-2">Zoom : </label><input className="mb-2 ml-2" type='text' style={{width:'60px'}} value={(this.state.zoom !== "")? this.state.zoom:this.state.defaultZoom}  disabled/>
+                        <input type="hidden" id="google-map-hidden" name={this.state.googleMapFieldData.field_name}  value={JSON.stringify(this.state.mapValue)}/>
+                        <MapPicker 
+                            defaultLocation={this.state.defaultLocation}
+                            zoom={this.state.zoom}
+                            style={{height:'400px'}}
+                            onChangeLocation={this.handleChangeLocation.bind(this)} 
+                            onChangeZoom={this.handleChangeZoom.bind(this)}
+                            apiKey='AIzaSyDAaA41Y0O4dm2LIo5d_xyFL3OX5rZ8gEU'
+                        />
+                    </td>
+                </tr>
+            </table>
             :
             (this.state.googleMapFieldData.field_pagetype === "user") ?
-            <div>
-                <label style={{fontWeight: "bold",marginBottom:"10px"}} for="googlemap">{this.state.googleMapFieldData.field_label}</label><br></br>
-                <button className="mb-2" onClick={this.handleResetLocation.bind(this)}>Reset Location</button>
-                <label className="mb-2 ml-3">Latitute : </label><input className="mb-2 ml-3" type='text' value={(this.state.location.lat !=="")? this.state.location.lat : this.state.defaultLocation.lat} disabled/>
-                <label className="mb-2 ml-3">Longitute : </label><input className="mb-2 ml-3" type='text'value={(this.state.location.lng !=="")? this.state.location.lng : this.state.defaultLocation.lng} disabled/>
-                <label className="mb-2 ml-3">Zoom : </label><input className="mb-2 ml-3" type='text' value={(this.state.zoom !== "")? this.state.zoom:this.state.defaultZoom}/>
-                <input type="hidden" id="google-map-hidden" name={this.state.googleMapFieldData.field_name}  value={JSON.stringify(this.state.mapValue)}/>
-                <MapPicker 
-                    defaultLocation={this.state.defaultLocation}
-                    zoom={this.state.zoom}
-                    style={{height:'700px'}}
-                    onChangeLocation={this.handleChangeLocation.bind(this)} 
-                    onChangeZoom={this.handleChangeZoom.bind(this)}
-                    apiKey='AIzaSyAjyITHdOr0exBEirT--l9eyeCRg_pG3AQ'
-                    // apiKey='AIzaSyDAaA41Y0O4dm2LIo5d_xyFL3OX5rZ8gEU'
-                />
-            </div>
+            <table className="form-table">
+                <th><label style={{fontWeight: "bold",marginBottom:"10px"}} for="googlemap">{this.state.googleMapFieldData.field_label}</label><br></br></th>
+                <td>
+                    <button className="mb-2" onClick={this.handleResetLocation.bind(this)}>Reset Location</button>
+                    <label className="mb-2 ml-3">Latitute : </label><input className="mb-2 ml-3" type='text' style={{width:'100px'}} value={(this.state.location.lat !=="")? this.state.location.lat : this.state.defaultLocation.lat} disabled/>
+                    <label className="mb-2 ml-3">Longitute : </label><input className="mb-2 ml-3" type='text' style={{width:'100px'}} value={(this.state.location.lng !=="")? this.state.location.lng : this.state.defaultLocation.lng} disabled/>
+                    <label className="mb-2 ml-3">Zoom : </label><input className="mb-2 ml-3" type='text' style={{width:'100px'}} value={(this.state.zoom !== "")? this.state.zoom:this.state.defaultZoom}  disabled/>
+                    <input type="hidden" id="google-map-hidden" name={this.state.googleMapFieldData.field_name}  value={JSON.stringify(this.state.mapValue)}/>
+                    <MapPicker 
+                        defaultLocation={this.state.defaultLocation}
+                        zoom={this.state.zoom}
+                        style={{height:'400px'}}
+                        onChangeLocation={this.handleChangeLocation.bind(this)} 
+                        onChangeZoom={this.handleChangeZoom.bind(this)}
+                        apiKey='AIzaSyDAaA41Y0O4dm2LIo5d_xyFL3OX5rZ8gEU'
+                    />
+                </td>
+            </table>
             :
             (this.state.googleMapFieldData.field_pagetype === "taxonomy") ?
             <div>
-                <label style={{fontWeight: "bold",marginBottom:"10px"}} for="googlemap">{this.state.googleMapFieldData.field_label}</label><br></br>
-                <button className="mb-2" onClick={this.handleResetLocation.bind(this)}>Reset Location</button>
-                <label className="mb-2 ml-3">Latitute : </label><input className="mb-2 ml-3" type='text' value={(this.state.location.lat !=="")? this.state.location.lat : this.state.defaultLocation.lat} disabled/>
-                <label className="mb-2 ml-3">Longitute : </label><input className="mb-2 ml-3" type='text'value={(this.state.location.lng !=="")? this.state.location.lng : this.state.defaultLocation.lng} disabled/>
-                <label className="mb-2 ml-3">Zoom : </label><input className="mb-2 ml-3" type='text' value={(this.state.zoom !== "")? this.state.zoom:this.state.defaultZoom}/>
+                <label style={{fontWeight: "bold",marginBottom:"10px"}} for="googlemap">{this.state.googleMapFieldData.field_label}</label>
+                <div className="d-flex">
+                    <button className="mb-2" onClick={this.handleResetLocation.bind(this)}>Reset Location</button>
+                    <label className="mb-2 ml-3">Latitute : </label><input className="mb-2 ml-2" type='text' style={{width:'100px'}} value={(this.state.location.lat !=="")? this.state.location.lat : this.state.defaultLocation.lat} disabled/>
+                </div>
+                <div className="d-flex mt-1">
+                    <label className="mb-2">Longitute : </label><input className="mb-2 ml-2" type='text' style={{width:'100px'}} value={(this.state.location.lng !=="")? this.state.location.lng : this.state.defaultLocation.lng} disabled/>
+                    <label className="mb-2 ml-3">Zoom : </label><input className="mb-2 ml-2" type='text' style={{width:'100px'}} value={(this.state.zoom !== "")? this.state.zoom:this.state.defaultZoom} disabled/>
+                </div>
                 <input type="hidden" id="google-map-hidden" name={this.state.googleMapFieldData.field_name}  value={JSON.stringify(this.state.mapValue)}/>
                 <MapPicker 
                     defaultLocation={this.state.defaultLocation}
                     zoom={this.state.zoom}
-                    style={{height:'700px'}}
+                    style={{height:'400px'}}
                     onChangeLocation={this.handleChangeLocation.bind(this)} 
                     onChangeZoom={this.handleChangeZoom.bind(this)}
                     apiKey='AIzaSyDAaA41Y0O4dm2LIo5d_xyFL3OX5rZ8gEU'
