@@ -15,7 +15,7 @@ export default class AppProviderFields extends Component {
     displayRepeaterComponents:[],
     inputValue: "",
     groupFields: [],
-
+    fieldComponents: [],
     
     showTimePicker: false,
     showDateTimePicker: true,
@@ -233,6 +233,21 @@ export default class AppProviderFields extends Component {
     },
     setFieldGroupFields: (fieldsGroup) => {
       this.setState({groupFields: fieldsGroup});
+    },
+    setFieldComponents: (componentsField, index) => {
+      if(index !== undefined) {
+        for(var key in this.state.fieldComponents[index]) {
+          for(var keys in componentsField) {
+              if(key == keys) {
+                this.state.fieldComponents[index][key] = componentsField[keys];
+              }
+          }
+        }
+        this.setState({ fieldComponents: this.state.fieldComponents });
+      }
+      else {
+        this.setState({ fieldComponents: componentsField });
+      }
     },
 
     

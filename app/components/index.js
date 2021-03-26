@@ -6,7 +6,7 @@ import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import ReactDOM from 'react-dom';
 // import { Draggable, Droppable } from 'react-drag-and-drop';
 import axios from 'axios';
-import TextFieldComponent from './basicComponents/textFieldComponent.js';
+import TextFieldComponent from '../fieldComponents/basicComponents/textComponent.js';
 import TextAreaComponent from './basicComponents/textAreaComponent.js';
 import NumberComponent from './basicComponents/numberComponent.js';
 import RangeComponent from './basicComponents/rangeComponent.js';
@@ -38,7 +38,7 @@ import MessageComponent from './layoutComponents/messageComponent.js';
 import AccordionComponent from './layoutComponents/accordionComponent.js';
 import TabComponent from './layoutComponents/tabComponent.js';
 import GroupComponent from './layoutComponents/groupComponent.js';
-import RepeaterComponent from './layoutComponents/repeaterComponent.js';
+import RepeaterComponent from './layoutComponents/repeaterComponentNew.js';
 import LocationIndex from '../location/locationIndex.js';
 import SettingsIndex from '../settings/settingsIndex.js';
 
@@ -195,13 +195,13 @@ export default class Index extends Component {
     
             if ((source.droppableId === destination.droppableId) && (JSON.stringify(source) != JSON.stringify(destination))) {
                 if(destination.droppableId === 'droppable'){
-                    this.context.displayComponents = reorder(
+                    this.context.fieldComponents = reorder(
                         // this.getList(source.droppableId),
-                        this.context.displayComponents,
+                        this.context.fieldComponents,
                         source.index,
                         destination.index
                     );
-                    this.context.setDisplayComponents( this.context.displayComponents);
+                    this.context.setFieldComponents( this.context.fieldComponents);
                     
                     // let state = { items };
         
@@ -219,82 +219,82 @@ export default class Index extends Component {
                     //     destination
                     // );
 
-                    if(this.context.displayComponents.length == 0) {
+                    if(this.context.fieldComponents.length == 0) {
 
                         if(result.draggableId === "Text") {
-                            this.context.displayComponents.push({"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`});
-                            this.context.setDisplayComponents(this.context.displayComponents); 
-                            console.log("Context Display Components", this.context.displayComponents);          
+                            this.context.fieldComponents.push({"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`, "ID": 0, "label": "", "name": "", "type": "textfield", "instructions": "", "required": "", "default_value": "", "placeholder": "", "prepend": "", "append": "",  "maxlength": ""});
+                            this.context.setFieldComponents(this.context.fieldComponents); 
+                            console.log("Context Field Components", this.context.fieldComponents);          
                         }
                         if(result.draggableId === "TextArea") {
-                            this.context.displayComponents.push({"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`});
-                            this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Context Display Components", this.context.displayComponents);
+                            this.context.fieldComponents.push({"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`});
+                            this.context.setFieldComponents(this.context.fieldComponents);
+                            console.log("Context Field Components", this.context.fieldComponents);
                         }
                         if(result.draggableId === "Number") {
-                            this.context.displayComponents.push({"field_name": "number", "field_index": `number-${this.makeid(5)}`});
-                            this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Context Display Components", this.context.displayComponents);  
+                            this.context.fieldComponents.push({"field_name": "number", "field_index": `number-${this.makeid(5)}`});
+                            this.context.setFieldComponents(this.context.fieldComponents);
+                            console.log("Context Field Components", this.context.fieldComponents);  
                         }
                         if(result.draggableId === "Range") {
-                            this.context.displayComponents.push({"field_name": "range", "field_index": `range-${this.makeid(5)}`});
-                            this.context.setDisplayComponents(this.context.displayComponents); 
-                            console.log("Context Display Components", this.context.displayComponents); 
+                            this.context.fieldComponents.push({"field_name": "range", "field_index": `range-${this.makeid(5)}`});
+                            this.context.setFieldComponents(this.context.fieldComponents); 
+                            console.log("Context Field Components", this.context.fieldComponents); 
                         }
                         if(result.draggableId === "Email") {
-                            this.context.displayComponents.push({"field_name": "email", "field_index": `email-${this.makeid(5)}`});
-                            this.context.setDisplayComponents(this.context.displayComponents); 
-                            console.log("Context Display Components", this.context.displayComponents); 
+                            this.context.fieldComponents.push({"field_name": "email", "field_index": `email-${this.makeid(5)}`});
+                            this.context.setFieldComponents(this.context.fieldComponents); 
+                            console.log("Context Field Components", this.context.fieldComponents); 
                         }
                         if(result.draggableId === "Url") {
-                            this.context.displayComponents.push({"field_name": "url", "field_index": `url-${this.makeid(5)}`});
-                            this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Context Display Components", this.context.displayComponents);  
+                            this.context.fieldComponents.push({"field_name": "url", "field_index": `url-${this.makeid(5)}`});
+                            this.context.setFieldComponents(this.context.fieldComponents);
+                            console.log("Context Field Components", this.context.fieldComponents);  
                         }
                         if(result.draggableId === "Password") {
-                            this.context.displayComponents.push({"field_name": "password", "field_index": `password-${this.makeid(5)}`});
-                            this.context.setDisplayComponents(this.context.displayComponents); 
-                            console.log("Context Display Components", this.context.displayComponents); 
+                            this.context.fieldComponents.push({"field_name": "password", "field_index": `password-${this.makeid(5)}`});
+                            this.context.setFieldComponents(this.context.fieldComponents); 
+                            console.log("Context Field Components", this.context.fieldComponents); 
                         }
                         if(result.draggableId === "Image") {
-                            this.context.displayComponents.push({"field_name": "image", "field_index": `image-${this.makeid(5)}`});
-                            this.context.setDisplayComponents(this.context.displayComponents); 
-                            console.log("Context Display Components", this.context.displayComponents); 
+                            this.context.fieldComponents.push({"field_name": "image", "field_index": `image-${this.makeid(5)}`});
+                            this.context.setFieldComponents(this.context.fieldComponents); 
+                            console.log("Context Field Components", this.context.fieldComponents); 
                         }
                         if(result.draggableId === "Gallery") {
-                            this.context.displayComponents.push({"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`});
-                            this.context.setDisplayComponents(this.context.displayComponents); 
-                            console.log("Context Display Components", this.context.displayComponents); 
+                            this.context.fieldComponents.push({"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`});
+                            this.context.setFieldComponents(this.context.fieldComponents); 
+                            console.log("Context Field Components", this.context.fieldComponents); 
                         }
                         if(result.draggableId === "File") {
-                            this.context.displayComponents.push({"field_name": "file", "field_index": `file-${this.makeid(5)}`});
-                            this.context.setDisplayComponents(this.context.displayComponents); 
-                            console.log("Context Display Components", this.context.displayComponents); 
+                            this.context.fieldComponents.push({"field_name": "file", "field_index": `file-${this.makeid(5)}`});
+                            this.context.setFieldComponents(this.context.fieldComponents); 
+                            console.log("Context Display Components", this.context.fieldComponents); 
                         }
                         if(result.draggableId === "Wysiwyg") {
-                            this.context.displayComponents.push({"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`});
-                            this.context.setDisplayComponents(this.context.displayComponents); 
-                            console.log("Context Display Components", this.context.displayComponents); 
+                            this.context.fieldComponents.push({"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`});
+                            this.context.setFieldComponents(this.context.fieldComponents); 
+                            console.log("Context Display Components", this.context.fieldComponents); 
                         }
                         if(result.draggableId === "oEmbed") {
-                            this.context.displayComponents.push({"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`});
-                            this.context.setDisplayComponents(this.context.displayComponents); 
-                            console.log("Context Display Components", this.context.displayComponents); 
+                            this.context.fieldComponents.push({"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`});
+                            this.context.setFieldComponents(this.context.fieldComponents); 
+                            console.log("Context Field Components", this.context.fieldComponents); 
                         }
                         if(result.draggableId === "Select") {
-                            this.context.displayComponents.push({"field_name": "select", "field_index": `select-${this.makeid(5)}`});
-                            this.context.setDisplayComponents(this.context.displayComponents); 
-                            console.log("Context Display Components", this.context.displayComponents); 
+                            this.context.fieldComponents.push({"field_name": "select", "field_index": `select-${this.makeid(5)}`});
+                            this.context.setFieldComponents(this.context.fieldComponents); 
+                            console.log("Context Field Components", this.context.fieldComponents); 
                         }
                         if(result.draggableId === "Checkbox") {
-                            this.context.displayComponents.push({"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`});
-                            this.context.setDisplayComponents(this.context.displayComponents); 
-                            console.log("Context Display Components", this.context.displayComponents); 
+                            this.context.fieldComponents.push({"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`});
+                            this.context.setFieldComponents(this.context.displayComponents); 
+                            console.log("Context Field Components", this.context.fieldComponents); 
                         }
                         if(result.draggableId === "Radio Button") {
-                            this.context.displayComponents.push({"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`});
-                            this.context.setDisplayComponents(this.context.displayComponents); 
-                            console.log("Context Display Components", this.context.displayComponents); 
+                            this.context.fieldComponents.push({"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`});
+                            this.context.setFieldComponents(this.context.fieldComponents); 
+                            console.log("Context Field Components", this.context.fieldComponents); 
                         }
                         if(result.draggableId === "Button Group") {
                             this.context.displayComponents.push({"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`});
@@ -392,9 +392,9 @@ export default class Index extends Component {
                         console.log("Inside Group")
 
                         if(result.draggableId === "Text") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}` });
-                            this.context.setDisplayComponents(this.context.displayComponents); 
-                            console.log("Context Display Components", this.context.displayComponents);           
+                            this.context.fieldComponents.splice(destination.index, 0, {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`, "ID": 0, "label": "", "name": "", "type": "textfield", "instructions": "", "required": "", "default_value": "", "placeholder": "", "prepend": "", "append": "",  "maxlength": ""});
+                            this.context.setFieldComponents(this.context.fieldComponents); 
+                            console.log("Context Field Components", this.context.fieldComponents);           
                         }
                         if(result.draggableId === "TextArea") {
                             this.context.displayComponents.splice(destination.index, 0, {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}` });
@@ -477,84 +477,84 @@ export default class Index extends Component {
                             console.log("Context Display Components", this.context.displayComponents);
                         }
                         if(result.draggableId === "Link") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "link", "field_index": `link-${this.makeid(5)}` });
-                            this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Context Display Components", this.context.displayComponents);
+                            this.context.fieldComponents.splice(destination.index, 0, {"field_name": "link", "field_index": `link-${this.makeid(5)}` });
+                            this.context.setFieldComponents(this.context.fieldComponents);
+                            console.log("Context Field Components", this.context.fieldComponents);
                         }
                         if(result.draggableId === "Post Object") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}` });
-                            this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Context Display Components", this.context.displayComponents);
+                            this.context.fieldComponents.splice(destination.index, 0, {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}` });
+                            this.context.setFieldComponents(this.context.fieldComponentsComponents);
+                            console.log("Context Field Components", this.context.fieldComponents);
                         }
                         if(result.draggableId === "Page Link") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "pagelink", "field_index": `pagelink-${this.makeid(5)}` });
-                            this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Context Display Components", this.context.displayComponents);
+                            this.context.fieldComponents.splice(destination.index, 0, {"field_name": "pagelink", "field_index": `pagelink-${this.makeid(5)}` });
+                            this.context.setFieldComponents(this.context.fieldComponents);
+                            console.log("Context Field Components", this.context.fieldComponents);
                         }
                         if(result.draggableId === "Relationship") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}` });
-                            this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Context Display Components", this.context.displayComponents);
+                            this.context.fieldComponents.splice(destination.index, 0, {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}` });
+                            this.context.setFieldComponents(this.context.fieldComponents);
+                            console.log("Context Field Components", this.context.fieldComponents);
                         }
                         if(result.draggableId === "Taxonomy") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}` });
-                            this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Context Display Components", this.context.displayComponents);
+                            this.context.fieldComponents.splice(destination.index, 0, {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}` });
+                            this.context.setFieldComponents(this.context.fieldComponents);
+                            console.log("Context Field Components", this.context.fieldComponents);
                         }
                         if(result.draggableId === "User") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "user", "field_index": `user-${this.makeid(5)}` });
-                            this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Context Display Components", this.context.displayComponents);
+                            this.context.fieldComponents.splice(destination.index, 0, {"field_name": "user", "field_index": `user-${this.makeid(5)}` });
+                            this.context.setFieldComponents(this.context.fieldComponents);
+                            console.log("Context Field Components", this.context.fieldComponents);
                         }
                         if(result.draggableId === "Google Map") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}` });
-                            this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Context Display Components", this.context.displayComponents);
+                            this.context.fieldComponents.splice(destination.index, 0, {"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}` });
+                            this.context.setFieldComponents(this.context.fieldComponents);
+                            console.log("Context Field Components", this.context.fieldComponents);
                         }
                         if(result.draggableId === "Date Picker") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "datepicker", "field_index": `datepicker-${this.makeid(5)}` });
-                            this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Context Display Components", this.context.displayComponents);
+                            this.context.fieldComponents.splice(destination.index, 0, {"field_name": "datepicker", "field_index": `datepicker-${this.makeid(5)}` });
+                            this.context.setFieldComponents(this.context.fieldComponents);
+                            console.log("Context Field Components", this.context.fieldComponents);
                         }
                         if(result.draggableId === "DateTime Picker") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}` });
-                            this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Context Display Components", this.context.displayComponents);
+                            this.context.fieldComponents.splice(destination.index, 0, {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}` });
+                            this.context.setFieldComponents(this.context.fieldComponents);
+                            console.log("Context Field Components", this.context.fieldComponents);
                         }
                         if(result.draggableId === "Time Picker") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "timepicker", "field_index": `timepicker-${this.makeid(5)}` });
-                            this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Context Display Components", this.context.displayComponents);
+                            this.context.fieldComponents.splice(destination.index, 0, {"field_name": "timepicker", "field_index": `timepicker-${this.makeid(5)}` });
+                            this.context.setFieldComponents(this.context.fieldComponents);
+                            console.log("Context Field Components", this.context.fieldComponents);
                         }
                         if(result.draggableId === "Color Picker") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}` });
-                            this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Context Display Components", this.context.displayComponents);
+                            this.context.fieldComponents.splice(destination.index, 0, {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}` });
+                            this.context.setFieldComponents(this.context.fieldComponents);
+                            console.log("Context Field Components", this.context.fieldComponents);
                         }
                         if(result.draggableId === "Message") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "message", "field_index": `message-${this.makeid(5)}` });
-                            this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Context Display Components", this.context.displayComponents);
+                            this.context.fieldComponents.splice(destination.index, 0, {"field_name": "message", "field_index": `message-${this.makeid(5)}` });
+                            this.context.setFieldComponents(this.context.fieldComponents);
+                            console.log("Context Field Components", this.context.fieldComponents);
                         }
                         if(result.draggableId === "Accordion") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "accordion", "field_index": `accordion-${this.makeid(5)}` });
-                            this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Context Display Components", this.context.displayComponents);
+                            this.context.fieldComponents.splice(destination.index, 0, {"field_name": "accordion", "field_index": `accordion-${this.makeid(5)}` });
+                            this.context.setFieldComponents(this.context.fieldComponents);
+                            console.log("Context Field Components", this.context.fieldComponents);
                         }
                         if(result.draggableId === "Tab") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "tab", "field_index": `tab-${this.makeid(5)}` });
-                            this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Context Display Components", this.context.displayComponents);
+                            this.context.fieldComponents.splice(destination.index, 0, {"field_name": "tab", "field_index": `tab-${this.makeid(5)}` });
+                            this.context.setFieldComponents(this.context.fieldComponents);
+                            console.log("Context Field Components", this.context.fieldComponents);
                         }
                         if(result.draggableId === "Group") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "group", "field_index": `group-${this.makeid(5)}` });
-                            this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Context Display Components", this.context.displayComponents);
+                            this.context.fieldComponents.splice(destination.index, 0, {"field_name": "group", "field_index": `group-${this.makeid(5)}` });
+                            this.context.setFieldComponents(this.context.fieldComponents);
+                            console.log("Context Field Components", this.context.fieldComponents);
                         }
                         if(result.draggableId === "Repeater") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}` });
-                            this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Context Display Components", this.context.displayComponents);
+                            this.context.fieldComponents.splice(destination.index, 0, {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}` });
+                            this.context.setFieldComponents(this.context.fieldComponents);
+                            console.log("Context Field Components", this.context.fieldComponents);
                         }
                         
                     }          
@@ -812,2224 +812,2225 @@ export default class Index extends Component {
                 // this.context.setLocationRuleArray(this.context.locationRuleArray);
                 this.context.setFieldGroupFields(response.data.fields);
 
-                
-                for(var i=0; i<response.data.fields.length; i++) {
-                    console.log('data type', response.data.fields[i].type);
-                    if(response.data.fields[i].type === "textfield") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["textLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["textName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["textInstructions"] = response.data.fields[i].instructions;
-                        this.context.displayComponents[i]["textRequired"] = response.data.fields[i].required;
-                        this.context.displayComponents[i]["textDefaultValue"] = response.data.fields[i].default_value;
-                        this.context.displayComponents[i]["textPlaceholderText"] = response.data.fields[i].placeholder;
-                        this.context.displayComponents[i]["textPrepend"] = response.data.fields[i].prepend;
-                        this.context.displayComponents[i]["textAppend"] = response.data.fields[i].append;
-                        this.context.displayComponents[i]["textCharacterLimit"] = response.data.fields[i].maxlength;
-                        // this.context.displayComponents[i]["textConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["textWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("textfield").click();
-                    }
-                    if(response.data.fields[i].type === "textarea") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["textAreaLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["textAreaName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["textAreaInstructions"] = response.data.fields[i].instructions;
-                        this.context.displayComponents[i]["textAreaRequired"] = response.data.fields[i].required;
-                        this.context.displayComponents[i]["textAreaDefaultValue"] = response.data.fields[i].default_value;
-                        this.context.displayComponents[i]["textAreaPlaceholderText"] = response.data.fields[i].placeholder;
-                        this.context.displayComponents[i]["textAreaPrepend"] = response.data.fields[i].prepend;
-                        this.context.displayComponents[i]["textAreaAppend"] = response.data.fields[i].append;
-                        this.context.displayComponents[i]["textAreaCharacterLimit"] = response.data.fields[i].character_limit;                        
-                        this.context.displayComponents[i]["textAreaRows"] = response.data.fields[i].rows;
-                        // this.context.displayComponents[i]["textAreaNewLines"] = {"label": response.data.fields[i].newlines, "value": response.data.fields[i].newlines};
-                        // this.context.displayComponents[i]["textAreaConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["textareaWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("textarea").click();
-                    }
-                    if(response.data.fields[i].type === "number") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["numberLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["numberName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["numberInstructions"] = response.data.fields[i].instructions;
-                        this.context.displayComponents[i]["numberRequired"] = response.data.fields[i].required;
-                        this.context.displayComponents[i]["numberDefaultValue"] = response.data.fields[i].default_value;
-                        this.context.displayComponents[i]["numberPlaceholderText"] = response.data.fields[i].placeholder;
-                        this.context.displayComponents[i]["numberPrepend"] = response.data.fields[i].prepend;
-                        this.context.displayComponents[i]["numberAppend"] = response.data.fields[i].append;
-                        // this.context.displayComponents[i]["numberMinimumValue"] = response.data.fields[i].minimum_value; 
-                        // this.context.displayComponents[i]["numberMaximumValue"] = response.data.fields[i].maximum_value;
-                        // this.context.displayComponents[i]["numberStepSize"] = response.data.fields[i].step_size;                    
-                        // this.context.displayComponents[i]["numberConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["numberWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("number").click();
-                    }
-                    if(response.data.fields[i].type === "range") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["rangeLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["rangeName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["rangeInstructions"] = response.data.fields[i].instructions;
-                        this.context.displayComponents[i]["rangeRequired"] = response.data.fields[i].required;
-                        this.context.displayComponents[i]["rangeDefaultValue"] = response.data.fields[i].default_value;
-                        // this.context.displayComponents[i]["rangeMinimumValue"] = response.data.fields[i].minimum_value; 
-                        // this.context.displayComponents[i]["rangeMaximumValue"] = response.data.fields[i].maximum_value;
-                        // this.context.displayComponents[i]["rangeStepSize"] = response.data.fields[i].step_size; 
-                        this.context.displayComponents[i]["rangePrepend"] = response.data.fields[i].prepend;
-                        this.context.displayComponents[i]["rangeAppend"] = response.data.fields[i].append;            
-                        // this.context.displayComponents[i]["rangeConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["rangeWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("range").click();
-                    }
-                    if(response.data.fields[i].type === "email") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["emailLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["emailName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["emailInstructions"] = response.data.fields[i].instructions;
-                        this.context.displayComponents[i]["emailRequired"] = response.data.fields[i].required;
-                        this.context.displayComponents[i]["emailDefaultValue"] = response.data.fields[i].default_value;
-                        this.context.displayComponents[i]["emailPlaceholderText"] = response.data.fields[i].placeholder;
-                        this.context.displayComponents[i]["emailPrepend"] = response.data.fields[i].prepend;
-                        this.context.displayComponents[i]["emailAppend"] = response.data.fields[i].append;
-                        // this.context.displayComponents[i]["emailConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["emailWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("email").click();
-                    }
-                    if(response.data.fields[i].type === "url") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["urlLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["urlName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["urlInstructions"] = response.data.fields[i].instructions;
-                        this.context.displayComponents[i]["urlRequired"] = response.data.fields[i].required;
-                        this.context.displayComponents[i]["urlDefaultValue"] = response.data.fields[i].default_value;
-                        this.context.displayComponents[i]["urlPlaceholderText"] = response.data.fields[i].placeholder;
-                        // this.context.displayComponents[i]["urlConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["urlWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("url").click();
-                    }
-                    if(response.data.fields[i].type === "password") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["passwordLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["passwordName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["passwordInstructions"] = response.data.fields[i].instructions;
-                        this.context.displayComponents[i]["passwordRequired"] = response.data.fields[i].required;
-                        this.context.displayComponents[i]["passwordPlaceholderText"] = response.data.fields[i].placeholder;
-                        this.context.displayComponents[i]["passwordPrepend"] = response.data.fields[i].prepend;
-                        this.context.displayComponents[i]["passwordAppend"] = response.data.fields[i].append;                        
-                        // this.context.displayComponents[i]["passwwordConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["passwordWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("password").click();
-                    }
-                    if(response.data.fields[i].type === "image") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["imageLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["imageName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["imageInstructions"] = response.data.fields[i].instructions;
-                        this.context.displayComponents[i]["imageRequired"] = response.data.fields[i].required;
-                        this.context.displayComponents[i]["imagePreviewSize"] = response.data.fields[i].preview_size;                     
-                        this.context.displayComponents[i]["imageFileType"] = response.data.fields[i].allowed_file_types;
-                        this.context.displayComponents[i]["imageReturnFormat"] = response.data.fields[i].return_format;
+                this.context.setFieldComponents(response.data.fields);
+                console.log("Display Field Components Index", this.context.fieldComponents);
+                // for(var i=0; i<response.data.fields.length; i++) {
+                //     console.log('data type', response.data.fields[i].type);
+                //     if(response.data.fields[i].type === "textfield") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["textLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["textName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["textInstructions"] = response.data.fields[i].instructions;
+                //         this.context.displayComponents[i]["textRequired"] = response.data.fields[i].required;
+                //         this.context.displayComponents[i]["textDefaultValue"] = response.data.fields[i].default_value;
+                //         this.context.displayComponents[i]["textPlaceholderText"] = response.data.fields[i].placeholder;
+                //         this.context.displayComponents[i]["textPrepend"] = response.data.fields[i].prepend;
+                //         this.context.displayComponents[i]["textAppend"] = response.data.fields[i].append;
+                //         this.context.displayComponents[i]["textCharacterLimit"] = response.data.fields[i].maxlength;
+                //         // this.context.displayComponents[i]["textConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["textWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("textfield").click();
+                //     }
+                //     if(response.data.fields[i].type === "textarea") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["textAreaLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["textAreaName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["textAreaInstructions"] = response.data.fields[i].instructions;
+                //         this.context.displayComponents[i]["textAreaRequired"] = response.data.fields[i].required;
+                //         this.context.displayComponents[i]["textAreaDefaultValue"] = response.data.fields[i].default_value;
+                //         this.context.displayComponents[i]["textAreaPlaceholderText"] = response.data.fields[i].placeholder;
+                //         this.context.displayComponents[i]["textAreaPrepend"] = response.data.fields[i].prepend;
+                //         this.context.displayComponents[i]["textAreaAppend"] = response.data.fields[i].append;
+                //         this.context.displayComponents[i]["textAreaCharacterLimit"] = response.data.fields[i].character_limit;                        
+                //         this.context.displayComponents[i]["textAreaRows"] = response.data.fields[i].rows;
+                //         // this.context.displayComponents[i]["textAreaNewLines"] = {"label": response.data.fields[i].newlines, "value": response.data.fields[i].newlines};
+                //         // this.context.displayComponents[i]["textAreaConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["textareaWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("textarea").click();
+                //     }
+                //     if(response.data.fields[i].type === "number") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["numberLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["numberName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["numberInstructions"] = response.data.fields[i].instructions;
+                //         this.context.displayComponents[i]["numberRequired"] = response.data.fields[i].required;
+                //         this.context.displayComponents[i]["numberDefaultValue"] = response.data.fields[i].default_value;
+                //         this.context.displayComponents[i]["numberPlaceholderText"] = response.data.fields[i].placeholder;
+                //         this.context.displayComponents[i]["numberPrepend"] = response.data.fields[i].prepend;
+                //         this.context.displayComponents[i]["numberAppend"] = response.data.fields[i].append;
+                //         // this.context.displayComponents[i]["numberMinimumValue"] = response.data.fields[i].minimum_value; 
+                //         // this.context.displayComponents[i]["numberMaximumValue"] = response.data.fields[i].maximum_value;
+                //         // this.context.displayComponents[i]["numberStepSize"] = response.data.fields[i].step_size;                    
+                //         // this.context.displayComponents[i]["numberConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["numberWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("number").click();
+                //     }
+                //     if(response.data.fields[i].type === "range") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["rangeLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["rangeName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["rangeInstructions"] = response.data.fields[i].instructions;
+                //         this.context.displayComponents[i]["rangeRequired"] = response.data.fields[i].required;
+                //         this.context.displayComponents[i]["rangeDefaultValue"] = response.data.fields[i].default_value;
+                //         // this.context.displayComponents[i]["rangeMinimumValue"] = response.data.fields[i].minimum_value; 
+                //         // this.context.displayComponents[i]["rangeMaximumValue"] = response.data.fields[i].maximum_value;
+                //         // this.context.displayComponents[i]["rangeStepSize"] = response.data.fields[i].step_size; 
+                //         this.context.displayComponents[i]["rangePrepend"] = response.data.fields[i].prepend;
+                //         this.context.displayComponents[i]["rangeAppend"] = response.data.fields[i].append;            
+                //         // this.context.displayComponents[i]["rangeConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["rangeWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("range").click();
+                //     }
+                //     if(response.data.fields[i].type === "email") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["emailLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["emailName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["emailInstructions"] = response.data.fields[i].instructions;
+                //         this.context.displayComponents[i]["emailRequired"] = response.data.fields[i].required;
+                //         this.context.displayComponents[i]["emailDefaultValue"] = response.data.fields[i].default_value;
+                //         this.context.displayComponents[i]["emailPlaceholderText"] = response.data.fields[i].placeholder;
+                //         this.context.displayComponents[i]["emailPrepend"] = response.data.fields[i].prepend;
+                //         this.context.displayComponents[i]["emailAppend"] = response.data.fields[i].append;
+                //         // this.context.displayComponents[i]["emailConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["emailWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("email").click();
+                //     }
+                //     if(response.data.fields[i].type === "url") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["urlLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["urlName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["urlInstructions"] = response.data.fields[i].instructions;
+                //         this.context.displayComponents[i]["urlRequired"] = response.data.fields[i].required;
+                //         this.context.displayComponents[i]["urlDefaultValue"] = response.data.fields[i].default_value;
+                //         this.context.displayComponents[i]["urlPlaceholderText"] = response.data.fields[i].placeholder;
+                //         // this.context.displayComponents[i]["urlConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["urlWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("url").click();
+                //     }
+                //     if(response.data.fields[i].type === "password") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["passwordLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["passwordName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["passwordInstructions"] = response.data.fields[i].instructions;
+                //         this.context.displayComponents[i]["passwordRequired"] = response.data.fields[i].required;
+                //         this.context.displayComponents[i]["passwordPlaceholderText"] = response.data.fields[i].placeholder;
+                //         this.context.displayComponents[i]["passwordPrepend"] = response.data.fields[i].prepend;
+                //         this.context.displayComponents[i]["passwordAppend"] = response.data.fields[i].append;                        
+                //         // this.context.displayComponents[i]["passwwordConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["passwordWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("password").click();
+                //     }
+                //     if(response.data.fields[i].type === "image") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["imageLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["imageName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["imageInstructions"] = response.data.fields[i].instructions;
+                //         this.context.displayComponents[i]["imageRequired"] = response.data.fields[i].required;
+                //         this.context.displayComponents[i]["imagePreviewSize"] = response.data.fields[i].preview_size;                     
+                //         this.context.displayComponents[i]["imageFileType"] = response.data.fields[i].allowed_file_types;
+                //         this.context.displayComponents[i]["imageReturnFormat"] = response.data.fields[i].return_format;
 
-                        this.context.displayComponents[i]["radiobuttonImageArray"] = response.data.fields[i].return_format[0].imageArray;
-                        this.context.displayComponents[i]["radiobuttonImageUrl"] = response.data.fields[i].return_format[1].imageUrl;
-                        this.context.displayComponents[i]["radiobuttonImageId"] = response.data.fields[i].return_format[2].imageId;
+                //         this.context.displayComponents[i]["radiobuttonImageArray"] = response.data.fields[i].return_format[0].imageArray;
+                //         this.context.displayComponents[i]["radiobuttonImageUrl"] = response.data.fields[i].return_format[1].imageUrl;
+                //         this.context.displayComponents[i]["radiobuttonImageId"] = response.data.fields[i].return_format[2].imageId;
   
-                        // this.context.displayComponents[i]["imageLibrary"] = response.data.fields[i].library;                        
-                        // this.context.displayComponents[i]["imageMinimum"] = response.data.fields[i].minimum;
-                        // this.context.displayComponents[i]["imageMaximum"] = response.data.fields[i].maximum;
-                        // this.context.displayComponents[i]["imageConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("image").click();
-                    }
-                    if(response.data.fields[i].type === "gallery") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["galleryLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["galleryName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["galleryInstructions"] = response.data.fields[i].instructions;
-                        this.context.displayComponents[i]["galleryRequired"] = response.data.fields[i].required;
-                        this.context.displayComponents[i]["galleryPreviewSize"] = response.data.fields[i].preview_size;
-                        this.context.displayComponents[i]["galleryFileType"] = response.data.fields[i].allowed_file_types;
-                        this.context.displayComponents[i]["galleryReturnFormat"] = response.data.fields[i].return_format;
+                //         // this.context.displayComponents[i]["imageLibrary"] = response.data.fields[i].library;                        
+                //         // this.context.displayComponents[i]["imageMinimum"] = response.data.fields[i].minimum;
+                //         // this.context.displayComponents[i]["imageMaximum"] = response.data.fields[i].maximum;
+                //         // this.context.displayComponents[i]["imageConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("image").click();
+                //     }
+                //     if(response.data.fields[i].type === "gallery") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["galleryLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["galleryName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["galleryInstructions"] = response.data.fields[i].instructions;
+                //         this.context.displayComponents[i]["galleryRequired"] = response.data.fields[i].required;
+                //         this.context.displayComponents[i]["galleryPreviewSize"] = response.data.fields[i].preview_size;
+                //         this.context.displayComponents[i]["galleryFileType"] = response.data.fields[i].allowed_file_types;
+                //         this.context.displayComponents[i]["galleryReturnFormat"] = response.data.fields[i].return_format;
 
-                        this.context.displayComponents[i]["radiobuttonGalleryArray"] = response.data.fields[i].return_format[0].galleryArray;
-                        this.context.displayComponents[i]["radiobuttonGalleryUrl"] = response.data.fields[i].return_format[1].galleryUrl;
-                        this.context.displayComponents[i]["radiobuttonGalleryId"] = response.data.fields[i].return_format[2].galleryId;
+                //         this.context.displayComponents[i]["radiobuttonGalleryArray"] = response.data.fields[i].return_format[0].galleryArray;
+                //         this.context.displayComponents[i]["radiobuttonGalleryUrl"] = response.data.fields[i].return_format[1].galleryUrl;
+                //         this.context.displayComponents[i]["radiobuttonGalleryId"] = response.data.fields[i].return_format[2].galleryId;
   
-                        // this.context.displayComponents[i]["galleryLibrary"] = response.data.fields[i].library;                        
-                        // this.context.displayComponents[i]["galleryMinimum"] = response.data.fields[i].minimum;
-                        // this.context.displayComponents[i]["galleryMaximum"] = response.data.fields[i].maximum;                     
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("image").click();
-                    }
-                    if(response.data.fields[i].type === "file") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["fileLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["fileName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["fileInstructions"] = response.data.fields[i].instructions;
-                        this.context.displayComponents[i]["fileRequired"] = response.data.fields[i].required;
-                        this.context.displayComponents[i]["fileFileType"] = response.data.fields[i].allowed_file_types;
-                        this.context.displayComponents[i]["fileReturnFormat"] = response.data.fields[i].return_format;
+                //         // this.context.displayComponents[i]["galleryLibrary"] = response.data.fields[i].library;                        
+                //         // this.context.displayComponents[i]["galleryMinimum"] = response.data.fields[i].minimum;
+                //         // this.context.displayComponents[i]["galleryMaximum"] = response.data.fields[i].maximum;                     
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("image").click();
+                //     }
+                //     if(response.data.fields[i].type === "file") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["fileLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["fileName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["fileInstructions"] = response.data.fields[i].instructions;
+                //         this.context.displayComponents[i]["fileRequired"] = response.data.fields[i].required;
+                //         this.context.displayComponents[i]["fileFileType"] = response.data.fields[i].allowed_file_types;
+                //         this.context.displayComponents[i]["fileReturnFormat"] = response.data.fields[i].return_format;
 
-                        this.context.displayComponents[i]["radiobuttonFileArray"] = response.data.fields[i].return_format[0].fileArray;
-                        this.context.displayComponents[i]["radiobuttonFileUrl"] = response.data.fields[i].return_format[1].fileUrl;
-                        this.context.displayComponents[i]["radiobuttonFileId"] = response.data.fields[i].return_format[2].fileId;
+                //         this.context.displayComponents[i]["radiobuttonFileArray"] = response.data.fields[i].return_format[0].fileArray;
+                //         this.context.displayComponents[i]["radiobuttonFileUrl"] = response.data.fields[i].return_format[1].fileUrl;
+                //         this.context.displayComponents[i]["radiobuttonFileId"] = response.data.fields[i].return_format[2].fileId;
   
-                        // this.context.displayComponents[i]["imageConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("file").click();
-                    }
-                    if(response.data.fields[i].type === "oEmbed") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["oEmbedLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["oEmbedName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["oembedInstructions"] = response.data.fields[i].instructions;
-                        this.context.displayComponents[i]["oEmbedRequired"] = response.data.fields[i].required;
-                        this.context.displayComponents[i]["embedSize"] = response.data.fields[i].embed_size;
-                        // this.context.displayComponents[i]["oembedConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("oEmbed").click();
-                    }
-                    if(response.data.fields[i].type === "wysiwyg") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["wysiwygLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["wysiwygName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["wysiwygInstructions"] = response.data.fields[i].instructions;
-                        this.context.displayComponents[i]["wysiwygRequired"] = response.data.fields[i].required;
-                        this.context.displayComponents[i]["wysiwygDefaultValue"] = response.data.fields[i].default_value;                   
-                        this.context.displayComponents[i]["wysiwygShowMediaUploadButtons"] = response.data.fields[i].show_media_upload_buttons;
+                //         // this.context.displayComponents[i]["imageConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("file").click();
+                //     }
+                //     if(response.data.fields[i].type === "oEmbed") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["oEmbedLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["oEmbedName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["oembedInstructions"] = response.data.fields[i].instructions;
+                //         this.context.displayComponents[i]["oEmbedRequired"] = response.data.fields[i].required;
+                //         this.context.displayComponents[i]["embedSize"] = response.data.fields[i].embed_size;
+                //         // this.context.displayComponents[i]["oembedConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("oEmbed").click();
+                //     }
+                //     if(response.data.fields[i].type === "wysiwyg") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["wysiwygLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["wysiwygName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["wysiwygInstructions"] = response.data.fields[i].instructions;
+                //         this.context.displayComponents[i]["wysiwygRequired"] = response.data.fields[i].required;
+                //         this.context.displayComponents[i]["wysiwygDefaultValue"] = response.data.fields[i].default_value;                   
+                //         this.context.displayComponents[i]["wysiwygShowMediaUploadButtons"] = response.data.fields[i].show_media_upload_buttons;
 
-                        // this.context.displayComponents[i]["wysiwygToolbar"] = response.data.fields[i].toolbar;
-                        // this.context.displayComponents[i]["wysiwygTabs"] = response.data.fields[i].tabs;     
-                        // this.context.displayComponents[i]["wysiwygDelayInitialization"] = response.data.fields[i].delay_intialization;
-                        // this.context.displayComponents[i]["wysiwygConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("wysiwyg").click();
-                    }
-                    if(response.data.fields[i].type === "select") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["selectLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["selectName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["selectRequired"] = response.data.fields[i].required; 
-                        this.context.displayComponents[i]["selectInstructions"] = response.data.fields[i].instructions; 
-                        this.context.displayComponents[i]["selectChoices"] = response.data.fields[i].choices;
-                        this.context.displayComponents[i]["selectDefaultValue"] = response.data.fields[i].default_value; 
-                        //this.context.displayComponents[i]["selectAllowNull"] = response.data.fields[i].allow_null;
-                        //this.context.displayComponents[i]["selectMultipleValues"] = response.data.fields[i].select_multiple_values; 
-                        // this.context.displayComponents[i]["selectStylisedUI"] = response.data.fields[i].stylish_ui;
-                        //this.context.displayComponents[i]["selectReturnFormat"] = response.data.fields[i].return_format;
-                        // this.context.displayComponents[i]["selectConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["selectWrapperAttributes"] = response.data.fields[i].wrapper;
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("select").click();
-                    }
-                    if(response.data.fields[i].type === "checkbox") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["checkboxLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["checkboxName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["checkboxRequired"] = response.data.fields[i].required; 
-                        this.context.displayComponents[i]["checkboxInstructions"] = response.data.fields[i].instructions; 
-                        this.context.displayComponents[i]["checkboxChoices"] = response.data.fields[i].choices;
-                        this.context.displayComponents[i]["checkboxDefaultValue"] = response.data.fields[i].default_value;
-                        this.context.displayComponents[i]["checkboxLayout"] = response.data.fields[i].layout; 
+                //         // this.context.displayComponents[i]["wysiwygToolbar"] = response.data.fields[i].toolbar;
+                //         // this.context.displayComponents[i]["wysiwygTabs"] = response.data.fields[i].tabs;     
+                //         // this.context.displayComponents[i]["wysiwygDelayInitialization"] = response.data.fields[i].delay_intialization;
+                //         // this.context.displayComponents[i]["wysiwygConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("wysiwyg").click();
+                //     }
+                //     if(response.data.fields[i].type === "select") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["selectLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["selectName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["selectRequired"] = response.data.fields[i].required; 
+                //         this.context.displayComponents[i]["selectInstructions"] = response.data.fields[i].instructions; 
+                //         this.context.displayComponents[i]["selectChoices"] = response.data.fields[i].choices;
+                //         this.context.displayComponents[i]["selectDefaultValue"] = response.data.fields[i].default_value; 
+                //         //this.context.displayComponents[i]["selectAllowNull"] = response.data.fields[i].allow_null;
+                //         //this.context.displayComponents[i]["selectMultipleValues"] = response.data.fields[i].select_multiple_values; 
+                //         // this.context.displayComponents[i]["selectStylisedUI"] = response.data.fields[i].stylish_ui;
+                //         //this.context.displayComponents[i]["selectReturnFormat"] = response.data.fields[i].return_format;
+                //         // this.context.displayComponents[i]["selectConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["selectWrapperAttributes"] = response.data.fields[i].wrapper;
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("select").click();
+                //     }
+                //     if(response.data.fields[i].type === "checkbox") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["checkboxLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["checkboxName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["checkboxRequired"] = response.data.fields[i].required; 
+                //         this.context.displayComponents[i]["checkboxInstructions"] = response.data.fields[i].instructions; 
+                //         this.context.displayComponents[i]["checkboxChoices"] = response.data.fields[i].choices;
+                //         this.context.displayComponents[i]["checkboxDefaultValue"] = response.data.fields[i].default_value;
+                //         this.context.displayComponents[i]["checkboxLayout"] = response.data.fields[i].layout; 
 
-                        this.context.displayComponents[i]["checkboxVertical"] = response.data.fields[i].layout[0].vertical;
-                        this.context.displayComponents[i]["checkboxHorizontal"] = response.data.fields[i].layout[1].horizontal;
+                //         this.context.displayComponents[i]["checkboxVertical"] = response.data.fields[i].layout[0].vertical;
+                //         this.context.displayComponents[i]["checkboxHorizontal"] = response.data.fields[i].layout[1].horizontal;
                         
-                        // this.context.displayComponents[i]["checkboxAllowCustom"] = response.data.fields[i].allow_custom; 
-                        //this.context.displayComponents[i]["checkboxToggle"] = response.data.fields[i].toggle;
-                        //this.context.displayComponents[i]["checkboxReturnFormat"] = response.data.fields[i].return_value;
-                        // this.context.displayComponents[i]["checkboxConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["checkboxWrapperAttributes"] = response.data.fields[i].wrapper;
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("checkbox").click();
-                    }
-                    if(response.data.fields[i].type === "radiobutton") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["radiobuttonLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["radiobuttonName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["radiobuttonRequired"] = response.data.fields[i].required; 
-                        this.context.displayComponents[i]["radiobuttonInstructions"] = response.data.fields[i].instructions; 
-                        this.context.displayComponents[i]["radiobuttonChoices"] = response.data.fields[i].choices;
-                        this.context.displayComponents[i]["radiobuttonDefault"] = response.data.fields[i].default_value;
-                        this.context.displayComponents[i]["radiobuttonLayout"] = response.data.fields[i].layout; 
+                //         // this.context.displayComponents[i]["checkboxAllowCustom"] = response.data.fields[i].allow_custom; 
+                //         //this.context.displayComponents[i]["checkboxToggle"] = response.data.fields[i].toggle;
+                //         //this.context.displayComponents[i]["checkboxReturnFormat"] = response.data.fields[i].return_value;
+                //         // this.context.displayComponents[i]["checkboxConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["checkboxWrapperAttributes"] = response.data.fields[i].wrapper;
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("checkbox").click();
+                //     }
+                //     if(response.data.fields[i].type === "radiobutton") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["radiobuttonLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["radiobuttonName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["radiobuttonRequired"] = response.data.fields[i].required; 
+                //         this.context.displayComponents[i]["radiobuttonInstructions"] = response.data.fields[i].instructions; 
+                //         this.context.displayComponents[i]["radiobuttonChoices"] = response.data.fields[i].choices;
+                //         this.context.displayComponents[i]["radiobuttonDefault"] = response.data.fields[i].default_value;
+                //         this.context.displayComponents[i]["radiobuttonLayout"] = response.data.fields[i].layout; 
 
-                        this.context.displayComponents[i]["radiobuttonVertical"] = response.data.fields[i].layout[0].vertical;
-                        this.context.displayComponents[i]["radiobuttonHorizontal"] = response.data.fields[i].layout[1].horizontal;
+                //         this.context.displayComponents[i]["radiobuttonVertical"] = response.data.fields[i].layout[0].vertical;
+                //         this.context.displayComponents[i]["radiobuttonHorizontal"] = response.data.fields[i].layout[1].horizontal;
                         
-                         //this.context.displayComponents[i]["radiobuttonAllownull"] = response.data.fields[i].allow_null; 
-                        // this.context.displayComponents[i]["radiobuttonOther"] = response.data.fields[i].other;
-                        //this.context.displayComponents[i]["radiobuttonReturnFormat"] = response.data.fields[i].return_value;
-                        // this.context.displayComponents[i]["radiobuttonConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["radiobuttonWrapperAttributes"] = response.data.fields[i].wrapper;
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("radiobutton").click();
-                    }
-                    if(response.data.fields[i].type === "buttongroup") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["buttonGroupLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["buttonGroupName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["buttonGroupRequired"] = response.data.fields[i].required; 
-                        this.context.displayComponents[i]["buttonGroupInstructions"] = response.data.fields[i].instructions; 
-                        this.context.displayComponents[i]["buttonGroupChoices"] = response.data.fields[i].choices;
-                        this.context.displayComponents[i]["buttonGroupDefaultValue"] = response.data.fields[i].default_value;
+                //          //this.context.displayComponents[i]["radiobuttonAllownull"] = response.data.fields[i].allow_null; 
+                //         // this.context.displayComponents[i]["radiobuttonOther"] = response.data.fields[i].other;
+                //         //this.context.displayComponents[i]["radiobuttonReturnFormat"] = response.data.fields[i].return_value;
+                //         // this.context.displayComponents[i]["radiobuttonConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["radiobuttonWrapperAttributes"] = response.data.fields[i].wrapper;
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("radiobutton").click();
+                //     }
+                //     if(response.data.fields[i].type === "buttongroup") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["buttonGroupLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["buttonGroupName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["buttonGroupRequired"] = response.data.fields[i].required; 
+                //         this.context.displayComponents[i]["buttonGroupInstructions"] = response.data.fields[i].instructions; 
+                //         this.context.displayComponents[i]["buttonGroupChoices"] = response.data.fields[i].choices;
+                //         this.context.displayComponents[i]["buttonGroupDefaultValue"] = response.data.fields[i].default_value;
 
-                        //this.context.displayComponents[i]["buttonGroupAllowNull"] = response.data.fields[i].allow_null; 
-                        //this.context.displayComponents[i]["buttonGroupLayout"] = response.data.fields[i].layout; 
-                        //this.context.displayComponents[i]["buttonGroupReturnValue"] = response.data.fields[i].return_value;
-                        // this.context.displayComponents[i]["buttonGroupConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["buttonGroupWrapperAttributes"] = response.data.fields[i].wrapper;
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("buttongroup").click();
-                    }
-                    if(response.data.fields[i].type === "truefalse") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["trueFalseLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["trueFalseName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["trueFalseRequired"] = response.data.fields[i].required; 
-                        this.context.displayComponents[i]["trueFalseInstructions"] = response.data.fields[i].instructions; 
-                        this.context.displayComponents[i]["trueFalseMessage"] = response.data.fields[i].message;
-                        this.context.displayComponents[i]["trueFalseDefault"] = response.data.fields[i].default; 
-                        // this.context.displayComponents[i]["trueFalseStylisedUi"] = response.data.fields[i].stylised_ui;
-                        // this.context.displayComponents[i]["trueFalseConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["trueFalseWrapperAttributes"] = response.data.fields[i].wrapper;
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("truefalse").click();
-                    }
-                    if(response.data.fields[i].type === "link") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["linkLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["linkName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["linkRequired"] = response.data.fields[i].required; 
-                        this.context.displayComponents[i]["linkInstructions"] = response.data.fields[i].instructions; 
-                        this.context.displayComponents[i]["linkReturnValue"] = response.data.fields[i].return_value;
+                //         //this.context.displayComponents[i]["buttonGroupAllowNull"] = response.data.fields[i].allow_null; 
+                //         //this.context.displayComponents[i]["buttonGroupLayout"] = response.data.fields[i].layout; 
+                //         //this.context.displayComponents[i]["buttonGroupReturnValue"] = response.data.fields[i].return_value;
+                //         // this.context.displayComponents[i]["buttonGroupConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["buttonGroupWrapperAttributes"] = response.data.fields[i].wrapper;
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("buttongroup").click();
+                //     }
+                //     if(response.data.fields[i].type === "truefalse") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["trueFalseLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["trueFalseName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["trueFalseRequired"] = response.data.fields[i].required; 
+                //         this.context.displayComponents[i]["trueFalseInstructions"] = response.data.fields[i].instructions; 
+                //         this.context.displayComponents[i]["trueFalseMessage"] = response.data.fields[i].message;
+                //         this.context.displayComponents[i]["trueFalseDefault"] = response.data.fields[i].default; 
+                //         // this.context.displayComponents[i]["trueFalseStylisedUi"] = response.data.fields[i].stylised_ui;
+                //         // this.context.displayComponents[i]["trueFalseConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["trueFalseWrapperAttributes"] = response.data.fields[i].wrapper;
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("truefalse").click();
+                //     }
+                //     if(response.data.fields[i].type === "link") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["linkLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["linkName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["linkRequired"] = response.data.fields[i].required; 
+                //         this.context.displayComponents[i]["linkInstructions"] = response.data.fields[i].instructions; 
+                //         this.context.displayComponents[i]["linkReturnValue"] = response.data.fields[i].return_value;
 
-                        this.context.displayComponents[i]["linkLinkArray"] = response.data.fields[i].return_value[0].linkarray;
-                        this.context.displayComponents[i]["linkLinkUrl"] = response.data.fields[i].return_value[1].linkurl;
+                //         this.context.displayComponents[i]["linkLinkArray"] = response.data.fields[i].return_value[0].linkarray;
+                //         this.context.displayComponents[i]["linkLinkUrl"] = response.data.fields[i].return_value[1].linkurl;
                         
-                        // this.context.displayComponents[i]["linkConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["linkWrapperAttributes"] = response.data.fields[i].wrapper;
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("link").click();
-                    }
-                    if(response.data.fields[i].type === "postobject") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["postObjectLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["postObjectName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["postObjectRequired"] = response.data.fields[i].required; 
-                        this.context.displayComponents[i]["postObjectInstructions"] = response.data.fields[i].instructions; 
-                        this.context.displayComponents[i]["postObjectFilterByPostType"] = response.data.fields[i].filter_by_post_type;
-                        this.context.displayComponents[i]["postObjectFilterByTaxonomy"] = response.data.fields[i].filter_by_taxonomy;
-                        this.context.displayComponents[i]["postObjectReturnFormat"] = response.data.fields[i].return_format;
+                //         // this.context.displayComponents[i]["linkConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["linkWrapperAttributes"] = response.data.fields[i].wrapper;
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("link").click();
+                //     }
+                //     if(response.data.fields[i].type === "postobject") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["postObjectLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["postObjectName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["postObjectRequired"] = response.data.fields[i].required; 
+                //         this.context.displayComponents[i]["postObjectInstructions"] = response.data.fields[i].instructions; 
+                //         this.context.displayComponents[i]["postObjectFilterByPostType"] = response.data.fields[i].filter_by_post_type;
+                //         this.context.displayComponents[i]["postObjectFilterByTaxonomy"] = response.data.fields[i].filter_by_taxonomy;
+                //         this.context.displayComponents[i]["postObjectReturnFormat"] = response.data.fields[i].return_format;
 
-                        this.context.displayComponents[i]["postObjectPostObject"] = response.data.fields[i].return_format[0].postobject;
-                        this.context.displayComponents[i]["postObjectPostId"] = response.data.fields[i].return_format[1].postid;
+                //         this.context.displayComponents[i]["postObjectPostObject"] = response.data.fields[i].return_format[0].postobject;
+                //         this.context.displayComponents[i]["postObjectPostId"] = response.data.fields[i].return_format[1].postid;
                         
-                         //this.context.displayComponents[i]["postObjectAllowNull"] = response.data.fields[i].allow_null; 
-                         //this.context.displayComponents[i]["postObjectSelectMultipleValues"] = response.data.fields[i].select_multiple_values; 
-                        // this.context.displayComponents[i]["postObjectConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["postObjectAreaWrapperAttributes"] = response.data.fields[i].wrapper;
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("postobject").click();
-                    }
-                    if(response.data.fields[i].type === "pagelink") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["pageLinkLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["pageLinkName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["pageLinkRequired"] = response.data.fields[i].required; 
-                        this.context.displayComponents[i]["pageLinkInstructions"] = response.data.fields[i].instructions; 
-                        this.context.displayComponents[i]["pageLinkFilterByPostType"] = response.data.fields[i].filter_by_post_type;
-                        this.context.displayComponents[i]["pageLinkAllowNull"] = response.data.fields[i].allow_null; 
-                        this.context.displayComponents[i]["pageLinkFilterByTaxonomy"] = response.data.fields[i].filter_by_taxonomy;
-                        this.context.displayComponents[i]["pageLinkSelectMultipleValues"] = response.data.fields[i].select_multiple_values; 
-                        // this.context.displayComponents[i]["pageLinkAllowArchives"] = response.data.fields[i].allow_archives_urls;
-                        // this.context.displayComponents[i]["pageLinkConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["pageLinkareaWrapperAttributes"] = response.data.fields[i].wrapper;
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("pagelink").click();
-                    }
-                    if(response.data.fields[i].type === "relationship") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["relationshipLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["relationshipName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["relationshipRequired"] = response.data.fields[i].required; 
-                        this.context.displayComponents[i]["relationshipInstructions"] = response.data.fields[i].instructions; 
-                        this.context.displayComponents[i]["relationshipFilterByPostType"] = response.data.fields[i].filter_by_post_type;
-                        this.context.displayComponents[i]["relationshipFilterByTaxonomy"] = response.data.fields[i].filter_by_taxonomy; 
-                        this.context.displayComponents[i]["relationshipMinimumPosts"] = response.data.fields[i].minimum_posts;
-                        this.context.displayComponents[i]["relationshipMaximumPosts"] = response.data.fields[i].maximum_posts;
-                        this.context.displayComponents[i]["relationshipReturnFormat"] = response.data.fields[i].return_format;
+                //          //this.context.displayComponents[i]["postObjectAllowNull"] = response.data.fields[i].allow_null; 
+                //          //this.context.displayComponents[i]["postObjectSelectMultipleValues"] = response.data.fields[i].select_multiple_values; 
+                //         // this.context.displayComponents[i]["postObjectConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["postObjectAreaWrapperAttributes"] = response.data.fields[i].wrapper;
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("postobject").click();
+                //     }
+                //     if(response.data.fields[i].type === "pagelink") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["pageLinkLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["pageLinkName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["pageLinkRequired"] = response.data.fields[i].required; 
+                //         this.context.displayComponents[i]["pageLinkInstructions"] = response.data.fields[i].instructions; 
+                //         this.context.displayComponents[i]["pageLinkFilterByPostType"] = response.data.fields[i].filter_by_post_type;
+                //         this.context.displayComponents[i]["pageLinkAllowNull"] = response.data.fields[i].allow_null; 
+                //         this.context.displayComponents[i]["pageLinkFilterByTaxonomy"] = response.data.fields[i].filter_by_taxonomy;
+                //         this.context.displayComponents[i]["pageLinkSelectMultipleValues"] = response.data.fields[i].select_multiple_values; 
+                //         // this.context.displayComponents[i]["pageLinkAllowArchives"] = response.data.fields[i].allow_archives_urls;
+                //         // this.context.displayComponents[i]["pageLinkConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["pageLinkareaWrapperAttributes"] = response.data.fields[i].wrapper;
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("pagelink").click();
+                //     }
+                //     if(response.data.fields[i].type === "relationship") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["relationshipLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["relationshipName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["relationshipRequired"] = response.data.fields[i].required; 
+                //         this.context.displayComponents[i]["relationshipInstructions"] = response.data.fields[i].instructions; 
+                //         this.context.displayComponents[i]["relationshipFilterByPostType"] = response.data.fields[i].filter_by_post_type;
+                //         this.context.displayComponents[i]["relationshipFilterByTaxonomy"] = response.data.fields[i].filter_by_taxonomy; 
+                //         this.context.displayComponents[i]["relationshipMinimumPosts"] = response.data.fields[i].minimum_posts;
+                //         this.context.displayComponents[i]["relationshipMaximumPosts"] = response.data.fields[i].maximum_posts;
+                //         this.context.displayComponents[i]["relationshipReturnFormat"] = response.data.fields[i].return_format;
 
-                        this.context.displayComponents[i]["relationshipPostObject"] = response.data.fields[i].return_format[0].postobject;
-                        this.context.displayComponents[i]["relationshipPostId"] = response.data.fields[i].return_format[1].postid;
+                //         this.context.displayComponents[i]["relationshipPostObject"] = response.data.fields[i].return_format[0].postobject;
+                //         this.context.displayComponents[i]["relationshipPostId"] = response.data.fields[i].return_format[1].postid;
                         
-                        // this.context.displayComponents[i]["relationshipFilters"] = response.data.fields[i].filters;
-                        // this.context.displayComponents[i]["relationshipElements"] = response.data.fields[i].elements; 
-                        // this.context.displayComponents[i]["relationshipConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["relationshipAreaWrapperAttributes"] = response.data.fields[i].wrapper;
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("relationship").click();
-                    }
-                    if(response.data.fields[i].type === "taxonomy") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["taxonomyLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["taxonomyName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["taxonomyRequired"] = response.data.fields[i].required; 
-                        this.context.displayComponents[i]["taxonomyInstructions"] = response.data.fields[i].instructions; 
-                        this.context.displayComponents[i]["taxonomyTaxonomy"] = response.data.fields[i].taxonomy; 
-                        this.context.displayComponents[i]["taxonomyObject"] = response.data.fields[i].return_value;
+                //         // this.context.displayComponents[i]["relationshipFilters"] = response.data.fields[i].filters;
+                //         // this.context.displayComponents[i]["relationshipElements"] = response.data.fields[i].elements; 
+                //         // this.context.displayComponents[i]["relationshipConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["relationshipAreaWrapperAttributes"] = response.data.fields[i].wrapper;
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("relationship").click();
+                //     }
+                //     if(response.data.fields[i].type === "taxonomy") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["taxonomyLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["taxonomyName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["taxonomyRequired"] = response.data.fields[i].required; 
+                //         this.context.displayComponents[i]["taxonomyInstructions"] = response.data.fields[i].instructions; 
+                //         this.context.displayComponents[i]["taxonomyTaxonomy"] = response.data.fields[i].taxonomy; 
+                //         this.context.displayComponents[i]["taxonomyObject"] = response.data.fields[i].return_value;
 
-                        this.context.displayComponents[i]["taxonomyTermObject"] = response.data.fields[i].return_value[0].termobject;
-                        this.context.displayComponents[i]["taxonomyTermId"] = response.data.fields[i].return_value[1].termid;
+                //         this.context.displayComponents[i]["taxonomyTermObject"] = response.data.fields[i].return_value[0].termobject;
+                //         this.context.displayComponents[i]["taxonomyTermId"] = response.data.fields[i].return_value[1].termid;
                         
-                        //  this.context.displayComponents[i]["taxonomyAppearance"] = response.data.fields[i].appearance;
-                        // this.context.displayComponents[i]["taxonomyCreateTerms"] = response.data.fields[i].create_terms; 
-                        // this.context.displayComponents[i]["taxonomySaveTerms"] = response.data.fields[i].save_terms;
-                        // this.context.displayComponents[i]["taxonomyLoadTerms"] = response.data.fields[i].load_terms;
-                        // this.context.displayComponents[i]["taxonomyConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["taxonomyAreaWrapperAttributes"] = response.data.fields[i].wrapper;
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("taxonomy").click();
-                    }
-                    if(response.data.fields[i].type === "user") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["userLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["userName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["userRequired"] = response.data.fields[i].required; 
-                        this.context.displayComponents[i]["userInstructions"] = response.data.fields[i].instructions; 
-                        this.context.displayComponents[i]["userAreaNewLines"] = response.data.fields[i].filter_by_role; 
-                        this.context.displayComponents[i]["userRadioButtonReturnFormat"] = response.data.fields[i].return_format;
+                //         //  this.context.displayComponents[i]["taxonomyAppearance"] = response.data.fields[i].appearance;
+                //         // this.context.displayComponents[i]["taxonomyCreateTerms"] = response.data.fields[i].create_terms; 
+                //         // this.context.displayComponents[i]["taxonomySaveTerms"] = response.data.fields[i].save_terms;
+                //         // this.context.displayComponents[i]["taxonomyLoadTerms"] = response.data.fields[i].load_terms;
+                //         // this.context.displayComponents[i]["taxonomyConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["taxonomyAreaWrapperAttributes"] = response.data.fields[i].wrapper;
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("taxonomy").click();
+                //     }
+                //     if(response.data.fields[i].type === "user") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["userLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["userName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["userRequired"] = response.data.fields[i].required; 
+                //         this.context.displayComponents[i]["userInstructions"] = response.data.fields[i].instructions; 
+                //         this.context.displayComponents[i]["userAreaNewLines"] = response.data.fields[i].filter_by_role; 
+                //         this.context.displayComponents[i]["userRadioButtonReturnFormat"] = response.data.fields[i].return_format;
 
-                        this.context.displayComponents[i]["radiobuttonUserArray"] = response.data.fields[i].return_format[0].userarray;
-                        this.context.displayComponents[i]["radiobuttonUserObject"] = response.data.fields[i].return_format[1].userobject;
-                        this.context.displayComponents[i]["radiobuttonUserId"] = response.data.fields[i].return_format[2].userid;
+                //         this.context.displayComponents[i]["radiobuttonUserArray"] = response.data.fields[i].return_format[0].userarray;
+                //         this.context.displayComponents[i]["radiobuttonUserObject"] = response.data.fields[i].return_format[1].userobject;
+                //         this.context.displayComponents[i]["radiobuttonUserId"] = response.data.fields[i].return_format[2].userid;
   
-                        //this.context.displayComponents[i]["userAllowNull"] = response.data.fields[i].allow_null;
-                        //this.context.displayComponents[i]["userSelectMultipleValues"] = response.data.fields[i].select_multiple_values;
-                        // this.context.displayComponents[i]["userAreaConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["userAreaWrapperAttributes"] = response.data.fields[i].wrapper;
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("user").click();
-                    }
-                    if(response.data.fields[i].type === "googlemap") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["googleMapLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["googleMapName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["googleMapRequired"] = response.data.fields[i].required; 
-                        this.context.displayComponents[i]["googleMapInstructions"] = response.data.fields[i].instructions; 
-                        this.context.displayComponents[i]["googleMapLat"] = response.data.fields[i].center[0].latitude;
-                        this.context.displayComponents[i]["googleMapLng"] = response.data.fields[i].center[1].longitude;
-                        // this.context.displayComponents[i]["googleMapCenter"] = response.data.fields[i].center;
-                        this.context.displayComponents[i]["googleMapZoom"] = response.data.fields[i].zoom;
-                        this.context.displayComponents[i]["googleMapHeight"] = response.data.fields[i].height;
-                        // this.context.displayComponents[i]["googleMapConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["googleMapWrapperAttiributes"] = response.data.fields[i].wrapper;
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("googlemap").click();
-                    }
-                    if(response.data.fields[i].type === "datepicker") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["datePickerLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["datePickerName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["datePickerRequired"] = response.data.fields[i].required; 
-                        this.context.displayComponents[i]["datePickerInstructions"] = response.data.fields[i].instructions; 
-                        this.context.displayComponents[i]["datePickerDateMonthYearDisplayFormat"] = response.data.fields[i].display_format;
-                        this.context.displayComponents[i]["datePickerDateMonthYearReturnFormat"] = response.data.fields[i].return_format;
-                        // this.context.displayComponents[i]["datePickerWeekStartsOn"] = response.data.fields[i].week_starts_on;
-                        // this.context.displayComponents[i]["datePickerConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["datePickerWrapperAttributes"] = response.data.fields[i].wrapper;
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("datepicker").click();
-                    }
-                    if(response.data.fields[i].type === "datetimepicker") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["dateTimePickerLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["dateTimePickerName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["dateTimePickerRequired"] = response.data.fields[i].required; 
-                        this.context.displayComponents[i]["dateTimePickerInstructions"] = response.data.fields[i].instructions; 
-                        this.context.displayComponents[i]["dateTimePickerDisplayType"] = response.data.fields[i].display_type; 
+                //         //this.context.displayComponents[i]["userAllowNull"] = response.data.fields[i].allow_null;
+                //         //this.context.displayComponents[i]["userSelectMultipleValues"] = response.data.fields[i].select_multiple_values;
+                //         // this.context.displayComponents[i]["userAreaConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["userAreaWrapperAttributes"] = response.data.fields[i].wrapper;
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("user").click();
+                //     }
+                //     if(response.data.fields[i].type === "googlemap") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["googleMapLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["googleMapName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["googleMapRequired"] = response.data.fields[i].required; 
+                //         this.context.displayComponents[i]["googleMapInstructions"] = response.data.fields[i].instructions; 
+                //         this.context.displayComponents[i]["googleMapLat"] = response.data.fields[i].center[0].latitude;
+                //         this.context.displayComponents[i]["googleMapLng"] = response.data.fields[i].center[1].longitude;
+                //         // this.context.displayComponents[i]["googleMapCenter"] = response.data.fields[i].center;
+                //         this.context.displayComponents[i]["googleMapZoom"] = response.data.fields[i].zoom;
+                //         this.context.displayComponents[i]["googleMapHeight"] = response.data.fields[i].height;
+                //         // this.context.displayComponents[i]["googleMapConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["googleMapWrapperAttiributes"] = response.data.fields[i].wrapper;
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("googlemap").click();
+                //     }
+                //     if(response.data.fields[i].type === "datepicker") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["datePickerLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["datePickerName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["datePickerRequired"] = response.data.fields[i].required; 
+                //         this.context.displayComponents[i]["datePickerInstructions"] = response.data.fields[i].instructions; 
+                //         this.context.displayComponents[i]["datePickerDateMonthYearDisplayFormat"] = response.data.fields[i].display_format;
+                //         this.context.displayComponents[i]["datePickerDateMonthYearReturnFormat"] = response.data.fields[i].return_format;
+                //         // this.context.displayComponents[i]["datePickerWeekStartsOn"] = response.data.fields[i].week_starts_on;
+                //         // this.context.displayComponents[i]["datePickerConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["datePickerWrapperAttributes"] = response.data.fields[i].wrapper;
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("datepicker").click();
+                //     }
+                //     if(response.data.fields[i].type === "datetimepicker") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["dateTimePickerLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["dateTimePickerName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["dateTimePickerRequired"] = response.data.fields[i].required; 
+                //         this.context.displayComponents[i]["dateTimePickerInstructions"] = response.data.fields[i].instructions; 
+                //         this.context.displayComponents[i]["dateTimePickerDisplayType"] = response.data.fields[i].display_type; 
                         
-                        this.context.setDatePicker(response.data.fields[i].display_type[0].date);
-                        this.context.setTimePicker(response.data.fields[i].display_type[1].time);
-                        this.context.setDateTimePicker(response.data.fields[i].display_type[2].both);
+                //         this.context.setDatePicker(response.data.fields[i].display_type[0].date);
+                //         this.context.setTimePicker(response.data.fields[i].display_type[1].time);
+                //         this.context.setDateTimePicker(response.data.fields[i].display_type[2].both);
 
-                        this.context.displayComponents[i]["dateTimeValueDate"] = response.data.fields[i].display_type[0].date; 
-                        this.context.displayComponents[i]["dateTimeValueTime"] = response.data.fields[i].display_type[1].time; 
-                        this.context.displayComponents[i]["dateTimeValueBoth"] = response.data.fields[i].display_type[2].both; 
+                //         this.context.displayComponents[i]["dateTimeValueDate"] = response.data.fields[i].display_type[0].date; 
+                //         this.context.displayComponents[i]["dateTimeValueTime"] = response.data.fields[i].display_type[1].time; 
+                //         this.context.displayComponents[i]["dateTimeValueBoth"] = response.data.fields[i].display_type[2].both; 
 
-                        this.context.displayComponents[i]["dateTimePickerDateMonthYearDisplayFormat"] = response.data.fields[i].display_format;
-                        this.context.displayComponents[i]["dateTimePickerDateMonthYearReturnFormat"] = response.data.fields[i].return_format;
-                        // this.context.displayComponents[i]["dateTimePickerWeekStartsOn"] = response.data.fields[i].week_starts_on;
-                        // this.context.displayComponents[i]["dateTimePickerConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["dateTimePickerWrapperAttiributes"] = response.data.fields[i].wrapper;
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("datetimepicker").click();
-                    }
-                    if(response.data.fields[i].type === "timepicker") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["timePickerLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["timePickerName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["timePickerRequired"] = response.data.fields[i].required; 
-                        this.context.displayComponents[i]["timePickerInstructions"] = response.data.fields[i].instructions; 
-                        this.context.displayComponents[i]["timePickerHourMinuteDisplayFormat"] = response.data.fields[i].display_format;
-                        this.context.displayComponents[i]["timePickerHourMinuteReturnFormat"] = response.data.fields[i].return_format;
-                        // this.context.displayComponents[i]["timePickerConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["timePickerWrapperAttiributes"] = response.data.fields[i].wrapper;
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("timepicker").click();
-                    }
-                    if(response.data.fields[i].type === "colorpicker") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["colorPickerLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["colorPickerName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["colorPickerRequired"] = response.data.fields[i].required; 
-                        this.context.displayComponents[i]["colorPickerInstructions"] = response.data.fields[i].instructions; 
-                        this.context.displayComponents[i]["colorPickerDefaultValue"] = response.data.fields[i].default_value; 
-                        // this.context.displayComponents[i]["colorPickerConditional"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["colorPickerWrapperAttributes"] = response.data.fields[i].wrapper;
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("colorpicker").click();
-                    }
-                    if(response.data.fields[i].type === "message") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["messageLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["messageName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["messageRequired"] = response.data.fields[i].required; 
-                        this.context.displayComponents[i]["messageNewLines"] = response.data.fields[i].new_lines; 
-                        this.context.displayComponents[i]["messageArea"] = response.data.fields[i].message;
-                        this.context.displayComponents[i]["messageAreaEscapeHtml"] = response.data.fields[i].escape_html;
-                        // this.context.displayComponents[i]["messageAreaConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        // this.context.displayComponents[i]["messageAreaWrapperAttributes"] = response.data.fields[i].wrapper;
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("message").click();
-                    }
-                    if(response.data.fields[i].type === "accordion") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["accordionLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["accordionName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["accordionRequired"] = response.data.fields[i].required; 
-                        this.context.displayComponents[i]["accordionInstructions"] = response.data.fields[i].instructions; 
-                        this.context.displayComponents[i]["accordionOpen"] = response.data.fields[i].open;
-                        this.context.displayComponents[i]["accordionMultiExpand"] = response.data.fields[i].multi_expand;
-                        //this.context.displayComponents[i]["accordionConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        this.context.displayComponents[i]["accordionEndPoint"] = response.data.fields[i].endpoint;
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("accordion").click();
-                    }
-                    if(response.data.fields[i].type === "tab") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["tabLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["tabName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
-                        this.context.displayComponents[i]["tabRequired"] = response.data.fields[i].required; 
-                        this.context.displayComponents[i]["tabPlacement"] = response.data.fields[i].placement; 
-                        this.context.displayComponents[i]["tabEndPoint"] = response.data.fields[i].endpoint;
-                        //this.context.displayComponents[i]["tabConditionalLogic"] = response.data.fields[i].conditional_logic;
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("tab").click();
-                    }
-                    if(response.data.fields[i].type === "group") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["groupLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["groupName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["groupRequired"] = response.data.fields[i].required; 
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        if(response.data.fields[i].sub_fields.length > 0) {
-                            this.context.displayComponents[i]["groupSubGroups"] = [];
-                            for(var j=0; j<response.data.fields[i].sub_fields.length; j++) {
-                                if(response.data.fields[i].sub_fields[j].type === "textfield") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["textLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["textName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["textInstructions"] = response.data.fields[i].sub_fields[j].instructions;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["textRequired"] = response.data.fields[i].sub_fields[j].required;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["textDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["textPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["textPrepend"] = response.data.fields[i].sub_fields[j].prepend;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["textAppend"] = response.data.fields[i].sub_fields[j].append;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["textCharacterLimit"] = response.data.fields[i].sub_fields[j].maxlength;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["textConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["textWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Settings Display components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("textfield").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "textarea") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["textAreaLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["textAreaName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["textAreaInstructions"] = response.data.fields[i].sub_fields[j].instructions;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["textAreaRequired"] = response.data.fields[i].sub_fields[j].required;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["textAreaDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["textAreaPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["textAreaPrepend"] = response.data.fields[i].sub_fields[j].prepend;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["textAreaAppend"] = response.data.fields[i].sub_fields[j].append;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["textAreaCharacterLimit"] = response.data.fields[i].sub_fields[j].character_limit;                        
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["textAreaRows"] = response.data.fields[i].sub_fields[j].rows;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["textAreaNewLines"] = {"label": response.data.fields[i].sub_fields[j].newlines, "value": response.data.fields[i].sub_fields[j].newlines};
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["textAreaConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["textareaWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("textarea").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "number") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["numberLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["numberName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["numberInstructions"] = response.data.fields[i].sub_fields[j].instructions;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["numberRequired"] = response.data.fields[i].sub_fields[j].required;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["numberDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["numberPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["numberPrepend"] = response.data.fields[i].sub_fields[j].prepend;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["numberAppend"] = response.data.fields[i].sub_fields[j].append;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["numberMinimumValue"] = response.data.fields[i].sub_fields[j].minimum_value; 
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["numberMaximumValue"] = response.data.fields[i].sub_fields[j].maximum_value;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["numberStepSize"] = response.data.fields[i].sub_fields[j].step_size;                    
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["numberConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["numberWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("number").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "range") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["rangeLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["rangeName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["rangeInstructions"] = response.data.fields[i].sub_fields[j].instructions;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["rangeRequired"] = response.data.fields[i].sub_fields[j].required;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["rangeDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["rangeMinimumValue"] = response.data.fields[i].sub_fields[j].minimum_value; 
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["rangeMaximumValue"] = response.data.fields[i].sub_fields[j].maximum_value;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["rangeStepSize"] = response.data.fields[i].sub_fields[j].step_size; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["rangePrepend"] = response.data.fields[i].sub_fields[j].prepend;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["rangeAppend"] = response.data.fields[i].sub_fields[j].append;            
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["rangeConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["rangeWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("range").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "email") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["emailLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["emailName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["emailInstructions"] = response.data.fields[i].sub_fields[j].instructions;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["emailRequired"] = response.data.fields[i].sub_fields[j].required;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["emailDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["emailPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["emailPrepend"] = response.data.fields[i].sub_fields[j].prepend;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["emailAppend"] = response.data.fields[i].sub_fields[j].append;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["emailConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["emailWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("email").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "url") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["urlLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["urlName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["urlInstructions"] = response.data.fields[i].sub_fields[j].instructions;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["urlRequired"] = response.data.fields[i].sub_fields[j].required;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["urlDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["urlPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["urlConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["urlWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("url").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "password") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["passwordLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["passwordName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["passwordInstructions"] = response.data.fields[i].sub_fields[j].instructions;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["passwordRequired"] = response.data.fields[i].sub_fields[j].required;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["passwordPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["passwordPrepend"] = response.data.fields[i].sub_fields[j].prepend;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["passwordAppend"] = response.data.fields[i].sub_fields[j].append;                        
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["passwwordConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["passwordWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("password").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "image") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["imageLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["imageName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["imageInstructions"] = response.data.fields[i].sub_fields[j].instructions;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["imageRequired"] = response.data.fields[i].sub_fields[j].required;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["imagePreviewSize"] = response.data.fields[i].sub_fields[j].preview_size;                     
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["imageFileType"] = response.data.fields[i].sub_fields[j].allowed_file_types;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["imageReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                //         this.context.displayComponents[i]["dateTimePickerDateMonthYearDisplayFormat"] = response.data.fields[i].display_format;
+                //         this.context.displayComponents[i]["dateTimePickerDateMonthYearReturnFormat"] = response.data.fields[i].return_format;
+                //         // this.context.displayComponents[i]["dateTimePickerWeekStartsOn"] = response.data.fields[i].week_starts_on;
+                //         // this.context.displayComponents[i]["dateTimePickerConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["dateTimePickerWrapperAttiributes"] = response.data.fields[i].wrapper;
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("datetimepicker").click();
+                //     }
+                //     if(response.data.fields[i].type === "timepicker") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["timePickerLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["timePickerName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["timePickerRequired"] = response.data.fields[i].required; 
+                //         this.context.displayComponents[i]["timePickerInstructions"] = response.data.fields[i].instructions; 
+                //         this.context.displayComponents[i]["timePickerHourMinuteDisplayFormat"] = response.data.fields[i].display_format;
+                //         this.context.displayComponents[i]["timePickerHourMinuteReturnFormat"] = response.data.fields[i].return_format;
+                //         // this.context.displayComponents[i]["timePickerConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["timePickerWrapperAttiributes"] = response.data.fields[i].wrapper;
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("timepicker").click();
+                //     }
+                //     if(response.data.fields[i].type === "colorpicker") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["colorPickerLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["colorPickerName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["colorPickerRequired"] = response.data.fields[i].required; 
+                //         this.context.displayComponents[i]["colorPickerInstructions"] = response.data.fields[i].instructions; 
+                //         this.context.displayComponents[i]["colorPickerDefaultValue"] = response.data.fields[i].default_value; 
+                //         // this.context.displayComponents[i]["colorPickerConditional"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["colorPickerWrapperAttributes"] = response.data.fields[i].wrapper;
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("colorpicker").click();
+                //     }
+                //     if(response.data.fields[i].type === "message") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["messageLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["messageName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["messageRequired"] = response.data.fields[i].required; 
+                //         this.context.displayComponents[i]["messageNewLines"] = response.data.fields[i].new_lines; 
+                //         this.context.displayComponents[i]["messageArea"] = response.data.fields[i].message;
+                //         this.context.displayComponents[i]["messageAreaEscapeHtml"] = response.data.fields[i].escape_html;
+                //         // this.context.displayComponents[i]["messageAreaConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         // this.context.displayComponents[i]["messageAreaWrapperAttributes"] = response.data.fields[i].wrapper;
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("message").click();
+                //     }
+                //     if(response.data.fields[i].type === "accordion") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["accordionLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["accordionName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["accordionRequired"] = response.data.fields[i].required; 
+                //         this.context.displayComponents[i]["accordionInstructions"] = response.data.fields[i].instructions; 
+                //         this.context.displayComponents[i]["accordionOpen"] = response.data.fields[i].open;
+                //         this.context.displayComponents[i]["accordionMultiExpand"] = response.data.fields[i].multi_expand;
+                //         //this.context.displayComponents[i]["accordionConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         this.context.displayComponents[i]["accordionEndPoint"] = response.data.fields[i].endpoint;
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("accordion").click();
+                //     }
+                //     if(response.data.fields[i].type === "tab") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["tabLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["tabName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
+                //         this.context.displayComponents[i]["tabRequired"] = response.data.fields[i].required; 
+                //         this.context.displayComponents[i]["tabPlacement"] = response.data.fields[i].placement; 
+                //         this.context.displayComponents[i]["tabEndPoint"] = response.data.fields[i].endpoint;
+                //         //this.context.displayComponents[i]["tabConditionalLogic"] = response.data.fields[i].conditional_logic;
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("tab").click();
+                //     }
+                //     if(response.data.fields[i].type === "group") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["groupLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["groupName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["groupRequired"] = response.data.fields[i].required; 
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         if(response.data.fields[i].sub_fields.length > 0) {
+                //             this.context.displayComponents[i]["groupSubGroups"] = [];
+                //             for(var j=0; j<response.data.fields[i].sub_fields.length; j++) {
+                //                 if(response.data.fields[i].sub_fields[j].type === "textfield") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["textLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["textName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["textInstructions"] = response.data.fields[i].sub_fields[j].instructions;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["textRequired"] = response.data.fields[i].sub_fields[j].required;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["textDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["textPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["textPrepend"] = response.data.fields[i].sub_fields[j].prepend;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["textAppend"] = response.data.fields[i].sub_fields[j].append;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["textCharacterLimit"] = response.data.fields[i].sub_fields[j].maxlength;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["textConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["textWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Settings Display components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("textfield").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "textarea") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["textAreaLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["textAreaName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["textAreaInstructions"] = response.data.fields[i].sub_fields[j].instructions;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["textAreaRequired"] = response.data.fields[i].sub_fields[j].required;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["textAreaDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["textAreaPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["textAreaPrepend"] = response.data.fields[i].sub_fields[j].prepend;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["textAreaAppend"] = response.data.fields[i].sub_fields[j].append;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["textAreaCharacterLimit"] = response.data.fields[i].sub_fields[j].character_limit;                        
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["textAreaRows"] = response.data.fields[i].sub_fields[j].rows;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["textAreaNewLines"] = {"label": response.data.fields[i].sub_fields[j].newlines, "value": response.data.fields[i].sub_fields[j].newlines};
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["textAreaConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["textareaWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("textarea").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "number") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["numberLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["numberName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["numberInstructions"] = response.data.fields[i].sub_fields[j].instructions;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["numberRequired"] = response.data.fields[i].sub_fields[j].required;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["numberDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["numberPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["numberPrepend"] = response.data.fields[i].sub_fields[j].prepend;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["numberAppend"] = response.data.fields[i].sub_fields[j].append;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["numberMinimumValue"] = response.data.fields[i].sub_fields[j].minimum_value; 
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["numberMaximumValue"] = response.data.fields[i].sub_fields[j].maximum_value;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["numberStepSize"] = response.data.fields[i].sub_fields[j].step_size;                    
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["numberConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["numberWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("number").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "range") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["rangeLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["rangeName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["rangeInstructions"] = response.data.fields[i].sub_fields[j].instructions;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["rangeRequired"] = response.data.fields[i].sub_fields[j].required;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["rangeDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["rangeMinimumValue"] = response.data.fields[i].sub_fields[j].minimum_value; 
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["rangeMaximumValue"] = response.data.fields[i].sub_fields[j].maximum_value;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["rangeStepSize"] = response.data.fields[i].sub_fields[j].step_size; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["rangePrepend"] = response.data.fields[i].sub_fields[j].prepend;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["rangeAppend"] = response.data.fields[i].sub_fields[j].append;            
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["rangeConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["rangeWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("range").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "email") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["emailLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["emailName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["emailInstructions"] = response.data.fields[i].sub_fields[j].instructions;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["emailRequired"] = response.data.fields[i].sub_fields[j].required;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["emailDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["emailPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["emailPrepend"] = response.data.fields[i].sub_fields[j].prepend;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["emailAppend"] = response.data.fields[i].sub_fields[j].append;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["emailConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["emailWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("email").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "url") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["urlLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["urlName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["urlInstructions"] = response.data.fields[i].sub_fields[j].instructions;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["urlRequired"] = response.data.fields[i].sub_fields[j].required;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["urlDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["urlPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["urlConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["urlWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("url").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "password") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["passwordLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["passwordName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["passwordInstructions"] = response.data.fields[i].sub_fields[j].instructions;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["passwordRequired"] = response.data.fields[i].sub_fields[j].required;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["passwordPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["passwordPrepend"] = response.data.fields[i].sub_fields[j].prepend;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["passwordAppend"] = response.data.fields[i].sub_fields[j].append;                        
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["passwwordConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["passwordWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("password").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "image") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["imageLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["imageName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["imageInstructions"] = response.data.fields[i].sub_fields[j].instructions;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["imageRequired"] = response.data.fields[i].sub_fields[j].required;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["imagePreviewSize"] = response.data.fields[i].sub_fields[j].preview_size;                     
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["imageFileType"] = response.data.fields[i].sub_fields[j].allowed_file_types;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["imageReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
         
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonImageArray"] = response.data.fields[i].sub_fields[j].return_format[0].imageArray;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonImageUrl"] = response.data.fields[i].sub_fields[j].return_format[1].imageUrl;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonImageId"] = response.data.fields[i].sub_fields[j].return_format[2].imageId;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonImageArray"] = response.data.fields[i].sub_fields[j].return_format[0].imageArray;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonImageUrl"] = response.data.fields[i].sub_fields[j].return_format[1].imageUrl;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonImageId"] = response.data.fields[i].sub_fields[j].return_format[2].imageId;
             
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["imageLibrary"] = response.data.fields[i].sub_fields[j].library;                        
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["imageMinimum"] = response.data.fields[i].sub_fields[j].minimum;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["imageMaximum"] = response.data.fields[i].sub_fields[j].maximum;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["imageConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["imageWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("image").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "gallery") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["galleryLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["galleryName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["galleryInstructions"] = response.data.fields[i].sub_fields[j].instructions;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["galleryRequired"] = response.data.fields[i].sub_fields[j].required;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["galleryPreviewSize"] = response.data.fields[i].sub_fields[j].preview_size;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["galleryFileType"] = response.data.fields[i].sub_fields[j].allowed_file_types;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["galleryReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["imageLibrary"] = response.data.fields[i].sub_fields[j].library;                        
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["imageMinimum"] = response.data.fields[i].sub_fields[j].minimum;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["imageMaximum"] = response.data.fields[i].sub_fields[j].maximum;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["imageConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["imageWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("image").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "gallery") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["galleryLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["galleryName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["galleryInstructions"] = response.data.fields[i].sub_fields[j].instructions;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["galleryRequired"] = response.data.fields[i].sub_fields[j].required;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["galleryPreviewSize"] = response.data.fields[i].sub_fields[j].preview_size;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["galleryFileType"] = response.data.fields[i].sub_fields[j].allowed_file_types;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["galleryReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
         
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonGalleryArray"] = response.data.fields[i].sub_fields[j].return_format[0].galleryArray;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonGalleryUrl"] = response.data.fields[i].sub_fields[j].return_format[1].galleryUrl;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonGalleryId"] = response.data.fields[i].sub_fields[j].return_format[2].galleryId;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonGalleryArray"] = response.data.fields[i].sub_fields[j].return_format[0].galleryArray;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonGalleryUrl"] = response.data.fields[i].sub_fields[j].return_format[1].galleryUrl;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonGalleryId"] = response.data.fields[i].sub_fields[j].return_format[2].galleryId;
             
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["galleryLibrary"] = response.data.fields[i].sub_fields[j].library;                        
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["galleryMinimum"] = response.data.fields[i].sub_fields[j].minimum;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["galleryMaximum"] = response.data.fields[i].sub_fields[j].maximum;                     
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("image").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "file") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["fileLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["fileName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["fileInstructions"] = response.data.fields[i].sub_fields[j].instructions;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["fileRequired"] = response.data.fields[i].sub_fields[j].required;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["fileFileType"] = response.data.fields[i].sub_fields[j].allowed_file_types;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["fileReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["galleryLibrary"] = response.data.fields[i].sub_fields[j].library;                        
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["galleryMinimum"] = response.data.fields[i].sub_fields[j].minimum;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["galleryMaximum"] = response.data.fields[i].sub_fields[j].maximum;                     
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("image").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "file") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["fileLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["fileName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["fileInstructions"] = response.data.fields[i].sub_fields[j].instructions;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["fileRequired"] = response.data.fields[i].sub_fields[j].required;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["fileFileType"] = response.data.fields[i].sub_fields[j].allowed_file_types;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["fileReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
         
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonFileArray"] = response.data.fields[i].sub_fields[j].return_format[0].fileArray;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonFileUrl"] = response.data.fields[i].sub_fields[j].return_format[1].fileUrl;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonFileId"] = response.data.fields[i].sub_fields[j].return_format[2].fileId;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonFileArray"] = response.data.fields[i].sub_fields[j].return_format[0].fileArray;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonFileUrl"] = response.data.fields[i].sub_fields[j].return_format[1].fileUrl;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonFileId"] = response.data.fields[i].sub_fields[j].return_format[2].fileId;
             
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["imageConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["imageWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("file").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "oEmbed") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["oEmbedLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["oEmbedName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["oembedInstructions"] = response.data.fields[i].sub_fields[j].instructions;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["oEmbedRequired"] = response.data.fields[i].sub_fields[j].required;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["embedSize"] = response.data.fields[i].sub_fields[j].embed_size;
-                                    if(response.data.fields[i].sub_fields[j].embed_size !== undefined && response.data.fields[i].sub_fields[j].embed_size.length > 0) {
-                                        console.log("Inside OEmbed")
-                                        this.context.displayComponents[i]["groupSubGroups"][j]["embedWidth"] = response.data.fields[i].sub_fields[j].embed_size[0].width;
-                                        this.context.displayComponents[i]["groupSubGroups"][j]["embedHeight"] = response.data.fields[i].sub_fields[j].embed_size[1].height;
-                                    }
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["oembedConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["imageWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("oEmbed").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "wysiwyg") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygInstructions"] = response.data.fields[i].sub_fields[j].instructions;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygRequired"] = response.data.fields[i].sub_fields[j].required;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;                   
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygShowMediaUploadButtons"] = response.data.fields[i].sub_fields[j].show_media_upload_buttons;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["imageConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["imageWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("file").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "oEmbed") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["oEmbedLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["oEmbedName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["oembedInstructions"] = response.data.fields[i].sub_fields[j].instructions;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["oEmbedRequired"] = response.data.fields[i].sub_fields[j].required;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["embedSize"] = response.data.fields[i].sub_fields[j].embed_size;
+                //                     if(response.data.fields[i].sub_fields[j].embed_size !== undefined && response.data.fields[i].sub_fields[j].embed_size.length > 0) {
+                //                         console.log("Inside OEmbed")
+                //                         this.context.displayComponents[i]["groupSubGroups"][j]["embedWidth"] = response.data.fields[i].sub_fields[j].embed_size[0].width;
+                //                         this.context.displayComponents[i]["groupSubGroups"][j]["embedHeight"] = response.data.fields[i].sub_fields[j].embed_size[1].height;
+                //                     }
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["oembedConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["imageWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("oEmbed").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "wysiwyg") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygInstructions"] = response.data.fields[i].sub_fields[j].instructions;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygRequired"] = response.data.fields[i].sub_fields[j].required;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;                   
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygShowMediaUploadButtons"] = response.data.fields[i].sub_fields[j].show_media_upload_buttons;
         
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygToolbar"] = response.data.fields[i].sub_fields[j].toolbar;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygTabs"] = response.data.fields[i].sub_fields[j].tabs;     
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygDelayInitialization"] = response.data.fields[i].sub_fields[j].delay_intialization;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["imageWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("wysiwyg").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "select") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["selectLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["selectName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["selectRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["selectInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["selectChoices"] = response.data.fields[i].sub_fields[j].choices;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["selectDefaultValue"] = response.data.fields[i].sub_fields[j].default_value; 
-                                    //this.context.displayComponents[i]["groupSubGroups"][j]["selectAllowNull"] = response.data.fields[i].sub_fields[j].allow_null;
-                                    //this.context.displayComponents[i]["groupSubGroups"][j]["selectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values; 
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["selectStylisedUI"] = response.data.fields[i].sub_fields[j].stylish_ui;
-                                    //this.context.displayComponents[i]["groupSubGroups"][j]["selectReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["selectConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["selectWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("select").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "checkbox") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["checkboxLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["checkboxName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["checkboxRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["checkboxInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["checkboxChoices"] = response.data.fields[i].sub_fields[j].choices;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["checkboxDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["checkboxLayout"] = response.data.fields[i].sub_fields[j].layout; 
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygToolbar"] = response.data.fields[i].sub_fields[j].toolbar;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygTabs"] = response.data.fields[i].sub_fields[j].tabs;     
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygDelayInitialization"] = response.data.fields[i].sub_fields[j].delay_intialization;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["imageWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("wysiwyg").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "select") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["selectLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["selectName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["selectRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["selectInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["selectChoices"] = response.data.fields[i].sub_fields[j].choices;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["selectDefaultValue"] = response.data.fields[i].sub_fields[j].default_value; 
+                //                     //this.context.displayComponents[i]["groupSubGroups"][j]["selectAllowNull"] = response.data.fields[i].sub_fields[j].allow_null;
+                //                     //this.context.displayComponents[i]["groupSubGroups"][j]["selectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values; 
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["selectStylisedUI"] = response.data.fields[i].sub_fields[j].stylish_ui;
+                //                     //this.context.displayComponents[i]["groupSubGroups"][j]["selectReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["selectConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["selectWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("select").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "checkbox") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["checkboxLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["checkboxName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["checkboxRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["checkboxInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["checkboxChoices"] = response.data.fields[i].sub_fields[j].choices;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["checkboxDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["checkboxLayout"] = response.data.fields[i].sub_fields[j].layout; 
         
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["checkboxVertical"] = response.data.fields[i].sub_fields[j].layout[0].vertical;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["checkboxHorizontal"] = response.data.fields[i].sub_fields[j].layout[1].horizontal;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["checkboxVertical"] = response.data.fields[i].sub_fields[j].layout[0].vertical;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["checkboxHorizontal"] = response.data.fields[i].sub_fields[j].layout[1].horizontal;
                                     
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["checkboxAllowCustom"] = response.data.fields[i].sub_fields[j].allow_custom; 
-                                    //this.context.displayComponents[i]["groupSubGroups"][j]["checkboxToggle"] = response.data.fields[i].sub_fields[j].toggle;
-                                    //this.context.displayComponents[i]["groupSubGroups"][j]["checkboxReturnFormat"] = response.data.fields[i].sub_fields[j].return_value;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["checkboxConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["checkboxWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("checkbox").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "radiobutton") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonChoices"] = response.data.fields[i].sub_fields[j].choices;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonDefault"] = response.data.fields[i].sub_fields[j].default_value;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonLayout"] = response.data.fields[i].sub_fields[j].layout; 
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["checkboxAllowCustom"] = response.data.fields[i].sub_fields[j].allow_custom; 
+                //                     //this.context.displayComponents[i]["groupSubGroups"][j]["checkboxToggle"] = response.data.fields[i].sub_fields[j].toggle;
+                //                     //this.context.displayComponents[i]["groupSubGroups"][j]["checkboxReturnFormat"] = response.data.fields[i].sub_fields[j].return_value;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["checkboxConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["checkboxWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("checkbox").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "radiobutton") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonChoices"] = response.data.fields[i].sub_fields[j].choices;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonDefault"] = response.data.fields[i].sub_fields[j].default_value;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonLayout"] = response.data.fields[i].sub_fields[j].layout; 
         
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonVertical"] = response.data.fields[i].sub_fields[j].layout[0].vertical;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonHorizontal"] = response.data.fields[i].sub_fields[j].layout[1].horizontal;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonVertical"] = response.data.fields[i].sub_fields[j].layout[0].vertical;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonHorizontal"] = response.data.fields[i].sub_fields[j].layout[1].horizontal;
                                     
-                                    //this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonAllownull"] = response.data.fields[i].sub_fields[j].allow_null; 
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonOther"] = response.data.fields[i].sub_fields[j].other;
-                                    //this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonReturnFormat"] = response.data.fields[i].sub_fields[j].return_value;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("radiobutton").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "buttongroup") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupChoices"] = response.data.fields[i].sub_fields[j].choices;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
+                //                     //this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonAllownull"] = response.data.fields[i].sub_fields[j].allow_null; 
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonOther"] = response.data.fields[i].sub_fields[j].other;
+                //                     //this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonReturnFormat"] = response.data.fields[i].sub_fields[j].return_value;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("radiobutton").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "buttongroup") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupChoices"] = response.data.fields[i].sub_fields[j].choices;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
         
-                                    //this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupAllowNull"] = response.data.fields[i].sub_fields[j].allow_null; 
-                                    //this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupLayout"] = response.data.fields[i].sub_fields[j].layout; 
-                                    //this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupReturnValue"] = response.data.fields[i].sub_fields[j].return_value;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("buttongroup").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "truefalse") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["trueFalseLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["trueFalseName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["trueFalseRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["trueFalseInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["trueFalseMessage"] = response.data.fields[i].sub_fields[j].message;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["trueFalseDefault"] = response.data.fields[i].sub_fields[j].default; 
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["trueFalseStylisedUi"] = response.data.fields[i].sub_fields[j].stylised_ui;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["trueFalseConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["trueFalseWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("truefalse").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "link") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["linkLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["linkName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["linkRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["linkInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["linkReturnValue"] = response.data.fields[i].sub_fields[j].return_value;
+                //                     //this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupAllowNull"] = response.data.fields[i].sub_fields[j].allow_null; 
+                //                     //this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupLayout"] = response.data.fields[i].sub_fields[j].layout; 
+                //                     //this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupReturnValue"] = response.data.fields[i].sub_fields[j].return_value;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("buttongroup").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "truefalse") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["trueFalseLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["trueFalseName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["trueFalseRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["trueFalseInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["trueFalseMessage"] = response.data.fields[i].sub_fields[j].message;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["trueFalseDefault"] = response.data.fields[i].sub_fields[j].default; 
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["trueFalseStylisedUi"] = response.data.fields[i].sub_fields[j].stylised_ui;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["trueFalseConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["trueFalseWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("truefalse").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "link") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["linkLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["linkName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["linkRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["linkInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["linkReturnValue"] = response.data.fields[i].sub_fields[j].return_value;
         
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["linkLinkArray"] = response.data.fields[i].sub_fields[j].return_value[0].linkarray;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["linkLinkUrl"] = response.data.fields[i].sub_fields[j].return_value[1].linkurl;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["linkLinkArray"] = response.data.fields[i].sub_fields[j].return_value[0].linkarray;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["linkLinkUrl"] = response.data.fields[i].sub_fields[j].return_value[1].linkurl;
                                     
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["linkConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["linkWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("link").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "postobject") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["postObjectLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["postObjectName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["postObjectRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["postObjectInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["postObjectFilterByPostType"] = response.data.fields[i].sub_fields[j].filter_by_post_type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["postObjectFilterByTaxonomy"] = response.data.fields[i].sub_fields[j].filter_by_taxonomy;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["postObjectReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["linkConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["linkWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("link").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "postobject") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["postObjectLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["postObjectName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["postObjectRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["postObjectInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["postObjectFilterByPostType"] = response.data.fields[i].sub_fields[j].filter_by_post_type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["postObjectFilterByTaxonomy"] = response.data.fields[i].sub_fields[j].filter_by_taxonomy;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["postObjectReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
         
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["postObjectPostObject"] = response.data.fields[i].sub_fields[j].return_format[0].postobject;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["postObjectPostId"] = response.data.fields[i].sub_fields[j].return_format[1].postid;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["postObjectPostObject"] = response.data.fields[i].sub_fields[j].return_format[0].postobject;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["postObjectPostId"] = response.data.fields[i].sub_fields[j].return_format[1].postid;
                                     
-                                    //this.context.displayComponents[i]["groupSubGroups"][j]["postObjectAllowNull"] = response.data.fields[i].sub_fields[j].allow_null; 
-                                    //this.context.displayComponents[i]["groupSubGroups"][j]["postObjectSelectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values; 
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["postObjectConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["postObjectAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("postobject").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "pagelink") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkFilterByPostType"] = response.data.fields[i].sub_fields[j].filter_by_post_type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkAllowNull"] = response.data.fields[i].sub_fields[j].allow_null; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkFilterByTaxonomy"] = response.data.fields[i].sub_fields[j].filter_by_taxonomy;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkSelectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values; 
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkAllowArchives"] = response.data.fields[i].sub_fields[j].allow_archives_urls;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkareaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("pagelink").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "relationship") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["relationshipLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["relationshipName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["relationshipRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["relationshipInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["relationshipFilterByPostType"] = response.data.fields[i].sub_fields[j].filter_by_post_type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["relationshipFilterByTaxonomy"] = response.data.fields[i].sub_fields[j].filter_by_taxonomy; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["relationshipMinimumPosts"] = response.data.fields[i].sub_fields[j].minimum_posts;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["relationshipMaximumPosts"] = response.data.fields[i].sub_fields[j].maximum_posts;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["relationshipReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                //                     //this.context.displayComponents[i]["groupSubGroups"][j]["postObjectAllowNull"] = response.data.fields[i].sub_fields[j].allow_null; 
+                //                     //this.context.displayComponents[i]["groupSubGroups"][j]["postObjectSelectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values; 
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["postObjectConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["postObjectAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("postobject").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "pagelink") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkFilterByPostType"] = response.data.fields[i].sub_fields[j].filter_by_post_type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkAllowNull"] = response.data.fields[i].sub_fields[j].allow_null; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkFilterByTaxonomy"] = response.data.fields[i].sub_fields[j].filter_by_taxonomy;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkSelectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values; 
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkAllowArchives"] = response.data.fields[i].sub_fields[j].allow_archives_urls;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkareaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("pagelink").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "relationship") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["relationshipLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["relationshipName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["relationshipRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["relationshipInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["relationshipFilterByPostType"] = response.data.fields[i].sub_fields[j].filter_by_post_type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["relationshipFilterByTaxonomy"] = response.data.fields[i].sub_fields[j].filter_by_taxonomy; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["relationshipMinimumPosts"] = response.data.fields[i].sub_fields[j].minimum_posts;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["relationshipMaximumPosts"] = response.data.fields[i].sub_fields[j].maximum_posts;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["relationshipReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
         
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["relationshipPostObject"] = response.data.fields[i].sub_fields[j].return_format[0].postobject;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["relationshipPostId"] = response.data.fields[i].sub_fields[j].return_format[1].postid;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["relationshipPostObject"] = response.data.fields[i].sub_fields[j].return_format[0].postobject;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["relationshipPostId"] = response.data.fields[i].sub_fields[j].return_format[1].postid;
                                     
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["relationshipFilters"] = response.data.fields[i].sub_fields[j].filters;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["relationshipElements"] = response.data.fields[i].sub_fields[j].elements; 
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["relationshipConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["relationshipAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("relationship").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "taxonomy") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyTaxonomy"] = response.data.fields[i].sub_fields[j].taxonomy; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyObject"] = response.data.fields[i].sub_fields[j].return_value;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["relationshipFilters"] = response.data.fields[i].sub_fields[j].filters;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["relationshipElements"] = response.data.fields[i].sub_fields[j].elements; 
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["relationshipConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["relationshipAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("relationship").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "taxonomy") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyTaxonomy"] = response.data.fields[i].sub_fields[j].taxonomy; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyObject"] = response.data.fields[i].sub_fields[j].return_value;
         
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyTermObject"] = response.data.fields[i].sub_fields[j].return_value[0].termobject;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyTermId"] = response.data.fields[i].sub_fields[j].return_value[1].termid;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyTermObject"] = response.data.fields[i].sub_fields[j].return_value[0].termobject;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyTermId"] = response.data.fields[i].sub_fields[j].return_value[1].termid;
                                     
-                                    //  this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyAppearance"] = response.data.fields[i].sub_fields[j].appearance;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyCreateTerms"] = response.data.fields[i].sub_fields[j].create_terms; 
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["taxonomySaveTerms"] = response.data.fields[i].sub_fields[j].save_terms;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyLoadTerms"] = response.data.fields[i].sub_fields[j].load_terms;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("taxonomy").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "user") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["userLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["userName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["userRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["userInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["userAreaNewLines"] = response.data.fields[i].sub_fields[j].filter_by_role; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["userRadioButtonReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                //                     //  this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyAppearance"] = response.data.fields[i].sub_fields[j].appearance;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyCreateTerms"] = response.data.fields[i].sub_fields[j].create_terms; 
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["taxonomySaveTerms"] = response.data.fields[i].sub_fields[j].save_terms;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyLoadTerms"] = response.data.fields[i].sub_fields[j].load_terms;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("taxonomy").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "user") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["userLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["userName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["userRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["userInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["userAreaNewLines"] = response.data.fields[i].sub_fields[j].filter_by_role; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["userRadioButtonReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
         
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonUserArray"] = response.data.fields[i].sub_fields[j].return_format[0].userarray;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonUserObject"] = response.data.fields[i].sub_fields[j].return_format[1].userobject;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonUserId"] = response.data.fields[i].sub_fields[j].return_format[2].userid;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonUserArray"] = response.data.fields[i].sub_fields[j].return_format[0].userarray;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonUserObject"] = response.data.fields[i].sub_fields[j].return_format[1].userobject;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonUserId"] = response.data.fields[i].sub_fields[j].return_format[2].userid;
             
-                                    //this.context.displayComponents[i]["groupSubGroups"][j]["userAllowNull"] = response.data.fields[i].sub_fields[j].allow_null;
-                                    //this.context.displayComponents[i]["groupSubGroups"][j]["userSelectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["userAreaConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["userAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("user").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "googlemap") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["googleMapLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["googleMapName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["googleMapRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["googleMapInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["googleMapCenter"] = response.data.fields[i].sub_fields[j].center;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["googleMapZoom"] = response.data.fields[i].sub_fields[j].zoom;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["googleMapHeight"] = response.data.fields[i].sub_fields[j].height;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["googleMapConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["googleMapWrapperAttiributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("googlemap").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "datepicker") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["datePickerLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["datePickerName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["datePickerRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["datePickerInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["datePickerDateMonthYearDisplayFormat"] = response.data.fields[i].sub_fields[j].display_format;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["datePickerDateMonthYearReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["datePickerWeekStartsOn"] = response.data.fields[i].sub_fields[j].week_starts_on;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["datePickerConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["datePickerWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("datepicker").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "datetimepicker") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerDisplayType"] = response.data.fields[i].sub_fields[j].display_type; 
+                //                     //this.context.displayComponents[i]["groupSubGroups"][j]["userAllowNull"] = response.data.fields[i].sub_fields[j].allow_null;
+                //                     //this.context.displayComponents[i]["groupSubGroups"][j]["userSelectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["userAreaConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["userAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("user").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "googlemap") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["googleMapLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["googleMapName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["googleMapRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["googleMapInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["googleMapCenter"] = response.data.fields[i].sub_fields[j].center;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["googleMapZoom"] = response.data.fields[i].sub_fields[j].zoom;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["googleMapHeight"] = response.data.fields[i].sub_fields[j].height;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["googleMapConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["googleMapWrapperAttiributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("googlemap").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "datepicker") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["datePickerLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["datePickerName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["datePickerRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["datePickerInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["datePickerDateMonthYearDisplayFormat"] = response.data.fields[i].sub_fields[j].display_format;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["datePickerDateMonthYearReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["datePickerWeekStartsOn"] = response.data.fields[i].sub_fields[j].week_starts_on;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["datePickerConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["datePickerWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("datepicker").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "datetimepicker") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerDisplayType"] = response.data.fields[i].sub_fields[j].display_type; 
                                     
-                                    this.context.setDatePicker(response.data.fields[i].sub_fields[j].display_type[0].date);
-                                    this.context.setTimePicker(response.data.fields[i].sub_fields[j].display_type[1].time);
-                                    this.context.setDateTimePicker(response.data.fields[i].sub_fields[j].display_type[2].both);
+                //                     this.context.setDatePicker(response.data.fields[i].sub_fields[j].display_type[0].date);
+                //                     this.context.setTimePicker(response.data.fields[i].sub_fields[j].display_type[1].time);
+                //                     this.context.setDateTimePicker(response.data.fields[i].sub_fields[j].display_type[2].both);
         
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["dateTimeValueDate"] = response.data.fields[i].sub_fields[j].display_type[0].date; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["dateTimeValueTime"] = response.data.fields[i].sub_fields[j].display_type[1].time; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["dateTimeValueBoth"] = response.data.fields[i].sub_fields[j].display_type[2].both; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["dateTimeValueDate"] = response.data.fields[i].sub_fields[j].display_type[0].date; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["dateTimeValueTime"] = response.data.fields[i].sub_fields[j].display_type[1].time; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["dateTimeValueBoth"] = response.data.fields[i].sub_fields[j].display_type[2].both; 
         
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerDateMonthYearDisplayFormat"] = response.data.fields[i].sub_fields[j].display_format;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerDateMonthYearReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerWeekStartsOn"] = response.data.fields[i].sub_fields[j].week_starts_on;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerWrapperAttiributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("datetimepicker").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "timepicker") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["timePickerLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["timePickerName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["timePickerRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["timePickerInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["timePickerHourMinuteDisplayFormat"] = response.data.fields[i].sub_fields[j].display_format;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["timePickerHourMinuteReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["timePickerConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["timePickerWrapperAttiributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("timepicker").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "colorpicker") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["colorPickerLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["colorPickerName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["colorPickerRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["colorPickerInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["colorPickerDefaultValue"] = response.data.fields[i].sub_fields[j].default_value; 
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["colorPickerConditional"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["colorPickerWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("colorpicker").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "message") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["messageLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["messageName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["messageRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["messageNewLines"] = response.data.fields[i].sub_fields[j].new_lines; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["messageArea"] = response.data.fields[i].sub_fields[j].message;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["messageAreaEscapeHtml"] = response.data.fields[i].sub_fields[j].escape_html;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["messageAreaConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["groupSubGroups"][j]["messageAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("message").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "accordion") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["accordionLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["accordionName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["accordionRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["accordionInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["accordionOpen"] = response.data.fields[i].sub_fields[j].open;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["accordionMultiExpand"] = response.data.fields[i].sub_fields[j].multi_expand;
-                                    //this.context.displayComponents[i]["groupSubGroups"][j]["accordionConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["accordionEndPoint"] = response.data.fields[i].sub_fields[j].endpoint;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("accordion").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "tab") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["tabLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["tabName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["tabRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["tabPlacement"] = response.data.fields[i].sub_fields[j].placement; 
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["tabEndPoint"] = response.data.fields[i].sub_fields[j].endpoint;
-                                    //this.context.displayComponents[i]["groupSubGroups"][j]["tabConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("tab").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "group") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["groupLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["groupName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["groupRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    if(response.data.fields[i].sub_fields[j].sub_fields[j].length > 0) {
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerDateMonthYearDisplayFormat"] = response.data.fields[i].sub_fields[j].display_format;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerDateMonthYearReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerWeekStartsOn"] = response.data.fields[i].sub_fields[j].week_starts_on;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerWrapperAttiributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("datetimepicker").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "timepicker") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["timePickerLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["timePickerName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["timePickerRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["timePickerInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["timePickerHourMinuteDisplayFormat"] = response.data.fields[i].sub_fields[j].display_format;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["timePickerHourMinuteReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["timePickerConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["timePickerWrapperAttiributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("timepicker").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "colorpicker") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["colorPickerLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["colorPickerName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["colorPickerRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["colorPickerInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["colorPickerDefaultValue"] = response.data.fields[i].sub_fields[j].default_value; 
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["colorPickerConditional"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["colorPickerWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("colorpicker").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "message") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["messageLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["messageName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["messageRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["messageNewLines"] = response.data.fields[i].sub_fields[j].new_lines; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["messageArea"] = response.data.fields[i].sub_fields[j].message;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["messageAreaEscapeHtml"] = response.data.fields[i].sub_fields[j].escape_html;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["messageAreaConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["groupSubGroups"][j]["messageAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("message").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "accordion") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["accordionLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["accordionName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["accordionRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["accordionInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["accordionOpen"] = response.data.fields[i].sub_fields[j].open;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["accordionMultiExpand"] = response.data.fields[i].sub_fields[j].multi_expand;
+                //                     //this.context.displayComponents[i]["groupSubGroups"][j]["accordionConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["accordionEndPoint"] = response.data.fields[i].sub_fields[j].endpoint;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("accordion").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "tab") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["tabLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["tabName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["tabRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["tabPlacement"] = response.data.fields[i].sub_fields[j].placement; 
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["tabEndPoint"] = response.data.fields[i].sub_fields[j].endpoint;
+                //                     //this.context.displayComponents[i]["groupSubGroups"][j]["tabConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("tab").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "group") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["groupLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["groupName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["groupRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     if(response.data.fields[i].sub_fields[j].sub_fields[j].length > 0) {
         
-                                    }
-                                    console.log("Inside Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("tab").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "repeater") {
-                                    this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["repeaterLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["repeaterName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["groupSubGroups"][j]["repeaterRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                }
-                            }
-                        }
-                    }
-                    if(response.data.fields[i].type === "repeater") {
-                        this.context.displayComponents.push({"ID": response.data.fields[i].ID});
-                        this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
-                        this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
-                        this.context.displayComponents[i]["repeaterLabel"] = response.data.fields[i].label;
-                        this.context.displayComponents[i]["repeaterName"] = response.data.fields[i].name;
-                        this.context.displayComponents[i]["type"] = response.data.fields[i].type;
-                        this.context.displayComponents[i]["repeaterRequired"] = response.data.fields[i].required; 
-                        this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Inside Settings Display components", this.context.displayComponents);
-                        // this.setState({isPageRefresh: true});
-                        // document.getElementById("tab").click();
-                        if(response.data.fields[i].sub_fields.length > 0) {
-                            this.context.displayComponents[i]["repeaterSubFields"] = [];
-                            for(var j=0; j<response.data.fields[i].sub_fields.length; j++) {
-                                console.log("Count in the loop sub fields of repeater");
-                                if(response.data.fields[i].sub_fields[j].type === "textfield") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["textLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["textName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["textInstructions"] = response.data.fields[i].sub_fields[j].instructions;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["textRequired"] = response.data.fields[i].sub_fields[j].required;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["textDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["textPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["textPrepend"] = response.data.fields[i].sub_fields[j].prepend;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["textAppend"] = response.data.fields[i].sub_fields[j].append;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["textCharacterLimit"] = response.data.fields[i].sub_fields[j].maxlength;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["textConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["textWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater Text Field Display components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("textfield").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "textarea") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaInstructions"] = response.data.fields[i].sub_fields[j].instructions;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaRequired"] = response.data.fields[i].sub_fields[j].required;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaPrepend"] = response.data.fields[i].sub_fields[j].prepend;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaAppend"] = response.data.fields[i].sub_fields[j].append;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaCharacterLimit"] = response.data.fields[i].sub_fields[j].character_limit;                        
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaRows"] = response.data.fields[i].sub_fields[j].rows;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaNewLines"] = {"label": response.data.fields[i].sub_fields[j].newlines, "value": response.data.fields[i].sub_fields[j].newlines};
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["textareaWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater Text Area Display Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("textarea").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "number") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["numberLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["numberName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["numberInstructions"] = response.data.fields[i].sub_fields[j].instructions;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["numberRequired"] = response.data.fields[i].sub_fields[j].required;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["numberDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["numberPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["numberPrepend"] = response.data.fields[i].sub_fields[j].prepend;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["numberAppend"] = response.data.fields[i].sub_fields[j].append;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["numberMinimumValue"] = response.data.fields[i].sub_fields[j].minimum_value; 
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["numberMaximumValue"] = response.data.fields[i].sub_fields[j].maximum_value;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["numberStepSize"] = response.data.fields[i].sub_fields[j].step_size;                    
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["numberConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["numberWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater Number components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("number").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "range") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["rangeLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["rangeName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["rangeInstructions"] = response.data.fields[i].sub_fields[j].instructions;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["rangeRequired"] = response.data.fields[i].sub_fields[j].required;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["rangeDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["rangeMinimumValue"] = response.data.fields[i].sub_fields[j].minimum_value; 
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["rangeMaximumValue"] = response.data.fields[i].sub_fields[j].maximum_value;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["rangeStepSize"] = response.data.fields[i].sub_fields[j].step_size; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["rangePrepend"] = response.data.fields[i].sub_fields[j].prepend;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["rangeAppend"] = response.data.fields[i].sub_fields[j].append;            
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["rangeConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["rangeWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater Range components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("range").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "email") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["emailLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["emailName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["emailInstructions"] = response.data.fields[i].sub_fields[j].instructions;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["emailRequired"] = response.data.fields[i].sub_fields[j].required;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["emailDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["emailPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["emailPrepend"] = response.data.fields[i].sub_fields[j].prepend;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["emailAppend"] = response.data.fields[i].sub_fields[j].append;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["emailConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["emailWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater Email components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("email").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "url") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["urlLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["urlName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["urlInstructions"] = response.data.fields[i].sub_fields[j].instructions;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["urlRequired"] = response.data.fields[i].sub_fields[j].required;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["urlDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["urlPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["urlConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["urlWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater Url components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("url").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "password") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["passwordLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["passwordName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["passwordInstructions"] = response.data.fields[i].sub_fields[j].instructions;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["passwordRequired"] = response.data.fields[i].sub_fields[j].required;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["passwordPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["passwordPrepend"] = response.data.fields[i].sub_fields[j].prepend;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["passwordAppend"] = response.data.fields[i].sub_fields[j].append;                        
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["passwwordConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["passwordWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater Password components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("password").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "image") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["imageLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["imageName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["imageInstructions"] = response.data.fields[i].sub_fields[j].instructions;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["imageRequired"] = response.data.fields[i].sub_fields[j].required;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["imagePreviewSize"] = response.data.fields[i].sub_fields[j].preview_size;                     
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["imageFileType"] = response.data.fields[i].sub_fields[j].allowed_file_types;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["imageReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                //                     }
+                //                     console.log("Inside Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("tab").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "repeater") {
+                //                     this.context.displayComponents[i]["groupSubGroups"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["repeaterLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["repeaterName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["groupSubGroups"][j]["repeaterRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                 }
+                //             }
+                //         }
+                //     }
+                //     if(response.data.fields[i].type === "repeater") {
+                //         this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                //         this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                //         this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                //         this.context.displayComponents[i]["repeaterLabel"] = response.data.fields[i].label;
+                //         this.context.displayComponents[i]["repeaterName"] = response.data.fields[i].name;
+                //         this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                //         this.context.displayComponents[i]["repeaterRequired"] = response.data.fields[i].required; 
+                //         this.context.setDisplayComponents(this.context.displayComponents);
+                //         console.log("Inside Settings Display components", this.context.displayComponents);
+                //         // this.setState({isPageRefresh: true});
+                //         // document.getElementById("tab").click();
+                //         if(response.data.fields[i].sub_fields.length > 0) {
+                //             this.context.displayComponents[i]["repeaterSubFields"] = [];
+                //             for(var j=0; j<response.data.fields[i].sub_fields.length; j++) {
+                //                 console.log("Count in the loop sub fields of repeater");
+                //                 if(response.data.fields[i].sub_fields[j].type === "textfield") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["textLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["textName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["textInstructions"] = response.data.fields[i].sub_fields[j].instructions;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["textRequired"] = response.data.fields[i].sub_fields[j].required;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["textDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["textPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["textPrepend"] = response.data.fields[i].sub_fields[j].prepend;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["textAppend"] = response.data.fields[i].sub_fields[j].append;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["textCharacterLimit"] = response.data.fields[i].sub_fields[j].maxlength;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["textConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["textWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater Text Field Display components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("textfield").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "textarea") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaInstructions"] = response.data.fields[i].sub_fields[j].instructions;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaRequired"] = response.data.fields[i].sub_fields[j].required;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaPrepend"] = response.data.fields[i].sub_fields[j].prepend;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaAppend"] = response.data.fields[i].sub_fields[j].append;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaCharacterLimit"] = response.data.fields[i].sub_fields[j].character_limit;                        
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaRows"] = response.data.fields[i].sub_fields[j].rows;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaNewLines"] = {"label": response.data.fields[i].sub_fields[j].newlines, "value": response.data.fields[i].sub_fields[j].newlines};
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["textareaWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater Text Area Display Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("textarea").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "number") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["numberLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["numberName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["numberInstructions"] = response.data.fields[i].sub_fields[j].instructions;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["numberRequired"] = response.data.fields[i].sub_fields[j].required;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["numberDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["numberPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["numberPrepend"] = response.data.fields[i].sub_fields[j].prepend;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["numberAppend"] = response.data.fields[i].sub_fields[j].append;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["numberMinimumValue"] = response.data.fields[i].sub_fields[j].minimum_value; 
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["numberMaximumValue"] = response.data.fields[i].sub_fields[j].maximum_value;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["numberStepSize"] = response.data.fields[i].sub_fields[j].step_size;                    
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["numberConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["numberWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater Number components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("number").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "range") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["rangeLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["rangeName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["rangeInstructions"] = response.data.fields[i].sub_fields[j].instructions;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["rangeRequired"] = response.data.fields[i].sub_fields[j].required;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["rangeDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["rangeMinimumValue"] = response.data.fields[i].sub_fields[j].minimum_value; 
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["rangeMaximumValue"] = response.data.fields[i].sub_fields[j].maximum_value;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["rangeStepSize"] = response.data.fields[i].sub_fields[j].step_size; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["rangePrepend"] = response.data.fields[i].sub_fields[j].prepend;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["rangeAppend"] = response.data.fields[i].sub_fields[j].append;            
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["rangeConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["rangeWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater Range components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("range").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "email") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["emailLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["emailName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["emailInstructions"] = response.data.fields[i].sub_fields[j].instructions;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["emailRequired"] = response.data.fields[i].sub_fields[j].required;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["emailDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["emailPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["emailPrepend"] = response.data.fields[i].sub_fields[j].prepend;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["emailAppend"] = response.data.fields[i].sub_fields[j].append;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["emailConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["emailWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater Email components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("email").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "url") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["urlLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["urlName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["urlInstructions"] = response.data.fields[i].sub_fields[j].instructions;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["urlRequired"] = response.data.fields[i].sub_fields[j].required;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["urlDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["urlPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["urlConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["urlWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater Url components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("url").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "password") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["passwordLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["passwordName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["passwordInstructions"] = response.data.fields[i].sub_fields[j].instructions;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["passwordRequired"] = response.data.fields[i].sub_fields[j].required;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["passwordPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["passwordPrepend"] = response.data.fields[i].sub_fields[j].prepend;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["passwordAppend"] = response.data.fields[i].sub_fields[j].append;                        
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["passwwordConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["passwordWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater Password components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("password").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "image") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["imageLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["imageName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["imageInstructions"] = response.data.fields[i].sub_fields[j].instructions;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["imageRequired"] = response.data.fields[i].sub_fields[j].required;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["imagePreviewSize"] = response.data.fields[i].sub_fields[j].preview_size;                     
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["imageFileType"] = response.data.fields[i].sub_fields[j].allowed_file_types;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["imageReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
                         
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonImageArray"] = response.data.fields[i].sub_fields[j].return_format[0].imageArray;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonImageUrl"] = response.data.fields[i].sub_fields[j].return_format[1].imageUrl;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonImageId"] = response.data.fields[i].sub_fields[j].return_format[2].imageId;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonImageArray"] = response.data.fields[i].sub_fields[j].return_format[0].imageArray;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonImageUrl"] = response.data.fields[i].sub_fields[j].return_format[1].imageUrl;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonImageId"] = response.data.fields[i].sub_fields[j].return_format[2].imageId;
                         
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["imageLibrary"] = response.data.fields[i].sub_fields[j].library;                        
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["imageMinimum"] = response.data.fields[i].sub_fields[j].minimum;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["imageMaximum"] = response.data.fields[i].sub_fields[j].maximum;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["imageConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["imageWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater Image components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("image").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "gallery") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["galleryLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["galleryName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["galleryInstructions"] = response.data.fields[i].sub_fields[j].instructions;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["galleryRequired"] = response.data.fields[i].sub_fields[j].required;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["galleryPreviewSize"] = response.data.fields[i].sub_fields[j].preview_size;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["galleryFileType"] = response.data.fields[i].sub_fields[j].allowed_file_types;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["galleryReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["imageLibrary"] = response.data.fields[i].sub_fields[j].library;                        
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["imageMinimum"] = response.data.fields[i].sub_fields[j].minimum;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["imageMaximum"] = response.data.fields[i].sub_fields[j].maximum;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["imageConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["imageWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater Image components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("image").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "gallery") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["galleryLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["galleryName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["galleryInstructions"] = response.data.fields[i].sub_fields[j].instructions;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["galleryRequired"] = response.data.fields[i].sub_fields[j].required;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["galleryPreviewSize"] = response.data.fields[i].sub_fields[j].preview_size;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["galleryFileType"] = response.data.fields[i].sub_fields[j].allowed_file_types;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["galleryReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
                         
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonGalleryArray"] = response.data.fields[i].sub_fields[j].return_format[0].galleryArray;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonGalleryUrl"] = response.data.fields[i].sub_fields[j].return_format[1].galleryUrl;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonGalleryId"] = response.data.fields[i].sub_fields[j].return_format[2].galleryId;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonGalleryArray"] = response.data.fields[i].sub_fields[j].return_format[0].galleryArray;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonGalleryUrl"] = response.data.fields[i].sub_fields[j].return_format[1].galleryUrl;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonGalleryId"] = response.data.fields[i].sub_fields[j].return_format[2].galleryId;
                         
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["galleryLibrary"] = response.data.fields[i].sub_fields[j].library;                        
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["galleryMinimum"] = response.data.fields[i].sub_fields[j].minimum;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["galleryMaximum"] = response.data.fields[i].sub_fields[j].maximum;                     
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater Gallery components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("image").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "file") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["fileLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["fileName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["fileInstructions"] = response.data.fields[i].sub_fields[j].instructions;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["fileRequired"] = response.data.fields[i].sub_fields[j].required;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["fileFileType"] = response.data.fields[i].sub_fields[j].allowed_file_types;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["fileReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["galleryLibrary"] = response.data.fields[i].sub_fields[j].library;                        
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["galleryMinimum"] = response.data.fields[i].sub_fields[j].minimum;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["galleryMaximum"] = response.data.fields[i].sub_fields[j].maximum;                     
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater Gallery components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("image").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "file") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["fileLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["fileName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["fileInstructions"] = response.data.fields[i].sub_fields[j].instructions;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["fileRequired"] = response.data.fields[i].sub_fields[j].required;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["fileFileType"] = response.data.fields[i].sub_fields[j].allowed_file_types;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["fileReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
                         
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonFileArray"] = response.data.fields[i].sub_fields[j].return_format[0].fileArray;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonFileUrl"] = response.data.fields[i].sub_fields[j].return_format[1].fileUrl;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonFileId"] = response.data.fields[i].sub_fields[j].return_format[2].fileId;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonFileArray"] = response.data.fields[i].sub_fields[j].return_format[0].fileArray;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonFileUrl"] = response.data.fields[i].sub_fields[j].return_format[1].fileUrl;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonFileId"] = response.data.fields[i].sub_fields[j].return_format[2].fileId;
                         
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["imageConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["imageWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater File components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("file").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "oEmbed") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["oEmbedLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["oEmbedName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["oembedInstructions"] = response.data.fields[i].sub_fields[j].instructions;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["oEmbedRequired"] = response.data.fields[i].sub_fields[j].required;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["embedSize"] = response.data.fields[i].sub_fields[j].embed_size;
-                                    if(response.data.fields[i].sub_fields[j].embed_size !== undefined && response.data.fields[i].sub_fields[j].embed_size.length > 0) {
-                                        console.log("Inside OEmbed")
-                                        this.context.displayComponents[i]["repeaterSubFields"][j]["embedWidth"] = response.data.fields[i].sub_fields[j].embed_size[0].width;
-                                        this.context.displayComponents[i]["repeaterSubFields"][j]["embedHeight"] = response.data.fields[i].sub_fields[j].embed_size[1].height;
-                                    }
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["oembedConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["imageWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater oEmbed components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("oEmbed").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "wysiwyg") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["wysiwygLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["wysiwygName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["wysiwygInstructions"] = response.data.fields[i].sub_fields[j].instructions;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["wysiwygRequired"] = response.data.fields[i].sub_fields[j].required;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["wysiwygDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;                   
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["wysiwygShowMediaUploadButtons"] = response.data.fields[i].sub_fields[j].show_media_upload_buttons;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["imageConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["imageWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater File components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("file").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "oEmbed") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["oEmbedLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["oEmbedName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["oembedInstructions"] = response.data.fields[i].sub_fields[j].instructions;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["oEmbedRequired"] = response.data.fields[i].sub_fields[j].required;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["embedSize"] = response.data.fields[i].sub_fields[j].embed_size;
+                //                     if(response.data.fields[i].sub_fields[j].embed_size !== undefined && response.data.fields[i].sub_fields[j].embed_size.length > 0) {
+                //                         console.log("Inside OEmbed")
+                //                         this.context.displayComponents[i]["repeaterSubFields"][j]["embedWidth"] = response.data.fields[i].sub_fields[j].embed_size[0].width;
+                //                         this.context.displayComponents[i]["repeaterSubFields"][j]["embedHeight"] = response.data.fields[i].sub_fields[j].embed_size[1].height;
+                //                     }
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["oembedConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["imageWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater oEmbed components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("oEmbed").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "wysiwyg") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["wysiwygLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["wysiwygName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["wysiwygInstructions"] = response.data.fields[i].sub_fields[j].instructions;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["wysiwygRequired"] = response.data.fields[i].sub_fields[j].required;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["wysiwygDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;                   
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["wysiwygShowMediaUploadButtons"] = response.data.fields[i].sub_fields[j].show_media_upload_buttons;
                         
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["wysiwygToolbar"] = response.data.fields[i].sub_fields[j].toolbar;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["wysiwygTabs"] = response.data.fields[i].sub_fields[j].tabs;     
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["wysiwygDelayInitialization"] = response.data.fields[i].sub_fields[j].delay_intialization;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["wysiwygConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["imageWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater wysiwyg components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("wysiwyg").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "select") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["selectLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["selectName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["selectRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["selectInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["selectChoices"] = response.data.fields[i].sub_fields[j].choices;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["selectDefaultValue"] = response.data.fields[i].sub_fields[j].default_value; 
-                                    //this.context.displayComponents[i]["repeaterSubFields"][j]["selectAllowNull"] = response.data.fields[i].sub_fields[j].allow_null;
-                                    //this.context.displayComponents[i]["repeaterSubFields"][j]["selectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values; 
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["selectStylisedUI"] = response.data.fields[i].sub_fields[j].stylish_ui;
-                                    //this.context.displayComponents[i]["repeaterSubFields"][j]["selectReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["selectConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["selectWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater select components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("select").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "checkbox") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxChoices"] = response.data.fields[i].sub_fields[j].choices;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxLayout"] = response.data.fields[i].sub_fields[j].layout; 
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["wysiwygToolbar"] = response.data.fields[i].sub_fields[j].toolbar;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["wysiwygTabs"] = response.data.fields[i].sub_fields[j].tabs;     
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["wysiwygDelayInitialization"] = response.data.fields[i].sub_fields[j].delay_intialization;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["wysiwygConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["imageWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater wysiwyg components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("wysiwyg").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "select") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["selectLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["selectName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["selectRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["selectInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["selectChoices"] = response.data.fields[i].sub_fields[j].choices;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["selectDefaultValue"] = response.data.fields[i].sub_fields[j].default_value; 
+                //                     //this.context.displayComponents[i]["repeaterSubFields"][j]["selectAllowNull"] = response.data.fields[i].sub_fields[j].allow_null;
+                //                     //this.context.displayComponents[i]["repeaterSubFields"][j]["selectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values; 
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["selectStylisedUI"] = response.data.fields[i].sub_fields[j].stylish_ui;
+                //                     //this.context.displayComponents[i]["repeaterSubFields"][j]["selectReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["selectConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["selectWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater select components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("select").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "checkbox") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxChoices"] = response.data.fields[i].sub_fields[j].choices;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxLayout"] = response.data.fields[i].sub_fields[j].layout; 
                         
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxVertical"] = response.data.fields[i].sub_fields[j].layout[0].vertical;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxHorizontal"] = response.data.fields[i].sub_fields[j].layout[1].horizontal;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxVertical"] = response.data.fields[i].sub_fields[j].layout[0].vertical;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxHorizontal"] = response.data.fields[i].sub_fields[j].layout[1].horizontal;
                                     
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxAllowCustom"] = response.data.fields[i].sub_fields[j].allow_custom; 
-                                    //this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxToggle"] = response.data.fields[i].sub_fields[j].toggle;
-                                    //this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxReturnFormat"] = response.data.fields[i].sub_fields[j].return_value;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater checkbox components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("checkbox").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "radiobutton") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonChoices"] = response.data.fields[i].sub_fields[j].choices;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonDefault"] = response.data.fields[i].sub_fields[j].default_value;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonLayout"] = response.data.fields[i].sub_fields[j].layout; 
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxAllowCustom"] = response.data.fields[i].sub_fields[j].allow_custom; 
+                //                     //this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxToggle"] = response.data.fields[i].sub_fields[j].toggle;
+                //                     //this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxReturnFormat"] = response.data.fields[i].sub_fields[j].return_value;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater checkbox components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("checkbox").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "radiobutton") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonChoices"] = response.data.fields[i].sub_fields[j].choices;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonDefault"] = response.data.fields[i].sub_fields[j].default_value;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonLayout"] = response.data.fields[i].sub_fields[j].layout; 
                         
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonVertical"] = response.data.fields[i].sub_fields[j].layout[0].vertical;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonHorizontal"] = response.data.fields[i].sub_fields[j].layout[1].horizontal;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonVertical"] = response.data.fields[i].sub_fields[j].layout[0].vertical;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonHorizontal"] = response.data.fields[i].sub_fields[j].layout[1].horizontal;
                                     
-                                    //this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonAllownull"] = response.data.fields[i].sub_fields[j].allow_null; 
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonOther"] = response.data.fields[i].sub_fields[j].other;
-                                    //this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonReturnFormat"] = response.data.fields[i].sub_fields[j].return_value;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater radiobutton components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("radiobutton").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "buttongroup") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupChoices"] = response.data.fields[i].sub_fields[j].choices;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
+                //                     //this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonAllownull"] = response.data.fields[i].sub_fields[j].allow_null; 
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonOther"] = response.data.fields[i].sub_fields[j].other;
+                //                     //this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonReturnFormat"] = response.data.fields[i].sub_fields[j].return_value;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater radiobutton components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("radiobutton").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "buttongroup") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupChoices"] = response.data.fields[i].sub_fields[j].choices;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
                         
-                                    //this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupAllowNull"] = response.data.fields[i].sub_fields[j].allow_null; 
-                                    //this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupLayout"] = response.data.fields[i].sub_fields[j].layout; 
-                                    //this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupReturnValue"] = response.data.fields[i].sub_fields[j].return_value;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater buttongroup components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("buttongroup").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "truefalse") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["trueFalseLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["trueFalseName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["trueFalseRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["trueFalseInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["trueFalseMessage"] = response.data.fields[i].sub_fields[j].message;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["trueFalseDefault"] = response.data.fields[i].sub_fields[j].default; 
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["trueFalseStylisedUi"] = response.data.fields[i].sub_fields[j].stylised_ui;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["trueFalseConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["trueFalseWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater truefalse components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("truefalse").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "link") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["linkLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["linkName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["linkRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["linkInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["linkReturnValue"] = response.data.fields[i].sub_fields[j].return_value;
+                //                     //this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupAllowNull"] = response.data.fields[i].sub_fields[j].allow_null; 
+                //                     //this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupLayout"] = response.data.fields[i].sub_fields[j].layout; 
+                //                     //this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupReturnValue"] = response.data.fields[i].sub_fields[j].return_value;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater buttongroup components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("buttongroup").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "truefalse") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["trueFalseLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["trueFalseName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["trueFalseRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["trueFalseInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["trueFalseMessage"] = response.data.fields[i].sub_fields[j].message;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["trueFalseDefault"] = response.data.fields[i].sub_fields[j].default; 
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["trueFalseStylisedUi"] = response.data.fields[i].sub_fields[j].stylised_ui;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["trueFalseConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["trueFalseWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater truefalse components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("truefalse").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "link") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["linkLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["linkName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["linkRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["linkInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["linkReturnValue"] = response.data.fields[i].sub_fields[j].return_value;
                         
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["linkLinkArray"] = response.data.fields[i].sub_fields[j].return_value[0].linkarray;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["linkLinkUrl"] = response.data.fields[i].sub_fields[j].return_value[1].linkurl;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["linkLinkArray"] = response.data.fields[i].sub_fields[j].return_value[0].linkarray;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["linkLinkUrl"] = response.data.fields[i].sub_fields[j].return_value[1].linkurl;
                                     
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["linkConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["linkWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater link components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("link").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "postobject") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectFilterByPostType"] = response.data.fields[i].sub_fields[j].filter_by_post_type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectFilterByTaxonomy"] = response.data.fields[i].sub_fields[j].filter_by_taxonomy;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["linkConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["linkWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater link components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("link").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "postobject") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectFilterByPostType"] = response.data.fields[i].sub_fields[j].filter_by_post_type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectFilterByTaxonomy"] = response.data.fields[i].sub_fields[j].filter_by_taxonomy;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
                         
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectPostObject"] = response.data.fields[i].sub_fields[j].return_format[0].postobject;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectPostId"] = response.data.fields[i].sub_fields[j].return_format[1].postid;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectPostObject"] = response.data.fields[i].sub_fields[j].return_format[0].postobject;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectPostId"] = response.data.fields[i].sub_fields[j].return_format[1].postid;
                                     
-                                    //this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectAllowNull"] = response.data.fields[i].sub_fields[j].allow_null; 
-                                    //this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectSelectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values; 
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater postobject components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("postobject").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "pagelink") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["pageLinkLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["pageLinkName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["pageLinkRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["pageLinkInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["pageLinkFilterByPostType"] = response.data.fields[i].sub_fields[j].filter_by_post_type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["pageLinkAllowNull"] = response.data.fields[i].sub_fields[j].allow_null; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["pageLinkFilterByTaxonomy"] = response.data.fields[i].sub_fields[j].filter_by_taxonomy;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["pageLinkSelectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values; 
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["pageLinkAllowArchives"] = response.data.fields[i].sub_fields[j].allow_archives_urls;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["pageLinkConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["pageLinkareaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater pagelink components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("pagelink").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "relationship") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipFilterByPostType"] = response.data.fields[i].sub_fields[j].filter_by_post_type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipFilterByTaxonomy"] = response.data.fields[i].sub_fields[j].filter_by_taxonomy; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipMinimumPosts"] = response.data.fields[i].sub_fields[j].minimum_posts;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipMaximumPosts"] = response.data.fields[i].sub_fields[j].maximum_posts;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                //                     //this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectAllowNull"] = response.data.fields[i].sub_fields[j].allow_null; 
+                //                     //this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectSelectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values; 
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater postobject components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("postobject").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "pagelink") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["pageLinkLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["pageLinkName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["pageLinkRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["pageLinkInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["pageLinkFilterByPostType"] = response.data.fields[i].sub_fields[j].filter_by_post_type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["pageLinkAllowNull"] = response.data.fields[i].sub_fields[j].allow_null; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["pageLinkFilterByTaxonomy"] = response.data.fields[i].sub_fields[j].filter_by_taxonomy;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["pageLinkSelectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values; 
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["pageLinkAllowArchives"] = response.data.fields[i].sub_fields[j].allow_archives_urls;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["pageLinkConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["pageLinkareaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater pagelink components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("pagelink").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "relationship") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipFilterByPostType"] = response.data.fields[i].sub_fields[j].filter_by_post_type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipFilterByTaxonomy"] = response.data.fields[i].sub_fields[j].filter_by_taxonomy; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipMinimumPosts"] = response.data.fields[i].sub_fields[j].minimum_posts;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipMaximumPosts"] = response.data.fields[i].sub_fields[j].maximum_posts;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
                         
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipPostObject"] = response.data.fields[i].sub_fields[j].return_format[0].postobject;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipPostId"] = response.data.fields[i].sub_fields[j].return_format[1].postid;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipPostObject"] = response.data.fields[i].sub_fields[j].return_format[0].postobject;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipPostId"] = response.data.fields[i].sub_fields[j].return_format[1].postid;
                                     
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipFilters"] = response.data.fields[i].sub_fields[j].filters;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipElements"] = response.data.fields[i].sub_fields[j].elements; 
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater relationship components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("relationship").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "taxonomy") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyTaxonomy"] = response.data.fields[i].sub_fields[j].taxonomy; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyObject"] = response.data.fields[i].sub_fields[j].return_value;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipFilters"] = response.data.fields[i].sub_fields[j].filters;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipElements"] = response.data.fields[i].sub_fields[j].elements; 
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["relationshipAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater relationship components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("relationship").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "taxonomy") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyTaxonomy"] = response.data.fields[i].sub_fields[j].taxonomy; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyObject"] = response.data.fields[i].sub_fields[j].return_value;
                         
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyTermObject"] = response.data.fields[i].sub_fields[j].return_value[0].termobject;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyTermId"] = response.data.fields[i].sub_fields[j].return_value[1].termid;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyTermObject"] = response.data.fields[i].sub_fields[j].return_value[0].termobject;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyTermId"] = response.data.fields[i].sub_fields[j].return_value[1].termid;
                                     
-                                    //  this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyAppearance"] = response.data.fields[i].sub_fields[j].appearance;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyCreateTerms"] = response.data.fields[i].sub_fields[j].create_terms; 
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomySaveTerms"] = response.data.fields[i].sub_fields[j].save_terms;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyLoadTerms"] = response.data.fields[i].sub_fields[j].load_terms;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater taxonomy components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("taxonomy").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "user") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["userLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["userName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["userRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["userInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["userAreaNewLines"] = response.data.fields[i].sub_fields[j].filter_by_role; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["userRadioButtonReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                //                     //  this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyAppearance"] = response.data.fields[i].sub_fields[j].appearance;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyCreateTerms"] = response.data.fields[i].sub_fields[j].create_terms; 
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomySaveTerms"] = response.data.fields[i].sub_fields[j].save_terms;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyLoadTerms"] = response.data.fields[i].sub_fields[j].load_terms;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater taxonomy components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("taxonomy").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "user") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["userLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["userName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["userRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["userInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["userAreaNewLines"] = response.data.fields[i].sub_fields[j].filter_by_role; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["userRadioButtonReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
                         
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonUserArray"] = response.data.fields[i].sub_fields[j].return_format[0].userarray;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonUserObject"] = response.data.fields[i].sub_fields[j].return_format[1].userobject;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonUserId"] = response.data.fields[i].sub_fields[j].return_format[2].userid;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonUserArray"] = response.data.fields[i].sub_fields[j].return_format[0].userarray;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonUserObject"] = response.data.fields[i].sub_fields[j].return_format[1].userobject;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonUserId"] = response.data.fields[i].sub_fields[j].return_format[2].userid;
                         
-                                    //this.context.displayComponents[i]["repeaterSubFields"][j]["userAllowNull"] = response.data.fields[i].sub_fields[j].allow_null;
-                                    //this.context.displayComponents[i]["repeaterSubFields"][j]["userSelectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["userAreaConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["userAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater user components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("user").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "googlemap") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["googleMapLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["googleMapName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["googleMapRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["googleMapInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["googleMapCenter"] = response.data.fields[i].sub_fields[j].center;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["googleMapZoom"] = response.data.fields[i].sub_fields[j].zoom;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["googleMapHeight"] = response.data.fields[i].sub_fields[j].height;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["googleMapConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["googleMapWrapperAttiributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater googlemap components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("googlemap").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "datepicker") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["datePickerLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["datePickerName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["datePickerRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["datePickerInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["datePickerDateMonthYearDisplayFormat"] = response.data.fields[i].sub_fields[j].display_format;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["datePickerDateMonthYearReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["datePickerWeekStartsOn"] = response.data.fields[i].sub_fields[j].week_starts_on;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["datePickerConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["datePickerWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater datepicker components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("datepicker").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "datetimepicker") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimePickerLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimePickerName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimePickerRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimePickerInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimePickerDisplayType"] = response.data.fields[i].sub_fields[j].display_type; 
+                //                     //this.context.displayComponents[i]["repeaterSubFields"][j]["userAllowNull"] = response.data.fields[i].sub_fields[j].allow_null;
+                //                     //this.context.displayComponents[i]["repeaterSubFields"][j]["userSelectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["userAreaConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["userAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater user components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("user").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "googlemap") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["googleMapLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["googleMapName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["googleMapRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["googleMapInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["googleMapCenter"] = response.data.fields[i].sub_fields[j].center;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["googleMapZoom"] = response.data.fields[i].sub_fields[j].zoom;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["googleMapHeight"] = response.data.fields[i].sub_fields[j].height;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["googleMapConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["googleMapWrapperAttiributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater googlemap components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("googlemap").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "datepicker") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["datePickerLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["datePickerName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["datePickerRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["datePickerInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["datePickerDateMonthYearDisplayFormat"] = response.data.fields[i].sub_fields[j].display_format;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["datePickerDateMonthYearReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["datePickerWeekStartsOn"] = response.data.fields[i].sub_fields[j].week_starts_on;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["datePickerConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["datePickerWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater datepicker components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("datepicker").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "datetimepicker") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimePickerLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimePickerName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimePickerRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimePickerInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimePickerDisplayType"] = response.data.fields[i].sub_fields[j].display_type; 
                                     
-                                    this.context.setDatePicker(response.data.fields[i].sub_fields[j].display_type[0].date);
-                                    this.context.setTimePicker(response.data.fields[i].sub_fields[j].display_type[1].time);
-                                    this.context.setDateTimePicker(response.data.fields[i].sub_fields[j].display_type[2].both);
+                //                     this.context.setDatePicker(response.data.fields[i].sub_fields[j].display_type[0].date);
+                //                     this.context.setTimePicker(response.data.fields[i].sub_fields[j].display_type[1].time);
+                //                     this.context.setDateTimePicker(response.data.fields[i].sub_fields[j].display_type[2].both);
                         
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimeValueDate"] = response.data.fields[i].sub_fields[j].display_type[0].date; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimeValueTime"] = response.data.fields[i].sub_fields[j].display_type[1].time; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimeValueBoth"] = response.data.fields[i].sub_fields[j].display_type[2].both; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimeValueDate"] = response.data.fields[i].sub_fields[j].display_type[0].date; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimeValueTime"] = response.data.fields[i].sub_fields[j].display_type[1].time; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimeValueBoth"] = response.data.fields[i].sub_fields[j].display_type[2].both; 
                         
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimePickerDateMonthYearDisplayFormat"] = response.data.fields[i].sub_fields[j].display_format;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimePickerDateMonthYearReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimePickerWeekStartsOn"] = response.data.fields[i].sub_fields[j].week_starts_on;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimePickerConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimePickerWrapperAttiributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater datetimepicker components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("datetimepicker").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "timepicker") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["timePickerLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["timePickerName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["timePickerRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["timePickerInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["timePickerHourMinuteDisplayFormat"] = response.data.fields[i].sub_fields[j].display_format;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["timePickerHourMinuteReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["timePickerConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["timePickerWrapperAttiributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater timepicker components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("timepicker").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "colorpicker") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["colorPickerLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["colorPickerName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["colorPickerRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["colorPickerInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["colorPickerDefaultValue"] = response.data.fields[i].sub_fields[j].default_value; 
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["colorPickerConditional"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["colorPickerWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater colorpicker components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("colorpicker").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "message") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["messageLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["messageName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["messageRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["messageNewLines"] = response.data.fields[i].sub_fields[j].new_lines; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["messageArea"] = response.data.fields[i].sub_fields[j].message;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["messageAreaEscapeHtml"] = response.data.fields[i].sub_fields[j].escape_html;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["messageAreaConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    // this.context.displayComponents[i]["repeaterSubFields"][j]["messageAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("message").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "accordion") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["accordionLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["accordionName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["accordionRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["accordionInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["accordionOpen"] = response.data.fields[i].sub_fields[j].open;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["accordionMultiExpand"] = response.data.fields[i].sub_fields[j].multi_expand;
-                                    //this.context.displayComponents[i]["repeaterSubFields"][j]["accordionConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["accordionEndPoint"] = response.data.fields[i].sub_fields[j].endpoint;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater accordion components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("accordion").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "tab") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["tabLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["tabName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["tabRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["tabPlacement"] = response.data.fields[i].sub_fields[j].placement; 
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["tabEndPoint"] = response.data.fields[i].sub_fields[j].endpoint;
-                                    //this.context.displayComponents[i]["repeaterSubFields"][j]["tabConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater tab components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("tab").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "group") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["groupLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["groupName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["groupRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    if(response.data.fields[i].sub_fields[j].sub_fields[j].length > 0) {
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimePickerDateMonthYearDisplayFormat"] = response.data.fields[i].sub_fields[j].display_format;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimePickerDateMonthYearReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimePickerWeekStartsOn"] = response.data.fields[i].sub_fields[j].week_starts_on;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimePickerConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimePickerWrapperAttiributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater datetimepicker components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("datetimepicker").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "timepicker") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["timePickerLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["timePickerName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["timePickerRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["timePickerInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["timePickerHourMinuteDisplayFormat"] = response.data.fields[i].sub_fields[j].display_format;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["timePickerHourMinuteReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["timePickerConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["timePickerWrapperAttiributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater timepicker components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("timepicker").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "colorpicker") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["colorPickerLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["colorPickerName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["colorPickerRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["colorPickerInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["colorPickerDefaultValue"] = response.data.fields[i].sub_fields[j].default_value; 
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["colorPickerConditional"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["colorPickerWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater colorpicker components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("colorpicker").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "message") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["messageLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["messageName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["messageRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["messageNewLines"] = response.data.fields[i].sub_fields[j].new_lines; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["messageArea"] = response.data.fields[i].sub_fields[j].message;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["messageAreaEscapeHtml"] = response.data.fields[i].sub_fields[j].escape_html;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["messageAreaConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     // this.context.displayComponents[i]["repeaterSubFields"][j]["messageAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("message").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "accordion") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["accordionLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["accordionName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["accordionRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["accordionInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["accordionOpen"] = response.data.fields[i].sub_fields[j].open;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["accordionMultiExpand"] = response.data.fields[i].sub_fields[j].multi_expand;
+                //                     //this.context.displayComponents[i]["repeaterSubFields"][j]["accordionConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["accordionEndPoint"] = response.data.fields[i].sub_fields[j].endpoint;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater accordion components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("accordion").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "tab") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["tabLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["tabName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] =response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["tabRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["tabPlacement"] = response.data.fields[i].sub_fields[j].placement; 
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["tabEndPoint"] = response.data.fields[i].sub_fields[j].endpoint;
+                //                     //this.context.displayComponents[i]["repeaterSubFields"][j]["tabConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater tab components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("tab").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "group") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["groupLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["groupName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["groupRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     if(response.data.fields[i].sub_fields[j].sub_fields[j].length > 0) {
                         
-                                    }
-                                    console.log("Inside Repeater Group components", this.context.displayComponents);
-                                    // this.setState({isPageRefresh: true});
-                                    // document.getElementById("tab").click();
-                                }
-                                if(response.data.fields[i].sub_fields[j].type === "repeater") {
-                                    this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["repeaterLabel"] = response.data.fields[i].sub_fields[j].label;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["repeaterName"] = response.data.fields[i].sub_fields[j].name;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
-                                    this.context.displayComponents[i]["repeaterSubFields"][j]["repeaterRequired"] = response.data.fields[i].sub_fields[j].required; 
-                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                    console.log("Inside Repeater repeater components", this.context.displayComponents);
-                                }
-                            }
-                        }
-                    }  
-                }
+                //                     }
+                //                     console.log("Inside Repeater Group components", this.context.displayComponents);
+                //                     // this.setState({isPageRefresh: true});
+                //                     // document.getElementById("tab").click();
+                //                 }
+                //                 if(response.data.fields[i].sub_fields[j].type === "repeater") {
+                //                     this.context.displayComponents[i]["repeaterSubFields"].push({"ID": response.data.fields[i].sub_fields[j].ID});
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_index"] = response.data.fields[i].sub_fields[j].field_index;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["field_name"] = response.data.fields[i].sub_fields[j].field_name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["repeaterLabel"] = response.data.fields[i].sub_fields[j].label;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["repeaterName"] = response.data.fields[i].sub_fields[j].name;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["type"] = response.data.fields[i].sub_fields[j].type;
+                //                     this.context.displayComponents[i]["repeaterSubFields"][j]["repeaterRequired"] = response.data.fields[i].sub_fields[j].required; 
+                //                     this.context.setDisplayComponents(this.context.displayComponents);
+                //                     console.log("Inside Repeater repeater components", this.context.displayComponents);
+                //                 }
+                //             }
+                //         }
+                //     }  
+                // }
             }
         }
         catch (e) {
@@ -3380,13 +3381,13 @@ export default class Index extends Component {
                             <Droppable droppableId="droppable">
                                 {(provided, snapshot) => (
                                     <div
-                                        className={(this.context.displayComponents.length == 0) ? "h-100 d-flex justify-content-center align-items-center" :  "col-md-12 scroll w-100"}
+                                        className={(this.context.fieldComponents.length == 0) ? "h-100 d-flex justify-content-center align-items-center" :  "col-md-12 scroll w-100"}
                                         //className="col-md-12 scroll w-100"
                                         ref={provided.innerRef}
                                         style={getListStyle1(snapshot.isDraggingOver)}>
-                                        {(this.context.displayComponents.length == 0) ?
+                                        {(this.context.fieldComponents.length == 0) ?
                                             <div style={{fontSize:"initial",textAlign:"center",color:"grey"}}> Drop  the custom fields in this dropable area </div> :
-                                        this.context.displayComponents.map((component, index) => (
+                                        this.context.fieldComponents.map((component, index) => (
                                             <Draggable
                                                 key={component.field_index}
                                                 draggableId={component.field_index}
@@ -3400,7 +3401,7 @@ export default class Index extends Component {
                                                             snapshot.isDragging,
                                                             provided.draggableProps.style
                                                         )}>
-                                                        {(component.field_name === "textfield") ? <TextFieldComponent textFieldIndex={index}/> : 
+                                                        {(component.field_name === "textfield") ? <TextFieldComponent textFieldIndex={index} value={this.context.fieldComponents[index]} /> : 
                                                         (component.field_name === "textarea") ? <TextAreaComponent textAreaIndex={index}/> : 
                                                         (component.field_name === "number") ? <NumberComponent numberIndex={index} /> : 
                                                         (component.field_name === "range") ? <RangeComponent rangeIndex={index} /> :

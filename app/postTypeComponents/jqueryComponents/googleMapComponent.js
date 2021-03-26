@@ -1,7 +1,7 @@
 import React, { Component} from 'react';
 import { AppContext } from '../../context.js';
 import MapPicker from 'react-google-map-picker';
-
+import Geocode from "react-geocode";
 export default class GoogleMapComponent extends Component {
     static contextType = AppContext;
 
@@ -20,10 +20,41 @@ export default class GoogleMapComponent extends Component {
         }    
     }
 
+    componentDidMount() {
+        Geocode.setApiKey('AIzaSyDAaA41Y0O4dm2LIo5d_xyFL3OX5rZ8gEU');
+        Geocode.setLanguage("en");
+        Geocode.setRegion("es");
+        Geocode.fromLatLng("48.8583701", "2.2922926").then(
+            (response) => {
+              const address = response.results[0].formatted_address;
+              let city, state, country;
+              for (let i = 0; i < response.results[0].address_components.length; i++) {
+                for (let j = 0; j < response.results[0].address_components[i].types.length; j++) {
+                  switch (response.results[0].address_components[i].types[j]) {
+                    case "locality":
+                      city = response.results[0].address_components[i].long_name;
+                      break;
+                    case "administrative_area_level_1":
+                      state = response.results[0].address_components[i].long_name;
+                      break;
+                    case "country":
+                      country = response.results[0].address_components[i].long_name;
+                      break;
+                  }
+                }
+              }
+              console.log(city, state, country);
+              console.log(address);
+            },
+            (error) => {
+              console.error(error);
+            }
+          );
+    }
     componentDidUpdate(prevProps){        
         if (prevProps.googleMapFieldParams !== this.props.googleMapFieldParams) {
             this.setState({googleMapFieldData: JSON.parse(this.props.googleMapFieldParams)})
-        }
+        }      
     }
     
     handleChangeLocation (lat, lng){
@@ -99,7 +130,8 @@ export default class GoogleMapComponent extends Component {
                     style={{height:'700px'}}
                     onChangeLocation={this.handleChangeLocation.bind(this)} 
                     onChangeZoom={this.handleChangeZoom.bind(this)}
-                    apiKey='AIzaSyDAaA41Y0O4dm2LIo5d_xyFL3OX5rZ8gEU'
+                    apiKey='AIzaSyAjyITHdOr0exBEirT--l9eyeCRg_pG3AQ'
+                    // apiKey='AIzaSyDAaA41Y0O4dm2LIo5d_xyFL3OX5rZ8gEU'
                 />
             </div>
             :
