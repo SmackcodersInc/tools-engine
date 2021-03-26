@@ -3155,7 +3155,7 @@ export default class SettingsIndex extends Component {
         console.log("Toggle All", this.context.toggleAllField);
         console.log("Add New Field Group", this.context.addNewFieldGroupName);
         var formData = new FormData();
-        formData.set('action', 'saveField');
+        formData.set('action', 'saveFields');
         formData.set('field_group_name', this.context.addNewFieldGroupName);
         formData.set('ultimate_smack_fields', JSON.stringify(this.state.firstData));
         formData.set('type_rule', (this.context.showBasicLocationComponent) ? "basic" : (this.context.showAdvancedLocationComponent) ? "advanced" : "" );
