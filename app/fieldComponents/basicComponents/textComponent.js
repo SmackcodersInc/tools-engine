@@ -149,10 +149,9 @@ export default class TextComponent extends Component {
                     <i className="fa fa-clone px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
-                                            this.context.fieldComponents.splice(this.props.textFieldIndex, 0, {"field_name": "textfield"}); 
-                                            this.context.setFieldComponents(this.context.fieldComponents);
-                                        }
-                                }
+                            this.context.fieldComponents.splice(this.props.textFieldIndex, 0, {"field_name": "textfield"}); 
+                            this.context.setFieldComponents(this.context.fieldComponents);
+                        }}
                     ></i>
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
