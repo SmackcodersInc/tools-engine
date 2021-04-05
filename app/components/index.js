@@ -38,7 +38,7 @@ import MessageComponent from './layoutComponents/messageComponent.js';
 import AccordionComponent from './layoutComponents/accordionComponent.js';
 import TabComponent from './layoutComponents/tabComponent.js';
 import GroupComponent from './layoutComponents/groupComponent.js';
-import RepeaterComponent from './layoutComponents/repeaterComponentNew.js';
+import RepeaterComponent from '../fieldComponents/layoutComponents/repeaterComponent.js';
 import LocationIndex from '../location/locationIndex.js';
 import SettingsIndex from '../settings/settingsIndex.js';
 
@@ -382,7 +382,7 @@ export default class Index extends Component {
                             console.log("Context Field Components", this.context.fieldComponents); 
                         }
                         if(result.draggableId === "Repeater") {
-                            this.context.fieldComponents.push({"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`});
+                            this.context.fieldComponents.push({"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`, "ID": 0, "label": "", "name": "", "type": "repeater", "instructions": "", "required": "", "sub_fields": [] });
                             this.context.setFieldComponents(this.context.fieldComponents); 
                             console.log("Context Field Components", this.context.fieldComponents); 
                         }
@@ -552,7 +552,7 @@ export default class Index extends Component {
                             console.log("Context Field Components", this.context.fieldComponents);
                         }
                         if(result.draggableId === "Repeater") {
-                            this.context.fieldComponents.splice(destination.index, 0, {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}` });
+                            this.context.fieldComponents.splice(destination.index, 0, {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`, "ID": destination.index, "label": "", "name": "", "type": "repeater", "instructions": "", "required": "", "sub_fields": [] });
                             this.context.setFieldComponents(this.context.fieldComponents);
                             console.log("Context Field Components", this.context.fieldComponents);
                         }
@@ -3378,6 +3378,7 @@ export default class Index extends Component {
                                 }
                         </div>
                         <div className="col-md-6 mt-2 pr-0">
+                            {console.log("Field Componnets Parent", this.context.fieldComponents)}
                             <Droppable droppableId="droppable">
                                 {(provided, snapshot) => (
                                     <div

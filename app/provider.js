@@ -235,6 +235,7 @@ export default class AppProviderFields extends Component {
       this.setState({groupFields: fieldsGroup});
     },
     setFieldComponents: (componentsField, index) => {
+      console.log("Component Detail in  Provider", componentsField);
       if(index !== undefined) {
         for(var key in this.state.fieldComponents[index]) {
           for(var keys in componentsField) {

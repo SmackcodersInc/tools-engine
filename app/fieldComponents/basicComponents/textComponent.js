@@ -38,8 +38,7 @@ export default class TextComponent extends Component {
     //         );
     //    }
       
-        this.state.textComponentDetails = this.props.value;
-            
+        this.state.textComponentDetails = this.props.value;            
     }
 
     async deleteCustomFields(deletedFieldIndex, fieldName){
@@ -80,6 +79,19 @@ export default class TextComponent extends Component {
         }
         return result;
     }
+    updateValue(key, value) {
+        if(this.props.updateRepeaterUnderRepeaters) {
+            console.log("Inside Repeater Update");
+            this.props.value[key] = value;
+            this.props.updateRepeaterUnderRepeaters(this.props.orderNumber, this.props.value);
+        }
+        else {
+            this.props.value[key] = value;
+            this.context.setFieldComponents(this.props.value, this.props.textFieldIndex);
+            console.log("Field Components", this.context.fieldComponents);
+        }
+    }
+
     render() {
         return(  
             <div className="row border rounded mx-auto my-auto nopadding" id="text">
@@ -97,7 +109,7 @@ export default class TextComponent extends Component {
                         }
                     }
                 >        
-                    <label className="nopadding" for="textfield"> <svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg><b>Text Field : {(this.context.fieldComponents[this.props.textFieldIndex]["label"] !== undefined) ? this.context.fieldComponents[this.props.textFieldIndex]["label"] : "" }</b></label><br></br>
+                <label className="nopadding" for="textfield"> <svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg><b>Text Field : {(this.props.updateRepeaterUnderRepeaters) ? this.props.value["label"] : (this.context.fieldComponents[this.props.textFieldIndex]["label"] !== undefined) ? this.context.fieldComponents[this.props.textFieldIndex]["label"] : "" }</b></label><br></br>
                 </div>
                 
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
@@ -178,14 +190,10 @@ export default class TextComponent extends Component {
                                 id="textfieldlabel" 
                                 name="textlabel"
                                 placeholder="Field Label"
-                                value={ this.state.textComponentDetails["label"] }
-                                onChange={(event) => { 
-                                                        this.state.textComponentDetails["label"] = event.target.value
-                                                        this.setState({textComponentDetails: this.state.textComponentDetails});
-                                                        this.context.setFieldComponents(this.state.textComponentDetails, this.props.textFieldIndex);
-                                                        console.log("Field Components", this.context.fieldComponents);
-                                                    }
-                                        }
+                                value={ this.props.value["label"]}
+                                onChange={(event) => {
+                                    this.updateValue('label', event.target.value);
+                                }}
                             />
                             <br></br>
                         </div>
@@ -197,23 +205,16 @@ export default class TextComponent extends Component {
                                 id="textfieldname" 
                                 name="textname"
                                 placeholder="Field Name"                           
-                                value={ this.state.textComponentDetails["name"] }
+                                value={ this.props.value["name"] }
                                 onClick = {(event) => {
-                                    this.state.textComponentDetails["name"] = event.target.value;
-                                    if(this.state.textComponentDetails["name"] === "" || this.state.textComponentDetails["name"] === undefined) {
-                                        this.state.textComponentDetails["name"] = this.state.textComponentDetails["label"].toLowerCase().replace(/ /g,"_");
-                                        this.setState({textComponentDetails: this.state.textComponentDetails});
-                                        this.context.setFieldComponents(this.state.textComponentDetails, this.props.textFieldIndex);
-                                        console.log("Field Components", this.context.fieldComponents);
+                                    if(this.props.value["name"] === "" || this.props.value["name"] === undefined) {
+                                            this.props.value["name"] = this.props.value["label"].toLowerCase().replace(/ /g,"_");
+                                            this.updateValue('name', this.props.value["name"]);
                                     }
                                 }}
                                 onChange={(event) => {  
-                                                        this.state.textComponentDetails["name"] = event.target.value;
-                                                        this.setState({textComponentDetails: this.state.textComponentDetails});
-                                                        this.context.setFieldComponents(this.state.textComponentDetails, this.props.textFieldIndex);
-                                                        console.log("Field Components", this.context.fieldComponents);                                                       
-                                                    }
-                                        }
+                                    this.updateValue('name', event.target.value);                                                                              
+                                }}
                             />
                             <br></br>
                         </div>
@@ -224,14 +225,10 @@ export default class TextComponent extends Component {
                                 className="mt-1 ml-2"
                                 id="textrequired" 
                                 name="textrequired" 
-                                checked={this.state.textComponentDetails["required"]}
+                                checked={ this.props.value["required"] }
                                 onClick={(event)=>{ 
-                                                    this.state.textComponentDetails["required"] = event.target.checked;
-                                                    this.setState({textComponentDetails: this.state.textComponentDetails});
-                                                    this.context.setFieldComponents(this.state.textComponentDetails, this.props.textFieldIndex); 
-                                                    console.log("Field Components", this.context.fieldComponents);  
-                                                }
-                                        } 
+                                    this.updateValue('required', event.target.checked);
+                                }} 
                             /><br></br>
                         </div>
                         <span>------------------Advanced </span>
@@ -254,14 +251,10 @@ export default class TextComponent extends Component {
                                     className="form-control float-left col-md-8"
                                     id="textinstructions" 
                                     name="textinstructions" rows="4" cols="25" 
-                                    value={this.state.textComponentDetails["instructions"]}
+                                    value={ this.props.value["instructions"] }
                                     onChange={(event)=>{ 
-                                                        this.state.textComponentDetails["instructions"] = event.target.value;
-                                                        this.setState({ textComponentDetails: this.state.textComponentDetails});
-                                                        this.context.setFieldComponents(this.state.textComponentDetails, this.props.textFieldIndex); 
-                                                        console.log("Field Components", this.context.fieldComponents);  
-                                                    }
-                                            } 
+                                        this.updateValue('instructions', event.target.value);                                        
+                                    }} 
                                 />                                    
                                 <br></br>
                             </div>
@@ -272,14 +265,10 @@ export default class TextComponent extends Component {
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     id="textdefaultvalue" 
                                     name="textdefaultvalue" 
-                                    value={this.state.textComponentDetails["default_value"]}
+                                    value={ this.props.value["default_value"] }
                                     onChange={(event) => { 
-                                                            this.state.textComponentDetails["default_value"] = event.target.value; 
-                                                            this.setState({ textComponentDetails: this.state.textComponentDetails});
-                                                            this.context.setFieldComponents(this.state.textComponentDetails, this.props.textFieldIndex);
-                                                            console.log("Field Components", this.context.fieldComponents);
-                                                        }
-                                            }
+                                        this.updateValue('default_value', event.target.value);                                       
+                                    }}
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
@@ -289,14 +278,10 @@ export default class TextComponent extends Component {
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     id="textplaceholdertext" 
                                     name="textplaceholdertext" 
-                                    value={ this.state.textComponentDetails["placeholder"]}
-                                    onChange={(event) => { 
-                                                            this.state.textComponentDetails["placeholder"] = event.target.value; 
-                                                            this.setState({ textComponentDetails: this.state.textComponentDetails});
-                                                            this.context.setFieldComponents(this.state.textComponentDetails, this.props.textFieldIndex);
-                                                            console.log("Field Components", this.context.fieldComponents);
-                                                        }
-                                            }
+                                    value={ this.props.value["placeholder"] }
+                                    onChange={(event) => {
+                                        this.updateValue('placeholder', event.target.value);                                        
+                                    }}
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
@@ -306,14 +291,10 @@ export default class TextComponent extends Component {
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     id="textprepend" 
                                     name="textprepend" 
-                                    value={this.state.textComponentDetails["prepend"]}
+                                    value={ this.props.value["prepend"] }
                                     onChange={(event) => { 
-                                                            this.state.textComponentDetails["prepend"] = event.target.value;
-                                                            this.setState({ textComponentDetails: this.state.textComponentDetails});
-                                                            this.context.setFieldComponents(this.state.textComponentDetails, this.props.textFieldIndex);
-                                                            console.log("Field Components", this.context.fieldComponents);
-                                                        }
-                                            }
+                                        this.updateValue('prepend', event.target.value);                                    
+                                    }}
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
@@ -323,14 +304,10 @@ export default class TextComponent extends Component {
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     id="textappend" 
                                     name="textappend" 
-                                    value={this.state.textComponentDetails["append"]}
-                                    onChange={(event) => { 
-                                                            this.state.textComponentDetails["append"] = event.target.value;
-                                                            this.setState({ textComponentDetails: this.state.textComponentDetails});
-                                                            this.context.setFieldComponents(this.state.textComponentDetails, this.props.textFieldIndex);
-                                                            console.log("Field Components", this.context.fieldComponents);
-                                                        }
-                                            }
+                                    value={ this.props.value["append"] }
+                                    onChange={(event) => {
+                                        this.updateValue('append', event.target.value);                                       
+                                    }}
                                 /><br></br>
                             </div>
                             
