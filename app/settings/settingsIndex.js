@@ -3138,17 +3138,25 @@ export default class SettingsIndex extends Component {
             }
 
             if(this.context.fieldComponents[i].field_name === "repeater") {
+                // var val = [
+                //     {"ID":(typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
+                //     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                //     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
+                //     {"label": (typeof this.context.displayComponents[i].repeaterLabel !== "undefined") ? this.context.displayComponents[i].repeaterLabel : "" },
+                //     {"name":(typeof this.context.displayComponents[i].repeaterName !== "undefined") ? this.context.displayComponents[i].repeaterName : "" },
+                //     {"type": "repeater"},
+                //     {"instructions": (typeof this.context.displayComponents[i].repeaterInstructions !== "undefined") ? this.context.displayComponents[i].repeaterInstructions : "" },
+                //     {"required":(typeof this.context.displayComponents[i].repeaterRequired !== "undefined") ? this.context.displayComponents[i].repeaterRequired : ""},
+                //     {"sub_fields": (this.context.displayComponents[i]["repeaterSubGroups"] !== "undefined") ? this.assignSubRepeaterData(i) : ""}
+                // ]
+                // var obj = {};
+                // var createdID = this.makeid(5);
+                // obj[createdID] = val;
+                // this.state.firstData[i] = obj;
                 var val = [
-                    {"ID":(typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
-                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
-                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
-                    {"label": (typeof this.context.displayComponents[i].repeaterLabel !== "undefined") ? this.context.displayComponents[i].repeaterLabel : "" },
-                    {"name":(typeof this.context.displayComponents[i].repeaterName !== "undefined") ? this.context.displayComponents[i].repeaterName : "" },
-                    {"type": "repeater"},
-                    {"instructions": (typeof this.context.displayComponents[i].repeaterInstructions !== "undefined") ? this.context.displayComponents[i].repeaterInstructions : "" },
-                    {"required":(typeof this.context.displayComponents[i].repeaterRequired !== "undefined") ? this.context.displayComponents[i].repeaterRequired : ""},
-                    {"sub_fields": (this.context.displayComponents[i]["repeaterSubGroups"] !== "undefined") ? this.assignSubRepeaterData(i) : ""}
+                    this.context.fieldComponents[i]    
                 ]
+                                                               
                 var obj = {};
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
