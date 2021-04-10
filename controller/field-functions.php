@@ -114,17 +114,18 @@ class UltimateFields
 		global $wpdb;
 		$group_name = $field['name'];
 		$get_group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_name = '$group_name' AND post_type = 'smack-field' ");
-		
+	
 		$temp = 0;
-		foreach($field['sub_fields'] as $subfields){
+		// foreach($field['sub_fields'] as $subfields){
+		foreach($field['sub_fields'] as $fields_array){
 		
-			foreach($subfields as $sub_field){
-				$fields_array = [];
-				foreach($sub_field as $sub_field_key => $sub_field_value) {
-					foreach($sub_field_value as $sub_field_key1 => $sub_field_value1) {	
-						$fields_array[$sub_field_key1] = $sub_field_value1;
-					}		 
-				}
+			// foreach($subfields as $sub_field){
+			// 	$fields_array = [];
+			// 	foreach($sub_field as $sub_field_key => $sub_field_value) {
+			// 		foreach($sub_field_value as $sub_field_key1 => $sub_field_value1) {	
+			// 			$fields_array[$sub_field_key1] = $sub_field_value1;
+			// 		}		 
+			// 	}
 		
 				$fields_array = self::$instance->validateField( $fields_array );
 				$fields_array = wp_unslash( $fields_array );        
@@ -164,7 +165,7 @@ class UltimateFields
 					unset($save_field['ID']);
 					$fields_array['ID'] = wp_insert_post( $save_field );
 				}     
-			}
+			//}
 			$temp++;  
 		}
 		
@@ -261,12 +262,13 @@ class UltimateFields
 		$field =self::$instance->getRawField( $id );
 		$field = self::$instance->validateField( $field );
 		$field['prefix'] = 'smack-field';
-
+	
 		if($field['type'] == 'group' || $field['type'] == 'repeater'){
 			if(is_array($field['sub_fields'])){
 				global $wpdb;
 			 	$get_sub_fields = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_parent = $id AND post_type = 'smack-field' ", ARRAY_A);
 				$sub_fields = [];
+			
 				foreach($get_sub_fields as $get_sub_field){
 					$sub_fields[] = self::$instance->getField($get_sub_field['ID']);
 				}	
