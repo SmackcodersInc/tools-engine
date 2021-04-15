@@ -178,7 +178,7 @@ class FieldGroup
 			$fields = wp_kses_post($_POST['ultimate_smack_fields']);
 			$field = str_replace( "\\", "", $fields );
 			$field = json_decode( $field, true );
-		
+			error_log(print_r(array('sendFields' => $field), true), 3, '/var/log/error.log');
 			$key=str_replace("\\","",sanitize_text_field($_POST['key']));
 			$key=json_decode($key,true);
 
@@ -423,7 +423,7 @@ class FieldGroup
 
 	public static function parseType( $v ) {
 		if( is_string($v) ) {
-			$v = trim( $v );
+			$v =trim( $v );
 			if( is_numeric($v) && strval(intval($v)) === $v ) {
 				$v = intval( $v );
 			}

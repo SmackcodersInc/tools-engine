@@ -116,9 +116,11 @@ class UltimateFields
 		$get_group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_name = '$group_name' AND post_type = 'smack-field' ");
 	
 		$temp = 0;
+		error_log(print_r(array('FieldDetails' => $field), true), 3, '/var/log/error.log');
 		// foreach($field['sub_fields'] as $subfields){
-		foreach($field['sub_fields'] as $fields_array){
 		
+		foreach($field['sub_fields'] as $fields_array){
+			
 			// foreach($subfields as $sub_field){
 			// 	$fields_array = [];
 			// 	foreach($sub_field as $sub_field_key => $sub_field_value) {
@@ -126,8 +128,8 @@ class UltimateFields
 			// 			$fields_array[$sub_field_key1] = $sub_field_value1;
 			// 		}		 
 			// 	}
-		
-				$fields_array = self::$instance->validateField( $fields_array );
+
+			$fields_array = self::$instance->validateField( $fields_array );
 				$fields_array = wp_unslash( $fields_array );        
 				$fields_array = self::$groupInst->parseType( $fields_array );
 
@@ -167,7 +169,24 @@ class UltimateFields
 				}     
 			//}
 			$temp++;  
+			// if (array_key_exists("sub_fields", $fieldArray)) {
+				
+			// }
+			// error_log(print_r(array('FieldDetails' => $field), true), 3, '/var/log/error.log');
+			// self::$instance -> updateField($fields_array);
+			if($fields_array['type'] == 'group' || $fields_array['type'] == 'repeater'){
+				$subArray = array();
+				$j = 0;
+				
+				self::$instance->insertGroupFields($fields_array, $action);
+			}
+		
+				
 		}
+		
+	}
+
+	public static function getSubFields($fields_array) {
 		
 	}
 

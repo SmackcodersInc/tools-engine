@@ -2409,7 +2409,7 @@ export default class SettingsIndex extends Component {
                 
         for(var i=0; i<this.context.fieldComponents.length; i++) {
             console.log("Inside Settings Text Field", this.context.fieldComponents)
-            if(this.context.fieldComponents[i].field_name=== "textfield") {
+            if(this.context.fieldComponents[i].field_name === "textfield") {
                 // // console.log("Display Components during publish", this.context.displayComponents.textName);
                 // var val = [
                 //     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
