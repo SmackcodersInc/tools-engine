@@ -171,17 +171,20 @@ export default class RepeaterComponent extends Component {
 
     componentDidMount() {
         console.log("Inside Repeater Component");
+        this.selectedField = this.props.value.sub_fields;
         // this.state.repeaterComponentDetails = this.props.value;
     }
 
     repeaterSubFieldsUpdate(orderIndex, value) {
         this.props.value["sub_fields"][orderIndex] = value;
         console.log("Inside Repeater Sub Fields Update", this.props.value);
+        console.log("Field Components Inside Repeater", this.context.fieldComponents);
         this.context.setFieldComponents(this.context.fieldComponents, this.props.repeaterFieldIndex);       
     }
 
     updateValue(key, value) {
         if(this.props.updateRepeaterUnderRepeaters) {
+            console.log("Props Value Repeater", value);
             this.props.value[key] = value;
             this.props.updateRepeaterUnderRepeaters(this.props.orderNumber, this.props.value);
         }
