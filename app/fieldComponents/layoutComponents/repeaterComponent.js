@@ -171,7 +171,7 @@ export default class RepeaterComponent extends Component {
 
     componentDidMount() {
         console.log("Inside Repeater Component");
-        this.selectedField = this.props.value.sub_fields;
+        // this.selectedField = this.props.value.sub_fields;
         // this.state.repeaterComponentDetails = this.props.value;
     }
 
@@ -390,11 +390,13 @@ export default class RepeaterComponent extends Component {
                                         options={this.state.options}
                                         onChange={(value) => {
                                             if(value.value === "textfield") {
+                                                this.selectedField = this.props.value.sub_fields;
                                                 var textFieldValue = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`, "ID": 0, "label": "", "name": "", "type": "textfield", "instructions": "", "required": "", "default_value": "", "placeholder": "", "prepend": "", "append": "",  "maxlength": "" }
                                                 this.selectedField.push(textFieldValue);
                                                 this.updateValue('sub_fields', this.selectedField);
                                             }
                                             if(value.value === "Repeater") {
+                                                this.selectedField = this.props.value.sub_fields;
                                                 var repeaterFieldValue = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`, "ID": 0, "label": "", "name": "", "type": "repeater", "instructions": "", "required": "", "sub_fields": [] }
                                                 this.selectedField.push(repeaterFieldValue);
                                                 this.updateValue('sub_fields', this.selectedField);
