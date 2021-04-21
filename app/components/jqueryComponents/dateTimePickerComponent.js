@@ -307,7 +307,7 @@ export default class DateTimePickerComponent extends Component {
                                 type="checkbox" 
                                 id="datetimepickerrequired" 
                                 name="datetimepickerrequired" 
-                                value={this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerRequired"]}
+                                checked={this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerRequired"]}
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);

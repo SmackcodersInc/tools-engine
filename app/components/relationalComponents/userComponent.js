@@ -304,7 +304,7 @@ export default class UserComponent extends Component {
                                     type="checkbox" 
                                     id="userrequired" 
                                     name="userrequired" 
-                                    value={this.context.displayComponents[this.props.userIndex]["userRequired"]}
+                                    checked={this.context.displayComponents[this.props.userIndex]["userRequired"]}
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.userIndex]["userRequired"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);

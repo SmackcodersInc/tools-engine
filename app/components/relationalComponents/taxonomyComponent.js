@@ -338,7 +338,7 @@ export default class TaxonomyComponent extends Component {
                                     type="checkbox" 
                                     id="taxonomyrequired" 
                                     name="taxonomyrequired" 
-                                    value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyRequired"]}
+                                    checked={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyRequired"]}
                                     onClick={(event)=>{ 
                                                         this.context.displayComponents[this.props.taxonomyIndex]["taxonomyRequired"] = event.target.checked; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);

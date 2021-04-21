@@ -318,7 +318,7 @@ export default class LinkComponent extends Component {
                                     type="checkbox" 
                                     id="linkrequired" 
                                     name="linkrequired" 
-                                    value={this.context.displayComponents[this.props.linkIndex]["linkRequired"]}
+                                    checked={this.context.displayComponents[this.props.linkIndex]["linkRequired"]}
                                     onClick={(event)=>{ 
                                                         this.context.displayComponents[this.props.linkIndex]["linkRequired"] = event.target.checked; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);

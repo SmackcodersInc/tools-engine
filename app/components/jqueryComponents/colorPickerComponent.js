@@ -249,7 +249,7 @@ export default class ColorPickerComponent extends Component {
                                 type="checkbox" 
                                 id="colorpickerrequired" 
                                 name="colorpickerrequired" 
-                                value={this.context.displayComponents[this.props.colorPickerIndex]["colorPickerRequired"]}
+                                checked={this.context.displayComponents[this.props.colorPickerIndex]["colorPickerRequired"]}
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.colorPickerIndex]["colorPickerRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);

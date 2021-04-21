@@ -182,7 +182,7 @@ export default class GoogleMapComponent extends Component {
                                 type="checkbox" 
                                 id="googlemaprequired" 
                                 name="googlemaprequired" 
-                                value={this.context.displayComponents[this.props.googleMapIndex]["googleMapRequired"]}
+                                checked={this.context.displayComponents[this.props.googleMapIndex]["googleMapRequired"]}
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.googleMapIndex]["googleMapRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);

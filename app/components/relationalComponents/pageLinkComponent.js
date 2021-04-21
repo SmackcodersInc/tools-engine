@@ -242,7 +242,7 @@ export default class PageLinkComponent extends Component {
                                 type="checkbox" 
                                 id="pagelinkrequired" 
                                 name="pagelinkrequired" 
-                                value={this.context.displayComponents[this.props.pageLinkIndex]["pageLinkRequired"]}
+                                checked={this.context.displayComponents[this.props.pageLinkIndex]["pageLinkRequired"]}
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.pageLinkIndex]["pageLinkRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);

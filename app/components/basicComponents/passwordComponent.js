@@ -250,7 +250,7 @@ export default class PasswordComponent extends Component {
                                 className="mt-1 ml-2"
                                 id="passwordrequired" 
                                 name="passwordrequired" 
-                                value={this.context.displayComponents[this.props.passwordIndex]["passwordRequired"]}
+                                checked={this.context.displayComponents[this.props.passwordIndex]["passwordRequired"]}
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.passwordIndex]["passwordRequired"] = event.target.checked;
                                                     this.context.setDisplayComponents(this.context.displayComponents); 

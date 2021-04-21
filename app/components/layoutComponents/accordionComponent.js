@@ -182,7 +182,7 @@ export default class AccordionComponent extends Component {
                                 type="checkbox" 
                                 id="accordionrequired" 
                                 name="accordionrequired" 
-                                value={this.context.displayComponents[this.props.accordionIndex]["accordionRequired"]}
+                                checked={this.context.displayComponents[this.props.accordionIndex]["accordionRequired"]}
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.accordionIndex]["accordionRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);

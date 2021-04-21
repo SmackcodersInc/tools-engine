@@ -314,7 +314,7 @@ export default class GalleryComponent extends Component {
                                 className="mt-1 ml-2"
                                 id="galleryrequired" 
                                 name="galleryrequired" 
-                                value={this.context.displayComponents[this.props.galleryIndex]["galleryRequired"] } 
+                                checked={this.context.displayComponents[this.props.galleryIndex]["galleryRequired"] } 
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.galleryIndex]["galleryRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);

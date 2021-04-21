@@ -282,7 +282,7 @@ export default class OembedComponent extends Component {
                                 type="checkbox" 
                                 id="oEmbedrequired" 
                                 name="oEmbedrequired" 
-                                value={this.context.displayComponents[this.props.oEmbedIndex]["oEmbedRequired"]}
+                                checked={this.context.displayComponents[this.props.oEmbedIndex]["oEmbedRequired"]}
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.oEmbedIndex]["oEmbedRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);

@@ -344,7 +344,7 @@ export default class PostObjectComponent extends Component {
                                     type="checkbox" 
                                     id="postobjectrequired" 
                                     name="postobjectrequired" 
-                                    value={this.context.displayComponents[this.props.postObjectIndex]["postObjectRequired"]}
+                                    checked={this.context.displayComponents[this.props.postObjectIndex]["postObjectRequired"]}
                                     onClick={(event)=>{ 
                                                         this.context.displayComponents[this.props.postObjectIndex]["postObjectRequired"] = event.target.checked; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);

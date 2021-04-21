@@ -190,7 +190,7 @@ export default class MessageComponent extends Component {
                                 type="checkbox" 
                                 id="tabrequired" 
                                 name="tabrequired" 
-                                value={this.context.displayComponents[this.props.tabIndex]["tabRequired"]}
+                                checked={this.context.displayComponents[this.props.tabIndex]["tabRequired"]}
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.tabIndex]["tabRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);

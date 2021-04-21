@@ -314,7 +314,7 @@ export default class ImageComponent extends Component {
                                 className="mt-1 ml-2"
                                 id="imagerequired" 
                                 name="imagerequired" 
-                                value={this.context.displayComponents[this.props.imageIndex]["imageRequired"] } 
+                                checked={this.context.displayComponents[this.props.imageIndex]["imageRequired"] } 
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.imageIndex]["imageRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);

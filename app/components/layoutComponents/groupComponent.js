@@ -795,7 +795,7 @@ export default class GroupComponent extends Component {
                                 type="checkbox" 
                                 id="grouprequired" 
                                 name="grouprequired"
-                                value={this.context.displayComponents[this.props.groupFieldIndex]["groupRequired"]}
+                                checked={this.context.displayComponents[this.props.groupFieldIndex]["groupRequired"]}
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupRequired"] = event.target.checked;
                                                     this.context.setDisplayComponents(this.context.displayComponents); 

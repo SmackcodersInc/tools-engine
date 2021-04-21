@@ -302,7 +302,7 @@ export default class FileComponent extends Component {
                                 type="checkbox" 
                                 id="filerequired" 
                                 name="filerequired" 
-                                value={this.context.displayComponents[this.props.fileIndex]["fileRequired"]}
+                                checked={this.context.displayComponents[this.props.fileIndex]["fileRequired"]}
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.fileIndex]["fileRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);

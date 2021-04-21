@@ -181,7 +181,7 @@ export default class TimePickerComponent extends Component {
                                 type="checkbox" 
                                 id="timepickerrequired" 
                                 name="timepickerrequired" 
-                                value={this.context.displayComponents[this.props.timePickerIndex]["timePickerRequired"]}
+                                cheecked={this.context.displayComponents[this.props.timePickerIndex]["timePickerRequired"]}
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.timePickerIndex]["timePickerRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
