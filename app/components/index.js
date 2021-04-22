@@ -41,6 +41,7 @@ import GroupComponent from './layoutComponents/groupComponent.js';
 import RepeaterComponent from './layoutComponents/repeaterComponent.js';
 import LocationIndex from '../location/locationIndex.js';
 import SettingsIndex from '../settings/settingsIndex.js';
+import ReactTooltip from 'react-tooltip';
 
 const getItems = (count, offset = 0) =>
     Array.from({ length: count.length }, (v, k) => k).map(k => ({
@@ -155,11 +156,12 @@ export default class Index extends Component {
             showJqueryFields: false,
             showLayoutFields: false,
             showThemeCode: [],
-            
+            copyStatus: [],
             isPageRefresh: false,
             items: getItems(0),
             selected: getItems(["Text", "TextArea", "Wysiwyg", "Number"]),
-            selected1: getItems(["Email", "Image","Gallery"])
+            selected1: getItems(["Email", "Image","Gallery"]),
+            copied: "",
         }
     }
         id2List = {
@@ -3115,8 +3117,8 @@ export default class Index extends Component {
         catch (e) {
             console.log(e)
         }
-    }    
-
+    }
+    
     render() {
         return(             
             <div className="container body-container">
@@ -3306,7 +3308,8 @@ export default class Index extends Component {
                                     <LocationIndex/>
                                 </div>
                                 {(this.context.themeCode !== "") ?
-                                <div className="row flex-column border rounded mt-2">                               
+                                <div className="row flex-column border rounded mt-2"> 
+                                                           
                                     <div className="col-md-12 nopadding">
                                     <h5 className="text-center" style={{backgroundColor:"#00a699",color:"white"}}>Theme Code</h5>
                                     {/* <hr/> */}
@@ -3335,12 +3338,27 @@ export default class Index extends Component {
                                                                             }
                                                                 }
                                                     ></i> 
-                                                    : "" } 
+                                                    : "" }
+                                                    <ReactTooltip id='soclose'
+                                                        event = "click"
+                                                        getContent={(dataTip) => 
+                                                        <div style={{maxWidth: "150px"}}><p>{dataTip}</p></div> }
+                                                        effect='solid'
+                                                        delayHide={100}
+                                                        delayShow={500}
+                                                        delayUpdate={500}
+                                                        place={'right'}
+                                                        border={true}
+                                                        type={'dark'} >
+                                                    </ReactTooltip>        
+                                                    {/* <span style={{color: 'red', marginLeft: '190px'}}>{(this.state.copyStatus[index] === 'Copied') ? 'Copied.' : "Copy to clipboard" }</span> */}
                                                     <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1 float-right" 
-                                                        style={{cursor: "pointer", color: "##d4492a"}}
-                                                        onClick={(event) => { this.setState({copied: true}); navigator.clipboard.writeText(this.context.themeCode[themeCode]) }}
-                                                    ></i>    
-                                                </div>
+                                                            data-for='soclose' 
+                                                            data-tip={ 'Copied' }
+                                                            style={{cursor: "pointer", color: "##d4492a"}}
+                                                            onClick={(event) => { navigator.clipboard.writeText(this.context.themeCode[themeCode]) }}
+                                                    ></i>
+                                                    </div>
                                                 {(this.state.showThemeCode[index]) ?
                                                 <div className="col-md-12" style={{backgroundColor: "#f6f6f6"}}>
                                                     
