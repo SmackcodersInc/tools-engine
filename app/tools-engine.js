@@ -70,11 +70,8 @@ document.addEventListener('DOMContentLoaded', function() {
         );
     }
 
-    console.log("Divs", document.getElementsByTagName("div"));
     var divTagNames = document.getElementsByTagName("div");
     for(var i=0; i<divTagNames.length; i++) {
-        console.log("Div Tag Names", divTagNames[i].id.includes("tools-engine-"));
-    
         if(divTagNames[i].id.includes("tools-engine-add-group-fields")) {
             ReactDOM.render(
                 <div className='text-container'>
