@@ -30,7 +30,7 @@ class SmackThemeCode {
         }
 
         $get_fields = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE post_parent = $grp_id AND post_type = 'smack-field' ORDER BY menu_order ASC ", ARRAY_A);
-      
+        $i = 0;
         foreach($get_fields as $get_field){
             $get_content = $get_field['post_content'];
             $get_content_details = unserialize($get_content);
@@ -38,12 +38,14 @@ class SmackThemeCode {
             if($get_content_details['type'] == 'textfield' || $get_content_details['type'] == 'textarea' || $get_content_details['type'] == 'number' || $get_content_details['type'] == 'email' || $get_content_details['type'] == 'url' || $get_content_details['type'] == 'range' 
                 || $get_content_details['type'] == 'wysiwyg' || $get_content_details['type'] == 'oEmbed' || $get_content_details['type'] == 'radiobutton' || $get_content_details['type'] == 'buttongroup' || $get_content_details['type'] == 'datepicker' 
                 || $get_content_details['type'] == 'datetimepicker' || $get_content_details['type'] == 'timepicker' || $get_content_details['type'] == 'colorpicker'){
-
-                $field_code[$get_field['post_title']] = "<?php \Smackcoders\TOOLSENGINE\TEFunctions::".$the_function_name."( '" . $get_field['post_excerpt'] . "' ); ?>";
+                
+                $field_code[$i] -> theme_code_name = $get_field['post_title'];
+                $field_code[$i] -> theme_code = "<?php \Smackcoders\TOOLSENGINE\TEFunctions::".$the_function_name."( '" . $get_field['post_excerpt'] . "' ); ?>";
             }
 
             if($get_content_details['type'] == 'password'){
-                $field_code[$get_field['post_title']] = "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name."( '" . $get_field['post_excerpt'] . "' ); ?>";
+                $field_code[$i] -> theme_code_name = $get_field['post_title'];
+                $field_code[$i] -> theme_code = "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name."( '" . $get_field['post_excerpt'] . "' ); ?>";
             }
 
             if($get_content_details['type'] == 'image'){
@@ -66,7 +68,9 @@ class SmackThemeCode {
                     $image_code .= "    <?php echo wp_get_attachment_image( $". $get_field['post_excerpt']. ", $" ."size ); ?>\n";
                     $image_code .= "<?php endif; ?>";
                 }
-                $field_code[$get_field['post_title']] = $image_code;
+                // $field_code[$get_field['post_excerpt']] = $image_code;
+                $field_code[$i] -> theme_code_name = $get_field['post_title'];
+                $field_code[$i] -> theme_code = $image_code;
             }
 
             if($get_content_details['type'] == 'file'){
@@ -89,7 +93,9 @@ class SmackThemeCode {
                     $file_code .= "     <a href=\"<?php echo esc_url( $"."url ); ?>\">Download File</a>\n";
                     $file_code .= "<?php endif; ?>";
                 }
-                $field_code[$get_field['post_title']] = $file_code;
+                // $field_code[$get_field['post_excerpt']] = $file_code;
+                $field_code[$i] -> theme_code_name = $get_field['post_title'];
+                $field_code[$i] -> theme_code = $file_code;
             }
 
             if($get_content_details['type'] == 'select' || $get_content_details['type'] == 'checkbox'){
@@ -101,7 +107,9 @@ class SmackThemeCode {
                 $choice_code .= "   <?php endforeach; ?>\n";
                 $choice_code .= "<?php endif; ?>";
 
-                $field_code[$get_field['post_title']] = $choice_code;
+                // $field_code[$get_field['post_excerpt']] = $choice_code;
+                $field_code[$i] -> theme_code_name = $get_field['post_title'];
+                $field_code[$i] -> theme_code = $choice_code;
             }
 
             if($get_content_details['type'] == 'truefalse'){
@@ -112,7 +120,9 @@ class SmackThemeCode {
                 $truefalse_code .= "    <?php // echo 'false'; ?>\n"; 
                 $truefalse_code .= "<?php endif; ?>";
 
-                $field_code[$get_field['post_title']] = $truefalse_code;
+                // $field_code[$get_field['post_excerpt']] = $truefalse_code;
+                $field_code[$i] -> theme_code_name = $get_field['post_title'];
+                $field_code[$i] -> theme_code = $truefalse_code;
             }
 
             if($get_content_details['type'] == 'link'){
@@ -122,7 +132,9 @@ class SmackThemeCode {
                 $link_code .= "     <a href=\"<?php echo esc_url($". $get_field['post_excerpt'] ."['url'] ); ?>\" target=\"<?php echo esc_attr( $". $get_field['post_excerpt'] ."['target'] ); ?>\"><?php echo esc_html( ". $get_field['post_excerpt'] ."['title'] ); ?></a>\n";
                 $link_code .= "<?php endif; ?>";
 
-                $field_code[$get_field['post_title']] = $link_code;
+                // $field_code[$get_field['post_excerpt']] = $link_code;
+                $field_code[$i] -> theme_code_name = $get_field['post_title'];
+                $field_code[$i] -> theme_code = $link_code;
             }
 
             if($get_content_details['type'] == 'pagelink'){
@@ -132,7 +144,9 @@ class SmackThemeCode {
                 $pagelink_code .= "     <a href=\"<?php echo esc_url( $". $get_field['post_excerpt'] ."); ?>\"><?php echo esc_html( $". $get_field['post_excerpt'] ." ); ?></a>\n";
                 $pagelink_code .= "<?php endif; ?>";
 
-                $field_code[$get_field['post_title']] = $pagelink_code;
+                // $field_code[$get_field['post_excerpt']] = $pagelink_code;
+                $field_code[$i] -> theme_code_name = $get_field['post_title'];
+                $field_code[$i] -> theme_code = $pagelink_code;
             }
 
             if($get_content_details['type'] == 'user'){
@@ -165,7 +179,9 @@ class SmackThemeCode {
                     $user_code .= "<?php endif; ?>";
                 }
 
-                $field_code[$get_field['post_title']] = $user_code;
+                // $field_code[$get_field['post_excerpt']] = $user_code;
+                $field_code[$i] -> theme_code_name = $get_field['post_title'];
+                $field_code[$i] -> theme_code = $user_code;
             }
 
             if($get_content_details['type'] == 'taxonomy'){
@@ -201,7 +217,9 @@ class SmackThemeCode {
                     $taxonomy_code .= "     <?php endif; ?>";
                     $taxonomy_code .= "<?php endif; ?>";
                 }
-                $field_code[$get_field['post_title']] = $taxonomy_code;
+                // $field_code[$get_field['post_excerpt']] = $taxonomy_code;
+                $field_code[$i] -> theme_code_name = $get_field['post_title'];
+                $field_code[$i] -> theme_code = $taxonomy_code;
             }
 
             if($get_content_details['type'] == 'gallery'){
@@ -234,7 +252,9 @@ class SmackThemeCode {
                     $gallery_code .= "      <?php endforeach; ?>\n";
                     $gallery_code .= "<?php endif; ?>";
                 }
-                $field_code[$get_field['post_title']] = $gallery_code;
+                // $field_code[$get_field['post_excerpt']] = $gallery_code;
+                $field_code[$i] -> theme_code_name = $get_field['post_title'];
+                $field_code[$i] -> theme_code = $gallery_code;                
             }
 
             if($get_content_details['type'] == 'postobject' || $get_content_details['type'] == 'relationship'){
@@ -257,7 +277,9 @@ class SmackThemeCode {
                     $postobject_code .= "   <?php endforeach; ?>\n";
                     $postobject_code .= "<?php endif; ?>";
                 }
-                $field_code[$get_field['post_title']] = $postobject_code;
+                // $field_code[$get_field['post_excerpt']] = $postobject_code;
+                $field_code[$i] -> theme_code_name = $get_field['post_title'];
+                $field_code[$i] -> theme_code = $postobject_code; 
             }
 
             if($get_content_details['type'] == 'group'){
@@ -270,9 +292,12 @@ class SmackThemeCode {
                 }
             
                 $group_code .= "<?php endif; ?>";
-                $field_code[$get_field['post_title']] = $group_code;
+                // $field_code[$get_field['post_excerpt']] = $group_code;
+                $field_code[$i] -> theme_code_name = $get_field['post_title'];
+                $field_code[$i] -> theme_code = $group_code;
             }
-        }
+            $i = $i+ 1;
+        }      
         return $field_code;
     }
 }

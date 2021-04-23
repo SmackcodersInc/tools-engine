@@ -637,7 +637,7 @@ export default class Index extends Component {
                 this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName);
                 this.context.themeCode = response.data.code;
                 this.context.setThemeCode(this.context.themeCode);
-                (Object.keys(response.data.code)).map((code, index) => {
+                response.data.code.map((code, index) => {
                     this.state.showThemeCode.push(false);
                 })
                 this.setState({showThemeCode: this.state.showThemeCode});
@@ -3084,12 +3084,12 @@ export default class Index extends Component {
                                     <div className="col-md-12 nopadding">
                                     <h5 className="text-center" style={{backgroundColor:"#00a699",color:"white"}}>Theme Code</h5>
                                     {/* <hr/> */}
-                                    <div className = {`${(Object.keys(this.context.themeCode).length < 2) ? `scroll-theme-code-low` : `scroll-theme-code-actual`}`}>
-                                    {Object.keys(this.context.themeCode).map((themeCode, index) => {
+                                    <div className = {`${(this.context.themeCode.length < 2) ? `scroll-theme-code-low` : `scroll-theme-code-actual`}`}>
+                                    {this.context.themeCode.map((themeCode, index) => {
                                         return(
                                             <div className="row col-md-12 nopadding">
                                                 <div className="col-md-12 justify-content-between" style={{backgroundColor: (index % 2 == 0) ? "white" : "#cce2e0"}}>
-                                                    <h2 className="float-left">{themeCode}</h2>                                                                                              
+                                                    <h2 className="float-left">{themeCode.theme_code_name}</h2>                                                                                              
                                                     {(!this.state.showThemeCode[index]) ? 
                                                     <i class="fa fa-caret-down float-right fa-lg px-2 py-2 mx-1 my-1"
                                                         aria-hidden="true" 
@@ -3125,15 +3125,15 @@ export default class Index extends Component {
                                                     {/* <span style={{color: 'red', marginLeft: '190px'}}>{(this.state.copyStatus[index] === 'Copied') ? 'Copied.' : "Copy to clipboard" }</span> */}
                                                     <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1 float-right" 
                                                             data-for='soclose' 
-                                                            data-tip={ 'Copied' }
+                                                            data-tip='Copied'
                                                             style={{cursor: "pointer", color: "##d4492a"}}
-                                                            onClick={(event) => { navigator.clipboard.writeText(this.context.themeCode[themeCode]) }}
+                                                            onClick={(event) => { navigator.clipboard.writeText(themeCode.theme_code) }}
                                                     ></i>
                                                     </div>
                                                 {(this.state.showThemeCode[index]) ?
                                                 <div className="col-md-12" style={{backgroundColor: "#f6f6f6"}}>
                                                     
-                                                    {this.context.themeCode[themeCode].split("\n").map((codeLine,key) => {
+                                                    {themeCode.theme_code.split("\n").map((codeLine,key) => {
                                                             return(                                                                
                                                                 <div className="ml-2 d-flex"key={key}>
                                                                     <div className="ml-2 mr-2">
