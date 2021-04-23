@@ -9,6 +9,7 @@ export default class TextComponent extends Component {
         this.state = {
             textFieldData: JSON.parse(this.props.textFieldParams),
         }    
+        
     }
 
     componentDidUpdate(prevProps){

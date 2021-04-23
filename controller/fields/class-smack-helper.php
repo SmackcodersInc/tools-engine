@@ -246,22 +246,22 @@ class SmackFieldHelper
 		}
 
 		if($field['type'] == 'textfield'){
-			$field_result = self::$smackTextInst->render_text_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $field['required'], 'false', $smack_field_prepend, $smack_field_append, $page_type, $source );
+			$field_result = self::$smackTextInst->render_text_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $field['required'], 'false', $smack_field_placeholder, $smack_field_prepend, $smack_field_append, $page_type, $source );
 		}
 		if($field['type'] == 'textarea'){
-			$field_result = self::$smackTextareaInst->render_textarea_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+			$field_result = self::$smackTextareaInst->render_textarea_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $smack_field_placeholder, $page_type, $source);
 		}
 		if($field['type'] =='number'){
-			$field_result = self::$smackNumberInst->render_number_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $smack_field_prepend, $smack_field_append, $page_type, $source);
+			$field_result = self::$smackNumberInst->render_number_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $smack_field_placeholder, $smack_field_prepend, $smack_field_append, $page_type, $source);
 		}
 		if($field['type'] == 'range'){
 			$field_result = self::$smackRangeInst->render_range_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $smack_field_prepend, $smack_field_append, $page_type, $source);
 		}
 		if($field['type'] == 'email'){
-			$field_result = self::$smackEmailInst->render_email_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $smack_field_prepend, $smack_field_append, $page_type, $source);
+			$field_result = self::$smackEmailInst->render_email_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $smack_field_placeholder, $smack_field_prepend, $smack_field_append, $page_type, $source);
 		}
 		if($field['type'] == 'url'){
-			$field_result = self::$smackUrlInst->render_url_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+			$field_result = self::$smackUrlInst->render_url_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $smack_field_placeholder, $page_type, $source);
 		}
 		if($field['type'] == 'password'){
 			$field_result = self::$smackPasswordInst->render_password_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $smack_field_placeholder, $smack_field_prepend, $smack_field_append, $page_type, $source);

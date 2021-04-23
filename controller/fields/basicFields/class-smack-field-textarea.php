@@ -22,7 +22,7 @@ class SmackFieldTextarea
 		return self::$instance;
 	}
 
-	public function render_textarea_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
+	public function render_textarea_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_placeholder, $page_type, $source){
 		$textarea_id = "tools-engine-" . $field['field_index'];
 		$character_limit = $field['character_limit'];
 		$rows = $field['rows'];
@@ -32,6 +32,7 @@ class SmackFieldTextarea
 			'field_label' => $smack_field_label,
 			'field_value' => $smack_field_value,
 			'field_instructions' => $smack_field_instructions,
+			'field_placeholder' => $smack_field_placeholder,
 			'field_rows' => $rows,
 			'field_limit' => $character_limit,
 			'field_pagetype' => $page_type,
