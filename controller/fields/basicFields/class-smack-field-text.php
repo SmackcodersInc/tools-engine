@@ -22,7 +22,7 @@ class SmackFieldText
 		return self::$instance;
 	}
 
-	public function render_text_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $is_required, $required_message, $smack_field_prepend, $smack_field_append, $page_type, $source){
+	public function render_text_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $is_required, $required_message,$smack_field_placeholder,$smack_field_prepend, $smack_field_append, $page_type, $source){
 	
 		$text_id = "tools-engine-" . $field['field_index'];
 		$character_limit = $field['maxlength'];
@@ -34,6 +34,7 @@ class SmackFieldText
 			'field_instructions' => $smack_field_instructions,
 			'field_required' => $is_required,
 			'field_required_alert' => $required_message,
+			'field_placeholder' => $smack_field_placeholder,
 			'field_prepend' => $smack_field_prepend,
 			'field_append' => $smack_field_append,
 			'field_pagetype' => $page_type,
