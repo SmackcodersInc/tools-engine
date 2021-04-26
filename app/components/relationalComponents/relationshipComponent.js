@@ -122,7 +122,7 @@ export default class RelationshipComponent extends Component {
         if(this.state.deletedCustomFieldStatus) {
             var formData = new FormData();
             formData.set('action', 'smack_delete_field');
-            formData.set('group_name', this.context.addNewFieldGroupName);
+            formData.set('group_name', this.context.addNewFieldGroupPostName);
             formData.set('field_name', fieldName);
             try {
                 const response = await axios({

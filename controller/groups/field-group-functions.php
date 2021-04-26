@@ -322,7 +322,9 @@ class FieldGroup
 		if($action=='edit'){
 			$result['success']=true;
 		}
-		$fieldgrp_title=$wpdb->get_results("SELECT post_title from {$wpdb->prefix}posts where ID=$id");
+		$fieldgrp_details['post_title']=$wpdb->get_results("SELECT post_title from {$wpdb->prefix}posts where ID=$id");
+		$fieldgrp_details['post_name']=$wpdb->get_results("SELECT post_name from {$wpdb->prefix}posts where ID=$id");
+		error_log(print_r(array('Field Group Details' =>  $fieldgrp_details), true), 3, '/var/log/error.log');
 	
 		$fieldGroup = self::$instance->getFieldGroup($id);
 		$fields = self::$fieldInst->getFields($fieldGroup);
@@ -355,7 +357,7 @@ class FieldGroup
 			$active_status = 'Draft';
 		}
 
-		$result['post_title']=$fieldgrp_title;
+		$result['post_title']=$fieldgrp_details;
 		$result['fields'] = $fields;
 		$result['location'] = $fieldGroup['location'];
 		// $result['active']=$fieldGroup['active'];
@@ -611,8 +613,8 @@ class FieldGroup
 		global $wpdb;
 		$group_name = sanitize_text_field($_POST['group_name']);
 		$field_name = sanitize_text_field($_POST['field_name']);
-	
-		$get_group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'tools-engine' AND post_title = '$group_name' ");
+		
+		$get_group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'tools-engine' AND post_name = '$group_name' ");
 		$get_field_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_group_id AND post_name = '$field_name' ");
 		wp_delete_post($get_field_id);
 
