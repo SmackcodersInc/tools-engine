@@ -115,6 +115,7 @@ class FieldGroup
 			$missing_array = [];
 			foreach($field as $field_key => $field_value){
 				foreach($field_value as $field_per_value){
+					error_log(print_r(array('Field Per Value' =>  $field_per_value), true), 3, '/var/log/error.log');
 					if(empty($field_per_value[3]['label'])){
 						array_push($missing_array, $field_per_value[5]['type']);
 					}
@@ -324,8 +325,7 @@ class FieldGroup
 		}
 		$fieldgrp_details['post_title']=$wpdb->get_results("SELECT post_title from {$wpdb->prefix}posts where ID=$id");
 		$fieldgrp_details['post_name']=$wpdb->get_results("SELECT post_name from {$wpdb->prefix}posts where ID=$id");
-		error_log(print_r(array('Field Group Details' =>  $fieldgrp_details), true), 3, '/var/log/error.log');
-	
+			
 		$fieldGroup = self::$instance->getFieldGroup($id);
 		$fields = self::$fieldInst->getFields($fieldGroup);
 	
