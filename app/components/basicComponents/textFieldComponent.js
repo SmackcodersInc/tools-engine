@@ -45,8 +45,7 @@ export default class TextFieldComponent extends Component {
                     console.log("Exception", e);
                 }
             }
-        }
-        
+        }        
     }
 
     async deleteSubGroupCustomFields(deletedFieldIndex, fieldName, groupIndex) {
