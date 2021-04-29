@@ -28,6 +28,13 @@ class SmackFieldImage
 	
 	
 		global $wpdb;
+		$default_allowed_file_type = array();
+		$default_allowed_file_type[0]["label"] = 'jpg|jpeg|jpe';
+		$default_allowed_file_type[0]["value"]= 'image/jpeg';
+		$default_allowed_file_type[1]["label"] = 'png';
+		$default_allowed_file_type[1]["value"]= 'image/png';
+    	$default_allowed_file_type[2]["label"] = 'gif';
+		$default_allowed_file_type[2]["value"]= 'image/gif';
 		if(!empty($smack_field_value)){
 			$get_image_url = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $smack_field_value");
 		}else{
@@ -62,6 +69,22 @@ class SmackFieldImage
 		
 		$image_file_types = '';
 		if(!empty($field['allowed_file_types'])){
+			$allowed_file_types = array();
+			for($i = 0; $i < sizeof($default_allowed_file_type); $i++) {			
+				$count = 0;
+				for($j = 0; $j < sizeof($field['allowed_file_types']); $j++) {			
+					if($default_allowed_file_type[$i]['value'] === $field['allowed_file_types'][$j]['value'] ) {
+						$count = $count + 1;						
+					}
+				}
+				if($count > 0) {
+					array_push($allowed_file_types, $default_allowed_file_type[$i]);
+				}
+			}
+			for($i = 0; $i < sizeof($field['allowed_file_types']); $i++) {
+				$allowed_types[$allowed_file_types[$i]['label']] = $allowed_file_types[$i]['value'];
+			} 
+			update_option('wp_smack_restricted_file_types', $allowed_types);
 			$image_file_types = array_column($field['allowed_file_types'], 'value');
 			$image_file_types = implode(',', $image_file_types); 
 		}
