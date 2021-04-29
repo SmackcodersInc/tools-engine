@@ -78,10 +78,13 @@ export default class GalleryComponent extends Component {
         
         // console.log('Gallery Field Data', test.state.galleryFieldData);
         console.log('value', test.state.galleryFieldData.field_value);
+        console.log('allowed file types', test.state.galleryFieldData.file_types);
         var attachmentIds = test.state.galleryFieldData.field_value !== undefined ? test.state.galleryFieldData.field_value : [];
         var attachmentUrl = test.state.galleryFieldData.field_value !== undefined ? test.state.galleryFieldData.field_value : [];
         var postNotInArray = (test.state.galleryFieldData.field_value.length > 0) ? test.state.galleryFieldData.field_value : [];
-        var imageType = ["image/jpg", "image/png"];
+        // var imageType = ["image/jpg", "image/png"];
+        var imageTypes = test.state.galleryFieldData.file_types.split(',');
+        console.log("Image Type", imageTypes);
         console.log("Post Not In Array", postNotInArray);
         event.preventDefault()
 
@@ -99,10 +102,15 @@ export default class GalleryComponent extends Component {
                 frame: 'post',
                 library: {
                     // type: test.state.galleryFieldData.file_types,
-                    type: 'image',
+                    // type: 'image/png',
+                    type: imageTypes.map((imageType) => { return imageType}),
                     post__not_in: test.state.galleryFieldData.field_value.map((excludeIds) => { return excludeIds }),
                     // post__not_in: (test.state.galleryFieldData.field_value.length > 0) ? test.state.galleryFieldData.field_value : []
                 },
+                uploader: {
+                    // type: 'image/png'
+                    type: imageTypes.map((imageType) => { return imageType}),
+                }
             }
             test.setState({wpMediaOptions: test.state.wpMediaOptions, galleryFrame: test.state.galleryFrame})
             test.state.galleryFrame = wp.media(test.state.wpMediaOptions);
@@ -123,10 +131,15 @@ export default class GalleryComponent extends Component {
                 multiple: true, // Set to true to allow multiple files to be selected 
                 library: {
                     // type: test.state.galleryFieldData.file_types,
-                    type: 'image',
+                    // type: 'image/png',
+                    type: imageTypes.map((imageType) => { return imageType}),
                     exclude: test.state.galleryFieldData.field_value.map((excludeIds) => { return excludeIds }),
                     // post__not_in: (test.state.galleryFieldData.field_value.length > 0) ? test.state.galleryFieldData.field_value : []
                 },
+                uploader: {
+                    // type: 'image/png'
+                    type: imageTypes.map((imageType) => { return imageType}),
+                }
             }
         console.log("WP Media Options", test.state.wpMediaOptions);
         test.setState({wpMediaOptions: test.state.wpMediaOptions, galleryFrame: test.state.galleryFrame});

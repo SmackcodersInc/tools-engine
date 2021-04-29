@@ -457,7 +457,7 @@ class LocationRule
 		foreach( $mimes as $type => $mime ) {
 			$choices[ $mime ] = "$type ($mime)";
 		}
-		
+				
 		$attachment=self::$instance->getPostLabel($choices);
 		$attachmentlist=self::$instance->labelNameFormat($attachment);
 		echo wp_json_encode($attachmentlist);

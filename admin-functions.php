@@ -48,10 +48,14 @@ class Admin
 		add_action('admin_menu', array($this,'addpluginAdminmenu'));
 		add_action('current_screen',array(self::$instance, 'current_screen'));
 		add_action('admin_enqueue_scripts',array($this,'enqueueAdminScripts'));
-
+		add_filter('upload_mimes', function( $types ) {
+			$types = get_option('wp_smack_restricted_file_types');
+			return $types;
+		});
 		add_filter('manage_edit-tools-engine_columns',			array(self::$instance, 'smack_group_columns'), 10, 1);
-		add_action('manage_tools-engine_posts_custom_column',	array(self::$instance, 'smack_group_columns_html'), 10, 2);
+		add_action('manage_tools-engine_posts_custom_column',	array(self::$instance, 'smack_group_columns_html'), 10, 2);		
 	}
+	
 
 	/**
 	 * Register new post types
@@ -184,6 +188,7 @@ class Admin
 		remove_meta_box( 'metabox_id', 'post_type', 'default_position' );
 	}
 
+	
 	function hide_publish_metabox() {
 		$post_types = get_post_types( '', 'names' );
 	

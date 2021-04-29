@@ -15,7 +15,7 @@ class SmackFieldGallery
 {
 	protected static $instance = null;
 	protected static $helperInst = null;
-
+	
 	public static function getInstance() {
 		if ( null == self::$instance ) {
 			self::$instance = new self;
@@ -26,7 +26,15 @@ class SmackFieldGallery
 
 	public function render_gallery_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
 		global $wpdb;
-
+		$default_allowed_file_type = array();
+		$default_allowed_file_type[0]["label"] = 'jpg|jpeg|jpe';
+		$default_allowed_file_type[0]["value"]= 'image/jpeg';
+		$default_allowed_file_type[1]["label"] = 'png';
+		$default_allowed_file_type[1]["value"]= 'image/png';
+    	$default_allowed_file_type[2]["label"] = 'gif';
+		$default_allowed_file_type[2]["value"]= 'image/gif';
+		$attachment_ids[2]['attach_id'] = 'test2';
+		
 		if(!empty($field['preview_size']['value'])){
 			if($field['preview_size']['value'] == 'thumbnail'){
 				$gallery_width = $gallery_height = '150px';
@@ -54,11 +62,28 @@ class SmackFieldGallery
 		}
 
 		$gallery_file_types = '';
+		
 		if(!empty($field['allowed_file_types'])){
+			$allowed_file_types = array();
+			for($i = 0; $i < sizeof($default_allowed_file_type); $i++) {			
+				$count = 0;
+				for($j = 0; $j < sizeof($field['allowed_file_types']); $j++) {			
+					if($default_allowed_file_type[$i]['value'] === $field['allowed_file_types'][$j]['value'] ) {
+						$count = $count + 1;						
+					}
+				}
+				if($count > 0) {
+					array_push($allowed_file_types, $default_allowed_file_type[$i]);
+				}
+			}
+			for($i = 0; $i < sizeof($field['allowed_file_types']); $i++) {
+				$allowed_types[$allowed_file_types[$i]['label']] = $allowed_file_types[$i]['value'];
+			} 
+			update_option('wp_smack_restricted_file_types', $allowed_types);
 			$gallery_file_types = array_column($field['allowed_file_types'], 'value');
-			$gallery_file_types = implode(',', $gallery_file_types); 
+			$gallery_file_types = implode(',', $gallery_file_types);
 		}
-
+		
 		if(!empty($smack_field_value)){
 			$field_values = explode(',', $smack_field_value);
 			$get_gallery_url = [];
