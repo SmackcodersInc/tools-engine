@@ -111,11 +111,10 @@ class FieldGroup
 			$fields = wp_kses_post($_POST['ultimate_smack_fields']);
 			$field = str_replace( "\\", "", $fields );
 			$field = json_decode( $field, true );
-			
+			error_log(print_r(array('Fields' => $field), true), 3, '/var/log/error.log');
 			$missing_array = [];
 			foreach($field as $field_key => $field_value){
 				foreach($field_value as $field_per_value){
-					error_log(print_r(array('Field Per Value' =>  $field_per_value), true), 3, '/var/log/error.log');
 					if(empty($field_per_value[3]['label'])){
 						array_push($missing_array, $field_per_value[5]['type']);
 					}

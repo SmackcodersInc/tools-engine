@@ -54,6 +54,28 @@ class Admin
 		});
 		add_filter('manage_edit-tools-engine_columns',			array(self::$instance, 'smack_group_columns'), 10, 1);
 		add_action('manage_tools-engine_posts_custom_column',	array(self::$instance, 'smack_group_columns_html'), 10, 2);		
+		// add_action( 'save_post',    array( $this, 'saveCustomFields' ));
+	}
+
+	public function saveCustomFields( $postID )
+	{
+		$keys = array_keys($_POST);
+		for($i =0; $i < sizeof($keys); $i++) {
+			if(strrchr($keys[$i], 'wp-smack') === $keys[$i]) {				
+			}
+		
+		}
+
+    // // ...
+	// 	if( filter_var( $_POST[ self::PREFIX . 'zIndex'], FILTER_VALIDATE_INT ) === FALSE )
+	// 	{
+	// 		update_post_meta( $post->ID, self::PREFIX . 'zIndex', 0 );
+	// 		$this->enqueueMessage( 'The stacking order has to be an integer.', 'error' );
+	// 	}   
+	// 	else
+	// 		update_post_meta( $post->ID, self::PREFIX . 'zIndex', $_POST[ self::PREFIX . 'zIndex'] );
+
+	// 	// ...
 	}
 	
 
