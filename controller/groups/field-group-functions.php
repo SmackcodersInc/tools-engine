@@ -111,12 +111,24 @@ class FieldGroup
 			$fields = wp_kses_post($_POST['ultimate_smack_fields']);
 			$field = str_replace( "\\", "", $fields );
 			$field = json_decode( $field, true );
-			error_log(print_r(array('Fields' => $field), true), 3, '/var/log/error.log');
 			$missing_array = [];
 			foreach($field as $field_key => $field_value){
 				foreach($field_value as $field_per_value){
 					if(empty($field_per_value[3]['label'])){
 						array_push($missing_array, $field_per_value[5]['type']);
+					}
+			/** For Repeater Field */		
+					if($field_per_value[5]['type'] == 'repeater') {
+						if(!empty($field_per_value[8]['sub_fields'])){
+							foreach($field_per_value[8]['sub_fields'] as $sub_index => $sub_data){
+								foreach($sub_data as $key => $field_data){
+									if(empty($field_data[3]['label'])){
+										$rep_missing = 'rep_'. $field_data[5]['type'];
+										array_push($missing_array,$rep_missing);
+									}
+								}
+							}
+						}
 					}
 				}
 			}
@@ -125,7 +137,7 @@ class FieldGroup
 				$missing_fields = implode(',', $missing_array);
 				$missing_field = rtrim($missing_fields, ',');
 				$response['success'] = false;
-				$response['message'] = "Field name is mandatory for ". $missing_field . "field";
+				$response['message'] = "Field name is mandatory for ". $missing_field . " field";
 				echo wp_json_encode($response);
 				wp_die();	
 			}
