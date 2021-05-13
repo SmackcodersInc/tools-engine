@@ -56,7 +56,6 @@ class FieldGroup
 
 	public static function postSave($post_id){
 		global $wpdb;
-
 		if(sanitize_text_field($_POST['active']) == 'Delete'){
 			$group_name = sanitize_text_field($_POST['field_group_name']);
 			$get_group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'tools-engine' AND post_title = '$group_name' ");
@@ -117,6 +116,19 @@ class FieldGroup
 					if(empty($field_per_value[3]['label'])){
 						array_push($missing_array, $field_per_value[5]['type']);
 					}
+			/** For Repeater Field */		
+					if($field_per_value[5]['type'] == 'repeater') {
+						if(!empty($field_per_value[8]['sub_fields'])){
+							foreach($field_per_value[8]['sub_fields'] as $sub_index => $sub_data){
+								foreach($sub_data as $key => $field_data){
+									if(empty($field_data[3]['label'])){
+										$rep_missing = 'rep_'. $field_data[5]['type'];
+										array_push($missing_array,$rep_missing);
+									}
+								}
+							}
+						}
+					}
 				}
 			}
 			
@@ -124,7 +136,7 @@ class FieldGroup
 				$missing_fields = implode(',', $missing_array);
 				$missing_field = rtrim($missing_fields, ',');
 				$response['success'] = false;
-				$response['message'] = "Field name is mandatory for ". $missing_field . "field";
+				$response['message'] = "Field name is mandatory for ". $missing_field . " field";
 				echo wp_json_encode($response);
 				wp_die();	
 			}
@@ -314,7 +326,6 @@ class FieldGroup
 	}
 
     public static function editAction(){
-
 		$id = intval($_POST['post_id']);
 		$action = sanitize_text_field($_POST['action_type']);
 		global $wpdb;
@@ -326,7 +337,6 @@ class FieldGroup
 			
 		$fieldGroup = self::$instance->getFieldGroup($id);
 		$fields = self::$fieldInst->getFields($fieldGroup);
-	
 		if($fieldGroup['type_rule'] == 'advanced'){
 			// added code to change term id to term name
 			foreach($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
@@ -611,11 +621,19 @@ class FieldGroup
 		global $wpdb;
 		$group_name = sanitize_text_field($_POST['group_name']);
 		$field_name = sanitize_text_field($_POST['field_name']);
-		
 		$get_group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'tools-engine' AND post_name = '$group_name' ");
 		$get_field_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_group_id AND post_name = '$field_name' ");
+		if($_POST['field_type'] == 'repeater') {
+			$sub_field_id = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_field_id ");
+			if(!empty($sub_field_id)){
+				foreach($sub_field_id as $sub_field => $id){
+					$id = 	json_decode(json_encode($id), true);
+					$id = intval($id['ID']);		
+					wp_delete_post($id);
+				}
+			}
+		}
 		wp_delete_post($get_field_id);
-
 		$result['success'] = true;
 		echo wp_json_encode($result);
 		wp_die();
@@ -628,9 +646,9 @@ class FieldGroup
 		$group_name = sanitize_text_field($_POST['group_name']);
 		$field_name = sanitize_text_field($_POST['field_name']);
 	
-		$get_parent_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'tools-engine' AND post_title = '$parent_group_name' ");
-		$get_group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_name = '$group_name' AND post_parent = $get_parent_id ");
-		$get_field_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_name = '$field_name' AND post_parent = $get_group_id ");
+		$get_group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'tools-engine' AND post_title = '$parent_group_name' ");
+		$get_rep_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_name = '$group_name' AND post_parent = $get_group_id ");
+		$get_field_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_name = '$field_name' AND post_parent = $get_rep_id ");
 		wp_delete_post($get_field_id);
 
 		$result['success'] = true;
