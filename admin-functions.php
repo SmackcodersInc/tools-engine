@@ -48,6 +48,10 @@ class Admin
 		add_action('admin_menu', array($this,'addpluginAdminmenu'));
 		add_action('current_screen',array(self::$instance, 'current_screen'));
 		add_action('admin_enqueue_scripts',array($this,'enqueueAdminScripts'));
+		if ( ! class_exists( '_WP_Editors', false ) ) {
+			require( ABSPATH . WPINC . '/class-wp-editor.php' );
+		}
+		add_action( 'admin_print_footer_scripts', array( '_WP_Editors', 'print_default_editor_scripts' ) );
 		add_filter('upload_mimes', function( $types ) {
 			$types = get_option('wp_smack_restricted_file_types');
 			return $types;
@@ -235,6 +239,7 @@ class Admin
 	 * Admin Scripts
 	 */
 	public function enqueueAdminScripts(){
+		wp_enqueue_editor();
 		if(!isset($this->pluginScreenHookSuffix)){
 			return;
 		}
@@ -289,6 +294,7 @@ class Admin
 		}
 		
 		$acceptable_screens_arr = array_merge($acceptable_screens, $posttype);
+		
 	
 		if($this->pluginScreenHookSuffix == $screen->id || in_array($screen->id, $acceptable_screens_arr) ){
 			wp_register_script(self::$plugin->getPluginSlug() . 'jquery-ui-js', plugins_url('assets/js/deps/jquery-ui.min.js', __FILE__), array('jquery'));

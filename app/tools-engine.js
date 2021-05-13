@@ -730,11 +730,12 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <WysiwygComponent 
-                            wysiwygFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
-                            wysiwygFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                            wysiwygFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
-                            wysiwygFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
-                            wysiwygFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                            // wysiwygFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
+                            // wysiwygFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                            // wysiwygFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                            // wysiwygFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                            // wysiwygFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                            wysiwygFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
                         />
                     </AppProvider>
                             

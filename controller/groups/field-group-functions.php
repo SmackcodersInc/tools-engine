@@ -111,7 +111,6 @@ class FieldGroup
 			$fields = wp_kses_post($_POST['ultimate_smack_fields']);
 			$field = str_replace( "\\", "", $fields );
 			$field = json_decode( $field, true );
-			error_log(print_r(array('Fields' => $field), true), 3, '/var/log/error.log');
 			$missing_array = [];
 			foreach($field as $field_key => $field_value){
 				foreach($field_value as $field_per_value){
@@ -215,8 +214,8 @@ class FieldGroup
 			}	
 		}
 		
-		//$check_for_existing_required_fields = get_option('wp_smack_required_fields');
-		//update_option('wp_smack_required_fields', $required_fields);
+		// $check_for_existing_required_fields = get_option('wp_smack_required_fields');
+		update_option('wp_smack_required_fields', $required_fields);
 	
 		$field_grp_array = [];
 		$field_grp_array['title'] = $grp['title'];

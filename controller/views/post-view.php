@@ -1000,30 +1000,44 @@ class PostView
 			$post_id = intval($_POST['ID']);
 		}
 
-		// if(self::$instance->checkRequiredFields($post_id, 'post')){
-		// 	return;
-		// }
+		
 		
 		self::$instance->saveFieldsMeta($post_id, 'post');
+		// self::$instamce->checkRequiredFields();
+
+		if(self::$instance->checkRequiredFields($post_id, 'post')){
+			return;
+		}
 	}
 
 	public function checkRequiredFields(){
-		$get_required_fields = get_option('wp_smack_required_fields');
-
-		$smack_required_fields_missing = [];
-		foreach($get_required_fields as $required_fields){
-			if(empty($_POST[$required_fields])){
-				array_push($smack_required_fields_missing, $required_fields);
-				$has_error = 'true';
+		if(!empty($_POST)) {
+			$get_required_fields = get_option('wp_smack_required_fields');
+			// error_log(print_r(array('Post' => $_POST), true), 3, '/var/log/error.log');
+			// error_log(print_r(array('Required Fields' => $get_required_fields), true), 3, '/var/log/error.log');
+			for($i =0; $i < sizeof($get_required_fields); $i++) {
+				// error_log(print_r(array('Required Field Names' => $_POST[$get_required_fields[$i]]), true), 3, '/var/log/error.log');
+				// ($_POST[$get_required_fields[$i]] == "") ? wp_die($message, 'Error - Missing Rquired Field!') : "";
+				if($_POST[$get_required_fields[$i]] === "") {
+					// error_log(print_r(array('Inside Alert' => $_POST[$get_required_fields[$i]]), true), 3, '/var/log/error.log');
+					echo "<script type='text/javascript'>alert('Missing Rquired Field');</script>";
+				}
 			}
 		}
-		update_option('wp_smack_required_fields_missing', $smack_required_fields_missing);
-		if($has_error == 'true'){
-			return true;
-		}
-		else{
-			return false;
-		}
+		// $smack_required_fields_missing = [];
+		// foreach($get_required_fields as $required_fields){
+		// 	if(empty($_POST[$required_fields])){
+		// 		array_push($smack_required_fields_missing, $required_fields);
+		// 		$has_error = 'true';
+		// 	}
+		// }
+		// update_option('wp_smack_required_fields_missing', $smack_required_fields_missing);
+		// if($has_error == 'true'){
+		// 	return true;
+		// }
+		// else{
+		// 	return false;
+		// }
 	}
 
 	public function saveFieldsMeta($post_id, $type){
