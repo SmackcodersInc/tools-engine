@@ -520,6 +520,11 @@ export default class Index extends Component {
         document.getElementById("postbox-container-2").style.width = "135%";
     }
 
+    copyThemeCode(themeCode){
+        console.log("Clicked Copy Icon", themeCode); 
+        navigator.clipboard.writeText(themeCode)
+    }
+
     async getPostTypes() {
         var formData = new FormData();        
         formData.set("action", "basicRulePosttype");
@@ -2891,6 +2896,9 @@ export default class Index extends Component {
     }
     
     render() {
+        const _afterShow = () => {
+            console.log("after show");
+        };
         return(             
             <div className="container body-container">
                 <div className="row d-flex mt-3" id="fieldgrouptitle">                    
@@ -3110,6 +3118,16 @@ export default class Index extends Component {
                                                                 }
                                                     ></i> 
                                                     : "" }
+                                                         
+                                                    {/* <span style={{color: 'red', marginLeft: '190px'}}>{(this.state.copyStatus[index] === 'Copied') ? 'Copied.' : "Copy to clipboard" }</span> */}
+                                                    <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1 float-right"
+                                                            onClick={(event) => { navigator.clipboard.writeText(themeCode.theme_code) }} 
+                                                            data-for='soclose' 
+                                                            data-tip='Copied'
+                                                            data-event={"click"}
+                                                            data-iscapture={true}
+                                                            style={{cursor: "pointer", color: "##d4492a"}}                                                            
+                                                    ></i>
                                                     <ReactTooltip id='soclose'
                                                         event = "click"
                                                         getContent={(dataTip) => 
@@ -3120,16 +3138,9 @@ export default class Index extends Component {
                                                         delayUpdate={500}
                                                         place={'right'}
                                                         border={true}
-                                                        type={'dark'} >
-                                                    </ReactTooltip>        
-                                                    {/* <span style={{color: 'red', marginLeft: '190px'}}>{(this.state.copyStatus[index] === 'Copied') ? 'Copied.' : "Copy to clipboard" }</span> */}
-                                                    <i className="fa fa-clone float-right fa-lg px-2 py-2 mx-1 my-1 float-right" 
-                                                            data-for='soclose' 
-                                                            data-tip='Copied'
-                                                            style={{cursor: "pointer", color: "##d4492a"}}
-                                                            onClick={(event) => { navigator.clipboard.writeText(themeCode.theme_code) }}
-                                                    ></i>
-                                                    </div>
+                                                        type={'dark'} >                                                        
+                                                    </ReactTooltip>                                                     
+                                                </div>
                                                 {(this.state.showThemeCode[index]) ?
                                                 <div className="col-md-12" style={{backgroundColor: "#f6f6f6"}}>
                                                     
