@@ -41,6 +41,7 @@ export default class MessageComponent extends Component {
                 formData.set('action', 'smack_delete_field');
                 formData.set('group_name', this.context.addNewFieldGroupPostName);
                 formData.set('field_name', fieldName);
+                formData.set('type', 'message');
                 try {
                     const response = await axios({
                         method: 'post',

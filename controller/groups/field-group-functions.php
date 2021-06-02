@@ -624,7 +624,12 @@ class FieldGroup
 		$group_name = sanitize_text_field($_POST['group_name']);
 		$field_name = sanitize_text_field($_POST['field_name']);
 		$get_group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'tools-engine' AND post_name = '$group_name' ");
-		$get_field_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_group_id AND post_name = '$field_name' ");
+		if(array_key_exists('type', $_POST) && $_POST == 'message') {
+			$get_field_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_group_id AND post_title = '$field_name' ");
+		}
+		else {
+			$get_field_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_group_id AND post_name = '$field_name' ");
+		}
 		if($_POST['field_type'] == 'repeater') {
 			$sub_field_id = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_field_id ");
 			if(!empty($sub_field_id)){

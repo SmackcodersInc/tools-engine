@@ -2023,7 +2023,7 @@ export default class ModalComponent extends Component {
             if(response.status === 200 && response.data.success) {
                 console.log("Response of Modal Publish", response);
                 this.setState({showModal: false});
-                // window.location.reload();
+                window.location.reload();
             }
         }
         catch(e) {
