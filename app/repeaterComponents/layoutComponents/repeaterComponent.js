@@ -221,20 +221,26 @@ export default class RepeaterUnderRepeaterComponent extends Component {
         return result;
     }
 
-    async deleteCustomFields(deletedFieldIndex, fieldName){
+    async deleteCustomSubFields(repeaterFieldIndex, parentRepeaterName, deletedFieldIndex, fieldName){
         this.context.groupFields.map(
             (fields, index) => {
-                if(fields.field_index === deletedFieldIndex) {
-                    this.state.deletedCustomFieldStatus = true;
-                    this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                if(fields.field_index === repeaterFieldIndex) {
+                    fields.sub_fields.map((repeaterField) => {
+                        if(repeaterField.field_index === deletedFieldIndex) {
+                            this.state.deletedCustomFieldStatus = true;
+                            this.setState({deletedCustomFieldStatus: this.state.deletedCustomFieldStatus});
+                        }
+                    })                    
                 }
             }
         )
         if(this.state.deletedCustomFieldStatus) {
             var formData = new FormData();
-            formData.set('action', 'smack_delete_field');
-            formData.set('group_name', this.context.addNewFieldGroupName);
+            formData.set('action', 'smack_delete_sub_field');
+            formData.set('parent_group_name', this.context.addNewFieldGroupName)
+            formData.set('group_name', parentRepeaterName);
             formData.set('field_name', fieldName);
+            formData.set('type', 'repeater');
             try {
                 const response = await axios({
                     method: 'post',
@@ -685,8 +691,8 @@ export default class RepeaterUnderRepeaterComponent extends Component {
                         style={{cursor: "pointer"}} 
                         aria-hidden="true" 
                         onClick={(event) => {
-                                            this.deleteCustomFields(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex].repeaterName);
-                                            this.context.displayComponents.splice(this.props.repeaterFieldIndex, 1); 
+                                            this.deleteCustomSubFields(this.context.displayComponents[this.props.repeaterFieldIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex].repeaterName, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex].field_index, this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex].repeaterName);
+                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].splice(this.props.repeaterRepeaterIndex, 1); 
                                             this.context.setDisplayComponents(this.context.displayComponents);                                    
                                         }
                                 }
@@ -695,7 +701,7 @@ export default class RepeaterUnderRepeaterComponent extends Component {
                     <i className="fa fa-clone px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
-                                            this.context.displayComponents.splice(this.props.repeaterFieldIndex, 0, {"field_name": "repeater"}); 
+                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].splice(this.props.repeaterRepeaterIndex, 0, {"field_name": "repeater"}); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
                                         }
                                 }
