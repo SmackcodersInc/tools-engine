@@ -554,6 +554,7 @@ class FieldGroup
 		global $wpdb;
 	
 		$group_name = sanitize_text_field($_POST['field_group_name']);
+		error_log(print_r(array('Group Name' => $group_name), true), 3, '/var/log/error.log');
 		$Id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = '$group_name' ");
 		// $Id=$grp['ID'];
 	
@@ -562,6 +563,7 @@ class FieldGroup
 			$fields = sanitize_text_field($_POST['ultimate_smack_fields']);
 			$field = str_replace( "\\", "", $fields );
 			$field = json_decode( $field, true );
+			error_log(print_r(array('Group Fields' => $field), true), 3, '/var/log/error.log');
 		
 			// $key=str_replace("\\","",sanitize_text_field($_POST['key']));
 			// $key=json_decode($key,true);
