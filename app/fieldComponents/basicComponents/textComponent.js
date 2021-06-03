@@ -79,6 +79,7 @@ export default class TextComponent extends Component {
         }
         return result;
     }
+    
     updateValue(key, value) {
         if(this.props.updateRepeaterUnderRepeaters) {
             console.log("Inside Repeater Update");

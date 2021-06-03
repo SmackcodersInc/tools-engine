@@ -5,6 +5,7 @@ import Select from 'react-select';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import TextFieldComponent from '../basicComponents/textComponent.js';
 import TextAreaComponent from '../basicComponents/textAreaComponent.js';
+import WysiwygComponent from '../basicComponents/wysiwygComponent.js';
 import NumberComponent from '../basicComponents/numberComponent.js';
 
 const getItems = (count, offset = 0) =>
@@ -401,6 +402,12 @@ export default class RepeaterComponent extends Component {
                                                 this.selectedField.push(textAreaValue);
                                                 this.updateValue('sub_fields', this.selectedField);
                                             }
+                                            if(value.value === "Wysiwyg") {
+                                                this.selectedField = this.props.value.sub_fields;
+                                                var textAreaValue = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`, "ID": 0, "label": "", "name": "", "type": "wysiwyg", "instructions": "", "required": "", "default_value": "", "show_media_upload_buttons": "" }
+                                                this.selectedField.push(textAreaValue);
+                                                this.updateValue('sub_fields', this.selectedField);
+                                            }
                                             if(value.value === "Repeater") {
                                                 this.selectedField = this.props.value.sub_fields;
                                                 var repeaterFieldValue = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`, "ID": 0, "label": "", "name": "", "type": "repeater", "instructions": "", "required": "", "sub_fields": [] }
@@ -557,7 +564,7 @@ export default class RepeaterComponent extends Component {
                                                                                 (subRepeaterElement.field_name === "image") ? <ImageComponent repeaterImageIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "gallery") ? <GalleryComponent repeaterGalleryIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> :
                                                                                 (subRepeaterElement.field_name === "file") ? <FileComponent repeaterFileIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
-                                                                                (subRepeaterElement.field_name === "wysiwyg") ? <WysiwygComponent repeaterWysiwygIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "wysiwyg") ? <WysiwygComponent orderNumber={index} value={subRepeaterElement}  updateRepeaterUnderRepeaters={this.repeaterSubFieldsUpdate}/> : 
                                                                                 (subRepeaterElement.field_name === "oEmbed") ? <OembedComponent repeateroEmbedIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "select") ? <SelectComponent repeaterSelectIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "checkbox") ? <CheckboxComponent repeaterCheckboxIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 

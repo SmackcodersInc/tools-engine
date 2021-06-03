@@ -69,6 +69,29 @@ export default class WysiwygComponent extends Component {
         }
     }
 
+    makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+           result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        }
+        return result;
+    }
+    
+    updateValue(key, value) {
+        if(this.props.updateRepeaterUnderRepeaters) {
+            console.log("Inside Repeater Update");
+            this.props.value[key] = value;
+            this.props.updateRepeaterUnderRepeaters(this.props.orderNumber, this.props.value);
+        }
+        else {
+            this.props.value[key] = value;
+            this.context.setFieldComponents(this.props.value, this.props.wysiwygIndex);
+            console.log("Field Components", this.context.fieldComponents);
+        }
+    }
+
     render() {
         return(
             <div className="row border rounded mx-auto my-auto" id="text">
@@ -110,11 +133,11 @@ export default class WysiwygComponent extends Component {
                         aria-hidden="true" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                            this.deleteCustomFields(this.context.fieldComponents[this.props.wysiwygIndex].field_index, this.context.fieldComponents[this.props.wysiwygIndex].name);
-                                            this.context.fieldComponents.splice(this.props.wysiwygIndex, 1); 
-                                            this.context.setFieldComponents(this.context.fieldComponents);
-                                        }
-                                }
+                            this.deleteCustomFields(this.context.fieldComponents[this.props.wysiwygIndex].field_index, this.context.fieldComponents[this.props.wysiwygIndex].name);
+                            this.context.fieldComponents.splice(this.props.textFieldIndex, 1); 
+                            this.context.setFieldComponents(this.context.fieldComponents);                                    
+                        }
+                    }   
                     ></i>
                     {/* <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
                         aria-hidden="true" 
@@ -165,10 +188,9 @@ export default class WysiwygComponent extends Component {
                                 id="wysiwyglabel" 
                                 name="wysiwyglabel" 
                                 placeholder="Field Label"
-                                value={this.state.wysiwygComponentDetails["label"]}
+                                value={ this.props.value["label"]}
                                 onChange={(event) => {
-                                    this.state.wysiwygComponentDetails["label"] = event.target.value; 
-                                    this.context.setFieldComponents(this.state.wysiwygComponentDetails, this.props.wysiwygIndex);
+                                    this.updateValue('label', event.target.value);
                                 }}
                             /><br></br>
                         </div>
@@ -180,16 +202,15 @@ export default class WysiwygComponent extends Component {
                                 id="wysiwygname" 
                                 name="wysiwygname" 
                                 placeholder="Field Name"
-                                value={this.state.wysiwygComponentDetails["name"]}
+                                value={ this.props.value["name"] }
                                 onClick = {(event) => {
-                                    if(this.state.wysiwygComponentDetails["name"] === "" || this.state.wysiwygComponentDetails["name"] === undefined) {
-                                        this.state.wysiwygComponentDetails["name"] = this.state.wysiwygComponentDetails["label"].toLowerCase().replace(/ /g,"_");
-                                        this.context.setFieldComponents(this.state.wysiwygComponentDetails, this.props.wysiwygIndex);
+                                    if(this.props.value["name"] === "" || this.props.value["name"] === undefined) {
+                                            this.props.value["name"] = this.props.value["label"].toLowerCase().replace(/ /g,"_");
+                                            this.updateValue('name', this.props.value["name"]);
                                     }
                                 }}
-                                onChange={(event) => {
-                                    this.state.wysiwygComponentDetails["name"] = event.target.value; 
-                                    this.context.setFieldComponents(this.state.wysiwygComponentDetails, this.props.wysiwygIndex);
+                                onChange={(event) => {  
+                                    this.updateValue('name', event.target.value);                                                                              
                                 }}
                             /><br></br>
                         </div>
@@ -200,10 +221,9 @@ export default class WysiwygComponent extends Component {
                                 className="mt-1 ml-2"
                                 id="wysiwygrequired" 
                                 name="wysiwygrequired"
-                                checked={this.state.wysiwygComponentDetails["required"]} 
+                                checked={ this.props.value["required"] }
                                 onClick={(event)=>{ 
-                                    this.state.wysiwygComponentDetails["required"] = event.target.checked; 
-                                    this.context.setFieldComponents(this.state.wysiwygComponentDetails, this.props.wysiwygIndex);
+                                    this.updateValue('required', event.target.checked);
                                 }} 
                             /><br></br>
                         </div>
@@ -227,10 +247,9 @@ export default class WysiwygComponent extends Component {
                                     className="form-control col-md-8" 
                                     id="wysiwyginstructions" 
                                     name="wysiwyginstructions" rows="4" cols="25"
-                                    value={this.state.wysiwygComponentDetails["instructions"]}
+                                    value={ this.props.value["instructions"] }
                                     onChange={(event)=>{ 
-                                        this.state.wysiwygComponentDetails["instructions"] = event.target.value; 
-                                        this.context.setFieldComponents(this.state.wysiwygComponentDetails, this.props.wysiwygIndex);
+                                        this.updateValue('instructions', event.target.value);                                        
                                     }} 
                                 /><br></br>
                             </div> 
@@ -240,11 +259,10 @@ export default class WysiwygComponent extends Component {
                                     className="form-control col-md-8"
                                     id="wysiwygdefaultvalue" 
                                     name="wysiwygdefaultvalue" rows="4" cols="25"
-                                    value={this.state.wysiwygComponentDetails["default_value"]}
-                                    onChange={(event)=>{ 
-                                        this.state.wysiwygComponentDetails["default_value"] = event.target.value; 
-                                        this.context.setFieldComponents(this.state.wysiwygComponentDetails, this.props.wysiwygIndex);
-                                    }} 
+                                    value={ this.props.value["default_value"] }
+                                    onChange={(event) => { 
+                                        this.updateValue('default_value', event.target.value);                                       
+                                    }}
                                 /><br></br>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
@@ -286,10 +304,9 @@ export default class WysiwygComponent extends Component {
                                             id="wysiwygshowmediauploadbuttons" 
                                             name="wysiwygshowmediauploadbuttons" 
                                             //value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygShowMediaUploadButtons"]}
-                                            checked={this.state.wysiwygComponentDetails["show_media_upload_buttons"]}
+                                            checked={this.props.value["show_media_upload_buttons"]}
                                             onClick={(event)=>{
-                                                this.state.wysiwygComponentDetails["show_media_upload_buttons"] = event.target.checked; 
-                                                this.context.setFieldComponents(this.state.wysiwygComponentDetails, this.props.wysiwygIndex);                
+                                                this.updateValue('show_media_upload_buttons', event.target.checked);
                                                 if(event.target.checked) { 
                                                     this.setState({toggleDisplay: "yes"}); 
                                                 } 
