@@ -60,10 +60,33 @@ export default class TextAreaComponent extends Component {
         }
     }
 
+    makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+           result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        }
+        return result;
+    }
+
+    updateValue(key, value) {
+        if(this.props.updateRepeaterUnderRepeaters) {
+            console.log("Inside Repeater Update");
+            this.props.value[key] = value;
+            this.props.updateRepeaterUnderRepeaters(this.props.orderNumber, this.props.value);
+        }
+        else {
+            this.props.value[key] = value;
+            this.context.setFieldComponents(this.props.value, this.props.textAreaIndex);
+            console.log("Field Components", this.context.fieldComponents);
+        }
+    }
+
     render() {
         return(
             <div className="row border rounded mx-auto my-auto" id="text">
-                {console.log("Text Area")}
+                {console.log("Text Area", this.props.value)}
                 <div className="col-md-10 float-left nopadding"
                     style={{cursor: "pointer"}}
                     onClick={(event)=>{ 
@@ -77,7 +100,7 @@ export default class TextAreaComponent extends Component {
                         }
                     }
                 >
-                <label className="nopadding" for="textarea"><i className="fa fa-bars float-left ml-3 mr-3" aria-hidden="true"></i><b>Text Area : {(this.state.textAreaComponentDetails["label"] !== undefined) ? this.state.textAreaComponentDetails["label"] : ""}</b></label><br></br>
+                <label className="nopadding" for="textarea"><i className="fa fa-bars float-left ml-3 mr-3" aria-hidden="true"></i><b>Text Area : {(this.props.updateRepeaterUnderRepeaters) ? this.props.value["label"] : (this.context.fieldComponents[this.props.textAreaIndex]["label"] !== undefined) ? this.context.fieldComponents[this.props.textAreaIndex]["label"] : "" }</b></label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -155,14 +178,10 @@ export default class TextAreaComponent extends Component {
                                     placeholder="Field Label"
                                     id="textareafieldlabel" 
                                     name="textarealabel" 
-                                    value={this.state.textAreaComponentDetails["label"]}
+                                    value={ this.props.value["label"]}
                                     onChange={(event) => {
-                                                            this.state.textAreaComponentDetails["label"] = event.target.value;
-                                                            this.setState({textAreaComponentDetails: this.state.textAreaComponentDetails});
-                                                            this.context.setFieldComponents(this.state.textAreaComponentDetails, this.props.textAreaIndex);
-                                                            console.log("Display Components", this.context.displayComponents); 
-                                                        }
-                                            }
+                                        this.updateValue('label', event.target.value);
+                                    }}
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
@@ -173,18 +192,15 @@ export default class TextAreaComponent extends Component {
                                     id="textareaname" 
                                     placeholder="Field Name"
                                     name="textareaname" 
-                                    value={this.state.textAreaComponentDetails["name"]}
+                                    value={ this.props.value["name"] }
                                     onClick = {(event) => {
-                                        if(this.state.textAreaComponentDetails["name"] === "" || this.state.textAreaComponentDetails["name"] === undefined) {
-                                            this.state.textAreaComponentDetails["name"] = this.state.textAreaComponentDetails["label"].toLowerCase().replace(/ /g,"_");
-                                            this.setState({textAreaComponentDetails: this.state.textAreaComponentDetails});
-                                            this.context.setFieldComponents(this.state.textAreaComponentDetails, this.props.textAreaIndex);
+                                        if(this.props.value["name"] === "" || this.props.value["name"] === undefined) {
+                                                this.props.value["name"] = this.props.value["label"].toLowerCase().replace(/ /g,"_");
+                                                this.updateValue('name', this.props.value["name"]);
                                         }
                                     }}
-                                    onChange={(event) => {
-                                        this.state.textAreaComponentDetails["name"] = event.target.value;
-                                        this.setState({textAreaComponentDetails: this.state.textAreaComponentDetails});
-                                        this.context.setFieldComponents(this.state.textAreaComponentDetails, this.props.textAreaIndex); 
+                                    onChange={(event) => {  
+                                        this.updateValue('name', event.target.value);                                                                              
                                     }}
                                 /><br></br>
                             </div>
@@ -195,12 +211,10 @@ export default class TextAreaComponent extends Component {
                                     type="checkbox" 
                                     id="textarearequired" 
                                     name="textarearequired" 
-                                    checked={this.state.textAreaComponentDetails["required"]}
+                                    checked={ this.props.value["required"] }
                                     onClick={(event)=>{ 
-                                        this.state.textAreaComponentDetails["required"] = event.target.checked;
-                                        this.setState({textAreaComponentDetails: this.state.textAreaComponentDetails});
-                                        this.context.setFieldComponents(this.state.textAreaComponentDetails, this.props.textAreaIndex);  
-                                    }}
+                                        this.updateValue('required', event.target.checked);
+                                    }} 
                                 /><br></br>
                             </div>
                             <span>------------------Advanced </span>
@@ -223,11 +237,9 @@ export default class TextAreaComponent extends Component {
                                         className="form-control float-left col-md-8"
                                         id="textareainstructions" 
                                         name="textareainstructions" rows="4" cols="25" 
-                                        value={this.state.textAreaComponentDetails["instructions"]}
+                                        value={ this.props.value["instructions"] }
                                         onChange={(event)=>{ 
-                                            this.state.textAreaComponentDetails["instructions"] = event.target.value; 
-                                            this.setState({textAreaComponentDetails: this.state.textAreaComponentDetails});
-                                            this.context.setFieldComponents(this.state.textAreaComponentDetails, this.props.textAreaIndex);
+                                            this.updateValue('instructions', event.target.value);                                        
                                         }} 
                                     />
                                     <br></br>
@@ -237,13 +249,12 @@ export default class TextAreaComponent extends Component {
                                     <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                         type="textarea" 
-                                        id="textareadefaultvalue" 
-                                        value={this.state.textAreaComponentDetails["default_value"]}
-                                        onChange={(event)=>{ 
-                                            this.state.textAreaComponentDetails["default_value"] = event.target.value;
-                                            this.setState({textAreaComponentDetails: this.state.textAreaComponentDetails});
-                                            this.context.setFieldComponents(this.state.textAreaComponentDetails, this.props.textAreaIndex);
-                                        }} 
+                                        id="textareadefaultvalue"
+                                        name="textareadefaultvalue" 
+                                        value={ this.props.value["default_value"] }
+                                        onChange={(event) => { 
+                                            this.updateValue('default_value', event.target.value);                                       
+                                        }}
                                     /><br></br>
                                 </div> 
                                 <div className="form-group col-md-12 d-flex pl-0">
@@ -251,13 +262,12 @@ export default class TextAreaComponent extends Component {
                                     <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="text" 
-                                        id="textareaplaceholdertext" 
-                                        value={this.state.textAreaComponentDetails["placeholder"]}
-                                        onChange={(event)=>{  
-                                            this.state.textAreaComponentDetails["placeholder"] = event.target.value;
-                                            this.setState({textAreaComponentDetails: this.state.textAreaComponentDetails});
-                                            this.context.setFieldComponents(this.state.textAreaComponentDetails, this.props.textAreaIndex); 
-                                        }} 
+                                        id="textareaplaceholdertext"
+                                        name="textareaplaceholdertext"  
+                                        value={ this.props.value["placeholder"] }
+                                        onChange={(event) => {
+                                            this.updateValue('placeholder', event.target.value);                                        
+                                        }}
                                     />                                   
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
@@ -265,13 +275,12 @@ export default class TextAreaComponent extends Component {
                                     <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="number" 
-                                        id="textareanumber" 
-                                        value={this.state.textAreaComponentDetails["character_limit"]}
-                                        onChange={(event)=>{ 
-                                            this.state.textAreaComponentDetails["character_limit"] = event.target.value;
-                                            this.setState({textAreaComponentDetails: this.state.textAreaComponentDetails});
-                                            this.context.setFieldComponents(this.state.textAreaComponentDetails, this.props.textAreaIndex); 
-                                        }} 
+                                        id="textareanumber"
+                                        name="textareanumber" 
+                                        value={ this.props.value["character_limit"] }
+                                        onChange={(event) => {
+                                            this.updateValue('character_limit', event.target.value);                                        
+                                        }}
                                     />
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
@@ -281,12 +290,11 @@ export default class TextAreaComponent extends Component {
                                         placeholder="8" 
                                         type="number" 
                                         id="textarearows" 
-                                        value={this.state.textAreaComponentDetails["rows"]}
-                                        onChange={(event)=>{ 
-                                            this.state.textAreaComponentDetails["rows"] = event.target.value;
-                                            this.setState({textAreaComponentDetails: this.state.textAreaComponentDetails});
-                                            this.context.setFieldComponents(this.state.textAreaComponentDetails, this.props.textAreaIndex); 
-                                        }} 
+                                        name="textarearows"
+                                        value={ this.props.value["rows"] }
+                                        onChange={(event) => {
+                                            this.updateValue('rows', event.target.value);                                        
+                                        }}
                                     />
                                 </div>
                                 {/* <div className="form-group col-md-12 d-flex pl-0">
