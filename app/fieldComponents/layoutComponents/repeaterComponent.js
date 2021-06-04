@@ -192,7 +192,7 @@ export default class RepeaterComponent extends Component {
         else {
             this.props.value[key] = value;
             this.context.setFieldComponents(this.props.value, this.props.repeaterFieldIndex);
-            console.log("Field Components", this.context.fieldComponents);
+            console.log("Field Repeater Components", this.context.fieldComponents);
         }
     }
 
@@ -252,7 +252,7 @@ export default class RepeaterComponent extends Component {
                         }
                     }
                 >        
-                    <label className="nopadding" for="repeaterfield"> <i class="fa fa-repeat float-left ml-3 mr-3" aria-hidden="true"></i> <b>Repeater : {(this.state.repeaterComponentDetails["label"] !== undefined) ? this.state.repeaterComponentDetails["label"] : "" }</b></label><br></br>
+                    <label className="nopadding" for="repeaterfield"> <i class="fa fa-repeat float-left ml-3 mr-3" aria-hidden="true"></i> <b>Repeater : {(this.props.updateRepeaterUnderRepeaters) ? this.props.value["label"] : (this.context.fieldComponents[this.props.repeaterFieldIndex]["label"] !== undefined) ? this.context.fieldComponents[this.props.repeaterFieldIndex]["label"] : "" }</b></label><br></br>
                 </div>
                 
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
@@ -404,8 +404,14 @@ export default class RepeaterComponent extends Component {
                                             }
                                             if(value.value === "Wysiwyg") {
                                                 this.selectedField = this.props.value.sub_fields;
-                                                var textAreaValue = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`, "ID": 0, "label": "", "name": "", "type": "wysiwyg", "instructions": "", "required": "", "default_value": "", "show_media_upload_buttons": "" }
-                                                this.selectedField.push(textAreaValue);
+                                                var wysiwygValue = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`, "ID": 0, "label": "", "name": "", "type": "wysiwyg", "instructions": "", "required": "", "default_value": "", "show_media_upload_buttons": "" }
+                                                this.selectedField.push(wysiwygValue);
+                                                this.updateValue('sub_fields', this.selectedField);
+                                            }
+                                            if(value.value === "Number") {
+                                                this.selectedField = this.props.value.sub_fields;
+                                                var numberValue = {"field_name": "number", "field_index": `number-${this.makeid(5)}`, "ID": 0, "label": "", "name": "", "type": "number", "instructions": "", "required": "", "default_value": "", "placeholder": "", "prepend": "", "append": "" } 
+                                                this.selectedField.push(numberValue);
                                                 this.updateValue('sub_fields', this.selectedField);
                                             }
                                             if(value.value === "Repeater") {
@@ -556,7 +562,7 @@ export default class RepeaterComponent extends Component {
                                                                                 )}>
                                                                                 {(subRepeaterElement.field_name === "textfield") ? <TextFieldComponent orderNumber={index} value={subRepeaterElement}  updateRepeaterUnderRepeaters={this.repeaterSubFieldsUpdate} /> : 
                                                                                 (subRepeaterElement.field_name === "textarea") ? <TextAreaComponent orderNumber={index} value={subRepeaterElement}  updateRepeaterUnderRepeaters={this.repeaterSubFieldsUpdate} /> : 
-                                                                                (subRepeaterElement.field_name === "number") ? <NumberComponent repeaterNumberIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> : 
+                                                                                (subRepeaterElement.field_name === "number") ? <NumberComponent orderNumber={index} value={subRepeaterElement}  updateRepeaterUnderRepeaters={this.repeaterSubFieldsUpdate} /> : 
                                                                                 (subRepeaterElement.field_name === "range") ? <RangeComponent repeaterRangeIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> :
                                                                                 (subRepeaterElement.field_name === "email") ? <EmailComponent repeaterEmailIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> :
                                                                                 (subRepeaterElement.field_name === "url") ? <UrlComponent repeaterUrlIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex} /> :

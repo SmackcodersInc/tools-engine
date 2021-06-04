@@ -8,7 +8,8 @@ import ReactDOM from 'react-dom';
 import axios from 'axios';
 import TextFieldComponent from '../fieldComponents/basicComponents/textComponent.js';
 import TextAreaComponent from '../fieldComponents/basicComponents/textAreaComponent.js';
-import NumberComponent from './basicComponents/numberComponent.js';
+import NumberComponent from '../fieldComponents/basicComponents/numberComponent.js';
+// import NumberComponent from './basicComponents/numberComponent.js';
 import RangeComponent from './basicComponents/rangeComponent.js';
 import EmailComponent from './basicComponents/emailComponent.js';
 import UrlComponent from './basicComponents/urlComponent.js';
@@ -227,12 +228,14 @@ export default class Index extends Component {
                             console.log("Context Field Components", this.context.fieldComponents);          
                         }
                         if(result.draggableId === "TextArea") {
+                            console.log("TextArea");
                             this.context.fieldComponents.push({"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`, "ID": 0, "label": "", "name": "", "type": "textarea", "instructions": "", "required": "", "default_value": "", "placeholder": "", "character_limit": "", "rows": "" });
                             this.context.setFieldComponents(this.context.fieldComponents);
                             console.log("Context Field Components", this.context.fieldComponents);
                         }
                         if(result.draggableId === "Number") {
-                            this.context.fieldComponents.push({"field_name": "number", "field_index": `number-${this.makeid(5)}`});
+                            console.log("Number");
+                            this.context.fieldComponents.push({"field_name": "number", "field_index": `number-${this.makeid(5)}`, "ID": 0, "label": "", "name": "", "type": "number", "instructions": "", "required": "", "default_value": "", "placeholder": "", "prepend": "", "append": "" });
                             this.context.setFieldComponents(this.context.fieldComponents);
                             console.log("Context Field Components", this.context.fieldComponents);  
                         }
@@ -402,7 +405,7 @@ export default class Index extends Component {
                             console.log("Context Field Components", this.context.fieldComponents);
                         }
                         if(result.draggableId === "Number") {
-                            this.context.fieldComponents.splice(destination.index, 0, {"field_name": "number", "field_index": `number-${this.makeid(5)}` });
+                            this.context.fieldComponents.splice(destination.index, 0, {"field_name": "number", "field_index": `number-${this.makeid(5)}`, "ID": destination.index, "label": "", "name": "", "type": "number", "instructions": "", "required": "", "default_value": "", "placeholder": "", "prepend": "", "append": "" });
                             this.context.setFieldComponents(this.context.fieldComponents); 
                             console.log("Context Field Components", this.context.fieldComponents); 
                         }
