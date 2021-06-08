@@ -27,6 +27,7 @@ class SmackFieldRepeater
 	public function render_repeater_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $screen, $current_screen, $postID){
         global $wpdb;
 		$sub_fields = $field['sub_fields'];
+		// error_log(print_r(array('Sub Fields' => $sub_fields), true), 3, '/var/log/error.log');
 		$extract_repeater_name = explode('wp-smack-', $smack_field_name);
 		
 		$get_repeater_rows = 0;
@@ -46,11 +47,11 @@ class SmackFieldRepeater
 		if($get_repeater_rows > 0){
 			$repeater_row_array = array_fill(0, $get_repeater_rows ,0);
 		}
-
+		error_log(print_r(array('Repeater Rows Array' => $repeater_row_array), true), 3, '/var/log/error.log');
 		$sub_field_array = [];
 		$sub_field_array[0] = [];
 		$temp = 1;
-	
+		$j = 0;
 		foreach($sub_fields as $sub_field){
 			$field_name = "wp-smack-repeaterField--". $extract_repeater_name[1] ."--". $sub_field['name'];
 
@@ -87,7 +88,8 @@ class SmackFieldRepeater
 				data-page-type="<?php echo $page_type ?>"
                 data-instructions="<?php echo $smack_field_instructions ?>"
 				data-subfields="<?php echo htmlspecialchars(json_encode($sub_field_array), ENT_QUOTES, 'UTF-8'); ?>"
-				data-rowArray="<?php echo htmlspecialchars(json_encode($repeater_row_array), ENT_QUOTES, 'UTF-8'); ?>">
+				data-rowArray="<?php echo htmlspecialchars(json_encode($repeater_row_array), ENT_QUOTES, 'UTF-8'); ?>"
+				data-fields="<?php echo htmlspecialchars(json_encode($field), ENT_QUOTES, 'UTF-8'); ?>">
 			</div>
 		<?php
 	}

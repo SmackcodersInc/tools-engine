@@ -827,6 +827,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         repeatFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         repeatFieldFields={document.getElementById(divTagNames[i].id).getAttribute('data-subfields')}
                         repeatRowArray={document.getElementById(divTagNames[i].id).getAttribute('data-rowArray')}
+                        repeatFields={document.getElementById(divTagNames[i].id).getAttribute('data-fields')}
                         />
                     </AppProvider>
                             

@@ -150,6 +150,15 @@ class UltimateFields
 					'menu_order'	=> $temp,
 				);
 
+				if( $specific ) {
+					$specific[] = 'ID';
+					$save_field = self::$helperInst->getSubArray( $save_field, $specific );
+				}
+				
+				//remove_filter( 'content_save_pre', 'wp_targeted_link_rel' );
+				$save = wp_slash( $save );
+				$url1= admin_url('post.php?post=' . $field['parent'] . '&action=edit');
+				
 				if($action == 'edit'){
 					if( $fields_array['ID'] != 0) {
 						$update_result = wp_update_post( $save_field );
@@ -172,7 +181,7 @@ class UltimateFields
 			// if (array_key_exists("sub_fields", $fieldArray)) {
 				
 			// }
-			// error_log(print_r(array('FieldDetails' => $field), true), 3, '/var/log/error.log');
+			
 			// self::$instance -> updateField($fields_array);
 			if($fields_array['type'] == 'group' || $fields_array['type'] == 'repeater'){
 				$subArray = array();
@@ -180,8 +189,7 @@ class UltimateFields
 				
 				self::$instance->insertGroupFields($fields_array, $action);
 			}
-		
-				
+			// return $fields_array;				
 		}
 		
 	}
