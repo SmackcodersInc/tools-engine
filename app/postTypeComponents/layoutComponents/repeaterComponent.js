@@ -153,17 +153,21 @@ export default class RepeaterComponent extends Component {
     render() {
         {console.log("Inside repeater Field", this.state.repeatFieldFields)}
         {console.log("Repeater Fields", this.state.repeatField)}
+        {console.log("Repeater Page Type", this.state.repeatFieldPageType)}
         return(
             (this.state.repeatFieldPageType === "post") ?
                 <div className="tools-engine mb-3" id="text">
-                    <table class="table">
-                        <thead>
-                        { (this.state.repeatField.length > 0) ? this.state.repeatField.sub_fields.map((repeaterSubFields, index) => {                
-                            {console.log("Repeater Sub Fields Label", repeaterSubFields.label)}
+                    <table className="form-table">
+                        <thead>                            
                             <tr>
-                                <th scope="col">{repeaterSubFields.label}</th>
+                                { (this.state.repeatField.sub_fields.length > 0) ? this.state.repeatField.sub_fields.map((repeaterSubFields, index) => {                
+                                {console.log("Repeater Sub Fields Label", repeaterSubFields.label)}
+                                return(
+                                    <th className="border" scope="col">{repeaterSubFields.label}</th>
+                                )
+                                }) : "" }
                             </tr>
-                         }) : "" }
+                        
                         </thead>
                     </table>
                 </div>
