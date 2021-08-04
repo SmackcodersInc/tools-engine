@@ -959,10 +959,13 @@ class PostView
 
 		$is_required = ($field['required']) ? 'true' : 'false';
 		$check_for_required = get_option('wp_smack_required_fields_missing');
-		if(in_array($smack_field_name, $check_for_required)){
-			$required_message = 'true';
-		}else{
-			$required_message = 'false';
+
+		if(!empty($check_for_required)){
+			if(in_array($smack_field_name, $check_for_required)){
+				$required_message = 'true';
+			}else{
+				$required_message = 'false';
+			}
 		}
 	
 		if($screen == 'user'){
@@ -1013,13 +1016,11 @@ class PostView
 	public function checkRequiredFields(){
 		if(!empty($_POST)) {
 			$get_required_fields = get_option('wp_smack_required_fields');
-			// error_log(print_r(array('Post' => $_POST), true), 3, '/var/log/error.log');
-			// error_log(print_r(array('Required Fields' => $get_required_fields), true), 3, '/var/log/error.log');
+		
 			for($i =0; $i < sizeof($get_required_fields); $i++) {
-				// error_log(print_r(array('Required Field Names' => $_POST[$get_required_fields[$i]]), true), 3, '/var/log/error.log');
+				
 				// ($_POST[$get_required_fields[$i]] == "") ? wp_die($message, 'Error - Missing Rquired Field!') : "";
 				if($_POST[$get_required_fields[$i]] === "") {
-					// error_log(print_r(array('Inside Alert' => $_POST[$get_required_fields[$i]]), true), 3, '/var/log/error.log');
 					echo "<script type='text/javascript'>alert('Missing Rquired Field');</script>";
 				}
 			}

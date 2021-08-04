@@ -52,10 +52,10 @@ class Admin
 			require( ABSPATH . WPINC . '/class-wp-editor.php' );
 		}
 		add_action( 'admin_print_footer_scripts', array( '_WP_Editors', 'print_default_editor_scripts' ) );
-		add_filter('upload_mimes', function( $types ) {
-			$types = get_option('wp_smack_restricted_file_types');
-			return $types;
-		});
+		// add_filter('upload_mimes', function( $types ) {
+		// 	$types = get_option('wp_smack_restricted_file_types');
+		// 	return $types;
+		// });
 		add_filter('manage_edit-tools-engine_columns',			array(self::$instance, 'smack_group_columns'), 10, 1);
 		add_action('manage_tools-engine_posts_custom_column',	array(self::$instance, 'smack_group_columns_html'), 10, 2);		
 		// add_action( 'save_post',    array( $this, 'saveCustomFields' ));
