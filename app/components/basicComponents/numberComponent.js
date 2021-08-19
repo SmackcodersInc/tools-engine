@@ -337,9 +337,9 @@ export default class NumberComponent extends Component {
                                                         this.context.setDisplayComponents(this.context.displayComponents); 
                                                     }
                                             } 
-                                />
+                                ></input>
                             </div>
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
+                            <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum Value</b></label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
@@ -353,7 +353,7 @@ export default class NumberComponent extends Component {
                                             } 
                                 />
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                           <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Maximum Value</b></label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
@@ -367,11 +367,11 @@ export default class NumberComponent extends Component {
                                             } 
                                 />
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                           <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Step Size</b></label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                    type="text" 
+                                    type="number" 
                                     id="numberstepsize" 
                                     value={ this.context.displayComponents[this.props.numberIndex]["numberStepSize"]}
                                     onChange={(event) => { 
@@ -381,7 +381,7 @@ export default class NumberComponent extends Component {
                                             } 
                                 />
                             </div>
-                            <div className="form-group col-md-12 d-flex pl-0">
+                         {/*   <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="numberconditional"><b>Conditional Logic</b></label><br></br>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch" for="numberconditionallogic">
@@ -678,6 +678,48 @@ export default class NumberComponent extends Component {
                                             } 
                                 />
                             </div>  
+                       {/*     <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum Value</b></label>
+                                <input 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                    type="number" 
+                                    id="numberminimumvalue"
+                                    value={ this.context.displayComponents[this.props.numberIndex]["numberMinimumValue"] } 
+                                    onChange={(event)=>{ 
+                                                        this.context.displayComponents[this.props.numberIndex]["numberMinimumValue"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                    }
+                                            } 
+                                />
+                            </div>
+                           <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Maximum Value</b></label>
+                                <input 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                    type="number" 
+                                    id="numbermaximumvalue" 
+                                    value={this.context.displayComponents[this.props.numberIndex]["numberMaximumValue"]}
+                                    onChange={(event)=>{ 
+                                                        this.context.displayComponents[this.props.numberIndex]["numberMaximumValue"] = event.target.value;
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
+                                                    }
+                                            } 
+                                />
+                            </div>
+                           <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Step Size</b></label>
+                                <input 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                    type="number" 
+                                    id="numberstepsize" 
+                                    value={ this.context.displayComponents[this.props.numberIndex]["numberStepSize"]}
+                                    onChange={(event) => { 
+                                                            this.context.displayComponents[this.props.numberIndex]["numberStepSize"] = event.target.value;
+                                                            this.context.setDisplayComponents(this.context.displayComponents);  
+                                                        }
+                                            } 
+                                />
+                                        </div>*/}
                             </div>
                     </div>
                 </div>
@@ -886,6 +928,48 @@ export default class NumberComponent extends Component {
                                             } 
                                 />
                             </div>  
+                         {/*   <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum Value</b></label>
+                                <input 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                    type="number" 
+                                    id="numberminimumvalue"
+                                    value={ this.context.displayComponents[this.props.numberIndex]["numberMinimumValue"] } 
+                                    onChange={(event)=>{ 
+                                                        this.context.displayComponents[this.props.numberIndex]["numberMinimumValue"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                    }
+                                            } 
+                                />
+                            </div>
+                           <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Maximum Value</b></label>
+                                <input 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                    type="number" 
+                                    id="numbermaximumvalue" 
+                                    value={this.context.displayComponents[this.props.numberIndex]["numberMaximumValue"]}
+                                    onChange={(event)=>{ 
+                                                        this.context.displayComponents[this.props.numberIndex]["numberMaximumValue"] = event.target.value;
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
+                                                    }
+                                            } 
+                                />
+                            </div>
+                           <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Step Size</b></label>
+                                <input 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                    type="number" 
+                                    id="numberstepsize" 
+                                    value={ this.context.displayComponents[this.props.numberIndex]["numberStepSize"]}
+                                    onChange={(event) => { 
+                                                            this.context.displayComponents[this.props.numberIndex]["numberStepSize"] = event.target.value;
+                                                            this.context.setDisplayComponents(this.context.displayComponents);  
+                                                        }
+                                            } 
+                                />
+                                        </div>*/}
                             </div>
                     </div>
                 </div>

@@ -752,9 +752,9 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["numberPlaceholderText"] = response.data.fields[i].placeholder;
                             this.context.displayComponents[i]["numberPrepend"] = response.data.fields[i].prepend;
                             this.context.displayComponents[i]["numberAppend"] = response.data.fields[i].append;
-                            // this.context.displayComponents[i]["numberMinimumValue"] = response.data.fields[i].minimum_value; 
-                            // this.context.displayComponents[i]["numberMaximumValue"] = response.data.fields[i].maximum_value;
-                            // this.context.displayComponents[i]["numberStepSize"] = response.data.fields[i].step_size;                    
+                            this.context.displayComponents[i]["numberMinimumValue"] = response.data.fields[i].minimum_value; 
+                            this.context.displayComponents[i]["numberMaximumValue"] = response.data.fields[i].maximum_value;
+                            this.context.displayComponents[i]["numberStepSize"] = response.data.fields[i].step_size;                    
                             // this.context.displayComponents[i]["numberConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["numberWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -1440,9 +1440,9 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["numberPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["numberPrepend"] = response.data.fields[i].sub_fields[j].prepend;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["numberAppend"] = response.data.fields[i].sub_fields[j].append;
-                                        // this.context.displayComponents[i]["groupSubGroups"][j]["numberMinimumValue"] = response.data.fields[i].sub_fields[j].minimum_value; 
-                                        // this.context.displayComponents[i]["groupSubGroups"][j]["numberMaximumValue"] = response.data.fields[i].sub_fields[j].maximum_value;
-                                        // this.context.displayComponents[i]["groupSubGroups"][j]["numberStepSize"] = response.data.fields[i].sub_fields[j].step_size;                    
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["numberMinimumValue"] = response.data.fields[i].sub_fields[j].minimum_value; 
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["numberMaximumValue"] = response.data.fields[i].sub_fields[j].maximum_value;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["numberStepSize"] = response.data.fields[i].sub_fields[j].step_size;                    
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["numberConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["numberWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -2160,9 +2160,9 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["numberPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["numberPrepend"] = response.data.fields[i].sub_fields[j].prepend;
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["numberAppend"] = response.data.fields[i].sub_fields[j].append;
-                                        // this.context.displayComponents[i]["repeaterSubFields"][j]["numberMinimumValue"] = response.data.fields[i].sub_fields[j].minimum_value; 
-                                        // this.context.displayComponents[i]["repeaterSubFields"][j]["numberMaximumValue"] = response.data.fields[i].sub_fields[j].maximum_value;
-                                        // this.context.displayComponents[i]["repeaterSubFields"][j]["numberStepSize"] = response.data.fields[i].sub_fields[j].step_size;                    
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["numberMinimumValue"] = response.data.fields[i].sub_fields[j].minimum_value; 
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["numberMaximumValue"] = response.data.fields[i].sub_fields[j].maximum_value;
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["numberStepSize"] = response.data.fields[i].sub_fields[j].step_size;                    
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["numberConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["numberWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
                                         this.context.setDisplayComponents(this.context.displayComponents);

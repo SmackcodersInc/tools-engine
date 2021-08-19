@@ -287,7 +287,6 @@ class SmackThemeCode {
                 $group_code .= "<?php if ( \Smackcoders\TOOLSENGINE\TEFunctions::check_rows('".$get_field['post_name']."') ) : ?>\n";
 
                 $final_result = self::$instance->smack_theme_code($get_field['ID'], 'group');
-                error_log(print_r(['final_result' => $final_result],true),3,'/var/log/leads.log');
                 foreach($final_result as $final_value){
                     $group_code .=  "  ".$final_value['theme_code']."\n";
                 }

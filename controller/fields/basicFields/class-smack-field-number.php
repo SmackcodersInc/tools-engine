@@ -22,7 +22,7 @@ class SmackFieldNumber
 		return self::$instance;
 	}
 
-	public function render_number_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_placeholder, $smack_field_prepend, $smack_field_append, $page_type, $source){
+	public function render_number_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_placeholder, $smack_field_prepend, $smack_field_append, $smack_field_min, $smack_field_max, $smack_field_stepsize, $page_type, $source){
 		$number_id = "tools-engine-" . $field['field_index'];
 
 		$number_field_array = array(
@@ -33,6 +33,9 @@ class SmackFieldNumber
 			'field_placeholder' => $smack_field_placeholder,
 			'field_prepend' => $smack_field_prepend,
 			'field_append' => $smack_field_append,
+			'field_min' => $smack_field_min,
+			'field_max' => $smack_field_max,
+			'field_stepsize' => $smack_field_stepsize,
 			'field_pagetype' => $page_type,
 		);
 

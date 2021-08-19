@@ -647,9 +647,9 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["numberPlaceholderText"] = response.data.fields[i].placeholder;
                             this.context.displayComponents[i]["numberPrepend"] = response.data.fields[i].prepend;
                             this.context.displayComponents[i]["numberAppend"] = response.data.fields[i].append;
-                            // this.context.displayComponents[i]["numberMinimumValue"] = response.data.fields[i].minimum_value; 
-                            // this.context.displayComponents[i]["numberMaximumValue"] = response.data.fields[i].maximum_value;
-                            // this.context.displayComponents[i]["numberStepSize"] = response.data.fields[i].step_size;                    
+                            this.context.displayComponents[i]["numberMinimumValue"] = response.data.fields[i].minimum_value; 
+                            this.context.displayComponents[i]["numberMaximumValue"] = response.data.fields[i].maximum_value;
+                            this.context.displayComponents[i]["numberStepSize"] = response.data.fields[i].step_size;                    
                             // this.context.displayComponents[i]["numberConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["numberWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -1372,9 +1372,9 @@ export default class ModalComponent extends Component {
                         {"placeholder": (typeof this.context.displayComponents[i].numberPlaceholderText !== "undefined") ? this.context.displayComponents[i].numberPlaceholderText : "" },
                         {"prepend": (typeof this.context.displayComponents[i].numberPrepend !== "undefined") ? this.context.displayComponents[i].numberPrepend : "" },
                         {"append": (typeof this.context.displayComponents[i].numberAppend !== "undefined") ? this.context.displayComponents[i].numberAppend : "" },
-                        // {"minimum_value": (typeof this.context.displayComponents[i].numberMinimumValue !== "undefined") ? this.context.displayComponents[i].numberMinimumValue : "" },
-                        // {"maximum_value": (typeof this.context.displayComponents[i].numberMaximumValue !== "undefined") ? this.context.displayComponents[i].numberMaximumValue : "" },
-                        // {"step_size": (typeof this.context.displayComponents[i].numberStepSize !== "undefined") ? this.context.displayComponents[i].numberStepSize : "" },
+                        {"minimum_value": (typeof this.context.displayComponents[i].numberMinimumValue !== "undefined") ? this.context.displayComponents[i].numberMinimumValue : "" },
+                        {"maximum_value": (typeof this.context.displayComponents[i].numberMaximumValue !== "undefined") ? this.context.displayComponents[i].numberMaximumValue : "" },
+                        {"step_size": (typeof this.context.displayComponents[i].numberStepSize !== "undefined") ? this.context.displayComponents[i].numberStepSize : "" },
                         // {"conditional_logic": (typeof this.context.displayComponents[i].numberConditionalLogic !== "undefined") ? this.context.displayComponents[i].numberConditionalLogic : "" },
                         // {"wrapper": this.context.wrapperAttributesNumberArray[i]},
                     ]

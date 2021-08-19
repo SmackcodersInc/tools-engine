@@ -36,8 +36,7 @@ export default class NumberComponent extends Component {
     }
 
     render() {
-        {console.log("Inside Number Field")}
-
+        /** For Test we can add {console.log} here */
         return(
             (this.state.numberFieldData.field_pagetype === "post") ?
             
@@ -58,6 +57,9 @@ export default class NumberComponent extends Component {
                         id="number" 
                         name={this.state.numberFieldData.field_name} 
                         value={this.state.numberFieldData.field_value} 
+                        min = {this.state.numberFieldData.field_min}
+                        max = {this.state.numberFieldData.field_max}
+                        step = {this.state.numberFieldData.field_stepsize}
                         placeholder={this.state.numberFieldData.field_placeholder} 
                         onChange={(event)=>{this.state.numberFieldData.field_value = event.target.value; this.setState({numberFieldData: this.state.numberFieldData}); }} 
                     /> 
