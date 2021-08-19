@@ -193,9 +193,9 @@ export default class SettingsIndex extends Component {
                             {"placeholder": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberPlaceholderText !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberPlaceholderText : "" },
                             {"prepend": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberPrepend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberPrepend : "" },
                             {"append": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberAppend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberAppend : "" },
-                            // {"minimum_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberMinimumValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberMinimumValue : "" },
-                            // {"maximum_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberMaximumValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberMaximumValue : "" },
-                            // {"step_size": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberStepSize !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberStepSize : "" },
+                            {"minimum_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberMinimumValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberMinimumValue : "" },
+                            {"maximum_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberMaximumValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberMaximumValue : "" },
+                            {"step_size": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberStepSize !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberStepSize : "" },
                             // {"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberConditionalLogic : "" },
                             // {"wrapper": this.context.wrapperAttributesNumberArray[i]},
                         ]
