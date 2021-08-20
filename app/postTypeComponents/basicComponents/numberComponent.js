@@ -92,6 +92,9 @@ export default class NumberComponent extends Component {
                             id="number" 
                             name={this.state.numberFieldData.field_name} 
                             value={this.state.numberFieldData.field_value} 
+                            min = {this.state.numberFieldData.field_min}
+                            max = {this.state.numberFieldData.field_max}
+                            step = {this.state.numberFieldData.field_stepsize}  
                             placeholder={this.state.numberFieldData.field_placeholder} 
                             onChange={(event)=>{this.state.numberFieldData.field_value = event.target.value; this.setState({numberFieldData: this.state.numberFieldData}); }} 
                         /> 
@@ -123,6 +126,9 @@ export default class NumberComponent extends Component {
                         id="number" 
                         name={this.state.numberFieldData.field_name} 
                         value={this.state.numberFieldData.field_value} 
+                        min = {this.state.numberFieldData.field_min}
+                        max = {this.state.numberFieldData.field_max}
+                        step = {this.state.numberFieldData.field_stepsize}
                         placeholder={this.state.numberFieldData.field_placeholder} 
                         onChange={(event)=>{this.state.numberFieldData.field_value = event.target.value; this.setState({numberFieldData: this.state.numberFieldData}); }} 
                     />  
@@ -155,6 +161,9 @@ export default class NumberComponent extends Component {
                             id="number" 
                             name={this.state.numberFieldData.field_name} 
                             value={this.state.numberFieldData.field_value} 
+                            min = {this.state.numberFieldData.field_min}
+                            max = {this.state.numberFieldData.field_max}
+                            step = {this.state.numberFieldData.field_stepsize}
                             placeholder={this.state.numberFieldData.field_placeholder} 
                             onChange={(event)=>{this.state.numberFieldData.field_value = event.target.value; this.setState({numberFieldData: this.state.numberFieldData}); }} 
                         />  
