@@ -216,9 +216,9 @@ export default class SettingsIndex extends Component {
                         {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeInstructions !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeInstructions : "" },
                         {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeRequired !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeRequired : "" },
                         {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeDefaultValue : "" },
-                        // {"minimum_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeMinimumValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeMinimumValue : "" },
-                        // {"maximum_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeMaximumValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeMaximumValue : "" },
-                        // {"step_size": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeStepSize !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeStepSize : "" },
+                        {"minimum_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeMinimumValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeMinimumValue : "" },
+                        {"maximum_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeMaximumValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeMaximumValue : "" },
+                        {"step_size": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeStepSize !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeStepSize : "" },
                         {"prepend": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangePrepend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangePrepend : "" },
                         {"append": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeAppend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeAppend : "" },
                         //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeConditionalLogic : "" },
@@ -949,7 +949,6 @@ export default class SettingsIndex extends Component {
                         this.state.subRepeaterData[j] = obj;        
                 }            
                 if(this.context.displayComponents[i]["repeaterSubFields"][j].field_name === "range") {
-                    console.log("Range", this.context.displayComponents[i]["repeaterSubFields"][j])
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].ID !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].field_index !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].field_index : "" },
@@ -960,9 +959,9 @@ export default class SettingsIndex extends Component {
                         {"instructions": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].rangeInstructions !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].rangeInstructions : "" },
                         {"required": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].rangeRequired !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].rangeRequired : "" },
                         {"default_value": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].rangeDefaultValue !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].rangeDefaultValue : "" },
-                        // {"minimum_value": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].rangeMinimumValue !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].rangeMinimumValue : "" },
-                        // {"maximum_value": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].rangeMaximumValue !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].rangeMaximumValue : "" },
-                        // {"step_size": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].rangeStepSize !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].rangeStepSize : "" },
+                        {"minimum_value": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].rangeMinimumValue !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].rangeMinimumValue : "" },
+                        {"maximum_value": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].rangeMaximumValue !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].rangeMaximumValue : "" },
+                        {"step_size": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].rangeStepSize !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].rangeStepSize : "" },
                         {"prepend": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].rangePrepend !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].rangePrepend : "" },
                         {"append": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].rangeAppend !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].rangeAppend : "" },
                         //{"conditional_logic": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].rangeConditionalLogic !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].rangeConditionalLogic : "" },
