@@ -12,6 +12,8 @@ export default class RangeComponent extends Component {
             minimumRange: 0,
             maximumRange: 100,
         }    
+        {(this.state.rangeFieldData.field_min == '') ? this.state.minimumRange = 0 : this.state.minimumRange = this.state.rangeFieldData.field_min}
+        {(this.state.rangeFieldData.field_max == '') ? this.state.maximumRange = 100 : this.state.maximumRange = this.state.rangeFieldData.field_max}
     }
 
     componentDidUpdate(prevProps){
@@ -21,7 +23,7 @@ export default class RangeComponent extends Component {
     }
 
     render() {
-        {console.log("Inside Range Field")}
+        
         return(
             (this.state.rangeFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="range">
@@ -38,6 +40,7 @@ export default class RangeComponent extends Component {
                         id="range" 
                         min={this.state.minimumRange} 
                         max={this.state.maximumRange} 
+                        step = {this.state.rangeFieldData.field_stepsize}
                         name={this.state.rangeFieldData.field_name} 
                         value={this.state.rangeFieldData.field_value} 
                         onChange={(event)=>{this.state.rangeFieldData.field_value = event.target.value; this.setState({rangeFieldData: this.state.rangeFieldData}); }} 
@@ -71,6 +74,7 @@ export default class RangeComponent extends Component {
                             id="range" 
                             min={this.state.minimumRange} 
                             max={this.state.maximumRange} 
+                            step = {this.state.rangeFieldData.field_stepsize}
                             name={this.state.rangeFieldData.field_name} 
                             value={this.state.rangeFieldData.field_value} 
                             onChange={(event)=>{this.state.rangeFieldData.field_value = event.target.value; this.setState({rangeFieldData: this.state.rangeFieldData}); }} 
@@ -105,6 +109,7 @@ export default class RangeComponent extends Component {
                         id="range" 
                         min={this.state.minimumRange} 
                         max={this.state.maximumRange} 
+                        step={this.state.rangeFieldData.field_stepsize}
                         name={this.state.rangeFieldData.field_name} 
                         value={this.state.rangeFieldData.field_value} 
                         onChange={(event)=>{this.state.rangeFieldData.field_value = event.target.value; this.setState({rangeFieldData: this.state.rangeFieldData}); }} 
@@ -138,6 +143,7 @@ export default class RangeComponent extends Component {
                             id="range" 
                             min={this.state.minimumRange} 
                             max={this.state.maximumRange} 
+                            step={this.state.rangeFieldData.field_stepsize}
                             name={this.state.rangeFieldData.field_name} 
                             value={this.state.rangeFieldData.field_value} 
                             onChange={(event)=>{this.state.rangeFieldData.field_value = event.target.value; this.setState({rangeFieldData: this.state.rangeFieldData}); }} 

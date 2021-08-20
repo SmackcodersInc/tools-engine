@@ -38,7 +38,6 @@ export default class RangeComponent extends Component {
                         data: formData,
                         config: { headers: { 'Content-Type': 'multipart/form-data' } }
                     });
-                    console.log("Delete Field Response", response);
                 }        
                 catch(e) {
                     console.log("Exception", e);
@@ -73,7 +72,6 @@ export default class RangeComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -106,7 +104,6 @@ export default class RangeComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -215,8 +212,7 @@ export default class RangeComponent extends Component {
                                 value={this.context.displayComponents[this.props.rangeIndex]["rangeLabel"]}
                                 onChange={(event) => { 
                                                     this.context.displayComponents[this.props.rangeIndex]["rangeLabel"] = event.target.value; 
-                                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents); 
+                                                    this.context.setDisplayComponents(this.context.displayComponents); 
                                                 }
                                         }
                             /><br></br>
@@ -231,7 +227,6 @@ export default class RangeComponent extends Component {
                                 placeholder="Field Name" 
                                 value={this.context.displayComponents[this.props.rangeIndex]["rangeName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayComponents[this.props.rangeIndex]["rangeName"]);
                                     if(this.context.displayComponents[this.props.rangeIndex]["rangeName"] === "" || this.context.displayComponents[this.props.rangeIndex]["rangeName"] === undefined) {
                                         this.context.displayComponents[this.props.rangeIndex]["rangeName"] = this.context.displayComponents[this.props.rangeIndex]["rangeLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -239,8 +234,7 @@ export default class RangeComponent extends Component {
                                 }}
                                 onChange={(event) => { 
                                                     this.context.displayComponents[this.props.rangeIndex]["rangeName"] = event.target.value; 
-                                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents); 
+                                                    this.context.setDisplayComponents(this.context.displayComponents); 
                                                 }
                                         }
                             /><br></br>
@@ -255,8 +249,7 @@ export default class RangeComponent extends Component {
                                 checked={this.context.displayComponents[this.props.rangeIndex]["rangeRequired"]}
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.rangeIndex]["rangeRequired"] = event.target.checked;
-                                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents); 
+                                                    this.context.setDisplayComponents(this.context.displayComponents); 
                                                 }
                                         } 
                             /><br></br>
@@ -284,8 +277,7 @@ export default class RangeComponent extends Component {
                                     value={this.context.displayComponents[this.props.rangeIndex]["rangeInstructions"] }
                                     onChange={(event)=> { 
                                                         this.context.displayComponents[this.props.rangeIndex]["rangeInstructions"] = event.target.value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -299,13 +291,12 @@ export default class RangeComponent extends Component {
                                     value={this.context.displayComponents[this.props.rangeIndex]["rangeDefaultValue"] }
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.rangeIndex]["rangeDefaultValue"] = event.target.value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
                                                     }
                                             }
                                 ></input>
                             </div>
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
+                            <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum Value</b></label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
@@ -316,7 +307,6 @@ export default class RangeComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.rangeIndex]["rangeMinimumValue"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 />
@@ -332,7 +322,6 @@ export default class RangeComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.rangeIndex]["rangeMaximumValue"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 />                                    
@@ -348,11 +337,10 @@ export default class RangeComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.rangeIndex]["rangeStepSize"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 />
-                            </div> */}
+                            </div> 
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Prepend</b></label>
                                 <input 
@@ -363,7 +351,6 @@ export default class RangeComponent extends Component {
                                     onChange={(event) => { 
                                                         this.context.displayComponents[this.props.rangeIndex]["rangePrepend"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents);  
                                                     }
                                             } 
                                 />
@@ -378,7 +365,6 @@ export default class RangeComponent extends Component {
                                     onChange={(event) => { 
                                                         this.context.displayComponents[this.props.rangeIndex]["rangeAppend"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 />
@@ -557,7 +543,6 @@ export default class RangeComponent extends Component {
                                 onChange={(event) => { 
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeLabel"] = event.target.value; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents); 
                                                 }
                                         }
                             /><br></br>
@@ -572,16 +557,14 @@ export default class RangeComponent extends Component {
                                 placeholder="Field Name" 
                                 value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeName"]);
-                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeName"] === "" || this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeName"] === undefined) {
+                                      if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeName"] === "" || this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeName"] === undefined) {
                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeName"] = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayComponents(this.context.displayComponents);
                                     }
                                 }}
                                 onChange={(event) => { 
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeName"] = event.target.value; 
-                                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents); 
+                                                    this.context.setDisplayComponents(this.context.displayComponents); 
                                                 }
                                         }
                             /><br></br>
@@ -596,8 +579,7 @@ export default class RangeComponent extends Component {
                                 checked={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeRequired"]}
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeRequired"] = event.target.checked;
-                                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents); 
+                                                    this.context.setDisplayComponents(this.context.displayComponents); 
                                                 }
                                         } 
                             /><br></br>
@@ -625,8 +607,7 @@ export default class RangeComponent extends Component {
                                     value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeInstructions"] }
                                     onChange={(event)=> { 
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeInstructions"] = event.target.value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -640,12 +621,53 @@ export default class RangeComponent extends Component {
                                     value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeDefaultValue"] }
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeDefaultValue"] = event.target.value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
                                                     }
                                             }
                                 ></input>
                             </div>
+                            {/*<div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum Value</b></label>
+                                <input 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                    placeholder="0" 
+                                    type="number" 
+                                    id="rangeminimumvalue" 
+                                    value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeMinimumValue"]}
+                                    onChange={(event)=>{ 
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeMinimumValue"] = event.target.value; 
+                                                    }
+                                            } 
+                                />
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0"> 
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Maximum Value</b></label>
+                                <input 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                    placeholder="100" 
+                                    type="number" 
+                                    id="rangemaximumvalue" 
+                                    value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeMaximumValue"] }
+                                    onChange={(event)=>{ 
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeMaximumValue"] = event.target.value; 
+                                                    }
+                                            } 
+                                />                                    
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Step Size</b></label>
+                                <input 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                    placeholder="1" 
+                                    type="number" 
+                                    id="rangestepsize" 
+                                    value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeStepSize"]}
+                                    onChange={(event)=>{ 
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeStepSize"] = event.target.value; 
+                                                    }
+                                            } 
+                                />
+                                        </div> */}
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Prepend</b></label>
                                 <input 
@@ -655,8 +677,7 @@ export default class RangeComponent extends Component {
                                     value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangePrepend"]}
                                     onChange={(event) => { 
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangePrepend"] = event.target.value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents);  
+                                                        this.context.setDisplayComponents(this.context.displayComponents);  
                                                     }
                                             } 
                                 />
@@ -670,8 +691,7 @@ export default class RangeComponent extends Component {
                                     value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeAppend"]}
                                     onChange={(event) => { 
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeAppend"] = event.target.value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
                                                     }
                                             } 
                                 />
@@ -756,8 +776,7 @@ export default class RangeComponent extends Component {
                                 value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangeLabel"]}
                                 onChange={(event) => { 
                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangeLabel"] = event.target.value; 
-                                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents); 
+                                                    this.context.setDisplayComponents(this.context.displayComponents); 
                                                 }
                                         }
                             /><br></br>
@@ -772,7 +791,6 @@ export default class RangeComponent extends Component {
                                 placeholder="Field Name" 
                                 value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangeName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangeName"]);
                                     if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangeName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangeName"] === undefined) {
                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangeName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangeLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -780,8 +798,7 @@ export default class RangeComponent extends Component {
                                 }}
                                 onChange={(event) => { 
                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangeName"] = event.target.value; 
-                                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents); 
+                                                    this.context.setDisplayComponents(this.context.displayComponents); 
                                                 }
                                         }
                             /><br></br>
@@ -796,8 +813,7 @@ export default class RangeComponent extends Component {
                                 checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangeRequired"]}
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangeRequired"] = event.target.checked;
-                                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents); 
+                                                    this.context.setDisplayComponents(this.context.displayComponents); 
                                                 }
                                         } 
                             /><br></br>
@@ -825,8 +841,7 @@ export default class RangeComponent extends Component {
                                     value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangeInstructions"] }
                                     onChange={(event)=> { 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangeInstructions"] = event.target.value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -840,12 +855,56 @@ export default class RangeComponent extends Component {
                                     value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangeDefaultValue"] }
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangeDefaultValue"] = event.target.value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
                                                     }
                                             }
                                 ></input>
                             </div>
+                          {/*  <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum Value</b></label>
+                                <input 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                    placeholder="0" 
+                                    type="number" 
+                                    id="rangeminimumvalue" 
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangeMinimumValue"]}
+                                    onChange={(event)=>{ 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangeMinimumValue"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                    }
+                                            } 
+                                />
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0"> 
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Maximum Value</b></label>
+                                <input 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                    placeholder="100" 
+                                    type="number" 
+                                    id="rangemaximumvalue" 
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangeMaximumValue"] }
+                                    onChange={(event)=>{ 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangeMaximumValue"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                    }
+                                            } 
+                                />                                    
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Step Size</b></label>
+                                <input 
+                                    className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
+                                    placeholder="1" 
+                                    type="number" 
+                                    id="rangestepsize" 
+                                    value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangeStepSize"]}
+                                    onChange={(event)=>{ 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangeStepSize"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                    }
+                                            } 
+                                />
+                                        </div>*/} 
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Prepend</b></label>
                                 <input 
@@ -855,8 +914,7 @@ export default class RangeComponent extends Component {
                                     value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangePrepend"]}
                                     onChange={(event) => { 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangePrepend"] = event.target.value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents);  
+                                                        this.context.setDisplayComponents(this.context.displayComponents);  
                                                     }
                                             } 
                                 />
@@ -870,8 +928,7 @@ export default class RangeComponent extends Component {
                                     value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangeAppend"]}
                                     onChange={(event) => { 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["rangeAppend"] = event.target.value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
                                                     }
                                             } 
                                 />

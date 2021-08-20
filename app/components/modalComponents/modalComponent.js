@@ -668,9 +668,9 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["rangeInstructions"] = response.data.fields[i].instructions;
                             this.context.displayComponents[i]["rangeRequired"] = response.data.fields[i].required;
                             this.context.displayComponents[i]["rangeDefaultValue"] = response.data.fields[i].default_value;
-                            // this.context.displayComponents[i]["rangeMinimumValue"] = response.data.fields[i].minimum_value; 
-                            // this.context.displayComponents[i]["rangeMaximumValue"] = response.data.fields[i].maximum_value;
-                            // this.context.displayComponents[i]["rangeStepSize"] = response.data.fields[i].step_size; 
+                            this.context.displayComponents[i]["rangeMinimumValue"] = response.data.fields[i].minimum_value; 
+                            this.context.displayComponents[i]["rangeMaximumValue"] = response.data.fields[i].maximum_value;
+                            this.context.displayComponents[i]["rangeStepSize"] = response.data.fields[i].step_size; 
                             this.context.displayComponents[i]["rangePrepend"] = response.data.fields[i].prepend;
                             this.context.displayComponents[i]["rangeAppend"] = response.data.fields[i].append;            
                             // this.context.displayComponents[i]["rangeConditionalLogic"] = response.data.fields[i].conditional_logic;
@@ -1394,9 +1394,9 @@ export default class ModalComponent extends Component {
                     {"instructions": (typeof this.context.displayComponents[i].rangeInstructions !== "undefined") ? this.context.displayComponents[i].rangeInstructions : "" },
                     {"required": (typeof this.context.displayComponents[i].rangeRequired !== "undefined") ? this.context.displayComponents[i].rangeRequired : "" },
                     {"default_value": (typeof this.context.displayComponents[i].rangeDefaultValue !== "undefined") ? this.context.displayComponents[i].rangeDefaultValue : "" },
-                    // {"minimum_value": (typeof this.context.displayComponents[i].rangeMinimumValue !== "undefined") ? this.context.displayComponents[i].rangeMinimumValue : "" },
-                    // {"maximum_value": (typeof this.context.displayComponents[i].rangeMaximumValue !== "undefined") ? this.context.displayComponents[i].rangeMaximumValue : "" },
-                    // {"step_size": (typeof this.context.displayComponents[i].rangeStepSize !== "undefined") ? this.context.displayComponents[i].rangeStepSize : "" },
+                    {"minimum_value": (typeof this.context.displayComponents[i].rangeMinimumValue !== "undefined") ? this.context.displayComponents[i].rangeMinimumValue : "" },
+                    {"maximum_value": (typeof this.context.displayComponents[i].rangeMaximumValue !== "undefined") ? this.context.displayComponents[i].rangeMaximumValue : "" },
+                    {"step_size": (typeof this.context.displayComponents[i].rangeStepSize !== "undefined") ? this.context.displayComponents[i].rangeStepSize : "" },
                     {"prepend": (typeof this.context.displayComponents[i].rangePrepend !== "undefined") ? this.context.displayComponents[i].rangePrepend : "" },
                     {"append": (typeof this.context.displayComponents[i].rangeAppend !== "undefined") ? this.context.displayComponents[i].rangeAppend : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i].rangeConditionalLogic !== "undefined") ? this.context.displayComponents[i].rangeConditionalLogic : "" },

@@ -245,7 +245,7 @@ class SmackFieldHelper
 			$smack_field_append = isset($field['append']) ? $field['append'] : " ";
 		}
 
-		if($field['type'] == 'number') {
+		if($field['type'] == 'number' || $field['type'] == 'range') {
 			$smack_field_min = isset($field['minimum_value']) ? $field['minimum_value'] : " ";
 			$smack_field_max = isset($field['maximum_value']) ? $field['maximum_value'] : " ";
 			$smack_field_stepsize = isset($field['step_size']) ? $field['step_size'] : " ";
@@ -261,7 +261,7 @@ class SmackFieldHelper
 			$field_result = self::$smackNumberInst->render_number_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $smack_field_placeholder, $smack_field_prepend, $smack_field_append, $smack_field_min, $smack_field_max, $smack_field_stepsize, $page_type, $source);
 		}
 		if($field['type'] == 'range'){
-			$field_result = self::$smackRangeInst->render_range_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $smack_field_prepend, $smack_field_append, $page_type, $source);
+			$field_result = self::$smackRangeInst->render_range_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $smack_field_prepend, $smack_field_append, $smack_field_min, $smack_field_max, $smack_field_stepsize, $page_type, $source);
 		}
 		if($field['type'] == 'email'){
 			$field_result = self::$smackEmailInst->render_email_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $smack_field_placeholder, $smack_field_prepend, $smack_field_append, $page_type, $source);
