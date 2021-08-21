@@ -367,7 +367,6 @@ export default class ButtonGroupComponent extends Component {
                                                                             {"horizontal": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupHorizontal"]},
                                                                         ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                                 } }                                                   
                                         />
@@ -387,7 +386,6 @@ export default class ButtonGroupComponent extends Component {
                                                                             {"horizontal": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupHorizontal"]},
                                                                         ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                                 } }                                                   
                                         />
@@ -763,6 +761,48 @@ export default class ButtonGroupComponent extends Component {
                                                 }
                                 />                                   
                                 </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Layout</b></label><br></br>                                    
+                                        <input
+                                            type="radio" 
+                                            className="mt-1 ml-2"
+                                            id="horizontalbuttongroup"  
+                                            value="horizontalbuttongroup" 
+                                            checked={ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupHorizontal"] } 
+                                            onClick={(event)=>  { 
+                                                                    if(event.target.checked) {
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupHorizontal"] = event.target.checked;
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupVertical"] = false;
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupLayout"] =  [   
+                                                                            {"vertical": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupVertical"]},
+                                                                            {"horizontal": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupHorizontal"]},
+                                                                        ]
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    }
+                                                                } }                                                   
+                                        />
+                                        <label for="horizontalbuttongroup">Horizontal</label>
+                                        <input 
+                                            type="radio"
+                                            className="mt-1 ml-2" 
+                                            id="verticalbuttongroup" 
+                                            value="verticalbuttongroup" 
+                                            checked={ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupVertical"] } 
+                                            onClick={(event)=>  { 
+                                                                    if(event.target.checked) {
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupHorizontal"] = false;
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupVertical"] = event.target.checked;
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupLayout"] =  [   
+                                                                            {"vertical": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupVertical"]},
+                                                                            {"horizontal": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupHorizontal"]},
+                                                                        ]
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    }
+                                                                } }                                                   
+                                        />
+                                        <label for="verticalbuttongroup">Vertical</label>
+                                    
+                                </div> 
                             </div>         
                         </div>
                     </div>
@@ -957,6 +997,48 @@ export default class ButtonGroupComponent extends Component {
                                                 }
                                 />                                   
                                 </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Layout</b></label><br></br>                                    
+                                        <input
+                                            type="radio" 
+                                            className="mt-1 ml-2"
+                                            id="horizontalbuttongroup"  
+                                            value="horizontalbuttongroup" 
+                                            checked={ this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupHorizontal"] } 
+                                            onClick={(event)=>  { 
+                                                                    if(event.target.checked) {
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupHorizontal"] = event.target.checked;
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupVertical"] = false;
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupLayout"] =  [   
+                                                                            {"vertical": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupVertical"]},
+                                                                            {"horizontal": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupHorizontal"]},
+                                                                        ]
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    }
+                                                                } }                                                   
+                                        />
+                                        <label for="horizontalbuttongroup">Horizontal</label>
+                                        <input 
+                                            type="radio"
+                                            className="mt-1 ml-2" 
+                                            id="verticalbuttongroup" 
+                                            value="verticalbuttongroup" 
+                                            checked={ this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupVertical"] } 
+                                            onClick={(event)=>  { 
+                                                                    if(event.target.checked) {
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupHorizontal"] = false;
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupVertical"] = event.target.checked;
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupLayout"] =  [   
+                                                                            {"vertical": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupVertical"]},
+                                                                            {"horizontal": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupHorizontal"]},
+                                                                        ]
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    }
+                                                                } }                                                   
+                                        />
+                                        <label for="verticalbuttongroup">Vertical</label>
+                                    
+                                </div> 
                             </div>         
                         </div>
                     </div>

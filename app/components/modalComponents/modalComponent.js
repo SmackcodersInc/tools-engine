@@ -959,7 +959,6 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["buttonGroupConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["buttonGroupWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("buttongroup").click();
                         }
