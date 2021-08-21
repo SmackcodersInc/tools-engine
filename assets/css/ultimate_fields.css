@@ -400,3 +400,7 @@ Author: Jebakumar Gomer Rajadurai
 .input-group-addon{
   padding-right: 18px !important;
 }
+
+.btn-vertical{
+  flex-direction: column;
+}

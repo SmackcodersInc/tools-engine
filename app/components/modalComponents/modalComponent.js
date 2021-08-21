@@ -952,7 +952,9 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["buttonGroupDefaultValue"] = response.data.fields[i].default_value;
 
                             //this.context.displayComponents[i]["buttonGroupAllowNull"] = response.data.fields[i].allow_null; 
-                            //this.context.displayComponents[i]["buttonGroupLayout"] = response.data.fields[i].layout; 
+                            this.context.displayComponents[i]["buttonGroupLayout"] = response.data.fields[i].layout; 
+                            this.context.displayComponents[i]["buttonGroupVertical"] = response.data.fields[i].layout[0].vertical;
+                            this.context.displayComponents[i]["buttonGroupHorizontal"] = response.data.fields[i].layout[1].horizontal;
                             //this.context.displayComponents[i]["buttonGroupReturnValue"] = response.data.fields[i].return_value;
                             // this.context.displayComponents[i]["buttonGroupConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["buttonGroupWrapperAttributes"] = response.data.fields[i].wrapper;
@@ -1678,7 +1680,7 @@ export default class ModalComponent extends Component {
                     {"choices": (typeof this.context.displayComponents[i].buttonGroupChoices !== "undefined") ? this.context.displayComponents[i].buttonGroupChoices.replace(/\n/g, "<br />") : "" },
                     //{"allow_null": (typeof this.context.displayComponents[i].buttonGroupAllowNull !== "undefined") ? this.context.displayComponents[i].buttonGroupAllowNull : "" },
                     {"default_value": (typeof this.context.displayComponents[i].buttonGroupDefaultValue !== "undefined") ? this.context.displayComponents[i].buttonGroupDefaultValue : "" },
-                    //{"layout": (typeof this.context.displayComponents[i].buttonGroupLayout !== "undefined") ? this.context.displayComponents[i].buttonGroupLayout : "" },
+                    {"layout": (typeof this.context.displayComponents[i].buttonGroupLayout !== "undefined") ? this.context.displayComponents[i].buttonGroupLayout : "" },
                     //{"return_value": (typeof this.context.displayComponents[i].buttonGroupReturnValue !== "undefined") ? this.context.displayComponents[i].buttonGroupReturnValue : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i].buttonGroupConditionalLogic !== "undefined") ? this.context.displayComponents[i].buttonGroupConditionalLogic : "" },
                     //{"wrapper": (typeof this.context.displayComponents[i].buttonGroupWrapperAttributes !== "undefined") ? this.context.displayComponents[i].buttonGroupWrapperAttributes : "" },            

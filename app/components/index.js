@@ -1040,9 +1040,10 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["buttonGroupInstructions"] = response.data.fields[i].instructions; 
                             this.context.displayComponents[i]["buttonGroupChoices"] = response.data.fields[i].choices;
                             this.context.displayComponents[i]["buttonGroupDefaultValue"] = response.data.fields[i].default_value;
-
+                            this.context.displayComponents[i]["buttonGroupVertical"] = response.data.fields[i].layout[0].vertical;
+                            this.context.displayComponents[i]["buttonGroupHorizontal"] = response.data.fields[i].layout[1].horizontal;
                             //this.context.displayComponents[i]["buttonGroupAllowNull"] = response.data.fields[i].allow_null; 
-                            //this.context.displayComponents[i]["buttonGroupLayout"] = response.data.fields[i].layout; 
+                            this.context.displayComponents[i]["buttonGroupLayout"] = response.data.fields[i].layout; 
                             //this.context.displayComponents[i]["buttonGroupReturnValue"] = response.data.fields[i].return_value;
                             // this.context.displayComponents[i]["buttonGroupConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["buttonGroupWrapperAttributes"] = response.data.fields[i].wrapper;

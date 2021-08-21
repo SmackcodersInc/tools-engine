@@ -30,6 +30,12 @@ class SmackFieldButtonGroup
 		$get_choice_arr = [];
 		$temp = 0;
 
+		if($field['layout'][1]['horizontal']){
+			$smack_field_layout = "true";
+		}else{
+			$smack_field_layout = "false";
+		}
+
 		if(empty($smack_field_value)){
 			if($current_screen->action == 'add'){
 				if(!empty($field['default_value'])){
@@ -73,6 +79,7 @@ class SmackFieldButtonGroup
 			'field_label' => $smack_field_label,
 			'field_value' => $smack_field_value,
 			'field_instructions' => $smack_field_instructions,
+			'field_layout' => $smack_field_layout,
 			'field_params' => $get_choice_arr,
 			'field_pagetype' => $page_type
 		);

@@ -350,21 +350,21 @@ export default class ButtonGroupComponent extends Component {
                                                 }
                                 />                                   
                                 </div>
-                                {/* <div className="form-group col-md-12 d-flex pl-0">
+                                <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Layout</b></label><br></br>                                    
                                         <input
                                             type="radio" 
                                             className="mt-1 ml-2"
                                             id="horizontalbuttongroup"  
                                             value="horizontalbuttongroup" 
-                                            checked={ this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayoutHorizontal"] } 
+                                            checked={ this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupHorizontal"] } 
                                             onClick={(event)=>  { 
                                                                     if(event.target.checked) {
-                                                                        this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayoutHorizontal"] = event.target.checked;
-                                                                        this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayoutVertical"] = false;
+                                                                        this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupHorizontal"] = event.target.checked;
+                                                                        this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupVertical"] = false;
                                                                         this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayout"] =  [   
-                                                                            {"vertical": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayoutVertical"]},
-                                                                            {"horizontal": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayoutHorizontal"]},
+                                                                            {"vertical": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupVertical"]},
+                                                                            {"horizontal": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupHorizontal"]},
                                                                         ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
@@ -377,14 +377,14 @@ export default class ButtonGroupComponent extends Component {
                                             className="mt-1 ml-2" 
                                             id="verticalbuttongroup" 
                                             value="verticalbuttongroup" 
-                                            checked={ this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayoutVertical"] } 
+                                            checked={ this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupVertical"] } 
                                             onClick={(event)=>  { 
                                                                     if(event.target.checked) {
-                                                                        this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayoutHorizontal"] = false;
-                                                                        this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayoutVertical"] = event.target.checked;
+                                                                        this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupHorizontal"] = false;
+                                                                        this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupVertical"] = event.target.checked;
                                                                         this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayout"] =  [   
-                                                                            {"vertical": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayoutVertical"]},
-                                                                            {"horizontal": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayoutHorizontal"]},
+                                                                            {"vertical": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupVertical"]},
+                                                                            {"horizontal": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupHorizontal"]},
                                                                         ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
@@ -393,7 +393,7 @@ export default class ButtonGroupComponent extends Component {
                                         />
                                         <label for="verticalbuttongroup">Vertical</label>
                                     
-                                </div> */}
+                                </div> 
                                 {/* <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
                                         <input 
