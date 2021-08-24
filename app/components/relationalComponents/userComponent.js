@@ -384,16 +384,15 @@ export default class UserComponent extends Component {
                                         </label>
                                     </div>
                                 </div> */}
-                                {/* <div className="form-group col-md-12 d-flex pl-0">
+                                 <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Select Multiple Values</b></label>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className ="switch">
                                         <input 
                                             type="checkbox" 
-                                            value={this.context.displayComponents[this.props.userIndex]["userSelectMultipleValues"]}
+                                            checked={this.context.displayComponents[this.props.userIndex]["userSelectMultipleValues"]}
                                             onClick={(event)=>{
                                                                 this.context.displayComponents[this.props.userIndex]["userSelectMultipleValues"] = event.target.checked; 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                                 if(event.target.checked){   
                                                                     this.setState({conditionalLogic: "yes"}); 
                                                                 }else{
@@ -405,7 +404,7 @@ export default class UserComponent extends Component {
                                         <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
                                         </label>
                                     </div>
-                                </div> */}
+                                </div> 
                                 <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
                                     
@@ -767,6 +766,27 @@ export default class UserComponent extends Component {
                                 </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Select Multiple Values</b></label>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className ="switch">
+                                        <input 
+                                            type="checkbox" 
+                                            checked={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex]["userSelectMultipleValues"]}
+                                            onClick={(event)=>{
+                                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex]["userSelectMultipleValues"] = event.target.checked; 
+                                                                if(event.target.checked){   
+                                                                    this.setState({conditionalLogic: "yes"}); 
+                                                                }else{
+                                                                    this.setState({conditionalLogic: "no"}); 
+                                                                }
+                                                            }
+                                                    }
+                                        />
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        </label>
+                                    </div>
+                                </div> 
+                            <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
                                 
                                 <input 
@@ -1015,6 +1035,27 @@ export default class UserComponent extends Component {
                                     </Select>
                                 </div>
                             </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Select Multiple Values</b></label>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className ="switch">
+                                        <input 
+                                            type="checkbox" 
+                                            checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterUserIndex]["userSelectMultipleValues"]}
+                                            onClick={(event)=>{
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterUserIndex]["userSelectMultipleValues"] = event.target.checked; 
+                                                                if(event.target.checked){   
+                                                                    this.setState({conditionalLogic: "yes"}); 
+                                                                }else{
+                                                                    this.setState({conditionalLogic: "no"}); 
+                                                                }
+                                                            }
+                                                    }
+                                        />
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        </label>
+                                    </div>
+                                </div> 
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
                                 

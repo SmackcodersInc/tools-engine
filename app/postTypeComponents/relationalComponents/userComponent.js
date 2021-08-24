@@ -22,7 +22,7 @@ export default class UserComponent extends Component {
             <input type="hidden" id="user-hidden" name={this.state.userFieldData.field_name}  value={JSON.stringify(this.state.userFieldData.field_value)}></input>   
             <Select
                 onChange={(value) => {this.state.userFieldData.field_value = value; this.setState({userFieldData: this.state.userFieldData}); }}
-                isMulti = {true}
+                isMulti = {this.state.userFieldData.field_multiple}
                 //name={this.state.userFieldData.field_name}
                 options={this.state.userFieldData.field_params}
                 value = {this.state.userFieldData.field_value}
@@ -40,7 +40,7 @@ export default class UserComponent extends Component {
                     <input type="hidden" id="user-hidden" name={this.state.userFieldData.field_name}  value={JSON.stringify(this.state.userFieldData.field_value)}></input>   
                     <Select
                         onChange={(value) => {this.state.userFieldData.field_value = value; this.setState({userFieldData: this.state.userFieldData}); }}
-                        isMulti = {true}
+                        isMulti = {this.state.userFieldData.field_multiple}
                         //name={this.state.userFieldData.field_name}
                         options={this.state.userFieldData.field_params}
                         value = {this.state.userFieldData.field_value}
@@ -58,7 +58,7 @@ export default class UserComponent extends Component {
             <input type="hidden" id="user-hidden" name={this.state.userFieldData.field_name}  value={JSON.stringify(this.state.userFieldData.field_value)}></input>   
             <Select
                 onChange={(value) => {this.state.userFieldData.field_value = value; this.setState({userFieldData: this.state.userFieldData}); }}
-                isMulti = {true}
+                isMulti = {this.state.userFieldData.field_multiple}
                 //name={this.state.userFieldData.field_name}
                 options={this.state.userFieldData.field_params}
                 value = {this.state.userFieldData.field_value}
@@ -76,7 +76,7 @@ export default class UserComponent extends Component {
                 <input type="hidden" id="user-hidden" name={this.state.userFieldData.field_name}  value={JSON.stringify(this.state.userFieldData.field_value)}></input>   
                 <Select
                     onChange={(value) => {this.state.userFieldData.field_value = value; this.setState({userFieldData: this.state.userFieldData}); }}
-                    isMulti = {true}
+                    isMulti = {this.state.userFieldData.field_multiple}
                     //name={this.state.userFieldData.field_name}
                     options={this.state.userFieldData.field_params}
                     value = {this.state.userFieldData.field_value}

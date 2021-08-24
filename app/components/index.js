@@ -1208,7 +1208,7 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["radiobuttonUserId"] = response.data.fields[i].return_format[2].userid;
     
                             //this.context.displayComponents[i]["userAllowNull"] = response.data.fields[i].allow_null;
-                            //this.context.displayComponents[i]["userSelectMultipleValues"] = response.data.fields[i].select_multiple_values;
+                            this.context.displayComponents[i]["userSelectMultipleValues"] = response.data.fields[i].select_multiple_values;
                             // this.context.displayComponents[i]["userAreaConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["userAreaWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -1901,7 +1901,7 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonUserId"] = response.data.fields[i].sub_fields[j].return_format[2].userid;
                 
                                         //this.context.displayComponents[i]["groupSubGroups"][j]["userAllowNull"] = response.data.fields[i].sub_fields[j].allow_null;
-                                        //this.context.displayComponents[i]["groupSubGroups"][j]["userSelectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["userSelectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["userAreaConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["userAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -2622,7 +2622,7 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonUserId"] = response.data.fields[i].sub_fields[j].return_format[2].userid;
                             
                                         //this.context.displayComponents[i]["repeaterSubFields"][j]["userAllowNull"] = response.data.fields[i].sub_fields[j].allow_null;
-                                        //this.context.displayComponents[i]["repeaterSubFields"][j]["userSelectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values;
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["userSelectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values;
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["userAreaConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["userAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
                                         this.context.setDisplayComponents(this.context.displayComponents);

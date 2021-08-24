@@ -25,12 +25,14 @@ class SmackFieldUser
 	public function render_user_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $field_array, $page_type, $source){
 		$users_id = "tools-engine-" . $field['field_index'];
 		$get_users = self::$instance->get_all_users($field['filter_by_role']);
+		$select_multiple = $field['select_multiple_values'] ? true : false;
 
 		$user_field_array = array(
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
 			'field_value' => $field_array,
 			'field_instructions' => $smack_field_instructions,
+			'field_multiple' => $select_multiple,
 			'field_params' => $get_users,
 			'field_pagetype' => $page_type,
 		);
