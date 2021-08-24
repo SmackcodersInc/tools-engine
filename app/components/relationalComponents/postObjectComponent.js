@@ -445,16 +445,15 @@ export default class PostObjectComponent extends Component {
                                         </label>
                                     </div>
                                 </div> */}
-                                {/* <div className="form-group col-md-12 d-flex pl-0">
+                                 <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Select multiple values?</b></label>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch">
                                             <input 
                                                 type="checkbox" 
-                                                value={this.context.displayComponents[this.props.postObjectIndex]["postObjectSelectMultipleValues"]}
+                                                checked={this.context.displayComponents[this.props.postObjectIndex]["postObjectSelectMultipleValues"]}
                                                 onClick={(event)=>{
                                                                     this.context.displayComponents[this.props.postObjectIndex]["postObjectSelectMultipleValues"] = event.target.checked; 
-                                                                    console.log("Display Components", this.context.displayComponents);
                                                                     if(event.target.checked){
                                                                         this.setState({selectMultipleValues: "yes"}); 
                                                                     } 
@@ -467,7 +466,7 @@ export default class PostObjectComponent extends Component {
                                             <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "yes") ? "left" : "right"}}>{this.state.selectMultipleValues}</span>
                                         </label>
                                     </div>
-                                </div> */}
+                                </div> 
                                 <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
                                     <input 
@@ -818,6 +817,28 @@ export default class PostObjectComponent extends Component {
                                     </div>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Select multiple values?</b></label>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch">
+                                            <input 
+                                                type="checkbox" 
+                                                checked={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPostObjectIndex]["postObjectSelectMultipleValues"]}
+                                                onClick={(event)=>{
+                                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPostObjectIndex]["postObjectSelectMultipleValues"] = event.target.checked; 
+                                                                    if(event.target.checked){
+                                                                        this.setState({selectMultipleValues: "yes"}); 
+                                                                    } 
+                                                                    else {
+                                                                        this.setState({selectMultipleValues: "no"}); 
+                                                                    } 
+                                                                }
+                                                        }
+                                            />
+                                            <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "yes") ? "left" : "right"}}>{this.state.selectMultipleValues}</span>
+                                        </label>
+                                    </div>
+                                </div> 
+                                <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
                                     <input 
                                         type="radio" 
@@ -1057,6 +1078,28 @@ export default class PostObjectComponent extends Component {
                                         />
                                     </div>
                                 </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Select multiple values?</b></label>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch">
+                                            <input 
+                                                type="checkbox" 
+                                                checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectSelectMultipleValues"]}
+                                                onClick={(event)=>{
+                                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["postObjectSelectMultipleValues"] = event.target.checked; 
+                                                                    if(event.target.checked){
+                                                                        this.setState({selectMultipleValues: "yes"}); 
+                                                                    } 
+                                                                    else {
+                                                                        this.setState({selectMultipleValues: "no"}); 
+                                                                    } 
+                                                                }
+                                                        }
+                                            />
+                                            <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "yes") ? "left" : "right"}}>{this.state.selectMultipleValues}</span>
+                                        </label>
+                                    </div>
+                                </div> 
                                 <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
                                     <input 

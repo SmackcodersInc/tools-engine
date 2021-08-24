@@ -1109,7 +1109,7 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["postObjectPostId"] = response.data.fields[i].return_format[1].postid;
                             
                             //this.context.displayComponents[i]["postObjectAllowNull"] = response.data.fields[i].allow_null; 
-                            //this.context.displayComponents[i]["postObjectSelectMultipleValues"] = response.data.fields[i].select_multiple_values; 
+                            this.context.displayComponents[i]["postObjectSelectMultipleValues"] = response.data.fields[i].select_multiple_values; 
                             // this.context.displayComponents[i]["postObjectConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["postObjectAreaWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -1802,7 +1802,7 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["postObjectPostId"] = response.data.fields[i].sub_fields[j].return_format[1].postid;
                                         
                                         //this.context.displayComponents[i]["groupSubGroups"][j]["postObjectAllowNull"] = response.data.fields[i].sub_fields[j].allow_null; 
-                                        //this.context.displayComponents[i]["groupSubGroups"][j]["postObjectSelectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values; 
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["postObjectSelectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values; 
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["postObjectConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["postObjectAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -2523,7 +2523,7 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectPostId"] = response.data.fields[i].sub_fields[j].return_format[1].postid;
                                         
                                         //this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectAllowNull"] = response.data.fields[i].sub_fields[j].allow_null; 
-                                        //this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectSelectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values; 
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectSelectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values; 
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["postObjectAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
                                         this.context.setDisplayComponents(this.context.displayComponents);

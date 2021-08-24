@@ -11,9 +11,7 @@ export default class PostObjectComponent extends Component {
             }
     }
 
-    render() {
-        {console.log("Inside postobject Field", this.state.postobjectFieldData.field_value)}
-    
+    render() {   
         return(
           (this.state.postobjectFieldData.field_pagetype === "post") ?
           <div className='form-group mb-3'>
@@ -25,7 +23,7 @@ export default class PostObjectComponent extends Component {
                 onChange={(value) => {this.state.postobjectFieldData.field_value = value; this.setState({postobjectFieldData: this.state.postobjectFieldData});}}
               
                 // defaultValue={this.state.postobjectField}
-                isMulti = {true}
+                isMulti = {this.state.postobjectFieldData.field_multiple}
                // name={this.state.postobjectFieldData.field_name}
                 options={this.state.postobjectFieldData.field_params}
                 value = {this.state.postobjectFieldData.field_value}
@@ -46,7 +44,7 @@ export default class PostObjectComponent extends Component {
                     onChange={(value) => {this.state.postobjectFieldData.field_value = value; this.setState({postobjectFieldData: this.state.postobjectFieldData});}}
               
                     // defaultValue={this.state.postobjectField}
-                    isMulti = {true}
+                    isMulti = {this.state.postobjectFieldData.field_multiple}
                   // name={this.state.postobjectFieldData.field_name}
                     options={this.state.postobjectFieldData.field_params}
                     value = {this.state.postobjectFieldData.field_value}
@@ -67,7 +65,7 @@ export default class PostObjectComponent extends Component {
                 onChange={(value) => {this.state.postobjectFieldData.field_value = value; this.setState({postobjectFieldData: this.state.postobjectFieldData});}}
               
                 // defaultValue={this.state.postobjectField}
-                isMulti = {true}
+                isMulti = {this.state.postobjectFieldData.field_multiple}
                // name={this.state.postobjectFieldData.field_name}
                 options={this.state.postobjectFieldData.field_params}
                 value = {this.state.postobjectFieldData.field_value}
@@ -88,7 +86,7 @@ export default class PostObjectComponent extends Component {
                     onChange={(value) => {this.state.postobjectFieldData.field_value = value; this.setState({postobjectFieldData: this.state.postobjectFieldData});}}
               
                     // defaultValue={this.state.postobjectField}
-                    isMulti = {true}
+                    isMulti = {this.state.postobjectFieldData.field_multiple}
                   // name={this.state.postobjectFieldData.field_name}
                     options={this.state.postobjectFieldData.field_params}
                     value = {this.state.postobjectFieldData.field_value}

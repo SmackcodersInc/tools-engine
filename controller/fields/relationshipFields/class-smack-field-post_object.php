@@ -27,12 +27,14 @@ class SmackFieldPostObject
 	public function render_postobject_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $field_array, $page_type, $source){
 		$postobject_id = "tools-engine-" . $field['field_index'];
 		$get_titles = self::$helperInst->get_all_post_titles('postobject', $field['filter_by_post_type'], $field['filter_by_taxonomy']);
+		$select_multiple = $field['select_multiple_values'] ? true : false;
 
 		$postobject_field_array = array(
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
 			'field_value' => $field_array,
 			'field_instructions' => $smack_field_instructions,
+			'field_multiple' => $select_multiple,
 			'field_params' => $get_titles,
 			'field_pagetype' => $page_type
 		);
