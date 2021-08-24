@@ -49,11 +49,14 @@ class SmackFieldSelect
 			}
 		}
 
+		$select_multiple = $field['select_multiple_values'] ? true : false;
+
 		$select_field_array = array(
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
 			'field_value' => $field_array,
 			'field_instructions' => $smack_field_instructions,
+			'field_multiple' => $select_multiple,
 			'field_params' => $select_choices,
 			'field_pagetype' => $page_type
 		);

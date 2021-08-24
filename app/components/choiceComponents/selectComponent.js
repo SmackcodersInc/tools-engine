@@ -359,7 +359,7 @@ export default class SelectComponent extends Component {
                                         </label>
                                     </div>
                                 </div> */}
-                                {/* <div className="form-group col-md-12 d-flex pl-0">
+                                <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Select multiple values?</b></label>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch">
@@ -367,7 +367,6 @@ export default class SelectComponent extends Component {
                                                 checked={this.context.displayComponents[this.props.selectIndex]["selectMultipleValues"]} 
                                                 onClick={(event)=>  {
                                                                         this.context.displayComponents[this.props.selectIndex]["selectMultipleValues"] = event.target.checked;  
-                                                                        console.log("Display Components", this.context.displayComponents);
                                                                         if(event.target.checked){
                                                                             this.setState({selectMultipleValues: "yes"});                                                                     
                                                                         } 
@@ -380,7 +379,7 @@ export default class SelectComponent extends Component {
                                             <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "yes") ? "left" : "right"}}>{this.state.selectMultipleValues}</span>
                                         </label>
                                     </div>
-                                </div> */}
+                                </div>
                                 {/* <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Stylised UI</b></label>
                                     <div className="col-md-8 mx-auto my-auto">
@@ -714,6 +713,27 @@ export default class SelectComponent extends Component {
                                                         }
                                     />
                                 </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Select multiple values?</b></label>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch">
+                                            <input type="checkbox"
+                                                checked={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectMultipleValues"]} 
+                                                onClick={(event)=>  {
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectMultipleValues"] = event.target.checked;  
+                                                                        if(event.target.checked){
+                                                                            this.setState({selectMultipleValues: "yes"});                                                                     
+                                                                        } 
+                                                                        else {
+                                                                            this.setState({selectMultipleValues: "no"}); 
+                                                                        }  
+                                                                    }
+                                                        }
+                                            />
+                                            <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "yes") ? "left" : "right"}}>{this.state.selectMultipleValues}</span>
+                                        </label>
+                                    </div>
+                                </div>
                             </div>            
                         </div>
                     </div>
@@ -907,6 +927,27 @@ export default class SelectComponent extends Component {
                                                                     }
                                                         }
                                     />
+                                </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Select multiple values?</b></label>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch">
+                                            <input type="checkbox"
+                                                checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterSelectIndex]["selectMultipleValues"]} 
+                                                onClick={(event)=>  {
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterSelectIndex]["selectMultipleValues"] = event.target.checked;  
+                                                                        if(event.target.checked){
+                                                                            this.setState({selectMultipleValues: "yes"});                                                                     
+                                                                        } 
+                                                                        else {
+                                                                            this.setState({selectMultipleValues: "no"}); 
+                                                                        }  
+                                                                    }
+                                                        }
+                                            />
+                                            <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "yes") ? "left" : "right"}}>{this.state.selectMultipleValues}</span>
+                                        </label>
+                                    </div>
                                 </div>
                             </div>            
                         </div>

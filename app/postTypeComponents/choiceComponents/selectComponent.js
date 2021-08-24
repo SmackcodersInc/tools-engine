@@ -19,7 +19,6 @@ export default class SelectComponent extends Component {
     }
 
     render() {
-        {console.log("Inside select Field")}
         return(
             (this.state.selectFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="select">
@@ -27,7 +26,7 @@ export default class SelectComponent extends Component {
                 {(this.state.selectFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.selectFieldData.field_instructions}</p> : ""}
                 <input type="hidden" id="select-hidden" name={this.state.selectFieldData.field_name}  value={JSON.stringify(this.state.selectFieldData.field_value)}></input>   
                 <Select
-                    isMulti = {true}
+                    isMulti = {this.state.selectFieldData.field_multiple}
                     options={this.state.selectFieldData.field_params}
                     value = {this.state.selectFieldData.field_value}
                     className="basic-multi-select"
@@ -44,7 +43,7 @@ export default class SelectComponent extends Component {
                     <td>
                         <input type="hidden" id="select-hidden" name={this.state.selectFieldData.field_name}  value={JSON.stringify(this.state.selectFieldData.field_value)}></input>   
                         <Select
-                            isMulti = {true}
+                            isMulti = {this.state.selectFieldData.field_multiple}
                             options={this.state.selectFieldData.field_params}
                             value = {this.state.selectFieldData.field_value}
                             className="basic-multi-select regular-text"
@@ -61,7 +60,7 @@ export default class SelectComponent extends Component {
                 {(this.state.selectFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.selectFieldData.field_instructions}</p> : ""}
                 <input type="hidden" id="select-hidden" name={this.state.selectFieldData.field_name}  value={JSON.stringify(this.state.selectFieldData.field_value)}></input>   
                 <Select
-                    isMulti = {true}
+                    isMulti = {this.state.selectFieldData.field_multiple}
                     options={this.state.selectFieldData.field_params}
                     value = {this.state.selectFieldData.field_value}
                     className="basic-multi-select"
@@ -78,7 +77,7 @@ export default class SelectComponent extends Component {
                     <td>
                         <input type="hidden" id="select-hidden" name={this.state.selectFieldData.field_name}  value={JSON.stringify(this.state.selectFieldData.field_value)}></input>   
                         <Select
-                            isMulti = {true}
+                            isMulti = {this.state.selectFieldData.field_multiple}
                             options={this.state.selectFieldData.field_params}
                             value = {this.state.selectFieldData.field_value}
                             className="basic-multi-select"

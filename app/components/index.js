@@ -967,7 +967,7 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["selectChoices"] = response.data.fields[i].choices;
                             this.context.displayComponents[i]["selectDefaultValue"] = response.data.fields[i].default_value; 
                             //this.context.displayComponents[i]["selectAllowNull"] = response.data.fields[i].allow_null;
-                            //this.context.displayComponents[i]["selectMultipleValues"] = response.data.fields[i].select_multiple_values; 
+                            this.context.displayComponents[i]["selectMultipleValues"] = response.data.fields[i].select_multiple_values; 
                             // this.context.displayComponents[i]["selectStylisedUI"] = response.data.fields[i].stylish_ui;
                             //this.context.displayComponents[i]["selectReturnFormat"] = response.data.fields[i].return_format;
                             // this.context.displayComponents[i]["selectConditionalLogic"] = response.data.fields[i].conditional_logic;
@@ -1660,7 +1660,7 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["selectChoices"] = response.data.fields[i].sub_fields[j].choices;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["selectDefaultValue"] = response.data.fields[i].sub_fields[j].default_value; 
                                         //this.context.displayComponents[i]["groupSubGroups"][j]["selectAllowNull"] = response.data.fields[i].sub_fields[j].allow_null;
-                                        //this.context.displayComponents[i]["groupSubGroups"][j]["selectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values; 
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["selectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values; 
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["selectStylisedUI"] = response.data.fields[i].sub_fields[j].stylish_ui;
                                         //this.context.displayComponents[i]["groupSubGroups"][j]["selectReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["selectConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
@@ -2381,7 +2381,7 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["selectChoices"] = response.data.fields[i].sub_fields[j].choices;
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["selectDefaultValue"] = response.data.fields[i].sub_fields[j].default_value; 
                                         //this.context.displayComponents[i]["repeaterSubFields"][j]["selectAllowNull"] = response.data.fields[i].sub_fields[j].allow_null;
-                                        //this.context.displayComponents[i]["repeaterSubFields"][j]["selectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values; 
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["selectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values; 
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["selectStylisedUI"] = response.data.fields[i].sub_fields[j].stylish_ui;
                                         //this.context.displayComponents[i]["repeaterSubFields"][j]["selectReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["selectConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;

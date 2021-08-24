@@ -266,7 +266,6 @@ export default class ModalComponent extends Component {
                     if(result.draggableId === "Select") {
                         this.context.displayComponents.push({"field_name": "select", "field_index": `select-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Checkbox") {
                         this.context.displayComponents.push({"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`});
@@ -877,7 +876,7 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["selectDefaultValue"] = response.data.fields[i].default_value; 
                             
                             //this.context.displayComponents[i]["selectAllowNull"] = response.data.fields[i].allow_null;
-                            //this.context.displayComponents[i]["selectMultipleValues"] = response.data.fields[i].select_multiple_values; 
+                            this.context.displayComponents[i]["selectMultipleValues"] = response.data.fields[i].select_multiple_values; 
                             // this.context.displayComponents[i]["selectStylisedUI"] = response.data.fields[i].stylish_ui;
                             //this.context.displayComponents[i]["selectReturnFormat"] = response.data.fields[i].return_format;
                             // this.context.displayComponents[i]["selectConditionalLogic"] = response.data.fields[i].conditional_logic;
