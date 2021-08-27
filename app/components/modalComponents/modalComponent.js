@@ -444,7 +444,6 @@ export default class ModalComponent extends Component {
                     if(result.draggableId === "Radio Button") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Button Group") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}` });
@@ -905,7 +904,6 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["checkboxConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["checkboxWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("checkbox").click();
                         }
@@ -926,13 +924,12 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["radiobuttonVertical"] = response.data.fields[i].layout[0].vertical;
                             this.context.displayComponents[i]["radiobuttonHorizontal"] = response.data.fields[i].layout[1].horizontal;
                             
-                            //this.context.displayComponents[i]["radiobuttonAllownull"] = response.data.fields[i].allow_null; 
+                            this.context.displayComponents[i]["radiobuttonAllownull"] = response.data.fields[i].allow_null; 
                             // this.context.displayComponents[i]["radiobuttonOther"] = response.data.fields[i].other;
                             //this.context.displayComponents[i]["radiobuttonReturnFormat"] = response.data.fields[i].return_value;
                             // this.context.displayComponents[i]["radiobuttonConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["radiobuttonWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("radiobutton").click();
                         }
@@ -1649,7 +1646,7 @@ export default class ModalComponent extends Component {
                     {"required": (typeof this.context.displayComponents[i].radiobuttonRequired !== "undefined") ? this.context.displayComponents[i].radiobuttonRequired : "" },
                    //{"choices": (typeof this.context.displayComponents[i].radiobuttonChoices !== "undefined") ? this.context.displayComponents[i].radiobuttonChoices : "" },
                     {"choices": (typeof this.context.displayComponents[i].radiobuttonChoices !== "undefined") ? this.context.displayComponents[i].radiobuttonChoices.replace(/\n/g, "<br />") : "" },
-                    //{"allow_null": (typeof this.context.displayComponents[i].radiobuttonAllownull !== "undefined") ? this.context.displayComponents[i].radiobuttonAllownull : "" },
+                    {"allow_null": (typeof this.context.displayComponents[i].radiobuttonAllownull !== "undefined") ? this.context.displayComponents[i].radiobuttonAllownull : "" },
                     //{"other": (typeof this.context.displayComponents[i].radiobuttonOther !== "undefined") ? this.context.displayComponents[i].radiobuttonOther : "" },
                     {"default_value": (typeof this.context.displayComponents[i].radiobuttonDefault !== "undefined") ? this.context.displayComponents[i].radiobuttonDefault : "" },
                     {"layout": (typeof this.context.displayComponents[i].radiobuttonLayout !== "undefined") ? this.context.displayComponents[i].radiobuttonLayout : "" },

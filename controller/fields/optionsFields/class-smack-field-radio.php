@@ -14,7 +14,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 class SmackFieldRadioButton
 {
 	protected static $instance = null;
-
+	
+	
 	public static function getInstance() {
 		if ( null == self::$instance ) {
 			self::$instance = new self;
@@ -31,7 +32,7 @@ class SmackFieldRadioButton
 		}else{
 			$smack_field_layout = "false";
 		}
-
+		
 		$radio_field_array = array(
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
@@ -41,6 +42,9 @@ class SmackFieldRadioButton
 			'field_params' => $get_choices,
 			'field_pagetype' => $page_type
 		);
+		if($smack_field_value == '') {
+			$radio_field_array['checked']= $field['allow_null'] ? 'Yes' : 'No';
+		}
 
 		if($source == 'via_group'){
 			return $radio_field_array;

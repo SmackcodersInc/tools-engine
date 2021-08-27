@@ -322,7 +322,6 @@ export default class RadioButtonComponent extends Component {
                                                 onChange={(event)=>  { 
                                                                         this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonInstructions"] = event.target.value;
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents); 
                                                                     }} 
                                     />
                                     <br></br>
@@ -337,21 +336,20 @@ export default class RadioButtonComponent extends Component {
                                                 placeholder="Enter each choice on a new line."
                                                 onChange={(event)=> {
                                                                         this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonChoices"] = event.target.value;
-                                                                        this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                        console.log("Display Components", this.context.displayComponents);
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                                     }
                                                         }
                                     />
                                 </div>
-                                {/* <div className="form-group col-md-12 d-flex pl-0">
+                                 <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null?</b></label>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch">
                                             <input 
                                                     type="checkbox" 
+                                                    checked={this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonAllownull"]} 
                                                     onClick={(event)=>  {
                                                                             this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonAllownull"] = event.target.checked; 
-                                                                            console.log("Display Components", this.context.displayComponents);
                                                                             if(event.target.checked){
                                                                                 this.setState({allowNullRadioButton: "yes"}); 
                                                                             }
@@ -364,7 +362,7 @@ export default class RadioButtonComponent extends Component {
                                             <span className="slider" style={{textAlign: (this.state.allowNullRadioButton == "yes") ? "left" : "right"}}>{this.state.allowNullRadioButton}</span>
                                         </label>
                                     </div>
-                                </div> */}
+                                </div> 
                                 {/* <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Other</b></label>
                                     <div className="col-md-8 mx-auto my-auto">
@@ -803,6 +801,28 @@ export default class RadioButtonComponent extends Component {
                                 />
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null?</b></label>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch">
+                                            <input 
+                                                    type="checkbox" 
+                                                    checked={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonAllownull"]} 
+                                                    onClick={(event)=>  {
+                                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonAllownull"] = event.target.checked; 
+                                                                            if(event.target.checked){
+                                                                                this.setState({allowNullRadioButton: "yes"}); 
+                                                                            }
+                                                                            else {
+                                                                                this.setState({allowNullRadioButton: "no"});     
+                                                                            } 
+                                                                        }
+                                                            }
+                                            />
+                                            <span className="slider" style={{textAlign: (this.state.allowNullRadioButton == "yes") ? "left" : "right"}}>{this.state.allowNullRadioButton}</span>
+                                        </label>
+                                    </div>
+                                </div> 
+                            <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
                                 <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
@@ -1040,6 +1060,28 @@ export default class RadioButtonComponent extends Component {
                                                     }
                                 />
                             </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null?</b></label>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch">
+                                            <input 
+                                                    type="checkbox" 
+                                                    checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonAllownull"]} 
+                                                    onClick={(event)=>  {
+                                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonAllownull"] = event.target.checked; 
+                                                                            if(event.target.checked){
+                                                                                this.setState({allowNullRadioButton: "yes"}); 
+                                                                            }
+                                                                            else {
+                                                                                this.setState({allowNullRadioButton: "no"});     
+                                                                            } 
+                                                                        }
+                                                            }
+                                            />
+                                            <span className="slider" style={{textAlign: (this.state.allowNullRadioButton == "yes") ? "left" : "right"}}>{this.state.allowNullRadioButton}</span>
+                                        </label>
+                                    </div>
+                                </div> 
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
                                 <input 

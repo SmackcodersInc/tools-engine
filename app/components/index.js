@@ -1019,7 +1019,7 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["radiobuttonVertical"] = response.data.fields[i].layout[0].vertical;
                             this.context.displayComponents[i]["radiobuttonHorizontal"] = response.data.fields[i].layout[1].horizontal;
                             
-                            //this.context.displayComponents[i]["radiobuttonAllownull"] = response.data.fields[i].allow_null; 
+                            this.context.displayComponents[i]["radiobuttonAllownull"] = response.data.fields[i].allow_null; 
                             // this.context.displayComponents[i]["radiobuttonOther"] = response.data.fields[i].other;
                             //this.context.displayComponents[i]["radiobuttonReturnFormat"] = response.data.fields[i].return_value;
                             // this.context.displayComponents[i]["radiobuttonConditionalLogic"] = response.data.fields[i].conditional_logic;
@@ -1712,7 +1712,7 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonVertical"] = response.data.fields[i].sub_fields[j].layout[0].vertical;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonHorizontal"] = response.data.fields[i].sub_fields[j].layout[1].horizontal;
                                         
-                                        //this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonAllownull"] = response.data.fields[i].sub_fields[j].allow_null; 
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonAllownull"] = response.data.fields[i].sub_fields[j].allow_null; 
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonOther"] = response.data.fields[i].sub_fields[j].other;
                                         //this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonReturnFormat"] = response.data.fields[i].sub_fields[j].return_value;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
@@ -2433,7 +2433,7 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonVertical"] = response.data.fields[i].sub_fields[j].layout[0].vertical;
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonHorizontal"] = response.data.fields[i].sub_fields[j].layout[1].horizontal;
                                         
-                                        //this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonAllownull"] = response.data.fields[i].sub_fields[j].allow_null; 
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonAllownull"] = response.data.fields[i].sub_fields[j].allow_null; 
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonOther"] = response.data.fields[i].sub_fields[j].other;
                                         //this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonReturnFormat"] = response.data.fields[i].sub_fields[j].return_value;
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;

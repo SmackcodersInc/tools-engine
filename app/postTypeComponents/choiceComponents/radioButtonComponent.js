@@ -10,6 +10,7 @@ export default class RadioButtonComponent extends Component {
         this.state = {
             radioButtonFieldData: JSON.parse(this.props.radioButtonFieldParams),                
         }    
+        
     }
 
     componentDidUpdate(prevProps){
@@ -18,16 +19,30 @@ export default class RadioButtonComponent extends Component {
         }
     }
 
-    checkSelectedOptions(field) {
-        if(field === this.state.radioButtonFieldData.field_value) {
-            return true;
-        }else{
-            return false;
+    checkSelectedOptions(field,index) {
+        if(this.state.radioButtonFieldData.field_value != '') {
+          if(field === this.state.radioButtonFieldData.field_value) {
+                return true;
+          }else{
+                return false;
+            }
+        }
+        if(this.state.radioButtonFieldData.field_value == '' && this.state.radioButtonFieldData.checked == 'Yes'){
+            if(field === this.state.radioButtonFieldData.field_value) {
+                return true;
+          }else{
+                return false;
+            }
+        }
+        if(this.state.radioButtonFieldData.field_value == '' && this.state.radioButtonFieldData.checked == 'No')
+        {
+            if(index == 0) {
+                return true;
+            }
         }
     }
 
     render() {
-        {console.log("Inside Radio Field")}
         return(
             (this.state.radioButtonFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="radioButton">
@@ -46,7 +61,7 @@ export default class RadioButtonComponent extends Component {
                                         name={this.state.radioButtonFieldData.field_name}
                                         value={this.state.radioButtonFieldData.field_value}  
                                         onClick={(event)=>{this.state.radioButtonFieldData.field_value = field; this.setState({radioButtonFieldData: this.state.radioButtonFieldData}); }} 
-                                        checked = {this.checkSelectedOptions(field)} 
+                                        checked = {this.checkSelectedOptions(field,index)} 
                                     />
                                     <label>{field}</label>
                                 </div>
@@ -74,8 +89,8 @@ export default class RadioButtonComponent extends Component {
                                                 style= {{marginLeft: (this.state.radioButtonFieldData.field_layout) ? "10px": ""}}  
                                                 name={this.state.radioButtonFieldData.field_name}
                                                 value={this.state.radioButtonFieldData.field_value}  
-                                                onClick={(event)=>{this.state.radioButtonFieldData.field_value = field; this.setState({radioButtonFieldData: this.state.radioButtonFieldData}); }} 
-                                                checked = {this.checkSelectedOptions(field)} 
+                                                onChange={(event)=>{this.state.radioButtonFieldData.field_value = field; this.setState({radioButtonFieldData: this.state.radioButtonFieldData}); }} 
+                                                checked = {this.checkSelectedOptions(field,index)} 
                                             />
                                             <label>{field}</label>
                                         </div>
@@ -104,7 +119,7 @@ export default class RadioButtonComponent extends Component {
                                         name={this.state.radioButtonFieldData.field_name}
                                         value={this.state.radioButtonFieldData.field_value} 
                                         onClick={(event)=>{this.state.radioButtonFieldData.field_value = field; this.setState({radioButtonFieldData: this.state.radioButtonFieldData}); }} 
-                                        checked = {this.checkSelectedOptions(field)} 
+                                        checked = {this.checkSelectedOptions(field,index)} 
                                     />
                                     <label>{field}</label>
                                 </div>
