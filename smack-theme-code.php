@@ -24,6 +24,10 @@ class SmackThemeCode {
             $get_function_name = 'get_te_sub_field';
             $the_function_name =  'the_te_sub_field';
         }
+        elseif($source == 'message'){
+            $get_function_name = 'get_te_msg_field';
+            $the_function_name =  'the_te_msg_field';
+        }
         else{
             $get_function_name = 'get_te_field';
             $the_function_name =  'the_te_field';
@@ -280,6 +284,20 @@ class SmackThemeCode {
                 // $field_code[$get_field['post_excerpt']] = $postobject_code;
                 $field_code[$i]['theme_code_name'] = $get_field['post_title'];
                 $field_code[$i]['theme_code'] = $postobject_code; 
+            }
+            if($get_content_details['type'] == 'message'){
+                $message_code = '';
+                $message_code .= "<?php if ( \Smackcoders\TOOLSENGINE\TEFunctions::check_rows('".$get_field['post_name']."') ) : ?>\n";
+
+                $final_result = self::$instance->smack_theme_code($get_field['ID'], 'message');
+                foreach($final_result as $final_value){
+                    $message_code .=  "  ".$final_value."\n";
+                }
+            
+                $message_code .= "<?php else : ?>\n";
+                $message_code .= "<?php // no rows found ?>\n";
+                $message_code .= "<?php endif; ?>";
+                $field_code[$get_field['post_title']] = $message_code;
             }
 
             if($get_content_details['type'] == 'group'){
