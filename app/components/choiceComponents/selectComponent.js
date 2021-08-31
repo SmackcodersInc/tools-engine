@@ -337,7 +337,7 @@ export default class SelectComponent extends Component {
                                                         }
                                     />
                                 </div>
-                                {/* <div className="form-group col-md-12 d-flex pl-0">
+                                <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null?</b></label>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch">
@@ -345,7 +345,6 @@ export default class SelectComponent extends Component {
                                                 checked={ this.context.displayComponents[this.props.selectIndex]["selectAllowNull"] } 
                                                 onClick={(event)=>  {
                                                                         this.context.displayComponents[this.props.selectIndex]["selectAllowNull"] = event.target.checked; 
-                                                                        console.log("Display Components", this.context.displayComponents);
                                                                         if(event.target.checked){
                                                                             this.setState({allowNull: "yes"});                                                                    
                                                                         } 
@@ -358,7 +357,7 @@ export default class SelectComponent extends Component {
                                             <span className="slider" style={{textAlign: (this.state.allowNull == "yes") ? "left" : "right"}}>{this.state.allowNull}</span>
                                         </label>
                                     </div>
-                                </div> */}
+                                </div> 
                                 <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Select multiple values?</b></label>
                                     <div className="col-md-8 mx-auto my-auto">
@@ -692,8 +691,7 @@ export default class SelectComponent extends Component {
                                                 placeholder="Enter each choice on a new line."
                                                 onChange={(event)=> {   
                                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectChoices"] = event.target.value
-                                                                        this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                        console.log("Display Components", this.context.displayComponents);
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                                     }
                                                         }
                                     />
@@ -713,6 +711,27 @@ export default class SelectComponent extends Component {
                                                         }
                                     />
                                 </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null?</b></label>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch">
+                                            <input type="checkbox"
+                                                checked={ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectAllowNull"] } 
+                                                onClick={(event)=>  {
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectAllowNull"] = event.target.checked; 
+                                                                        if(event.target.checked){
+                                                                            this.setState({allowNull: "yes"});                                                                    
+                                                                        } 
+                                                                        else {
+                                                                            this.setState({allowNull: "no"}); 
+                                                                        }  
+                                                                    }
+                                                        }
+                                            />
+                                            <span className="slider" style={{textAlign: (this.state.allowNull == "yes") ? "left" : "right"}}>{this.state.allowNull}</span>
+                                        </label>
+                                    </div>
+                                </div> 
                                 <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Select multiple values?</b></label>
                                     <div className="col-md-8 mx-auto my-auto">
@@ -922,12 +941,32 @@ export default class SelectComponent extends Component {
                                                 value={ this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterSelectIndex]["selectDefaultValue"] }  
                                                 onChange={(event)=> {
                                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterSelectIndex]["selectDefaultValue"] = event.target.value; 
-                                                                        this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                        console.log("Display Components", this.context.displayComponents);                                                                    
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);                                                                   
                                                                     }
                                                         }
                                     />
                                 </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null?</b></label>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch">
+                                            <input type="checkbox"
+                                                checked={ this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterSelectIndex]["selectAllowNull"] } 
+                                                onClick={(event)=>  {
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterSelectIndex]["selectAllowNull"] = event.target.checked; 
+                                                                        if(event.target.checked){
+                                                                            this.setState({allowNull: "yes"});                                                                    
+                                                                        } 
+                                                                        else {
+                                                                            this.setState({allowNull: "no"}); 
+                                                                        }  
+                                                                    }
+                                                        }
+                                            />
+                                            <span className="slider" style={{textAlign: (this.state.allowNull == "yes") ? "left" : "right"}}>{this.state.allowNull}</span>
+                                        </label>
+                                    </div>
+                                </div> 
                                 <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Select multiple values?</b></label>
                                     <div className="col-md-8 mx-auto my-auto">

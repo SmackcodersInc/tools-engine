@@ -424,22 +424,18 @@ export default class ModalComponent extends Component {
                     if(result.draggableId === "Wysiwyg") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "oEmbed") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Select") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "select", "field_index": `select-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Checkbox") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Radio Button") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}` });
@@ -448,52 +444,42 @@ export default class ModalComponent extends Component {
                     if(result.draggableId === "Button Group") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "True/False") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Link") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "link", "field_index": `link-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Post Object") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Page Link") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "pagelink", "field_index": `pagelink-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Relationship") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Taxonomy") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "User") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "user", "field_index": `user-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Google Map") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Date Picker") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "datepicker", "field_index": `datepicker-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Date Time Picker") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}` });
@@ -872,15 +858,13 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["selectInstructions"] = response.data.fields[i].instructions; 
                             this.context.displayComponents[i]["selectChoices"] = response.data.fields[i].choices;
                             this.context.displayComponents[i]["selectDefaultValue"] = response.data.fields[i].default_value; 
-                            
-                            //this.context.displayComponents[i]["selectAllowNull"] = response.data.fields[i].allow_null;
+                            this.context.displayComponents[i]["selectAllowNull"] = response.data.fields[i].allow_null;
                             this.context.displayComponents[i]["selectMultipleValues"] = response.data.fields[i].select_multiple_values; 
                             // this.context.displayComponents[i]["selectStylisedUI"] = response.data.fields[i].stylish_ui;
                             //this.context.displayComponents[i]["selectReturnFormat"] = response.data.fields[i].return_format;
                             // this.context.displayComponents[i]["selectConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["selectWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("select").click();
                         }

@@ -26,20 +26,17 @@ class SmackFieldSelect
 		$select_id = "tools-engine-" . $field['field_index'];
 		$current_screen = get_current_screen();
 		$get_choices = explode("\n", $field['choices']);
-
 		$temp = 0;
 		foreach($get_choices as $get_choice){
 			$select_choices[$temp]['label'] = $get_choice;
 			$select_choices[$temp]['value'] = $get_choice;
 			$temp++;
 		}
-
 		if($current_screen->action == 'add'){
 			if(!empty($field['default_value'])){
 				$smack_field_value = explode("\n", $field['default_value']);
 			}
 		}
-
 		$temps = 0;
 		if(!empty($smack_field_value) && is_array($smack_field_value)){
 			foreach($smack_field_value as $field_value){
@@ -47,6 +44,24 @@ class SmackFieldSelect
 				$field_array[$temps]['value'] = $field_value;
 				$temps++;
 			}
+		}
+//** Set the value for single select  */
+		if($smack_field_value != '' && !is_array($smack_field_value)){
+			$smack_field_value = str_replace(array('{','"','}'),'',$smack_field_value);
+			$smack_field_value = explode(",",$smack_field_value);
+			foreach($smack_field_value as $field_value) {
+				$value[] = substr($field_value,strpos($field_value,':')+1);
+			}
+			foreach($value as $field_value) {
+				$field_array[0]['label'] = $field_value;
+				$field_array[0]['value'] = $field_value;
+				break;
+			}
+		}
+		
+		if($smack_field_value == '' && $field['allow_null'] == '') {
+			$field_array[0]['label'] = $get_choices[0];
+			$field_array[0]['value'] = $get_choices[0];
 		}
 
 		$select_multiple = $field['select_multiple_values'] ? true : false;
@@ -60,7 +75,6 @@ class SmackFieldSelect
 			'field_params' => $select_choices,
 			'field_pagetype' => $page_type
 		);
-
 		if($source == 'via_group'){
 			return $select_field_array;
 		}

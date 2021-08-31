@@ -18,7 +18,7 @@ export default class SelectComponent extends Component {
         }
     }
 
-    render() {
+    render() {      
         return(
             (this.state.selectFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="select">
