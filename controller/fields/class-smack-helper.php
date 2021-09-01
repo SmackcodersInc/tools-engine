@@ -328,20 +328,22 @@ class SmackFieldHelper
 			}
 			
 			//** Set the value for single select  */
-			if($smack_field_value != '' && !is_array($smack_field_value) && ($field['type'] == 'postobject')){
-				$smack_field_value = str_replace(array('{','"','}'),'',$smack_field_value);
-				$smack_field_value = explode(",",$smack_field_value);
-				foreach($smack_field_value as $field_value) {
-					$value[] = substr($field_value,strpos($field_value,':')+1);
-				}
-				foreach($value as $index => $field_value) {
-					if($index == 0)
-						$field_array[0]['label'] = $field_value;
-					if($index == 1)
-						$field_array[0]['value'] = $field_value;
+			if($smack_field_value != '' && !is_array($smack_field_value)){
+				if($field['type'] == 'postobject' || $field['type'] == 'user'){
+					$smack_field_value = str_replace(array('{','"','}'),'',$smack_field_value);
+					$smack_field_value = explode(",",$smack_field_value);
+					foreach($smack_field_value as $field_value) {
+						$value[] = substr($field_value,strpos($field_value,':')+1);
+					}
+					foreach($value as $index => $field_value) {
+						if($index == 0)
+							$field_array[0]['label'] = $field_value;
+						if($index == 1)
+							$field_array[0]['value'] = $field_value;
+					}
 				}
 			}
-			
+
 			if($field['type'] == 'postobject'){
 				$field_result = self::$smackPostObjectInst->render_postobject_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $field_array, $page_type, $source);
 			}
