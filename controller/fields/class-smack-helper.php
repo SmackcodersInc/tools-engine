@@ -229,7 +229,6 @@ class SmackFieldHelper
 	}
 
 	public static function render_sub_fields($screen, $current_screen, $smack_field_name, $smack_field_label, $smack_field_value, $postID, $field, $page_type, $source){
-		
 		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'url' || $field['type'] == 'colorpicker' || $field['type'] == 'range' || $field['type'] == 'radiobutton' || $field['type'] == 'truefalse' || $field['type'] == 'wysiwyg'){
 			if($current_screen->action == 'add'){
 				$smack_field_value = $field['default_value'];
@@ -307,11 +306,15 @@ class SmackFieldHelper
 			global $wpdb;
 			$field_array = [];
 			$temps = 0;
-
 			if(!empty($smack_field_value) && is_array($smack_field_value)){
 				foreach($smack_field_value as $field_value){
-					if($field['type'] == 'postobject' || $field['type'] == 'pagelink'){
+					if($field['type'] == 'pagelink'){
 						$smack_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $field_value ");
+					}
+					if($field['type'] == 'postobject'){
+						if(is_numeric($field_value)) {
+							$smack_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $field_value ");
+						}
 					}
 					if($field['type'] == 'user'){
 						$smack_user_login = $wpdb->get_var("SELECT user_login FROM {$wpdb->prefix}users WHERE ID = $field_value ");
@@ -323,7 +326,22 @@ class SmackFieldHelper
 					$temps++;
 				}
 			}
-
+			
+			//** Set the value for single select  */
+			if($smack_field_value != '' && !is_array($smack_field_value) && ($field['type'] == 'postobject')){
+				$smack_field_value = str_replace(array('{','"','}'),'',$smack_field_value);
+				$smack_field_value = explode(",",$smack_field_value);
+				foreach($smack_field_value as $field_value) {
+					$value[] = substr($field_value,strpos($field_value,':')+1);
+				}
+				foreach($value as $index => $field_value) {
+					if($index == 0)
+						$field_array[0]['label'] = $field_value;
+					if($index == 1)
+						$field_array[0]['value'] = $field_value;
+				}
+			}
+			
 			if($field['type'] == 'postobject'){
 				$field_result = self::$smackPostObjectInst->render_postobject_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $field_array, $page_type, $source);
 			}
