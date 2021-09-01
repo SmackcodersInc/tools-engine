@@ -312,7 +312,7 @@ export default class ButtonGroupComponent extends Component {
                                                 }
                                     />                           
                                 </div>
-                                {/* <div className="form-group col-md-12 d-flex pl-0">
+                                <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null?</b></label> 
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch">
@@ -321,7 +321,6 @@ export default class ButtonGroupComponent extends Component {
                                                 checked={ this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupAllowNull"] } 
                                                 onClick={(event)=>  {
                                                                         this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupAllowNull"] = event.target.checked; 
-                                                                        console.log("Display Components", this.context.displayComponents);
                                                                         if(event.target.checked){
                                                                             this.setState({allowNullButtonGroup: "yes"});  
                                                                         } 
@@ -334,7 +333,7 @@ export default class ButtonGroupComponent extends Component {
                                             <span className="slider" style={{textAlign: (this.state.allowNullButtonGroup == "yes") ? "left" : "right"}}>{this.state.allowNullButtonGroup}</span>  
                                         </label>
                                     </div>
-                                </div> */}
+                                </div> 
                                 <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
                                     <input 
@@ -741,11 +740,32 @@ export default class ButtonGroupComponent extends Component {
                                         onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupChoices"] = event.target.value;
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 }
                                     />                           
                                 </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null?</b></label> 
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch">
+                                            <input 
+                                                type="checkbox"
+                                                checked={ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupAllowNull"] } 
+                                                onClick={(event)=>  {
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupAllowNull"] = event.target.checked; 
+                                                                        if(event.target.checked){
+                                                                            this.setState({allowNullButtonGroup: "yes"});  
+                                                                        } 
+                                                                        else {
+                                                                            this.setState({allowNullButtonGroup: "no"}); 
+                                                                        } 
+                                                                    }
+                                                        }
+                                            />
+                                            <span className="slider" style={{textAlign: (this.state.allowNullButtonGroup == "yes") ? "left" : "right"}}>{this.state.allowNullButtonGroup}</span>  
+                                        </label>
+                                    </div>
+                                </div> 
                                 <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
                                     <input 
@@ -810,6 +830,7 @@ export default class ButtonGroupComponent extends Component {
             </div>
             : 
             (this.context.displayComponents[this.props.repeaterFieldIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length > 0) ? 
+            
                 <div className="row border rounded mx-auto my-auto" id="text">
                     <div className="col-md-10 float-left nopadding"
                         style={{cursor: "pointer"}}
@@ -982,6 +1003,28 @@ export default class ButtonGroupComponent extends Component {
                                                 }
                                     />                           
                                 </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null?</b></label> 
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch">
+                                            <input 
+                                                type="checkbox"
+                                                checked={ this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupAllowNull"] } 
+                                                onClick={(event)=>  {
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupAllowNull"] = event.target.checked; 
+                                                                        if(event.target.checked){
+                                                                            this.setState({allowNullButtonGroup: "yes"});  
+                                                                        } 
+                                                                        else {
+                                                                            this.setState({allowNullButtonGroup: "no"}); 
+                                                                        } 
+                                                                    }
+                                                        }
+                                            />
+                                            <span className="slider" style={{textAlign: (this.state.allowNullButtonGroup == "yes") ? "left" : "right"}}>{this.state.allowNullButtonGroup}</span>  
+                                        </label>
+                                    </div>
+                                </div> 
                                 <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
                                     <input 

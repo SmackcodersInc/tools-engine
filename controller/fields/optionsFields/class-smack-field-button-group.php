@@ -23,7 +23,6 @@ class SmackFieldButtonGroup
 	}
 
 	public function render_buttongroup_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
-	
 		$buttongroup_id = "tools-engine-" . $field['field_index'];
 		$current_screen = get_current_screen();
 		$get_choices = explode("\n", $field['choices']);
@@ -49,20 +48,41 @@ class SmackFieldButtonGroup
 						$temp++;
 					}
 				}
+				else {
+					foreach($get_choices as $get_choice){
+						$get_choice_arr[$temp]['label'] = $get_choice;
+						if($field['allow_null'] == ''){	
+							if($temp == 0){
+								$get_choice_arr[$temp]['selected'] = true;
+							}else{
+								$get_choice_arr[$temp]['selected'] = false;
+							}				
+						}
+						else {
+							$get_choice_arr[$temp]['selected'] = false;
+						}
+						$temp++;
+					}
+				}
 			}
-			else{
+			else {
 				foreach($get_choices as $get_choice){
 					$get_choice_arr[$temp]['label'] = $get_choice;
-					if($temp == 0){
-						$get_choice_arr[$temp]['selected'] = true;
-					}else{
+					if($field['allow_null'] == ''){	
+						if($temp == 0){
+							$get_choice_arr[$temp]['selected'] = true;
+						}else{
+							$get_choice_arr[$temp]['selected'] = false;
+						}				
+					}
+					else {
 						$get_choice_arr[$temp]['selected'] = false;
 					}
 					$temp++;
 				}
-			}
+			}				
 		}
-		else{
+		else{			
 			foreach($get_choices as $get_choice){
 				$get_choice_arr[$temp]['label'] = $get_choice;
 				if($smack_field_value == $get_choice){

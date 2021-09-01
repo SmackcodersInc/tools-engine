@@ -1042,7 +1042,7 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["buttonGroupDefaultValue"] = response.data.fields[i].default_value;
                             this.context.displayComponents[i]["buttonGroupVertical"] = response.data.fields[i].layout[0].vertical;
                             this.context.displayComponents[i]["buttonGroupHorizontal"] = response.data.fields[i].layout[1].horizontal;
-                            //this.context.displayComponents[i]["buttonGroupAllowNull"] = response.data.fields[i].allow_null; 
+                            this.context.displayComponents[i]["buttonGroupAllowNull"] = response.data.fields[i].allow_null; 
                             this.context.displayComponents[i]["buttonGroupLayout"] = response.data.fields[i].layout; 
                             //this.context.displayComponents[i]["buttonGroupReturnValue"] = response.data.fields[i].return_value;
                             // this.context.displayComponents[i]["buttonGroupConditionalLogic"] = response.data.fields[i].conditional_logic;
@@ -1735,7 +1735,7 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupVertical"] = response.data.fields[i].sub_fields[j].layout[0].vertical;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupHorizontal"] = response.data.fields[i].sub_fields[j].layout[1].horizontal;
-                                        //this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupAllowNull"] = response.data.fields[i].sub_fields[j].allow_null; 
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupAllowNull"] = response.data.fields[i].sub_fields[j].allow_null; 
                                         this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupLayout"] = response.data.fields[i].sub_fields[j].layout; 
                                         //this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupReturnValue"] = response.data.fields[i].sub_fields[j].return_value;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
@@ -2456,7 +2456,7 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupVertical"] = response.data.fields[i].sub_fields[j].layout[0].vertical;
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupHorizontal"] = response.data.fields[i].sub_fields[j].layout[1].horizontal;
-                                        //this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupAllowNull"] = response.data.fields[i].sub_fields[j].allow_null; 
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupAllowNull"] = response.data.fields[i].sub_fields[j].allow_null; 
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupLayout"] = response.data.fields[i].sub_fields[j].layout; 
                                         //this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupReturnValue"] = response.data.fields[i].sub_fields[j].return_value;
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
