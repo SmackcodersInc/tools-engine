@@ -251,6 +251,7 @@ export default class GroupComponent extends Component {
                 formData.set('action', 'smack_delete_field');
                 formData.set('group_name', this.context.addNewFieldGroupPostName);
                 formData.set('field_name', fieldName);
+                formData.set('field_type','group');
                 try {
                     const response = await axios({
                         method: 'post',
@@ -283,13 +284,13 @@ export default class GroupComponent extends Component {
         if ((source.droppableId === destination.droppableId) && (JSON.stringify(source) != JSON.stringify(destination))) {
             if(destination.droppableId === 'groupdroppable'){
                 console.log("Reordering");
-                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] = reorder(
+                this.context.displayGroupComponents = reorder(
                     // this.getList(source.droppableId),
-                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"],
+                    this.context.displayGroupComponents,
                     source.index,
                     destination.index
                 );
-                this.context.setDisplayComponents(this.context.displayComponents);
+                this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                 
                 // let state = { items };
     

@@ -129,8 +129,21 @@ class FieldGroup
 							}
 						}
 					}
+					/** For Group Field */		
+						if($field_per_value[5]['type'] == 'group') {
+							if(!empty($field_per_value[8]['sub_fields'])){
+								foreach($field_per_value[8]['sub_fields'] as $sub_index => $sub_data){
+									foreach($sub_data as $key => $field_data){
+										if(empty($field_data[3]['label'])){
+											$gp_missing = 'gp_'. $field_data[5]['type'];
+											array_push($missing_array,$gp_missing);
+										}
+									}
+								}
+							}
+						}
 				}
-			}
+		    }
 			
 			if(!empty($missing_array[0])){
 				$missing_fields = implode(',', $missing_array);
@@ -628,7 +641,17 @@ class FieldGroup
 		else {
 			$get_field_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_group_id AND post_name = '$field_name' ");
 		}
-		if($_POST['field_type'] == 'repeater') {
+		if(sanitize_text_field ($_POST['field_type']) == 'repeater') {
+			$sub_field_id = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_field_id ");
+			if(!empty($sub_field_id)){
+				foreach($sub_field_id as $sub_field => $id){
+					$id = 	json_decode(json_encode($id), true);
+					$id = intval($id['ID']);		
+					wp_delete_post($id);
+				}
+			}
+		}
+		if(sanitize_text_field ($_POST['field_type']) == 'group') {
 			$sub_field_id = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_field_id ");
 			if(!empty($sub_field_id)){
 				foreach($sub_field_id as $sub_field => $id){
