@@ -1080,7 +1080,6 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["taxonomyConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["taxonomyAreaWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("taxonomy").click();
                         }
@@ -1101,12 +1100,11 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["radiobuttonUserObject"] = response.data.fields[i].return_format[1].userobject;
                             this.context.displayComponents[i]["radiobuttonUserId"] = response.data.fields[i].return_format[2].userid;
     
-                            //this.context.displayComponents[i]["userAllowNull"] = response.data.fields[i].allow_null;
+                            this.context.displayComponents[i]["userAllowNull"] = response.data.fields[i].allow_null;
                             //this.context.displayComponents[i]["userSelectMultipleValues"] = response.data.fields[i].select_multiple_values;
                             // this.context.displayComponents[i]["userAreaConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["userAreaWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("user").click();
                         }
@@ -1126,7 +1124,6 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["googleMapConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["googleMapWrapperAttiributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("googlemap").click();
                         }
@@ -1146,7 +1143,6 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["datePickerConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["datePickerWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("datepicker").click();
                         }
@@ -1172,7 +1168,6 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["dateTimePickerConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["dateTimePickerWrapperAttiributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("datetimepicker").click();
                         }
@@ -1191,7 +1186,6 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["timePickerConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["timePickerWrapperAttiributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("timepicker").click();
                         }
@@ -1811,7 +1805,7 @@ export default class ModalComponent extends Component {
                         {"instructions": (typeof this.context.displayComponents[i].userInstructions !== "undefined") ? this.context.displayComponents[i].userInstructions : "" },
                         {"required": (typeof this.context.displayComponents[i].userRequired !== "undefined") ? this.context.displayComponents[i].userRequired : "" },
                         {"filter_by_role": (typeof this.context.displayComponents[i].userAreaNewLines !== "undefined") ? this.context.displayComponents[i].userAreaNewLines : "" },
-                        //{"allow_null": (typeof this.context.displayComponents[i].userAllowNull !== "undefined") ? this.context.displayComponents[i].userAllowNull : "" },
+                        {"allow_null": (typeof this.context.displayComponents[i].userAllowNull !== "undefined") ? this.context.displayComponents[i].userAllowNull : "" },
                         {"select_multiple_values": (typeof this.context.displayComponents[i].userSelectMultipleValues !== "undefined") ? this.context.displayComponents[i].userSelectMultipleValues : "" },
                         {"return_format": (typeof this.context.displayComponents[i].userRadioButtonReturnFormat !== "undefined") ? this.context.displayComponents[i].userRadioButtonReturnFormat : "" },
                         //{"conditional_logic": (typeof this.context.displayComponents[i].userAreaConditionalLogic !== "undefined") ? this.context.displayComponents[i].userAreaConditionalLogic : "" },

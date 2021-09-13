@@ -26,7 +26,14 @@ class SmackFieldUser
 		$users_id = "tools-engine-" . $field['field_index'];
 		$get_users = self::$instance->get_all_users($field['filter_by_role']);
 		$select_multiple = $field['select_multiple_values'] ? true : false;
-
+		if($field['allow_null'] == '' && empty($field_array)){
+			if(isset($get_users[0]['options'])){
+				$first_level = $get_users[0]['options'];
+				if(isset($first_level[0])){
+					$field_array[0] = $first_level[0];
+				}
+			}
+		}
 		$user_field_array = array(
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
