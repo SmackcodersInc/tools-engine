@@ -375,7 +375,14 @@ export default class WysiwygComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                        <span className="slider" style={{textAlign:
+                                      this.context.displayComponents[
+                                        this.props.wysiwygIndex
+                                        ].wysiwygShowMediaUploadButtons == true
+                                          ? "left"
+                                          : "right",}}>{this.context.displayComponents[
+                                            this.props.wysiwygIndex
+                                            ].wysiwygShowMediaUploadButtons == true?"yes":"no"}</span>                                
                                     </label>
                                 </div>
                             </div>
