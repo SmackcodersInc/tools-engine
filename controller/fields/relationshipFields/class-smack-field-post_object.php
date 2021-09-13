@@ -28,7 +28,14 @@ class SmackFieldPostObject
 		$postobject_id = "tools-engine-" . $field['field_index'];
 		$get_titles = self::$helperInst->get_all_post_titles('postobject', $field['filter_by_post_type'], $field['filter_by_taxonomy']);
 		$select_multiple = $field['select_multiple_values'] ? true : false;
-
+		if($field['allow_null'] == '' && empty($field_array)){
+			if(isset($get_titles[0]['options'])){
+				$first_level = $get_titles[0]['options'];
+				if(isset($first_level[0])){
+					$field_array[0] = $first_level[0];
+				}
+			}
+		}
 		$postobject_field_array = array(
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,

@@ -979,7 +979,6 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["linkConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["linkWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("link").click();
                         }
@@ -1000,7 +999,7 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["postObjectPostObject"] = response.data.fields[i].return_format[0].postobject;
                             this.context.displayComponents[i]["postObjectPostId"] = response.data.fields[i].return_format[1].postid;
                             
-                            //this.context.displayComponents[i]["postObjectAllowNull"] = response.data.fields[i].allow_null; 
+                            this.context.displayComponents[i]["postObjectAllowNull"] = response.data.fields[i].allow_null; 
                             this.context.displayComponents[i]["postObjectSelectMultipleValues"] = response.data.fields[i].select_multiple_values; 
                             // this.context.displayComponents[i]["postObjectConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["postObjectAreaWrapperAttributes"] = response.data.fields[i].wrapper;
@@ -1718,7 +1717,7 @@ export default class ModalComponent extends Component {
                     {"required":(typeof this.context.displayComponents[i].postObjectRequired !== "undefined") ? this.context.displayComponents[i].postObjectRequired : "" },
                     {"filter_by_post_type":(typeof this.context.displayComponents[i].postObjectFilterByPostType !== "undefined") ? this.context.displayComponents[i].postObjectFilterByPostType : "" },
                     {"filter_by_taxonomy":(typeof this.context.displayComponents[i].postObjectFilterByTaxonomy !== "undefined") ? this.context.displayComponents[i].postObjectFilterByTaxonomy : "" },
-                    //{"allow_null": (typeof this.context.displayComponents[i].postObjectAllowNull !== "undefined") ? this.context.displayComponents[i].postObjectAllowNull : "" },
+                    {"allow_null": (typeof this.context.displayComponents[i].postObjectAllowNull !== "undefined") ? this.context.displayComponents[i].postObjectAllowNull : "" },
                     {"select_multiple_values": (typeof this.context.displayComponents[i].postObjectSelectMultipleValues !== "undefined") ? this.context.displayComponents[i].postObjectSelectMultipleValues : "" },
                     {"return_format": (typeof this.context.displayComponents[i].postObjectReturnFormat !== "undefined") ? this.context.displayComponents[i].postObjectReturnFormat : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i].postObjectConditionalLogic !== "undefined") ? this.context.displayComponents[i].postObjectConditionalLogic : "" },
