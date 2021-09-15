@@ -75,7 +75,6 @@ export default class CheckboxComponent extends Component {
                         data: formData,
                         config: { headers: { 'Content-Type': 'multipart/form-data' } }
                     });
-                    console.log("Delete Field Response", response);
                 }        
                 catch(e) {
                     console.log("Exception", e);
@@ -110,7 +109,6 @@ export default class CheckboxComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -143,7 +141,6 @@ export default class CheckboxComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -251,7 +248,6 @@ export default class CheckboxComponent extends Component {
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.checkboxIndex]["checkboxLabel"] = event.target.value; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                 }
                                 />
@@ -267,7 +263,6 @@ export default class CheckboxComponent extends Component {
                                         placeholder="Field Name"
                                         value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxName"] } 
                                         onClick = {(event) => {
-                                            console.log("Text Name", this.context.displayComponents[this.props.checkboxIndex]["checkboxName"]);
                                             if(this.context.displayComponents[this.props.checkboxIndex]["checkboxName"] === "" || this.context.displayComponents[this.props.checkboxIndex]["checkboxName"] === undefined) {
                                                 this.context.displayComponents[this.props.checkboxIndex]["checkboxName"] = this.context.displayComponents[this.props.checkboxIndex]["checkboxLabel"].toLowerCase().replace(/ /g,"_");
                                                 this.context.setDisplayComponents(this.context.displayComponents);
@@ -276,7 +271,6 @@ export default class CheckboxComponent extends Component {
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.checkboxIndex]["checkboxName"] = event.target.value; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                 }
                                 />
@@ -293,7 +287,6 @@ export default class CheckboxComponent extends Component {
                                         onClick={(event)=>  { 
                                                                 this.context.displayComponents[this.props.checkboxIndex]["checkboxRequired"] = event.target.checked; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 } 
                                 />
@@ -324,8 +317,7 @@ export default class CheckboxComponent extends Component {
                                                 value={ this.context.displayComponents[this.props.checkboxIndex]["checkboxInstructions"] } 
                                                 onChange={(event)=>  { 
                                                                         this.context.displayComponents[this.props.checkboxIndex]["checkboxInstructions"] = event.target.value;
-                                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents); 
+                                                                        this.context.setDisplayComponents(this.context.displayComponents); 
                                                                     }
                                                         } 
                                     />
@@ -342,7 +334,6 @@ export default class CheckboxComponent extends Component {
                                                 onChange={(event)=> {
                                                                         this.context.displayComponents[this.props.checkboxIndex]["checkboxChoices"] = event.target.value; 
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                         }
                                     />
@@ -379,7 +370,6 @@ export default class CheckboxComponent extends Component {
                                                 onChange={(event) =>    {
                                                                             this.context.displayComponents[this.props.checkboxIndex]["checkboxDefaultValue"] = event.target.value;
                                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                                            console.log("Display Components", this.context.displayComponents);
                                                                         }
                                                         }
                                     />
@@ -401,8 +391,7 @@ export default class CheckboxComponent extends Component {
                                                                                 {"vertical": this.context.displayComponents[this.props.checkboxIndex]["checkboxVertical"]},
                                                                                 {"horizontal": this.context.displayComponents[this.props.checkboxIndex]["checkboxHorizontal"]},
                                                                             ]
-                                                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                                                            console.log("Display Components", this.context.displayComponents);  
+                                                                            this.context.setDisplayComponents(this.context.displayComponents);  
                                                                         } 
                                                                     }
                                                         }
@@ -422,14 +411,13 @@ export default class CheckboxComponent extends Component {
                                                                                 {"horizontal": this.context.displayComponents[this.props.checkboxIndex]["checkboxHorizontal"]},
                                                                             ]
                                                                             this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                            console.log("Display Components", this.context.displayComponents); 
                                                                         } 
                                                                     }
                                                         }
                                         />
                                         <label className="my-auto" for="horizontalcheckbox">Horizontal</label>                                   
                                 </div>
-                                {/* <div className="form-group col-md-12 d-flex pl-0">
+                                <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Toggle</b></label>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch">
@@ -437,7 +425,6 @@ export default class CheckboxComponent extends Component {
                                                     checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxToggle"] } 
                                                     onClick={(event)=>  {
                                                                             this.context.displayComponents[this.props.checkboxIndex]["checkboxToggle"] = event.target.checked;
-                                                                            console.log("Display Components", this.context.displayComponents);
                                                                             if(event.target.checked){
                                                                                 this.setState({toggle: "yes"}); 
                                                                                 
@@ -451,7 +438,7 @@ export default class CheckboxComponent extends Component {
                                             <span className="slider" style={{textAlign: (this.state.toggle == "yes") ? "left" : "right"}}>{this.state.toggle}</span>     
                                         </label>
                                     </div>
-                                </div> */}
+                                </div> 
                                 {/* <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
                                         <input 
@@ -818,7 +805,6 @@ export default class CheckboxComponent extends Component {
                                                 onChange={(event) =>    {
                                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxDefaultValue"] = event.target.value;
                                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                                            console.log("Display Components", this.context.displayComponents);
                                                                         }
                                                         }
                                     />
@@ -840,8 +826,7 @@ export default class CheckboxComponent extends Component {
                                                                                 {"vertical": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxVertical"]},
                                                                                 {"horizontal": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxHorizontal"]},
                                                                             ]
-                                                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                                                            console.log("Display Components", this.context.displayComponents);  
+                                                                            this.context.setDisplayComponents(this.context.displayComponents);                                                                            console.log("Display Components", this.context.displayComponents);  
                                                                         } 
                                                                     }
                                                         }
@@ -860,14 +845,35 @@ export default class CheckboxComponent extends Component {
                                                                                 {"vertical": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxVertical"]},
                                                                                 {"horizontal": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxHorizontal"]},
                                                                             ]
-                                                                            this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                            console.log("Display Components", this.context.displayComponents); 
+                                                                            this.context.setDisplayComponents(this.context.displayComponents);                                                                             console.log("Display Components", this.context.displayComponents); 
                                                                         } 
                                                                     }
                                                         }
                                         />
                                         <label className="my-auto" for="horizontalcheckbox">Horizontal</label>                                   
                                 </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Toggle</b></label>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch">
+                                            <input type="checkbox"
+                                                    checked={ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxToggle"] } 
+                                                    onClick={(event)=>  {
+                                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxToggle"] = event.target.checked;
+                                                                            if(event.target.checked){
+                                                                                this.setState({toggle: "yes"}); 
+                                                                                
+                                                                            } 
+                                                                            else {
+                                                                                this.setState({toggle: "no"}); 
+                                                                            } 
+                                                                        }
+                                                            }
+                                            />
+                                            <span className="slider" style={{textAlign: (this.state.toggle == "yes") ? "left" : "right"}}>{this.state.toggle}</span>     
+                                        </label>
+                                    </div>
+                                </div> 
                             </div>     
                         </div>
                     </div>
@@ -1106,6 +1112,28 @@ export default class CheckboxComponent extends Component {
                                         />
                                         <label className="my-auto" for="horizontalcheckbox">Horizontal</label>                                   
                                 </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Toggle</b></label>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch">
+                                            <input type="checkbox"
+                                                    checked={ this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxToggle"] } 
+                                                    onClick={(event)=>  {
+                                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxToggle"] = event.target.checked;
+                                                                            if(event.target.checked){
+                                                                                this.setState({toggle: "yes"}); 
+                                                                                
+                                                                            } 
+                                                                            else {
+                                                                                this.setState({toggle: "no"}); 
+                                                                            } 
+                                                                        }
+                                                            }
+                                            />
+                                            <span className="slider" style={{textAlign: (this.state.toggle == "yes") ? "left" : "right"}}>{this.state.toggle}</span>     
+                                        </label>
+                                    </div>
+                                </div> 
                             </div>     
                         </div>
                     </div>

@@ -882,7 +882,7 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["checkboxLayout"] = response.data.fields[i].layout;
                             
                             // this.context.displayComponents[i]["checkboxAllowCustom"] = response.data.fields[i].allow_custom; 
-                            //this.context.displayComponents[i]["checkboxToggle"] = response.data.fields[i].toggle;
+                            this.context.displayComponents[i]["checkboxToggle"] = response.data.fields[i].toggle;
                             //this.context.displayComponents[i]["checkboxReturnFormat"] = response.data.fields[i].return_value;
                             // this.context.displayComponents[i]["checkboxConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["checkboxWrapperAttributes"] = response.data.fields[i].wrapper;
@@ -1600,7 +1600,7 @@ export default class ModalComponent extends Component {
                     //{"allow_custom": (typeof this.context.displayComponents[i].checkboxAllowCustom !== "undefined") ? this.context.displayComponents[i].checkboxAllowCustom : "" },
                     {"default_value": (typeof this.context.displayComponents[i].checkboxDefaultValue !== "undefined") ? this.context.displayComponents[i].checkboxDefaultValue : "" },
                     {"layout": (typeof this.context.displayComponents[i].checkboxLayout !== "undefined") ? this.context.displayComponents[i].checkboxLayout : "" },
-                    //{"toggle": (typeof this.context.displayComponents[i].checkboxToggle !== "undefined") ? this.context.displayComponents[i].checkboxToggle : "" },
+                    {"toggle": (typeof this.context.displayComponents[i].checkboxToggle !== "undefined") ? this.context.displayComponents[i].checkboxToggle : "" },
                     //{"return_value": (typeof this.context.displayComponents[i].checkboxReturnFormat !== "undefined") ? this.context.displayComponents[i].checkboxReturnFormat : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i].checkboxConditionalLogic !== "undefined") ? this.context.displayComponents[i].checkboxConditionalLogic : "" },
                     //{"wrapper": (typeof this.context.displayComponents[i].checkboxWrapperAttributes !== "undefined") ? this.context.displayComponents[i].checkboxWrapperAttributes : "" },           

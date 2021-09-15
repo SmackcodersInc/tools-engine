@@ -44,7 +44,13 @@ class SmackFieldCheckbox
 		}
 
 		$get_choices = explode("\n", $field['choices']);
-	
+		if($field['toggle']) {
+			array_unshift($get_choices,'Toggle all');
+			$smack_field_toggle = "Yes";
+		}
+		else {
+			$smack_field_toggle = "No";
+		}
 		$checkbox_field_array = array(
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,

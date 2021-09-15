@@ -20,7 +20,6 @@ export default class CheckboxComponent extends Component {
     }
 
     checkSelectedOptions(field) {
-        console.log("Checkbox valuess", this.state.checkboxFieldData.field_value);
         for(var i=0; i<this.state.checkboxFieldData.field_value.length; i++) {
             if(field === this.state.checkboxFieldData.field_value[i]) {
                 return true;
@@ -30,18 +29,29 @@ export default class CheckboxComponent extends Component {
     }
 
     removeCheckedValue(field) {
+        
         for(var i=0; i<this.state.checkboxFieldData.field_value.length; i++) {
             if(field === this.state.checkboxFieldData.field_value[i]) {
                 this.state.checkboxFieldData.field_value.splice(i,1);
             }
         }
-        
+        this.setState({checkboxFieldData: this.state.checkboxFieldData});
+        if(this.state.checkboxFieldData.field_params[0] == "Toggle all") {
+            var length_param = this.state.checkboxFieldData.field_params.length;
+            var length_fieldvalue = this.state.checkboxFieldData.field_value.length;
+            if(length_param != length_fieldvalue){
+            
+            if(this.state.checkboxFieldData.field_value.includes("Toggle all")){
+                this.state.checkboxFieldData.field_value.splice(this.state.checkboxFieldData.field_value.indexOf("Toggle all"),1);
+            }
+        }
+        }
         this.setState({checkboxFieldData: this.state.checkboxFieldData});
         this.checkSelectedOptions(field);
+       
     }
 
     render() {
-        {console.log("Inside checkbox Field")}
         return(
             (this.state.checkboxFieldData.field_pagetype === "post") ?
             <div className="checkbox mb-3" id="checkbox">
@@ -63,19 +73,55 @@ export default class CheckboxComponent extends Component {
                                         value={JSON.stringify(this.state.checkboxFieldData.field_value)} 
                                         checked = {this.checkSelectedOptions(field)}                  
                                         onChange={(event)=>{
-                                            if(!event.target.checked) {
-                                                this.removeCheckedValue(field);
-                                            } else{
-                                                if(this.state.checkboxFieldData.field_value == " ") {
-                                                    this.state.checkboxFieldData.field_value = [];
-                                                    this.setState({checkboxFieldData: this.state.checkboxFieldData});
+                                            if(field == "Toggle all"){
+                                                if(this.state.checkboxFieldData.field_value.length) {
+                                                    this.state.checkboxFieldData.field_value.forEach(element => {
+                                                        this.state.checkboxFieldData.field_value.pop(element);
+                                                    });
                                                 }
-                                    
-                                                this.state.checkboxFieldData.field_value.push(field); 
-                                                this.setState({checkboxFieldData: this.state.checkboxFieldData});
-                                                this.state.selectedOptions.push(field); 
-                                                this.setState({selectedOptions: this.state.selectedOptions}); 
-                                            }}}
+                                                if(event.target.checked) {
+                                                    this.state.checkboxFieldData.field_params.forEach(element => {
+                                                        if(!this.state.checkboxFieldData.field_value.includes(element))
+                                                        this.state.checkboxFieldData.field_value.push(element)
+                                                    });
+                                                    this.setState({checkboxFieldData: this.state.checkboxFieldData});
+                                                    if(!this.state.selectedOptions.includes(field))
+                                                        this.state.selectedOptions.push(field); 
+                                                    this.setState({selectedOptions: this.state.selectedOptions});
+                                                }
+                                                else {
+                                                    this.state.checkboxFieldData.field_params.forEach(element => {
+                                                        this.state.checkboxFieldData.field_value.pop(element)
+                                                    }); 
+                                                    this.setState({checkboxFieldData: this.state.checkboxFieldData});
+                                                    this.state.selectedOptions.pop(field); 
+                                                    this.setState({selectedOptions: this.state.selectedOptions});
+                                                }
+                                            }
+                                            else {  
+                                                if(!event.target.checked) {
+                                                    this.removeCheckedValue(field);
+                                                } else{
+                                                    if(this.state.checkboxFieldData.field_value == " ") {
+                                                        this.state.checkboxFieldData.field_value = [];
+                                                        this.setState({checkboxFieldData: this.state.checkboxFieldData});
+                                                    }
+                                                    if(!this.state.checkboxFieldData.field_value.includes(field))
+                                                        this.state.checkboxFieldData.field_value.push(field); 
+                                                    this.setState({checkboxFieldData: this.state.checkboxFieldData});
+                                                    if(!this.state.selectedOptions.includes(field))
+                                                        this.state.selectedOptions.push(field); 
+                                                    this.setState({selectedOptions: this.state.selectedOptions}); 
+                                                    var length_param = this.state.checkboxFieldData.field_params.length - 1;
+                                                    var length_fieldvalue = this.state.checkboxFieldData.field_value.length;
+                                                    if(length_param == length_fieldvalue){
+                                                        this.state.checkboxFieldData.field_value.push('Toggle all');
+                                                        this.setState({checkboxFieldData: this.state.checkboxFieldData});
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        }
                                     />
                                     <label>{field}</label>
                                 </div>
@@ -106,19 +152,54 @@ export default class CheckboxComponent extends Component {
                                                 value={JSON.stringify(this.state.checkboxFieldData.field_value)} 
                                                 checked = {this.checkSelectedOptions(field)}                  
                                                 onChange={(event)=>{
-                                                    if(!event.target.checked) {
-                                                        this.removeCheckedValue(field);
-                                                    } else{
-                                                        if(this.state.checkboxFieldData.field_value == " ") {
-                                                            this.state.checkboxFieldData.field_value = [];
-                                                            this.setState({checkboxFieldData: this.state.checkboxFieldData});
+                                                    if(field == "Toggle all"){
+                                                        if(this.state.checkboxFieldData.field_value.length) {
+                                                            this.state.checkboxFieldData.field_value.forEach(element => {
+                                                                this.state.checkboxFieldData.field_value.pop(element);
+                                                            });
                                                         }
-
-                                                        this.state.checkboxFieldData.field_value.push(field); 
-                                                        this.setState({checkboxFieldData: this.state.checkboxFieldData});
-                                                        this.state.selectedOptions.push(field); 
-                                                        this.setState({selectedOptions: this.state.selectedOptions}); 
-                                                    }}}
+                                                        if(event.target.checked) {
+                                                            this.state.checkboxFieldData.field_params.forEach(element => {
+                                                                if(!this.state.checkboxFieldData.field_value.includes(element))
+                                                                this.state.checkboxFieldData.field_value.push(element)
+                                                            });
+                                                            this.setState({checkboxFieldData: this.state.checkboxFieldData});
+                                                            if(!this.state.selectedOptions.includes(field))
+                                                                this.state.selectedOptions.push(field); 
+                                                            this.setState({selectedOptions: this.state.selectedOptions});
+                                                        }
+                                                        else {
+                                                            this.state.checkboxFieldData.field_params.forEach(element => {
+                                                                this.state.checkboxFieldData.field_value.pop(element)
+                                                            }); 
+                                                            this.setState({checkboxFieldData: this.state.checkboxFieldData});
+                                                            this.state.selectedOptions.pop(field); 
+                                                            this.setState({selectedOptions: this.state.selectedOptions});
+                                                        }
+                                                    }
+                                                    else {  
+                                                        if(!event.target.checked) {
+                                                            this.removeCheckedValue(field);
+                                                        } else{
+                                                            if(this.state.checkboxFieldData.field_value == " ") {
+                                                                this.state.checkboxFieldData.field_value = [];
+                                                                this.setState({checkboxFieldData: this.state.checkboxFieldData});
+                                                            }
+                                                            if(!this.state.checkboxFieldData.field_value.includes(field))
+                                                                this.state.checkboxFieldData.field_value.push(field); 
+                                                            this.setState({checkboxFieldData: this.state.checkboxFieldData});
+                                                            if(!this.state.selectedOptions.includes(field))
+                                                                this.state.selectedOptions.push(field); 
+                                                            this.setState({selectedOptions: this.state.selectedOptions}); 
+                                                            var length_param = this.state.checkboxFieldData.field_params.length - 1;
+                                                            var length_fieldvalue = this.state.checkboxFieldData.field_value.length;
+                                                            if(length_param == length_fieldvalue){
+                                                                this.state.checkboxFieldData.field_value.push('Toggle all');
+                                                                this.setState({checkboxFieldData: this.state.checkboxFieldData});
+                                                            }
+                                                        }
+                                                    }
+                                                }}
                                             />
                                             <label>{field}</label>
                                         </div>
@@ -150,19 +231,54 @@ export default class CheckboxComponent extends Component {
                                         value={JSON.stringify(this.state.checkboxFieldData.field_value)} 
                                         checked = {this.checkSelectedOptions(field)}                  
                                         onChange={(event)=>{
-                                            if(!event.target.checked) {
-                                                this.removeCheckedValue(field);
-                                            } else{
-                                                if(this.state.checkboxFieldData.field_value == " ") {
-                                                    this.state.checkboxFieldData.field_value = [];
-                                                    this.setState({checkboxFieldData: this.state.checkboxFieldData});
+                                            if(field == "Toggle all"){
+                                                if(this.state.checkboxFieldData.field_value.length) {
+                                                    this.state.checkboxFieldData.field_value.forEach(element => {
+                                                        this.state.checkboxFieldData.field_value.pop(element);
+                                                    });
                                                 }
-
-                                                this.state.checkboxFieldData.field_value.push(field); 
-                                                this.setState({checkboxFieldData: this.state.checkboxFieldData});
-                                                this.state.selectedOptions.push(field); 
-                                                this.setState({selectedOptions: this.state.selectedOptions}); 
-                                            }}}
+                                                if(event.target.checked) {
+                                                    this.state.checkboxFieldData.field_params.forEach(element => {
+                                                        if(!this.state.checkboxFieldData.field_value.includes(element))
+                                                        this.state.checkboxFieldData.field_value.push(element)
+                                                    });
+                                                    this.setState({checkboxFieldData: this.state.checkboxFieldData});
+                                                    if(!this.state.selectedOptions.includes(field))
+                                                        this.state.selectedOptions.push(field); 
+                                                    this.setState({selectedOptions: this.state.selectedOptions});
+                                                }
+                                                else {
+                                                    this.state.checkboxFieldData.field_params.forEach(element => {
+                                                        this.state.checkboxFieldData.field_value.pop(element)
+                                                    }); 
+                                                    this.setState({checkboxFieldData: this.state.checkboxFieldData});
+                                                    this.state.selectedOptions.pop(field); 
+                                                    this.setState({selectedOptions: this.state.selectedOptions});
+                                                }
+                                            }
+                                            else {  
+                                                if(!event.target.checked) {
+                                                    this.removeCheckedValue(field);
+                                                } else{
+                                                    if(this.state.checkboxFieldData.field_value == " ") {
+                                                        this.state.checkboxFieldData.field_value = [];
+                                                        this.setState({checkboxFieldData: this.state.checkboxFieldData});
+                                                    }
+                                                    if(!this.state.checkboxFieldData.field_value.includes(field))
+                                                        this.state.checkboxFieldData.field_value.push(field); 
+                                                    this.setState({checkboxFieldData: this.state.checkboxFieldData});
+                                                    if(!this.state.selectedOptions.includes(field))
+                                                        this.state.selectedOptions.push(field); 
+                                                    this.setState({selectedOptions: this.state.selectedOptions}); 
+                                                    var length_param = this.state.checkboxFieldData.field_params.length - 1;
+                                                    var length_fieldvalue = this.state.checkboxFieldData.field_value.length;
+                                                    if(length_param == length_fieldvalue){
+                                                        this.state.checkboxFieldData.field_value.push('Toggle all');
+                                                        this.setState({checkboxFieldData: this.state.checkboxFieldData});
+                                                    }
+                                                }
+                                            }
+                                        }}
                                     />
                                     <label>{field}</label>
                                 </div>
@@ -193,19 +309,54 @@ export default class CheckboxComponent extends Component {
                                                 value={JSON.stringify(this.state.checkboxFieldData.field_value)} 
                                                 checked = {this.checkSelectedOptions(field)}                  
                                                 onChange={(event)=>{
-                                                    if(!event.target.checked) {
-                                                        this.removeCheckedValue(field);
-                                                    } else{
-                                                        if(this.state.checkboxFieldData.field_value == " ") {
-                                                            this.state.checkboxFieldData.field_value = [];
-                                                            this.setState({checkboxFieldData: this.state.checkboxFieldData});
+                                                    if(field == "Toggle all"){
+                                                        if(this.state.checkboxFieldData.field_value.length) {
+                                                            this.state.checkboxFieldData.field_value.forEach(element => {
+                                                                this.state.checkboxFieldData.field_value.pop(element);
+                                                            });
                                                         }
-
-                                                        this.state.checkboxFieldData.field_value.push(field);
-                                                        this.setState({checkboxFieldData: this.state.checkboxFieldData}); 
-                                                        this.state.selectedOptions.push(field); 
-                                                        this.setState({selectedOptions: this.state.selectedOptions}); 
-                                                    }}}
+                                                        if(event.target.checked) {
+                                                            this.state.checkboxFieldData.field_params.forEach(element => {
+                                                                if(!this.state.checkboxFieldData.field_value.includes(element))
+                                                                this.state.checkboxFieldData.field_value.push(element)
+                                                            });
+                                                            this.setState({checkboxFieldData: this.state.checkboxFieldData});
+                                                            if(!this.state.selectedOptions.includes(field))
+                                                                this.state.selectedOptions.push(field); 
+                                                            this.setState({selectedOptions: this.state.selectedOptions});
+                                                        }
+                                                        else {
+                                                            this.state.checkboxFieldData.field_params.forEach(element => {
+                                                                this.state.checkboxFieldData.field_value.pop(element)
+                                                            }); 
+                                                            this.setState({checkboxFieldData: this.state.checkboxFieldData});
+                                                            this.state.selectedOptions.pop(field); 
+                                                            this.setState({selectedOptions: this.state.selectedOptions});
+                                                        }
+                                                    }
+                                                    else {  
+                                                        if(!event.target.checked) {
+                                                            this.removeCheckedValue(field);
+                                                        } else{
+                                                            if(this.state.checkboxFieldData.field_value == " ") {
+                                                                this.state.checkboxFieldData.field_value = [];
+                                                                this.setState({checkboxFieldData: this.state.checkboxFieldData});
+                                                            }
+                                                            if(!this.state.checkboxFieldData.field_value.includes(field))
+                                                                this.state.checkboxFieldData.field_value.push(field); 
+                                                            this.setState({checkboxFieldData: this.state.checkboxFieldData});
+                                                            if(!this.state.selectedOptions.includes(field))
+                                                                this.state.selectedOptions.push(field); 
+                                                            this.setState({selectedOptions: this.state.selectedOptions}); 
+                                                            var length_param = this.state.checkboxFieldData.field_params.length - 1;
+                                                            var length_fieldvalue = this.state.checkboxFieldData.field_value.length;
+                                                            if(length_param == length_fieldvalue){
+                                                                this.state.checkboxFieldData.field_value.push('Toggle all');
+                                                                this.setState({checkboxFieldData: this.state.checkboxFieldData});
+                                                            }
+                                                        }
+                                                    }
+                                                }}
                                             />
                                             <label>{field}</label>
                                         </div>
