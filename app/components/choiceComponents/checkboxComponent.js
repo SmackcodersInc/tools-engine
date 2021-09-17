@@ -28,6 +28,18 @@ export default class CheckboxComponent extends Component {
                 ]
                 this.context.setDisplayComponents(this.context.displayComponents);
             }
+            if(this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnValue"] == undefined && this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnFormat"] == undefined) {
+                this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnValue"] = true;
+                this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnLabel"] = false;
+                this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnBoth"] = false;
+                this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnFormat"] = [
+                    {"return_value": this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnValue"]},
+                    {"return_label": this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnLabel"]},
+                    {"return_both": this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnBoth"]}
+                ]
+                this.context.setDisplayComponents(this.context.displayComponents);
+                }
+
         }
         else if(this.context.displayComponents[this.props.groupFieldIndex] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length > 0) {            
             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxVertical"] == undefined){
@@ -39,6 +51,18 @@ export default class CheckboxComponent extends Component {
                 ]
                 this.context.setDisplayComponents(this.context.displayComponents);
             }
+           /* if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnValue"] == undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnFormat"] == undefined) {
+                console.log("inside grp mount",this.context.displayComponents);
+                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnValue"] = true;
+                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnLabel"] = false;
+                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnBoth"] = false;
+                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnFormat"] = [
+                    {"return_value": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnValue"]},
+                    {"return_label": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnLabel"]},
+                    {"return_both": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnBoth"]}
+                ]
+                this.context.setDisplayComponents(this.context.displayComponents);
+                }*/
         }
         else if(this.context.displayComponents[this.props.repeaterFieldIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length > 0) {            
             if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxVertical"] == undefined){
@@ -439,23 +463,30 @@ export default class CheckboxComponent extends Component {
                                         </label>
                                     </div>
                                 </div> 
-                                {/* <div className="form-group col-md-12 d-flex pl-0">
+                                <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
                                         <input 
                                             type="radio" 
                                             className="mt-1 ml-2"
                                             id="valuecheckbox" 
                                             value="valuecheckbox"
-                                            checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxValue"] } 
+                                            //checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnValue"] } 
+                                            checked = {
+                                               (this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnValue"] == undefined) 
+                                               ? ((this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnFormat"] != undefined) ?
+                    this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnValue"] = this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnFormat"][0]['return_value']
+                    : true)
+                    : this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnValue"]
+                                            }
                                             onClick={(event) => { 
                                                                     if(event.target.checked) { 
-                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxValue"] = event.target.checked; 
-                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxLabel"] = false; 
-                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxBoth"] = false; 
+                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnValue"] = event.target.checked; 
+                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnLabel"] = false; 
+                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnBoth"] = false; 
                                                                         this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnFormat"] =  [   
-                                                                            {"value": this.context.displayComponents[this.props.checkboxIndex]["checkboxValue"]},
-                                                                            {"label": this.context.displayComponents[this.props.checkboxIndex]["checkboxLabel"]},
-                                                                            {"bothArray": this.context.displayComponents[this.props.checkboxIndex]["checkboxBoth"]}
+                                                                            {"return_value": this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnValue"]},
+                                                                            {"return_label": this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnLabel"]},
+                                                                            {"return_both": this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnBoth"]}
                                                                         ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
@@ -470,16 +501,23 @@ export default class CheckboxComponent extends Component {
                                             className="mt-1 ml-2"
                                             id="labelcheckbox" 
                                             value="valuecheckbox"
-                                            checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxLabel"] } 
+                                            //checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnLabel"] } 
+                                            checked = {
+                                                (this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnLabel"] == undefined) 
+                                                ? ((this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnFormat"] != undefined) ?
+                     this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnLabel"] = this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnFormat"][1]['return_label']
+                     : true)
+                     : this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnLabel"]
+                                             }
                                             onClick={(event) => { 
                                                                     if(event.target.checked) { 
-                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxValue"] = false;
-                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxLabel"] = event.target.checked; 
-                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxBoth"] = false; 
+                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnValue"] = false;
+                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnLabel"] = event.target.checked; 
+                                                                        this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnBoth"] = false; 
                                                                         this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnFormat"] =  [   
-                                                                            {"value": this.context.displayComponents[this.props.checkboxIndex]["checkboxValue"]},
-                                                                            {"label": this.context.displayComponents[this.props.checkboxIndex]["checkboxLabel"]},
-                                                                            {"bothArray": this.context.displayComponents[this.props.checkboxIndex]["checkboxBoth"]}
+                                                                            {"return_value": this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnValue"]},
+                                                                            {"return_label": this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnLabel"]},
+                                                                            {"return_both": this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnBoth"]}
                                                                         ]                                                                        
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                                         console.log("Display Components", this.context.displayComponents);
@@ -494,16 +532,23 @@ export default class CheckboxComponent extends Component {
                                                 className="mt-1 ml-2"
                                                 id="botharraycheckbox" 
                                                 value="valuecheckbox" 
-                                                checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxBoth"] } 
+                                              //  checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnBoth"] } 
+                                              checked = {
+                                                (this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnBoth"] == undefined) 
+                                                ? ((this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnFormat"] != undefined) ?
+                     this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnBoth"] = this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnFormat"][2]['return_both']
+                     : true)
+                     : this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnBoth"]
+                                             }
                                                 onClick={(event) => { 
                                                                         if(event.target.checked) { 
-                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxValue"] = false; 
-                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxLabel"] = false; 
-                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxBoth"] = event.target.checked;
+                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnValue"] = false; 
+                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnLabel"] = false; 
+                                                                            this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnBoth"] = event.target.checked;
                                                                             this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnFormat"] =  [   
-                                                                                {"value": this.context.displayComponents[this.props.checkboxIndex]["checkboxValue"]},
-                                                                                {"label": this.context.displayComponents[this.props.checkboxIndex]["checkboxLabel"]},
-                                                                                {"bothArray": this.context.displayComponents[this.props.checkboxIndex]["checkboxBoth"]}
+                                                                                {"return_value": this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnValue"]},
+                                                                                {"return_label": this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnLabel"]},
+                                                                                {"return_both": this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnBoth"]}
                                                                             ]
                                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                                             console.log("Display Components", this.context.displayComponents);
@@ -513,7 +558,7 @@ export default class CheckboxComponent extends Component {
                                                         } 
                                         />
                                         <label for="botharraycheckbox">Both (Array)</label>
-                                </div> */}
+                                </div> 
                                 {/* <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
                                     <div className="col-md-8 mx-auto my-auto">
@@ -874,7 +919,103 @@ export default class CheckboxComponent extends Component {
                                         </label>
                                     </div>
                                 </div> 
-                            </div>     
+                               { /*<div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
+                                        <input 
+                                            type="radio" 
+                                            className="mt-1 ml-2"
+                                            id="valuecheckbox" 
+                                            value="valuecheckbox"
+                                            //checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnValue"] } 
+                                            checked = {
+                                               (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnValue"] == undefined) 
+                                               ? ((this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnFormat"] != undefined) ?
+                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnValue"] = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnFormat"][0]['return_value']
+                    : true)
+                    : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnValue"]
+                                            }
+                                            onClick={(event) => { 
+                                                                    if(event.target.checked) { 
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnValue"] = event.target.checked; 
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnLabel"] = false; 
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnBoth"] = false; 
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnFormat"] =  [   
+                                                                            {"return_value": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnValue"]},
+                                                                            {"return_label": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnLabel"]},
+                                                                            {"return_both": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnBoth"]}
+                                                                        ]
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                                        console.log("Display Components", this.context.displayComponents);
+                                                                        // this.context.displayComponents[this.props.checkboxIndex]["checkboxreturn"] = [{"value" : this.context.displayComponents[this.props.checkboxIndex]["checkboxvalue"]}, {"label": this.context.displayComponents[this.props.checkboxIndex]["checkboxlabel"]}, {"bothArray": this.context.displayComponents[this.props.checkboxIndex]["checkboxboth"]} ]; this.context.setReturnValueCheckBoxArray(this.context.displayComponents[this.props.checkboxIndex]["checkboxreturn"]); } }}/>
+                                                                    }
+                                                                }
+                                                    }
+                                        />
+                                        <label for="valuecheckbox">Value</label>
+                                        <input 
+                                            type="radio" 
+                                            className="mt-1 ml-2"
+                                            id="labelcheckbox" 
+                                            value="valuecheckbox"
+                                            //checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnLabel"] } 
+                                            checked = {
+                                                (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnLabel"] == undefined) 
+                                                ? ((this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnFormat"] != undefined) ?
+                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnLabel"] = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnFormat"][1]['return_label']
+                     : true)
+                     : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnLabel"]
+                                             }
+                                            onClick={(event) => { 
+                                                                    if(event.target.checked) { 
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnValue"] = false;
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnLabel"] = event.target.checked; 
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnBoth"] = false; 
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnFormat"] =  [   
+                                                                            {"return_value": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnValue"]},
+                                                                            {"return_label": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnLabel"]},
+                                                                            {"return_both": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnBoth"]}
+                                                                        ]                                                                        
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                                        console.log("Display Components", this.context.displayComponents);
+                                                                        // this.context.displayComponents[this.props.checkboxIndex]["checkboxreturn"] = [{"value" : this.context.displayComponents[this.props.checkboxIndex]["checkboxvalue"]}, {"label": this.context.displayComponents[this.props.checkboxIndex]["checkboxlabel"]}, {"bothArray": this.context.displayComponents[this.props.checkboxIndex]["checkboxboth"]} ]; this.context.setReturnValueCheckBoxArray(this.context.displayComponents[this.props.checkboxIndex]["checkboxreturn"]); 
+                                                                    }
+                                                                }
+                                                    }
+                                        />                                                                    
+                                        <label for="labelcheckbox">Label</label>
+                                        <input 
+                                                type="radio" 
+                                                className="mt-1 ml-2"
+                                                id="botharraycheckbox" 
+                                                value="valuecheckbox" 
+                                              //  checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnBoth"] } 
+                                              checked = {
+                                                (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnBoth"] == undefined) 
+                                                ? ((this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnFormat"] != undefined) ?
+                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnBoth"] = 
+                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnFormat"][2]['return_both']
+                     : true)
+                     : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnBoth"]
+                                             }
+                                                onClick={(event) => { 
+                                                                        if(event.target.checked) { 
+                                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnValue"] = false; 
+                                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnLabel"] = false; 
+                                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnBoth"] = event.target.checked;
+                                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnFormat"] =  [   
+                                                                                {"return_value": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnValue"]},
+                                                                                {"return_label": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnLabel"]},
+                                                                                {"return_both": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnBoth"]}
+                                                                            ]
+                                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                                            // this.context.displayComponents[this.props.checkboxIndex]["checkboxreturn"] = [{"value" : this.context.displayComponents[this.props.checkboxIndex]["checkboxvalue"]}, {"label": this.context.displayComponents[this.props.checkboxIndex]["checkboxlabel"]}, {"bothArray": this.context.displayComponents[this.props.checkboxIndex]["checkboxboth"]} ]; this.context.setReturnValueCheckBoxArray(this.context.displayComponents[this.props.checkboxIndex]["checkboxreturn"]); 
+                                                                        } 
+                                                                    }
+                                                        } 
+                                        />
+                                        <label for="botharraycheckbox">Both (Array)</label>
+                                </div>*/}
+                            </div>    
                         </div>
                     </div>
                     :"" }  

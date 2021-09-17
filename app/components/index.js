@@ -629,7 +629,6 @@ export default class Index extends Component {
             });
             
             if(response.status === 200) {
-                console.log("Ajax Response", response.data);
                 (response.data.active) === "Draft" ?
                     this.context.setActiveField({"label" : "Draft", "value": "Draft"}) :
                     this.context.setActiveField({"label" : "Publish", "value": "Publish"})
@@ -995,7 +994,10 @@ export default class Index extends Component {
                             
                             // this.context.displayComponents[i]["checkboxAllowCustom"] = response.data.fields[i].allow_custom; 
                             this.context.displayComponents[i]["checkboxToggle"] = response.data.fields[i].toggle;
-                            //this.context.displayComponents[i]["checkboxReturnFormat"] = response.data.fields[i].return_value;
+                            this.context.displayComponents[i]["checkboxReturnFormat"] = response.data.fields[i].return_format;
+                            this.context.displayComponents[i]["checkboxReturnLabel"] = response.data.fields[i].return_format[0].return_label;
+                            this.context.displayComponents[i]["checkboxReturnValue"] = response.data.fields[i].return_format[1].return_value;
+                            this.context.displayComponents[i]["checkboxReturnBoth"] = response.data.fields[i].return_format[2].return_both;
                             // this.context.displayComponents[i]["checkboxConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["checkboxWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -1688,7 +1690,11 @@ export default class Index extends Component {
                                         
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["checkboxAllowCustom"] = response.data.fields[i].sub_fields[j].allow_custom; 
                                         this.context.displayComponents[i]["groupSubGroups"][j]["checkboxToggle"] = response.data.fields[i].sub_fields[j].toggle;
-                                        //this.context.displayComponents[i]["groupSubGroups"][j]["checkboxReturnFormat"] = response.data.fields[i].sub_fields[j].return_value;
+                                       /* this.context.displayComponents[i]["groupSubGroups"][j]["checkboxReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                                     
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["checkboxReturnLabel"] = response.data.fields[i].sub_fields[j].return_format[0].return_label;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["checkboxReturnValue"] = response.data.fields[i].sub_fields[j].return_format[1].return_value;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["checkboxReturnBoth"] = response.data.fields[i].sub_fields[j].return_format[2].return_both;*/
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["checkboxConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["checkboxWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
                                         this.context.setDisplayComponents(this.context.displayComponents);

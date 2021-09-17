@@ -1995,7 +1995,7 @@ export default class SettingsIndex extends Component {
                     {"default_value": (typeof this.context.displayRepeaterComponents[i].checkboxDefaultValue !== "undefined") ? this.context.displayRepeaterComponents[i].checkboxDefaultValue : "" },
                     {"layout": (typeof this.context.displayRepeaterComponents[i].checkboxLayout !== "undefined") ? this.context.displayRepeaterComponents[i].checkboxLayout : "" },
                     {"toggle": (typeof this.context.displayRepeaterComponents[i].checkboxToggle !== "undefined") ? this.context.displayRepeaterComponents[i].checkboxToggle : "" },
-                    //{"return_value": (typeof this.context.displayRepeaterComponents[i].checkboxReturnFormat !== "undefined") ? this.context.displayRepeaterComponents[i].checkboxReturnFormat : "" },
+                    {"return_value": (typeof this.context.displayRepeaterComponents[i].checkboxReturnFormat !== "undefined") ? this.context.displayRepeaterComponents[i].checkboxReturnFormat : "" },
                     //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].checkboxConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].checkboxConditionalLogic : "" },
                     //{"wrapper": (typeof this.context.displayRepeaterComponents[i].checkboxWrapperAttributes !== "undefined") ? this.context.displayRepeaterComponents[i].checkboxWrapperAttributes : "" },           
                 ]
@@ -2728,7 +2728,7 @@ export default class SettingsIndex extends Component {
                     {"default_value": (typeof this.context.displayComponents[i].checkboxDefaultValue !== "undefined") ? this.context.displayComponents[i].checkboxDefaultValue : "" },
                     {"layout": (typeof this.context.displayComponents[i].checkboxLayout !== "undefined") ? this.context.displayComponents[i].checkboxLayout : "" },
                     {"toggle": (typeof this.context.displayComponents[i].checkboxToggle !== "undefined") ? this.context.displayComponents[i].checkboxToggle : "" },
-                    //{"return_value": (typeof this.context.displayComponents[i].checkboxReturnFormat !== "undefined") ? this.context.displayComponents[i].checkboxReturnFormat : "" },
+                    {"return_format": (typeof this.context.displayComponents[i].checkboxReturnFormat !== "undefined") ? this.context.displayComponents[i].checkboxReturnFormat : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i].checkboxConditionalLogic !== "undefined") ? this.context.displayComponents[i].checkboxConditionalLogic : "" },
                     //{"wrapper": (typeof this.context.displayComponents[i].checkboxWrapperAttributes !== "undefined") ? this.context.displayComponents[i].checkboxWrapperAttributes : "" },           
                 ]

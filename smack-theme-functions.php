@@ -127,7 +127,7 @@ class TEFunctions {
 
     public function returnFieldValues($post_id, $field, $return_type, $source = null, $post_type = null){
         global $wpdb;
-
+        
         if($source == 'basic'){
             if($post_type == 'term'){
                 $get_value = get_term_meta($post_id, 'wp-smack-'.$field, true);
@@ -168,7 +168,7 @@ class TEFunctions {
         $get_postcontent = $wpdb->get_var("SELECT post_content FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_excerpt = '$field' ");
         $get_content = unserialize($get_postcontent);
         $get_type = $get_content['type'];
-       
+        
         if($get_type == 'image'){
             if(!empty($get_content['return_format'])){
                 if($get_content['return_format'][0]['imageArray']){
@@ -179,6 +179,26 @@ class TEFunctions {
                 }
                 elseif($get_content['return_format'][1]['imageUrl']){
                     $get_value = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $get_value AND post_type = 'attachment' ");
+                }
+            }
+        }
+        elseif($get_type == 'checkbox'){
+            if(is_array($get_value) && in_array("Toggle all",$get_value)) {
+                $key = array_search('Toggle all',$get_value);
+                unset($get_value[$key]);
+            }
+            if(!empty($get_content['return_format'])){
+                if($get_content['return_format'][0]['return_value']) {
+                    return $get_value;
+                }
+                elseif($get_content['return_format'][1]['return_label']) {
+                    return $get_value;
+                }
+                else {
+                    foreach($get_value as $item) {
+                        $both[] = $item ." ".$item;
+                    }
+                    $get_value = $both;
                 }
             }
         }
