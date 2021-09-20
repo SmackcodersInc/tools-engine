@@ -25,6 +25,7 @@ class SmackFieldGallery
 	}
 
 	public function render_gallery_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
+		$source= isset($source) ? $source: '';
 		global $wpdb;
 		$default_allowed_file_type = array();
 		$default_allowed_file_type[0]["label"] = 'jpg|jpeg|jpe';
@@ -116,7 +117,7 @@ class SmackFieldGallery
 		);
 
 		if($source == 'via_group'){
-			return $image_field_array;
+			return $gallery_field_array;
 		}
 
         ?>

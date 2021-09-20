@@ -26,7 +26,7 @@ class SmackFieldImage
 
 	public function render_image_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
 	
-	
+		$source= isset($source) ? $source: '';
 		global $wpdb;
 		$default_allowed_file_type = array();
 		$default_allowed_file_type[0]["label"] = 'jpg|jpeg|jpe';

@@ -25,7 +25,9 @@ class SmackFieldFile
 	}
 
 	public function render_file_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
-	
+		$source= isset($source) ? $source: '';
+		$get_file_guid= isset($get_file_guid) ? $get_file_guid: '';
+		$get_file_name= isset($get_file_name) ? $get_file_name: '';
 		$file_types = '';
 		$get_file_title = '';
 		$get_file_path = '';
