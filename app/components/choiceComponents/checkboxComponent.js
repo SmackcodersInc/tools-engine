@@ -73,6 +73,18 @@ export default class CheckboxComponent extends Component {
                 ]
                 this.context.setDisplayComponents(this.context.displayComponents);
             }
+            if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnValue"] == undefined 
+            && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnFormat"] == undefined) {
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnValue"] = true;
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnLabel"] = false;
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnBoth"] = false;
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnFormat"] = [
+                    {"return_value": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnValue"]},
+                    {"return_label": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnLabel"]},
+                    {"return_both": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnBoth"]}
+                ]
+                this.context.setDisplayComponents(this.context.displayComponents);
+                }
         }
     }
 
@@ -1256,6 +1268,96 @@ export default class CheckboxComponent extends Component {
                                             <span className="slider" style={{textAlign: (this.state.toggle == "yes") ? "left" : "right"}}>{this.state.toggle}</span>     
                                         </label>
                                     </div>
+                                </div> 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
+                                        <input 
+                                            type="radio" 
+                                            className="mt-1 ml-2"
+                                            id="valuecheckbox" 
+                                            value="valuecheckbox"
+                                            checked = {
+                                               (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnValue"] == undefined) 
+                                               ? ((this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnFormat"] != undefined) ?
+                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnValue"] = 
+                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnFormat"][0]['return_value']
+                    : true)
+                    : this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnValue"]
+                                            }
+                                            onClick={(event) => { 
+                                                                    if(event.target.checked) { 
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnValue"] = event.target.checked; 
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnLabel"] = false; 
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnBoth"] = false; 
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnFormat"] =  [   
+                                                                            {"return_value": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnValue"]},
+                                                                            {"return_label": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnLabel"]},
+                                                                            {"return_both": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnBoth"]}
+                                                                        ]
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    }
+                                                                }
+                                                    }
+                                        />
+                                        <label for="valuecheckbox">Value</label>
+                                        <input 
+                                            type="radio" 
+                                            className="mt-1 ml-2"
+                                            id="labelcheckbox" 
+                                            value="valuecheckbox"
+                                            checked = {
+                                                (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnLabel"] == undefined) 
+                                                ? ((this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnFormat"] != undefined) ?
+                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnLabel"] = 
+                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnFormat"][1]['return_label']
+                     : true)
+                     : this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnLabel"]
+                                             }
+                                            onClick={(event) => { 
+                                                                    if(event.target.checked) { 
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnValue"] = false;
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnLabel"] = event.target.checked; 
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnBoth"] = false; 
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnFormat"] =  [   
+                                                                            {"return_value": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnValue"]},
+                                                                            {"return_label": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnLabel"]},
+                                                                            {"return_both": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnBoth"]}
+                                                                        ]                                                                        
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    }
+                                                                }
+                                                    }
+                                        />                                                                    
+                                        <label for="labelcheckbox">Label</label>
+                                        <input 
+                                                type="radio" 
+                                                className="mt-1 ml-2"
+                                                id="botharraycheckbox" 
+                                                value="valuecheckbox" 
+                                              checked = {
+                                                (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnBoth"] == undefined) 
+                                                ? ((this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnFormat"] != undefined) ?
+                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnBoth"] = 
+                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnFormat"][2]['return_both']
+                     : true)
+                     : this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnBoth"]
+                                             }
+                                                onClick={(event) => { 
+                                                                        if(event.target.checked) { 
+                                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnValue"] = false; 
+                                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnLabel"] = false; 
+                                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnBoth"] = event.target.checked;
+                                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnFormat"] =  [   
+                                                                                {"return_value": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnValue"]},
+                                                                                {"return_label": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnLabel"]},
+                                                                                {"return_both": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxReturnBoth"]}
+                                                                            ]
+                                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                                        } 
+                                                                    }
+                                                        } 
+                                        />
+                                        <label for="botharraycheckbox">Both (Array)</label>
                                 </div> 
                             </div>     
                         </div>
