@@ -452,7 +452,7 @@ export default class SettingsIndex extends Component {
                         {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxDefaultValue : "" },
                         {"layout": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxLayout !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxLayout : "" },
                         {"toggle": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxToggle !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxToggle : "" },
-                        //{"return_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxReturnFormat : "" },
+                        {"return_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxReturnFormat : "" },
                         //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxConditionalLogic : "" },
                         //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxWrapperAttributes : "" },           
                     ]

@@ -202,6 +202,19 @@ class TEFunctions {
                 }
             }
         }
+       /* elseif($get_type == 'select') {
+            if(!is_array($get_value)) {
+                $get_value = json_decode($get_value);
+            if(!empty($get_content['return_format'])){
+                if($get_content['return_format'][0]['return_value']) {
+                    return $get_value['value'];
+                }
+                if($get_content['return_format'][1]['return_label']) {
+                    return $get_value['label'];
+                }
+                }
+            }    
+        }*/
         elseif($get_type == 'file'){
             if(!empty($get_content['return_format'])){
                 if($get_content['return_format'][0]['fileArray']){
@@ -333,7 +346,7 @@ class TEFunctions {
         }
     }
 
-    public function get_te_sub_field($field_name, $post_id = null){
+    public static function get_te_sub_field($field_name, $post_id = null){
         $get_post_id_type = self::$instance->get_post_id_type($post_id);
         $post_id = $get_post_id_type['post_id'];
         $post_type = $get_post_id_type['post_type'];

@@ -51,8 +51,7 @@ export default class CheckboxComponent extends Component {
                 ]
                 this.context.setDisplayComponents(this.context.displayComponents);
             }
-           /* if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnValue"] == undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnFormat"] == undefined) {
-                console.log("inside grp mount",this.context.displayComponents);
+            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnValue"] == undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnFormat"] == undefined) {
                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnValue"] = true;
                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnLabel"] = false;
                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnBoth"] = false;
@@ -62,7 +61,7 @@ export default class CheckboxComponent extends Component {
                     {"return_both": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnBoth"]}
                 ]
                 this.context.setDisplayComponents(this.context.displayComponents);
-                }*/
+                }
         }
         else if(this.context.displayComponents[this.props.repeaterFieldIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length > 0) {            
             if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxVertical"] == undefined){
@@ -470,7 +469,6 @@ export default class CheckboxComponent extends Component {
                                             className="mt-1 ml-2"
                                             id="valuecheckbox" 
                                             value="valuecheckbox"
-                                            //checked={ this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnValue"] } 
                                             checked = {
                                                (this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnValue"] == undefined) 
                                                ? ((this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnFormat"] != undefined) ?
@@ -489,8 +487,6 @@ export default class CheckboxComponent extends Component {
                                                                             {"return_both": this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnBoth"]}
                                                                         ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents);
-                                                                        // this.context.displayComponents[this.props.checkboxIndex]["checkboxreturn"] = [{"value" : this.context.displayComponents[this.props.checkboxIndex]["checkboxvalue"]}, {"label": this.context.displayComponents[this.props.checkboxIndex]["checkboxlabel"]}, {"bothArray": this.context.displayComponents[this.props.checkboxIndex]["checkboxboth"]} ]; this.context.setReturnValueCheckBoxArray(this.context.displayComponents[this.props.checkboxIndex]["checkboxreturn"]); } }}/>
                                                                     }
                                                                 }
                                                     }
@@ -520,8 +516,6 @@ export default class CheckboxComponent extends Component {
                                                                             {"return_both": this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnBoth"]}
                                                                         ]                                                                        
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents);
-                                                                        // this.context.displayComponents[this.props.checkboxIndex]["checkboxreturn"] = [{"value" : this.context.displayComponents[this.props.checkboxIndex]["checkboxvalue"]}, {"label": this.context.displayComponents[this.props.checkboxIndex]["checkboxlabel"]}, {"bothArray": this.context.displayComponents[this.props.checkboxIndex]["checkboxboth"]} ]; this.context.setReturnValueCheckBoxArray(this.context.displayComponents[this.props.checkboxIndex]["checkboxreturn"]); 
                                                                     }
                                                                 }
                                                     }
@@ -551,8 +545,6 @@ export default class CheckboxComponent extends Component {
                                                                                 {"return_both": this.context.displayComponents[this.props.checkboxIndex]["checkboxReturnBoth"]}
                                                                             ]
                                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                                            console.log("Display Components", this.context.displayComponents);
-                                                                            // this.context.displayComponents[this.props.checkboxIndex]["checkboxreturn"] = [{"value" : this.context.displayComponents[this.props.checkboxIndex]["checkboxvalue"]}, {"label": this.context.displayComponents[this.props.checkboxIndex]["checkboxlabel"]}, {"bothArray": this.context.displayComponents[this.props.checkboxIndex]["checkboxboth"]} ]; this.context.setReturnValueCheckBoxArray(this.context.displayComponents[this.props.checkboxIndex]["checkboxreturn"]); 
                                                                         } 
                                                                     }
                                                         } 
@@ -760,7 +752,6 @@ export default class CheckboxComponent extends Component {
                                         placeholder="Field Name"
                                         value={ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxName"] } 
                                         onClick = {(event) => {
-                                            console.log("Text Name", this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxName"]);
                                             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxName"] === "" || this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxName"] === undefined) {
                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxName"] = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxLabel"].toLowerCase().replace(/ /g,"_");
                                                 this.context.setDisplayComponents(this.context.displayComponents);
@@ -769,7 +760,6 @@ export default class CheckboxComponent extends Component {
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxName"] = event.target.value; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                 }
                                 />
@@ -786,7 +776,6 @@ export default class CheckboxComponent extends Component {
                                         onClick={(event)=>  { 
                                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxRequired"] = event.target.checked; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 } 
                                 />
@@ -818,7 +807,6 @@ export default class CheckboxComponent extends Component {
                                                 onChange={(event)=>  { 
                                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxInstructions"] = event.target.value;
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents); 
                                                                     }
                                                         } 
                                     />
@@ -835,7 +823,6 @@ export default class CheckboxComponent extends Component {
                                                 onChange={(event)=> {
                                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxChoices"] = event.target.value; 
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                         }
                                     />
@@ -871,7 +858,7 @@ export default class CheckboxComponent extends Component {
                                                                                 {"vertical": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxVertical"]},
                                                                                 {"horizontal": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxHorizontal"]},
                                                                             ]
-                                                                            this.context.setDisplayComponents(this.context.displayComponents);                                                                            console.log("Display Components", this.context.displayComponents);  
+                                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                                         } 
                                                                     }
                                                         }
@@ -890,7 +877,7 @@ export default class CheckboxComponent extends Component {
                                                                                 {"vertical": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxVertical"]},
                                                                                 {"horizontal": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxHorizontal"]},
                                                                             ]
-                                                                            this.context.setDisplayComponents(this.context.displayComponents);                                                                             console.log("Display Components", this.context.displayComponents); 
+                                                                            this.context.setDisplayComponents(this.context.displayComponents);
                                                                         } 
                                                                     }
                                                         }
@@ -919,7 +906,7 @@ export default class CheckboxComponent extends Component {
                                         </label>
                                     </div>
                                 </div> 
-                               { /*<div className="form-group col-md-12 d-flex pl-0">
+                                <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
                                         <input 
                                             type="radio" 
@@ -945,8 +932,6 @@ export default class CheckboxComponent extends Component {
                                                                             {"return_both": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnBoth"]}
                                                                         ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents);
-                                                                        // this.context.displayComponents[this.props.checkboxIndex]["checkboxreturn"] = [{"value" : this.context.displayComponents[this.props.checkboxIndex]["checkboxvalue"]}, {"label": this.context.displayComponents[this.props.checkboxIndex]["checkboxlabel"]}, {"bothArray": this.context.displayComponents[this.props.checkboxIndex]["checkboxboth"]} ]; this.context.setReturnValueCheckBoxArray(this.context.displayComponents[this.props.checkboxIndex]["checkboxreturn"]); } }}/>
                                                                     }
                                                                 }
                                                     }
@@ -976,8 +961,6 @@ export default class CheckboxComponent extends Component {
                                                                             {"return_both": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxReturnBoth"]}
                                                                         ]                                                                        
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents);
-                                                                        // this.context.displayComponents[this.props.checkboxIndex]["checkboxreturn"] = [{"value" : this.context.displayComponents[this.props.checkboxIndex]["checkboxvalue"]}, {"label": this.context.displayComponents[this.props.checkboxIndex]["checkboxlabel"]}, {"bothArray": this.context.displayComponents[this.props.checkboxIndex]["checkboxboth"]} ]; this.context.setReturnValueCheckBoxArray(this.context.displayComponents[this.props.checkboxIndex]["checkboxreturn"]); 
                                                                     }
                                                                 }
                                                     }
@@ -1014,7 +997,7 @@ export default class CheckboxComponent extends Component {
                                                         } 
                                         />
                                         <label for="botharraycheckbox">Both (Array)</label>
-                                </div>*/}
+                                </div>
                             </div>    
                         </div>
                     </div>
@@ -1096,8 +1079,7 @@ export default class CheckboxComponent extends Component {
                                         value={ this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxLabel"] } 
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxLabel"] = event.target.value; 
-                                                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents); 
+                                                                    this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 }
                                                 }
                                 />

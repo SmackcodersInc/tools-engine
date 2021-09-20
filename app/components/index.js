@@ -1690,11 +1690,11 @@ export default class Index extends Component {
                                         
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["checkboxAllowCustom"] = response.data.fields[i].sub_fields[j].allow_custom; 
                                         this.context.displayComponents[i]["groupSubGroups"][j]["checkboxToggle"] = response.data.fields[i].sub_fields[j].toggle;
-                                       /* this.context.displayComponents[i]["groupSubGroups"][j]["checkboxReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
-                                     
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["checkboxReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["checkboxReturnLabel"] = response.data.fields[i].sub_fields[j].return_format[0].return_label;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["checkboxReturnValue"] = response.data.fields[i].sub_fields[j].return_format[1].return_value;
-                                        this.context.displayComponents[i]["groupSubGroups"][j]["checkboxReturnBoth"] = response.data.fields[i].sub_fields[j].return_format[2].return_both;*/
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["checkboxReturnBoth"] = response.data.fields[i].sub_fields[j].return_format[2].return_both;
+                                     
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["checkboxConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["checkboxWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
                                         this.context.setDisplayComponents(this.context.displayComponents);
