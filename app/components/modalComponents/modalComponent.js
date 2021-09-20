@@ -908,7 +908,7 @@ export default class ModalComponent extends Component {
                             
                             this.context.displayComponents[i]["radiobuttonAllownull"] = response.data.fields[i].allow_null; 
                             // this.context.displayComponents[i]["radiobuttonOther"] = response.data.fields[i].other;
-                            //this.context.displayComponents[i]["radiobuttonReturnFormat"] = response.data.fields[i].return_value;
+                            this.context.displayComponents[i]["radiobuttonReturnFormat"] = response.data.fields[i].return_format;
                             // this.context.displayComponents[i]["radiobuttonConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["radiobuttonWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -1625,7 +1625,7 @@ export default class ModalComponent extends Component {
                     //{"other": (typeof this.context.displayComponents[i].radiobuttonOther !== "undefined") ? this.context.displayComponents[i].radiobuttonOther : "" },
                     {"default_value": (typeof this.context.displayComponents[i].radiobuttonDefault !== "undefined") ? this.context.displayComponents[i].radiobuttonDefault : "" },
                     {"layout": (typeof this.context.displayComponents[i].radiobuttonLayout !== "undefined") ? this.context.displayComponents[i].radiobuttonLayout : "" },
-                    //{"return_value": (typeof this.context.displayComponents[i].radiobuttonReturnFormat !== "undefined") ? this.context.displayComponents[i].radiobuttonReturnFormat : "" },
+                    {"return_format": (typeof this.context.displayComponents[i].radiobuttonReturnFormat !== "undefined") ? this.context.displayComponents[i].radiobuttonReturnFormat : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i].radiobuttonConditionalLogic !== "undefined") ? this.context.displayComponents[i].radiobuttonConditionalLogic : "" },
                     //{"wrapper": (typeof this.context.displayComponents[i].radiobuttonWrapperAttributes !== "undefined") ? this.context.displayComponents[i].radiobuttonWrapperAttributes : "" },             
                 ]

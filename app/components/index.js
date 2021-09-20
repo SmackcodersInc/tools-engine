@@ -1023,7 +1023,10 @@ export default class Index extends Component {
                             
                             this.context.displayComponents[i]["radiobuttonAllownull"] = response.data.fields[i].allow_null; 
                             // this.context.displayComponents[i]["radiobuttonOther"] = response.data.fields[i].other;
-                            //this.context.displayComponents[i]["radiobuttonReturnFormat"] = response.data.fields[i].return_value;
+                            this.context.displayComponents[i]["radiobuttonReturnFormat"] = response.data.fields[i].return_format;
+                            this.context.displayComponents[i]["radiobuttonReturnLabel"] = response.data.fields[i].return_format[0].return_label;
+                            this.context.displayComponents[i]["radiobuttonReturnValue"] = response.data.fields[i].return_format[1].return_value;
+                            this.context.displayComponents[i]["radiobuttonReturnBoth"] = response.data.fields[i].return_format[2].return_both;
                             // this.context.displayComponents[i]["radiobuttonConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["radiobuttonWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -2444,7 +2447,7 @@ export default class Index extends Component {
                                         
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonAllownull"] = response.data.fields[i].sub_fields[j].allow_null; 
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonOther"] = response.data.fields[i].sub_fields[j].other;
-                                        //this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonReturnFormat"] = response.data.fields[i].sub_fields[j].return_value;
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
                                         this.context.setDisplayComponents(this.context.displayComponents);

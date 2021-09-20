@@ -476,7 +476,7 @@ export default class SettingsIndex extends Component {
                         //{"other": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonOther !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonOther : "" },
                         {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonDefault !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonDefault : "" },
                         {"layout": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonLayout !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonLayout : "" },
-                        //{"return_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonReturnFormat : "" },
+                        {"return_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonReturnFormat : "" },
                         //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonConditionalLogic : "" },
                         //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonWrapperAttributes : "" },             
                     ]
@@ -1218,7 +1218,7 @@ export default class SettingsIndex extends Component {
                         //{"other": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].radiobuttonOther !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].radiobuttonOther : "" },
                         {"default_value": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].radiobuttonDefault !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].radiobuttonDefault : "" },
                         {"layout": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].radiobuttonLayout !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].radiobuttonLayout : "" },
-                        //{"return_value": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].radiobuttonReturnFormat !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].radiobuttonReturnFormat : "" },
+                        {"return_format": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].radiobuttonReturnFormat !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].radiobuttonReturnFormat : "" },
                         //{"conditional_logic": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].radiobuttonConditionalLogic !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].radiobuttonConditionalLogic : "" },
                         //{"wrapper": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].radiobuttonWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].radiobuttonWrapperAttributes : "" },             
                     ]
@@ -2020,7 +2020,7 @@ export default class SettingsIndex extends Component {
                     //{"other": (typeof this.context.displayRepeaterComponents[i].radiobuttonOther !== "undefined") ? this.context.displayRepeaterComponents[i].radiobuttonOther : "" },
                     {"default_value": (typeof this.context.displayRepeaterComponents[i].radiobuttonDefault !== "undefined") ? this.context.displayRepeaterComponents[i].radiobuttonDefault : "" },
                     {"layout": (typeof this.context.displayRepeaterComponents[i].radiobuttonLayout !== "undefined") ? this.context.displayRepeaterComponents[i].radiobuttonLayout : "" },
-                    //{"return_value": (typeof this.context.displayRepeaterComponents[i].radiobuttonReturnFormat !== "undefined") ? this.context.displayRepeaterComponents[i].radiobuttonReturnFormat : "" },
+                    {"return_format": (typeof this.context.displayRepeaterComponents[i].radiobuttonReturnFormat !== "undefined") ? this.context.displayRepeaterComponents[i].radiobuttonReturnFormat : "" },
                     //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].radiobuttonConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].radiobuttonConditionalLogic : "" },
                     //{"wrapper": (typeof this.context.displayRepeaterComponents[i].radiobuttonWrapperAttributes !== "undefined") ? this.context.displayRepeaterComponents[i].radiobuttonWrapperAttributes : "" },             
                 ]
@@ -2752,7 +2752,7 @@ export default class SettingsIndex extends Component {
                     //{"other": (typeof this.context.displayComponents[i].radiobuttonOther !== "undefined") ? this.context.displayComponents[i].radiobuttonOther : "" },
                     {"default_value": (typeof this.context.displayComponents[i].radiobuttonDefault !== "undefined") ? this.context.displayComponents[i].radiobuttonDefault : "" },
                     {"layout": (typeof this.context.displayComponents[i].radiobuttonLayout !== "undefined") ? this.context.displayComponents[i].radiobuttonLayout : "" },
-                    //{"return_value": (typeof this.context.displayComponents[i].radiobuttonReturnFormat !== "undefined") ? this.context.displayComponents[i].radiobuttonReturnFormat : "" },
+                    {"return_format": (typeof this.context.displayComponents[i].radiobuttonReturnFormat !== "undefined") ? this.context.displayComponents[i].radiobuttonReturnFormat : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i].radiobuttonConditionalLogic !== "undefined") ? this.context.displayComponents[i].radiobuttonConditionalLogic : "" },
                     //{"wrapper": (typeof this.context.displayComponents[i].radiobuttonWrapperAttributes !== "undefined") ? this.context.displayComponents[i].radiobuttonWrapperAttributes : "" },             
                 ]

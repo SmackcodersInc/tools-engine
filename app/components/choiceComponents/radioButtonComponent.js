@@ -126,6 +126,18 @@ export default class RadioButtonComponent extends Component {
                 ]
                 this.context.setDisplayComponents(this.context.displayComponents);
             }
+            if(this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnValue"] == undefined &&
+            this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnFormat"] == undefined) {
+                this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnValue"] = true; 
+                this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnLabel"] = false; 
+                this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnBoth"] = false;
+                this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnFormat"] =  [   
+                    {"return_value": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnValue"]},
+                    {"return_label": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnLabel"]},
+                    {"return_both": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnBoth"]}
+                ]
+                this.context.setDisplayComponents(this.context.displayComponents);
+            }
         }
         else if(this.context.displayComponents[this.props.groupFieldIndex] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length > 0) {
             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonVertical"] == undefined){
@@ -449,27 +461,30 @@ export default class RadioButtonComponent extends Component {
                                         />
                                         <label className="my-auto" for="horizontalradiobutton">Horizontal</label>
                                 </div>
-                                {/* <div className="form-group col-md-12 d-flex pl-0">
+                                <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
                                     <input 
                                             type="radio" 
                                             id="valuereturnvalue"  
                                             className="mt-1 ml-2"
                                             value="valuereturnvalue" 
-                                            checked={ this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonValue"] } 
+                                            checked={(this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnValue"] == undefined) 
+                                            ? ((this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnFormat"] != undefined) ?
+                 this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnValue"] = this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnFormat"][0]['return_value']
+                 : true)
+                 : this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnValue"] }
+                                                
                                             onClick={(event) => { 
                                                                     if(event.target.checked){
-                                                                        this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonValue"] = event.target.checked; 
-                                                                        this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonLabel"] = false; 
-                                                                        this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonBoth"] = false;
+                                                                        this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnValue"] = event.target.checked; 
+                                                                        this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnLabel"] = false; 
+                                                                        this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnBoth"] = false;
                                                                         this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnFormat"] =  [   
-                                                                            {"value": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonValue"]},
-                                                                            {"label": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonLabel"]},
-                                                                            {"bothArray": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonBoth"]}
+                                                                            {"return_value": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnValue"]},
+                                                                            {"return_label": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnLabel"]},
+                                                                            {"return_both": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnBoth"]}
                                                                         ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents);
-                                                                        // this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonreturnvalue"] = [{"value" : this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonvalue"]}, {"label": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonlabel"]}, {"bothArray": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonboth"]} ]; 
                                                                     } 
                                                                 }
                                                     }
@@ -480,20 +495,25 @@ export default class RadioButtonComponent extends Component {
                                             id="labelreturnvalue"  
                                             className="mt-1 ml-2"
                                             value="labelreturnvalue" 
-                                            checked={ this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonLabel"] } 
+                                            checked={ 
+                                                (this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnLabel"] == undefined) 
+                                            ? ((this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnFormat"] != undefined) ?
+                 this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnLabel"] = this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnFormat"][1]['return_label']
+                 : true)
+                 : this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnLabel"]
+
+                                            } 
                                             onClick={(event) => { 
                                                                     if(event.target.checked) { 
-                                                                        this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonLabel"] = event.target.checked; 
-                                                                        this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonBoth"] = false; 
-                                                                        this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonValue"] = false; 
+                                                                        this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnLabel"] = event.target.checked; 
+                                                                        this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnBoth"] = false; 
+                                                                        this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnValue"] = false; 
                                                                         this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnFormat"] =  [   
-                                                                            {"value": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonValue"]},
-                                                                            {"label": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonLabel"]},
-                                                                            {"bothArray": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonBoth"]}
+                                                                            {"return_value": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnValue"]},
+                                                                            {"return_label": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnLabel"]},
+                                                                            {"return_both": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnBoth"]}
                                                                         ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents);
-                                                                        // this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonreturnvalue"] = [{"value" : this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonvalue"]}, {"label": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonlabel"]}, {"bothArray": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonboth"]} ]; 
                                                                     }                                                             
                                                                 }
                                                     } 
@@ -504,25 +524,30 @@ export default class RadioButtonComponent extends Component {
                                             id="botharrayreturnvalue" 
                                             className="mt-1 ml-2"
                                             value="botharrayreturnvalue" 
-                                            checked={ this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonBoth"] } 
+                                            checked={ 
+                                                (this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnBoth"] == undefined) 
+                                            ? ((this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnFormat"] != undefined) ?
+                 this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnBoth"] = this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnFormat"][2]['return_both']
+                 : true)
+                 : this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnBoth"] 
+                                            } 
                                             onClick={(event) => { 
                                                                     if(event.target.checked) { 
-                                                                        this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonBoth"] = event.target.checked; 
-                                                                        this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonValue"] = false; 
-                                                                        this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonLabel"] = false; 
+                                                                        this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnBoth"] = event.target.checked; 
+                                                                        this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnValue"] = false; 
+                                                                        this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnLabel"] = false; 
                                                                         this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnFormat"] =  [   
-                                                                            {"value": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonValue"]},
-                                                                            {"label": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonLabel"]},
-                                                                            {"bothArray": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonBoth"]}
+                                                                            {"return_value": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnValue"]},
+                                                                            {"return_label": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnLabel"]},
+                                                                            {"return_both": this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonReturnBoth"]}
                                                                         ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents);
                                                                     } 
                                                                 }
                                                     } 
                                     />
                                     <label for="botharrayreturnvalue">Both (Array)</label>
-                                </div> */}
+                                </div> 
                                 {/* <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
                                     <div className="col-md-8 mx-auto my-auto">

@@ -168,7 +168,6 @@ class TEFunctions {
         $get_postcontent = $wpdb->get_var("SELECT post_content FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_excerpt = '$field' ");
         $get_content = unserialize($get_postcontent);
         $get_type = $get_content['type'];
-        
         if($get_type == 'image'){
             if(!empty($get_content['return_format'])){
                 if($get_content['return_format'][0]['imageArray']){
@@ -201,6 +200,17 @@ class TEFunctions {
                     $get_value = $both;
                 }
             }
+        }
+        elseif($get_type == 'radiobutton') {
+            if($get_content['return_format'][0]['return_value']) {
+                return $get_value;
+            }
+            elseif($get_content['return_format'][1]['return_label']) {
+                return $get_value;
+            }
+            else {
+                    $get_value = $get_value ." ". $get_value;
+                }
         }
        /* elseif($get_type == 'select') {
             if(!is_array($get_value)) {
