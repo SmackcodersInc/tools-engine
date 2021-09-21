@@ -41,6 +41,32 @@ export default class ButtonGroupComponent extends Component {
                     this.context.setDisplayComponents(this.context.displayComponents);
            }
         }
+        if(this.context.displayComponents[this.props.groupFieldIndex] !== undefined && 
+            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] !== undefined && 
+            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length > 0){
+                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupVertical"] == undefined){
+                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupHorizontal"] = true;
+                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupVertical"] = false;
+                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupLayout"] =  [   
+                        {"vertical": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupVertical"]},
+                        {"horizontal": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupHorizontal"]},
+                    ]
+                    this.context.setDisplayComponents(this.context.displayComponents);
+                }
+
+                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnValue"] == undefined
+                && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnFormat"] == undefined){
+                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnValue"] = true;
+                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnLabel"] = false;  
+                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnBoth"] = false; 
+                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnFormat"] =  [   
+                        {"return_value": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnValue"]},
+                        {"return_label": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnLabel"]},
+                        {"return_both": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnBoth"]}
+                    ]
+                    this.context.setDisplayComponents(this.context.displayComponents);
+                }
+        }
     }
     async deleteCustomFields(deletedFieldIndex, fieldName){
         if(this.context.groupFields !== null) {
@@ -425,10 +451,9 @@ export default class ButtonGroupComponent extends Component {
                                             checked={ 
                                                 (this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValue"] == undefined) 
                                             ? ((this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnFormat"] != undefined) ?
-                 this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValue"] = this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnFormat"][0]['return_value']
-                 : true)
-                 : this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValue"]
-                                            //    this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueValue"] 
+                                             this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValue"] = this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnFormat"][0]['return_value']
+                                            : true)
+                                            : this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValue"]
                                             } 
                                             onClick={(event) => { 
                                                                     if(event.target.checked) {
@@ -440,8 +465,7 @@ export default class ButtonGroupComponent extends Component {
                                                                             {"return_label": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnLabel"]},
                                                                             {"return_both": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnBoth"]}
                                                                         ]
-                                                                        this.context.setDisplayComponents(this.context.displayComponents);                                                                                                                                            
-                                                                        console.log("Display Components", this.context.displayComponents);                                                                         
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                                     } 
                                                                 }
                                                     } 
@@ -453,7 +477,6 @@ export default class ButtonGroupComponent extends Component {
                                             id="idbuttongroup"  
                                             value="idbuttongroup" 
                                             checked={ 
-                                            //    this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueLabel"] 
                                             (this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnLabel"] == undefined) 
                                             ? ((this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnFormat"] != undefined) ?
                  this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnLabel"] = this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnFormat"][1]['return_label']
@@ -470,8 +493,7 @@ export default class ButtonGroupComponent extends Component {
                                                                             {"return_label": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnLabel"]},
                                                                             {"return_both": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnBoth"]}
                                                                         ]
-                                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents); 
+                                                                        this.context.setDisplayComponents(this.context.displayComponents); 
                                                                     } 
                                                                 }
                                                     }
@@ -482,7 +504,7 @@ export default class ButtonGroupComponent extends Component {
                                             className="mt-1 ml-2"
                                             id="botharraybuttongroup"  
                                             value="botharraybuttongroup"  
-                                            checked={ //this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnValueBothArray"] 
+                                            checked={ 
                                                 (this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnBoth"] == undefined) 
                                                 ? ((this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnFormat"] != undefined) ?
                      this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnBoth"] = this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnFormat"][2]['return_both']
@@ -499,8 +521,7 @@ export default class ButtonGroupComponent extends Component {
                                                                             {"return_label": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnLabel"]},
                                                                             {"return_both": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupReturnBoth"]}
                                                                         ]
-                                                                        this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                        console.log("Display Components", this.context.displayComponents);
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                                     }                                                          
                                                                 }
                                                     }
@@ -865,7 +886,96 @@ export default class ButtonGroupComponent extends Component {
                                                                 } }                                                   
                                         />
                                         <label for="verticalbuttongroup">Vertical</label>
-                                    
+                                </div> 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
+                                        <input 
+                                            type="radio" 
+                                            className="mt-1 ml-2"
+                                            id="valuebuttongroup"  
+                                            value="valuebuttongroup" 
+                                            checked={ 
+                                                (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnValue"] == undefined) 
+                                            ? ((this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnFormat"] != undefined) ?
+                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnValue"] = 
+                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnFormat"][0]['return_value']
+                                            : true)
+                                            : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnValue"]
+                                            } 
+                                            onClick={(event) => { 
+                                                                    if(event.target.checked) {
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnValue"] = event.target.checked;
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnLabel"] = false;  
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnBoth"] = false; 
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnFormat"] =  [   
+                                                                            {"return_value": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnValue"]},
+                                                                            {"return_label": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnLabel"]},
+                                                                            {"return_both": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnBoth"]}
+                                                                        ]
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    } 
+                                                                }
+                                                    } 
+                                        />
+                                        <label for="valuebuttongroup">Value</label>
+                                        <input 
+                                            type="radio" 
+                                            className="mt-1 ml-2"
+                                            id="idbuttongroup"  
+                                            value="idbuttongroup" 
+                                            checked={ 
+                                            (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnLabel"] == undefined) 
+                                            ? ((this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnFormat"] != undefined) ?
+                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnLabel"] = 
+                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnFormat"][1]['return_label']
+                 : true)
+                 : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnLabel"]
+                                            } 
+                                            onClick={(event) => { 
+                                                                    if(event.target.checked) { 
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnValue"] = false;
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnLabel"] = event.target.checked;  
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnBoth"] = false;
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnFormat"] =  [   
+                                                                            {"return_value": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnValue"]},
+                                                                            {"return_label": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnLabel"]},
+                                                                            {"return_both": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnBoth"]}
+                                                                        ]
+                                                                        this.context.setDisplayComponents(this.context.displayComponents); 
+                                                                    } 
+                                                                }
+                                                    }
+                                        />
+                                        <label for="idbuttongroup">Label</label>
+                                        <input 
+                                            type="radio" 
+                                            className="mt-1 ml-2"
+                                            id="botharraybuttongroup"  
+                                            value="botharraybuttongroup"  
+                                            checked={ 
+                                                (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnBoth"] == undefined) 
+                                                ? ((this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnFormat"] != undefined) ?
+                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnBoth"] = 
+                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnFormat"][2]['return_both']
+                     : true)
+                     : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnBoth"]
+                                            } 
+                                            onClick={(event) => { 
+                                                                    if(event.target.checked) { 
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnValue"] = false;
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnLabel"] = false;  
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnBoth"] = event.target.checked;
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnFormat"] =  [   
+                                                                            {"return_value": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnValue"]},
+                                                                            {"return_label": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnLabel"]},
+                                                                            {"return_both": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupReturnBoth"]}
+                                                                        ]
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    }                                                          
+                                                                }
+                                                    }
+                                        />
+                                        <label for="botharraybuttongroup">Both (Array)</label>
                                 </div> 
                             </div>         
                         </div>
