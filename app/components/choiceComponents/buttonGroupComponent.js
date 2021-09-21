@@ -20,7 +20,7 @@ export default class ButtonGroupComponent extends Component {
 
     componentDidMount() {
         if(this.context.displayComponents[this.props.buttonGroupIndex] !== undefined) {
-            if(this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupVertical"] == undefined){
+            if(this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupHorizontal"] == undefined){
             this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupHorizontal"] = true;
                 this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupVertical"] = false;
                 this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLayout"] =  [   
@@ -44,7 +44,7 @@ export default class ButtonGroupComponent extends Component {
         if(this.context.displayComponents[this.props.groupFieldIndex] !== undefined && 
             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] !== undefined && 
             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length > 0){
-                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupVertical"] == undefined){
+                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupHorizontal"] == undefined){
                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupHorizontal"] = true;
                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupVertical"] = false;
                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupLayout"] =  [   
@@ -66,6 +66,30 @@ export default class ButtonGroupComponent extends Component {
                     ]
                     this.context.setDisplayComponents(this.context.displayComponents);
                 }
+        }
+        if(this.context.displayComponents[this.props.repeaterFieldIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] !== undefined && 
+        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length > 0){
+            if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupHorizontal"] == undefined){
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupHorizontal"] = true;
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupVertical"] = false;
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupLayout"] =  [   
+                    {"vertical": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupVertical"]},
+                    {"horizontal": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupHorizontal"]},
+                ]
+                this.context.setDisplayComponents(this.context.displayComponents);
+            }
+            if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnValue"] == undefined &&
+            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnFormat"] == undefined){
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnValue"] = true;
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnLabel"] = false;  
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnBoth"] = false; 
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnFormat"] =  [   
+                    {"return_value": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnValue"]},
+                    {"return_label": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnLabel"]},
+                    {"return_both": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnBoth"]}
+                ]
+                this.context.setDisplayComponents(this.context.displayComponents); 
+            }
         }
     }
     async deleteCustomFields(deletedFieldIndex, fieldName){
@@ -1234,7 +1258,96 @@ export default class ButtonGroupComponent extends Component {
                                                                 } }                                                   
                                         />
                                         <label for="verticalbuttongroup">Vertical</label>
-                                    
+                                </div> 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
+                                        <input 
+                                            type="radio" 
+                                            className="mt-1 ml-2"
+                                            id="valuebuttongroup"  
+                                            value="valuebuttongroup" 
+                                            checked={ 
+                                                (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnValue"] == undefined) 
+                                            ? ((this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnFormat"] != undefined) ?
+                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnValue"] = 
+                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnFormat"][0]['return_value']
+                                            : true)
+                                            : this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnValue"]
+                                            } 
+                                            onClick={(event) => { 
+                                                                    if(event.target.checked) {
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnValue"] = event.target.checked;
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnLabel"] = false;  
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnBoth"] = false; 
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnFormat"] =  [   
+                                                                            {"return_value": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnValue"]},
+                                                                            {"return_label": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnLabel"]},
+                                                                            {"return_both": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnBoth"]}
+                                                                        ]
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    } 
+                                                                }
+                                                    } 
+                                        />
+                                        <label for="valuebuttongroup">Value</label>
+                                        <input 
+                                            type="radio" 
+                                            className="mt-1 ml-2"
+                                            id="idbuttongroup"  
+                                            value="idbuttongroup" 
+                                            checked={ 
+                                            (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnLabel"] == undefined) 
+                                            ? ((this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnFormat"] != undefined) ?
+                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnLabel"] = 
+                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnFormat"][1]['return_label']
+                                            : true)
+                                            : this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnLabel"]
+                                            } 
+                                            onClick={(event) => { 
+                                                                    if(event.target.checked) { 
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnValue"] = false;
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnLabel"] = event.target.checked;  
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnBoth"] = false;
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnFormat"] =  [   
+                                                                            {"return_value": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnValue"]},
+                                                                            {"return_label": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnLabel"]},
+                                                                            {"return_both": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnBoth"]}
+                                                                        ]
+                                                                        this.context.setDisplayComponents(this.context.displayComponents); 
+                                                                    } 
+                                                                }
+                                                    }
+                                        />
+                                        <label for="idbuttongroup">Label</label>
+                                        <input 
+                                            type="radio" 
+                                            className="mt-1 ml-2"
+                                            id="botharraybuttongroup"  
+                                            value="botharraybuttongroup"  
+                                            checked={ 
+                                                (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnBoth"] == undefined) 
+                                                ? ((this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnFormat"] != undefined) ?
+                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnBoth"] = 
+                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnFormat"][2]['return_both']
+                     : true)
+                     : this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnBoth"]
+                                            } 
+                                            onClick={(event) => { 
+                                                                    if(event.target.checked) { 
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnValue"] = false;
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnLabel"] = false;  
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnBoth"] = event.target.checked;
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnFormat"] =  [   
+                                                                            {"return_value": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnValue"]},
+                                                                            {"return_label": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnLabel"]},
+                                                                            {"return_both": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupReturnBoth"]}
+                                                                        ]
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    }                                                          
+                                                                }
+                                                    }
+                                        />
+                                        <label for="botharraybuttongroup">Both (Array)</label>
                                 </div> 
                             </div>         
                         </div>
