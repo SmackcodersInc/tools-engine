@@ -149,6 +149,18 @@ export default class RadioButtonComponent extends Component {
                 ]
                 this.context.setDisplayComponents(this.context.displayComponents);
             }
+            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnValue"] == undefined &&
+            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnFormat"] == undefined) {
+                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnValue"] = true; 
+                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnLabel"] = false; 
+                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnBoth"] = false;
+                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnFormat"] =  [   
+                    {"return_value": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnValue"]},
+                    {"return_label": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnLabel"]},
+                    {"return_both": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnBoth"]}
+                ]
+                this.context.setDisplayComponents(this.context.displayComponents);
+            }
         }
         else if(this.context.displayComponents[this.props.repeaterFieldIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length > 0) {
             if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonVertical"] == undefined){
@@ -910,6 +922,97 @@ export default class RadioButtonComponent extends Component {
                                     />
                                     <label className="my-auto" for="horizontalradiobutton">Horizontal</label>
                             </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
+                                    <input 
+                                            type="radio" 
+                                            id="valuereturnvalue"  
+                                            className="mt-1 ml-2"
+                                            value="valuereturnvalue" 
+                                            checked={(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnValue"] == undefined) 
+                                            ? ((this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnFormat"] != undefined) ?
+                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnValue"] =
+                  this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnFormat"][0]['return_value']
+                 : true)
+                 : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnValue"] }
+                                                
+                                            onClick={(event) => { 
+                                                                    if(event.target.checked){
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnValue"] = event.target.checked; 
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnLabel"] = false; 
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnBoth"] = false;
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnFormat"] =  [   
+                                                                            {"return_value": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnValue"]},
+                                                                            {"return_label": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnLabel"]},
+                                                                            {"return_both": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnBoth"]}
+                                                                        ]
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    } 
+                                                                }
+                                                    }
+                                    />
+                                    <label for="valuereturnvalue">Value</label>
+                                    <input 
+                                            type="radio" 
+                                            id="labelreturnvalue"  
+                                            className="mt-1 ml-2"
+                                            value="labelreturnvalue" 
+                                            checked={ 
+                                                (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnLabel"] == undefined) 
+                                            ? ((this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnFormat"] != undefined) ?
+                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnLabel"] = 
+                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnFormat"][1]['return_label']
+                 : true)
+                 : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnLabel"]
+
+                                            } 
+                                            onClick={(event) => { 
+                                                                    if(event.target.checked) { 
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnLabel"] = event.target.checked; 
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnBoth"] = false; 
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnValue"] = false; 
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnFormat"] =  [   
+                                                                            {"return_value": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnValue"]},
+                                                                            {"return_label": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnLabel"]},
+                                                                            {"return_both": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnBoth"]}
+                                                                        ]
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    }                                                             
+                                                                }
+                                                    } 
+                                    />
+                                    <label for="labelreturnvalue">Label</label>
+                                    <input 
+                                            type="radio" 
+                                            id="botharrayreturnvalue" 
+                                            className="mt-1 ml-2"
+                                            value="botharrayreturnvalue" 
+                                            checked={ 
+                                                (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnBoth"] == undefined) 
+                                            ? ((this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnFormat"] != undefined) ?
+                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnBoth"] = 
+                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnFormat"][2]['return_both']
+                 : true)
+                 : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnBoth"] 
+                                            } 
+                                            onClick={(event) => { 
+                                                                    if(event.target.checked) { 
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnBoth"] = event.target.checked; 
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnValue"] = false; 
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnLabel"] = false; 
+                                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnFormat"] =  [   
+                                                                            {"return_value": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnValue"]},
+                                                                            {"return_label": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnLabel"]},
+                                                                            {"return_both": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonReturnBoth"]}
+                                                                        ]
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    } 
+                                                                }
+                                                    } 
+                                    />
+                                    <label for="botharrayreturnvalue">Both (Array)</label>
+                                </div> 
+
                         </div>   
                     </div>
                 </div>
