@@ -68,7 +68,7 @@ class Taxonomy{
 		self::$postInst->saveFieldsMeta($term_id, 'taxo');
     }
 
-	public static function add_term($taxonomy){
+	public static function add_term($term = null, $taxonomy = null){
 		$post_id = self::$instance->getTermPostId($taxonomy, 0 );
 		self::$instance->view = 'edit';
 		$screen = get_current_screen();
