@@ -160,7 +160,6 @@ class TEFunctions {
                 $get_value = get_post_meta($post_id, $field_meta_key, true);
             }
         }
-
         if(empty($get_value)){
             return;
         }
@@ -201,7 +200,7 @@ class TEFunctions {
                 }
             }
         }
-        elseif($get_type == 'radiobutton') {
+        elseif($get_type == 'radiobutton' || $get_type == 'buttongroup') {
             if($get_content['return_format'][0]['return_value']) {
                 return $get_value;
             }

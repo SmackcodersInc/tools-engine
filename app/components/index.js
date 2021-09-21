@@ -1049,7 +1049,10 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["buttonGroupHorizontal"] = response.data.fields[i].layout[1].horizontal;
                             this.context.displayComponents[i]["buttonGroupAllowNull"] = response.data.fields[i].allow_null; 
                             this.context.displayComponents[i]["buttonGroupLayout"] = response.data.fields[i].layout; 
-                            //this.context.displayComponents[i]["buttonGroupReturnValue"] = response.data.fields[i].return_value;
+                            this.context.displayComponents[i]["buttonGroupReturnFormat"] = response.data.fields[i].return_format;
+                            this.context.displayComponents[i]["buttonGroupReturnLabel"] = response.data.fields[i].return_format[0].return_label;
+                            this.context.displayComponents[i]["buttonGroupReturnValue"] = response.data.fields[i].return_format[1].return_value;
+                            this.context.displayComponents[i]["buttonGroupReturnBoth"] = response.data.fields[i].return_format[2].return_both;
                             // this.context.displayComponents[i]["buttonGroupConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["buttonGroupWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -1749,7 +1752,10 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupHorizontal"] = response.data.fields[i].sub_fields[j].layout[1].horizontal;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupAllowNull"] = response.data.fields[i].sub_fields[j].allow_null; 
                                         this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupLayout"] = response.data.fields[i].sub_fields[j].layout; 
-                                        //this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupReturnValue"] = response.data.fields[i].sub_fields[j].return_value;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupReturnLabel"] = response.data.fields[i].sub_fields[j].return_format[0].return_label;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupReturnValue"] = response.data.fields[i].sub_fields[j].return_format[1].return_value;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupReturnBoth"] = response.data.fields[i].sub_fields[j].return_format[2].return_both;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -2476,7 +2482,10 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupHorizontal"] = response.data.fields[i].sub_fields[j].layout[1].horizontal;
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupAllowNull"] = response.data.fields[i].sub_fields[j].allow_null; 
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupLayout"] = response.data.fields[i].sub_fields[j].layout; 
-                                        //this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupReturnValue"] = response.data.fields[i].sub_fields[j].return_value;
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupReturnLabel"] = response.data.fields[i].sub_fields[j].return_format[0].return_label;
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupReturnValue"] = response.data.fields[i].sub_fields[j].return_format[1].return_value;
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupReturnBoth"] = response.data.fields[i].sub_fields[j].return_format[2].return_both;
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["buttonGroupWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
                                         this.context.setDisplayComponents(this.context.displayComponents);

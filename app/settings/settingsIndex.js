@@ -500,7 +500,7 @@ export default class SettingsIndex extends Component {
                         {"allow_null": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupAllowNull !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupAllowNull : "" },
                         {"default_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupDefaultValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupDefaultValue : "" },
                         {"layout": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupLayout !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupLayout : "" },
-                        //{"return_value": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupReturnValue !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupReturnValue : "" },
+                        {"return_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupReturnFormat : "" },
                         //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupConditionalLogic : "" },
                         //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupWrapperAttributes : "" },            
                     ]
@@ -1242,7 +1242,7 @@ export default class SettingsIndex extends Component {
                         {"allow_null": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].buttonGroupAllowNull !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].buttonGroupAllowNull : "" },
                         {"default_value": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].buttonGroupDefaultValue !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].buttonGroupDefaultValue : "" },
                         {"layout": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].buttonGroupLayout !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].buttonGroupLayout : "" },
-                        //{"return_value": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].buttonGroupReturnValue !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].buttonGroupReturnValue : "" },
+                        {"return_format": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].buttonGroupReturnFormat !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].buttonGroupReturnFormat : "" },
                         //{"conditional_logic": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].buttonGroupConditionalLogic !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].buttonGroupConditionalLogic : "" },
                         //{"wrapper": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].buttonGroupWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].buttonGroupWrapperAttributes : "" },            
                     ]
@@ -2044,7 +2044,7 @@ export default class SettingsIndex extends Component {
                     {"allow_null": (typeof this.context.displayRepeaterComponents[i].buttonGroupAllowNull !== "undefined") ? this.context.displayRepeaterComponents[i].buttonGroupAllowNull : "" },
                     {"default_value": (typeof this.context.displayRepeaterComponents[i].buttonGroupDefaultValue !== "undefined") ? this.context.displayRepeaterComponents[i].buttonGroupDefaultValue : "" },
                     {"layout": (typeof this.context.displayRepeaterComponents[i].buttonGroupLayout !== "undefined") ? this.context.displayRepeaterComponents[i].buttonGroupLayout : "" },
-                    //{"return_value": (typeof this.context.displayRepeaterComponents[i].buttonGroupReturnValue !== "undefined") ? this.context.displayRepeaterComponents[i].buttonGroupReturnValue : "" },
+                    {"return_format": (typeof this.context.displayRepeaterComponents[i].buttonGroupReturnFormat !== "undefined") ? this.context.displayRepeaterComponents[i].buttonGroupReturnFormat : "" },
                     //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].buttonGroupConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].buttonGroupConditionalLogic : "" },
                     //{"wrapper": (typeof this.context.displayRepeaterComponents[i].buttonGroupWrapperAttributes !== "undefined") ? this.context.displayRepeaterComponents[i].buttonGroupWrapperAttributes : "" },            
                 ]
@@ -2776,7 +2776,7 @@ export default class SettingsIndex extends Component {
                     {"allow_null": (typeof this.context.displayComponents[i].buttonGroupAllowNull !== "undefined") ? this.context.displayComponents[i].buttonGroupAllowNull : "" },
                     {"default_value": (typeof this.context.displayComponents[i].buttonGroupDefaultValue !== "undefined") ? this.context.displayComponents[i].buttonGroupDefaultValue : "" },
                     {"layout": (typeof this.context.displayComponents[i].buttonGroupLayout !== "undefined") ? this.context.displayComponents[i].buttonGroupLayout : "" },
-                    //{"return_value": (typeof this.context.displayComponents[i].buttonGroupReturnValue !== "undefined") ? this.context.displayComponents[i].buttonGroupReturnValue : "" },
+                    {"return_format": (typeof this.context.displayComponents[i].buttonGroupReturnFormat !== "undefined") ? this.context.displayComponents[i].buttonGroupReturnFormat : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i].buttonGroupConditionalLogic !== "undefined") ? this.context.displayComponents[i].buttonGroupConditionalLogic : "" },
                     //{"wrapper": (typeof this.context.displayComponents[i].buttonGroupWrapperAttributes !== "undefined") ? this.context.displayComponents[i].buttonGroupWrapperAttributes : "" },            
                 ]
