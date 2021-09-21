@@ -172,6 +172,19 @@ export default class RadioButtonComponent extends Component {
                 ]
                 this.context.setDisplayComponents(this.context.displayComponents);
             }
+            if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnValue"] == undefined &&
+            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnFormat"] == undefined) {
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnValue"] = true; 
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnLabel"] = false; 
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnBoth"] = false;
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnFormat"] =  [   
+                    {"return_value": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnValue"]},
+                    {"return_label": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnLabel"]},
+                    {"return_both": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnBoth"]}
+                ]
+                this.context.setDisplayComponents(this.context.displayComponents);
+            }
+            
         }
     }
 
@@ -1273,6 +1286,97 @@ export default class RadioButtonComponent extends Component {
                                     />
                                     <label className="my-auto" for="horizontalradiobutton">Horizontal</label>
                             </div>
+
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
+                                    <input 
+                                            type="radio" 
+                                            id="valuereturnvalue"  
+                                            className="mt-1 ml-2"
+                                            value="valuereturnvalue" 
+                                            checked={(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnValue"] == undefined) 
+                                            ? ((this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnFormat"] != undefined) ?
+                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnValue"] = 
+                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnFormat"][0]['return_value']
+                 : true)
+                 : this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnValue"] }
+                                                
+                                            onClick={(event) => { 
+                                                                    if(event.target.checked){
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnValue"] = event.target.checked; 
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnLabel"] = false; 
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnBoth"] = false;
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnFormat"] =  [   
+                                                                            {"return_value": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnValue"]},
+                                                                            {"return_label": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnLabel"]},
+                                                                            {"return_both": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnBoth"]}
+                                                                        ]
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    } 
+                                                                }
+                                                    }
+                                    />
+                                    <label for="valuereturnvalue">Value</label>
+                                    <input 
+                                            type="radio" 
+                                            id="labelreturnvalue"  
+                                            className="mt-1 ml-2"
+                                            value="labelreturnvalue" 
+                                            checked={ 
+                                                (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnLabel"] == undefined) 
+                                            ? ((this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnFormat"] != undefined) ?
+                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnLabel"] = 
+                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnFormat"][1]['return_label']
+                 : true)
+                 : this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnLabel"]
+
+                                            } 
+                                            onClick={(event) => { 
+                                                                    if(event.target.checked) { 
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnLabel"] = event.target.checked; 
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnBoth"] = false; 
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnValue"] = false; 
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnFormat"] =  [   
+                                                                            {"return_value": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnValue"]},
+                                                                            {"return_label": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnLabel"]},
+                                                                            {"return_both": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnBoth"]}
+                                                                        ]
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    }                                                             
+                                                                }
+                                                    } 
+                                    />
+                                    <label for="labelreturnvalue">Label</label>
+                                    <input 
+                                            type="radio" 
+                                            id="botharrayreturnvalue" 
+                                            className="mt-1 ml-2"
+                                            value="botharrayreturnvalue" 
+                                            checked={ 
+                                                (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnBoth"] == undefined) 
+                                            ? ((this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnFormat"] != undefined) ?
+                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnBoth"] = 
+                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnFormat"][2]['return_both']
+                 : true)
+                 : this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnBoth"] 
+                                            } 
+                                            onClick={(event) => { 
+                                                                    if(event.target.checked) { 
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnBoth"] = event.target.checked; 
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnValue"] = false; 
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnLabel"] = false; 
+                                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnFormat"] =  [   
+                                                                            {"return_value": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnValue"]},
+                                                                            {"return_label": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnLabel"]},
+                                                                            {"return_both": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonReturnBoth"]}
+                                                                        ]
+                                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                                                                    } 
+                                                                }
+                                                    } 
+                                    />
+                                    <label for="botharrayreturnvalue">Both (Array)</label>
+                                </div> 
                         </div>   
                     </div>
                 </div>
