@@ -43,7 +43,7 @@ class UltimateFields
 	}
    
 	
-	public static function updateField( $field, $specific = array(),$action, $i = null ) {
+	public static function updateField( $field, $action, $i = null, $specific = array() ) {
 	
 		$field = self::$instance->validateField( $field );
 		$field = wp_unslash( $field );        
@@ -388,6 +388,7 @@ class UltimateFields
 	}
 
 	function getFields( $parent ) { 
+		$fields[]= isset($fields) ? $fields: '';
 	
 		if( !is_array($parent) ) { 
 			$parent = self::$groupInst->getFieldGroup( $parent );
