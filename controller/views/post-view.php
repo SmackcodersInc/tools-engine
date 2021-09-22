@@ -847,6 +847,7 @@ class PostView
 	
 		if( $fields ) {
 			global $wpdb;
+			if (isset($uploadZoneData[1]['size']) != 0) {
 			$group_div = "tools-engine-add-group-fields-" . $fields[0]['parent'];
 			$group_id = $fields[0]['parent'];
 			$group_name = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'tools-engine' ");
@@ -857,13 +858,14 @@ class PostView
 			</div>
 			<?php
 			foreach( $fields as $field ) { 
-				self::$instance->renderFieldWrap( $field, $el, $instruction, $post_id, $screen );
+				self::$instance->renderFieldWrap( $field, $post_id, $screen,  $el, $instruction);
 			}
 		}
 		do_action( 'smack/render_fields', $fields, $post_id );
 	}
+}
 
-	public static function renderFieldWrap( $field, $element = 'div', $instruction = 'label' , $postID, $screen) {
+	public static function renderFieldWrap( $field, $postID, $screen,  $element = 'div', $instruction = 'label') {
 	
 		?><div id="wp-ultimate-test-div"></div><?php
 		$field = self::$ultimatefield->validateField( $field );
