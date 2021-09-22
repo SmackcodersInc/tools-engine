@@ -44,6 +44,22 @@ export default class SelectComponent extends Component {
                     this.context.setDisplayComponents(this.context.displayComponents);
             }
         }
+        if(this.context.displayComponents[this.props.groupFieldIndex] !== undefined && 
+            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] !== undefined && 
+            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length > 0){
+                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnValue"] == undefined
+                && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnFormat"] == undefined){
+                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnValue"] = true;
+                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnLabel"] = false;  
+                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnBoth"] = false; 
+                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnFormat"] =  [   
+                        {"return_value": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnValue"]},
+                        {"return_label": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnLabel"]},
+                        {"return_both": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnBoth"]}
+                    ]
+                    this.context.setDisplayComponents(this.context.displayComponents);
+                }
+        }
     }
     async deleteCustomFields(deletedFieldIndex, fieldName){
         if(this.context.groupFields !== null) {
@@ -832,6 +848,86 @@ export default class SelectComponent extends Component {
                                             <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "yes") ? "left" : "right"}}>{this.state.selectMultipleValues}</span>
                                         </label>
                                     </div>
+                                </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
+                                    <input 
+                                        type = "radio"         
+                                        className = "mt-1 ml-2"
+                                        id = "returnvalueselect"
+                                        name = "returnformat"
+                                        value = "returnvalueselect"
+                                        checked = {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnValue"] == undefined) 
+                                        ? ((this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnFormat"] != undefined) ?
+                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnValue"] = 
+                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnFormat"][0]['return_value']
+                                        : true)
+                                        : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnValue"]}
+                                        onClick = {(event) => {
+                                            if(event.target.checked) {
+                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnValue"] = event.target.checked;
+                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnLabel"] = false;  
+                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnBoth"] = false; 
+                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnFormat"] =  [   
+                                                    {"return_value": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnValue"]},
+                                                    {"return_label": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnLabel"]},
+                                                    {"return_both": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnBoth"]}
+                                                ]
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                            } 
+                                        }}
+                                    />
+                                    <label for = "returnvalueselect">Value</label>
+                                    <input 
+                                        type = "radio"         
+                                        className = "mt-1 ml-2"
+                                        id = "returnlabelselect"
+                                        name = "returnformat"
+                                        value = "returnlabelselect"
+                                        checked = {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnLabel"] == undefined) 
+                                        ? ((this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnFormat"] != undefined) ?
+                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnLabel"] = 
+                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnFormat"][1]['return_label']
+                                        : true)
+                                        : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnLabel"]}
+                                        onClick = {(event) => {if(event.target.checked) { 
+                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnValue"] = false;
+                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnLabel"] = event.target.checked;  
+                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnBoth"] = false;
+                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnFormat"] =  [   
+                                                {"return_value": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnValue"]},
+                                                {"return_label": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnLabel"]},
+                                                {"return_both": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnBoth"]}
+                                            ]
+                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                        } }}
+                                    />
+                                    <label for = "returnlabelselect">Label</label>
+                                    <input 
+                                        type = "radio"         
+                                        className = "mt-1 ml-2"
+                                        id = "returnbothselect"
+                                        name = "returnformat"
+                                        value = "returnbothselect"
+                                        checked = {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnBoth"] == undefined) 
+                                        ? ((this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnFormat"] != undefined) ?
+                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnBoth"] = 
+                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnFormat"][2]['return_both']
+                                        : true)
+                                        : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnBoth"]}
+                                        onClick = {(event) => {if(event.target.checked) { 
+                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnValue"] = false;
+                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnLabel"] = false;  
+                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnBoth"] = event.target.checked;
+                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnFormat"] =  [   
+                                                {"return_value": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnValue"]},
+                                                {"return_label": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnLabel"]},
+                                                {"return_both": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectReturnBoth"]}
+                                            ]
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }}}
+                                    />
+                                    <label for = "returnbothselect">Both</label>
                                 </div>
                             </div>            
                         </div>
