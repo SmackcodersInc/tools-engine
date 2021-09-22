@@ -29,6 +29,22 @@ export default class SelectComponent extends Component {
         ];
     }
 
+    componentDidMount() {
+        if(this.context.displayComponents[this.props.selectIndex] !== undefined) {
+            if(this.context.displayComponents[this.props.selectIndex]["selectReturnValue"] == undefined &&
+            this.context.displayComponents[this.props.selectIndex]["selectReturnFormat"] == undefined) {
+                this.context.displayComponents[this.props.selectIndex]["selectReturnValue"] = true;
+                this.context.displayComponents[this.props.selectIndex]["selectReturnLabel"] = false;  
+                this.context.displayComponents[this.props.selectIndex]["selectReturnBoth"] = false; 
+                this.context.displayComponents[this.props.selectIndex]["selectReturnFormat"] =  [   
+                    {"return_value": this.context.displayComponents[this.props.selectIndex]["selectReturnValue"]},
+                    {"return_label": this.context.displayComponents[this.props.selectIndex]["selectReturnLabel"]},
+                    {"return_both": this.context.displayComponents[this.props.selectIndex]["selectReturnBoth"]}
+                ]
+                    this.context.setDisplayComponents(this.context.displayComponents);
+            }
+        }
+    }
     async deleteCustomFields(deletedFieldIndex, fieldName){
         if(this.context.groupFields !== null) {
             this.context.groupFields.map(
@@ -401,19 +417,83 @@ export default class SelectComponent extends Component {
                                         </label>
                                     </div>
                                 </div> */}
-                                {/* <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label>
-                                    <Select 
-                                            className="col-md-8"
-                                            value={this.context.displayComponents[this.props.selectIndex]["selectReturnFormat"]} 
-                                            options={this.optionsReturnFormat} 
-                                            onChange={  (value) => {
-                                                                        this.context.displayComponents[this.props.selectIndex]["selectReturnFormat"] = value;
-                                                                        this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                    }
-                                                    }
-                                    />                  
-                                </div> */}
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
+                                    <input 
+                                        type = "radio"         
+                                        className = "mt-1 ml-2"
+                                        id = "returnvalueselect"
+                                        name = "returnformat"
+                                        value = "returnvalueselect"
+                                        checked = {(this.context.displayComponents[this.props.selectIndex]["selectReturnValue"] == undefined) 
+                                        ? ((this.context.displayComponents[this.props.selectIndex]["selectReturnFormat"] != undefined) ?
+                                         this.context.displayComponents[this.props.selectIndex]["selectReturnValue"] = this.context.displayComponents[this.props.selectIndex]["selectReturnFormat"][0]['return_value']
+                                        : true)
+                                        : this.context.displayComponents[this.props.selectIndex]["selectReturnValue"]}
+                                        onClick = {(event) => {
+                                            if(event.target.checked) {
+                                                this.context.displayComponents[this.props.selectIndex]["selectReturnValue"] = event.target.checked;
+                                                this.context.displayComponents[this.props.selectIndex]["selectReturnLabel"] = false;  
+                                                this.context.displayComponents[this.props.selectIndex]["selectReturnBoth"] = false; 
+                                                this.context.displayComponents[this.props.selectIndex]["selectReturnFormat"] =  [   
+                                                    {"return_value": this.context.displayComponents[this.props.selectIndex]["selectReturnValue"]},
+                                                    {"return_label": this.context.displayComponents[this.props.selectIndex]["selectReturnLabel"]},
+                                                    {"return_both": this.context.displayComponents[this.props.selectIndex]["selectReturnBoth"]}
+                                                ]
+                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                            } 
+                                        }}
+                                    />
+                                    <label for = "returnvalueselect">Value</label>
+                                    <input 
+                                        type = "radio"         
+                                        className = "mt-1 ml-2"
+                                        id = "returnlabelselect"
+                                        name = "returnformat"
+                                        value = "returnlabelselect"
+                                        checked = {(this.context.displayComponents[this.props.selectIndex]["selectReturnLabel"] == undefined) 
+                                        ? ((this.context.displayComponents[this.props.selectIndex]["selectReturnFormat"] != undefined) ?
+                                         this.context.displayComponents[this.props.selectIndex]["selectReturnLabel"] = this.context.displayComponents[this.props.selectIndex]["selectReturnFormat"][1]['return_label']
+                                        : true)
+                                        : this.context.displayComponents[this.props.selectIndex]["selectReturnLabel"]}
+                                        onClick = {(event) => {if(event.target.checked) { 
+                                            this.context.displayComponents[this.props.selectIndex]["selectReturnValue"] = false;
+                                            this.context.displayComponents[this.props.selectIndex]["selectReturnLabel"] = event.target.checked;  
+                                            this.context.displayComponents[this.props.selectIndex]["selectReturnBoth"] = false;
+                                            this.context.displayComponents[this.props.selectIndex]["selectReturnFormat"] =  [   
+                                                {"return_value": this.context.displayComponents[this.props.selectIndex]["selectReturnValue"]},
+                                                {"return_label": this.context.displayComponents[this.props.selectIndex]["selectReturnLabel"]},
+                                                {"return_both": this.context.displayComponents[this.props.selectIndex]["selectReturnBoth"]}
+                                            ]
+                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                        } }}
+                                    />
+                                    <label for = "returnlabelselect">Label</label>
+                                    <input 
+                                        type = "radio"         
+                                        className = "mt-1 ml-2"
+                                        id = "returnbothselect"
+                                        name = "returnformat"
+                                        value = "returnbothselect"
+                                        checked = {(this.context.displayComponents[this.props.selectIndex]["selectReturnBoth"] == undefined) 
+                                        ? ((this.context.displayComponents[this.props.selectIndex]["selectReturnFormat"] != undefined) ?
+                                        this.context.displayComponents[this.props.selectIndex]["selectReturnBoth"] = this.context.displayComponents[this.props.selectIndex]["selectReturnFormat"][2]['return_both']
+                                        : true)
+                                        : this.context.displayComponents[this.props.selectIndex]["selectReturnBoth"]}
+                                        onClick = {(event) => {if(event.target.checked) { 
+                                            this.context.displayComponents[this.props.selectIndex]["selectReturnValue"] = false;
+                                            this.context.displayComponents[this.props.selectIndex]["selectReturnLabel"] = false;  
+                                            this.context.displayComponents[this.props.selectIndex]["selectReturnBoth"] = event.target.checked;
+                                            this.context.displayComponents[this.props.selectIndex]["selectReturnFormat"] =  [   
+                                                {"return_value": this.context.displayComponents[this.props.selectIndex]["selectReturnValue"]},
+                                                {"return_label": this.context.displayComponents[this.props.selectIndex]["selectReturnLabel"]},
+                                                {"return_both": this.context.displayComponents[this.props.selectIndex]["selectReturnBoth"]}
+                                            ]
+                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                        }}}
+                                    />
+                                    <label for = "returnbothselect">Both</label>
+                                </div> 
                                 {/* <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
                                     <div className="col-md-8 mx-auto my-auto">

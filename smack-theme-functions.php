@@ -211,19 +211,61 @@ class TEFunctions {
                     $get_value = $get_value ." ". $get_value;
                 }
         }
-       /* elseif($get_type == 'select') {
+        elseif($get_type == 'select') {
+            $both = [];
             if(!is_array($get_value)) {
-                $get_value = json_decode($get_value);
+                $selectitems = json_decode($get_value);
+                // Convert stdclass object to array
+                $getitems = json_decode(json_encode($selectitems),true);
             if(!empty($get_content['return_format'])){
                 if($get_content['return_format'][0]['return_value']) {
-                    return $get_value['value'];
+                    $select_value[] = $getitems['value'];
+                    return $select_value;
                 }
                 if($get_content['return_format'][1]['return_label']) {
-                    return $get_value['label'];
+                    $select_label[] = $getitems['label'];
+                    return $select_label;
                 }
+                if($get_content['return_format'][2]['return_both']) {
+                    foreach($getitems as $item) {
+                        $both[] = $item ." ".$item; 
+                        if(!$get_content["select_multiple_values"]) {
+                            break;
+                        }
+                    }
+                   
+                    return $both;
                 }
+            }
             }    
-        }*/
+            else {
+                if($get_content['return_format'][0]['return_value']) {
+                    foreach($get_value as $item) {
+                        $both[] = $item;
+                        if(!$get_content["select_multiple_values"]) 
+                        break;                      
+                    }
+                    return $both;
+                }
+                if($get_content['return_format'][1]['return_label']) {
+                    foreach($get_value as $item) {
+                        $both[] = $item;
+                        if(!$get_content["select_multiple_values"]) 
+                        break;                      
+                    }
+                    return $both;
+                }
+                if($get_content['return_format'][2]['return_both']) {
+                    foreach($get_value as $item) {
+                        $both[] = $item ." ".$item; 
+                        if(!$get_content["select_multiple_values"]) {
+                            break;
+                        }
+                    } 
+                    return $both;
+                }
+            }
+        }
         elseif($get_type == 'file'){
             if(!empty($get_content['return_format'])){
                 if($get_content['return_format'][0]['fileArray']){

@@ -859,7 +859,7 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["selectAllowNull"] = response.data.fields[i].allow_null;
                             this.context.displayComponents[i]["selectMultipleValues"] = response.data.fields[i].select_multiple_values; 
                             // this.context.displayComponents[i]["selectStylisedUI"] = response.data.fields[i].stylish_ui;
-                            //this.context.displayComponents[i]["selectReturnFormat"] = response.data.fields[i].return_format;
+                            this.context.displayComponents[i]["selectReturnFormat"] = response.data.fields[i].return_format;
                             // this.context.displayComponents[i]["selectConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["selectWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);

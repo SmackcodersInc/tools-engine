@@ -426,7 +426,7 @@ export default class SettingsIndex extends Component {
                         {"allow_null": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectAllowNull !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectAllowNull : "" },
                         {"select_multiple_values": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectMultipleValues !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectMultipleValues : "" },
                         //{"stylish_ui": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectStylisedUI !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectStylisedUI : "" },
-                        //{"return_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectReturnFormat : "" },
+                        {"return_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectReturnFormat !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectReturnFormat : "" },
                         //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectConditionalLogic : "" },
                         //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectWrapperAttributes : "" },
                     ]
@@ -1168,7 +1168,7 @@ export default class SettingsIndex extends Component {
                         {"allow_null": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].selectAllowNull !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].selectAllowNull : "" },
                         {"select_multiple_values": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].selectMultipleValues !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].selectMultipleValues : "" },
                         //{"stylish_ui": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].selectStylisedUI !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].selectStylisedUI : "" },
-                        //{"return_format": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].selectReturnFormat !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].selectReturnFormat : "" },
+                        {"return_format": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].selectReturnFormat !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].selectReturnFormat : "" },
                         //{"conditional_logic": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].selectConditionalLogic !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].selectConditionalLogic : "" },
                         //{"wrapper": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].selectWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].selectWrapperAttributes : "" },
                     ]
@@ -1969,7 +1969,7 @@ export default class SettingsIndex extends Component {
                     {"allow_null": (typeof this.context.displayRepeaterComponents[i].selectAllowNull !== "undefined") ? this.context.displayRepeaterComponents[i].selectAllowNull : "" },
                     {"select_multiple_values": (typeof this.context.displayRepeaterComponents[i].selectMultipleValues !== "undefined") ? this.context.displayRepeaterComponents[i].selectMultipleValues : "" },
                     //{"stylish_ui": (typeof this.context.displayRepeaterComponents[i].selectStylisedUI !== "undefined") ? this.context.displayRepeaterComponents[i].selectStylisedUI : "" },
-                    //{"return_format": (typeof this.context.displayRepeaterComponents[i].selectReturnFormat !== "undefined") ? this.context.displayRepeaterComponents[i].selectReturnFormat : "" },
+                    {"return_format": (typeof this.context.displayRepeaterComponents[i].selectReturnFormat !== "undefined") ? this.context.displayRepeaterComponents[i].selectReturnFormat : "" },
                     //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].selectConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].selectConditionalLogic : "" },
                     //{"wrapper": (typeof this.context.displayRepeaterComponents[i].selectWrapperAttributes !== "undefined") ? this.context.displayRepeaterComponents[i].selectWrapperAttributes : "" },
                 ]
@@ -2702,7 +2702,7 @@ export default class SettingsIndex extends Component {
                     {"allow_null": (typeof this.context.displayComponents[i].selectAllowNull !== "undefined") ? this.context.displayComponents[i].selectAllowNull : "" },
                     {"select_multiple_values": (typeof this.context.displayComponents[i].selectMultipleValues !== "undefined") ? this.context.displayComponents[i].selectMultipleValues : "" },
                     //{"stylish_ui": (typeof this.context.displayComponents[i].selectStylisedUI !== "undefined") ? this.context.displayComponents[i].selectStylisedUI : "" },
-                    //{"return_format": (typeof this.context.displayComponents[i].selectReturnFormat !== "undefined") ? this.context.displayComponents[i].selectReturnFormat : "" },
+                    {"return_format": (typeof this.context.displayComponents[i].selectReturnFormat !== "undefined") ? this.context.displayComponents[i].selectReturnFormat : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i].selectConditionalLogic !== "undefined") ? this.context.displayComponents[i].selectConditionalLogic : "" },
                     //{"wrapper": (typeof this.context.displayComponents[i].selectWrapperAttributes !== "undefined") ? this.context.displayComponents[i].selectWrapperAttributes : "" },
                 ]

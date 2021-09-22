@@ -969,6 +969,11 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["selectMultipleValues"] = response.data.fields[i].select_multiple_values; 
                             // this.context.displayComponents[i]["selectStylisedUI"] = response.data.fields[i].stylish_ui;
                             //this.context.displayComponents[i]["selectReturnFormat"] = response.data.fields[i].return_format;
+                            this.context.displayComponents[i]["selectReturnFormat"] = response.data.fields[i].return_format;
+                            this.context.displayComponents[i]["selectReturnLabel"] = response.data.fields[i].return_format[0].return_label;
+                            this.context.displayComponents[i]["selectReturnValue"] = response.data.fields[i].return_format[1].return_value;
+                            this.context.displayComponents[i]["selectReturnBoth"] = response.data.fields[i].return_format[2].return_both;
+                            
                             // this.context.displayComponents[i]["selectConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["selectWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
