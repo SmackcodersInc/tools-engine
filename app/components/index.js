@@ -2409,9 +2409,9 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["selectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values; 
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["selectStylisedUI"] = response.data.fields[i].sub_fields[j].stylish_ui;
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["selectReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
-                            this.context.displayComponents[i]["repeaterSubFields"][j]["selectReturnLabel"] = response.data.fields[i].return_format[0].sub_fields[j].return_label;
-                            this.context.displayComponents[i]["repeaterSubFields"][j]["selectReturnValue"] = response.data.fields[i].return_format[1].sub_fields[j].return_value;
-                            this.context.displayComponents[i]["repeaterSubFields"][j]["selectReturnBoth"] = response.data.fields[i].return_format[2].return_both;
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["selectReturnLabel"] = response.data.fields[i].sub_fields[j].return_format[0].return_label;
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["selectReturnValue"] = response.data.fields[i].sub_fields[j].return_format[1].return_value;
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["selectReturnBoth"] = response.data.fields[i].sub_fields[j].return_format[2].return_both;
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["selectConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["selectWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
                                         this.context.setDisplayComponents(this.context.displayComponents);
