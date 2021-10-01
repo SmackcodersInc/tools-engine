@@ -857,7 +857,9 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["radiobuttonImageUrl"] = response.data.fields[i].return_format[1].imageUrl;
                             this.context.displayComponents[i]["radiobuttonImageId"] = response.data.fields[i].return_format[2].imageId;
     
-                            // this.context.displayComponents[i]["imageLibrary"] = response.data.fields[i].library;                        
+                            this.context.displayComponents[i]["imageLibrary"] = response.data.fields[i].library;                        
+                            this.context.displayComponents[i]["libraryAll"] = response.data.fields[i].all;
+                            this.context.displayComponents[i]["libararyUploadtoPost"] = response.data.fields[i].uploadedToPost;
                             // this.context.displayComponents[i]["imageMinimum"] = response.data.fields[i].minimum;
                             // this.context.displayComponents[i]["imageMaximum"] = response.data.fields[i].maximum;
                             // this.context.displayComponents[i]["imageConditionalLogic"] = response.data.fields[i].conditional_logic;

@@ -21,33 +21,58 @@ export default class ImageComponent extends Component {
             return
         }
 
-        // Create a new media frame
-        frame = wp.media.frames.file_frame = wp.media({
-            title: 'Select',
-            button: {
-                text: 'Select',
-            },
-            multiple: false, // Set to true to allow multiple files to be selected  
-            library: {
-                type: test.state.imageFieldData.file_types
-            },
-        })
+wp.media.view.MediaFrame.CustomMediaFrame = wp.media.view.MediaFrame.Post.extend({
+    createStates: function () {
+        this.states.add([
+            // The base insert state
+            new wp.media.controller.Library({
+                id: 'insert',
+                title: 'Insert Media',
+                priority: 20,
+                toolbar: 'main-insert',
+                filterable: 'all',
+            /**/
+                multiple: false,
+               // editable: false,
+                allowLocalEdits: true,
+                displaySettings: true,
+                displayUserSettings: true,
+            }),
+        ]);
+    },
+ })
 
-        frame.on('select', function() {
-            // console.log('custom uploader', frame.state().get('selection').toJSON());
+ frame = new wp.media.view.MediaFrame.CustomMediaFrame({
+    // Some options
+    library: {
+        type: test.state.imageFieldData.file_types,
+    },
+  /*  filters: {
+        uploaded: {
+            text : "Uploaded to this post",
+        }
+    }*/
+});
+//console.log('inside frame',frame);
+
+frame.on('insert', function() {
+   /* toolbar = frame.content.get().toolbar;
+    console.log('inside frame on event',toolbar);
+    var filters = toolbar.get('filters');
+    console.log('filters data',filters);
+    console.log('filters filters dara',filters.filters.uploaded);*/
             //attachment = frame.state().get('selection').first().toJSON();
             var attachment = frame.state().get('selection').toJSON();
             test.state.imageFieldData.field_url = attachment[0].url;
             test.state.imageFieldData.field_id = attachment[0].id;
             test.setState({imageFieldData: test.state.imageFieldData});
         });
-
         // Finally, open the modal on click
         frame.open()
     }
 
     render() {
-        {console.log("Inside image Field")}
+        {/*console.log("Inside image Field")*/}
 
         return(
             (this.state.imageFieldData.field_pagetype ==="post") ?

@@ -150,6 +150,17 @@ export default class ImageComponent extends Component {
                 ]
                 this.context.setDisplayComponents(this.context.displayComponents);
             }
+            if(this.context.displayComponents[this.props.imageIndex]["imageLibrary"] == undefined &&
+            this.context.displayComponents[this.props.imageIndex]["libraryall"] == undefined) {
+                this.context.displayComponents[this.props.imageIndex]["libraryAll"] = true;
+                this.context.displayComponents[this.props.imageIndex]["libararyUploadtoPost"] = false;
+                this.context.displayComponents[this.props.imageIndex]["imageLibrary"] = [
+                    { "all": this.context.displayComponents[this.props.imageIndex]["libraryAll"] },
+                    { "uploadedToPost": this.context.displayComponents[this.props.imageIndex]["libararyUploadtoPost"] }
+                ]
+                this.context.setDisplayComponents(this.context.displayComponents); 
+            }
+            console.log('inside mount',this.context.displayComponents);
         }
         else if(this.context.displayComponents[this.props.groupFieldIndex] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length > 0) {
             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["radiobuttonImageArray"] == undefined){
@@ -399,7 +410,6 @@ export default class ImageComponent extends Component {
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             } 
                                 />
@@ -423,7 +433,6 @@ export default class ImageComponent extends Component {
                                                             ]
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                         }
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 />
@@ -439,18 +448,25 @@ export default class ImageComponent extends Component {
                                         onChange={(value) => { 
                                                             this.context.displayComponents[this.props.imageIndex]["imagePreviewSize"] = value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); }}>
+                                                             }}>
                                     </Select>
                                 </div>
                             </div>
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
+                            <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Library</b></label><br></br>
                                 <input 
                                     type="radio" 
                                     className="mt-1 ml-2"
                                     id="libraryall" 
                                     value="libraryall" 
-                                    checked={this.context.displayComponents[this.props.imageIndex]["libraryAll"]} 
+                                    checked={
+                                        (this.context.displayComponents[this.props.imageIndex]["libraryAll"] == undefined)
+                                        ? ((this.context.displayComponents[this.props.imageIndex]["imageLibrary"] != undefined)
+                                        ? this.context.displayComponents[this.props.imageIndex]["libraryAll"] = 
+                                        this.context.displayComponents[this.props.imageIndex]["imageLibrary"][0]['all']
+                                        : true)
+                                        : this.context.displayComponents[this.props.imageIndex]["libraryAll"]
+                                    } 
                                     onClick={(event)=>{ 
                                                         if(event.target.checked) { 
                                                             this.context.displayComponents[this.props.imageIndex]["libraryAll"] = event.target.checked; 
@@ -472,10 +488,17 @@ export default class ImageComponent extends Component {
                                     className="mt-1 ml-2"
                                     id="libraryall" 
                                     value="libraryall"
-                                    checked={this.context.displayComponents[this.props.imageIndex]["libararyUploadtoPost"]} 
+                                    checked={
+                                        (this.context.displayComponents[this.props.imageIndex]["libararyUploadtoPost"] == undefined)
+                                        ? ((this.context.displayComponents[this.props.imageIndex]["imageLibrary"] != undefined)
+                                        ? this.context.displayComponents[this.props.imageIndex]["libararyUploadtoPost"] = 
+                                        this.context.displayComponents[this.props.imageIndex]["imageLibrary"][1]['uploadedToPost']
+                                        : true)
+                                        : this.context.displayComponents[this.props.imageIndex]["libararyUploadtoPost"]
+                                    } 
                                     onClick={(event)=>{ 
                                                         if(event.target.checked) { 
-                                                            this.context.displayComponents[this.props.imageIndex]["libararyUploadtoPost"] = event.target.value; 
+                                                            this.context.displayComponents[this.props.imageIndex]["libararyUploadtoPost"] = event.target.checked; 
                                                             this.context.displayComponents[this.props.imageIndex]["libraryAll"] = false;
                                                             this.context.displayComponents[this.props.imageIndex]["imageLibrary"] = [
                                                                 { "all": this.context.displayComponents[this.props.imageIndex]["libraryAll"] },
@@ -490,7 +513,7 @@ export default class ImageComponent extends Component {
                                 <label for="libraryall">Uploaded to post</label>
                             </div>
                             
-                            <div className="form-group col-md-12 d-flex pl-0">
+                          {/*  <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum</b></label><br></br>
                                 <div className="col-md-8 d-flex">
                                     <div className="ml-2">

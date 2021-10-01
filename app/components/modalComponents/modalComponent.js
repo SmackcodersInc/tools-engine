@@ -738,7 +738,7 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["radiobuttonImageId"] = response.data.fields[i].return_format[2].imageId;
     
                             this.context.displayComponents[i]["imagePreviewSize"] = response.data.fields[i].preview_size;
-                            // this.context.displayComponents[i]["imageLibrary"] = response.data.fields[i].library;                        
+                            this.context.displayComponents[i]["imageLibrary"] = response.data.fields[i].library;                        
                             // this.context.displayComponents[i]["imageMinimum"] = response.data.fields[i].minimum;
                             // this.context.displayComponents[i]["imageMaximum"] = response.data.fields[i].maximum;
                             this.context.displayComponents[i]["imageFileType"] = response.data.fields[i].allowed_file_types;
@@ -1455,7 +1455,7 @@ export default class ModalComponent extends Component {
                     {"required": (typeof this.context.displayComponents[i].imageRequired !== "undefined") ? this.context.displayComponents[i].imageRequired : "" },
                     {"return_format": (typeof this.context.displayComponents[i].imageReturnFormat !== "undefined") ? this.context.displayComponents[i].imageReturnFormat : "" },
                     {"preview_size": (typeof this.context.displayComponents[i].imagePreviewSize !== "undefined") ? this.context.displayComponents[i].imagePreviewSize : ""},
-                    //{"library": (typeof this.context.displayComponents[i].imageLibrary !== "undefined") ? this.context.displayComponents[i].imageLibrary : "" },
+                    {"library": (typeof this.context.displayComponents[i].imageLibrary !== "undefined") ? this.context.displayComponents[i].imageLibrary : "" },
                     //{"minimum": (typeof this.context.displayComponents[i].imageMinimum !== "undefined") ? this.context.displayComponents[i].imageMinimum : "" },
                     //{"maximum": (typeof this.context.displayComponents[i].imageMaximum !== "undefined") ? this.context.displayComponents[i].imageMaximum : "" },
                     {"allowed_file_types": (typeof this.context.displayComponents[i].imageFileType !== "undefined") ? this.context.displayComponents[i].imageFileType : "" },
