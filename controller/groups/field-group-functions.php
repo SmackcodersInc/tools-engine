@@ -245,6 +245,20 @@ class FieldGroup
 		$field_grp_array = [];
 		$field_grp_array['title'] = $grp['title'];
 		$fields=self::$fieldInst->getFields($grp['ID']);
+		if(!empty($fields))
+		{
+			$result['success']=true;
+		}
+		else{
+		
+				
+				$result['success'] = false;
+				$result['message'] = "custom fields not found";
+				echo wp_json_encode($result);
+				wp_die();
+
+			
+		}
 	
 		$result['field_group_name'] = $grp['title'];
 		$url=admin_url('post.php?post=' . $grp['ID'] . '&action=edit');
