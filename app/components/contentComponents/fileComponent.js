@@ -138,6 +138,16 @@ export default class FileComponent extends Component {
                 ]
                 this.context.setDisplayComponents(this.context.displayComponents);
             }
+            if(this.context.displayComponents[this.props.fileIndex]["fileLibrary"] == undefined &&
+            this.context.displayComponents[this.props.fileIndex]["libraryall"] == undefined) {
+                this.context.displayComponents[this.props.fileIndex]["libraryAll"] = true;
+                this.context.displayComponents[this.props.fileIndex]["libararyUploadtoPost"] = false;
+                this.context.displayComponents[this.props.fileIndex]["fileLibrary"] = [
+                    { "all": this.context.displayComponents[this.props.fileIndex]["libraryAll"] },
+                    { "uploadedToPost": this.context.displayComponents[this.props.fileIndex]["libararyUploadtoPost"] }
+                ]
+                this.context.setDisplayComponents(this.context.displayComponents); 
+            } 
         }
         else if(this.context.displayComponents[this.props.groupFieldIndex] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length > 0) {
             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["radiobuttonFileArray"] == undefined){
@@ -267,8 +277,7 @@ export default class FileComponent extends Component {
                                 value={this.context.displayComponents[this.props.fileIndex]["fileLabel"]} 
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.fileIndex]["fileLabel"] = event.target.value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -283,7 +292,6 @@ export default class FileComponent extends Component {
                                 name="filename" 
                                 value={this.context.displayComponents[this.props.fileIndex]["fileName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayComponents[this.props.fileIndex]["fileName"]);
                                     if(this.context.displayComponents[this.props.fileIndex]["fileName"] === "" || this.context.displayComponents[this.props.fileIndex]["fileName"] === undefined) {
                                         this.context.displayComponents[this.props.fileIndex]["fileName"] = this.context.displayComponents[this.props.fileIndex]["fileLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -291,8 +299,7 @@ export default class FileComponent extends Component {
                                 }}
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.fileIndex]["fileName"] = event.target.value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -308,7 +315,6 @@ export default class FileComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.fileIndex]["fileRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
                                         } 
                             /><br></br>
@@ -337,7 +343,6 @@ export default class FileComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.fileIndex]["fileInstructions"] = event.target.value;
                                                         this.context.setDisplayComponents(this.context.displayComponents); 
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -363,7 +368,6 @@ export default class FileComponent extends Component {
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 }
                                     />
@@ -387,7 +391,6 @@ export default class FileComponent extends Component {
                                                             ]
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                         }
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 />
@@ -411,27 +414,36 @@ export default class FileComponent extends Component {
                                                         ]
                                                         this.context.setDisplayComponents(this.context.displayComponents); 
                                                         }
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 />
                                 <label className="mx-auto my-auto" for="fileidarrayreturnvalue">File id</label>
                             </div>
-                            {/* <div className="form-group col-md-12 d-flex pl-0">
+                            <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Library</b></label><br></br>
                                 <input 
                                     type="radio" 
                                     className="mt-1 ml-2"
                                     id="libraryall" 
                                     value="libraryall"
-                                    checked={this.context.displayComponents[this.props.fileIndex]["libraryAll"]} 
+                                    checked={
+                                        (this.context.displayComponents[this.props.fileIndex]["libraryAll"] == undefined)
+                                        ? ((this.context.displayComponents[this.props.fileIndex]["fileLibrary"] != undefined)
+                                        ? this.context.displayComponents[this.props.fileIndex]["libraryAll"] = 
+                                        this.context.displayComponents[this.props.fileIndex]["fileLibrary"][0]['all']
+                                        : true)
+                                        : this.context.displayComponents[this.props.fileIndex]["libraryAll"]
+                                       } 
                                     onClick={(event)=>{ 
                                                         if(event.target.checked) { 
-                                                            this.context.displayComponents[this.props.fileIndex]["libraryAll"] = event.target.value; 
-                                                            this.context.displayComponents[this.props.fileIndex]["libararyUploadtoPost"] = false; 
+                                                            this.context.displayComponents[this.props.fileIndex]["libraryAll"] = event.target.checked; 
+                                                            this.context.displayComponents[this.props.fileIndex]["libraryUploadtoPost"] = false; 
+                                                            this.context.displayComponents[this.props.fileIndex]["fileLibrary"] = [
+                                                                { "all": this.context.displayComponents[this.props.fileIndex]["libraryAll"] },
+                                                                { "uploadedToPost": this.context.displayComponents[this.props.fileIndex]["libraryUploadtoPost"] }
+                                                            ]
                                                             this.context.setDisplayComponents(this.context.displayComponents); 
                                                         }
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             }
                                 />
@@ -442,14 +454,24 @@ export default class FileComponent extends Component {
                                     className="mt-1 ml-2"
                                     id="libraryall" 
                                     value="libraryall" 
-                                    checked={this.context.displayComponents[this.props.fileIndex]["libararyUploadtoPost"]} 
+                                    checked={
+                                        (this.context.displayComponents[this.props.fileIndex]["libraryUploadtoPost"] == undefined)
+                                        ? ((this.context.displayComponents[this.props.fileIndex]["fileLibrary"] != undefined)
+                                        ? this.context.displayComponents[this.props.fileIndex]["libraryUploadtoPost"] = 
+                                        this.context.displayComponents[this.props.fileIndex]["fileLibrary"][1]['uploadedToPost']
+                                        : true)
+                                        : this.context.displayComponents[this.props.fileIndex]["libraryUploadtoPost"]
+                                    } 
                                     onClick={(event)=>{ 
                                                     if(event.target.checked) { 
-                                                        this.context.displayComponents[this.props.fileIndex]["libararyUploadtoPost"] = event.target.value; 
+                                                        this.context.displayComponents[this.props.fileIndex]["libraryUploadtoPost"] = event.target.checked; 
                                                         this.context.displayComponents[this.props.fileIndex]["libraryAll"] = false; 
+                                                        this.context.displayComponents[this.props.fileIndex]["fileLibrary"] = [
+                                                            { "all": this.context.displayComponents[this.props.fileIndex]["libraryAll"] },
+                                                            { "uploadedToPost": this.context.displayComponents[this.props.fileIndex]["libraryUploadtoPost"] }
+                                                        ]
                                                         this.context.setDisplayComponents(this.context.displayComponents); 
                                                     }
-                                                    console.log("Display Components", this.context.displayComponents); 
                                                 }
                                             }
                                 />
@@ -467,7 +489,6 @@ export default class FileComponent extends Component {
                                         onChange={(event)=>{ 
                                                             this.context.displayComponents[this.props.fileIndex]["fileMinimumSize"] =event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents);
                                                         }
                                                 }
                                     >
@@ -486,13 +507,12 @@ export default class FileComponent extends Component {
                                         onChange={(event)=>{ 
                                                             this.context.displayComponents[this.props.fileIndex]["fileMaximumSize"] =event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents);
                                                         }
                                                 }
                                     >
                                     </input>
                                     <label className="ml-1">MB</label><br></br>
-                            </div> */}
+                            </div> 
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="filefiletype"><b>Allowed file types</b></label>
                                 {/* <input 

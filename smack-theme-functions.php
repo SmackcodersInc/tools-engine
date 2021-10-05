@@ -163,10 +163,29 @@ class TEFunctions {
         if(empty($get_value)){
             return;
         }
-
         $get_postcontent = $wpdb->get_var("SELECT post_content FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_excerpt = '$field' ");
         $get_content = unserialize($get_postcontent);
         $get_type = $get_content['type'];
+        if($get_type == 'textarea') {
+            switch($get_content['textAreaNewLines']['label']) {
+                case 'Automatically add <br>' :
+                    {
+                        $get_value = wpautop($get_value);
+                        $get_value = str_replace(array('<p>','</p>'),"",$get_value);
+                        return $get_value;
+                    }
+                case 'Automatically add paragraphs' :
+                    {
+                        $get_value = wpautop($get_value);
+                        return $get_value;
+                    }
+                default :
+                    {
+                        return $get_value;
+                    }
+
+            }            
+        }
         if($get_type == 'image'){
             if(!empty($get_content['return_format'])){
                 if($get_content['return_format'][0]['imageArray']){

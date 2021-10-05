@@ -606,11 +606,10 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["textAreaAppend"] = response.data.fields[i].append;
                             this.context.displayComponents[i]["textAreaCharacterLimit"] = response.data.fields[i].character_limit;                        
                             this.context.displayComponents[i]["textAreaRows"] = response.data.fields[i].rows;
-                            // this.context.displayComponents[i]["textAreaNewLines"] = {"label": response.data.fields[i].newlines, "value": response.data.fields[i].newlines};
+                            this.context.displayComponents[i]["textAreaNewLines"] = {"label": response.data.fields[i].textAreaNewLines['label'], "value": response.data.fields[i].textAreaNewLines['value']};
                             // this.context.displayComponents[i]["textAreaConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["textareaWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("textarea").click();
                         }
@@ -793,9 +792,9 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["radiobuttonFileId"] = response.data.fields[i].return_format[2].fileId;
                 
                             //this.context.displayComponents[i]["imagePreviewSize"] = response.data.fields[i].preview_size;
-                            // this.context.displayComponents[i]["imageLibrary"] = response.data.fields[i].library;                        
-                            // this.context.displayComponents[i]["imageMinimum"] = response.data.fields[i].minimum;
-                            // this.context.displayComponents[i]["imageMaximum"] = response.data.fields[i].maximum;
+                             this.context.displayComponents[i]["fileLibrary"] = response.data.fields[i].library;                        
+                             this.context.displayComponents[i]["fileMinimumSize"] = response.data.fields[i].fileminimumSize;
+                             this.context.displayComponents[i]["fileMaximumSize"] = response.data.fields[i].filemaximumSize;
                             // this.context.displayComponents[i]["imageConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -1502,9 +1501,9 @@ export default class ModalComponent extends Component {
                     {"instructions": (typeof this.context.displayComponents[i]["fileInstructions"] !== "undefined") ? this.context.displayComponents[i].fileInstructions : "" },
                     {"required": (typeof this.context.displayComponents[i]["fileRequired"] !== "undefined") ? this.context.displayComponents[i].fileRequired : "" },
                     {"return_format": (typeof this.context.displayComponents[i]["fileReturnFormat"] !== "undefined") ? this.context.displayComponents[i].fileReturnFormat : "" },
-                    //{"library": (typeof this.context.displayComponents[i]["fileLibrary"] !== "undefined") ? this.context.displayComponents[i].fileLibrary : "" },
-                    //{"minimum": (typeof this.context.displayComponents[i]["fileMinimum"] !== "undefined") ? this.context.displayComponents[i].fileMinimum : "" },
-                    //{"maximum": (typeof this.context.displayComponents[i]["fileMaximum"] !== "undefined") ? this.context.displayComponents[i].fileMaximum : "" },
+                    {"library": (typeof this.context.displayComponents[i]["fileLibrary"] !== "undefined") ? this.context.displayComponents[i].fileLibrary : "" },
+                    {"minimum": (typeof this.context.displayComponents[i]["fileMinimumSize"] !== "undefined") ? this.context.displayComponents[i].fileMinimumSize : "" },
+                    {"maximum": (typeof this.context.displayComponents[i]["fileMaximumSize"] !== "undefined") ? this.context.displayComponents[i].fileMaximumSize : "" },
                     {"allowed_file_types": (typeof this.context.displayComponents[i]["fileFileType"] !== "undefined") ? this.context.displayComponents[i].fileFileType : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i]["fileConditionalLogic"] !== "undefined") ? this.context.displayComponents[i].fileConditionalLogic : "" },
                     //{"wrapper": (typeof this.context.displayComponents[i]["fileWrapperAttributes"] !== "undefined") ? this.context.displayComponents[i].fileWrapperAttributes : "" },

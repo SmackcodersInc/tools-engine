@@ -730,7 +730,7 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["textAreaAppend"] = response.data.fields[i].append;
                             this.context.displayComponents[i]["textAreaCharacterLimit"] = response.data.fields[i].character_limit;                        
                             this.context.displayComponents[i]["textAreaRows"] = response.data.fields[i].rows;
-                            // this.context.displayComponents[i]["textAreaNewLines"] = {"label": response.data.fields[i].newlines, "value": response.data.fields[i].newlines};
+                            this.context.displayComponents[i]["textAreaNewLines"] = {"label": response.data.fields[i].textAreaNewLines['label'], "value": response.data.fields[i].textAreaNewLines['value']};
                             // this.context.displayComponents[i]["textAreaConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["textareaWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -909,7 +909,11 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["radiobuttonFileArray"] = response.data.fields[i].return_format[0].fileArray;
                             this.context.displayComponents[i]["radiobuttonFileUrl"] = response.data.fields[i].return_format[1].fileUrl;
                             this.context.displayComponents[i]["radiobuttonFileId"] = response.data.fields[i].return_format[2].fileId;
-    
+                            this.context.displayComponents[i]["fileLibrary"] = response.data.fields[i].library;                        
+                            this.context.displayComponents[i]["libraryAll"] = response.data.fields[i].all;
+                            this.context.displayComponents[i]["libraryUploadtoPost"] = response.data.fields[i].uploadedToPost;
+                            this.context.displayComponents[i]["fileMinimumSize"] = response.data.fields[i].minimum;
+                            this.context.displayComponents[i]["fileMaximumSize"] = response.data.fields[i].maximum;
                             // this.context.displayComponents[i]["imageConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);

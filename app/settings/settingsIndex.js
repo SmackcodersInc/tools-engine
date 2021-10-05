@@ -2447,7 +2447,7 @@ export default class SettingsIndex extends Component {
                     {"placeholder": (typeof this.context.displayComponents[i].textAreaPlaceholderText !== "undefined") ? this.context.displayComponents[i].textAreaPlaceholderText : "" },
                     {"character_limit": (typeof this.context.displayComponents[i].textAreaCharacterLimit !== "undefined") ? this.context.displayComponents[i].textAreaCharacterLimit : "" },
                     {"rows": (typeof this.context.displayComponents[i].textAreaRows !== "undefined") ? this.context.displayComponents[i].textAreaRows : "" },
-                    //{"newlines": (typeof this.context.displayComponents[i].textAreaNewLines !== "undefined") ? this.context.displayComponents[i].textAreaNewLines : "" },
+                    {"textAreaNewLines": (typeof this.context.displayComponents[i].textAreaNewLines !== "undefined") ? this.context.displayComponents[i].textAreaNewLines : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i].textAreaConditionalLogic !== "undefined") ? this.context.displayComponents[i].textAreaConditionalLogic : "" },
                     // {"wrapper": this.context.wrapperAttributesTextAreaArray[i]},
                 ]
@@ -2630,9 +2630,9 @@ export default class SettingsIndex extends Component {
                     {"instructions": (typeof this.context.displayComponents[i]["fileInstructions"] !== "undefined") ? this.context.displayComponents[i].fileInstructions : "" },
                     {"required": (typeof this.context.displayComponents[i]["fileRequired"] !== "undefined") ? this.context.displayComponents[i].fileRequired : "" },
                     {"return_format": (typeof this.context.displayComponents[i]["fileReturnFormat"] !== "undefined") ? this.context.displayComponents[i].fileReturnFormat : "" },
-                    //{"library": (typeof this.context.displayComponents[i]["fileLibrary"] !== "undefined") ? this.context.displayComponents[i].fileLibrary : "" },
-                    //{"minimum": (typeof this.context.displayComponents[i]["fileMinimum"] !== "undefined") ? this.context.displayComponents[i].fileMinimum : "" },
-                    //{"maximum": (typeof this.context.displayComponents[i]["fileMaximum"] !== "undefined") ? this.context.displayComponents[i].fileMaximum : "" },
+                    {"library": (typeof this.context.displayComponents[i]["fileLibrary"] !== "undefined") ? this.context.displayComponents[i].fileLibrary : "" },
+                    {"minimum": (typeof this.context.displayComponents[i]["fileMinimumSize"] !== "undefined") ? this.context.displayComponents[i].fileMinimumSize : "" },
+                    {"maximum": (typeof this.context.displayComponents[i]["fileMaximumSize"] !== "undefined") ? this.context.displayComponents[i].fileMaximumSize : "" },
                     {"allowed_file_types": (typeof this.context.displayComponents[i]["fileFileType"] !== "undefined") ? this.context.displayComponents[i].fileFileType : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i]["fileConditionalLogic"] !== "undefined") ? this.context.displayComponents[i].fileConditionalLogic : "" },
                     //{"wrapper": (typeof this.context.displayComponents[i]["fileWrapperAttributes"] !== "undefined") ? this.context.displayComponents[i].fileWrapperAttributes : "" },
@@ -3141,14 +3141,7 @@ export default class SettingsIndex extends Component {
                 this.state.firstData[i] = obj;
             }
         }
-        
                 
-        console.log("First Data", this.state.firstData);
-        console.log("Second Data", this.state.subGroupData);
-        console.log("repeater Data", this.state.repeaterData);
-        console.log("LOCation",this.locationObj);
-        console.log("Toggle All", this.context.toggleAllField);
-        console.log("Add New Field Group", this.context.addNewFieldGroupName);
         var formData = new FormData();
         formData.set('action', 'saveFields');
         formData.set('field_group_name', this.context.addNewFieldGroupName);
@@ -3175,7 +3168,6 @@ export default class SettingsIndex extends Component {
             });
             this.setState({ loading : false });
             if(response.status === 200 && response.data.success) {
-                console.log("Ajax Settings Response", response.data);
                 for(var i=0; i<response.data.fields.length; i++) {
                     this.context.fieldIdArray[i] = response.data.fields[i].ID
                 }

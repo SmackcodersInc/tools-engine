@@ -471,10 +471,10 @@ export default class ImageComponent extends Component {
                                                         if(event.target.checked) { 
                                                             this.context.displayComponents[this.props.imageIndex]["libraryAll"] = event.target.checked; 
                                                             this.context.displayComponents[this.props.imageIndex]["libararyUploadtoPost"] = false;
-                                                            this.context.displayComponents[this.props.imageIndex]["imageLibrary"] = [
-                                                                { "all": this.context.displayComponents[this.props.imageIndex]["libraryAll"] },
-                                                                { "uploadedToPost": this.context.displayComponents[this.props.imageIndex]["libararyUploadtoPost"] }
-                                                            ]
+                                                                this.context.displayComponents[this.props.imageIndex]["imageLibrary"] = [
+                                                                    { "all": this.context.displayComponents[this.props.imageIndex]["libraryAll"] },
+                                                                    { "uploadedToPost": this.context.displayComponents[this.props.imageIndex]["libararyUploadtoPost"] }
+                                                                ]
                                                             this.context.setDisplayComponents(this.context.displayComponents); 
                                                         } 
                                                         console.log("Display Components", this.context.displayComponents);  
