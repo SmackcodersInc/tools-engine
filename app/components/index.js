@@ -1438,7 +1438,7 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["textAreaAppend"] = response.data.fields[i].sub_fields[j].append;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["textAreaCharacterLimit"] = response.data.fields[i].sub_fields[j].character_limit;                        
                                         this.context.displayComponents[i]["groupSubGroups"][j]["textAreaRows"] = response.data.fields[i].sub_fields[j].rows;
-                                        // this.context.displayComponents[i]["groupSubGroups"][j]["textAreaNewLines"] = {"label": response.data.fields[i].sub_fields[j].newlines, "value": response.data.fields[i].sub_fields[j].newlines};
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["textAreaNewLines"] = {"label": response.data.fields[i].sub_fields[j].textAreaNewLines['label'], "value": response.data.fields[i].sub_fields[j].textAreaNewLines['value']};
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["textAreaConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["textareaWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -2172,7 +2172,7 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaAppend"] = response.data.fields[i].sub_fields[j].append;
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaCharacterLimit"] = response.data.fields[i].sub_fields[j].character_limit;                        
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaRows"] = response.data.fields[i].sub_fields[j].rows;
-                                        // this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaNewLines"] = {"label": response.data.fields[i].sub_fields[j].newlines, "value": response.data.fields[i].sub_fields[j].newlines};
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaNewLines"] = {"label": response.data.fields[i].sub_fields[j].textAreaNewLines['label'], "value": response.data.fields[i].sub_fields[j].textAreaNewLines['value']};
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["textAreaConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["textareaWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
                                         this.context.setDisplayComponents(this.context.displayComponents);

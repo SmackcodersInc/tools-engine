@@ -680,6 +680,20 @@ export default class TextAreaComponent extends Component {
                                         id="rows"
                                     />
                                 </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>New Lines</b></label>
+                                    <Select 
+                                        options={this.optionsNewLine} 
+                                        className="col-md-8"
+                                        value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex]["textAreaNewLines"]}
+                                        onChange={(value) => { 
+                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex]["textAreaNewLines"] = value;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        }
+                                                }
+                                    >
+                                    </Select>
+                                </div> 
                                 </div>
                         </div>
                     </div>
@@ -900,6 +914,20 @@ export default class TextAreaComponent extends Component {
                                         id="rows"
                                     />
                                 </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>New Lines</b></label>
+                                    <Select 
+                                        options={this.optionsNewLine} 
+                                        className="col-md-8"
+                                        value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex]["textAreaNewLines"]}
+                                        onChange={(value) => { 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex]["textAreaNewLines"] = value;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        }
+                                                }
+                                    >
+                                    </Select>
+                                </div> 
                                 </div>
                         </div>
                     </div>

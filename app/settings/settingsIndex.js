@@ -170,7 +170,7 @@ export default class SettingsIndex extends Component {
                         {"placeholder": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaPlaceholderText !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaPlaceholderText : "" },
                         {"character_limit": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaCharacterLimit !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaCharacterLimit : "" },
                         {"rows": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaRows !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaRows : "" },
-                        //{"newlines": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaNewLines !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaNewLines : "" },
+                        {"textAreaNewLines": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaNewLines !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaNewLines : "" },
                         //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaConditionalLogic : "" },
                         // {"wrapper": this.context.wrapperAttributesTextAreaArray[i]},
                     ]
@@ -913,7 +913,7 @@ export default class SettingsIndex extends Component {
                         {"placeholder": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].textAreaPlaceholderText !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].textAreaPlaceholderText : "" },
                         {"character_limit": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].textAreaCharacterLimit !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].textAreaCharacterLimit : "" },
                         {"rows": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].textAreaRows !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].textAreaRows : "" },
-                        //{"newlines": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].textAreaNewLines !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].textAreaNewLines : "" },
+                        {"textAreaNewLines": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].textAreaNewLines !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].textAreaNewLines : "" },
                         //{"conditional_logic": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].textAreaConditionalLogic !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].textAreaConditionalLogic : "" },
                         // {"wrapper": this.context.wrapperAttributesTextAreaArray[i]},
                     ]
@@ -1714,7 +1714,7 @@ export default class SettingsIndex extends Component {
                     {"placeholder": (typeof this.context.displayRepeaterComponents[i].textAreaPlaceholderText !== "undefined") ? this.context.displayRepeaterComponents[i].textAreaPlaceholderText : "" },
                     {"character_limit": (typeof this.context.displayRepeaterComponents[i].textAreaCharacterLimit !== "undefined") ? this.context.displayRepeaterComponents[i].textAreaCharacterLimit : "" },
                     {"rows": (typeof this.context.displayRepeaterComponents[i].textAreaRows !== "undefined") ? this.context.displayRepeaterComponents[i].textAreaRows : "" },
-                    //{"newlines": (typeof this.context.displayRepeaterComponents[i].textAreaNewLines !== "undefined") ? this.context.displayRepeaterComponents[i].textAreaNewLines : "" },
+                    {"textAreaNewLines": (typeof this.context.displayRepeaterComponents[i].textAreaNewLines !== "undefined") ? this.context.displayRepeaterComponents[i].textAreaNewLines : "" },
                     //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].textAreaConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].textAreaConditionalLogic : "" },
                     // {"wrapper": this.context.wrapperAttributesTextAreaArray[i]},
                 ]
