@@ -451,6 +451,16 @@ class PostView
 										add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 									}
 								}
+								else if($posttype=='Customer'){
+									if( current_user_can('customer')){
+										add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+									}
+								}
+								else if($posttype=='Shop manager'){
+									if( current_user_can('shop manager')){
+										add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+									}
+								}
 							}
 						}
 						else{
@@ -778,6 +788,16 @@ class PostView
 										add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 									}
 								}
+								else if($posttype=='Customer'){
+									if( !current_user_can('customer')){
+										add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+									}
+								}
+								else if($posttype=='Shop manager'){
+									if( !current_user_can('shop manager')){
+										add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
+									}
+								}
 							}
 						}
 					}
@@ -833,10 +853,10 @@ class PostView
 		$id = $metabox['id'];
 		$field_group = $metabox['args']['field_group'];
 		$fields = self::$ultimatefield->getFields( $field_group );	
-		self::$instance->renderFields( $fields, $post->ID, 'div', 'label' );
+		self::$instance->renderFields( $fields, $post->ID, 'div', 'label','user' );
 	}
 	
-	public static function renderFields( $fields, $post_id = 0, $el = 'div', $instruction = 'label', $screen = null ) {
+	public static function renderFields( $fields, $post_id = 0, $el = 'div', $instruction = 'label', $type = 'user', $screen = null ) {
 	
 		if( is_array($post_id) ) {
 			$args = func_get_args();
@@ -858,14 +878,14 @@ class PostView
 			</div>
 			<?php
 			foreach( $fields as $field ) { 
-				self::$instance->renderFieldWrap( $field, $el, $instruction, $post_id, $screen );
+				self::$instance->renderFieldWrap( $field, $instruction, $post_id, $screen, $el );
 			}
 		}
 		do_action( 'smack/render_fields', $fields, $post_id );
 	//}
 }
 
-public static function renderFieldWrap( $field, $element = 'div', $instruction = 'label' , $postID, $screen) {
+public static function renderFieldWrap( $field, $instruction = 'label' , $postID, $screen, $element = 'div') {
 	
 		?><div id="wp-ultimate-test-div"></div><?php
 		$field = self::$ultimatefield->validateField( $field );
@@ -1017,6 +1037,12 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 
 	public function checkRequiredFields(){
 		if(!empty($_POST)) {
+			?>
+			echo '<script>alert("Welcome to Geeks for Geeks")</script>';
+			<?php
+			$message = '<h2>' .'Validation failed' . '</h2>';
+			$message .= '<ul>';
+			$message .= '</ul>';
 			$get_required_fields = get_option('wp_smack_required_fields');
 		
 			for($i =0; $i < sizeof($get_required_fields); $i++) {
@@ -1155,7 +1181,7 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 		
 		//return $label;
 		if( $label ) {
-			//echo '<label' . ($field['id'] ? ' for="' . esc_attr($field['id']) . '"' : '' ) . '>' . self::$instance->acf_esc_html($label) . '</label>';
+			echo '<label' . ($field['id'] ? ' for="' . esc_attr($field['id']) . '"' : '' ) . '>' . ($label) . '</label>';
 		}
 	}
 
@@ -1169,7 +1195,8 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 		}
 		
 		if( $field['required'] ) {
-			$label .= ' <span class="smack-required">*</span>';
+			$label .= ' <span class="smack-required" style="color:red;font-weight:bold">*</span>';
+			
 		}
 		$label = apply_filters( "smack/get_field_label", $label, $field, $context );
 		
