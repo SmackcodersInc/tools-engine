@@ -111,7 +111,7 @@ class SmackFieldTaxonomy
 		
 				if($smack_field_value != '' && !is_array($smack_field_value)){
 				//Radio button to checkbox values
-					foreach($get_choices as $value){
+					foreach($taxonomy_choices as $value){
 						if($value['label'] == $smack_field_value) {
 							$smack_field_array[$temp] = $value;
 						break;

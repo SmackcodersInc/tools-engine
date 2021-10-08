@@ -122,8 +122,7 @@ export default class TaxonomyComponent extends Component {
     render() {
         return(
             (this.state.taxonomyFieldData.field_pagetype === "post") ?
-            <div className="mb-3" id="taxonomy">
-                <label style={{fontWeight: "bold"}} for="taxonomy">{this.state.taxonomyFieldData.field_label}</label><br></br>                
+            <div className="mb-3" id="taxonomy">           
                 {(this.state.taxonomyFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.taxonomyFieldData.field_instructions}</p> : ""}
                 {(this.state.taxonomyFieldData.appearance == 'Radio Buttons') ? this.taxonomyRadioAppearance()
                 :( (this.state.taxonomyFieldData.appearance == 'Select' || this.state.taxonomyFieldData.appearance == 'Multi Select') ? this.taxonomySelectAppearance()
@@ -135,7 +134,7 @@ export default class TaxonomyComponent extends Component {
             (this.state.taxonomyFieldData.field_pagetype === "user") ?
             <table className="form-table">
                 <tr>
-                    <th style={{fontWeight: "bold"}} for="taxonomy">{this.state.taxonomyFieldData.field_label}</th>                
+                    <th style={{fontWeight: "bold"}} for="taxonomy">{this.state.taxonomyFieldData.field_label}</th>
                     {(this.state.taxonomyFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.taxonomyFieldData.field_instructions}</p> : ""}
                     <td>
                         <input type="hidden" id="taxonomy-hidden" name={this.state.taxonomyFieldData.field_name}  value={(this.state.taxonomyFieldData.field_value.length > 0) ? JSON.stringify(this.state.taxonomyFieldData.field_value) : " "} ></input>

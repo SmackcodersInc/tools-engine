@@ -1180,7 +1180,7 @@ public static function renderFieldWrap( $field, $instruction = 'label' , $postID
 		
 		//return $label;
 		if( $label ) {
-			echo '<label' . ($field['id'] ? ' for="' . esc_attr($field['id']) . '"' : '' ) . '>' . ($label) . '</label>';
+			echo '<label style = "font-weight:bold"' . ($field['id'] ? ' for="' . esc_attr($field['id']) . '"' : '' ) . '>' . ($label) . '</label>';
 		}
 	}
 
