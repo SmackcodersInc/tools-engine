@@ -1904,7 +1904,7 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyTermObject"] = response.data.fields[i].sub_fields[j].return_value[0].termobject;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyTermId"] = response.data.fields[i].sub_fields[j].return_value[1].termid;
                                         
-                                        //  this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyAppearance"] = response.data.fields[i].sub_fields[j].appearance;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyAppearance"] = response.data.fields[i].sub_fields[j].appearance;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyCreateTerms"] = response.data.fields[i].sub_fields[j].create_terms; 
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["taxonomySaveTerms"] = response.data.fields[i].sub_fields[j].save_terms;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyLoadTerms"] = response.data.fields[i].sub_fields[j].load_terms;
@@ -2637,7 +2637,7 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyTermObject"] = response.data.fields[i].sub_fields[j].return_value[0].termobject;
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyTermId"] = response.data.fields[i].sub_fields[j].return_value[1].termid;
                                         
-                                        //  this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyAppearance"] = response.data.fields[i].sub_fields[j].appearance;
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyAppearance"] = response.data.fields[i].sub_fields[j].appearance;
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyCreateTerms"] = response.data.fields[i].sub_fields[j].create_terms; 
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomySaveTerms"] = response.data.fields[i].sub_fields[j].save_terms;
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyLoadTerms"] = response.data.fields[i].sub_fields[j].load_terms;

@@ -404,7 +404,6 @@ export default class TaxonomyComponent extends Component {
                                         onChange={(value) => { 
                                                                 this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAppearance"] = value; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 }
                                     ></Select>   
@@ -802,6 +801,19 @@ export default class TaxonomyComponent extends Component {
                                     </div>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Appearance</b></label>
+                                    <Select 
+                                        className="col-md-8"
+                                        value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex]["taxonomyAppearance"]} 
+                                        options={this.optionsRelationAppearance} 
+                                        onChange={(value) => { 
+                                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex]["taxonomyAppearance"] = value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                            }
+                                                }
+                                    ></Select>   
+                                </div> 
+                                <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
                                     <input 
                                         type="radio" 
@@ -1018,6 +1030,19 @@ export default class TaxonomyComponent extends Component {
                                         </Select>
                                     </div>
                                 </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Appearance</b></label>
+                                    <Select 
+                                        className="col-md-8"
+                                        value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTaxonomyIndex]["taxonomyAppearance"]} 
+                                        options={this.optionsRelationAppearance} 
+                                        onChange={(value) => { 
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTaxonomyIndex]["taxonomyAppearance"] = value; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                            }
+                                                }
+                                    ></Select>   
+                                </div> 
                                 <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
                                     <input 

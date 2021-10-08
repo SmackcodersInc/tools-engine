@@ -122,7 +122,8 @@ export default class TaxonomyComponent extends Component {
     render() {
         return(
             (this.state.taxonomyFieldData.field_pagetype === "post") ?
-            <div className="mb-3" id="taxonomy">           
+            <div className="mb-3" id="taxonomy">       
+            <label style={{fontWeight: "bold"}} for="taxonomy">{this.state.taxonomyFieldData.field_label}</label><br></br>    
                 {(this.state.taxonomyFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.taxonomyFieldData.field_instructions}</p> : ""}
                 {(this.state.taxonomyFieldData.appearance == 'Radio Buttons') ? this.taxonomyRadioAppearance()
                 :( (this.state.taxonomyFieldData.appearance == 'Select' || this.state.taxonomyFieldData.appearance == 'Multi Select') ? this.taxonomySelectAppearance()
