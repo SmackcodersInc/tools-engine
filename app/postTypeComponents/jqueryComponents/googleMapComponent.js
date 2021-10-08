@@ -9,12 +9,12 @@ export default class GoogleMapComponent extends Component {
         super(props);
         this.state = {
             defaultLocation:{
-                            lat: (JSON.parse(this.props.googleMapFieldParams).field_latitude) !== "" ? parseInt(JSON.parse(this.props.googleMapFieldParams).field_latitude) : 8.719911, 
-                            lng: (JSON.parse(this.props.googleMapFieldParams).field_longitude) !== "" ? parseInt(JSON.parse(this.props.googleMapFieldParams).field_longitude): 77.740626
+                            lat: (JSON.parse(this.props.googleMapFieldParams).field_latitude) !== "" ? parseFloat(JSON.parse(this.props.googleMapFieldParams).field_latitude) : 8.719911, 
+                            lng: (JSON.parse(this.props.googleMapFieldParams).field_longitude) !== "" ? parseFloat(JSON.parse(this.props.googleMapFieldParams).field_longitude): 77.740626
                         }, 
             location:{lat: '', lng: ''}, 
-            defaultZoom:  (JSON.parse(this.props.googleMapFieldParams).field_zoom !== "" ) ? parseInt(JSON.parse(this.props.googleMapFieldParams).field_zoom) : 10,
-            zoom: (JSON.parse(this.props.googleMapFieldParams).field_zoom !== "" ) ? parseInt(JSON.parse(this.props.googleMapFieldParams).field_zoom) : 10, 
+            defaultZoom:  (JSON.parse(this.props.googleMapFieldParams).field_zoom !== "" ) ? parseFloat(JSON.parse(this.props.googleMapFieldParams).field_zoom) : 10,
+            zoom: (JSON.parse(this.props.googleMapFieldParams).field_zoom !== "" ) ? parseFloat(JSON.parse(this.props.googleMapFieldParams).field_zoom) : 10, 
             googleMapFieldData: JSON.parse(this.props.googleMapFieldParams),
             mapValue:["lat","lng","zoom"],
         }   

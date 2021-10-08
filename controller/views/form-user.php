@@ -503,7 +503,7 @@ class Users{
     }
 
     public function displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields){
-        $test = $fieldGroup['location'][1]['users'];
+        $test = $fieldGroup['location'][0]['users'];
         foreach ($test as $tkey=> $tval){
             $val = $tval['selected'];
             if ($val == ' ' )
