@@ -139,24 +139,10 @@ export default class TaxonomyComponent extends Component {
                     {(this.state.taxonomyFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.taxonomyFieldData.field_instructions}</p> : ""}
                     <td>
                         <input type="hidden" id="taxonomy-hidden" name={this.state.taxonomyFieldData.field_name}  value={(this.state.taxonomyFieldData.field_value.length > 0) ? JSON.stringify(this.state.taxonomyFieldData.field_value) : " "} ></input>
-                            {this.state.taxonomyFieldData.field_params.map(
-                                (field, index) => {
-                                    
-                                    return (
-                                        <div>
-                                            <input
-                                                type='checkbox'
-                                                id='taxonomy'
-                                                name={this.state.taxonomyFieldData.field_name}
-                                                value={JSON.stringify(this.state.taxonomyFieldData.field_value)} 
-                                                checked = {this.checkSelectedOptions(field)}                  
-                                                onChange={(event)=>{if(!event.target.checked) {this.removeCheckedValue(field);} else{this.state.taxonomyFieldData.field_value.push(field); this.state.selectedOptions.push(field); this.setState({selectedOptions: this.state.selectedOptions}); }}}
-                                            />
-                                            <label>{field.label}</label>
-                                        </div>
-                                    );
-                                })
-                            }
+                        {(this.state.taxonomyFieldData.appearance == 'Radio Buttons') ? this.taxonomyRadioAppearance()
+                        :( (this.state.taxonomyFieldData.appearance == 'Select' || this.state.taxonomyFieldData.appearance == 'Multi Select') ? this.taxonomySelectAppearance()
+                        :
+                        this.taxonomyCheckboxAppearance())}   
                     </td>
                 </tr>
             </table>
@@ -167,25 +153,10 @@ export default class TaxonomyComponent extends Component {
                 {(this.state.taxonomyFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.taxonomyFieldData.field_instructions}</p> : ""}
                 <div>
                 <input type="hidden" id="taxonomy-hidden" name={this.state.taxonomyFieldData.field_name}  value={(this.state.taxonomyFieldData.field_value.length > 0) ? JSON.stringify(this.state.taxonomyFieldData.field_value) : " "} ></input>
-                
-                    {this.state.taxonomyFieldData.field_params.map(
-                        (field, index) => {
-                            
-                            return (
-                                <>
-                                    <input
-                                        type='checkbox'
-                                        id='taxonomy'
-                                        name={this.state.taxonomyFieldData.field_name}
-                                        value={JSON.stringify(this.state.taxonomyFieldData.field_value)} 
-                                        checked = {this.checkSelectedOptions(field)}                  
-                                        onChange={(event)=>{if(!event.target.checked) {this.removeCheckedValue(field);} else{this.state.taxonomyFieldData.field_value.push(field); this.state.selectedOptions.push(field); this.setState({selectedOptions: this.state.selectedOptions}); }}}
-                                    />
-                                    <span>{field.label}</span><br></br>
-                                </>
-                            );
-                        })
-                    }
+                {(this.state.taxonomyFieldData.appearance == 'Radio Buttons') ? this.taxonomyRadioAppearance()
+                :( (this.state.taxonomyFieldData.appearance == 'Select' || this.state.taxonomyFieldData.appearance == 'Multi Select') ? this.taxonomySelectAppearance()
+                :
+                this.taxonomyCheckboxAppearance())}
                 </div>
             </div>
             :
@@ -196,24 +167,10 @@ export default class TaxonomyComponent extends Component {
                     {(this.state.taxonomyFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.taxonomyFieldData.field_instructions}</p> : ""}
                     <td> 
                         <input type="hidden" id="taxonomy-hidden" name={this.state.taxonomyFieldData.field_name}  value={(this.state.taxonomyFieldData.field_value.length > 0) ? JSON.stringify(this.state.taxonomyFieldData.field_value) : " "} ></input>
-                            {this.state.taxonomyFieldData.field_params.map(
-                                (field, index) => {
-                                    
-                                    return (
-                                        <div>
-                                            <input
-                                                type='checkbox'
-                                                id='taxonomy'
-                                                name={this.state.taxonomyFieldData.field_name}
-                                                value={JSON.stringify(this.state.taxonomyFieldData.field_value)} 
-                                                checked = {this.checkSelectedOptions(field)}                  
-                                                onChange={(event)=>{if(!event.target.checked) {this.removeCheckedValue(field);} else{this.state.taxonomyFieldData.field_value.push(field); this.state.selectedOptions.push(field); this.setState({selectedOptions: this.state.selectedOptions}); }}}
-                                            />
-                                            <label>{field.label}</label>
-                                        </div>
-                                    );
-                                })
-                            }
+                        {(this.state.taxonomyFieldData.appearance == 'Radio Buttons') ? this.taxonomyRadioAppearance()
+                        :( (this.state.taxonomyFieldData.appearance == 'Select' || this.state.taxonomyFieldData.appearance == 'Multi Select') ? this.taxonomySelectAppearance()
+                        :
+                        this.taxonomyCheckboxAppearance())}
                     </td>
                 </tr>
             </table>
