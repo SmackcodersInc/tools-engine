@@ -41,7 +41,7 @@ class SmackThemeCode {
 
             if($get_content_details['type'] == 'textfield' || $get_content_details['type'] == 'textarea' || $get_content_details['type'] == 'number' || $get_content_details['type'] == 'email' || $get_content_details['type'] == 'url' || $get_content_details['type'] == 'range' 
                 || $get_content_details['type'] == 'wysiwyg' || $get_content_details['type'] == 'oEmbed' || $get_content_details['type'] == 'radiobutton' || $get_content_details['type'] == 'buttongroup' || $get_content_details['type'] == 'datepicker' 
-                || $get_content_details['type'] == 'datetimepicker' || $get_content_details['type'] == 'timepicker' || $get_content_details['type'] == 'colorpicker'){
+                || $get_content_details['type'] == 'datetimepicker' || $get_content_details['type'] == 'timepicker' || $get_content_details['type'] == 'colorpicker' || $get_content_details['type'] == 'googlemap'){
                 
                 $field_code[$i]['theme_code_name'] = $get_field['post_title'];
                 $field_code[$i]['theme_code'] = "<?php \Smackcoders\TOOLSENGINE\TEFunctions::".$the_function_name."( '" . $get_field['post_excerpt'] . "' ); ?>";

@@ -1245,7 +1245,7 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["googleMapInstructions"] = response.data.fields[i].instructions; 
                             this.context.displayComponents[i]["googleMapLat"] = response.data.fields[i].center[0].latitude;
                             this.context.displayComponents[i]["googleMapLng"] = response.data.fields[i].center[1].longitude;
-                            // this.context.displayComponents[i]["googleMapCenter"] = response.data.fields[i].center;
+                            this.context.displayComponents[i]["googleMapCenter"] = response.data.fields[i].center;
                             this.context.displayComponents[i]["googleMapZoom"] = response.data.fields[i].zoom;
                             this.context.displayComponents[i]["googleMapHeight"] = response.data.fields[i].height;
                             // this.context.displayComponents[i]["googleMapConditionalLogic"] = response.data.fields[i].conditional_logic;
@@ -3104,7 +3104,7 @@ export default class Index extends Component {
                                                                     {(item.content === "Relationship") ? <i className="fa fa-handshake-o float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""}
                                                                     {(item.content === "Taxonomy") ? <i className="fa fa-share-alt float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""}
                                                                     {(item.content === "User") ? <i className="fa fa-user-circle float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""}
-                                                                    {(item.content === "Google Map") ? <svg className="float-left mr-2" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg> :""}
+                                                                    {/* {(item.content === "Google Map") ? <svg className="float-left mr-2" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg> :""} */}
                                                                     {(item.content === "Date Picker") ? <i className="fa fa-calendar float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""}
                                                                     {(item.content === "DateTime Picker") ? <i className="fa fa-clock-o float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""}
                                                                     {(item.content === "Time Picker") ? <i className="fa fa-hourglass-half float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""}
