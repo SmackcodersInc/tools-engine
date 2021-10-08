@@ -23,34 +23,120 @@ class SmackFieldTaxonomy
 	}
 
 	public function render_taxonomy_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
-		
+	
 		$taxonomys_id = "tools-engine-" . $field['field_index'];
 		$smack_field_array = [];
-		if(!empty($smack_field_value) && is_array($smack_field_value)){
-			$temp = 0;
-			foreach($smack_field_value as $smack_ids){
-				$smack_field_array[$temp]['label'] = get_term( $smack_ids )->name;
-				$smack_field_array[$temp]['id'] = $smack_ids;
-				$temp++;
-			}
-		}
-		
 		if(!empty($field['taxonomy']['value'])){
 			$filter_taxonomy = $field['taxonomy']['value'];
 		}
 		else{
 			$filter_taxonomy = 'category';
 		}
-
+		$taxonomy_choices = [];
+		$index = 0;
 		$get_choices = self::$instance->get_all_terms($filter_taxonomy);
-
+		foreach($get_choices as $value){
+			$taxonomy_choices[$index]['label'] = $value['label'];
+			$taxonomy_choices[$index]['value'] = $value['id'];
+			$index++;	
+		}
+		$temp = 0;
+		switch($field['appearance']['label']){
+			case 'Radio Buttons': {
+				// Checkbox to radio button values
+				if(!empty($smack_field_value) && is_array($smack_field_value)){
+					foreach($smack_field_value as $smack_ids){
+						$smack_field_array = get_term($smack_ids)->name;
+						break;
+					}
+				}
+				if($smack_field_value != '' && !is_array($smack_field_value)) {
+					// Selectbox to radio button values
+					if(strstr($smack_field_value,'{')){
+						$get_fieldvalue = json_decode($smack_field_value);
+						$smackData = json_decode(json_encode($get_fieldvalue),true);
+						$smack_field_array = $smackData['label'];
+					}
+					else {
+						//For Radio button values
+					$smack_field_array = '';
+					$smack_field_array = $smack_field_value;
+					}
+				}
+				break;
+			}
+			case 'Select': 
+			case 'Multi Select': {
+				//Checkbox to select && MultiSelect values						
+                if(!empty($smack_field_value) && is_array($smack_field_value)){
+                    foreach($smack_field_value as $value){
+                        $get_label = get_term($value)->name;
+                        $smack_field_array[$temp]['label'] = $get_label;
+                    	$smack_field_array[$temp]['value'] = $value;				
+						if($field['appearance']['label'] == 'Select')
+							break;
+						$temp++;
+                    }
+                }
+				// For Select
+				if($smack_field_value != '' && !is_array($smack_field_value)) {
+					if(strstr($smack_field_value,'{')){
+						$get_fieldvalue = json_decode($smack_field_value);
+						//Convert stdclass obj to array
+						$smack_field_value = json_decode(json_encode($get_fieldvalue),true);
+						//Select value contains only one data (label,value)
+						$smack_field_array = $smack_field_value;
+					}
+					//Radio to Select && MultiSelect
+					else {
+						foreach($taxonomy_choices as $value){
+							if($value['label'] == $smack_field_value) {
+								$smack_field_array[$temp] = $value;
+							break;
+							}
+						}
+					}
+				}
+                break;
+            }
+			default: {		
+				// For Checkbox values
+				if(!empty($smack_field_value) && is_array($smack_field_value)){
+					foreach($smack_field_value as $smack_ids){
+						$smack_field_array[$temp]['label'] = get_term( $smack_ids )->name;
+						$smack_field_array[$temp]['value'] = $smack_ids;
+						$temp++;
+					}
+				}
+		
+				if($smack_field_value != '' && !is_array($smack_field_value)){
+				//Radio button to checkbox values
+					foreach($get_choices as $value){
+						if($value['label'] == $smack_field_value) {
+							$smack_field_array[$temp] = $value;
+						break;
+						}
+					}
+					//Selectbox to checkbox values
+					if(strstr($smack_field_value,'{')){
+						$get_fieldvalue = json_decode($smack_field_value);
+						//Convert stdclass obj to array
+						$smackData = json_decode(json_encode($get_fieldvalue),true);
+						$smack_field_array[0]['label'] = $smackData['label'];
+						$smack_field_array[0]['value'] = $smackData['value'];
+					}
+				}
+			}
+		}
+		//End Switch
 		$taxo_field_array = array(
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
 			'field_value' => $smack_field_array,
 			'field_instructions' => $smack_field_instructions,
-			'field_params' => $get_choices,
+			'field_params' => $taxonomy_choices,
 			'field_pagetype' => $page_type,
+			'appearance' => $field['appearance']['label']
 		);
 		
 		if($source == 'via_group'){
@@ -62,6 +148,8 @@ class SmackFieldTaxonomy
 				data-params="<?php echo htmlspecialchars(json_encode($taxo_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 			</div>
 		<?php
+			
+		
 	}
 
 	public function get_all_terms($filter_taxonomy){

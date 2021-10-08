@@ -1044,7 +1044,6 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 	}
 
 	public function saveFieldsMeta($post_id, $type){
-	
 		$get_array_keys = array_keys($_POST);
 		foreach($get_array_keys as $all_post_values){
 			if (strpos($all_post_values, 'wp-smack-') !== false) {

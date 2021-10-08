@@ -1198,7 +1198,7 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["taxonomyTermObject"] = response.data.fields[i].return_value[0].termobject;
                             this.context.displayComponents[i]["taxonomyTermId"] = response.data.fields[i].return_value[1].termid;
                             
-                            //  this.context.displayComponents[i]["taxonomyAppearance"] = response.data.fields[i].appearance;
+                            this.context.displayComponents[i]["taxonomyAppearance"] = response.data.fields[i].appearance;
                             // this.context.displayComponents[i]["taxonomyCreateTerms"] = response.data.fields[i].create_terms; 
                             // this.context.displayComponents[i]["taxonomySaveTerms"] = response.data.fields[i].save_terms;
                             // this.context.displayComponents[i]["taxonomyLoadTerms"] = response.data.fields[i].load_terms;

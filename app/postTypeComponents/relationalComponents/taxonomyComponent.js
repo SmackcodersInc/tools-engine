@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
+import Select from "react-select";
 
 
 export default class TaxonomyComponent extends Component {
@@ -14,17 +15,30 @@ export default class TaxonomyComponent extends Component {
     }
 
     checkSelectedOptions(field) {
-        for(var i=0; i<this.state.taxonomyFieldData.field_value.length; i++) {
-            if(field.id === this.state.taxonomyFieldData.field_value[i].id) {
-                return true;
-            }
-        }
-        return false;
+        switch(this.state.taxonomyFieldData.appearance) {
+            case 'Radio Buttons' :
+                {
+                    if(field['label'] === this.state.taxonomyFieldData.field_value) {
+                        return true;
+                    }else{
+                    return false;
+                    }
+                }
+            default :
+                {
+                    for(var i=0; i<this.state.taxonomyFieldData.field_value.length; i++) {
+                        if(field.value === this.state.taxonomyFieldData.field_value[i].value) {
+                            return true;
+                        }
+                    }
+                    return false;
+                }
+        }        
     }
 
     removeCheckedValue(field) {
         for(var i=0; i<this.state.taxonomyFieldData.field_value.length; i++) {
-            if(field.id === this.state.taxonomyFieldData.field_value[i].id) {
+            if(field.value === this.state.taxonomyFieldData.field_value[i].value) {
                 this.state.taxonomyFieldData.field_value.splice(i,1);
             }
         }
@@ -32,19 +46,10 @@ export default class TaxonomyComponent extends Component {
         this.checkSelectedOptions(field);
     }
 
-    render() {
-        {console.log("Inside checkbox Field")}
-
-        return(
-            (this.state.taxonomyFieldData.field_pagetype === "post") ?
-            <div className="mb-3" id="taxonomy">
-                <label style={{fontWeight: "bold"}} for="taxonomy">{this.state.taxonomyFieldData.field_label}</label><br></br>                
-                {(this.state.taxonomyFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.taxonomyFieldData.field_instructions}</p> : ""}
-                <input type="hidden" id="taxonomy-hidden" name={this.state.taxonomyFieldData.field_name}  value={(this.state.taxonomyFieldData.field_value.length > 0) ? JSON.stringify(this.state.taxonomyFieldData.field_value) : " "} ></input>
-                <div className="border">
+    taxonomyCheckboxAppearance() {
+       var returndata = <div className="border">
                     {this.state.taxonomyFieldData.field_params.map(
                         (field, index) => {
-                            
                             return (
                                 <div className="form-control border-0">
                                     <input
@@ -53,7 +58,14 @@ export default class TaxonomyComponent extends Component {
                                         name={this.state.taxonomyFieldData.field_name}
                                         value={JSON.stringify(this.state.taxonomyFieldData.field_value)} 
                                         checked = {this.checkSelectedOptions(field)}                  
-                                        onChange={(event)=>{if(!event.target.checked) {this.removeCheckedValue(field);} else{this.state.taxonomyFieldData.field_value.push(field); this.state.selectedOptions.push(field); this.setState({selectedOptions: this.state.selectedOptions}); }}}
+                                        onChange={(event)=>{if(!event.target.checked) 
+                                            {this.removeCheckedValue(field);} 
+                                            else{
+                                                this.state.taxonomyFieldData.field_value.push(field); 
+                                                this.state.selectedOptions.push(field); 
+                                                this.setState({selectedOptions: this.state.selectedOptions});
+                                             }
+                                            }}
                                     />
                                     <label>{field.label}</label>
                                 </div>
@@ -61,6 +73,63 @@ export default class TaxonomyComponent extends Component {
                         })
                     }
                 </div>
+                return returndata;
+    }
+
+    taxonomyRadioAppearance() {
+        var returndata = <div className = "border">
+            {this.state.taxonomyFieldData.field_params.map(
+                (field, index) => {
+                    return(
+                        <div className="form-control border-0">
+                            <input
+                            type='radio'
+                            id='taxonomy'
+                            name={this.state.taxonomyFieldData.field_name}
+                            value={this.state.taxonomyFieldData.field_value}  
+                            onClick={(event)=>{this.state.taxonomyFieldData.field_value = field['label']; this.setState({taxonomyFieldData: this.state.taxonomyFieldData}); }} 
+                            checked = {
+                                this.checkSelectedOptions(field)} 
+                            />
+                            <label>{field['label']}</label>
+                        </div>
+                    );
+                })
+            }
+        </div>
+        return returndata;
+    }
+
+    taxonomySelectAppearance() {
+        var set_multiselect = false;
+        if(this.state.taxonomyFieldData.appearance == 'Multi Select')
+            set_multiselect = true;
+        var returndata = <div className = "border">
+              <input type="hidden" id="select-hidden" name={this.state.taxonomyFieldData.field_name}  value={JSON.stringify(this.state.taxonomyFieldData.field_value)}></input>   
+                            <Select
+                            isMulti = {set_multiselect}
+                            options={this.state.taxonomyFieldData.field_params}
+                            value = {this.state.taxonomyFieldData.field_value}
+                            className="basic-multi-select"
+                            classNamePrefix="select"                          
+                            onChange={(value)=>{this.state.taxonomyFieldData.field_value = value;
+                                 this.setState({taxonomyFieldData: this.state.taxonomyFieldData}); }} 
+                        />
+        </div>
+        return returndata;
+    }
+
+    render() {
+        return(
+            (this.state.taxonomyFieldData.field_pagetype === "post") ?
+            <div className="mb-3" id="taxonomy">
+                <label style={{fontWeight: "bold"}} for="taxonomy">{this.state.taxonomyFieldData.field_label}</label><br></br>                
+                {(this.state.taxonomyFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.taxonomyFieldData.field_instructions}</p> : ""}
+                {(this.state.taxonomyFieldData.appearance == 'Radio Buttons') ? this.taxonomyRadioAppearance()
+                :( (this.state.taxonomyFieldData.appearance == 'Select' || this.state.taxonomyFieldData.appearance == 'Multi Select') ? this.taxonomySelectAppearance()
+                :
+                this.taxonomyCheckboxAppearance())}
+                
             </div>
             :
             (this.state.taxonomyFieldData.field_pagetype === "user") ?
