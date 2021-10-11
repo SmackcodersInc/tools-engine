@@ -1,6 +1,8 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
 import Select from "react-select";
+import { toast } from 'react-toastify';
+import axios from 'axios';
 
 
 export default class TaxonomyComponent extends Component {
@@ -11,6 +13,7 @@ export default class TaxonomyComponent extends Component {
         this.state = {
             taxonomyFieldData: JSON.parse(this.props.taxonomyFieldParams),  
             selectedOptions: [],
+            customvalue: '',
         }   
     }
 
@@ -72,6 +75,7 @@ export default class TaxonomyComponent extends Component {
                             );
                         })
                     }
+                    {this.state.taxonomyFieldData.create_terms ? this.createCustomTaxonomyView() : ''}
                 </div>
                 return returndata;
     }
@@ -96,6 +100,7 @@ export default class TaxonomyComponent extends Component {
                     );
                 })
             }
+            {this.state.taxonomyFieldData.create_terms ? this.createCustomTaxonomyView() : ''}
         </div>
         return returndata;
     }
@@ -115,8 +120,53 @@ export default class TaxonomyComponent extends Component {
                             onChange={(value)=>{this.state.taxonomyFieldData.field_value = value;
                                  this.setState({taxonomyFieldData: this.state.taxonomyFieldData}); }} 
                         />
+                        {this.state.taxonomyFieldData.create_terms ? this.createCustomTaxonomyView() : ''}
         </div>
         return returndata;
+    }
+
+    createCustomTaxonomyView() {
+        var returndata = 
+            <div>
+                <h3>{'Create Custom Term:'}</h3><br></br>
+            <input type = "text" id = 'customtaxonomy' name = 'customtaxonomy'
+            onChange={(event)=>{this.state.customvalue = event.target.value; this.setState({customvalue: this.state.customvalue}); }} 
+            ></input>
+            <button style={{backgroundColor: "#00a699",color: "white",marginLeft: "20px"}} type = 'button' name = "createTaxonomy" 
+            className="btn btn-dark"
+            onClick = {(event) => this.createNewTerms(event)}>{'Add'}</button>
+            </div>
+        return returndata;
+    }
+
+    async createNewTerms(event) {
+        var formData = new FormData();
+        formData.set('action', 'createCustomTaxonomy');
+        formData.set('term_name', this.state.customvalue);
+        formData.set('taxonomy_type',this.state.taxonomyFieldData.taxonomy_type);
+        try {
+            const response = await axios({
+                method: 'post',
+                url: ajaxurl,
+                data: formData,
+                config: { headers: { 'Content-Type': 'multipart/form-data' } }
+            });
+            if(response.status === 200) {
+                console.log("term response", response);
+                toast.info(response.data.message);
+                if(response.data.message == "Added") {
+                   var field_option = {
+                        label : this.state.customvalue,
+                        value : response.data.term_data.term_id
+                    }
+                    this.state.taxonomyFieldData.field_params.push(field_option);
+                    this.setState({taxonomyFieldData:this.state.taxonomyFieldData});
+                }
+            }
+        }
+        catch(e) {
+            console.log("Exception",e)
+        }
     }
 
     render() {
@@ -128,8 +178,7 @@ export default class TaxonomyComponent extends Component {
                 {(this.state.taxonomyFieldData.appearance == 'Radio Buttons') ? this.taxonomyRadioAppearance()
                 :( (this.state.taxonomyFieldData.appearance == 'Select' || this.state.taxonomyFieldData.appearance == 'Multi Select') ? this.taxonomySelectAppearance()
                 :
-                this.taxonomyCheckboxAppearance())}
-                
+                this.taxonomyCheckboxAppearance())}              
             </div>
             :
             (this.state.taxonomyFieldData.field_pagetype === "user") ?
@@ -180,4 +229,4 @@ export default class TaxonomyComponent extends Component {
             </div>
         )
     }
-}
+}   

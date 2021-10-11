@@ -23,7 +23,6 @@ class SmackFieldTaxonomy
 	}
 
 	public function render_taxonomy_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
-	
 		$taxonomys_id = "tools-engine-" . $field['field_index'];
 		$smack_field_array = [];
 		if(!empty($field['taxonomy']['value'])){
@@ -128,6 +127,10 @@ class SmackFieldTaxonomy
 				}
 			}
 		}
+		if(isset($field['taxonomy']['label']))
+			$type = $field['taxonomy']['label'];
+		else
+			$type = 'category';
 		//End Switch
 		$taxo_field_array = array(
 			'field_name' => $smack_field_name,
@@ -136,6 +139,8 @@ class SmackFieldTaxonomy
 			'field_instructions' => $smack_field_instructions,
 			'field_params' => $taxonomy_choices,
 			'field_pagetype' => $page_type,
+			'create_terms' => $field['create_terms'],
+			'taxonomy_type' => $type,
 			'appearance' => $field['appearance']['label']
 		);
 		

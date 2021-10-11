@@ -1199,7 +1199,7 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["taxonomyTermId"] = response.data.fields[i].return_value[1].termid;
                             
                             this.context.displayComponents[i]["taxonomyAppearance"] = response.data.fields[i].appearance;
-                            // this.context.displayComponents[i]["taxonomyCreateTerms"] = response.data.fields[i].create_terms; 
+                            this.context.displayComponents[i]["taxonomyCreateTerms"] = response.data.fields[i].create_terms; 
                             // this.context.displayComponents[i]["taxonomySaveTerms"] = response.data.fields[i].save_terms;
                             // this.context.displayComponents[i]["taxonomyLoadTerms"] = response.data.fields[i].load_terms;
                             // this.context.displayComponents[i]["taxonomyConditionalLogic"] = response.data.fields[i].conditional_logic;
@@ -1905,7 +1905,7 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyTermId"] = response.data.fields[i].sub_fields[j].return_value[1].termid;
                                         
                                         this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyAppearance"] = response.data.fields[i].sub_fields[j].appearance;
-                                        // this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyCreateTerms"] = response.data.fields[i].sub_fields[j].create_terms; 
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyCreateTerms"] = response.data.fields[i].sub_fields[j].create_terms; 
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["taxonomySaveTerms"] = response.data.fields[i].sub_fields[j].save_terms;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyLoadTerms"] = response.data.fields[i].sub_fields[j].load_terms;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
@@ -2638,7 +2638,7 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyTermId"] = response.data.fields[i].sub_fields[j].return_value[1].termid;
                                         
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyAppearance"] = response.data.fields[i].sub_fields[j].appearance;
-                                        // this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyCreateTerms"] = response.data.fields[i].sub_fields[j].create_terms; 
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyCreateTerms"] = response.data.fields[i].sub_fields[j].create_terms; 
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomySaveTerms"] = response.data.fields[i].sub_fields[j].save_terms;
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyLoadTerms"] = response.data.fields[i].sub_fields[j].load_terms;
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;

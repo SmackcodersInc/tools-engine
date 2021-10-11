@@ -92,7 +92,7 @@ class SmackFieldtype{
 
     public function getPostTaxonomies(){
         $taxo = get_taxonomies();
-        $unset_tax = array('nav_menu', 'link_category');
+        $unset_tax = array('nav_menu', 'link_category','wp_theme');
         $temp = 0;
         $get_related_terms = [];
         foreach($taxo as $tax){ 
