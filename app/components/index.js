@@ -1012,7 +1012,7 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["checkboxVertical"] = response.data.fields[i].layout[0].vertical;
                             this.context.displayComponents[i]["checkboxHorizontal"] = response.data.fields[i].layout[1].horizontal;
                             
-                            // this.context.displayComponents[i]["checkboxAllowCustom"] = response.data.fields[i].allow_custom; 
+                            this.context.displayComponents[i]["checkboxAllowCustom"] = response.data.fields[i].allow_custom; 
                             this.context.displayComponents[i]["checkboxToggle"] = response.data.fields[i].toggle;
                             this.context.displayComponents[i]["checkboxReturnFormat"] = response.data.fields[i].return_format;
                             this.context.displayComponents[i]["checkboxReturnLabel"] = response.data.fields[i].return_format[0].return_label;
@@ -1733,7 +1733,7 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["checkboxVertical"] = response.data.fields[i].sub_fields[j].layout[0].vertical;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["checkboxHorizontal"] = response.data.fields[i].sub_fields[j].layout[1].horizontal;
                                         
-                                        // this.context.displayComponents[i]["groupSubGroups"][j]["checkboxAllowCustom"] = response.data.fields[i].sub_fields[j].allow_custom; 
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["checkboxAllowCustom"] = response.data.fields[i].sub_fields[j].allow_custom; 
                                         this.context.displayComponents[i]["groupSubGroups"][j]["checkboxToggle"] = response.data.fields[i].sub_fields[j].toggle;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["checkboxReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["checkboxReturnLabel"] = response.data.fields[i].sub_fields[j].return_format[0].return_label;
@@ -2467,7 +2467,7 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxVertical"] = response.data.fields[i].sub_fields[j].layout[0].vertical;
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxHorizontal"] = response.data.fields[i].sub_fields[j].layout[1].horizontal;
                                         
-                                        // this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxAllowCustom"] = response.data.fields[i].sub_fields[j].allow_custom; 
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxAllowCustom"] = response.data.fields[i].sub_fields[j].allow_custom; 
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxToggle"] = response.data.fields[i].sub_fields[j].toggle;
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["checkboxReturnLabel"] = response.data.fields[i].sub_fields[j].return_format[0].return_label;

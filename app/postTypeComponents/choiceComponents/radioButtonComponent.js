@@ -51,7 +51,7 @@ export default class RadioButtonComponent extends Component {
         value = {this.state.customvalue}
         onChange={(event)=>{this.state.customvalue = event.target.value; this.setState({customvalue: this.state.customvalue}); }} 
         ></input>
-        <button style={{backgroundColor: "#00a699",color: "white",marginLeft: "20px"}} type = 'button' name = "createTaxonomy" 
+        <button style={{backgroundColor: "#00a699",color: "white",marginLeft: "20px"}} type = 'button' name = "createOptions" 
         className="btn btn-dark"
         onClick = {(event) => this.createNewOptions(event)}>{'Add'}</button>
         </div>

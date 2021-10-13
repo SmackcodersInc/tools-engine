@@ -373,15 +373,14 @@ export default class CheckboxComponent extends Component {
                                                         }
                                     />
                                 </div>
-                                {/* <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Allow 'custom' values to be added</b></label>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Create Dynamic Options </b></label>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch">
                                             <input type="checkbox"
                                                     checked= { this.context.displayComponents[this.props.checkboxIndex]["checkboxAllowCustom"] } 
                                                     onClick={(event)=>  {   
                                                                             this.context.displayComponents[this.props.checkboxIndex]["checkboxAllowCustom"] = event.target.checked;
-                                                                            console.log("Display Components", this.context.displayComponents);
                                                                             if(event.target.checked){
                                                                                 this.setState({allowCustom: "yes"});                                                                            
                                                                             } 
@@ -394,7 +393,7 @@ export default class CheckboxComponent extends Component {
                                             <span className="slider" style={{textAlign: (this.state.allowCustom == "yes") ? "left" : "right"}}>{this.state.allowCustom} </span>                                    
                                         </label> 
                                     </div> 
-                                </div> */}
+                                </div> 
                                 <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
                                     <textarea 
@@ -840,6 +839,27 @@ export default class CheckboxComponent extends Component {
                                     />
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Create Dynamic Options </b></label>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch">
+                                            <input type="checkbox"
+                                                    checked= { this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxAllowCustom"] } 
+                                                    onClick={(event)=>  {   
+                                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxAllowCustom"] = event.target.checked;
+                                                                            if(event.target.checked){
+                                                                                this.setState({allowCustom: "yes"});                                                                            
+                                                                            } 
+                                                                            else { 
+                                                                                this.setState({allowCustom: "no"}); 
+                                                                            } 
+                                                                        }
+                                                            }
+                                            />
+                                            <span className="slider" style={{textAlign: (this.state.allowCustom == "yes") ? "left" : "right"}}>{this.state.allowCustom} </span>                                    
+                                        </label> 
+                                    </div> 
+                                </div> 
+                                <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
                                     <textarea 
                                                 className="form-control col-md-8"
@@ -1187,6 +1207,27 @@ export default class CheckboxComponent extends Component {
                                                         }
                                     />
                                 </div>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Create Dynamic Options </b></label>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch">
+                                            <input type="checkbox"
+                                                    checked= { this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxAllowCustom"] } 
+                                                    onClick={(event)=>  {   
+                                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxAllowCustom"] = event.target.checked;
+                                                                            if(event.target.checked){
+                                                                                this.setState({allowCustom: "yes"});                                                                            
+                                                                            } 
+                                                                            else { 
+                                                                                this.setState({allowCustom: "no"}); 
+                                                                            } 
+                                                                        }
+                                                            }
+                                            />
+                                            <span className="slider" style={{textAlign: (this.state.allowCustom == "yes") ? "left" : "right"}}>{this.state.allowCustom} </span>                                    
+                                        </label> 
+                                    </div> 
+                                </div> 
                                 <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
                                     <textarea 

@@ -58,6 +58,7 @@ class SmackFieldCheckbox
 			'field_instructions' => $smack_field_instructions,
 			'field_layout' => $smack_field_layout,
 			'field_params' => $get_choices,
+			'create_options' => $field['allow_custom'],
 			'field_pagetype' => $page_type
 		);
 		

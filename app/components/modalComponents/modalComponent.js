@@ -879,7 +879,7 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["checkboxDefaultValue"] = response.data.fields[i].default_value;
                             this.context.displayComponents[i]["checkboxLayout"] = response.data.fields[i].layout;
                             
-                            // this.context.displayComponents[i]["checkboxAllowCustom"] = response.data.fields[i].allow_custom; 
+                            this.context.displayComponents[i]["checkboxAllowCustom"] = response.data.fields[i].allow_custom; 
                             this.context.displayComponents[i]["checkboxToggle"] = response.data.fields[i].toggle;
                             this.context.displayComponents[i]["checkboxReturnFormat"] = response.data.fields[i].return_format;
                             // this.context.displayComponents[i]["checkboxConditionalLogic"] = response.data.fields[i].conditional_logic;
@@ -1595,7 +1595,7 @@ export default class ModalComponent extends Component {
                     {"required": (typeof this.context.displayComponents[i].checkboxRequired !== "undefined") ? this.context.displayComponents[i].checkboxRequired : "" },
                     //{"choices": (typeof this.context.displayComponents[i].checkboxChoices !== "undefined") ? this.context.displayComponents[i].checkboxChoices : "" },
                     {"choices": (typeof this.context.displayComponents[i].checkboxChoices !== "undefined") ? this.context.displayComponents[i].checkboxChoices.replace(/\n/g, "<br />") : "" },
-                    //{"allow_custom": (typeof this.context.displayComponents[i].checkboxAllowCustom !== "undefined") ? this.context.displayComponents[i].checkboxAllowCustom : "" },
+                    {"allow_custom": (typeof this.context.displayComponents[i].checkboxAllowCustom !== "undefined") ? this.context.displayComponents[i].checkboxAllowCustom : "" },
                     {"default_value": (typeof this.context.displayComponents[i].checkboxDefaultValue !== "undefined") ? this.context.displayComponents[i].checkboxDefaultValue : "" },
                     {"layout": (typeof this.context.displayComponents[i].checkboxLayout !== "undefined") ? this.context.displayComponents[i].checkboxLayout : "" },
                     {"toggle": (typeof this.context.displayComponents[i].checkboxToggle !== "undefined") ? this.context.displayComponents[i].checkboxToggle : "" },
