@@ -716,7 +716,14 @@ class FieldGroup
 		global $wpdb;
 		$name = sanitize_text_field($_POST['name']);
 		$newvalue = sanitize_text_field($_POST['new_option']);
-		$name = str_replace('wp-smack-','',$name);
+		if(strstr($name,'groupField') || strstr($name,'repeaterField')) {
+			$getname = explode('--',$name);
+			$name = $getname[2];
+		}
+		else {
+			if(strstr($name,'wp-smack-'))
+			$name = str_replace('wp-smack-','',$name);
+		}
 		$post_content = $wpdb->get_var("SELECT POST_CONTENT FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_excerpt = '$name'");
 		$post_content = unserialize($post_content);
 		$choices = $post_content['choices'];

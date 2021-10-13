@@ -60,27 +60,29 @@ export default class RadioButtonComponent extends Component {
 
     async createNewOptions() {      
         if(this.state.customvalue != '') {
-        var formData = new FormData();
-        formData.set('action', 'UpdatePostContent');
-        formData.set('new_option', this.state.customvalue);
-        formData.set('name',this.state.radioButtonFieldData.field_name);
-        try {
-            const response = await axios({
+            var formData = new FormData();
+            formData.set('action', 'UpdatePostContent');
+            formData.set('new_option', this.state.customvalue);
+            formData.set('name',this.state.radioButtonFieldData.field_name);
+            try {
+                const response = await axios({
                 method: 'post',
                 url: ajaxurl,
                 data: formData,
                 config: { headers: { 'Content-Type': 'multipart/form-data' } }
-            });
-        }
-        catch(e) {
-            console.log("Exception",e)
-        }
-    }
-        if(this.state.customvalue != '' &&
-        !this.state.radioButtonFieldData.field_params.includes(this.state.customvalue)) {
-            this.state.radioButtonFieldData.field_params.push(this.state.customvalue);
-            this.setState({radioButtonFieldData:this.state.radioButtonFieldData});
-            this.setState({customvalue:''});    
+                });
+                if(response.data.message == "Added") {
+                    if(!this.state.radioButtonFieldData.field_params.includes(this.state.customvalue)) {
+                        this.state.radioButtonFieldData.field_params.push(this.state.customvalue);
+                        this.setState({radioButtonFieldData:this.state.radioButtonFieldData});
+                        this.setState({customvalue:''});    
+                    }
+                }
+            }
+            catch(e) {
+                console.log("Exception",e)
+            }
+            
         }
     }
 
