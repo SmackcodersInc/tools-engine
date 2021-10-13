@@ -695,7 +695,8 @@ export default class Index extends Component {
                     this.context.setShowAdvancedLocationComponent(false);
                     this.context.setPostTypesFields(response.data.location[0].postTypes);
                     this.context.setUsers(response.data.location[1].users);
-                    this.context.setTaxonomies(response.data.location[2].taxonomies);
+                    /** Comment below line for remove the post_format option in taxonomies module */
+                    //this.context.setTaxonomies(response.data.location[2].taxonomies);
                 }
                 
                 // this.context.setLocationRuleArray(this.context.locationRuleArray);
@@ -1041,7 +1042,7 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["radiobuttonHorizontal"] = response.data.fields[i].layout[1].horizontal;
                             
                             this.context.displayComponents[i]["radiobuttonAllownull"] = response.data.fields[i].allow_null; 
-                            // this.context.displayComponents[i]["radiobuttonOther"] = response.data.fields[i].other;
+                            this.context.displayComponents[i]["radiobuttonOther"] = response.data.fields[i].other;
                             this.context.displayComponents[i]["radiobuttonReturnFormat"] = response.data.fields[i].return_format;
                             this.context.displayComponents[i]["radiobuttonReturnLabel"] = response.data.fields[i].return_format[0].return_label;
                             this.context.displayComponents[i]["radiobuttonReturnValue"] = response.data.fields[i].return_format[1].return_value;
@@ -1208,7 +1209,7 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["taxonomyTermId"] = response.data.fields[i].return_value[1].termid;
                             
                             this.context.displayComponents[i]["taxonomyAppearance"] = response.data.fields[i].appearance;
-                            // this.context.displayComponents[i]["taxonomyCreateTerms"] = response.data.fields[i].create_terms; 
+                            this.context.displayComponents[i]["taxonomyCreateTerms"] = response.data.fields[i].create_terms; 
                             // this.context.displayComponents[i]["taxonomySaveTerms"] = response.data.fields[i].save_terms;
                             // this.context.displayComponents[i]["taxonomyLoadTerms"] = response.data.fields[i].load_terms;
                             // this.context.displayComponents[i]["taxonomyConditionalLogic"] = response.data.fields[i].conditional_logic;
@@ -1767,7 +1768,7 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonReturnLabel"] = response.data.fields[i].sub_fields[j].return_format[0].return_label;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonReturnValue"] = response.data.fields[i].sub_fields[j].return_format[1].return_value;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonReturnBoth"] = response.data.fields[i].sub_fields[j].return_format[2].return_both;
-                                        // this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonOther"] = response.data.fields[i].sub_fields[j].other;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonOther"] = response.data.fields[i].sub_fields[j].other;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1930,7 +1931,7 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyTermId"] = response.data.fields[i].sub_fields[j].return_value[1].termid;
                                         
                                         this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyAppearance"] = response.data.fields[i].sub_fields[j].appearance;
-                                        // this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyCreateTerms"] = response.data.fields[i].sub_fields[j].create_terms; 
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyCreateTerms"] = response.data.fields[i].sub_fields[j].create_terms; 
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["taxonomySaveTerms"] = response.data.fields[i].sub_fields[j].save_terms;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyLoadTerms"] = response.data.fields[i].sub_fields[j].load_terms;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
@@ -2496,7 +2497,7 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonHorizontal"] = response.data.fields[i].sub_fields[j].layout[1].horizontal;
                                         
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonAllownull"] = response.data.fields[i].sub_fields[j].allow_null; 
-                                        // this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonOther"] = response.data.fields[i].sub_fields[j].other;
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonOther"] = response.data.fields[i].sub_fields[j].other;
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonReturnLabel"] = response.data.fields[i].sub_fields[j].return_format[0].return_label;
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonReturnValue"] = response.data.fields[i].sub_fields[j].return_format[1].return_value;
@@ -2663,7 +2664,7 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyTermId"] = response.data.fields[i].sub_fields[j].return_value[1].termid;
                                         
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyAppearance"] = response.data.fields[i].sub_fields[j].appearance;
-                                        // this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyCreateTerms"] = response.data.fields[i].sub_fields[j].create_terms; 
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyCreateTerms"] = response.data.fields[i].sub_fields[j].create_terms; 
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomySaveTerms"] = response.data.fields[i].sub_fields[j].save_terms;
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyLoadTerms"] = response.data.fields[i].sub_fields[j].load_terms;
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["taxonomyConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;

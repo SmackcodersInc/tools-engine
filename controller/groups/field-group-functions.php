@@ -50,7 +50,8 @@ class FieldGroup
 		add_action('wp_ajax_smack_add_groups',array(self::$instance,'smack_add_groups'));
 		add_action('wp_ajax_smack_delete_field',array(self::$instance,'smack_delete_field'));
 		add_action('wp_ajax_ultimate_group_field',array(self::$instance,'ultimate_group_field'));
-
+		add_action('wp_ajax_createCustomTaxonomy',array(self::$instance,'createTerms'));
+		add_action('wp_ajax_UpdatePostContent',array(self::$instance, 'UpdatePostContent'));
 		add_action('wp_ajax_smack_delete_sub_field',array(self::$instance, 'smack_delete_subfield'));
 	}
 
@@ -691,6 +692,38 @@ class FieldGroup
 		$get_field_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_name = '$field_name' AND post_parent = $get_rep_id ");
 		wp_delete_post($get_field_id);
 		$result['success'] = true;
+		echo wp_json_encode($result);
+		wp_die();
+	}
+
+	public function createTerms() {
+		global $wpdb;
+		$term_name = sanitize_text_field($_POST['term_name']);
+		$type = sanitize_text_field($_POST['taxonomy_type']);
+		$new_term = wp_insert_term($term_name,$type);
+		if(is_wp_error($new_term)) {
+			$result['message'] = $new_term->get_error_message();
+		}
+		else {
+			$result['message'] = 'Added';
+			$result['term_data'] = $new_term;
+		}
+		echo wp_json_encode($result);
+		wp_die();
+	}
+
+	public function UpdatePostContent() {
+		global $wpdb;
+		$name = sanitize_text_field($_POST['name']);
+		$newvalue = sanitize_text_field($_POST['new_option']);
+		$name = str_replace('wp-smack-','',$name);
+		$post_content = $wpdb->get_var("SELECT POST_CONTENT FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_excerpt = '$name'");
+		$post_content = unserialize($post_content);
+		$choices = $post_content['choices'];
+		$post_content['choices'] = $choices . '<br />' . $newvalue;
+		$post_content = serialize($post_content);
+		$wpdb->query($wpdb->prepare("UPDATE {$wpdb->prefix}posts SET post_content = '$post_content' WHERE post_type = 'smack-field' AND post_excerpt = '$name'"));
+		$result['message'] = 'Added';
 		echo wp_json_encode($result);
 		wp_die();
 	}

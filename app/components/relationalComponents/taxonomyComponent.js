@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+        import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
 import Select from 'react-select';
 import axios from 'axios';
@@ -408,16 +408,16 @@ export default class TaxonomyComponent extends Component {
                                                 }
                                     ></Select>   
                                 </div> 
-                                {/* <div className="form-group col-md-12 d-flex pl-0">
+                                <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Create Terms</b></label>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch">
                                             <input 
                                                 type="checkbox" 
-                                                value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyCreateTerms"]}
+                                                checked={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyCreateTerms"]}
                                                 onClick={(event)=>{
                                                                     this.context.displayComponents[this.props.taxonomyIndex]["taxonomyCreateTerms"] = event.target.checked;
-                                                                    console.log("Display Components", this.context.displayComponents);
+                                                                    this.context.setDisplayComponents(this.context.displayComponents);
                                                                     if(event.target.checked){
                                                                         this.setState({createTermsRelation: "yes"}); 
                                                                     } 
@@ -431,7 +431,7 @@ export default class TaxonomyComponent extends Component {
                                         </label>
                                     </div> 
                                 </div>
-                                <div className="form-group col-md-12 d-flex pl-0">
+                             {/*   <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Save Terms</b></label>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch">

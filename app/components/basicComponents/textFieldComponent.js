@@ -1,7 +1,6 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
 import axios from 'axios';
-import { toast } from 'react-toastify';
 
 export default class TextFieldComponent extends Component {
     static contextType = AppContext;

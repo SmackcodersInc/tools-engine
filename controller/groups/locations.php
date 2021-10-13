@@ -359,6 +359,9 @@ class LocationRule
 		$taxonomies = array_combine($all_term_taxos, $all_term_taxos);
 		unset($taxonomies['nav_menu']);
 		unset($taxonomies['link_category']);
+		//Unset post_format for removed the post_format option in taxonomies module
+		unset($taxonomies['post_format']);
+		unset($taxonomies['wp_theme']);
 		return $taxonomies;
 	}
 
