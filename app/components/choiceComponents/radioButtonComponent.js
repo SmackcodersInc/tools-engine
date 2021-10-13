@@ -11,6 +11,7 @@ export default class RadioButtonComponent extends Component {
             showSmartView: false,
             showAdvancedView: false,
             allowNullRadioButton: "no",
+            other: "no",
             conditionalLogic: "no",
             showCloseField: false ,
             deletedCustomFieldStatus: false,
@@ -400,8 +401,8 @@ export default class RadioButtonComponent extends Component {
                                         </label>
                                     </div>
                                 </div> 
-                                {/* <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Other</b></label>
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Create Dynamic Options</b></label>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch">
                                             <input type="checkbox"
@@ -419,10 +420,9 @@ export default class RadioButtonComponent extends Component {
                                                             }
                                             />
                                             <span className="slider" style={{textAlign: (this.state.other == "yes") ? "left" : "right"}}>{this.state.other} </span>                                    
-                                        </label><br></br>
-                                        <label> Add 'other' choice to allow for custom values </label> 
+                                        </label>
                                     </div>
-                                </div> */}
+                                </div> 
                                 <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
                                     <input 

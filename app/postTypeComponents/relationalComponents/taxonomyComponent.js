@@ -128,8 +128,9 @@ export default class TaxonomyComponent extends Component {
     createCustomTaxonomyView() {
         var returndata = 
             <div>
-                <h3>{'Create Custom Term:'}</h3><br></br>
+                <h6>{'Create Custom Term:'}</h6>
             <input type = "text" id = 'customtaxonomy' name = 'customtaxonomy'
+            value = {this.state.customvalue}
             onChange={(event)=>{this.state.customvalue = event.target.value; this.setState({customvalue: this.state.customvalue}); }} 
             ></input>
             <button style={{backgroundColor: "#00a699",color: "white",marginLeft: "20px"}} type = 'button' name = "createTaxonomy" 
@@ -152,15 +153,15 @@ export default class TaxonomyComponent extends Component {
                 config: { headers: { 'Content-Type': 'multipart/form-data' } }
             });
             if(response.status === 200) {
-                console.log("term response", response);
                 toast.info(response.data.message);
                 if(response.data.message == "Added") {
-                   var field_option = {
+                    var field_option = {
                         label : this.state.customvalue,
                         value : response.data.term_data.term_id
-                    }
+                    }                      
                     this.state.taxonomyFieldData.field_params.push(field_option);
                     this.setState({taxonomyFieldData:this.state.taxonomyFieldData});
+                    this.setState({customvalue:''});
                 }
             }
         }

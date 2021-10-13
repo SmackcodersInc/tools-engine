@@ -40,6 +40,7 @@ class SmackFieldRadioButton
 			'field_instructions' => $smack_field_instructions,
 			'field_layout' => $smack_field_layout,
 			'field_params' => $get_choices,
+			'create_options' => $field['other'],
 			'field_pagetype' => $page_type
 		);
 		if($smack_field_value == '') {

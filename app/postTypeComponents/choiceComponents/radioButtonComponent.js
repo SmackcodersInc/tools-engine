@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
+import axios from 'axios';
 
 
 export default class RadioButtonComponent extends Component {
@@ -8,7 +9,8 @@ export default class RadioButtonComponent extends Component {
     constructor(props) {
         super(props);
         this.state = {
-            radioButtonFieldData: JSON.parse(this.props.radioButtonFieldParams),                
+            radioButtonFieldData: JSON.parse(this.props.radioButtonFieldParams),    
+            customvalue: '',
         }    
         
     }
@@ -42,6 +44,46 @@ export default class RadioButtonComponent extends Component {
         }
     }
 
+    DynamicOptions() {
+        var returndata = 
+        <div>
+        <input type = "text" id = 'customradio_options' name = 'customradio_options'
+        value = {this.state.customvalue}
+        onChange={(event)=>{this.state.customvalue = event.target.value; this.setState({customvalue: this.state.customvalue}); }} 
+        ></input>
+        <button style={{backgroundColor: "#00a699",color: "white",marginLeft: "20px"}} type = 'button' name = "createTaxonomy" 
+        className="btn btn-dark"
+        onClick = {(event) => this.createNewOptions(event)}>{'Add'}</button>
+        </div>
+    return returndata;
+    }
+
+    async createNewOptions() {      
+        if(this.state.customvalue != '') {
+        var formData = new FormData();
+        formData.set('action', 'UpdatePostContent');
+        formData.set('new_option', this.state.customvalue);
+        formData.set('name',this.state.radioButtonFieldData.field_name);
+        try {
+            const response = await axios({
+                method: 'post',
+                url: ajaxurl,
+                data: formData,
+                config: { headers: { 'Content-Type': 'multipart/form-data' } }
+            });
+        }
+        catch(e) {
+            console.log("Exception",e)
+        }
+    }
+        if(this.state.customvalue != '' &&
+        !this.state.radioButtonFieldData.field_params.includes(this.state.customvalue)) {
+            this.state.radioButtonFieldData.field_params.push(this.state.customvalue);
+            this.setState({radioButtonFieldData:this.state.radioButtonFieldData});
+            this.setState({customvalue:''});    
+        }
+    }
+
     render() {
         return(
             (this.state.radioButtonFieldData.field_pagetype === "post") ?
@@ -68,6 +110,7 @@ export default class RadioButtonComponent extends Component {
                             );
                         })
                     }
+                    {this.state.radioButtonFieldData.create_options ? this.DynamicOptions() : ''}
                 </div>
             </div>
             :
@@ -97,6 +140,7 @@ export default class RadioButtonComponent extends Component {
                                     );
                                 })
                             }
+                            {this.state.radioButtonFieldData.create_options ? this.DynamicOptions() : ''}
                         </div>
                     </td>
                 </tr>
@@ -126,6 +170,7 @@ export default class RadioButtonComponent extends Component {
                             );
                         })
                     }
+                    {this.state.radioButtonFieldData.create_options ? this.DynamicOptions() : ''}
                 </div>
             </div>
             :
@@ -155,6 +200,7 @@ export default class RadioButtonComponent extends Component {
                                     );
                                 })
                             }
+                            {this.state.radioButtonFieldData.create_options ? this.DynamicOptions() : ''}
                         </div>
                     </td>
                 </tr>
