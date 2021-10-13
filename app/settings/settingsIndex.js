@@ -2405,7 +2405,7 @@ export default class SettingsIndex extends Component {
             }
         }
         
-        for(var i=0; i<this.context.displayComponents.length; i++) {                
+        for(var i=0; i<this.context.displayComponents.length; i++) {   
             if(this.context.displayComponents[i].field_name === "textfield") {
                 // // console.log("Display Components during publish", this.context.displayComponents.textName);
                 var val = [
@@ -3134,6 +3134,25 @@ export default class SettingsIndex extends Component {
                     {"instructions": (typeof this.context.displayComponents[i].repeaterInstructions !== "undefined") ? this.context.displayComponents[i].repeaterInstructions : "" },
                     {"required":(typeof this.context.displayComponents[i].repeaterRequired !== "undefined") ? this.context.displayComponents[i].repeaterRequired : ""},
                     {"sub_fields": (this.context.displayComponents[i]["repeaterSubGroups"] !== "undefined") ? this.assignSubRepeaterData(i) : ""}
+                ]
+                var obj = {};
+                var createdID = this.makeid(5);
+                obj[createdID] = val;
+                this.state.firstData[i] = obj;
+            }
+            if(this.context.displayComponents[i].field_name === "clone") {
+                var val = [
+                    {"ID":(typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
+                    {"label": (typeof this.context.displayComponents[i].cloneLabel !== "undefined") ? this.context.displayComponents[i].cloneLabel : "" },
+                    {"name":(typeof this.context.displayComponents[i].cloneName !== "undefined") ? this.context.displayComponents[i].cloneName : "" },
+                    {"type": "clone"},
+                    {"instructions": (typeof this.context.displayComponents[i].cloneInstructions !== "undefined") ? this.context.displayComponents[i].cloneInstructions : "" },
+                    {"required":(typeof this.context.displayComponents[i].cloneRequired !== "undefined") ? this.context.displayComponents[i].cloneRequired : ""},
+                    {"prepend": (typeof this.context.displayComponents[i].clonePrepend !== "undefined") ? this.context.displayComponents[i].clonePrepend : "" },
+                    {"append": (typeof this.context.displayComponents[i].cloneAppend !== "undefined") ? this.context.displayComponents[i].cloneAppend : "" },
+                    {"display": (typeof this.context.displayComponents[i].cloneDisplay !== "undefined") ? this.context.displayComponents[i].cloneDisplay : "" },                    {"fields": (typeof this.context.displayComponents[i].cloneFields !== "undefined") ? this.context.displayComponents[i].cloneFields : "" },
                 ]
                 var obj = {};
                 var createdID = this.makeid(5);

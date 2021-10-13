@@ -19,7 +19,7 @@ class SmackFieldHelper
 									$smackSelectInst, $smackCheckboxInst, $smackRadioButtonInst, $smackButtonGroupInst, $smackTrueFalseInst, 
 									$smackLinkInst, $smackPostObjectInst, $smackPageLinkInst, $smackRelationshipInst, $smackTaxonomyInst, $smackUserInst, 
 									$smackDateInst, $smackDateTimeInst, $smackTimeInst, $smackColorInst, 
-									$smackMessageInst, $smackGroupInst, $smackRepeaterInst,$smackGoogleMapInst;
+									$smackMessageInst, $smackGroupInst, $smackRepeaterInst,$smackGoogleMapInst,$smackCloneInst;
 	
 	public static function getInstance() {
 		if ( null == self::$instance ) {
@@ -55,6 +55,7 @@ class SmackFieldHelper
 			self::$smackGroupInst = SmackFieldGroup::getInstance();
 			self::$smackRepeaterInst = SmackFieldRepeater::getInstance();
 			self::$smackGoogleMapInst = SmackFieldGoogleMap::getInstance();
+			self::$smackCloneInst = SmackFieldClone::getInstance();
 		}
 		return self::$instance;
 	}
@@ -240,7 +241,7 @@ class SmackFieldHelper
 			$smack_field_placeholder = $field['placeholder'];
 		}
 
-		if($field['type'] == 'textfield' || $field['type'] == 'range' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'password'){
+		if($field['type'] == 'textfield' || $field['type'] == 'range' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'password' || $field['type'] == 'clone'){
 			$smack_field_prepend = isset($field['prepend']) ? $field['prepend'] : " ";
 			$smack_field_append = isset($field['append']) ? $field['append'] : " ";
 		}
@@ -301,6 +302,9 @@ class SmackFieldHelper
 		}
 		if($field['type'] == 'googlemap'){
 			$field_result = self::$smackGoogleMapInst->render_googlemap_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
+		}
+		if($field['type'] == 'clone'){
+			$field_result = self::$smackGoogleMapInst->render_clone_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $smack_field_prepend, $smack_field_prepend, $page_type, $source);
 		}
 
 		if($field['type'] == 'postobject' || $field['type'] == 'pagelink' || $field['type'] == 'user'){
