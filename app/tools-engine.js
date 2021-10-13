@@ -40,6 +40,7 @@ import MessageComponent  from './postTypeComponents/layoutComponents/messageComp
 import ModalComponent  from './components/modalComponents/modalComponent.js'
 import GroupComponent  from './postTypeComponents/layoutComponents/groupComponent.js'
 import RepeaterComponent  from './postTypeComponents/layoutComponents/repeaterComponent.js'
+import CloneComponent  from './postTypeComponents/layoutComponents/cloneComponent.js'
 import GoogleMapComponent from './postTypeComponents/jqueryComponents/googleMapComponent.js'
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -825,6 +826,33 @@ document.addEventListener('DOMContentLoaded', function() {
                         repeatFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         repeatFieldFields={document.getElementById(divTagNames[i].id).getAttribute('data-subfields')}
                         repeatRowArray={document.getElementById(divTagNames[i].id).getAttribute('data-rowArray')}
+                        />
+                    </AppProvider>
+                            
+                </div>,
+    
+                document.getElementById(divTagNames[i].id) 
+            )     
+        }
+        if(divTagNames[i].id.includes("tools-engine-clone")) {
+            ReactDOM.render(
+                <div className='clone-container'>
+                    <ToastContainer
+                        position='top-right'
+                        autoClose={4000}
+                        hideProgressBar
+                        newestOnTop
+                        closeOnClick
+                        rtl={false}
+                        pauseOnVisibilityChange
+                        draggable
+                        pauseOnHover
+                    />  
+                            
+                    <AppProvider>
+                        <CloneComponent 
+                        cloneFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                        cloneFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
                         />
                     </AppProvider>
                             

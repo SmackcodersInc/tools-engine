@@ -42,6 +42,7 @@ import RepeaterComponent from './layoutComponents/repeaterComponent.js';
 import LocationIndex from '../location/locationIndex.js';
 import SettingsIndex from '../settings/settingsIndex.js';
 import ReactTooltip from 'react-tooltip';
+import CloneComponent from './layoutComponents/cloneComponent.js';
 
 const getItems = (count, offset = 0) =>
     Array.from({ length: count.length }, (v, k) => k).map(k => ({
@@ -344,6 +345,10 @@ export default class Index extends Component {
                             this.context.displayComponents.push({"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
+                        if(result.draggableId === "Clone"){
+                            this.context.displayComponents.push({"field_name": "clone", "field_index": `clone-${this.makeid(5)}`});
+                            this.context.setDisplayComponents(this.context.displayComponents); 
+                        }     
                     }
 
                     else {
@@ -478,7 +483,11 @@ export default class Index extends Component {
                         if(result.draggableId === "Repeater") {
                             this.context.displayComponents.splice(destination.index, 0, {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}` });
                             this.context.setDisplayComponents(this.context.displayComponents);
-                        }                        
+                        }   
+                        if(result.draggableId === "Clone"){
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "clone", "field_index": `clone-${this.makeid(5)}` });
+                            this.context.setDisplayComponents(this.context.displayComponents);
+                        }                             
                     }          
         
                     this.setState({
@@ -1254,6 +1263,22 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("googlemap").click();
+                        }
+                        if(response.data.fields[i].type === "clone") {
+                            this.context.displayComponents.push({"ID": response.data.fields[i].ID});
+                            this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
+                            this.context.displayComponents[i]["field_name"] = response.data.fields[i].field_name;
+                            this.context.displayComponents[i]["cloneLabel"] = response.data.fields[i].label;
+                            this.context.displayComponents[i]["cloneName"] = response.data.fields[i].name;
+                            this.context.displayComponents[i]["type"] = response.data.fields[i].type;
+                            this.context.displayComponents[i]["cloneRequired"] = response.data.fields[i].required;
+                            this.context.displayComponents[i]["cloneInstructions"] = response.data.fields[i].instructions;
+                            this.context.displayComponents[i]["clonePrepend"] = response.data.fields[i].prepend;
+                            this.context.displayComponents[i]["cloneAppend"] = response.data.fields[i].append;
+                            this.context.displayComponents[i]["cloneDisplay"] = response.data.fields[i].display;
+                            this.context.displayComponents[i]["cloneFields"] = response.data.fields[i].fields;
+                           
+                            this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(response.data.fields[i].type === "datepicker") {
                             this.context.displayComponents.push({"ID": response.data.fields[i].ID});
@@ -2996,7 +3021,7 @@ export default class Index extends Component {
                                             </li>
                                             <li class="nav-item mr-2">
                                                 {/* <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Accordion"]), selected1: getItems(["Group", "Tab"]) }); }}>Layout</a> */}
-                                                <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Group", "Repeater"]), selected1: getItems([]) }); }}>Layout</a>
+                                                <a className={`nav-link ${(this.state.showLayoutFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: false, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: true}); this.setState({selected: getItems(["Message", "Group", "Repeater"]), selected1: getItems(["Clone"]) }); }}>Layout</a>
                                             </li>
                                         </ul>
                                     </div>
@@ -3115,6 +3140,7 @@ export default class Index extends Component {
                                                                     {(item.content === "Tab") ? <i className="fa fa-window-restore float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""}
                                                                     {(item.content === "Group") ? <i className="fa fa-users float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""} 
                                                                     {(item.content === "Repeater") ? <i className="fa fa-repeat float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""} 
+                                                                    {(item.content === "Clone") ? <i className="fa fa-clone float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""} 
                                                                     {(item.content === "Gallery") ? <i className="fa fa-camera float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""} 
                                                                     {item.content}
                                                                 </div>
@@ -3279,7 +3305,8 @@ export default class Index extends Component {
                                                         (component.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
                                                         (component.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
                                                         (component.field_name === "group") ? <GroupComponent groupFieldIndex={index}/> : 
-                                                        (component.field_name === "repeater") ? <RepeaterComponent repeaterFieldIndex={index}/> : "" }
+                                                        (component.field_name === "repeater") ? <RepeaterComponent repeaterFieldIndex={index}/> : 
+                                                        (component.field_name === "clone") ? <CloneComponent cloneFieldIndex={index}/> : "" }
 
                                                     </div>
                                                 )}
