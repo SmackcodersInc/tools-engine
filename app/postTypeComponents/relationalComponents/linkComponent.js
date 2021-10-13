@@ -57,7 +57,7 @@ export default class LinkComponent extends Component {
         return(
             (this.state.linkFieldPageType === "post") ?
             <div className='form-group mb-3'>
-                <label style={{fontWeight: "bold"}} for="link">{this.state.linkFieldLabel}</label><br></br>
+            {/*    <label style={{fontWeight: "bold"}} for="link">{this.state.linkFieldLabel}</label><br></br> */}
                 {(this.state.linkFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.linkFieldInstructions}</p> : ""}
                 <input type="hidden" id="link-hidden" name={this.state.linkFieldName}  value={JSON.stringify(this.state.linkFieldValue)}></input>
 

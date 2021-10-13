@@ -52,7 +52,7 @@ export default class OembedComponent extends Component {
         return(
             (this.state.oembedFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="url">
-                <label style={{fontWeight: "bold"}} for="url">{this.state.oembedFieldData.field_label}</label><br></br>                
+            {/*    <label style={{fontWeight: "bold"}} for="url">{this.state.oembedFieldData.field_label}</label><br></br>             */}   
                 {(this.state.oembedFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.oembedFieldData.field_instructions}</p> : ""}
                 
                 <input 

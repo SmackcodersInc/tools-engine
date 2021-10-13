@@ -35,7 +35,7 @@ export default class TimePickerComponent extends Component {
         return(
             (this.state.timeFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="Timepicker">
-                <label style={{fontWeight: "bold"}} for="Timepicker">{this.state.timeFieldData.field_label}</label><br></br>                
+             {/*   <label style={{fontWeight: "bold"}} for="Timepicker">{this.state.timeFieldData.field_label}</label><br></br>   */}             
                 {(this.state.timeFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.timeFieldData.field_instructions}</p> : ""}
                 <TimePicker
                     id="Timepicker"

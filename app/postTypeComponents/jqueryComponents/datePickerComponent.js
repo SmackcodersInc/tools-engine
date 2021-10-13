@@ -35,7 +35,7 @@ export default class DatePickerComponent extends Component {
         return(
             (this.state.dateFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="datepicker">
-                <label style={{fontWeight: "bold"}} for="datepicker">{this.state.dateFieldData.field_label}</label><br></br>
+            {/*    <label style={{fontWeight: "bold"}} for="datepicker">{this.state.dateFieldData.field_label}</label><br></br>  */}
                 {(this.state.dateFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.dateFieldData.field_instructions}</p> : ""}
                 <input type="hidden" id="datepicker-hidden" name={this.state.dateFieldData.field_name}  value={moment(this.state.dateFieldData.field_value).format('YYYY/MM/DD')}></input>
                 <DatePicker

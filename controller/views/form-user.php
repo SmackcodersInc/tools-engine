@@ -185,16 +185,7 @@ class Users{
                                     self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                                 }
                             }
-                            if($field_groups_value['label'] == 'Customer'){
-                                if(in_array( 'customer', $roles, true )){
-                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
-                                }
-                            }
-                            if($field_groups_value['label'] == 'Shop manager'){
-                                if(in_array( 'shop manager', $roles, true )){
-                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
-                                }
-                            }
+                            
                         }
                     }
                 }      
@@ -251,16 +242,7 @@ class Users{
                                     self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                                 }
                             }
-                            else if($posttype=='Customer'){
-                                if( current_user_can('customer')){
-                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
-                                }
-                            }
-                            else if($posttype=='Shop manager'){
-                                if( current_user_can('shop manager')){
-                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
-                                }
-                            }
+                            
                         }
                         if($posttypes=='User Role'){
                             if($posttype=='all'){ 
@@ -324,26 +306,7 @@ class Users{
                                     }
                                 }
                             }
-                            else if($posttype=='Customer'){
-                                if( is_user_logged_in() ) {
-                                    $user = wp_get_current_user();
-                                    $roles = ( array ) $user->roles;
-                                    
-                                    if(in_array( 'customer', $roles, true )){
-                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
-                                    }
-                                }
-                            }
-                            else if($posttype=='Shop manager'){
-                                if( is_user_logged_in() ) {
-                                    $user = wp_get_current_user();
-                                    $roles = ( array ) $user->roles;
-                                    
-                                    if(in_array( 'shop manager', $roles, true )){
-                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
-                                    }
-                                }
-                            }
+                            
                         }
                         if($posttypes=='User Form'){
                             if($posttype == 'all' || $posttype == 'add' || $posttype == 'add/edit' || $posttype == 'register'){
@@ -396,16 +359,7 @@ class Users{
                                     self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
                                 }
                             }
-                            else if($posttype=='Customer'){
-                                if( !current_user_can('customer')){
-                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
-                                }
-                            }
-                            else if($posttype=='Shop manager'){
-                                if( !current_user_can('shop manager')){
-                                    self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
-                                }
-                            }
+                            
                         }
                         if($posttypes=='User Role'){
                             if($posttype=='all'){ 
@@ -469,26 +423,7 @@ class Users{
                                     }
                                 }
                             }
-                            else if($posttype=='Customer'){
-                                if( is_user_logged_in() ) {
-                                    $user = wp_get_current_user();
-                                    $roles = ( array ) $user->roles;
-                                    
-                                    if(in_array( 'customer', $roles, true )){
-                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
-                                    }
-                                }
-                            }
-                            else if($posttype=='Shop manager'){
-                                if( is_user_logged_in() ) {
-                                    $user = wp_get_current_user();
-                                    $roles = ( array ) $user->roles;
-                                    
-                                    if(in_array( 'shop manager', $roles, true )){
-                                        self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
-                                    }
-                                }
-                            }
+                           
 
                         }
                         if($posttypes=='User Form'){
