@@ -110,8 +110,8 @@ export default class CheckboxComponent extends Component {
                 <div className={`${(this.state.checkboxFieldData.field_layout) == "true" ? "d-flex" : "checkbox-layout"}`}>
                     {this.state.checkboxFieldData.field_params.map(
                         (field, index) => {
-                            
                             return (
+                                (field !== '') ?
                                 <div>
                                     <input
                                         type='checkbox'
@@ -173,7 +173,10 @@ export default class CheckboxComponent extends Component {
                                     />
                                     <label>{field}</label>
                                 </div>
+                                :
+                                ''
                             );
+                            
                         })
                     }
                     {this.state.checkboxFieldData.create_options ? this.DynamicOptions() : ''}
@@ -190,8 +193,8 @@ export default class CheckboxComponent extends Component {
                         <div className={`${(this.state.checkboxFieldData.field_layout) == "true" ? "d-flex" : "checkbox-layout"}`}>
                             {this.state.checkboxFieldData.field_params.map(
                                 (field, index) => {
-                                    
                                     return (
+                                        (field !== '') ?
                                         <div>
                                             <input
                                                 type='checkbox'
@@ -252,6 +255,7 @@ export default class CheckboxComponent extends Component {
                                             />
                                             <label>{field}</label>
                                         </div>
+                                        : ''
                                     );
                                 })
                             }
@@ -270,8 +274,8 @@ export default class CheckboxComponent extends Component {
                 <div className={`${(this.state.checkboxFieldData.field_layout) == "true" ? "d-flex" : "checkbox-layout"}`}>
                     {this.state.checkboxFieldData.field_params.map(
                         (field, index) => {
-                            
                             return (
+                                (field !== '') ?
                                 <div>
                                     <input
                                         type='checkbox'
@@ -332,6 +336,7 @@ export default class CheckboxComponent extends Component {
                                     />
                                     <label>{field}</label>
                                 </div>
+                                : ''
                             );
                         })
                     }
@@ -349,8 +354,8 @@ export default class CheckboxComponent extends Component {
                         <div className={`${(this.state.checkboxFieldData.field_layout) == "true" ? "d-flex" : "checkbox-layout"}`}>
                             {this.state.checkboxFieldData.field_params.map(
                                 (field, index) => {
-                                    
                                     return (
+                                        (field !== '') ?
                                         <div>
                                             <input
                                                 type='checkbox'
@@ -411,6 +416,7 @@ export default class CheckboxComponent extends Component {
                                             />
                                             <label>{field}</label>
                                         </div>
+                                        : ''
                                     );
                                 })
                             }

@@ -98,8 +98,8 @@ export default class RadioButtonComponent extends Component {
                 <div className={`${(this.state.radioButtonFieldData.field_layout) == "true" ? "d-flex" : "radiobutton-layout"}`}>
                     {this.state.radioButtonFieldData.field_params.map(
                         (field, index) => {
-                            
                             return (
+                                (field !== '') ?
                                 <div>
                                     <input
                                         type='radio'
@@ -112,6 +112,8 @@ export default class RadioButtonComponent extends Component {
                                     />
                                     <label>{field}</label>
                                 </div>
+                                :
+                                ''
                             );
                         })
                     }
@@ -128,8 +130,8 @@ export default class RadioButtonComponent extends Component {
                         <div className={`${(this.state.radioButtonFieldData.field_layout) == "true" ? "d-flex" : "radiobutton-layout"}`}>
                             {this.state.radioButtonFieldData.field_params.map(
                                 (field, index) => {
-                                    
                                     return (
+                                        (field !== '') ?
                                         <div>
                                             <input
                                                 type='radio'
@@ -142,6 +144,7 @@ export default class RadioButtonComponent extends Component {
                                             />
                                             <label>{field}</label>
                                         </div>
+                                        : ''
                                     );
                                 })
                             }
@@ -158,8 +161,8 @@ export default class RadioButtonComponent extends Component {
                 <div className={`${(this.state.radioButtonFieldData.field_layout) == "true" ? "d-flex" : "radiobutton-layout"}`}>
                     {this.state.radioButtonFieldData.field_params.map(
                         (field, index) => {
-                            
                             return (
+                                (field !== '') ?
                                 <div>
                                     <input
                                         type='radio'
@@ -172,6 +175,7 @@ export default class RadioButtonComponent extends Component {
                                     />
                                     <label>{field}</label>
                                 </div>
+                                : ''
                             );
                         })
                     }
@@ -188,8 +192,8 @@ export default class RadioButtonComponent extends Component {
                         <div className={`${(this.state.radioButtonFieldData.field_layout) == "true" ? "d-flex" : "radiobutton-layout"}`}>
                             {this.state.radioButtonFieldData.field_params.map(
                                 (field, index) => {
-                                    
                                     return (
+                                        (field !== '') ?
                                         <div>
                                             <input
                                                 type='radio'
@@ -202,6 +206,7 @@ export default class RadioButtonComponent extends Component {
                                             />
                                             <label>{field}</label>
                                         </div>
+                                        : ''
                                     );
                                 })
                             }

@@ -45,7 +45,8 @@ export default class ButtonGroupComponent extends Component {
                 <div className= {`${(this.state.buttonGroupFieldData.field_layout) == "true" ? "btn-group" : "btn-group btn-vertical"}`}>
                     {this.state.buttonGroupFieldData.field_params.map(
                         (field, index) => { 
-                            return (
+                            return (                                
+                                (field['label'] !== '') ?
                                 <button
                                     type='button'
                                     className={`btn btn-${(this.state.buttonGroupFieldData.field_params[index].selected) ? "primary" : ""}`}
@@ -54,6 +55,7 @@ export default class ButtonGroupComponent extends Component {
                                 >
                                     {field.label}
                                 </button>
+                                :''
                             );
                         })
                     }  
@@ -71,6 +73,7 @@ export default class ButtonGroupComponent extends Component {
                             {this.state.buttonGroupFieldData.field_params.map(
                                 (field, index) => { 
                                     return (
+                                        (field['label'] !== '') ?
                                         <button
                                             type='button'
                                             className={`btn btn-${(this.state.buttonGroupFieldData.field_params[index].selected) ? "primary" : ""}`}
@@ -79,6 +82,7 @@ export default class ButtonGroupComponent extends Component {
                                         >
                                             {field.label}
                                         </button>
+                                        : ''
                                     );
                                 })
                             }  
@@ -97,6 +101,7 @@ export default class ButtonGroupComponent extends Component {
                     {this.state.buttonGroupFieldData.field_params.map(
                         (field, index) => { 
                             return (
+                                (field['label'] !== '') ?
                                 <button
                                     type='button'
                                     className={`btn btn-${(this.state.buttonGroupFieldData.field_params[index].selected) ? "primary" : ""}`}
@@ -106,6 +111,7 @@ export default class ButtonGroupComponent extends Component {
                                 >
                                     {field.label}
                                 </button>
+                                : ''
                             );
                         })
                     }  
@@ -123,6 +129,7 @@ export default class ButtonGroupComponent extends Component {
                             {this.state.buttonGroupFieldData.field_params.map(
                                 (field, index) => { 
                                     return (
+                                        (field['label'] !== '') ?
                                         <button
                                             type='button'
                                             className={`btn btn-${(this.state.buttonGroupFieldData.field_params[index].selected) ? "primary" : ""}`}
@@ -131,6 +138,7 @@ export default class ButtonGroupComponent extends Component {
                                         >
                                             {field.label}
                                         </button>
+                                        : ''
                                     );
                                 })
                             }  
