@@ -41,7 +41,7 @@ export default class NumberComponent extends Component {
             (this.state.numberFieldData.field_pagetype === "post") ?
             
             <div className="tools-engine mb-3" id="number">
-                <label style={{fontWeight: "bold"}} for="number">{this.state.numberFieldData.field_label}</label><br></br>                
+              {/*  <label style={{fontWeight: "bold"}} for="number">{this.state.numberFieldData.field_label}</label><br></br>   */}             
                 {(this.state.numberFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.numberFieldData.field_instructions}</p> : ""} 
                 <div className={this.getClassName()}>
                     

@@ -451,16 +451,7 @@ class PostView
 										add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 									}
 								}
-								else if($posttype=='Customer'){
-									if( current_user_can('customer')){
-										add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
-									}
-								}
-								else if($posttype=='Shop manager'){
-									if( current_user_can('shop manager')){
-										add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
-									}
-								}
+								
 							}
 						}
 						else{
@@ -788,16 +779,7 @@ class PostView
 										add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
 									}
 								}
-								else if($posttype=='Customer'){
-									if( !current_user_can('customer')){
-										add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
-									}
-								}
-								else if($posttype=='Shop manager'){
-									if( !current_user_can('shop manager')){
-										add_meta_box( $id, $title, array(self::$instance, 'renderMetaBox'),$post_type, $context, $priority, array('field_group' => $fieldGroup) );
-									}
-								}
+								
 							}
 						}
 					}

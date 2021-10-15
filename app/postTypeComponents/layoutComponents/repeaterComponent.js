@@ -153,7 +153,7 @@ export default class RepeaterComponent extends Component {
         return(
             (this.state.repeatFieldPageType === "post") ?
             <div className="tools-engine mb-3" id="text">
-                <label style={{fontWeight: "bold"}} for="text">{this.props.repeatFieldLabel}</label><br></br>                
+             {/*   <label style={{fontWeight: "bold"}} for="text">{this.props.repeatFieldLabel}</label><br></br>    */}            
                 {(this.state.repeatFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.repeatFieldInstructions}</p> : ""}
                 <input type="hidden" id="repeater-hidden" name={this.state.repeatFieldName}  value={this.state.showRowArray.length}></input>
                 <div>

@@ -103,7 +103,7 @@ export default class GroupComponent extends Component {
         return(
             (this.state.groupFieldPageType === "post") ?
             <div className="tools-engine mb-3" id="text">
-                <label style={{fontWeight: "bold"}} for="text">{this.props.groupFieldLabel}</label><br></br>                
+            {/*    <label style={{fontWeight: "bold"}} for="text">{this.props.groupFieldLabel}</label><br></br>    */}            
                 {(this.state.groupFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.groupFieldInstructions}</p> : ""}
                    {/* <div style={{border: "1px solid blue", width: "200px", height: "80px"}}></div>       */}
                     <div className="border col-md-12">
