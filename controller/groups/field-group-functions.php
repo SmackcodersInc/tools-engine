@@ -55,6 +55,14 @@ class FieldGroup
 		add_action('wp_ajax_smack_delete_sub_field',array(self::$instance, 'smack_delete_subfield'));
 	}
 
+
+	public static function remove_duplicateChoice($choices) {
+		$get_choice = explode('<br />',$choices);
+		$filter_choice = array_values (array_unique($get_choice));
+		$choices = implode('<br />',$filter_choice);
+		return $choices;
+	}
+
 	public static function postSave($post_id){
 		global $wpdb;
 		if(sanitize_text_field($_POST['active']) == 'Delete'){
@@ -117,6 +125,7 @@ class FieldGroup
 					if(empty($field_per_value[3]['label'])){
 						array_push($missing_array, $field_per_value[5]['type']);
 					}
+
 			/** For Repeater Field */		
 					if($field_per_value[5]['type'] == 'repeater') {
 						if(!empty($field_per_value[8]['sub_fields'])){
@@ -230,6 +239,10 @@ class FieldGroup
 						if( !isset($newArray['parent']) ) {
 							$newArray['parent'] = $Id;
 						}
+					}
+					if($newArray['type'] == 'checkbox' || $newArray['type'] == 'radiobutton' || 
+					$newArray['type'] == 'select' || $newArray['type'] == 'buttongroup') {
+						$newArray['choices'] = self::$instance->remove_duplicateChoice($newArray['choices']);
 					}
 					$field1=self::$fieldInst->updateField( $newArray, $specific ,$action, $i);	
 				

@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
+import { toast } from 'react-toastify';
 import axios from 'axios';
 
 
@@ -60,6 +61,7 @@ export default class RadioButtonComponent extends Component {
 
     async createNewOptions() {      
         if(this.state.customvalue != '') {
+            if(!this.state.radioButtonFieldData.field_params.includes(this.state.customvalue)) {
             var formData = new FormData();
             formData.set('action', 'UpdatePostContent');
             formData.set('new_option', this.state.customvalue);
@@ -72,17 +74,18 @@ export default class RadioButtonComponent extends Component {
                 config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
                 if(response.data.message == "Added") {
-                    if(!this.state.radioButtonFieldData.field_params.includes(this.state.customvalue)) {
                         this.state.radioButtonFieldData.field_params.push(this.state.customvalue);
                         this.setState({radioButtonFieldData:this.state.radioButtonFieldData});
                         this.setState({customvalue:''});    
                     }
                 }
-            }
             catch(e) {
                 console.log("Exception",e)
             }
-            
+        }
+            else {
+                toast.info("Choice is already added.Enter new choice.")
+            }
         }
     }
 

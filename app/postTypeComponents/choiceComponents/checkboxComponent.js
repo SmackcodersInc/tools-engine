@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
+import { toast } from 'react-toastify';
 import axios from 'axios';
 
 export default class CheckboxComponent extends Component {
@@ -68,6 +69,7 @@ export default class CheckboxComponent extends Component {
 
     async createNewOptions () {
         if(this.state.customvalue != '') {
+            if(!this.state.checkboxFieldData.field_params.includes(this.state.customvalue)) {
             var formData = new FormData();
             formData.set('action', 'UpdatePostContent');
             formData.set('new_option', this.state.customvalue);
@@ -80,17 +82,19 @@ export default class CheckboxComponent extends Component {
                 config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
                 if(response.data.message == "Added") {
-                    if(!this.state.checkboxFieldData.field_params.includes(this.state.customvalue)) {
                         this.state.checkboxFieldData.field_params.push(this.state.customvalue);
                         this.setState({checkboxFieldData:this.state.checkboxFieldData});
                         this.setState({customvalue:''});    
-                    }
+                    
                 }
             }
             catch(e) {
                 console.log("Exception",e)
             }
-            
+            }
+            else {
+                toast.info("Choice is already added.Enter new choice.")
+            }
         }
     }
 
