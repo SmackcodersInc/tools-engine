@@ -240,6 +240,7 @@ class FieldGroup
 							$newArray['parent'] = $Id;
 						}
 					}
+
 					if($newArray['type'] == 'checkbox' || $newArray['type'] == 'radiobutton' || 
 					$newArray['type'] == 'select' || $newArray['type'] == 'buttongroup') {
 						$newArray['choices'] = self::$instance->remove_duplicateChoice($newArray['choices']);
@@ -732,6 +733,10 @@ class FieldGroup
 		if(strstr($name,'groupField') || strstr($name,'repeaterField')) {
 			$getname = explode('--',$name);
 			$name = $getname[2];
+			if(strstr($name,'__')){
+				$getname = explode('__',$name);
+				$name = $getname[0];
+			}
 		}
 		else {
 			if(strstr($name,'wp-smack-'))
@@ -742,8 +747,13 @@ class FieldGroup
 		$choices = $post_content['choices'];
 		$post_content['choices'] = $choices . '<br />' . $newvalue;
 		$post_content = serialize($post_content);
-		$wpdb->query($wpdb->prepare("UPDATE {$wpdb->prefix}posts SET post_content = '$post_content' WHERE post_type = 'smack-field' AND post_excerpt = '$name'"));
+		$updatedata = $wpdb->query($wpdb->prepare("UPDATE {$wpdb->prefix}posts SET post_content = '$post_content' WHERE post_type = 'smack-field' AND post_excerpt = '$name'"));
+		if(is_wp_error($updatedata)) {
+			$result['message'] = $updatedata->get_error_message();
+		}
+		else{
 		$result['message'] = 'Added';
+		}
 		echo wp_json_encode($result);
 		wp_die();
 	}
