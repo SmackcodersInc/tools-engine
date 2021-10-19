@@ -1273,8 +1273,8 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["type"] = response.data.fields[i].type;
                             this.context.displayComponents[i]["cloneRequired"] = response.data.fields[i].required;
                             this.context.displayComponents[i]["cloneInstructions"] = response.data.fields[i].instructions;
-                            this.context.displayComponents[i]["clonePrepend"] = response.data.fields[i].prepend;
-                            this.context.displayComponents[i]["cloneAppend"] = response.data.fields[i].append;
+                            // this.context.displayComponents[i]["clonePrepend"] = response.data.fields[i].prepend;
+                            // this.context.displayComponents[i]["cloneAppend"] = response.data.fields[i].append;
                             this.context.displayComponents[i]["cloneDisplay"] = response.data.fields[i].display;
                             this.context.displayComponents[i]["cloneFields"] = response.data.fields[i].fields;
                            

@@ -3150,8 +3150,6 @@ export default class SettingsIndex extends Component {
                     {"type": "clone"},
                     {"instructions": (typeof this.context.displayComponents[i].cloneInstructions !== "undefined") ? this.context.displayComponents[i].cloneInstructions : "" },
                     {"required":(typeof this.context.displayComponents[i].cloneRequired !== "undefined") ? this.context.displayComponents[i].cloneRequired : ""},
-                    {"prepend": (typeof this.context.displayComponents[i].clonePrepend !== "undefined") ? this.context.displayComponents[i].clonePrepend : "" },
-                    {"append": (typeof this.context.displayComponents[i].cloneAppend !== "undefined") ? this.context.displayComponents[i].cloneAppend : "" },
                     {"display": (typeof this.context.displayComponents[i].cloneDisplay !== "undefined") ? this.context.displayComponents[i].cloneDisplay : "" },                    {"fields": (typeof this.context.displayComponents[i].cloneFields !== "undefined") ? this.context.displayComponents[i].cloneFields : "" },
                 ]
                 var obj = {};

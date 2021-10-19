@@ -304,7 +304,7 @@ class SmackFieldHelper
 			$field_result = self::$smackGoogleMapInst->render_googlemap_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
 		}
 		if($field['type'] == 'clone'){
-			$field_result = self::$smackGoogleMapInst->render_clone_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $smack_field_prepend, $smack_field_prepend, $page_type, $source);
+			$field_result = self::$smackCloneInst->render_clone_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $smack_field_prepend, $smack_field_append, $page_type, $screen, $current_screen, $postID);
 		}
 
 		if($field['type'] == 'postobject' || $field['type'] == 'pagelink' || $field['type'] == 'user'){

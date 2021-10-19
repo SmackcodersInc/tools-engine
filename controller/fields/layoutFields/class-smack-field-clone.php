@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class SmackFieldClone
 {
 	protected static $instance = null;
-	protected static $smackHelperInst = null;
+	protected static $smackCloneInst = null,$smackTextInst,$smackHelperInst;
 
     public function __construct()
 	{
@@ -22,7 +22,9 @@ class SmackFieldClone
 	public static function getInstance() {
 		if ( null == self::$instance ) {
 			self::$instance = new self;
-			self::$smackHelperInst = SmackFieldHelper::getInstance();
+			self::$smackCloneInst = SmackFieldClone::getInstance();
+            self::$smackTextInst = SmackFieldText::getInstance();
+            self::$smackHelperInst = SmackFieldHelper::getInstance();
 		}
 		return self::$instance;
 	}
@@ -66,8 +68,151 @@ class SmackFieldClone
 		echo wp_json_encode($result);
 		wp_die();		
 	}
+    public function smackclonefieldgroupdetails($field_group){
+        global $wpdb;
+        $title = $field_group;
+        $fields =array();
+        $check_for_field = $wpdb->get_results("SELECT post_content, id FROM {$wpdb->prefix}posts WHERE post_title ='$title'", ARRAY_A);
+        foreach($check_for_field as $field){
+            $id = $field['id'];
+        }
+        $all_fields = $wpdb->get_results("SELECT post_title FROM {$wpdb->prefix}posts WHERE post_parent ='$id'", ARRAY_A);
+        foreach($all_fields as $fieldtitle){
+            $fields[] = $fieldtitle['post_title'];
+        }
+        return $fields;
+    }
 
-    public static function render_clone_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instruction, $smack_field_prepend, $smack_field_append, $page_type, $source){
+    public function smack_clone_fielddetails($label){
+        global $wpdb;
+        $field = $label;
+        $field_title =array();
+        $field_details = array();
+        foreach($field as $val){
+
+            if (preg_match('/[\[\]\'^£$%&*()}{@#~?><>,|=_+¬-]/', $val))
+            {
+                $ex = explode("(",$val);
+                $len = strlen($ex[0]);
+                $field_title[] = substr($ex[0], 0, -1);
+            } else
+            {
+                $fieldval = substr($val,16);
+                $field_group = substr($fieldval, 0, -12);
+                $len = strlen($field_group);
+                $value = $this->smackclonefieldgroupdetails($field_group);
+                $field_title = array_merge($field_title, $value);  
+            }   
+        }
+        foreach($field_title as $title){
+            $check_for_field = $wpdb->get_results("SELECT post_content, id FROM {$wpdb->prefix}posts WHERE post_title ='$title'", ARRAY_A);
+            foreach($check_for_field as $fields){
+                
+                $post_content = unserialize($fields['post_content']);
+                
+                $id = $fields['id'];
+                $post_details = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE id =$id", ARRAY_A);
+                foreach($post_details as $post){
+                    $field_array['ID'] = $post['ID'];
+                    $field_array['key'] = $post['post_name'];
+                    $field_array['label'] = $post['post_title'];
+                    $field_array['name'] = "smack-field[".$post['post_name']."]";
+                    $field_array['prefix'] = $post['post_type'];
+                    $field_array['type'] = $post_content['type'] ;
+                    $field_array['value'] = "";
+                    $field_array['menu_order'] = 0;
+                    $field_array['parent'] = 0;
+                    $field_array['_name'] = $post['post_name'];
+                    $field_array['_valid'] = 1;
+                    $field_array['id'] = "smack-field-".$post['post_name'];
+                    $field_array['_prepare'] = 1;
+                    $field_array['0'] = "";
+                    $field_details[] = array_merge($field_array,$post_content);
+                }
+            }
+        }
+        return $field_details;
+    }
+
+    public function render_clone_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instruction, $smack_field_prepend, $smack_field_append, $page_type, $screen, $current_screen, $postID){
+        $clonefields = $field['fields'];
+        $label = array();
+        foreach($clonefields as $value){
+            $label[] =$value['label'];
+        }
+        $fields_array = $this->smack_clone_fielddetails($label);
+        $extract_clone_name = explode('wp-smack-', $smack_field_name);
+        $sub_field_array = [];
+		$temp = 0;
+        foreach($fields_array as $sub_field){
+            
+			$field_name = "wp-smack-cloneField--". $extract_clone_name[1] ."--". $sub_field['name'];
+			$field_meta_key =  "wp-smack-". $extract_clone_name[1]  . "_" .  $sub_field['name'];
+            $display = $field['display'];
         
+            $display_value =$display['label'];
+            if($display_value == 'Seamless(replace this fields with selected fields)'){
+                $sub_field['label'] = $field['label'].$sub_field['label'];
+            }
+        
+			if($screen == 'user'){
+				global $user_id;
+				$field_value = get_user_meta( $user_id, $field_meta_key, true );
+			}
+			elseif($screen == 'taxonomy'){
+				$get_term_id = explode('term_', $postID);
+				$field_value = get_term_meta( $get_term_id[1], $field_meta_key, true );
+			}
+			else{
+				$field_value = get_post_meta( get_the_ID(), $field_meta_key, true );
+			}	
+		
+			$sub_field_array[$temp]['data_params'] =self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_field['label'], $field_value, $postID, $sub_field, $page_type, 'via_group');
+            $sub_field_array[$temp]['id'] = "tools-engine-innerclone-" . $sub_field['type'];
+          
+            $temp++;
+
+		}
+        $repeater_id = "tools-engine-" . $field['field_index'];
+       
+        	?>
+        <div 
+				id="<?php echo $repeater_id ?>"  
+				data-label="<?php echo $smack_field_label ?>" 
+                data-display = "<?php echo $display_value ?>"
+				data-name="<?php echo $smack_field_name ?>" 
+				data-page-type="<?php echo $page_type ?>"
+                data-instructions="<?php echo $smack_field_instruction ?>"
+				data-subfields="<?php echo htmlspecialchars(json_encode($sub_field_array), ENT_QUOTES, 'UTF-8'); ?>"
+				>
+			</div>
+
+        
+
+		  <?php
+    }
+    public function sub_clone_fields_function($sub_fields,  $extract_clone_name, $screen, $current_screen, $postID, $page_type){
+		$temp = 0;
+		foreach($sub_fields as $sub_field){
+            
+			$field_name = "wp-smack-cloneField--". $extract_clone_name[1] ."--". $sub_fields['name'];
+			$field_meta_key =  "wp-smack-". $extract_clone_name[1]  . "_" .  $sub_fields['name'];
+			if($screen == 'user'){
+				global $user_id;
+				$field_value = get_user_meta( $user_id, $field_meta_key, true );
+			}
+			elseif($screen == 'taxonomy'){
+				$get_term_id = explode('term_', $postID);
+				$field_value = get_term_meta( $get_term_id[1], $field_meta_key, true );
+			}
+			else{
+				$field_value = get_post_meta( get_the_ID(), $field_meta_key, true );
+			}	
+		
+			$result =self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_fields['label'], $field_value, $postID, $sub_fields, $page_type, 'via_group');
+			$temp++;
+		}
+        return $result;
+       
     }
 }

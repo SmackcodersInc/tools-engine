@@ -852,7 +852,11 @@ document.addEventListener('DOMContentLoaded', function() {
                     <AppProvider>
                         <CloneComponent 
                         cloneFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
+                        cloneFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
+                        cloneFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
+                        cloneFieldFields={document.getElementById(divTagNames[i].id).getAttribute('data-subfields')}
                         cloneFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
+                        cloneFieldDisplay={document.getElementById(divTagNames[i].id).getAttribute('data-display')}
                         />
                     </AppProvider>
                             
