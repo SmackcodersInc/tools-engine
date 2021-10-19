@@ -34,7 +34,7 @@ export default class DateTimePickerComponent extends Component {
         return(
             (this.state.dateTimeFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="datetimepicker">
-                <label style={{fontWeight: "bold"}} for="datetimepicker">{this.state.dateTimeFieldData.field_label}</label><br></br>
+              {/*  <label style={{fontWeight: "bold"}} for="datetimepicker">{this.state.dateTimeFieldData.field_label}</label><br></br> */}
                 {(this.state.dateTimeFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.dateTimeFieldData.field_instructions}</p> : ""}
                 <input type="hidden" id="datetimepicker-hidden" name={this.state.dateTimeFieldData.field_name}  value={moment(this.state.dateTimeFieldData.field_value).format('MM/DD/YYYY h:mm A')}></input>
                 <Datetime

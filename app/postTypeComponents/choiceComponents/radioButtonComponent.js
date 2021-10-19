@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
+import { toast } from 'react-toastify';
 import axios from 'axios';
 
 
@@ -51,7 +52,7 @@ export default class RadioButtonComponent extends Component {
         value = {this.state.customvalue}
         onChange={(event)=>{this.state.customvalue = event.target.value; this.setState({customvalue: this.state.customvalue}); }} 
         ></input>
-        <button style={{backgroundColor: "#00a699",color: "white",marginLeft: "20px"}} type = 'button' name = "createTaxonomy" 
+        <button style={{backgroundColor: "#00a699",color: "white",marginLeft: "20px"}} type = 'button' name = "createOptions" 
         className="btn btn-dark"
         onClick = {(event) => this.createNewOptions(event)}>{'Add'}</button>
         </div>
@@ -60,27 +61,31 @@ export default class RadioButtonComponent extends Component {
 
     async createNewOptions() {      
         if(this.state.customvalue != '') {
-        var formData = new FormData();
-        formData.set('action', 'UpdatePostContent');
-        formData.set('new_option', this.state.customvalue);
-        formData.set('name',this.state.radioButtonFieldData.field_name);
-        try {
-            const response = await axios({
+            if(!this.state.radioButtonFieldData.field_params.includes(this.state.customvalue)) {
+            var formData = new FormData();
+            formData.set('action', 'UpdatePostContent');
+            formData.set('new_option', this.state.customvalue);
+            formData.set('name',this.state.radioButtonFieldData.field_name);
+            try {
+                const response = await axios({
                 method: 'post',
                 url: ajaxurl,
                 data: formData,
                 config: { headers: { 'Content-Type': 'multipart/form-data' } }
-            });
+                });
+                if(response.data.message == "Added") {
+                        this.state.radioButtonFieldData.field_params.push(this.state.customvalue);
+                        this.setState({radioButtonFieldData:this.state.radioButtonFieldData});
+                        this.setState({customvalue:''});    
+                    }
+                }
+            catch(e) {
+                console.log("Exception",e)
+            }
         }
-        catch(e) {
-            console.log("Exception",e)
-        }
-    }
-        if(this.state.customvalue != '' &&
-        !this.state.radioButtonFieldData.field_params.includes(this.state.customvalue)) {
-            this.state.radioButtonFieldData.field_params.push(this.state.customvalue);
-            this.setState({radioButtonFieldData:this.state.radioButtonFieldData});
-            this.setState({customvalue:''});    
+            else {
+                toast.info("Choice is already added.Enter new choice.")
+            }
         }
     }
 
@@ -88,13 +93,13 @@ export default class RadioButtonComponent extends Component {
         return(
             (this.state.radioButtonFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="radioButton">
-                <label style={{fontWeight: "bold"}} for="radioButton">{this.state.radioButtonFieldData.field_label}</label><br></br>                
+            {/*    <label style={{fontWeight: "bold"}} for="radioButton">{this.state.radioButtonFieldData.field_label}</label><br></br>   */}             
                 {(this.state.radioButtonFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.radioButtonFieldData.field_instructions}</p> : ""}
                 <div className={`${(this.state.radioButtonFieldData.field_layout) == "true" ? "d-flex" : "radiobutton-layout"}`}>
                     {this.state.radioButtonFieldData.field_params.map(
                         (field, index) => {
-                            
                             return (
+                                (field !== '') ?
                                 <div>
                                     <input
                                         type='radio'
@@ -107,6 +112,8 @@ export default class RadioButtonComponent extends Component {
                                     />
                                     <label>{field}</label>
                                 </div>
+                                :
+                                ''
                             );
                         })
                     }
@@ -123,8 +130,8 @@ export default class RadioButtonComponent extends Component {
                         <div className={`${(this.state.radioButtonFieldData.field_layout) == "true" ? "d-flex" : "radiobutton-layout"}`}>
                             {this.state.radioButtonFieldData.field_params.map(
                                 (field, index) => {
-                                    
                                     return (
+                                        (field !== '') ?
                                         <div>
                                             <input
                                                 type='radio'
@@ -137,6 +144,7 @@ export default class RadioButtonComponent extends Component {
                                             />
                                             <label>{field}</label>
                                         </div>
+                                        : ''
                                     );
                                 })
                             }
@@ -153,8 +161,8 @@ export default class RadioButtonComponent extends Component {
                 <div className={`${(this.state.radioButtonFieldData.field_layout) == "true" ? "d-flex" : "radiobutton-layout"}`}>
                     {this.state.radioButtonFieldData.field_params.map(
                         (field, index) => {
-                            
                             return (
+                                (field !== '') ?
                                 <div>
                                     <input
                                         type='radio'
@@ -167,6 +175,7 @@ export default class RadioButtonComponent extends Component {
                                     />
                                     <label>{field}</label>
                                 </div>
+                                : ''
                             );
                         })
                     }
@@ -183,8 +192,8 @@ export default class RadioButtonComponent extends Component {
                         <div className={`${(this.state.radioButtonFieldData.field_layout) == "true" ? "d-flex" : "radiobutton-layout"}`}>
                             {this.state.radioButtonFieldData.field_params.map(
                                 (field, index) => {
-                                    
                                     return (
+                                        (field !== '') ?
                                         <div>
                                             <input
                                                 type='radio'
@@ -197,6 +206,7 @@ export default class RadioButtonComponent extends Component {
                                             />
                                             <label>{field}</label>
                                         </div>
+                                        : ''
                                     );
                                 })
                             }

@@ -40,7 +40,7 @@ export default class PasswordComponent extends Component {
         return(
             (this.state.passwordFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="password">
-                <label style={{fontWeight: "bold"}} for="password">{this.state.passwordFieldData.field_label}</label><br></br>                
+         {/*       <label style={{fontWeight: "bold"}} for="password">{this.state.passwordFieldData.field_label}</label><br></br>         */}       
                 {(this.state.passwordFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.passwordFieldData.field_instructions}</p> : ""}
                 
                 <div className={this.getClassName()}>

@@ -81,7 +81,6 @@ class UltimateFields
 		//remove_filter( 'content_save_pre', 'wp_targeted_link_rel' );
 		$save = wp_slash( $save );
 		$url1= admin_url('post.php?post=' . $field['parent'] . '&action=edit');
-	
 		if($action == 'edit'){
 			if( $field['ID'] != 0) {
 				$update_result = wp_update_post( $save );

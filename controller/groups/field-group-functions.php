@@ -55,6 +55,14 @@ class FieldGroup
 		add_action('wp_ajax_smack_delete_sub_field',array(self::$instance, 'smack_delete_subfield'));
 	}
 
+
+	public static function remove_duplicateChoice($choices) {
+		$get_choice = explode('<br />',$choices);
+		$filter_choice = array_values (array_unique($get_choice));
+		$choices = implode('<br />',$filter_choice);
+		return $choices;
+	}
+
 	public static function postSave($post_id){
 		global $wpdb;
 		if(sanitize_text_field($_POST['active']) == 'Delete'){
@@ -117,6 +125,7 @@ class FieldGroup
 					if(empty($field_per_value[3]['label'])){
 						array_push($missing_array, $field_per_value[5]['type']);
 					}
+
 			/** For Repeater Field */		
 					if($field_per_value[5]['type'] == 'repeater') {
 						if(!empty($field_per_value[8]['sub_fields'])){
@@ -230,6 +239,11 @@ class FieldGroup
 						if( !isset($newArray['parent']) ) {
 							$newArray['parent'] = $Id;
 						}
+					}
+
+					if($newArray['type'] == 'checkbox' || $newArray['type'] == 'radiobutton' || 
+					$newArray['type'] == 'select' || $newArray['type'] == 'buttongroup') {
+						$newArray['choices'] = self::$instance->remove_duplicateChoice($newArray['choices']);
 					}
 					$field1=self::$fieldInst->updateField( $newArray, $specific ,$action, $i);	
 				
@@ -585,9 +599,9 @@ class FieldGroup
 		$Id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = '$group_name' ");
 		// $Id=$grp['ID'];
 	
-		if( !empty(sanitize_text_field($_POST['ultimate_smack_fields'])) ) {
+		if( !empty($_POST['ultimate_smack_fields']) ) {
 			
-			$fields = sanitize_text_field($_POST['ultimate_smack_fields']);
+			$fields = ($_POST['ultimate_smack_fields']);
 			$field = str_replace( "\\", "", $fields );
 			$field = json_decode( $field, true );
 		
@@ -716,14 +730,30 @@ class FieldGroup
 		global $wpdb;
 		$name = sanitize_text_field($_POST['name']);
 		$newvalue = sanitize_text_field($_POST['new_option']);
-		$name = str_replace('wp-smack-','',$name);
+		if(strstr($name,'groupField') || strstr($name,'repeaterField')) {
+			$getname = explode('--',$name);
+			$name = $getname[2];
+			if(strstr($name,'__')){
+				$getname = explode('__',$name);
+				$name = $getname[0];
+			}
+		}
+		else {
+			if(strstr($name,'wp-smack-'))
+			$name = str_replace('wp-smack-','',$name);
+		}
 		$post_content = $wpdb->get_var("SELECT POST_CONTENT FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_excerpt = '$name'");
 		$post_content = unserialize($post_content);
 		$choices = $post_content['choices'];
 		$post_content['choices'] = $choices . '<br />' . $newvalue;
 		$post_content = serialize($post_content);
-		$wpdb->query($wpdb->prepare("UPDATE {$wpdb->prefix}posts SET post_content = '$post_content' WHERE post_type = 'smack-field' AND post_excerpt = '$name'"));
+		$updatedata = $wpdb->query($wpdb->prepare("UPDATE {$wpdb->prefix}posts SET post_content = '$post_content' WHERE post_type = 'smack-field' AND post_excerpt = '$name'"));
+		if(is_wp_error($updatedata)) {
+			$result['message'] = $updatedata->get_error_message();
+		}
+		else{
 		$result['message'] = 'Added';
+		}
 		echo wp_json_encode($result);
 		wp_die();
 	}

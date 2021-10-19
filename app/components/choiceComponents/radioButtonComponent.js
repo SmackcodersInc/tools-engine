@@ -409,7 +409,6 @@ export default class RadioButtonComponent extends Component {
                                                     checked = { this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonOther"] } 
                                                     onClick={(event)=>  {
                                                                             this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonOther"] = event.target.checked; 
-                                                                            console.log("Display Components", this.context.displayComponents);
                                                                             if(event.target.checked){
                                                                                 this.setState({other: "yes"}); 
                                                                             }
@@ -872,6 +871,27 @@ export default class RadioButtonComponent extends Component {
                                         </label>
                                     </div>
                                 </div> 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Create Dynamic Options</b></label>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch">
+                                            <input type="checkbox"
+                                                    checked = { this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonOther"] } 
+                                                    onClick={(event)=>  {
+                                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonOther"] = event.target.checked; 
+                                                                            if(event.target.checked){
+                                                                                this.setState({other: "yes"}); 
+                                                                            }
+                                                                            else {
+                                                                                this.setState({other: "no"});       
+                                                                            } 
+                                                                        }
+                                                            }
+                                            />
+                                            <span className="slider" style={{textAlign: (this.state.other == "yes") ? "left" : "right"}}>{this.state.other} </span>                                    
+                                        </label>
+                                    </div>
+                                </div> 
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
                                 <input 
@@ -1220,6 +1240,27 @@ export default class RadioButtonComponent extends Component {
                                                             }
                                             />
                                             <span className="slider" style={{textAlign: (this.state.allowNullRadioButton == "yes") ? "left" : "right"}}>{this.state.allowNullRadioButton}</span>
+                                        </label>
+                                    </div>
+                                </div> 
+                                <div className="form-group col-md-12 d-flex pl-0">
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Create Dynamic Options</b></label>
+                                    <div className="col-md-8 mx-auto my-auto">
+                                        <label className="switch">
+                                            <input type="checkbox"
+                                                    checked = { this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonOther"] } 
+                                                    onClick={(event)=>  {
+                                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonOther"] = event.target.checked; 
+                                                                            if(event.target.checked){
+                                                                                this.setState({other: "yes"}); 
+                                                                            }
+                                                                            else {
+                                                                                this.setState({other: "no"});       
+                                                                            } 
+                                                                        }
+                                                            }
+                                            />
+                                            <span className="slider" style={{textAlign: (this.state.other == "yes") ? "left" : "right"}}>{this.state.other} </span>                                    
                                         </label>
                                     </div>
                                 </div> 

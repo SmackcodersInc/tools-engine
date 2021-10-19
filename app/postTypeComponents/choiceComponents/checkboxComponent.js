@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import { AppContext } from '../../context.js';
-
+import { toast } from 'react-toastify';
+import axios from 'axios';
 
 export default class CheckboxComponent extends Component {
     static contextType = AppContext;
@@ -10,6 +11,7 @@ export default class CheckboxComponent extends Component {
         this.state = {
             selectedOptions: [],
             checkboxFieldData: JSON.parse(this.props.checkboxFieldParams),
+            customvalue: '',
         }   
     }
 
@@ -51,19 +53,65 @@ export default class CheckboxComponent extends Component {
        
     }
 
+    DynamicOptions() {
+        var returndata = 
+        <div>
+        <input type = "text" id = 'customcheckbox_options' name = 'customcheckbox_options'
+        value = {this.state.customvalue}
+        onChange={(event)=>{this.state.customvalue = event.target.value; this.setState({customvalue: this.state.customvalue}); }} 
+        ></input>
+        <button style={{backgroundColor: "#00a699",color: "white",marginLeft: "20px"}} type = 'button' name = "createOptions" 
+        className="btn btn-dark"
+        onClick = {(event) => this.createNewOptions(event)}>{'Add'}</button>
+        </div>
+    return returndata;
+    }
+
+    async createNewOptions () {
+        if(this.state.customvalue != '') {
+            if(!this.state.checkboxFieldData.field_params.includes(this.state.customvalue)) {
+            var formData = new FormData();
+            formData.set('action', 'UpdatePostContent');
+            formData.set('new_option', this.state.customvalue);
+            formData.set('name',this.state.checkboxFieldData.field_name);
+            try {
+                const response = await axios({
+                method: 'post',
+                url: ajaxurl,
+                data: formData,
+                config: { headers: { 'Content-Type': 'multipart/form-data' } }
+                });
+                if(response.data.message == "Added") {
+                        this.state.checkboxFieldData.field_params.push(this.state.customvalue);
+                        this.setState({checkboxFieldData:this.state.checkboxFieldData});
+                        this.setState({customvalue:''});    
+                    
+                }
+            }
+            catch(e) {
+                console.log("Exception",e)
+            }
+            }
+            else {
+                toast.info("Choice is already added.Enter new choice.")
+            }
+        }
+    }
+
+
     render() {
         return(
             (this.state.checkboxFieldData.field_pagetype === "post") ?
             <div className="checkbox mb-3" id="checkbox">
-                <label style={{fontWeight: "bold"}} for="checkbox">{this.state.checkboxFieldData.field_label}</label><br></br>                
+            {/*    <label style={{fontWeight: "bold"}} for="checkbox">{this.state.checkboxFieldData.field_label}</label><br></br>    */}            
                 {(this.state.checkboxFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.checkboxFieldData.field_instructions}</p> : ""}
                 <input type="hidden" id="checkbox-hidden" name={this.state.checkboxFieldData.field_name}  value={(this.state.checkboxFieldData.field_value.length > 0) ? JSON.stringify(this.state.checkboxFieldData.field_value) : " "} ></input>
 
                 <div className={`${(this.state.checkboxFieldData.field_layout) == "true" ? "d-flex" : "checkbox-layout"}`}>
                     {this.state.checkboxFieldData.field_params.map(
                         (field, index) => {
-                            
                             return (
+                                (field !== '') ?
                                 <div>
                                     <input
                                         type='checkbox'
@@ -125,9 +173,13 @@ export default class CheckboxComponent extends Component {
                                     />
                                     <label>{field}</label>
                                 </div>
+                                :
+                                ''
                             );
+                            
                         })
                     }
+                    {this.state.checkboxFieldData.create_options ? this.DynamicOptions() : ''}
                 </div>
             </div>
             :
@@ -141,8 +193,8 @@ export default class CheckboxComponent extends Component {
                         <div className={`${(this.state.checkboxFieldData.field_layout) == "true" ? "d-flex" : "checkbox-layout"}`}>
                             {this.state.checkboxFieldData.field_params.map(
                                 (field, index) => {
-                                    
                                     return (
+                                        (field !== '') ?
                                         <div>
                                             <input
                                                 type='checkbox'
@@ -203,9 +255,11 @@ export default class CheckboxComponent extends Component {
                                             />
                                             <label>{field}</label>
                                         </div>
+                                        : ''
                                     );
                                 })
                             }
+                            {this.state.checkboxFieldData.create_options ? this.DynamicOptions() : ''}
                         </div>
                     </td>
                 </tr>
@@ -220,8 +274,8 @@ export default class CheckboxComponent extends Component {
                 <div className={`${(this.state.checkboxFieldData.field_layout) == "true" ? "d-flex" : "checkbox-layout"}`}>
                     {this.state.checkboxFieldData.field_params.map(
                         (field, index) => {
-                            
                             return (
+                                (field !== '') ?
                                 <div>
                                     <input
                                         type='checkbox'
@@ -282,9 +336,11 @@ export default class CheckboxComponent extends Component {
                                     />
                                     <label>{field}</label>
                                 </div>
+                                : ''
                             );
                         })
                     }
+                    {this.state.checkboxFieldData.create_options ? this.DynamicOptions() : ''}
                 </div>
             </div>
             :
@@ -298,8 +354,8 @@ export default class CheckboxComponent extends Component {
                         <div className={`${(this.state.checkboxFieldData.field_layout) == "true" ? "d-flex" : "checkbox-layout"}`}>
                             {this.state.checkboxFieldData.field_params.map(
                                 (field, index) => {
-                                    
                                     return (
+                                        (field !== '') ?
                                         <div>
                                             <input
                                                 type='checkbox'
@@ -360,9 +416,11 @@ export default class CheckboxComponent extends Component {
                                             />
                                             <label>{field}</label>
                                         </div>
+                                        : ''
                                     );
                                 })
                             }
+                            {this.state.checkboxFieldData.create_options ? this.DynamicOptions() : ''}
                         </div>
                     </td>
                 </tr>
