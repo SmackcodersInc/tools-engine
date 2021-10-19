@@ -100,6 +100,10 @@ export default class CheckboxComponent extends Component {
 
 
     render() {
+        if(this.state.checkboxFieldData.field_value == "" && !Array.isArray(this.state.checkboxFieldData.field_value)){
+            this.state.checkboxFieldData.field_value = [];
+            this.setState({checkboxFieldData: this.state.checkboxFieldData});
+        }
         return(
             (this.state.checkboxFieldData.field_pagetype === "post") ?
             <div className="checkbox mb-3" id="checkbox">
