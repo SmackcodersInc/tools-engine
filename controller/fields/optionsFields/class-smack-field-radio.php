@@ -25,7 +25,12 @@ class SmackFieldRadioButton
 
 	public function render_radiobutton_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
 		$radiobutton_id = "tools-engine-" . $field['field_index'];
-		$get_choices = explode("\n", $field['choices']);
+		if (strpos($field['choices'], '<br />') !== false) {
+			$get_choices = explode("<br />", $field['choices']);
+		}else{
+			$get_choices = explode("\n", $field['choices']);
+		}
+
 
 		if($field['layout'][1]['horizontal']){
 			$smack_field_layout = "true";

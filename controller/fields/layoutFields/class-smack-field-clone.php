@@ -147,12 +147,15 @@ class SmackFieldClone
         foreach($fields_array as $sub_field){
             
 			$field_name = "wp-smack-cloneField--". $extract_clone_name[1] ."--". $sub_field['name'];
-			$field_meta_key =  "wp-smack-". $extract_clone_name[1]  . "_" .  $sub_field['name'];
+			$field_meta_key =  "wp-smack-". $extract_clone_name[1];
             $display = $field['display'];
         
             $display_value =$display['label'];
             if($display_value == 'Seamless(replace this fields with selected fields)'){
                 $sub_field['label'] = $field['label'].$sub_field['label'];
+            }
+            else{
+                $sub_field['label'] = $sub_field['label'];
             }
         
 			if($screen == 'user'){
@@ -166,8 +169,18 @@ class SmackFieldClone
 			else{
 				$field_value = get_post_meta( get_the_ID(), $field_meta_key, true );
 			}	
+            $fieldval =array();
+            if($field_value != ''){
+              
+                foreach($field_value as $key => $val){
+                    $fieldval[] =$val;
+                }
+            }
+           else{
+             $fieldval[$temp] = '';  
+            }
 		
-			$sub_field_array[$temp]['data_params'] =self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_field['label'], $field_value, $postID, $sub_field, $page_type, 'via_group');
+			$sub_field_array[$temp]['data_params'] =self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_field['label'], $fieldval[$temp], $postID, $sub_field, $page_type, 'via_group');
             $sub_field_array[$temp]['id'] = "tools-engine-innerclone-" . $sub_field['type'];
           
             $temp++;
@@ -190,29 +203,5 @@ class SmackFieldClone
         
 
 		  <?php
-    }
-    public function sub_clone_fields_function($sub_fields,  $extract_clone_name, $screen, $current_screen, $postID, $page_type){
-		$temp = 0;
-		foreach($sub_fields as $sub_field){
-            
-			$field_name = "wp-smack-cloneField--". $extract_clone_name[1] ."--". $sub_fields['name'];
-			$field_meta_key =  "wp-smack-". $extract_clone_name[1]  . "_" .  $sub_fields['name'];
-			if($screen == 'user'){
-				global $user_id;
-				$field_value = get_user_meta( $user_id, $field_meta_key, true );
-			}
-			elseif($screen == 'taxonomy'){
-				$get_term_id = explode('term_', $postID);
-				$field_value = get_term_meta( $get_term_id[1], $field_meta_key, true );
-			}
-			else{
-				$field_value = get_post_meta( get_the_ID(), $field_meta_key, true );
-			}	
-		
-			$result =self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_fields['label'], $field_value, $postID, $sub_fields, $page_type, 'via_group');
-			$temp++;
-		}
-        return $result;
-       
     }
 }

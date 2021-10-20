@@ -1113,6 +1113,10 @@ public static function renderFieldWrap( $field, $instruction = 'label' , $postID
 			$repeater_name = explode('__', $get_repeater_names[2]);
 			$all_post_values = "wp-smack-". $get_repeater_names[1] . "_" .  $repeater_name[1] . "_" . $repeater_name[0];
 		}
+		elseif(strpos($all_post_values, 'wp-smack-cloneField--') !== false){
+			$get_clone_names = explode('--', $all_post_values);
+			$all_post_values = "wp-smack-". $get_clone_names[1];		
+		}
 		return $all_post_values;
 	}
 
