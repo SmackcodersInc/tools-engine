@@ -95,10 +95,26 @@ export default class RepeaterComponent extends Component {
         var testarray = {};
         testarray = JSON.parse(this.props.repeatFieldFields)[repeaterIndex].data_params;
         testarray.field_name = testarray.field_name + "__" + repeaterArrayIndex;
+        var value = this.state.repeatFieldFields[repeaterIndex].data_params.field_value;
+        var id = this.state.repeatFieldFields[repeaterIndex].id;
+        var getfieldtype = id.split('-');
+        var innerfield = getfieldtype[3];
         // if(testarray.field_value == undefined){
         //     testarray.field_value = [];
         // }
-        testarray.field_value = this.state.repeatFieldFields[repeaterIndex].data_params.field_value[repeaterArrayIndex];
+        if(Array.isArray(value)) {
+            if(value.length) {
+                testarray.field_value = this.state.repeatFieldFields[repeaterIndex].data_params.field_value[repeaterArrayIndex];
+            }
+            else {
+                if(innerfield == 'checkbox') {
+                    testarray.field_value = [];
+                }
+                else {
+                    testarray.field_value = '';
+                }
+            }
+        }
         return JSON.stringify(testarray);
     }
 
