@@ -56,10 +56,7 @@ export default class RepeaterComponent extends Component {
     }
 
     repeaterFunction(repeaterLabel, repeaterindex, repeaterArrayIndex){
-        console.log("repeater index", repeaterindex)
-        console.log("repeaterarray index", repeaterArrayIndex)
-       // this.testAjaxFunction();
-       
+               
         return(
             (repeaterLabel.id.includes("tools-engine-innerrepeater-textfield-")) ? <TextComponent textFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-textarea-")) ? <TextAreaComponent textareaFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
@@ -104,7 +101,12 @@ export default class RepeaterComponent extends Component {
         // }
         if(Array.isArray(value)) {
             if(value.length) {
-                testarray.field_value = this.state.repeatFieldFields[repeaterIndex].data_params.field_value[repeaterArrayIndex];
+                if(value[repeaterArrayIndex] !== undefined) {
+                        testarray.field_value = this.state.repeatFieldFields[repeaterIndex].data_params.field_value[repeaterArrayIndex];
+                }
+                else {
+                    testarray.field_value = [];
+                }
             }
             else {
                 if(innerfield == 'checkbox') {
@@ -176,7 +178,6 @@ export default class RepeaterComponent extends Component {
                         <thead>
                             <tr>
                                 {this.state.repeatFieldFields.map((rowLabel, rowindex) => {
-                                     {console.log("rpeater rows", rowLabel)}
                                     return(
                                         (rowindex == 0 || this.state.repeatFieldsLength == rowindex + 1 ) ? 
                                             <th className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px"}}></th> 
@@ -193,7 +194,6 @@ export default class RepeaterComponent extends Component {
                                         return(
                                             <tr key={rowIndex}>
                                                 {this.state.repeatFieldFields.map((rowLabel, rowindex) => {
-                                                   // console.log('rowindex', rowindex);
                                                     return(
                                                         (rowindex == 0) ? 
                                                         <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td> 
