@@ -22,7 +22,7 @@ class SmackFieldTaxonomy
 		return self::$instance;
 	}
 
-	public function render_taxonomy_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
+	public function render_taxonomy_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){	
 		$taxonomys_id = "tools-engine-" . $field['field_index'];
 		$smack_field_array = [];
 		if(!empty($field['taxonomy']['value'])){
@@ -102,9 +102,25 @@ class SmackFieldTaxonomy
 				// For Checkbox values
 				if(!empty($smack_field_value) && is_array($smack_field_value)){
 					foreach($smack_field_value as $smack_ids){
-						$smack_field_array[$temp]['label'] = get_term( $smack_ids )->name;
-						$smack_field_array[$temp]['value'] = $smack_ids;
-						$temp++;
+						if(is_array($smack_ids)) {
+							break;
+						}
+						else {
+							$smack_field_array[$temp]['label'] = get_term( $smack_ids )->name;
+							$smack_field_array[$temp]['value'] = $smack_ids;
+							$temp++;
+						}
+					}
+					//For repeater
+					foreach($smack_field_value as $key => $smack_ids){
+						$rep_temp = 0;
+						if(is_array($smack_ids)) {
+							foreach($smack_ids as $id) {
+                                $smack_field_array[$key][$rep_temp]['label'] = get_term( $id )->name;
+                                $smack_field_array[$key][$rep_temp]['value'] = $id;
+                                $rep_temp++;
+                            }
+						}
 					}
 				}
 		

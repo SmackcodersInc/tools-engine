@@ -58,8 +58,12 @@ export default class TaxonomyComponent extends Component {
                     {"termobject": this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermObject"] }, 
                     {"termid": this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTermId"]} 
                 ];
-                this.context.setDisplayComponents(this.context.displayComponents);
             }
+            if(this.context.displayComponents[this.props.taxonomyIndex]['taxonomyAppearance'] == undefined) {
+                this.context.displayComponents[this.props.taxonomyIndex]['taxonomyAppearance'] = 
+                    { label: "Checkbox", value: "Checkbox"}; 
+            }
+            this.context.setDisplayComponents(this.context.displayComponents);
         }
         else if(this.context.displayComponents[this.props.groupFieldIndex] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length > 0) {
             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex]["taxonomyTermObject"] == undefined){
@@ -69,8 +73,12 @@ export default class TaxonomyComponent extends Component {
                     {"termobject": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex]["taxonomyTermObject"] }, 
                     {"termid": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex]["taxonomyTermId"]} 
                 ];
-                this.context.setDisplayComponents(this.context.displayComponents);
             }
+            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex]['taxonomyAppearance'] == undefined) {
+                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex]['taxonomyAppearance'] = 
+                    { label: "Checkbox", value: "Checkbox"};
+            }
+            this.context.setDisplayComponents(this.context.displayComponents);
         }
         else if(this.context.displayComponents[this.props.repeaterFieldIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length > 0) {
             if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTaxonomyIndex]["taxonomyTermObject"] == undefined){
@@ -80,8 +88,11 @@ export default class TaxonomyComponent extends Component {
                     {"termobject": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTaxonomyIndex]["taxonomyTermObject"] }, 
                     {"termid": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTaxonomyIndex]["taxonomyTermId"]} 
                 ];
-                this.context.setDisplayComponents(this.context.displayComponents);
             }
+            if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTaxonomyIndex]['taxonomyAppearance'] == undefined) {
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTaxonomyIndex]['taxonomyAppearance'] = 
+                    { label: "Checkbox", value: "Checkbox"};            }
+            this.context.setDisplayComponents(this.context.displayComponents);
         }
     }
 

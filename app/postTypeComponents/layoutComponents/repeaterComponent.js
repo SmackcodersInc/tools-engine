@@ -102,14 +102,14 @@ export default class RepeaterComponent extends Component {
         if(Array.isArray(value)) {
             if(value.length) {
                 if(value[repeaterArrayIndex] !== undefined) {
-                        testarray.field_value = this.state.repeatFieldFields[repeaterIndex].data_params.field_value[repeaterArrayIndex];
+                   testarray.field_value = value[repeaterArrayIndex];
                 }
                 else {
                     testarray.field_value = [];
                 }
             }
             else {
-                if(innerfield == 'checkbox') {
+                if(innerfield == 'checkbox' || innerfield == 'taxonomy') {
                     testarray.field_value = [];
                 }
                 else {
