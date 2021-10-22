@@ -511,6 +511,8 @@ export default class SettingsIndex extends Component {
                 if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "truefalse") {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].trueFalseLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].trueFalseLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].trueFalseName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].trueFalseName : "" },
                         {"type": "truefalse"},
@@ -1252,6 +1254,8 @@ export default class SettingsIndex extends Component {
                 if(this.context.displayComponents[i]["repeaterSubFields"][j].field_name === "truefalse") {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].ID !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].ID : i},
+                        {"field_index": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].field_index !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].field_index : "" },
+                        {"field_name": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].field_name !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].trueFalseLabel !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].trueFalseLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].trueFalseName !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].trueFalseName : "" },
                         {"type": "truefalse"},
@@ -2053,6 +2057,8 @@ export default class SettingsIndex extends Component {
             if(this.context.displayRepeaterComponents[i].field_name === "truefalse") {
                 var val = [
                     {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
+                    {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
+                    {"field_name": (typeof this.context.displayRepeaterComponents[i].field_name !== "undefined") ? this.context.displayRepeaterComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayRepeaterComponents[i].trueFalseLabel !== "undefined") ? this.context.displayRepeaterComponents[i].trueFalseLabel : "" },
                     {"name": (typeof this.context.displayRepeaterComponents[i].trueFalseName !== "undefined") ? this.context.displayRepeaterComponents[i].trueFalseName : "" },
                     {"type": "truefalse"},
