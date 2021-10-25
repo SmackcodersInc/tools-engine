@@ -356,11 +356,13 @@ class SmackFieldHelper
 						}
 						else {
 							if(is_array($field_value)) {
+								$temps = 0;
 								foreach($field_value as $id) {
 									if(is_numeric($id)) {
 										$smack_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $id ");
 										$field_array[$repkey][$temps]['label'] = $smack_field_title;
 										$field_array[$repkey][$temps]['value'] = $id;
+										$temps++;
 									}
 								}
 							}
