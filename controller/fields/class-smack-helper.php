@@ -306,10 +306,10 @@ class SmackFieldHelper
 		if($field['type'] == 'clone'){
 			$field_result = self::$smackCloneInst->render_clone_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $smack_field_prepend, $smack_field_append, $page_type, $screen, $current_screen, $postID);
 		}
-
 		if($field['type'] == 'postobject' || $field['type'] == 'pagelink' || $field['type'] == 'user'){
 			global $wpdb;
 			$field_array = [];
+			$smack_field_title = '';
 			$temps = 0;
 			if(!empty($smack_field_value) && is_array($smack_field_value)){
 				foreach($smack_field_value as $field_value){
@@ -326,10 +326,48 @@ class SmackFieldHelper
 						$smack_display_name = $wpdb->get_var("SELECT display_name FROM {$wpdb->prefix}users WHERE ID = $field_value ");
 						$smack_field_title = $smack_user_login .'('. $smack_display_name .')';
 					}	
-					$field_array[$temps]['label'] = $smack_field_title;
-					$field_array[$temps]['value'] = $field_value;
-					$temps++;
+					if($smack_field_title) {
+						$field_array[$temps]['label'] = $smack_field_title;
+						$field_array[$temps]['value'] = $field_value;
+						$temps++;
+					}
 				}
+
+				//For Repeater
+				foreach($smack_field_value as $repkey => $field_value) {
+					if($field['type'] == 'postobject'){
+						if(is_string($field_value) && strstr($field_value,'{')){
+							$rep_post = str_replace(array('{','"','}'),'',$field_value);
+							$rep_post = explode(",",$rep_post);
+							foreach($rep_post as $repdata) {
+								$repval[$repkey][] = substr($repdata,strpos($repdata,':')+1);
+							}
+							//Final data
+							foreach($repval as $index => $final_data) {
+								if(is_array($final_data)) {
+									foreach($final_data as $finalkey => $finalval) {
+										if($finalkey == 0)
+										$field_array[$index][0]['label'] = $finalval;
+										if($finalkey == 1)
+										$field_array[$index][0]['value'] = $finalval;
+									}
+								}
+							}
+						}
+						else {
+							if(is_array($field_value)) {
+								foreach($field_value as $id) {
+									if(is_numeric($id)) {
+										$smack_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $id ");
+										$field_array[$repkey][$temps]['label'] = $smack_field_title;
+										$field_array[$repkey][$temps]['value'] = $id;
+									}
+								}
+							}
+						}
+					}
+				}
+
 			}
 			
 			//** Set the value for single select  */
