@@ -322,9 +322,11 @@ class SmackFieldHelper
 						}
 					}
 					if($field['type'] == 'user'){
+						if(!is_array($field_value)){
 						$smack_user_login = $wpdb->get_var("SELECT user_login FROM {$wpdb->prefix}users WHERE ID = $field_value ");
 						$smack_display_name = $wpdb->get_var("SELECT display_name FROM {$wpdb->prefix}users WHERE ID = $field_value ");
 						$smack_field_title = $smack_user_login .'('. $smack_display_name .')';
+						}
 					}	
 					if($smack_field_title) {
 						$field_array[$temps]['label'] = $smack_field_title;
@@ -368,6 +370,23 @@ class SmackFieldHelper
 							}
 						}
 					}
+
+					if($field['type'] == 'user'){
+						if(is_array($field_value)){
+							$temps = 0;
+							foreach($field_value as $id) {
+								if(is_numeric($id)) {
+									$smack_user_login = $wpdb->get_var("SELECT user_login FROM {$wpdb->prefix}users WHERE ID = $id ");
+									$smack_display_name = $wpdb->get_var("SELECT display_name FROM {$wpdb->prefix}users WHERE ID = $id ");
+									$smack_field_title = $smack_user_login .'('. $smack_display_name .')';
+									$field_array[$repkey][$temps]['label'] = $smack_field_title;
+									$field_array[$repkey][$temps]['value'] = $id;
+									$temps++;
+								}
+							}
+						}
+					}
+
 				}
 
 			}

@@ -27,10 +27,21 @@ class SmackFieldUser
 		$get_users = self::$instance->get_all_users($field['filter_by_role']);
 		$select_multiple = $field['select_multiple_values'] ? true : false;
 		if($field['allow_null'] == '' && empty($field_array)){
+			if(!is_array($smack_field_value)){
 			if(isset($get_users[0]['options'])){
 				$first_level = $get_users[0]['options'];
 				if(isset($first_level[0])){
 					$field_array[0] = $first_level[0];
+				}
+			}
+		}
+			//For repeater
+			if(strstr($smack_field_name,'wp-smack-repeaterField')){
+				if(isset($get_users[0]['options'])){
+					$first_level = $get_users[0]['options'];
+					if(isset($first_level[0])){
+						$field_array[0][0] = $first_level[0];
+					}
 				}
 			}
 		}
@@ -40,6 +51,7 @@ class SmackFieldUser
 			'field_value' => $field_array,
 			'field_instructions' => $smack_field_instructions,
 			'field_multiple' => $select_multiple,
+			'field_null' => $field['allow_null'],
 			'field_params' => $get_users,
 			'field_pagetype' => $page_type,
 		);

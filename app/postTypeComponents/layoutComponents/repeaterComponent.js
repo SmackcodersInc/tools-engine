@@ -105,13 +105,15 @@ export default class RepeaterComponent extends Component {
                    testarray.field_value = value[repeaterArrayIndex];
                 }
                 else {
-                    if(repeaterData.field_null !== undefined && repeaterData.field_null == '' && innerfield == 'postobject') {
+                    if(repeaterData.field_null !== undefined && repeaterData.field_null == ''){
+                        if(innerfield == 'postobject' || innerfield == 'user') {
                         if(repeaterData.field_params[0]['options'] !== undefined ) {
                             var firstlevel = repeaterData.field_params[0]['options'];
                             if(firstlevel[0] !== undefined){
                                 testarray.field_value[0] = firstlevel[0];
                             }
                         }
+                    }
                     }
                     else {
                     testarray.field_value = [];
