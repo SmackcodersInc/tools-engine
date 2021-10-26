@@ -46,10 +46,12 @@ class SmackFieldRelationship
 		if(!empty($smack_field_value) && is_array($smack_field_value)){
 			global $wpdb;
 			foreach($smack_field_value as $field_value){
+				if(is_numeric($field_value)){
 				$get_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $field_value");
 				$field_arr[$temps]['label'] = $get_field_title;
 				$field_arr[$temps]['value'] = $field_value;
 				$temps++;
+				}
 			}
 		}
 
@@ -62,12 +64,28 @@ class SmackFieldRelationship
 		// 	$smack_relationship_minimum_posts = $field['minimum_posts'];
 		// }
 
+		$relational_field_array = array (
+			'field_name' => $smack_field_name,
+			'field_label' => $smack_field_label,
+			'field_value' => json_encode($field_arr),
+			'field_instructions' => $smack_field_instructions,
+			'field_taxos' => json_encode($get_taxonomies),
+			'field_filters' => json_encode($get_filer_array),
+			'field_maximum_posts' => $smack_relationship_maximum_posts,
+			'field_page_type' => $page_type,
+			'field_options' => json_encode($post_types),
+		);
+
+		if($source == 'via_group'){
+			return $relational_field_array;
+		}
+
 		?><div 
 				id="<?php echo $relational_id ?>" 
+				data-params="<?php echo htmlspecialchars(json_encode($post_types), ENT_QUOTES, 'UTF-8'); ?>" 
 				data-name="<?php echo $smack_field_name ?>" 
 				data-label="<?php echo $smack_field_label ?>" 
 				data-value="<?php echo htmlspecialchars(json_encode($field_arr), ENT_QUOTES, 'UTF-8'); ?>" 
-				data-params="<?php echo htmlspecialchars(json_encode($post_types), ENT_QUOTES, 'UTF-8'); ?>" 
 				data-instructions="<?php echo $smack_field_instructions ?>"
 				data-taxos="<?php echo htmlspecialchars(json_encode($get_taxonomies), ENT_QUOTES, 'UTF-8'); ?>"
 				data-filters="<?php echo htmlspecialchars(json_encode($get_filer_array), ENT_QUOTES, 'UTF-8'); ?>"

@@ -56,7 +56,6 @@ export default class RepeaterComponent extends Component {
     }
 
     repeaterFunction(repeaterLabel, repeaterindex, repeaterArrayIndex){
-               
         return(
             (repeaterLabel.id.includes("tools-engine-innerrepeater-textfield-")) ? <TextComponent textFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-textarea-")) ? <TextAreaComponent textareaFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
@@ -70,7 +69,7 @@ export default class RepeaterComponent extends Component {
             (repeaterLabel.id.includes("tools-engine-innerrepeater-taxonomy-")) ? <TaxonomyComponent taxonomyFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-link-")) ? this.linkFunction(repeaterLabel.data_params):
             (repeaterLabel.id.includes("tools-engine-innerrepeater-select-")) ? <SelectComponent selectFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
-            (repeaterLabel.id.includes("tools-engine-innerrepeater-relational-")) ?  this.relationalFunction(repeaterLabel.data_params) :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-relationship-")) ?  this.relationalFunction(repeaterLabel,repeaterindex,repeaterArrayIndex) :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-checkbox-")) ? <CheckboxComponent checkboxFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-radiobutton-")) ? <RadioButtonComponent radioButtonFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-trueFalse-")) ? <TrueFalseComponent trueFalseFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
@@ -148,15 +147,15 @@ export default class RepeaterComponent extends Component {
     relationalFunction(repeaterData, repeaterIndex, repeaterArrayIndex){
         return(
             <RelationalComponent
-                relationalFieldName={this.state.repeatFieldFields[repeaterIndex].field_name + "__" + repeaterArrayIndex}
-                relationalFieldLabel={this.state.repeatFieldFields[repeaterIndex].field_label}
-                relationalFieldValue={this.state.repeatFieldFields[repeaterIndex].field_value[repeaterArrayIndex]}
-                relationalFieldOptions={this.state.repeatFieldFields[repeaterIndex].field_options}
-                relationalFieldTaxos={this.state.repeatFieldFields[repeaterIndex].field_taxos}
-                relationalFieldFilters={this.state.repeatFieldFields[repeaterIndex].field_filters}
-                relationalFieldInstructions={this.state.repeatFieldFields[repeaterIndex].field_instructions}
-                relationalFieldMaximumPosts={this.state.repeatFieldFields[repeaterIndex].field_maximum_posts}
-                relationalFieldPageType={this.state.repeatFieldFields[repeaterIndex].field_page_type}
+                relationalFieldName={repeaterData.data_params.field_name + "__" + repeaterArrayIndex}
+                relationalFieldLabel={repeaterData.data_params.field_label}
+                relationalFieldValue={repeaterData.data_params.field_value}
+                relationalFieldOptions={repeaterData.data_params.field_options}
+                relationalFieldTaxos={repeaterData.data_params.field_taxos}
+                relationalFieldFilters={repeaterData.data_params.field_filters}
+                relationalFieldInstructions={repeaterData.data_params.field_instructions}
+                relationalFieldMaximumPosts={repeaterData.data_params.field_maximum_posts}
+                relationalFieldPageType={repeaterData.data_params.field_page_type}
             />
         )
     }
