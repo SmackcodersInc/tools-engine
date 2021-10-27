@@ -149,7 +149,8 @@ export default class RepeaterComponent extends Component {
             <RelationalComponent
                 relationalFieldName={repeaterData.data_params.field_name + "__" + repeaterArrayIndex}
                 relationalFieldLabel={repeaterData.data_params.field_label}
-                relationalFieldValue={repeaterData.data_params.field_value}
+                relationalFieldValue= {repeaterData.data_params.field_value}
+                relationalrepeaterIndex = {repeaterArrayIndex}
                 relationalFieldOptions={repeaterData.data_params.field_options}
                 relationalFieldTaxos={repeaterData.data_params.field_taxos}
                 relationalFieldFilters={repeaterData.data_params.field_filters}

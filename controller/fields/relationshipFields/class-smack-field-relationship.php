@@ -53,6 +53,18 @@ class SmackFieldRelationship
 				$temps++;
 				}
 			}
+			//For repeater
+			foreach($smack_field_value as $repkey => $field_value) {
+					if(is_array($field_value)) {
+						$temps = 0;
+						foreach($field_value as $id) {
+						$get_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $id");
+						$field_arr[$repkey][$temps]['label'] = $get_field_title;
+						$field_arr[$repkey][$temps]['value'] = $id;
+						$temps++;
+						}
+					}
+			}
 		}
 
 		$smack_relationship_maximum_posts = 0;

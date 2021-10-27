@@ -8,10 +8,18 @@ export default class RelationalComponent extends Component {
 
     constructor(props) {
         super(props);
+        var relational_val = JSON.parse(this.props.relationalFieldValue);
+        if(Array.isArray(relational_val)){
+        if(relational_val.length && typeof relational_val[0][0] !== "undefined"){
+            if(this.props.relationalrepeaterIndex !== undefined){
+                relational_val = relational_val[this.props.relationalrepeaterIndex];
+            }
+        }
+    }
         this.state = {
             relationalFieldLabel: this.props.relationalFieldLabel,
             relationalFieldName: this.props.relationalFieldName,
-            relationalFieldFilterValue: JSON.parse(this.props.relationalFieldValue),
+            relationalFieldFilterValue: relational_val,
             relationalFieldOptions: JSON.parse(this.props.relationalFieldOptions), 
             relationalFieldTaxos: JSON.parse(this.props.relationalFieldTaxos),
             relationalFieldFilters: JSON.parse(this.props.relationalFieldFilters),
@@ -53,8 +61,6 @@ export default class RelationalComponent extends Component {
     }
 
     async selectedTaxoType(taxoType) {
-        console.log("taxoType", taxoType.value);
-        console.log("postType", this.state.relationalFieldPostValue.value);
         var formData = new FormData();
         formData.set('action', 'smack_taxo_based_filter');
         formData.set('post_type',this.state.relationalFieldPostValue.value);
@@ -79,9 +85,6 @@ export default class RelationalComponent extends Component {
     }
 
     render() {
-        {console.log("Inside relational Field", this.state.relationalFieldTaxos)}
-        {console.log("Inside relationalFieldMaximumPosts", this.state.relationalFieldMaximumPosts)}
-        {console.log("showMaximumAlertMessage", this.state.showMaximumAlertMessage)}
 
         return(
             (this.state.relationalFieldPageType === "post") ?
