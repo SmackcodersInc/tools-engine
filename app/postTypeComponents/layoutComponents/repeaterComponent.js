@@ -137,6 +137,7 @@ export default class RepeaterComponent extends Component {
                 linkFieldName={repeaterData.field_name + "__" + repeaterArrayIndex}
                 linkFieldLabel={repeaterData.field_label}
                 linkFieldValue={repeaterData.field_value}
+                linkrepeaterIndex = {repeaterArrayIndex}
                 linkFieldInstructions={repeaterData.field_instructions}
                 linkFieldOptions={repeaterData.field_options}
                 linkFieldPageType={repeaterData.field_page_type}

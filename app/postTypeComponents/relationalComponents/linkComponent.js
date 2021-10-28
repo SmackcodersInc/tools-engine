@@ -15,8 +15,16 @@ export default class LinkComponent extends Component {
     static contextType = AppContext;
     constructor(props) {
         super(props);
+        var linkfd_val = JSON.parse(this.props.linkFieldValue);
+        if(Array.isArray(linkfd_val)){
+            if(linkfd_val.length && typeof linkfd_val[0][0] !== "undefined"){
+                if(this.props.linkrepeaterIndex !== undefined){
+                    linkfd_val = linkfd_val[this.props.linkrepeaterIndex];
+                }
+            }
+        }
 	    	this.state = {
-                linkFieldValue: JSON.parse(this.props.linkFieldValue),
+                linkFieldValue: linkfd_val,
                 linkField: JSON.parse(this.props.linkFieldOptions),
                 linkFieldName: this.props.linkFieldName,
                 linkFieldLabel: this.props.linkFieldLabel,
@@ -24,11 +32,10 @@ export default class LinkComponent extends Component {
                 linkFieldPageType: this.props.linkFieldPageType, 
             
                 showModal: false,
-                showLink: (JSON.parse(this.props.linkFieldValue)[0].url !== "") ? false : true,
-
-                linkUrl: JSON.parse(this.props.linkFieldValue)[0].url,
-                linkText: JSON.parse(this.props.linkFieldValue)[1].title,
-                linkChecked: (JSON.parse(this.props.linkFieldValue)[2].target === "_blank") ? true : false,
+                showLink: linkfd_val[0].url !== "" ? false : true,
+                linkUrl: linkfd_val[0].url,
+                linkText: linkfd_val[1].title,
+                linkChecked: linkfd_val[2].target === "_blank" ?
                 selectedLink: [ 
                                 {"url": ""},
                                 {"title": ""},
