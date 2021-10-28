@@ -67,7 +67,7 @@ export default class RepeaterComponent extends Component {
             (repeaterLabel.id.includes("tools-engine-innerrepeater-postobject-")) ? <PostObjectComponent postobjectFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-user-")) ? <UserComponent userFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-taxonomy-")) ? <TaxonomyComponent taxonomyFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
-            (repeaterLabel.id.includes("tools-engine-innerrepeater-link-")) ? this.linkFunction(repeaterLabel.data_params):
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-link-")) ? this.linkFunction(repeaterLabel.data_params,repeaterindex,repeaterArrayIndex):
             (repeaterLabel.id.includes("tools-engine-innerrepeater-select-")) ? <SelectComponent selectFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-relationship-")) ?  this.relationalFunction(repeaterLabel,repeaterindex,repeaterArrayIndex) :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-checkbox-")) ? <CheckboxComponent checkboxFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
@@ -134,12 +134,12 @@ export default class RepeaterComponent extends Component {
     linkFunction(repeaterData, repeaterIndex, repeaterArrayIndex){
         return(
             <LinkComponent
-                linkFieldName={this.state.repeatFieldFields[repeaterIndex].field_name + "__" + repeaterArrayIndex}
-                linkFieldLabel={this.state.repeatFieldFields[repeaterIndex].field_label}
-                linkFieldValue={this.state.repeatFieldFields[repeaterIndex].field_value[repeaterArrayIndex]}
-                linkFieldInstructions={this.state.repeatFieldFields[repeaterIndex].field_instructions}
-                linkFieldOptions={this.state.repeatFieldFields[repeaterIndex].field_options}
-                linkFieldPageType={this.state.repeatFieldFields[repeaterIndex].field_page_type}
+                linkFieldName={repeaterData.field_name + "__" + repeaterArrayIndex}
+                linkFieldLabel={repeaterData.field_label}
+                linkFieldValue={repeaterData.field_value}
+                linkFieldInstructions={repeaterData.field_instructions}
+                linkFieldOptions={repeaterData.field_options}
+                linkFieldPageType={repeaterData.field_page_type}
             />
         )
     }

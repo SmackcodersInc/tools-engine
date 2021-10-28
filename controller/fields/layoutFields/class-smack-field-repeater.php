@@ -84,7 +84,7 @@ class SmackFieldRepeater
 				id="<?php echo $repeater_id ?>"  
 				data-label="<?php echo $smack_field_label ?>" 
 				data-name="<?php echo $smack_field_name ?>" 
-				data-page-type="<?php echo $page_type ?>"
+				data-page-type="<?php echo $page_type ?>"	
                 data-instructions="<?php echo $smack_field_instructions ?>"
 				data-subfields="<?php echo htmlspecialchars(json_encode($sub_field_array), ENT_QUOTES, 'UTF-8'); ?>"
 				data-rowArray="<?php echo htmlspecialchars(json_encode($repeater_row_array), ENT_QUOTES, 'UTF-8'); ?>">
