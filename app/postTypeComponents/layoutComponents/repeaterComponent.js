@@ -41,17 +41,52 @@ export default class RepeaterComponent extends Component {
         }    
     }
 
-    minusFunction(rowIndex){
+   async minusFunction(rowIndex){
+        var getfieldtype;
+        var innerfield;
+        var formData = new FormData();   
+        formData.set("action", "removeFieldValue");
+        formData.set("index",rowIndex);
         this.state.showRowArray.splice(rowIndex, 1);
-        //this.setState({ showRowArray: this.state.showRowArray}); 
-
-        this.state.repeatFieldFields.map((fieldLabel, fieldIndex) => {
+        this.state.repeatFieldFields.map(async (fieldLabel, fieldIndex) => {
+            if(fieldLabel.id !== undefined)
+            {
+                getfieldtype = fieldLabel.id.split('-');
+                innerfield = getfieldtype[3];
+            }
+            if(innerfield == 'relationship') {
+                if(fieldIndex !== 0 || this.state.repeatFieldsLength !== fieldIndex + 1){
+                    if(fieldLabel.data_params !== undefined && fieldLabel.data_params.field_value !== undefined){
+                        var fielddata = JSON.parse(fieldLabel.data_params.field_value);
+                        formData.set("field_value", JSON.stringify(fielddata));
+                         
+        try {
+            const response = await axios({
+                method: 'post',
+                url: ajaxurl,
+                data: formData,
+                config: { headers: { 'Content-Type': 'multipart/form-data' } },
+            });           
+                if(response.data.message == 'success'){
+                    this.state.repeatFieldFields[fieldIndex].data_params.field_value =
+                    response.data.fieldvalue;
+                }            
+        }        
+        catch (e) {
+            console.log(e)
+        }
+                }
+            }
+            }
+            else {
                 (fieldIndex == 0 || this.state.repeatFieldsLength == fieldIndex + 1) ?    
                 ""
                 : 
                 this.state.repeatFieldFields[fieldIndex].data_params.field_value.splice(rowIndex, 1)
-            
-        })  
+                
+            }
+        })
+        this.setState({ showRowArray: this.state.showRowArray}); 
         this.setState({ repeatFieldFields: this.state.repeatFieldFields}); 
     }
 
