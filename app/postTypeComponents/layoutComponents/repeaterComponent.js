@@ -54,7 +54,7 @@ export default class RepeaterComponent extends Component {
                 getfieldtype = fieldLabel.id.split('-');
                 innerfield = getfieldtype[3];
             }
-            if(innerfield == 'relationship') {
+            if(innerfield == 'relationship' || innerfield == 'link') {
                 if(fieldIndex !== 0 || this.state.repeatFieldsLength !== fieldIndex + 1){
                     if(fieldLabel.data_params !== undefined && fieldLabel.data_params.field_value !== undefined){
                         var fielddata = JSON.parse(fieldLabel.data_params.field_value);

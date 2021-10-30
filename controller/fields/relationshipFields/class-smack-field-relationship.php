@@ -16,11 +16,6 @@ class SmackFieldRelationship
 	protected static $instance = null;
 	protected static $helperInst = null;
 
-	public function __construct()
-	{
-		add_action('wp_ajax_removeFieldValue',array($this,'removeFieldValue'));	
-	}
-
 	public static function getInstance() {
 		if ( null == self::$instance ) {
 			self::$instance = new self;
@@ -28,25 +23,7 @@ class SmackFieldRelationship
 		}
 		return self::$instance;
 	}
-
-	Public function removeFieldValue() {
-		$index = $_POST['index'];
-		if(isset($_POST['field_value']) && !empty($_POST['field_value'])){
-			$fieldvalue = $_POST['field_value'];
-			$fieldvalue = str_replace('\"','"',$fieldvalue);
-			$fieldvalue = json_decode($fieldvalue,true);
-			if(array_key_exists($index,$fieldvalue)){
-				unset($fieldvalue[$index]);
-				$fieldvalue = array_values($fieldvalue);
-			}
-			$result = [];
-			$result['message'] = "success";
-			$result['fieldvalue'] = json_encode($fieldvalue);
-			echo wp_json_encode($result);
-			wp_die();
-		}
-	}
-
+	
 	public function render_relationship_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
 		$relational_id = "tools-engine-" . $field['field_index'];
 		$get_taxonomies = self::$helperInst->smack_get_taxonomies();

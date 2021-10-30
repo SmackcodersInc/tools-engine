@@ -19,7 +19,16 @@ export default class LinkComponent extends Component {
         if(Array.isArray(linkfd_val)){
             if(linkfd_val.length && typeof linkfd_val[0][0] !== "undefined"){
                 if(this.props.linkrepeaterIndex !== undefined){
-                    linkfd_val = linkfd_val[this.props.linkrepeaterIndex];
+                    if(linkfd_val[this.props.linkrepeaterIndex] !== undefined) {
+                        linkfd_val = linkfd_val[this.props.linkrepeaterIndex];
+                    }
+                    else {
+                        linkfd_val = [ 
+                            {"url": ""},
+                            {"title": ""},
+                            {"target": ""}                      
+                          ] 
+                    }
                 }
             }
         }
@@ -58,8 +67,6 @@ export default class LinkComponent extends Component {
     }
 
     render() {
-        {console.log("Inside link Field", this.state.linkFieldValue)}
-        {console.log("Inside linkvalue", this.state.selectedLink)}
     
         return(
             (this.state.linkFieldPageType === "post") ?

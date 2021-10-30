@@ -28,6 +28,7 @@ class PostView
 	{
 		add_action('wp_ajax_smack_posttype_based_filter',array($this,'smack_posttype_based_filter'));
 		add_action('wp_ajax_smack_taxo_based_filter',array($this,'smack_taxo_based_filter'));
+		add_action('wp_ajax_removeFieldValue',array($this,'removeFieldValue'));	
 	}
 
 	/**
@@ -67,6 +68,27 @@ class PostView
 		}
 		add_action('add_meta_boxes', array(self::$instance, 'add_meta_boxes'), 10, 2);	
 	}   
+
+	//For repeater relational and link fd
+
+	Public function removeFieldValue() {
+		$index = $_POST['index'];
+		if(isset($_POST['field_value']) && !empty($_POST['field_value'])){
+			$fieldvalue = $_POST['field_value'];
+			$fieldvalue = str_replace('\"','"',$fieldvalue);
+			$fieldvalue = json_decode($fieldvalue,true);
+			if(array_key_exists($index,$fieldvalue)){
+				unset($fieldvalue[$index]);
+				$fieldvalue = array_values($fieldvalue);
+			}
+			$result = [];
+			$result['message'] = "success";
+			$result['fieldvalue'] = json_encode($fieldvalue);
+			echo wp_json_encode($result);
+			wp_die();
+		}
+	}
+
 
 	public static function add_meta_boxes( $post_type, $post ) {
 		
