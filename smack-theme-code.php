@@ -289,7 +289,7 @@ class SmackThemeCode {
                 $field_code[$i]['theme_code_name'] = $get_field['post_title'];
                 $field_code[$i]['theme_code'] = $postobject_code; 
             }
-            if($get_content_details['type'] == 'message'){
+          {/*  if($get_content_details['type'] == 'message'){
                 $message_code = '';
                 $message_code .= "<?php if ( \Smackcoders\TOOLSENGINE\TEFunctions::check_rows('".$get_field['post_name']."') ) : ?>\n";
 
@@ -302,6 +302,20 @@ class SmackThemeCode {
                 $message_code .= "<?php // no rows found ?>\n";
                 $message_code .= "<?php endif; ?>";
                 $field_code[$get_field['post_title']] = $message_code;
+            }*/}
+            if($get_content_details['type'] == 'message'){
+                $message_code = '';
+                $message_code .= "<?php if ( \Smackcoders\TOOLSENGINE\TEFunctions::check_rows('".$get_field['post_name']."') ) : ?>\n";
+
+                $final_result = self::$instance->smack_theme_code($get_field['ID'], 'message');
+                foreach($final_result as $final_value){
+                    $message_code .=  "  ".$final_value['theme_code']."\n";
+                }
+            
+                $message_code .= "<?php endif; ?>";
+                // $field_code[$get_field['post_excerpt']] = $group_code;
+                $field_code[$i]['theme_code_name'] = $get_field['post_title'];
+                $field_code[$i]['theme_code'] = $message_code;
             }
             if($get_content_details['type'] == 'repeater'){
                 $rep_code = '';
