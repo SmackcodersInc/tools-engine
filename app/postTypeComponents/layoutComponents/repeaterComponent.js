@@ -24,6 +24,7 @@ import TaxonomyComponent from '../relationalComponents/taxonomyComponent.js';
 import UserComponent from '../relationalComponents/userComponent.js';
 import MessageComponent from '../layoutComponents/messageComponent.js';
 import WysiwygComponent from '../contentComponents/wysiwygComponent.js';
+import FileComponent from '../contentComponents/fileComponent.js';
 
 export default class RepeaterComponent extends Component {
     static contextType = AppContext;
@@ -115,6 +116,7 @@ export default class RepeaterComponent extends Component {
             // (repeaterLabel.id.includes("tools-engine-innerrepeater-colorpicker-")) ? <ColorPickerComponent colorFieldParams={JSON.stringify(repeaterLabel.data_params)} /> :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-colorpicker-")) ? <ColorPickerComponent colorFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-message-")) ? <MessageComponent messageFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-file-")) ? <FileComponent fileFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
 
             (repeaterLabel.id.includes("tools-engine-innerrepeater-wysiwyg-")) ? <WysiwygComponent/> :
 
@@ -136,6 +138,12 @@ export default class RepeaterComponent extends Component {
         if(Array.isArray(value)) {
             if(value.length) {
                 if(value[repeaterArrayIndex] !== undefined) {
+                    if(innerfield == 'file'){
+                        testarray.file_name = repeaterData.file_name[repeaterArrayIndex];
+                        testarray.file_link = repeaterData.file_link[repeaterArrayIndex];
+                        testarray.file_size = repeaterData.file_size[repeaterArrayIndex];
+                        testarray.file_title = repeaterData.file_title[repeaterArrayIndex];
+                    }
                    testarray.field_value = value[repeaterArrayIndex];
                 }
                 else {
@@ -151,7 +159,15 @@ export default class RepeaterComponent extends Component {
                     }
                     else {
                     testarray.field_value = [];
+                    if(innerfield == 'file'){
+                        testarray.file_name = '';
+                        testarray.file_link = '';
+                        testarray.file_size = '';
+                        testarray.file_title = '';
+                        testarray.file_types = '';
                     }
+                    }
+                    
                 }
             }
             else {

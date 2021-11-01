@@ -24,8 +24,8 @@ class SmackFieldFile
 		return self::$instance;
 	}
 
-	public function render_file_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
-		$source= isset($source) ? $source: '';
+	public function render_file_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type,$source){
+		//$source= isset($source) ? $source: '';
 		$get_file_guid= isset($get_file_guid) ? $get_file_guid: '';
 		$get_file_name= isset($get_file_name) ? $get_file_name: '';
 		$file_types = '';
@@ -40,12 +40,32 @@ class SmackFieldFile
 
 		if(!empty($smack_field_value)){
 			global $wpdb;
+			if(is_array($smack_field_value)) {
+				$get_file_guid= [];
+				$get_file_name= [];
+				$get_file_title = [];
+				$get_file_path = [];
+				$get_filesize_kb = [];
+				//For repeater
+				foreach($smack_field_value as $repkey => $id){
+					if(is_numeric($id)) {
+					$get_file_guid[$repkey] = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $id");
+					$get_file_title[$repkey] = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $id");
+					$get_file_name[$repkey] = basename($get_file_guid[$repkey]);
+					$get_file_path[$repkey] = get_attached_file($id);
+					$get_file_size[$repkey] = filesize($get_file_path[$repkey]);
+					$get_filesize_kb[$repkey] = round($get_file_size[$repkey] / 1024) . ' KB';
+					}
+				}
+			}
+			else {
 			$get_file_guid = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $smack_field_value");
 			$get_file_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $smack_field_value");
 			$get_file_name = basename($get_file_guid);
 			$get_file_path = get_attached_file($smack_field_value);
 			$get_file_size = filesize($get_file_path);
 			$get_filesize_kb = round($get_file_size / 1024) . ' KB';
+			}
 		}
 	
 		$file_id = "tools-engine-" . $field['field_index'];

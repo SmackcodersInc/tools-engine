@@ -37,7 +37,6 @@ export default class FileComponent extends Component {
             // console.log('custom uploader', frame.state().get('selection').toJSON());
             //attachment = frame.state().get('selection').first().toJSON();
             var attachment = fileFrame.state().get('selection').toJSON();
-
             test.state.fileFieldData.file_title = attachment[0].title;
             test.state.fileFieldData.file_name = attachment[0].filename;
             test.state.fileFieldData.file_link = attachment[0].url;
@@ -83,7 +82,6 @@ export default class FileComponent extends Component {
     }
 
     render() {
-        {console.log("Inside file Field")}
 
         return(
 
