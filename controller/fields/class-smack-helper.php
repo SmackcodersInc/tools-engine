@@ -230,7 +230,6 @@ class SmackFieldHelper
 	}
 
 	public static function render_sub_fields($screen, $current_screen, $smack_field_name, $smack_field_label, $smack_field_value, $postID, $field, $page_type, $source){
-		
 		$field[] = isset($array['default_value']) ? $array['default_value'] : '';
 		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'url' || $field['type'] == 'colorpicker' || $field['type'] == 'range' || $field['type'] == 'radiobutton' || $field['type'] == 'truefalse' || $field['type'] == 'wysiwyg'){
 			if($current_screen->action == 'add'){
@@ -435,7 +434,7 @@ class SmackFieldHelper
 		if($field['type'] == 'wysiwyg'){
 			$field_result = self::$smackSiwygInst->render_siwyg_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
 		}
-		if($field['type']=='oembed'){
+		if($field['type']=='oEmbed'){
 			$field_result = self::$smackEmbedInst->render_embed_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $field['instructions'], $page_type, $source);
 		}
 		if($field['type'] == 'link'){
