@@ -24,6 +24,10 @@ class SmackThemeCode {
             $get_function_name = 'get_te_sub_field';
             $the_function_name =  'the_te_sub_field';
         }
+        elseif($source == 'repeater'){
+            $get_function_name = 'get_te_repsub_field';
+            $the_function_name =  'the_te_repsub_field';
+        }
         elseif($source == 'message'){
             $get_function_name = 'get_te_msg_field';
             $the_function_name =  'the_te_msg_field';
@@ -298,6 +302,20 @@ class SmackThemeCode {
                 $message_code .= "<?php // no rows found ?>\n";
                 $message_code .= "<?php endif; ?>";
                 $field_code[$get_field['post_title']] = $message_code;
+            }
+            if($get_content_details['type'] == 'repeater'){
+                $rep_code = '';
+                $rep_code .= "<?php if ( \Smackcoders\TOOLSENGINE\TEFunctions::check_rows('".$get_field['post_name']."') ) : ?>\n";
+
+                $final_result = self::$instance->smack_theme_code($get_field['ID'], 'repeater');
+                foreach($final_result as $final_value){
+                    $rep_code .=  "  ".$final_value['theme_code']."\n";
+                }
+            
+                $rep_code .= "<?php endif; ?>";
+                // $field_code[$get_field['post_excerpt']] = $group_code;
+                $field_code[$i]['theme_code_name'] = $get_field['post_title'];
+                $field_code[$i]['theme_code'] = $rep_code;
             }
 
             if($get_content_details['type'] == 'group'){

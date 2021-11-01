@@ -448,9 +448,7 @@ class Users{
 
         }
         if( $fieldGroup['style'] === 'default' )  {
-           // error_log(print_r(['test'=>$test],true),3,'/var/log/agal.log');
-            echo '<h2>' . $fieldGroup['title'] . '</h2>';
-
+           echo '<h2>' . $fieldGroup['title'] . '</h2>';
         }
         
         // render

@@ -126,6 +126,8 @@ class TEFunctions {
     }
 
     public function returnFieldValues($post_id, $field, $return_type, $source = null, $post_type = null){
+        
+        
         global $wpdb;
         
         if($source == 'basic'){
@@ -142,6 +144,33 @@ class TEFunctions {
                 $get_value = get_post_meta($post_id, 'wp-smack-'.$field, true);
             }
         }
+        elseif($source == 'repeater'){
+            
+            $group_id = $wpdb->get_var("SELECT post_parent FROM {$wpdb->prefix}posts WHERE post_name = '$field' AND post_type = 'smack-field' ");
+           
+            $get_group_name = $wpdb->get_var("SELECT post_excerpt FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'smack-field' ");
+            $temp = 'wp-smack-'.$get_group_name;
+            $get_rows = get_post_meta($post_id, $temp, true);
+            for($i = 0; $i < $get_rows; $i++){
+           
+            $field_meta_key = 'wp-smack-'. $get_group_name . '_' . $i . '_'. $field;
+            
+          
+            if($post_type == 'term'){
+                $get_value = get_term_meta($post_id, $field_meta_key, true);
+            }
+            elseif($post_type == 'user'){
+                $get_value = get_user_meta($post_id, $field_meta_key, true);
+            }
+            elseif($post_type == 'comment'){
+                $get_value = get_comment_meta($post_id, $field_meta_key, true);
+            }
+            else{
+                $get_value = get_post_meta($post_id, $field_meta_key, true);
+              
+        }
+        }
+    }
         elseif($source == 'group'){
             $group_id = $wpdb->get_var("SELECT post_parent FROM {$wpdb->prefix}posts WHERE post_name = '$field' AND post_type = 'smack-field' ");
             $get_group_name = $wpdb->get_var("SELECT post_excerpt FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'smack-field' ");
@@ -157,16 +186,22 @@ class TEFunctions {
                 $get_value = get_comment_meta($post_id, $field_meta_key, true);
             }
             else{
+               
+               
                 $get_value = get_post_meta($post_id, $field_meta_key, true);
+                
             }
         }
+        
         if(empty($get_value)){
             return;
         }
         $get_postcontent = $wpdb->get_var("SELECT post_content FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_excerpt = '$field' ");
         $get_content = unserialize($get_postcontent);
         $get_type = $get_content['type'];
+       
         if($get_type == 'textarea') {
+
             switch($get_content['textAreaNewLines']['label']) {
                 case 'Automatically add <br>' :
                     {
@@ -401,11 +436,14 @@ class TEFunctions {
             }
         }  
         return $get_value;
+        
     }
 
     public static function check_rows($group_name){
+       
         global $wpdb;
         $group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_excerpt = '$group_name' ");
+        
         $check_sub_fields = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $group_id ", ARRAY_A);
         
         if(!empty($check_sub_fields) && is_array($check_sub_fields)){
@@ -424,6 +462,14 @@ class TEFunctions {
         $result = self::$instance->returnFieldValues($post_id, $field_name, 'array', 'group', $post_type);
         return $result;
     }
+    public static function get_te_repsub_field($field_name, $post_id = null){
+        $get_post_id_type = self::$instance->get_post_id_type($post_id);
+        $post_id = $get_post_id_type['post_id'];
+        $post_type = $get_post_id_type['post_type'];
+      
+        $result = self::$instance->returnFieldValues($post_id, $field_name, 'array', 'repeater', $post_type);
+        return $result;
+    }
 
     public static function the_te_sub_field($fieldname, $post_id = null){
 
@@ -432,6 +478,21 @@ class TEFunctions {
         $post_type = $get_post_id_type['post_type'];
        
         $result = self::$instance->returnFieldValues($post_id, $fieldname, 'string', 'group', $post_type);
+        if(is_array($result)){
+            $result = implode(', ', $result);
+        }
+        echo $result;
+    }
+    public static function the_te_repsub_field($fieldname, $post_id = null){
+       
+        $get_post_id_type = self::$instance->get_post_id_type($post_id);
+        
+        $post_id = $get_post_id_type['post_id'];
+        
+        $post_type = $get_post_id_type['post_type'];
+        
+       
+        $result = self::$instance->returnFieldValues($post_id, $fieldname, 'string', 'repeater', $post_type);
         if(is_array($result)){
             $result = implode(', ', $result);
         }
