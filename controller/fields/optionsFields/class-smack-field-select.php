@@ -37,12 +37,36 @@ class SmackFieldSelect
 				$smack_field_value = explode("\n", $field['default_value']);
 			}
 		}
+		$field_array =array();
+		$field_arrays =array();
 		$temps = 0;
+		$tem = 0;
 		if(!empty($smack_field_value) && is_array($smack_field_value)){
+			
 			foreach($smack_field_value as $field_value){
-				$field_array[$temps]['label'] = $field_value;
-				$field_array[$temps]['value'] = $field_value;
-				$temps++;
+				$stemp =0;
+				if(!($field_value === null) && is_array($field_value)){
+					foreach($field_value as $value){
+						$field_arrays[$stemp]['label'] = $value;
+						$field_arrays[$stemp]['value'] = $value;
+						$stemp++;
+					}
+					$field_array[$tem]=$field_arrays;
+					$tem++;	
+				}
+				else if (strpos($field_value, 'label') !== false) {
+					$value = explode('"',$field_value);
+					$field_array[$temps]['label'] = $value[3];
+					$field_array[$temps]['value'] = $value[3];
+					$temps++;	
+				}
+	
+				else{
+				
+						$field_array[$temps]['label'] = $field_value;
+						$field_array[$temps]['value'] = $field_value;
+						$temps++;			
+				}
 			}
 		}
 //** Set the value for single select  */
