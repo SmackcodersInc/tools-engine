@@ -993,19 +993,17 @@ public static function renderFieldWrap( $field, $instruction = 'label' , $postID
 				$required_message = 'false';
 			}
 		}
-	
-		if($screen == 'user'){
+		if($page_type == 'user'){
 			global $user_id;
 			$smack_field_value = get_user_meta( $user_id, $smack_field_name, true );
 		}
-		elseif($screen == 'taxonomy'){
+		elseif($page_type == 'taxonomy'){
 			$get_term_id = explode('term_', $postID);
 			$smack_field_value = get_term_meta( $get_term_id[1], $smack_field_name, true );
 		}
 		else{
 			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
 		}	
-
 		self::$smackHelperInst->render_sub_fields($screen, $current_screen, $smack_field_name, $smack_field_label, $smack_field_value, $postID, $field, $page_type, 'via_post');
 		echo "</$inner_element>" . "\n";
 		echo "</$element>" . "\n";
