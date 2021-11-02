@@ -48,7 +48,6 @@ export default class OembedComponent extends Component {
     }
 
     render() {
-        {console.log("Inside Oembed Field", this.state.oembedFieldData.field_frame)}
         return(
             (this.state.oembedFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="url">

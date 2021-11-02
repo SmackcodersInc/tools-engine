@@ -25,6 +25,8 @@ import UserComponent from '../relationalComponents/userComponent.js';
 import MessageComponent from '../layoutComponents/messageComponent.js';
 import WysiwygComponent from '../contentComponents/wysiwygComponent.js';
 import FileComponent from '../contentComponents/fileComponent.js';
+import OembedComponent from '../contentComponents/oembedComponent.js';
+
 
 export default class RepeaterComponent extends Component {
     static contextType = AppContext;
@@ -117,7 +119,7 @@ export default class RepeaterComponent extends Component {
             (repeaterLabel.id.includes("tools-engine-innerrepeater-colorpicker-")) ? <ColorPickerComponent colorFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-message-")) ? <MessageComponent messageFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-file-")) ? <FileComponent fileFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
-
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-oEmbed-")) ? <OembedComponent oembedFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-wysiwyg-")) ? <WysiwygComponent/> :
 
             ""  
@@ -144,6 +146,9 @@ export default class RepeaterComponent extends Component {
                         testarray.file_size = repeaterData.file_size[repeaterArrayIndex];
                         testarray.file_title = repeaterData.file_title[repeaterArrayIndex];
                     }
+                    if(innerfield == 'oEmbed'){
+                        testarray.field_frame = repeaterData.field_frame[repeaterArrayIndex];
+                    }
                    testarray.field_value = value[repeaterArrayIndex];
                 }
                 else {
@@ -165,6 +170,9 @@ export default class RepeaterComponent extends Component {
                         testarray.file_size = '';
                         testarray.file_title = '';
                         testarray.file_types = '';
+                    }
+                    if(innerfield == 'oEmbed'){
+                        testarray.field_frame = '';
                     }
                     }
                     

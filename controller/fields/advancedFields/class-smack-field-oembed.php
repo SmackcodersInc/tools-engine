@@ -36,7 +36,16 @@ class SmackFieldEmbed
 
 		$smack_field_frame = '';
 		if(!empty($smack_field_value)){
-			$smack_field_frame = self::$instance->wp_oembed_get($smack_field_value, $oembed_width, $oembed_height);
+			if(!is_array($smack_field_value)){
+				$smack_field_frame = self::$instance->wp_oembed_get($smack_field_value, $oembed_width, $oembed_height);
+			}
+			else {
+				//For repeater
+				$smack_field_frame = [];
+				foreach($smack_field_value as $repkey => $url){
+					$smack_field_frame[$repkey] = self::$instance->wp_oembed_get($url, $oembed_width, $oembed_height);
+				}
+			}
 		}
 
         $oembed_field_array = array(
