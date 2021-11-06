@@ -24,6 +24,7 @@ export default class MessageComponent extends Component {
                 ]
             },
         ];
+        
     }
 
     async deleteCustomFields(deletedFieldIndex, fieldName){
@@ -117,7 +118,6 @@ export default class MessageComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -126,7 +126,7 @@ export default class MessageComponent extends Component {
     }      
 
 
-    render() {
+    render() {   
         return(
             (this.context.displayComponents[this.props.messageIndex] !== undefined)  ?
             <div className="row border rounded mx-auto my-auto" id="text">
@@ -270,13 +270,12 @@ export default class MessageComponent extends Component {
                                 className="form-control col-md-8"
                                 id="messagearea" 
                                 name="messagearea" rows="4" cols="25"
-                                value={ this.context.displayComponents[this.props.messageIndex]["messageArea"] }
+                                value = { this.context.displayComponents[this.props.messageIndex]["messageArea"] }
                                 onChange={(event)=>{ 
                                                     this.context.displayComponents[this.props.messageIndex]["messageArea"] = event.target.value; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents); 
                                                 }
-                                        } 
+                                        }                                         
                             /><br></br>
                         </div> 
                         <span>------------------Advanced </span>

@@ -44,7 +44,6 @@ class UltimateFields
    
 	
 	public static function updateField( $field, $specific = array(),$action, $i = null ) {
-	
 		$field = self::$instance->validateField( $field );
 		$field = wp_unslash( $field );        
 		$field = self::$groupInst->parseType( $field );
@@ -371,6 +370,10 @@ class UltimateFields
 		//added
 		if(isset($field['choices']) && !empty($field['choices'])){
 			$field['choices'] = str_replace('<br />', "\n", $field['choices']);
+		}
+
+		if(isset($field['message']) && !empty($field['message'])){
+			$field['message'] = str_replace('<br />', "\n", $field['message']);
 		}
 		
 		// update attributes

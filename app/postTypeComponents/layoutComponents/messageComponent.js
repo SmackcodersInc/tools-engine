@@ -1,4 +1,5 @@
 import React, { Component } from 'react';
+//import { stripDiacritics } from 'react-select/src/diacritics';
 import { AppContext } from '../../context.js';
 
 
@@ -20,15 +21,14 @@ export default class MessageComponent extends Component {
 
     returnHtml(){
         if(this.state.messageFieldData.field_escapehtml == 'true'){
-            return <p dangerouslySetInnerHTML={{__html: this.state.messageFieldData.field_value}}></p>;
+            return <div dangerouslySetInnerHTML={{__html: this.state.messageFieldData.field_value}}></div>;
         }
         else{
-            return <p>{this.state.messageFieldData.field_value}</p>;
+            return <div>{this.state.messageFieldData.field_value}</div>;
         }
     }
 
     render() {
-        {console.log("Inside Message Field")}
         return(
             <div className="tools-engine mb-3" id="message">
                 <label style={{fontWeight: "bold"}} for="text">{this.state.messageFieldData.field_label}</label><br></br>                

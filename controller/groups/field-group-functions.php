@@ -115,10 +115,12 @@ class FieldGroup
 		}
 		
 		//check for empty field name and group name
+
 		if( !empty(wp_kses_post($_POST['ultimate_smack_fields']) )) {
 			$fields = wp_kses_post($_POST['ultimate_smack_fields']);
 			$field = str_replace( "\\", "", $fields );
 			$field = json_decode( $field, true );
+			
 			$missing_array = [];
 			foreach($field as $field_key => $field_value){
 				foreach($field_value as $field_per_value){
@@ -207,12 +209,11 @@ class FieldGroup
 		$Id = $grp['ID'];
 	   
 		$required_fields = [];
+
 		if( !empty(wp_kses_post($_POST['ultimate_smack_fields']) )) {
-			
 			$fields = wp_kses_post($_POST['ultimate_smack_fields']);
 			$field = str_replace( "\\", "", $fields );
 			$field = json_decode( $field, true );
-		
 			$key=str_replace("\\","",sanitize_text_field($_POST['key']));
 			$key=json_decode($key,true);
 
@@ -246,12 +247,14 @@ class FieldGroup
 						$newArray['choices'] = self::$instance->remove_duplicateChoice($newArray['choices']);
 					}
 					$field1=self::$fieldInst->updateField( $newArray, $specific ,$action, $i);	
-				
+					
 					if(!empty($field1['required'])){
 						array_push($required_fields,  'wp-smack-'. $field1['_name']);
 					}	
 				}
 			}	
+			
+			
 		}
 		
 		// $check_for_existing_required_fields = get_option('wp_smack_required_fields');
@@ -260,6 +263,7 @@ class FieldGroup
 		$field_grp_array = [];
 		$field_grp_array['title'] = $grp['title'];
 		$fields=self::$fieldInst->getFields($grp['ID']);
+		
 		if(!empty($fields))
 		{
 			$result['success']=true;
@@ -274,7 +278,6 @@ class FieldGroup
 
 			
 		}
-	
 		$result['field_group_name'] = $grp['title'];
 		$url=admin_url('post.php?post=' . $grp['ID'] . '&action=edit');
 		if($grp['title']){
@@ -286,6 +289,7 @@ class FieldGroup
 	   	//if($field1['parent']==$grp['ID']){
 			$result['fields']=$fields;
 	  	// }  
+		  
 	   
 
 		if(sanitize_text_field($_POST['type_rule']) == 'advanced'){
@@ -310,7 +314,6 @@ class FieldGroup
 	   	$result['location']=$grp['location'];
 		$result['url']=$url;	
 		$result['code'] = self::$themeCodeInst->smack_theme_code($grp['ID']);
-	
 		echo wp_json_encode($result);
 		wp_die();			
 	}
