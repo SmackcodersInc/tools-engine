@@ -493,7 +493,7 @@ export default class FileComponent extends Component {
                                                 }
                                     >
                                     </input>
-                                    <label className="ml-1">MB</label><br></br>
+                                    <label className="ml-1">KB</label><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Maximum</b></label><br></br>
@@ -511,7 +511,7 @@ export default class FileComponent extends Component {
                                                 }
                                     >
                                     </input>
-                                    <label className="ml-1">MB</label><br></br>
+                                    <label className="ml-1">KB</label><br></br>
                             </div> 
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="filefiletype"><b>Allowed file types</b></label>
