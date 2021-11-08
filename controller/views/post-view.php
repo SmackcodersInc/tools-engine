@@ -857,10 +857,10 @@ class PostView
 		$id = $metabox['id'];
 		$field_group = $metabox['args']['field_group'];
 		$fields = self::$ultimatefield->getFields( $field_group );	
-		self::$instance->renderFields( $fields, $post->ID, 'div', 'label','user' );
+		self::$instance->renderFields( $fields, $post->ID, 'div', 'label');
 	}
 	
-	public static function renderFields( $fields, $post_id = 0, $el = 'div', $instruction = 'label', $type = 'user', $screen = null ) {
+	public static function renderFields( $fields, $post_id = 0, $el = 'div', $instruction = 'label', $screen = null ) {
 	
 		if( is_array($post_id) ) {
 			$args = func_get_args();
@@ -882,14 +882,14 @@ class PostView
 			</div>
 			<?php
 			foreach( $fields as $field ) { 
-				self::$instance->renderFieldWrap( $field, $instruction, $post_id, $screen, $el );
+				self::$instance->renderFieldWrap( $field, $el, $instruction, $post_id, $screen );
 			}
 		}
 		do_action( 'smack/render_fields', $fields, $post_id );
 	//}
 }
 
-public static function renderFieldWrap( $field, $instruction = 'label' , $postID, $screen, $element = 'div') {
+public static function renderFieldWrap( $field, $element = 'div', $instruction = 'label' , $postID, $screen) {
 	
 		?><div id="wp-ultimate-test-div"></div><?php
 		$field = self::$ultimatefield->validateField( $field );
@@ -1039,12 +1039,6 @@ public static function renderFieldWrap( $field, $instruction = 'label' , $postID
 
 	public function checkRequiredFields(){
 		if(!empty($_POST)) {
-			?>
-			echo '<script>alert("Welcome to Geeks for Geeks")</script>';
-			<?php
-			$message = '<h2>' .'Validation failed' . '</h2>';
-			$message .= '<ul>';
-			$message .= '</ul>';
 			$get_required_fields = get_option('wp_smack_required_fields');
 		
 			for($i =0; $i < sizeof($get_required_fields); $i++) {
