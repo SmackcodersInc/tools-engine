@@ -49,7 +49,7 @@ class Attachments {
 				
 		// actions
 		if(self::$userInst->isScreen('upload') ) {
-			add_action('admin_footer', array(self::$instance, 'admin_footer'), 0);
+			//add_action('admin_footer', array(self::$instance, 'admin_footer'), 0);
 		}
 	}
 

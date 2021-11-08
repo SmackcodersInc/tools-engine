@@ -29,7 +29,9 @@ export default class FileComponent extends Component {
             },
             multiple: false, // Set to true to allow multiple files to be selected  
             library: {
-                type: test.state.fileFieldData.file_types
+                //type: test.state.fileFieldData.file_types
+                type: test.state.fileFieldData.file_types.map((excludeTypes) => { return excludeTypes }),
+                post__not_in: test.state.fileFieldData.file_sizes.map((excludeIds) => { return excludeIds }),
             },
         })
 
