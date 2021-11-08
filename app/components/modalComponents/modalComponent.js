@@ -2022,6 +2022,9 @@ export default class ModalComponent extends Component {
                 this.setState({showModal: false});
                 window.location.reload();
             }
+            else {
+                alert(response.data.message);
+            }
         }
         catch(e) {
             console.log("Exception", e);

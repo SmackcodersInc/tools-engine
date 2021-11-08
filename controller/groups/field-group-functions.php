@@ -120,52 +120,14 @@ class FieldGroup
 			$fields = wp_kses_post($_POST['ultimate_smack_fields']);
 			$field = str_replace( "\\", "", $fields );
 			$field = json_decode( $field, true );
-			
-			$missing_array = [];
-			foreach($field as $field_key => $field_value){
-				foreach($field_value as $field_per_value){
-					if(empty($field_per_value[3]['label'])){
-						array_push($missing_array, $field_per_value[5]['type']);
-					}
-
-			/** For Repeater Field */		
-					if($field_per_value[5]['type'] == 'repeater') {
-						if(!empty($field_per_value[8]['sub_fields'])){
-							foreach($field_per_value[8]['sub_fields'] as $sub_index => $sub_data){
-								foreach($sub_data as $key => $field_data){
-									if(empty($field_data[3]['label'])){
-										$rep_missing = 'rep_'. $field_data[5]['type'];
-										array_push($missing_array,$rep_missing);
-									}
-								}
-							}
-						}
-					}
-					/** For Group Field */		
-						if($field_per_value[5]['type'] == 'group') {
-							if(!empty($field_per_value[8]['sub_fields'])){
-								foreach($field_per_value[8]['sub_fields'] as $sub_index => $sub_data){
-									foreach($sub_data as $key => $field_data){
-										if(empty($field_data[3]['label'])){
-											$gp_missing = 'gp_'. $field_data[5]['type'];
-											array_push($missing_array,$gp_missing);
-										}
-									}
-								}
-							}
-						}
-				}
-		    }
-			
-			if(!empty($missing_array[0])){
-				$missing_fields = implode(',', $missing_array);
-				$missing_field = rtrim($missing_fields, ',');
+			$check_fdlabel = self::$instance->CheckFieldLabelisempty($field);
+			if($check_fdlabel != 'Not Empty'){
 				$response['success'] = false;
-				$response['message'] = "Field name is mandatory for ". $missing_field . " field";
+				$response['message'] = $check_fdlabel;
 				echo wp_json_encode($response);
 				wp_die();	
 			}
-
+			
 			if(empty($_POST['field_group_name'])){
 				$response['success'] = false;
 				$response['message'] = "Group name is mandatory";
@@ -607,6 +569,13 @@ class FieldGroup
 			$fields = ($_POST['ultimate_smack_fields']);
 			$field = str_replace( "\\", "", $fields );
 			$field = json_decode( $field, true );
+			$check_fdlabel = self::$instance->CheckFieldLabelisempty($field);
+			if($check_fdlabel != 'Not Empty'){
+				$response['success'] = false;
+				$response['message'] = $check_fdlabel;
+				echo wp_json_encode($response);
+				wp_die();	
+			}
 		
 			// $key=str_replace("\\","",sanitize_text_field($_POST['key']));
 			// $key=json_decode($key,true);
@@ -760,4 +729,53 @@ class FieldGroup
 		echo wp_json_encode($result);
 		wp_die();
 	}
+
+	public static function CheckFieldLabelisempty($field){
+		$missing_array = [];
+			foreach($field as $field_key => $field_value){
+				foreach($field_value as $field_per_value){
+					if(empty($field_per_value[3]['label'])){
+						array_push($missing_array, $field_per_value[5]['type']);
+					}
+
+			/** For Repeater Field */		
+					if($field_per_value[5]['type'] == 'repeater') {
+						if(!empty($field_per_value[8]['sub_fields'])){
+							foreach($field_per_value[8]['sub_fields'] as $sub_index => $sub_data){
+								foreach($sub_data as $key => $field_data){
+									if(empty($field_data[3]['label'])){
+										$rep_missing = 'rep_'. $field_data[5]['type'];
+										array_push($missing_array,$rep_missing);
+									}
+								}
+							}
+						}
+					}
+					/** For Group Field */		
+						if($field_per_value[5]['type'] == 'group') {
+							if(!empty($field_per_value[8]['sub_fields'])){
+								foreach($field_per_value[8]['sub_fields'] as $sub_index => $sub_data){
+									foreach($sub_data as $key => $field_data){
+										if(empty($field_data[3]['label'])){
+											$gp_missing = 'gp_'. $field_data[5]['type'];
+											array_push($missing_array,$gp_missing);
+										}
+									}
+								}
+							}
+						}
+				}
+		    }
+			
+			if(!empty($missing_array[0])){
+				$missing_fields = implode(',', $missing_array);
+				$missing_field = rtrim($missing_fields, ',');
+				$response = "Field Label is mandatory for ". $missing_field . " field";	
+			}
+			else {
+				$response = 'Not Empty';
+			}
+			return $response;
+	}
+	
 }
