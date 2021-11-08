@@ -129,7 +129,6 @@ export default class TextFieldComponent extends Component {
         return( 
             (this.context.displayComponents[this.props.textFieldIndex] !== undefined)  ?  
                 <div className="row border rounded mx-auto my-auto nopadding" id="text">
-                    {console.log("Group Field", this.context.displayComponents[this.props.groupFieldIndex])}            
                     <div className="col-md-10 float-left nopadding"
                             style={{cursor: "pointer"}}
                             onClick={(event)=>{ 

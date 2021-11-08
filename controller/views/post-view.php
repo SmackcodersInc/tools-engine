@@ -875,9 +875,11 @@ class PostView
 			$group_div = "tools-engine-add-group-fields-" . $fields[0]['parent'];
 			$group_id = $fields[0]['parent'];
 			$group_name = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'tools-engine' ");
+			$group_postname = $wpdb->get_var("SELECT post_name FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'tools-engine' ");
 			?><div 
 				id="<?php echo $group_div ?>" 
 				data-id="<?php echo $group_id ?>"
+				data-postname="<?php echo $group_postname ?>"
 				data-name="<?php echo $group_name ?>" >
 			</div>
 			<?php

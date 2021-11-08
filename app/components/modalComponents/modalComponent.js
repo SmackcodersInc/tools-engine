@@ -126,6 +126,7 @@ export default class ModalComponent extends Component {
                 firstData: [],
                 groupId: this.props.groupId,
                 groupName: this.props.groupName,
+                groupPostName: this.props.groupPostName,
                 showModal: false,
                 showBasicFields: true,
                 showAdvancedFields: false,
@@ -573,7 +574,9 @@ export default class ModalComponent extends Component {
                 console.log("Context Display Components", this.context.displayComponents);
                 this.context.setFieldGroupFields(response.data.fields);
                 this.context.addNewFieldGroupName = this.state.groupName;
+                this.context.addNewFieldGroupPostName = this.state.groupPostName;
                 this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName);
+                this.context.setAddNewFieldGroupPostName(this.context.addNewFieldGroupPostName);
                 if(this.context.displayComponents.length  == 0) {
                     for(var i=0; i<response.data.fields.length; i++) {
                         console.log('data type', response.data.fields[i].type);
@@ -2025,6 +2028,7 @@ export default class ModalComponent extends Component {
             else {
                 alert(response.data.message);
             }
+                
         }
         catch(e) {
             console.log("Exception", e);

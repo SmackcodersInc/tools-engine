@@ -91,6 +91,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <AppProvider>
                         <ModalComponent 
                             groupId={document.getElementById(divTagNames[i].id).getAttribute('data-id')}
+                            groupPostName={document.getElementById(divTagNames[i].id).getAttribute('data-postname')}
                             groupName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
                         />
                     </AppProvider>
