@@ -297,12 +297,9 @@ class Admin
 		
 	
 		if($this->pluginScreenHookSuffix == $screen->id || in_array($screen->id, $acceptable_screens_arr) ){
-			wp_register_script(self::$plugin->getPluginSlug() . 'jquery-ui-js', plugins_url('assets/js/deps/jquery-ui.min.js', __FILE__), array('jquery'));
-        	wp_enqueue_script(self::$plugin->getPluginSlug() . 'jquery-ui-js');
 			wp_register_script(self::$plugin->getPluginSlug() . 'smack_react_script', plugins_url('assets/js/tools-engine.js', __FILE__), array('jquery'));
         	wp_enqueue_script(self::$plugin->getPluginSlug() . 'smack_react_script');
 			wp_enqueue_style(self::$plugin->getPluginSlug().'boostrap-css', plugins_url( 'assets/css/bootstrap.min.css',__FILE__));
-			wp_enqueue_script(self::$plugin->getPluginSlug().'bootstrap',plugins_url( 'assets/js/deps/bootstrap.min.js', __FILE__), array( 'jquery' ),'',true );
 			wp_enqueue_style(self::$plugin->getPluginSlug() . 'font-awesome-css', plugins_url('assets/css/font-awesome.min.css', __FILE__));
 			wp_enqueue_style(self::$plugin->getPluginSlug() . 'ultimate-fields-css', plugins_url('assets/css/ultimate_fields.css', __FILE__));
 			wp_enqueue_style(self::$plugin->getPluginSlug() . 'react-datepicker-css', plugins_url('assets/css/react-datepicker.css', __FILE__));
