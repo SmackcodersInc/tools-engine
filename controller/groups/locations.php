@@ -544,8 +544,13 @@ class LocationRule
 	public function basicRulePosttype($args = array()){
 		$posttypelabel = self::$instance->getAllPostTypes($args);
 		foreach($posttypelabel as $sKey => $sValue){
+			if($sValue == 'Post'){
+				$labelName[] = array('label' => $sValue,
+				'selected' => true);
+				continue;
+			}
 			$labelName[] = array('label' => $sValue,
-				'selected' => false			
+				'selected' => false		
 			);
 		}
 		echo wp_json_encode($labelName);
