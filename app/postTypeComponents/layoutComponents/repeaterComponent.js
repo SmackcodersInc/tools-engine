@@ -128,6 +128,7 @@ export default class RepeaterComponent extends Component {
 
     resultFunction(repeaterData, repeaterIndex, repeaterArrayIndex){
         var testarray = {};
+        var choices = [];
         testarray = JSON.parse(this.props.repeatFieldFields)[repeaterIndex].data_params;
         testarray.field_name = testarray.field_name + "__" + repeaterArrayIndex;
         var value = this.state.repeatFieldFields[repeaterIndex].data_params.field_value;
@@ -140,6 +141,13 @@ export default class RepeaterComponent extends Component {
         if(Array.isArray(value)) {
             if(value.length) {
                 if(value[repeaterArrayIndex] !== undefined) {
+                    if(innerfield == 'buttongroup'){
+                        choices = repeaterData.field_params;
+                        choices.map((lists) => 
+                        value[repeaterArrayIndex] == lists['label'] ? lists['selected'] = true :
+                        lists['selected'] = false);
+                        testarray.field_params = repeaterData.field_params;
+                    }
                     if(innerfield == 'file'){
                         testarray.file_name = repeaterData.file_name[repeaterArrayIndex];
                         testarray.file_link = repeaterData.file_link[repeaterArrayIndex];
