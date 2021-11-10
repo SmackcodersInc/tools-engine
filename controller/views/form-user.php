@@ -438,12 +438,19 @@ class Users{
     }
 
     public function displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields){
-        $test = $fieldGroup['location'][0]['users'];
+        $location = $fieldGroup['location'];
+        $test = [];
+        foreach($location as $key => $type){
+            if(array_key_exists('users',$type)){
+                $test = $location[$key]['users'];
+            }
+        }
+        //$test = $fieldGroup['location'][0]['users'];
         foreach ($test as $tkey=> $tval){
             $val = $tval['selected'];
             if ($val == ' ' )
             {
-                return true;
+               // return true;
             }
 
         }
