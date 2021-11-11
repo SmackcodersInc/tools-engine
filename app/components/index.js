@@ -637,7 +637,7 @@ export default class Index extends Component {
                 config: { headers: { 'Content-Type': 'multipart/form-data' } }
             });
             
-            if(response.status === 200) {
+            if(response.status === 200) {                
                 (response.data.active) === "Draft" ?
                     this.context.setActiveField({"label" : "Draft", "value": "Draft"}) :
                     this.context.setActiveField({"label" : "Publish", "value": "Publish"})
@@ -1324,7 +1324,7 @@ export default class Index extends Component {
                             // this.context.displayComponents[i]["dateTimePickerWeekStartsOn"] = response.data.fields[i].week_starts_on;
                             // this.context.displayComponents[i]["dateTimePickerConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["dateTimePickerWrapperAttiributes"] = response.data.fields[i].wrapper;
-                            this.context.setDisplayComponents(this.context.displayComponents);
+                            this.context.setDisplayComponents(this.context.displayComponents);                        
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("datetimepicker").click();
                         }

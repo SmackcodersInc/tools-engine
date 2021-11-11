@@ -129,43 +129,31 @@ export default class DateTimePickerComponent extends Component {
 
     componentDidMount(){
         if(this.context.displayComponents[this.props.dateTimePickerIndex] !== undefined) {
-            if(this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimeValueBoth"] == undefined){
-                this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimeValueBoth"] = true;
-                this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimeValueDate"] = false;
-                this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimeValueTime"] = false;  
-
+            if(this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerDisplayType"] == undefined){
                 this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerDisplayType"] = [ 
-                    {"date": this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimeValueDate"]}, 
-                    {"time": this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimeValueTime"]},
-                    {"both": this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimeValueBoth"]} 
-                ]; 
-                this.context.setDisplayComponents(this.context.displayComponents);
+                    {"date": true},
+                    {"time": false},
+                    {"both": false}
+                ];
             }
+            this.context.setDisplayComponents(this.context.displayComponents);
         }
         else if(this.context.displayComponents[this.props.groupFieldIndex] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length > 0) {
-            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["dateTimeValueBoth"] == undefined){
-                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["dateTimeValueBoth"] = true;
-                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["dateTimeValueDate"] = false;
-                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["dateTimeValueTime"] = false;  
-
+            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["dateTimePickerDisplayType"] == undefined){
                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["dateTimePickerDisplayType"] = [ 
-                    {"date": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["dateTimeValueDate"]}, 
-                    {"time": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["dateTimeValueTime"]},
-                    {"both": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["dateTimeValueBoth"]} 
+                    {"date": true},
+                    {"time": false},
+                    {"both": false}
                 ]; 
                 this.context.setDisplayComponents(this.context.displayComponents);
             }
         }
         else if(this.context.displayComponents[this.props.repeaterFieldIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length > 0) {
             if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["dateTimeValueBoth"] == undefined){
-                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["dateTimeValueBoth"] = true;
-                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["dateTimeValueDate"] = false;
-                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["dateTimeValueTime"] = false;  
-        
                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["dateTimePickerDisplayType"] = [ 
-                    {"date": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["dateTimeValueDate"]}, 
-                    {"time": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["dateTimeValueTime"]},
-                    {"both": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["dateTimeValueBoth"]} 
+                    {"date": true}, 
+                    {"time": false},
+                    {"both": false} 
                 ]; 
                 this.context.setDisplayComponents(this.context.displayComponents);
             }
@@ -1649,7 +1637,7 @@ export default class DateTimePickerComponent extends Component {
                                                     id="datepickerdmydisplayformat" 
                                                     value="datepickerdmydisplayformat"
                                                     //checked={this.context.displayComponents[this.props.dateTimePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"]} 
-                                                    checked={(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"]) || (this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerDateMonthYearDisplayFormat"] === "d/m/y")}
+                                                    checked={(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"]) || (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["dateTimePickerDateMonthYearDisplayFormat"] === "d/m/y")}
                                                     onClick={(event)=>{ 
                                                                         if(event.target.checked) {
                                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["dateTimePickerDateMonthYearDisplayFormat"] = "d/m/y"; 
@@ -2083,7 +2071,7 @@ export default class DateTimePickerComponent extends Component {
                                                     id="datepickerdmydisplayformat" 
                                                     value="datepickerdmydisplayformat"
                                                     //checked={this.context.displayComponents[this.props.dateTimePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"]} 
-                                                    checked={(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"]) || (this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerDateMonthYearDisplayFormat"] === "d/m/y")}
+                                                    checked={(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"]) || (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["dateTimePickerDateMonthYearDisplayFormat"] === "d/m/y")}
                                                     onClick={(event)=>{ 
                                                                         if(event.target.checked) {
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["dateTimePickerDateMonthYearDisplayFormat"] = "d/m/y"; 

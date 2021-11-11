@@ -1611,7 +1611,6 @@ export default class SettingsIndex extends Component {
     
      
     async publish() {
-        console.log("Inside Settings Section");
         this.setState({ loading : true });
         var ref = window.location.href;        
        // var page = this.parseQueryString("?", ref);
@@ -3187,7 +3186,7 @@ export default class SettingsIndex extends Component {
                 config: { headers: { 'Content-Type': 'multipart/form-data' } }
             });
             this.setState({ loading : false });
-            if(response.status === 200 && response.data.success) {
+            if(response.status === 200 && response.data.success) {                
                 for(var i=0; i<response.data.fields.length; i++) {
                     this.context.fieldIdArray[i] = response.data.fields[i].ID
                 }
