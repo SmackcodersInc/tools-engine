@@ -49,7 +49,7 @@ class Attachments {
 				
 		// actions
 		if(self::$userInst->isScreen('upload') ) {
-			//add_action('admin_footer', array(self::$instance, 'admin_footer'), 0);
+			add_action('admin_footer', array(self::$instance, 'admin_footer'), 0);
 		}
 	}
 
@@ -77,7 +77,7 @@ class Attachments {
 				if(!$fieldGroup['active']){
 					continue;
 				}
-			
+				elseif($fieldGroup['type_rule'] == 'advanced'){
 				foreach($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues){
 
 					$posttypes = $fieldGroupValues[0]['param'];
@@ -98,6 +98,7 @@ class Attachments {
 						}
 					}
 				}
+			}
 			}
 			
 			// close

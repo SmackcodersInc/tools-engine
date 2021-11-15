@@ -26,7 +26,8 @@ import MessageComponent from '../layoutComponents/messageComponent.js';
 import WysiwygComponent from '../contentComponents/wysiwygComponent.js';
 import FileComponent from '../contentComponents/fileComponent.js';
 import OembedComponent from '../contentComponents/oembedComponent.js';
-
+import ImageComponent from '../contentComponents/imageComponent.js';
+import GalleryComponent from '../contentComponents/galleryComponent.js';
 
 export default class RepeaterComponent extends Component {
     static contextType = AppContext;
@@ -121,6 +122,8 @@ export default class RepeaterComponent extends Component {
             (repeaterLabel.id.includes("tools-engine-innerrepeater-file-")) ? <FileComponent fileFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-oEmbed-")) ? <OembedComponent oembedFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-wysiwyg-")) ? <WysiwygComponent wysiwygFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-image-")) ? <ImageComponent imageFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-gallery-")) ? <GalleryComponent galleryFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
 
             ""  
         )
