@@ -128,9 +128,9 @@ export default class DateTimePickerComponent extends Component {
         if(this.context.displayComponents[this.props.dateTimePickerIndex] !== undefined) {
             if(this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerDisplayType"] == undefined){
                 this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerDisplayType"] = [ 
-                    {"date": true},
+                    {"date": false},
                     {"time": false},
-                    {"both": false}
+                    {"both": true}
                 ];
             }
             if(this.context.displayComponents[this.props.dateTimePickerIndex]["flagDateTimePicker"] == undefined){
@@ -143,9 +143,9 @@ export default class DateTimePickerComponent extends Component {
         else if(this.context.displayComponents[this.props.groupFieldIndex] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length > 0) {
             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["dateTimePickerDisplayType"] == undefined){
                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["dateTimePickerDisplayType"] = [ 
-                    {"date": true},
+                    {"date": false},
                     {"time": false},
-                    {"both": false}
+                    {"both": true}
                 ]; 
             }
             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["flagDateTimePicker"] == undefined){
@@ -155,12 +155,13 @@ export default class DateTimePickerComponent extends Component {
             }
             this.context.setDisplayComponents(this.context.displayComponents);
         }
-        else if(this.context.displayComponents[this.props.repeaterFieldIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length > 0) {
+        else if(this.context.displayComponents[this.props.repeaterFieldIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] !== undefined && 
+        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length > 0) {
             if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["dateTimeValueBoth"] == undefined){
                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["dateTimePickerDisplayType"] = [ 
-                    {"date": true}, 
+                    {"date": false}, 
                     {"time": false},
-                    {"both": false} 
+                    {"both": true} 
                 ]; 
             }
             if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["flagDateTimePicker"] == undefined){
