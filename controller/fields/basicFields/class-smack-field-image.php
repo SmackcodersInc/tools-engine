@@ -25,7 +25,6 @@ class SmackFieldImage
 	}
 
 	public function render_image_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type,$source){
-
 		global $wpdb;
 		$default_allowed_file_type = array();
 		$default_allowed_file_type[0]["label"] = 'jpg|jpeg|jpe';
@@ -36,9 +35,14 @@ class SmackFieldImage
 		$default_allowed_file_type[2]["value"]= 'image/gif';
 		if(!empty($smack_field_value)){
 			if(is_array($smack_field_value)){
-				for($i=0;$i<$smack_field_value[$i];$i++)
+				foreach($smack_field_value as $repkey => $value)
 				{	
-					$get_image_url = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $smack_field_value[$i]");	
+					if(!empty($value)){
+						$get_image_url[$repkey] = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $value");	
+					}
+					else {
+						$get_image_url[$repkey] = '';
+					}
 				}		
 			}
 			else{
@@ -109,6 +113,7 @@ class SmackFieldImage
 			'file_types' => $image_file_types,
 			'field_pagetype' => $page_type,
 		);
+		
 		if($source == 'via_group'){
 			return $image_field_array;
 		}

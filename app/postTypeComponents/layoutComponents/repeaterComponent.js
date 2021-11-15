@@ -132,6 +132,7 @@ export default class RepeaterComponent extends Component {
     resultFunction(repeaterData, repeaterIndex, repeaterArrayIndex){
         var testarray = {};
         var choices = [];
+        var url = [];
         testarray = JSON.parse(this.props.repeatFieldFields)[repeaterIndex].data_params;
         testarray.field_name = testarray.field_name + "__" + repeaterArrayIndex;
         var value = this.state.repeatFieldFields[repeaterIndex].data_params.field_value;
@@ -144,6 +145,12 @@ export default class RepeaterComponent extends Component {
         if(Array.isArray(value)) {
             if(value.length) {
                 if(value[repeaterArrayIndex] !== undefined) {
+                    if(innerfield == 'image') {
+                        url = this.state.repeatFieldFields[repeaterIndex].data_params.field_url;
+                        if(url.length){
+                            testarray.field_url = url[repeaterArrayIndex];
+                        }
+                    }
                     if(innerfield == 'buttongroup'){
                         choices = repeaterData.field_params;
                         choices.map((lists) => 
