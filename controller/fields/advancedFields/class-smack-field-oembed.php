@@ -28,9 +28,8 @@ class SmackFieldEmbed
 	}
 
 	public function render_embed_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
-		$source= isset($source) ? $source: '';
 		$oembed_width = isset($field['embed_size'][0]['width']) ? $field['embed_size'][0]['width'] : 640;
-		$oembed_height = isset($field['embed_size'][0]['height']) ? $field['embed_size'][0]['height'] : 320;
+		$oembed_height = isset($field['embed_size'][1]['height']) ? $field['embed_size'][1]['height'] : 320;
 		
 		$oembed_id = "tools-engine-" . $field['field_index'];
 
@@ -73,10 +72,13 @@ class SmackFieldEmbed
 
 	public static function wp_oembed_get( $url = '', $width = 0, $height = 0 ) {	
 		$embed = '';
-		$res = array(
-			'width'		=> $width,
-			'height'	=> $height
-		);
+		$res = [];
+		if($width != 0) {
+			$res['width'] = $width;
+		}
+		if($height != 0) {
+			$res['height'] = $height;
+		}
 		
 		// get emebed
 		$embed = @wp_oembed_get( $url, $res );
