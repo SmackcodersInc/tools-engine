@@ -941,6 +941,10 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["oembedInstructions"] = response.data.fields[i].instructions;
                             this.context.displayComponents[i]["oEmbedRequired"] = response.data.fields[i].required;
                             this.context.displayComponents[i]["embedSize"] = response.data.fields[i].embed_size;
+                            if(response.data.fields[i].embed_size !== undefined && response.data.fields[i].embed_size.length > 0) {
+                                this.context.displayComponents[i]["embedWidth"] = response.data.fields[i].embed_size[0].width;
+                                this.context.displayComponents[i]["embedHeight"] = response.data.fields[i].embed_size[1].height;
+                            }
                             // this.context.displayComponents[i]["oembedConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
