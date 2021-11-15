@@ -1310,11 +1310,9 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["dateTimePickerRequired"] = response.data.fields[i].required; 
                             this.context.displayComponents[i]["dateTimePickerInstructions"] = response.data.fields[i].instructions; 
                             this.context.displayComponents[i]["dateTimePickerDisplayType"] = response.data.fields[i].display_type; 
-                            
-                            this.context.setDatePicker(response.data.fields[i].display_type[0].date);
-                            this.context.setTimePicker(response.data.fields[i].display_type[1].time);
-                            this.context.setDateTimePicker(response.data.fields[i].display_type[2].both);
-
+                            this.context.displayComponents[i]["flagDatePicker"] = response.data.fields[i].display_type[0].date;
+                            this.context.displayComponents[i]["flagTimePicker"] = response.data.fields[i].display_type[1].time;
+                            this.context.displayComponents[i]["flagDateTimePicker"] = response.data.fields[i].display_type[2].both;
                             this.context.displayComponents[i]["dateTimeValueDate"] = response.data.fields[i].display_type[0].date; 
                             this.context.displayComponents[i]["dateTimeValueTime"] = response.data.fields[i].display_type[1].time; 
                             this.context.displayComponents[i]["dateTimeValueBoth"] = response.data.fields[i].display_type[2].both; 
@@ -2014,11 +2012,10 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerRequired"] = response.data.fields[i].sub_fields[j].required; 
                                         this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
                                         this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerDisplayType"] = response.data.fields[i].sub_fields[j].display_type; 
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagDatePicker"] = response.data.fields[i].sub_fields[j].display_type[0].date;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagTimePicker"] = response.data.fields[i].sub_fields[j].display_type[1].time;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagDateTimePicker"] = response.data.fields[i].sub_fields[j].display_type[2].both;
                                         
-                                        this.context.setDatePicker(response.data.fields[i].sub_fields[j].display_type[0].date);
-                                        this.context.setTimePicker(response.data.fields[i].sub_fields[j].display_type[1].time);
-                                        this.context.setDateTimePicker(response.data.fields[i].sub_fields[j].display_type[2].both);
-            
                                         this.context.displayComponents[i]["groupSubGroups"][j]["dateTimeValueDate"] = response.data.fields[i].sub_fields[j].display_type[0].date; 
                                         this.context.displayComponents[i]["groupSubGroups"][j]["dateTimeValueTime"] = response.data.fields[i].sub_fields[j].display_type[1].time; 
                                         this.context.displayComponents[i]["groupSubGroups"][j]["dateTimeValueBoth"] = response.data.fields[i].sub_fields[j].display_type[2].both; 
@@ -2747,10 +2744,9 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimePickerRequired"] = response.data.fields[i].sub_fields[j].required; 
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimePickerInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimePickerDisplayType"] = response.data.fields[i].sub_fields[j].display_type; 
-                                        
-                                        this.context.setDatePicker(response.data.fields[i].sub_fields[j].display_type[0].date);
-                                        this.context.setTimePicker(response.data.fields[i].sub_fields[j].display_type[1].time);
-                                        this.context.setDateTimePicker(response.data.fields[i].sub_fields[j].display_type[2].both);
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["flagDatePicker"] = response.data.fields[i].sub_fields[j].display_type[0].date;
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["flagTimePicker"] = response.data.fields[i].sub_fields[j].display_type[1].time;
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["flagDateTimePicker"] = response.data.fields[i].sub_fields[j].display_type[2].both;                                    
                             
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimeValueDate"] = response.data.fields[i].sub_fields[j].display_type[0].date; 
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["dateTimeValueTime"] = response.data.fields[i].sub_fields[j].display_type[1].time; 
