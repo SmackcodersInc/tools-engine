@@ -145,6 +145,12 @@ export default class RepeaterComponent extends Component {
         if(Array.isArray(value)) {
             if(value.length) {
                 if(value[repeaterArrayIndex] !== undefined) {
+                    if(innerfield == 'gallery') {
+                        url = this.state.repeatFieldFields[repeaterIndex].data_params.image_source;
+                        if(url.length) {
+                            testarray.image_source = url[repeaterArrayIndex];
+                        }
+                    }
                     if(innerfield == 'image') {
                         url = this.state.repeatFieldFields[repeaterIndex].data_params.field_url;
                         if(url.length){
@@ -181,6 +187,7 @@ export default class RepeaterComponent extends Component {
                     }
                     }
                     else {
+                        //Set default value for repeater inner fields
                     testarray.field_value = [];
                     if(innerfield == 'file'){
                         testarray.file_name = '';
@@ -197,7 +204,8 @@ export default class RepeaterComponent extends Component {
                 }
             }
             else {
-                if(innerfield == 'checkbox' || innerfield == 'taxonomy') {
+                //Set default value
+                if(innerfield == 'checkbox' || innerfield == 'taxonomy' || innerfield == 'gallery') {
                     testarray.field_value = [];
                 }
                 else {

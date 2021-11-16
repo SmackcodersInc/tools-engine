@@ -25,7 +25,6 @@ class SmackFieldGallery
 	}
 
 	public function render_gallery_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
-		$source= isset($source) ? $source: '';
 		global $wpdb;
 		$default_allowed_file_type = array();
 		$default_allowed_file_type[0]["label"] = 'jpg|jpeg|jpe';
@@ -86,13 +85,32 @@ class SmackFieldGallery
 		}
 		
 		if(!empty($smack_field_value)){
-			$field_values = explode(',', $smack_field_value);
-			$get_gallery_url = [];
-			$smack_field_values = [];
-			foreach($field_values as $field_value){
-				$smack_field_values[] = intval($field_value);
-				$get_gallery_url[] = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $field_value");
+			//For repeater
+			if(is_array($smack_field_value)) {
+				$get_gallery_url = [];
+				$smackrep_field_values = array(array());
+				foreach($smack_field_value as $repkey => $value){
+					$field_values = explode(',',$value);
+					foreach($field_values as $field_value){
+						$smackrep_field_values[$repkey][] = intval($field_value);
+						if($field_value){
+							$get_gallery_url[$repkey][] = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $field_value");
+						}
+					}
+				}
+				$smack_field_values = $smackrep_field_values;
 			}
+			//For normal fields
+			else {
+				$field_values = explode(',', $smack_field_value);
+				$get_gallery_url = [];
+				$smack_field_values = [];
+				foreach($field_values as $field_value){
+					$smack_field_values[] = intval($field_value);
+					$get_gallery_url[] = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $field_value");
+				}
+			}
+			
 		}else{
 			$get_gallery_url = [];
 			$smack_field_values = [];
