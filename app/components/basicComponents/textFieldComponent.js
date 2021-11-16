@@ -125,7 +125,7 @@ export default class TextFieldComponent extends Component {
 
 
     render() {
-        {console.log("Display Components", this.context.displayComponents)}
+        
         return( 
             (this.context.displayComponents[this.props.textFieldIndex] !== undefined)  ?  
                 <div className="row border rounded mx-auto my-auto nopadding" id="text">
@@ -194,7 +194,16 @@ export default class TextFieldComponent extends Component {
                         <i className="fa fa-clone px-2"
                             style={{cursor: "pointer"}} 
                             onClick={(event) => {
-                                                this.context.displayComponents.splice(this.props.textFieldIndex, 0, {"field_name": "textfield"}); 
+                                                this.context.displayComponents.splice(this.props.textFieldIndex + 1, 0, {"field_name": "textfield",
+                                                "field_index" : `textfield${this.props.textFieldIndex+1}-${this.makeid(5)}`,
+                                                "textLabel" : this.context.displayComponents[this.props.textFieldIndex].textLabel,
+                                                "textName" : this.context.displayComponents[this.props.textFieldIndex].textName,
+                                                "textInstructions": this.context.displayComponents[this.props.textFieldIndex].textInstructions,
+                                                "textDefaultValue" : this.context.displayComponents[this.props.textFieldIndex].textDefaultValue,
+                                                "textPlaceholderText" : this.context.displayComponents[this.props.textFieldIndex].textPlaceholderText,
+                                                "textPrepend" : this.context.displayComponents[this.props.textFieldIndex].textPrepend,
+                                                "textAppend" : this.context.displayComponents[this.props.textFieldIndex].textAppend
+                                            }); 
                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                             }
                                     }
