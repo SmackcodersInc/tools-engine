@@ -23,12 +23,19 @@ class SmackFieldButtonGroup
 	}
 
 	public function render_buttongroup_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
+
 		$buttongroup_id = "tools-engine-" . $field['field_index'];
 		$current_screen = get_current_screen();
 		if (strpos($field['choices'], '<br />') !== false) {
 			$get_choices = explode("<br />", $field['choices']);
 		}else{
 			$get_choices = explode("\n", $field['choices']);
+		}
+
+		if(empty($smack_field_value)){
+			if(!empty($field['default_value'])){
+				$smack_field_value = $field['default_value'];
+			}
 		}
 		$get_choice_arr = [];
 		$temp = 0;

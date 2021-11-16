@@ -811,6 +811,7 @@ export default class RepeaterComponent extends Component {
                                     <Select
                                         className="text-align-left select"
                                         options={this.state.options}
+                                        isClearable={true}
                                         onChange={(value) => {
                                             if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] == undefined)  {
                                                 this.state.subRepeaterElements.push(value.value);
