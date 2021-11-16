@@ -443,6 +443,7 @@ export default class ImageComponent extends Component {
                                 <div className="col-md-8 nopadding">
                                     <Select 
                                         className="text-align-left select"
+                                        isClearable={true}
                                         options={this.optionsImagePreviewSize} 
                                         value={this.context.displayComponents[this.props.imageIndex]["imagePreviewSize"] }
                                         onChange={(value) => { 

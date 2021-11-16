@@ -842,6 +842,7 @@ export default class GroupComponent extends Component {
                                 <div className="col-md-8 nopadding">
                                     <Select
                                         className="text-align-left select"
+                                        isClearable={true}
                                         options={this.state.options}
                                         onChange={(value) => {
                                             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] == undefined)  {
