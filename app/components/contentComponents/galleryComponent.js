@@ -433,6 +433,7 @@ export default class GalleryComponent extends Component {
                                 <div className="col-md-8 nopadding">
                                     <Select 
                                         className="text-align-left select"
+                                        isClearable={true}
                                         options={this.optionsGalleryPreviewSize} 
                                         value={this.context.displayComponents[this.props.galleryIndex]["galleryPreviewSize"] }
                                         onChange={(value) => { 

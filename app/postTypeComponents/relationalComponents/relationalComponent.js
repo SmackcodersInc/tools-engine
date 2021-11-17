@@ -101,6 +101,7 @@ export default class RelationalComponent extends Component {
                             //name={this.state.relationalFieldName}
                             value={this.state.relationalFieldPostValue}
                             options={this.state.relationalFieldOptions}
+                            isClearable = {true}
                             className="col-4" 
                             classNamePrefix="select"
                             placeholder="Select Post Type"
@@ -111,6 +112,7 @@ export default class RelationalComponent extends Component {
                            // name={this.state.relationalFieldName}
                             value={this.state.relationalFieldTaxoValue}
                             options={this.state.relationalFieldTaxos}
+                            isClearable = {true}
                             className="col-4"
                             classNamePrefix="select"
                             placeholder="Select Taxonomy"
