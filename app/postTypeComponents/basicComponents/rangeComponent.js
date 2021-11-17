@@ -27,7 +27,7 @@ export default class RangeComponent extends Component {
         return(
             (this.state.rangeFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="range">
-           {/*     <label style={{fontWeight: "bold"}} for="range">{this.state.rangeFieldData.field_label}</label><br></br>          */}      
+               <label style={{fontWeight: "bold"}} for="range">{this.state.rangeFieldData.field_label}</label><br></br>               
                 {(this.state.rangeFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.rangeFieldData.field_instructions}</p> : ""}
                 <div className="d-flex">
                     {(this.state.rangeFieldData.field_prepend) !== "" ?

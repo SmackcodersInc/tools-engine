@@ -25,19 +25,19 @@ import MessageComponent from '../layoutComponents/messageComponent.js';
 
 export default class GroupComponent extends Component {
     static contextType = AppContext;
-
     constructor(props) {
         super(props);
         this.state = {
             groupFieldLabel: this.props.groupFieldLabel,
             groupFieldInstructions: this.props.groupFieldInstructions,              
             groupFieldPageType: this.props.groupFieldPageType,  
-            groupFieldFields: JSON.parse(this.props.groupFieldFields),              
-        }    
+            groupFieldFields: JSON.parse(this.props.groupFieldFields),            
+        }  
+          
     }
 
     groupFunction(groupFieldFields){
-      
+        
         return(
             groupFieldFields.map((groupFields, indexGroupFields) => {
                 return(
@@ -99,11 +99,12 @@ export default class GroupComponent extends Component {
     }
 
     render() {
-        {console.log("Inside group Field")}
+        {console.log("Inside groupp Field")}
+        {console.log("fieldlabel",this.props.groupFieldLabel)}
         return(
             (this.state.groupFieldPageType === "post") ?
             <div className="tools-engine mb-3" id="text">
-            {/*    <label style={{fontWeight: "bold"}} for="text">{this.props.groupFieldLabel}</label><br></br>    */}            
+              <label style={{fontWeight: "bold"}} for="text">{this.props.groupFieldLabel}</label><br></br>                
                 {(this.state.groupFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.groupFieldInstructions}</p> : ""}
                    {/* <div style={{border: "1px solid blue", width: "200px", height: "80px"}}></div>       */}
                     <div className="border col-md-12">

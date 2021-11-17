@@ -39,7 +39,7 @@ export default class TextComponent extends Component {
         return(
             (this.state.textFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="text">
-            {/*    <label style={{fontWeight: "bold"}} for="text">{this.state.textFieldData.field_label}{(this.state.textFieldData.field_required) === 'true' ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>   */}             
+               <label style={{fontWeight: "bold"}} for="text">{this.state.textFieldData.field_label}{(this.state.textFieldData.field_required) === 'true' ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>               
                 {/* {(this.state.textFieldData.field_required_alert) === "true" ? <div style={{color: "red"}}>This field is required</div> : ""} */}
                 {(this.state.textFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.textFieldData.field_instructions}</p> : ""}
                 
