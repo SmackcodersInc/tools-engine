@@ -509,7 +509,7 @@ export default class GroupComponent extends Component {
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Password") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "password", "field_index": `url-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "password", "field_index": `password-${this.makeid(5)}` });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);  
                     }

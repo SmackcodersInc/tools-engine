@@ -406,7 +406,7 @@ export default class ModalComponent extends Component {
                         console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Password") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "password", "field_index": `url-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "password", "field_index": `password-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Context Display Components", this.context.displayComponents);  
                     }
