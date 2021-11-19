@@ -26,6 +26,12 @@ class SmackFieldSiwyg
 	public function render_siwyg_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
 		$siwyg_id = "tools-engine-" . $field['field_index'];
 		
+		if(empty($smack_field_value)){
+			if(!empty($field['default_value'])){
+				$smack_field_value = $field['default_value'];
+			}
+		}
+
 		$siwyg_field_array = array(
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
