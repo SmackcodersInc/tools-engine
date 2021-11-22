@@ -2441,6 +2441,8 @@ export default class SettingsIndex extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].textAreaLabel !== "undefined") ? this.context.displayComponents[i].textAreaLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].textAreaName !== "undefined") ? this.context.displayComponents[i].textAreaName: "" },

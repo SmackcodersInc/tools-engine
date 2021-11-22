@@ -6,8 +6,8 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 import AppProvider from './provider'
 import Index from './components/index';
-import LocationIndex from './location/locationIndex';
-import SettingsIndex from './settings/settingsIndex';
+//import LocationIndex from './location/locationIndex';
+//import SettingsIndex from './settings/settingsIndex';
 import { ToastContainer } from 'react-toastify';
 import TextComponent from './postTypeComponents/basicComponents/textComponent.js';
 import TextAreaComponent from './postTypeComponents/basicComponents/textareaComponent.js';

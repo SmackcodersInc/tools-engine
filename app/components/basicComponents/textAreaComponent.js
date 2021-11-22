@@ -123,7 +123,18 @@ export default class TextAreaComponent extends Component {
         }
     }
 
+    makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+           result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        }
+        return result;
+    }
+
     render() {
+        
         return(
             (this.context.displayComponents[this.props.textAreaIndex] !== undefined) ?
             <div className="row border rounded mx-auto my-auto" id="text">
@@ -188,14 +199,44 @@ export default class TextAreaComponent extends Component {
                                             }
                                 }
                     ></i> */}
+                    {(this.context.displayComponents[this.props.textAreaIndex].flagclone === false)  ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
-                                                this.context.displayComponents.splice(this.props.textAreaIndex, 0, {"field_name": "textarea"}); 
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labeltext = this.context.displayComponents[this.props.textAreaIndex].textAreaLabel;
+                                                if(this.context.displayComponents[this.props.textAreaIndex].textAreatLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.textAreaIndex].textAreaLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
+                                                }
+                                                this.context.displayComponents.splice(this.props.textAreaIndex + 1, 0, {"field_name": "textarea",
+                                                "field_index" : `textarea${this.props.textAreaIndex+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.textAreaIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "textAreaLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.textAreaIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.textAreaIndex].textAreaLabel+'copy'+ this.context.displayComponents[this.props.textAreaIndex].cloneIndex,
+                                                "textAreaName" : this.context.displayComponents[this.props.textAreaIndex].textAreaName,
+                                                "textAreaInstructions": this.context.displayComponents[this.props.textAreaIndex].textAreaInstructions,
+                                                "textAreaDefaultValue" : this.context.displayComponents[this.props.textAreaIndex].textAreaDefaultValue,
+                                                "textAreaPlaceholderText" : this.context.displayComponents[this.props.textAreaIndex].textAreaPlaceholderText,
+                                                "textAreaCharacterLimit" : this.context.displayComponents[this.props.textAreaIndex].textAreaCharacterLimit,
+                                                "textAreaRows" : this.context.displayComponents[this.props.textAreaIndex].textAreaRows,
+                                                "textAreaNewLines": this.context.displayComponents[this.props.textAreaIndex].textAreaNewLines
+                                            }); 
+                                            this.context.displayComponents[this.props.textAreaIndex].cloneIndex++ ;
                                                 this.context.setDisplayComponents(this.context.displayComponents); 
                                             }
                                 }
                     ></i>
+                    :
+                        ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

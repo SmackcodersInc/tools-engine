@@ -218,7 +218,7 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "TextArea") {
-                            this.context.displayComponents.push({"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "Number") {
@@ -357,7 +357,7 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "TextArea") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "Number") {
@@ -743,6 +743,8 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["textAreaCharacterLimit"] = response.data.fields[i].character_limit;                        
                             this.context.displayComponents[i]["textAreaRows"] = response.data.fields[i].rows;
                             this.context.displayComponents[i]["textAreaNewLines"] = {"label": response.data.fields[i].textAreaNewLines['label'], "value": response.data.fields[i].textAreaNewLines['value']};
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,
                             // this.context.displayComponents[i]["textAreaConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["textareaWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
