@@ -14,6 +14,7 @@ export default class GalleryComponent extends Component {
         this.imageElement = "";
         this.imageDiv = "";
         this.imageSpan = "";
+        this.state.galleryFieldData.field_upload_id = this.state.galleryFieldData.field_name;
     }
 
     componentDidMount() {
@@ -21,7 +22,6 @@ export default class GalleryComponent extends Component {
             this.displayGalleryImages() 
             : ""             
         }
-       
     }
 
     displayGalleryImages() {
