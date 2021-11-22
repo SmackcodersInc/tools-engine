@@ -1613,6 +1613,7 @@ export default class SettingsIndex extends Component {
     async publish() {
         this.setState({ loading : true });
         var ref = window.location.href;        
+        
        // var page = this.parseQueryString("?", ref);
        // console.log("Reference1", ref);
       //  console.log("Reference1", page.action);
@@ -2413,6 +2414,7 @@ export default class SettingsIndex extends Component {
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
                     {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].textLabel !== "undefined") ? this.context.displayComponents[i].textLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].textName !== "undefined") ? this.context.displayComponents[i].textName: "" },

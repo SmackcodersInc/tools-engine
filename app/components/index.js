@@ -719,6 +719,7 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["textAppend"] = response.data.fields[i].append;
                             this.context.displayComponents[i]["textCharacterLimit"] = response.data.fields[i].maxlength;
                             this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,
                             // this.context.displayComponents[i]["textConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["textWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
