@@ -586,14 +586,44 @@ export default class TextFieldComponent extends Component {
                                             }
                                     }
                         ></i>
+                        {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].flagclone === false)  ? 
                         <i className="fa fa-clone px-2"
                             style={{cursor: "pointer"}} 
                             onClick={(event) => {
-                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupTextFieldIndex, 0, {"field_name": "textfield"}); 
+                                var setlabelname = false;
+                                var alterlabel;
+                                var labeltext = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].textLabel;
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].textLabel !== undefined){
+                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].textLabel.indexOf('copy') != -1){
+                                        setlabelname = true;
+                                        alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                    }
+                                    else{
+                                        setlabelname = false;
+                                    }
+                                }
+                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupTextFieldIndex + 1, 0, {"field_name": "textfield",
+                                                "field_index" : `textfield${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex]+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "textLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].textLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].cloneIndex,
+                                                "textName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].textName,
+                                                "textInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].textInstructions,
+                                                "textDefaultValue" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].textDefaultValue,
+                                                "textPlaceholderText" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].textPlaceholderText,
+                                                "textPrepend" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].textPrepend,
+                                                "textAppend" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].textAppend
+                            }); 
+
+                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].cloneIndex++ ;
                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                             }
                                     }
                         ></i>
+                        :
+                            ""}                                
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}
                             aria-hidden="true"

@@ -133,6 +133,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textName: "" },

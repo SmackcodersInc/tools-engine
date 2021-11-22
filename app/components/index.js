@@ -1448,6 +1448,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["textPrepend"] = response.data.fields[i].sub_fields[j].prepend;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["textAppend"] = response.data.fields[i].sub_fields[j].append;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["textCharacterLimit"] = response.data.fields[i].sub_fields[j].maxlength;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["textConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["textWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
                                         this.context.setDisplayComponents(this.context.displayComponents);
