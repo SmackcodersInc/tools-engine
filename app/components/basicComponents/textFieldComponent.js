@@ -191,12 +191,31 @@ export default class TextFieldComponent extends Component {
                                                 }
                                     } 
                         ></i> */}
+                        {(this.context.displayComponents[this.props.textFieldIndex].flagclone === false)  ? 
                         <i className="fa fa-clone px-2"
                             style={{cursor: "pointer"}} 
                             onClick={(event) => {
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labeltext = this.context.displayComponents[this.props.textFieldIndex].textLabel;
+                                                if(this.context.displayComponents[this.props.textFieldIndex].textLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.textFieldIndex].textLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
+                                                }
+                                                
+
                                                 this.context.displayComponents.splice(this.props.textFieldIndex + 1, 0, {"field_name": "textfield",
                                                 "field_index" : `textfield${this.props.textFieldIndex+1}-${this.makeid(5)}`,
-                                                "textLabel" : this.context.displayComponents[this.props.textFieldIndex].textLabel,
+                                                "cloneIndex" : this.context.displayComponents[this.props.textFieldIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "textLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.textFieldIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.textFieldIndex].textLabel+'copy'+ this.context.displayComponents[this.props.textFieldIndex].cloneIndex,
                                                 "textName" : this.context.displayComponents[this.props.textFieldIndex].textName,
                                                 "textInstructions": this.context.displayComponents[this.props.textFieldIndex].textInstructions,
                                                 "textDefaultValue" : this.context.displayComponents[this.props.textFieldIndex].textDefaultValue,
@@ -204,10 +223,13 @@ export default class TextFieldComponent extends Component {
                                                 "textPrepend" : this.context.displayComponents[this.props.textFieldIndex].textPrepend,
                                                 "textAppend" : this.context.displayComponents[this.props.textFieldIndex].textAppend
                                             }); 
+                                            this.context.displayComponents[this.props.textFieldIndex].cloneIndex++ ;
                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                             }
                                     }
                         ></i>
+                        :
+                        ""}
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}
                             aria-hidden="true"

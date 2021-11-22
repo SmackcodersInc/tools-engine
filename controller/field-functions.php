@@ -56,6 +56,23 @@ class UltimateFields
 
 		$_field = $field;
 		self::$groupInst->extractVars( $_field, array( 'ID', 'key', 'label', 'name', 'prefix', 'value', 'menu_order', 'id', 'class', 'parent', '_name', '_prepare', '_valid' ) );
+		
+		$excerpt = '';
+
+		//** Handling the clone fields */
+		
+		if(strstr($field['label'],'copy')){
+			$excerpt = explode('copy',$field['label']);
+			if(is_numeric($excerpt[1])){
+				$excerpt = $field['name'].'copy'.$excerpt[1];
+			}
+			else {
+				$excerpt = $field['name'];
+			}
+		}
+		else {
+			$excerpt = $field['name'];
+		}
 
 		$save = array(
 			'ID'			=> $field['ID'],
@@ -66,7 +83,7 @@ class UltimateFields
 			// 'post_excerpt'	=> $field['name'],
 			//'post_excerpt'	=> $slug_name,
 			'post_name'		=> $field['name'],
-			'post_excerpt'	=> $field['name'],
+			'post_excerpt'	=> $excerpt,
 			'post_content'	=> maybe_serialize( $_field ),
 			'post_parent'	=> $field['parent'],
 			'menu_order'	=> $i,

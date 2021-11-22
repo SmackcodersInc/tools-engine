@@ -214,7 +214,7 @@ export default class Index extends Component {
                     if(this.context.displayComponents.length == 0) {
 
                         if(result.draggableId === "Text") {
-                            this.context.displayComponents.push({"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "TextArea") {
@@ -353,7 +353,7 @@ export default class Index extends Component {
 
                     else {
                         if(result.draggableId === "Text") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "TextArea") {
@@ -718,6 +718,7 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["textPrepend"] = response.data.fields[i].prepend;
                             this.context.displayComponents[i]["textAppend"] = response.data.fields[i].append;
                             this.context.displayComponents[i]["textCharacterLimit"] = response.data.fields[i].maxlength;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
                             // this.context.displayComponents[i]["textConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["textWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
