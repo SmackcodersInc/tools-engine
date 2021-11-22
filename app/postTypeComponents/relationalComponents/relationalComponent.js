@@ -89,7 +89,7 @@ export default class RelationalComponent extends Component {
         return(
             (this.state.relationalFieldPageType === "post") ?
             <div className="tools-engine mb-3" style={{height:300}} id="relationship">
-            {/*    <label style={{fontWeight: "bold"}} for="select">{this.state.relationalFieldLabel}</label><br></br>  */}
+               <label style={{fontWeight: "bold"}} for="select">{this.state.relationalFieldLabel}</label><br></br> 
                 {(this.state.relationalFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.relationalFieldInstructions}</p> : ""}
 
 		        { (this.state.showMaximumAlertMessage) ? <p style={{color: "red"}}>Maximum Posts reached ( {this.state.relationalFieldMaximumPosts} values)</p> : ""}

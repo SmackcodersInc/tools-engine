@@ -10,11 +10,11 @@ export default class WysiwygComponent extends Component {
         super(props); 
         this.state = { 
             wysiwygFieldData: JSON.parse(this.props.wysiwygFieldParams),
-        }    
+        }   
     }
 
     componentDidMount() {
-        this.displayWpEditor("test");
+        this.displayWpEditor(this.state.wysiwygFieldData.field_label);
     }
 
            
@@ -56,11 +56,11 @@ export default class WysiwygComponent extends Component {
             (this.state.wysiwygFieldData.field_pagetype === "post") ?
                 <div className="container"> 
                     <div className="tools-engine mb-3" id="textarea">
-                          {/*  <label className="mb-4" style={{fontWeight: "bold"}} for="textarea">{this.state.wysiwygFieldData.field_label}</label><br></br>    */}            
+                            <label className="mb-4" style={{fontWeight: "bold"}} for="textarea">{this.state.wysiwygFieldData.field_label}</label><br></br>   
                             {/* {(this.state.textareaFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldData.field_instructions}</p> : ""} */}
                             <textarea 
                                 className="form-control" 
-                                id="test" 
+                                id={this.state.wysiwygFieldData.field_label} 
                                 name={this.state.wysiwygFieldData.field_name} 
                                 value={this.state.wysiwygFieldData.field_value} 
                                 onChange={(event)=>{this.state.wysiwygFieldData.field_value = event.target.value; this.setState({wysiwygFieldData: this.state.wysiwygFieldData}); }}  
@@ -75,7 +75,7 @@ export default class WysiwygComponent extends Component {
                             {/* {(this.state.textareaFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldData.field_instructions}</p> : ""} */}
                             <textarea 
                                 className="form-control" 
-                                id="test" 
+                                id={this.state.wysiwygFieldData.field_label} 
                                 name={this.state.wysiwygFieldData.field_name} 
                                 value={this.state.wysiwygFieldData.field_value} 
                                 onChange={(event)=>{this.state.wysiwygFieldData.field_value = event.target.value; this.setState({wysiwygFieldData: this.state.wysiwygFieldData}); }}  
@@ -90,7 +90,7 @@ export default class WysiwygComponent extends Component {
                             {/* {(this.state.textareaFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldData.field_instructions}</p> : ""} */}
                             <textarea 
                                 className="form-control" 
-                                id="test" 
+                                id={this.state.wysiwygFieldData.field_label} 
                                 name={this.state.wysiwygFieldData.field_name} 
                                 value={this.state.wysiwygFieldData.field_value} 
                                 onChange={(event)=>{this.state.wysiwygFieldData.field_value = event.target.value; this.setState({wysiwygFieldData: this.state.wysiwygFieldData}); }}  

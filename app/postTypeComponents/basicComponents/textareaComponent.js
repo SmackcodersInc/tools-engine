@@ -23,7 +23,7 @@ export default class TextAreaComponent extends Component {
         return(
             (this.state.textareaFieldData.field_pagetype ==="post") ?
             <div className="tools-engine mb-3" id="textarea">
-            {/*    <label style={{fontWeight: "bold"}} for="textarea">{this.state.textareaFieldData.field_label}</label><br></br>         */}       
+               <label style={{fontWeight: "bold"}} for="textarea">{this.state.textareaFieldData.field_label}</label><br></br>               
                 {(this.state.textareaFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldData.field_instructions}</p> : ""}
                 <textarea 
                     className="form-control" 

@@ -33,7 +33,7 @@ export default class ColorPickerComponent extends Component {
         return(
             (this.state.colorFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="colorpicker">
-             {/*   <label style={{fontWeight: "bold"}} for="colorpicker">{this.state.colorFieldData.field_label}</label><br></br>     */}           
+               <label style={{fontWeight: "bold"}} for="colorpicker">{this.state.colorFieldData.field_label}</label><br></br>               
                 {(this.state.colorFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.colorFieldData.field_instructions}</p> : ""}
                 <div>
                     <input type="text" className="colorpicker-color" style={{backgroundColor: this.state.colorFieldData.field_value}}/>

@@ -25,7 +25,12 @@ class SmackFieldSelect
 	public function render_select_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
 		$select_id = "tools-engine-" . $field['field_index'];
 		$current_screen = get_current_screen();
-		$get_choices = explode("\n", $field['choices']);
+		if (strpos($field['choices'], '<br />') !== false) {
+			$get_choices = explode("<br />", $field['choices']);
+		}else{
+			$get_choices = explode("\n", $field['choices']);
+		}
+		// $get_choices = explode("\n", $field['choices']);
 		$temp = 0;
 		foreach($get_choices as $get_choice){
 			$select_choices[$temp]['label'] = $get_choice;
@@ -71,15 +76,36 @@ class SmackFieldSelect
 		}
 //** Set the value for single select  */
 		if($smack_field_value != '' && !is_array($smack_field_value)){
-			$smack_field_value = str_replace(array('{','"','}'),'',$smack_field_value);
-			$smack_field_value = explode(",",$smack_field_value);
-			foreach($smack_field_value as $field_value) {
-				$value[] = substr($field_value,strpos($field_value,':')+1);
+			if(strpos($smack_field_value, '[{"label"') !== false){
+				$temp =0;
+				$field_arrayy=array();
+				$smack_field_value = str_replace(array('[','{','"','}',']'),'',$smack_field_value);
+				$smack_field_value = explode(",",$smack_field_value);	
+				foreach($smack_field_value as $field_value) {
+					if(strpos($field_value, 'value:') !== false){
+						$value[] = substr($field_value,strpos($field_value,':')+1);
+					}
+					
+					
+				}
+				foreach($value as $field_value) {
+					$field_arrayy[$temp]['label'] = $field_value;
+					$field_arrayy[$temp]['value'] = $field_value;
+					$temp++;
+				}
+				$field_array= $field_arrayy;
 			}
-			foreach($value as $field_value) {
-				$field_array[0]['label'] = $field_value;
-				$field_array[0]['value'] = $field_value;
-				break;
+			else{
+				$smack_field_value = str_replace(array('{','"','}'),'',$smack_field_value);
+				$smack_field_value = explode(",",$smack_field_value);
+				foreach($smack_field_value as $field_value) {
+					$value[] = substr($field_value,strpos($field_value,':')+1);
+				}
+				foreach($value as $field_value) {
+					$field_array[0]['label'] = $field_value;
+					$field_array[0]['value'] = $field_value;
+					break;
+				}
 			}
 		}
 		

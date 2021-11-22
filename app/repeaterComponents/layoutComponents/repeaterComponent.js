@@ -496,7 +496,7 @@ export default class RepeaterUnderRepeaterComponent extends Component {
                         console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Password") {
-                        this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "password", "field_index": `url-${this.makeid(5)}` });
+                        this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "password", "field_index": `password-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
                         console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);  
                     }

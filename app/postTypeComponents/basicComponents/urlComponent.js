@@ -23,7 +23,7 @@ export default class UrlComponent extends Component {
         return(
             (this.state.urlFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="url">
-             {/*   <label style={{fontWeight: "bold"}} for="url">{this.state.urlFieldData.field_label}</label><br></br>       */}         
+               <label style={{fontWeight: "bold"}} for="url">{this.state.urlFieldData.field_label}</label><br></br>               
                 {(this.state.urlFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.urlFieldData.field_instructions}</p> : ""}
                 <input 
                     className="form-control" 

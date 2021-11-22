@@ -9,6 +9,7 @@ export default class ImageComponent extends Component {
         this.state = {
             imageFieldData: JSON.parse(this.props.imageFieldParams),
         }  
+        console.log('Image_Field_Value',this.state)
     }
 
     runUploader(event, test) {
@@ -39,7 +40,18 @@ wp.media.view.MediaFrame.CustomMediaFrame = wp.media.view.MediaFrame.Post.extend
                 displayUserSettings: true,
             }),
         ]);
+        if (test.state.imageFieldData.field_library == 'UploadToPost'){
+            this.states.forEach(function( state ) {
+                var library = state.get( 'library' );
+                if ( library ) {
+                    library.props.set( 'uploadedTo', wp.media.view.settings.post.id );
+                    library.props.set( 'orderby', 'menuOrder' );
+                    library.props.set( 'order', 'ASC' );
+                }
+            });
+        }
     },
+    
  })
 
  frame = new wp.media.view.MediaFrame.CustomMediaFrame({
@@ -72,12 +84,12 @@ frame.on('insert', function() {
     }
 
     render() {
-        {/*console.log("Inside image Field")*/}
+        // {console.log("Inside image Field",this.state.imageFieldData)}
 
         return(
             (this.state.imageFieldData.field_pagetype ==="post") ?
                 <div className="tools-engine mb-3" id="image">
-                 {/*   <label style={{fontWeight: "bold"}} for="image">{this.state.imageFieldData.field_label}</label><br></br>      */}          
+                    <label style={{fontWeight: "bold"}} for="image">{this.state.imageFieldData.field_label}</label><br></br>         
                     {(this.state.imageFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.imageFieldData.field_instructions}</p> : ""}
 
                     <input type="hidden" id="image-hidden" name={this.state.imageFieldData.field_name}  value={this.state.imageFieldData.field_value} ></input> 

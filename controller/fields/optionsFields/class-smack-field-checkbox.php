@@ -30,6 +30,11 @@ class SmackFieldCheckbox
 			$smack_field_value = [];
 		}
 
+		if(!is_array($smack_field_value)){
+			$smack_field_value = str_replace(array('[','"',']'),'',$smack_field_value);
+			$smack_field_value = explode(",",$smack_field_value);
+		}
+
 		if($current_screen->action == 'add'){
 			if(!empty($field['default_value'])){
 				$smack_field_value = explode("\n", $field['default_value']);
@@ -43,7 +48,12 @@ class SmackFieldCheckbox
 			$smack_field_layout = "false";
 		}
 
-		$get_choices = explode("\n", $field['choices']);
+		if (strpos($field['choices'], '<br />') !== false) {
+			$get_choices = explode("<br />", $field['choices']);
+		}else{
+			$get_choices = explode("\n", $field['choices']);
+		}
+		// $get_choices = explode("\n", $field['choices']);
 		if($field['toggle']) {
 			array_unshift($get_choices,'Toggle all');
 			$smack_field_toggle = "Yes";

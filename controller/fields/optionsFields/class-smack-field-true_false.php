@@ -26,6 +26,12 @@ class SmackFieldTrueFalse
 		$truefalse_id = "tools-engine-" . $field['field_index'];
 		$smack_field_message = $field['message'];
 
+		if ($smack_field_value == null){
+			if (!empty($field['default'])){
+				$smack_field_value = $field['default'];
+			}
+		}
+
 		$smack_check_value = false;
 		if($smack_field_value == 1){
 			$smack_check_value = true;

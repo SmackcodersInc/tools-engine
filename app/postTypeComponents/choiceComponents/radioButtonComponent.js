@@ -93,7 +93,7 @@ export default class RadioButtonComponent extends Component {
         return(
             (this.state.radioButtonFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="radioButton">
-            {/*    <label style={{fontWeight: "bold"}} for="radioButton">{this.state.radioButtonFieldData.field_label}</label><br></br>   */}             
+               <label style={{fontWeight: "bold"}} for="radioButton">{this.state.radioButtonFieldData.field_label}</label><br></br>               
                 {(this.state.radioButtonFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.radioButtonFieldData.field_instructions}</p> : ""}
                 <div className={`${(this.state.radioButtonFieldData.field_layout) == "true" ? "d-flex" : "radiobutton-layout"}`}>
                     {this.state.radioButtonFieldData.field_params.map(
