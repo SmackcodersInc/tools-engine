@@ -27,6 +27,45 @@ class Admin
 
 	}
 
+	// Custom Script tag for the purpose of Working with Visual Mode 
+	private static function set_script( $scripts, $handle, $src, $deps = array(), $ver = false, $in_footer = false ) {
+		$script = $scripts->query( $handle, 'registered' );
+
+		if ( $script ) {
+			// If already added
+			$script->src  = $src;
+			$script->deps = $deps;
+			$script->ver  = $ver;
+			$script->args = $in_footer;
+
+			unset( $script->extra['group'] );
+
+			if ( $in_footer ) {
+				$script->add_data( 'group', 1 );
+			}
+		} else {
+			// Add the script
+			if ( $in_footer ) {
+				$scripts->add( $handle, $src, $deps, $ver, 1 );
+			} else {
+				$scripts->add( $handle, $src, $deps, $ver );
+			}
+		}
+	}
+	public static function replace_scripts( $scripts ) {
+		
+		$assets_url = plugins_url( 'assets/js/', __FILE__ );
+
+		// Set 'jquery-core' to 1.12.4-wp.
+		self::set_script( $scripts, 'jquery-core', $assets_url . 'jquery-1.12.4-wp.min.js', array(), '1.12.4-wp' );
+
+		$deps = array( 'jquery-core' );
+
+		self::set_script( $scripts, 'jquery', false, $deps, '1.12.4-wp' );
+		
+	}
+	//End of Script Changing Visual Mode for a Editor
+
 	/**
 	 * Admin Instances
 	 */
@@ -48,6 +87,7 @@ class Admin
 		add_action('admin_menu', array($this,'addpluginAdminmenu'));
 		add_action('current_screen',array(self::$instance, 'current_screen'));
 		add_action('admin_enqueue_scripts',array($this,'enqueueAdminScripts'));
+		add_action( 'wp_default_scripts', array( __CLASS__, 'replace_scripts' ), -1 );
 		if ( ! class_exists( '_WP_Editors', false ) ) {
 			require( ABSPATH . WPINC . '/class-wp-editor.php' );
 		}
