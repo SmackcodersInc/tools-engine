@@ -111,6 +111,16 @@ export default class RangeComponent extends Component {
         }
     }
 
+    makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+           result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        }
+        return result;
+    }
+
     render() {
         return(
             (this.context.displayComponents[this.props.rangeIndex] !== undefined) ?
@@ -514,14 +524,45 @@ export default class RangeComponent extends Component {
                                     }
                             }
                 ></i>
+                {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].flagclone === false)  ?
                 <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupRangeIndex, 0, {"field_name": "range"}); 
+                            var setlabelname = false;
+                            var alterlabel;
+                            var labeltext = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeLabel;
+                            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeLabel !== undefined){
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeLabel.indexOf('copy') != -1){
+                                    setlabelname = true;
+                                    alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                }
+                                else{
+                                    setlabelname = false;
+                                }
+                            }
+                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupRangeIndex + 1 , 0, {"field_name": "range",
+                                                "field_index" : `range${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "rangeLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].cloneIndex,
+                                                "rangeName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeName,
+                                                "rangeInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeInstructions,
+                                                "rangeDefaultValue" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeDefaultValue,
+                                                "rangeMinimumValue" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeMinimumValue,
+                                                "rangeMaximumValue" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeMaximumValue,
+                                                "rangeStepSize": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeStepSize,
+                                                "rangePrepend" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangePrepend,
+                                                "rangeAppend" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeAppend
+                                            }); 
+                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].cloneIndex++ ;
                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                             }
                                 }
                 ></i>
+                :
+                ""}
                 <i class="fa fa-arrows px-2" 
                     style={{cursor:"pointer"}}
                     aria-hidden="true"
