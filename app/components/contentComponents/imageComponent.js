@@ -191,6 +191,16 @@ export default class ImageComponent extends Component {
         }
     }
 
+    makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+           result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        }
+        return result;
+    }
+
     render() {
         return(
             (this.context.displayComponents[this.props.imageIndex] !== undefined)  ?
@@ -858,14 +868,42 @@ export default class ImageComponent extends Component {
                                             }
                                     }
                         ></i>
+                        {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].flagclone === false)  ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
-                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupImageIndex, 0, {"field_name": "image"}); 
+                                var setlabelname = false;
+                            var alterlabel;
+                            var labeltext = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageLabel;
+                            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageLabel !== undefined){
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageLabel.indexOf('copy') != -1){
+                                    setlabelname = true;
+                                    alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                }
+                                else{
+                                    setlabelname = false;
+                                }
+                            }
+                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupImageIndex + 1, 0, {"field_name": "image",
+                                                "field_index" : `image${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "imageLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].cloneIndex,
+                                                "imageName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageName,
+                                                "imageInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageInstructions,
+                                                "imageReturnFormat" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageReturnFormat,
+                                                "imagePreviewSize" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imagePreviewSize,
+                                                "imageFileType" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageFileType
+                                            }); 
+                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].cloneIndex++ ;
                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                             }
                                     }
                         ></i>
+                        :
+                        ""}
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}
                             aria-hidden="true"

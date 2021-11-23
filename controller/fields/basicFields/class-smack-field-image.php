@@ -101,7 +101,7 @@ class SmackFieldImage
 			$image_file_types = array_column($field['allowed_file_types'], 'value');
 			$image_file_types = implode(',', $image_file_types); 
 		}
-	
+		if(isset($field['library'])){
 		$library_value = $field['library'][1]['uploadedToPost'];
 		if($library_value == 1){
 			$library_value = 'UploadToPost';
@@ -109,6 +109,7 @@ class SmackFieldImage
 		else{
 			$library_value = 'All';
 		}
+	}
 
         $image_id = "tools-engine-" . $field['field_index'];
 
@@ -122,8 +123,10 @@ class SmackFieldImage
 			'field_height' => $image_height,
 			'file_types' => $image_file_types,
 			'field_pagetype' => $page_type,
-			'field_library' => $library_value,
 		);
+		if(isset($library_value)){
+			$image_field_array['field_library'] = $library_value;
+		}					
 
 		if($source == 'via_group'){
 			return $image_field_array;
