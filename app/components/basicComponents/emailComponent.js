@@ -185,14 +185,45 @@ export default class EmailComponent extends Component {
                                             }
                                 } 
                     ></i> */}
-                    <i className="fa fa-clone px-2" 
-                        style={{cursor: "pointer"}}
+                    {(this.context.displayComponents[this.props.emailIndex].flagclone === false)  ?
+                    <i className="fa fa-clone float-right px-2"
+                        style={{cursor: "pointer"}} 
                         onClick={(event) => {
-                                            this.context.displayComponents.splice(this.props.emailIndex, 0, {"field_name": "email"}); 
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                        }
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labelemail = this.context.displayComponents[this.props.emailIndex].emailLabel;
+                                                if(this.context.displayComponents[this.props.emailIndex].emailtLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.emailIndex].emailLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labelemail.replace(labelemail.slice(labelemail.indexOf('copy'),labelemail.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
+                                                }
+                                                this.context.displayComponents.splice(this.props.emailIndex + 1, 0, {"field_name": "email",
+                                                "field_index" : `email${this.props.emailIndex+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.emailIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "emailLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.emailIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.emailIndex].emailLabel+'copy'+ this.context.displayComponents[this.props.emailIndex].cloneIndex,
+                                                "emailName" : this.context.displayComponents[this.props.emailIndex].emailName,
+                                                "emailInstructions": this.context.displayComponents[this.props.emailIndex].emailInstructions,
+                                                "emailDefaultValue" : this.context.displayComponents[this.props.emailIndex].emailDefaultValue,
+                                                "emailPlaceholderText" : this.context.displayComponents[this.props.emailIndex].emailPlaceholderText,
+                                                "emailPrepend" : this.context.displayComponents[this.props.emailIndex].emailPrepend,
+                                                "emailAppend" : this.context.displayComponents[this.props.emailIndex].emailAppend
+                                                
+                                                
+                                            }); 
+                                            this.context.displayComponents[this.props.emailIndex].cloneIndex++ ;
+                                                this.context.setDisplayComponents(this.context.displayComponents); 
+                                            }
                                 }
                     ></i>
+                    :
+                        ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

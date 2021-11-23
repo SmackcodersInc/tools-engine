@@ -110,7 +110,6 @@ export default class NumberComponent extends Component {
             }
         }
     }
-
     makeid(length) {
         var result           = '';
         var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -120,7 +119,6 @@ export default class NumberComponent extends Component {
         }
         return result;
     }
-
 
     render() {
         return(
@@ -186,14 +184,47 @@ export default class NumberComponent extends Component {
                                             }
                                 } 
                     ></i> */}
-                    <i className="fa fa-clone px-2" 
-                        style={{cursor: "pointer"}}
+                    {(this.context.displayComponents[this.props.numberIndex].flagclone === false)  ?
+                    <i className="fa fa-clone float-right px-2"
+                        style={{cursor: "pointer"}} 
                         onClick={(event) => {
-                                                this.context.displayComponents.splice(this.props.numberIndex, 0, {"field_name": "number"});
-                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labelnum = this.context.displayComponents[this.props.numberIndex].numberLabel;
+                                                if(this.context.displayComponents[this.props.numberIndex].numbertLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.numberIndex].numberLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labelnum.replace(labelnum.slice(labelnum.indexOf('copy'),labelnum.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
+                                                }
+                                                this.context.displayComponents.splice(this.props.numberIndex + 1, 0, {"field_name": "number",
+                                                "field_index" : `number${this.props.numberIndex+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.numberIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "numberLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.numberIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.numberIndex].numberLabel+'copy'+ this.context.displayComponents[this.props.numberIndex].cloneIndex,
+                                                "numberName" : this.context.displayComponents[this.props.numberIndex].numberName,
+                                                "numberInstructions": this.context.displayComponents[this.props.numberIndex].numberInstructions,
+                                                "numberDefaultValue" : this.context.displayComponents[this.props.numberIndex].numberDefaultValue,
+                                                "numberPlaceholderText" : this.context.displayComponents[this.props.numberIndex].numberPlaceholderText,
+                                                "numberPrepend" : this.context.displayComponents[this.props.numberIndex].numberPrepend,
+                                                "numberAppend" : this.context.displayComponents[this.props.numberIndex].numberAppend,
+                                                "numberMinimumValue" : this.context.displayComponents[this.props.numberIndex].numberMinimumValue,
+                                                "numberMaximumValue" : this.context.displayComponents[this.props.numberIndex].numberMaximumValue,
+                                                "numberStepSize" : this.context.displayComponents[this.props.numberIndex].numberStepSize,
+
+                                            }); 
+                                            this.context.displayComponents[this.props.numberIndex].cloneIndex++ ;
+                                                this.context.setDisplayComponents(this.context.displayComponents); 
                                             }
                                 }
                     ></i>
+                    :
+                        ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

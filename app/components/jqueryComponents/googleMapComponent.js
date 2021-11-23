@@ -47,6 +47,16 @@ export default class GoogleMapComponent extends Component {
         }
     }
 
+    makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+           result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        }
+        return result;
+    }
+
     render() {
         return(
             <div className="row border rounded mx-auto my-auto" id="text">
@@ -109,14 +119,43 @@ export default class GoogleMapComponent extends Component {
                                         }
                                 } 
                     ></i> */}
-                    <i className="fa fa-clone px-2" 
-                        style={{cursor: "pointer"}}
+                    {(this.context.displayComponents[this.props.googleMapIndex].flagclone === false)  ?
+                    <i className="fa fa-clone float-right px-2"
+                        style={{cursor: "pointer"}} 
                         onClick={(event) => {
-                                            this.context.displayComponents.splice(this.props.googleMapIndex, 0, {"field_name": "googlemap"}); 
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                        }
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labeltext = this.context.displayComponents[this.props.googleMapIndex].googleMapLabel;
+                                                if(this.context.displayComponents[this.props.googleMapIndex].googleMaptLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.googleMapIndex].googleMapLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
+                                                }
+                                                this.context.displayComponents.splice(this.props.googleMapIndex + 1, 0, {"field_name": "googlemap",
+                                                "field_index" : `googlemap${this.props.googleMapIndex+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.googleMapIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "googleMapLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.googleMapIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.googleMapIndex].googleMapLabel+'copy'+ this.context.displayComponents[this.props.googleMapIndex].cloneIndex,
+                                                "googleMapName" : this.context.displayComponents[this.props.googleMapIndex].googleMapName,
+                                                "googleMapInstructions": this.context.displayComponents[this.props.googleMapIndex].googleMapInstructions,
+                                                "googleMapRequired" : this.context.displayComponents[this.props.googleMapIndex].googleMapRequired,
+                                                "googleMapCenter" : this.context.displayComponents[this.props.googleMapIndex].googleMapCenter,
+                                                "googleMapZoom" : this.context.displayComponents[this.props.googleMapIndex].googleMapZoom,
+                                                "googleMapHeight" : this.context.displayComponents[this.props.googleMapIndex].googleMapHeight
+                                            }); 
+                                            this.context.displayComponents[this.props.googleMapIndex].cloneIndex++ ;
+                                                this.context.setDisplayComponents(this.context.displayComponents); 
+                                            }
                                 }
                     ></i>
+                    :
+                        ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

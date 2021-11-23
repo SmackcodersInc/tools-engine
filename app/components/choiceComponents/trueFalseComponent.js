@@ -114,6 +114,16 @@ export default class TrueFalseComponent extends Component {
         }
     }  
 
+    makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+           result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        }
+        return result;
+    }
+
     render() {
         return(
             (this.context.displayComponents[this.props.trueFalseIndex] !== undefined)  ?  
@@ -177,14 +187,43 @@ export default class TrueFalseComponent extends Component {
                                                 }
                                     } 
                         /> */}
-                        <i className="fa fa-clone px-2" 
-                            style={{cursor: "pointer"}}
-                            onClick={(event) => {   
-                                                        this.context.displayComponents.splice(this.props.trueFalseIndex, 0, {"field_name": "truefalse"}); 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
+                        {(this.context.displayComponents[this.props.trueFalseIndex].flagclone === false)  ?
+                    <i className="fa fa-clone float-right px-2"
+                        style={{cursor: "pointer"}} 
+                        onClick={(event) => {
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labeltruefalse = this.context.displayComponents[this.props.trueFalseIndex].trueFalseLabel;
+                                                if(this.context.displayComponents[this.props.trueFalseIndex].trueFalsetLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.trueFalseIndex].trueFalseLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labeltruefalse.replace(labeltruefalse.slice(labeltruefalse.indexOf('copy'),labeltruefalse.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
                                                 }
-                                    }
-                        />
+                                                this.context.displayComponents.splice(this.props.trueFalseIndex + 1, 0, {"field_name": "truefalse",
+                                                "field_index" : `truefalse${this.props.trueFalseIndex+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.trueFalseIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "trueFalseLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.trueFalseIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.trueFalseIndex].trueFalseLabel+'copy'+ this.context.displayComponents[this.props.trueFalseIndex].cloneIndex,
+                                                "trueFalseName" : this.context.displayComponents[this.props.trueFalseIndex].trueFalseName,
+                                                "trueFalseInstructions": this.context.displayComponents[this.props.trueFalseIndex].trueFalseInstructions,
+                                                "trueFalseRequired" : this.context.displayComponents[this.props.trueFalseIndex].trueFalseRequired,
+                                                "trueFalseMessage" : this.context.displayComponents[this.props.trueFalseIndex].trueFalseMessage,
+                                                "trueFalseDefault" : this.context.displayComponents[this.props.trueFalseIndex].trueFalseDefault
+                                        
+                                            }); 
+                                            this.context.displayComponents[this.props.trueFalseIndex].cloneIndex++ ;
+                                                this.context.setDisplayComponents(this.context.displayComponents); 
+                                            }
+                                }
+                    ></i>
+                    :
+                        ""}
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}
                             aria-hidden="true"

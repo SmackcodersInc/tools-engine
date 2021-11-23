@@ -174,6 +174,16 @@ export default class SelectComponent extends Component {
         }
     }  
 
+    makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+           result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        }
+        return result;
+    }
+
     render() {
         return(
             (this.context.displayComponents[this.props.selectIndex] !== undefined)  ?  
@@ -237,14 +247,45 @@ export default class SelectComponent extends Component {
                                                 }
                                     } 
                         /> */}
-                        <i className="fa fa-clone px-2" 
-                            style={{cursor: "pointer"}}
-                            onClick={(event) => {
-                                                    this.context.displayComponents.splice(this.props.selectIndex, 0, {"field_name": "select"}); 
-                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                        {(this.context.displayComponents[this.props.selectIndex].flagclone === false)  ?
+                    <i className="fa fa-clone float-right px-2"
+                        style={{cursor: "pointer"}} 
+                        onClick={(event) => {
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labelselect = this.context.displayComponents[this.props.selectIndex].selectLabel;
+                                                if(this.context.displayComponents[this.props.selectIndex].selecttLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.selectIndex].selectLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labelselect.replace(labelselect.slice(labelselect.indexOf('copy'),labelselect.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
                                                 }
-                                    }
-                        />
+                                                this.context.displayComponents.splice(this.props.selectIndex + 1, 0, {"field_name": "select",
+                                                "field_index" : `select${this.props.selectIndex+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.selectIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "selectLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.selectIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.selectIndex].selectLabel+'copy'+ this.context.displayComponents[this.props.selectIndex].cloneIndex,
+                                                "selectName" : this.context.displayComponents[this.props.selectIndex].selectName,
+                                                "selectInstructions": this.context.displayComponents[this.props.selectIndex].selectInstructions,
+                                                "selectRequired" : this.context.displayComponents[this.props.selectIndex].selectRequired,
+                                                "selectChoices" : this.context.displayComponents[this.props.selectIndex].selectChoices,
+                                                "selectDefaultValue" : this.context.displayComponents[this.props.selectIndex].selectDefaultValue,
+                                                "selectAllowNull" : this.context.displayComponents[this.props.selectIndex].selectAllowNull,
+                                                "selectMultipleValues": this.context.displayComponents[this.props.selectIndex].selectMultipleValues,
+                                                "selectReturnFormat": this.context.displayComponents[this.props.selectIndex].selectReturnFormat
+                                            }); 
+                                            this.context.displayComponents[this.props.selectIndex].cloneIndex++ ;
+                                                this.context.setDisplayComponents(this.context.displayComponents); 
+                                            }
+                                }
+                    ></i>
+                    :
+                        ""}
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}
                             aria-hidden="true"

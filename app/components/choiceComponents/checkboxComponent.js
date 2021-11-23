@@ -183,6 +183,16 @@ export default class CheckboxComponent extends Component {
         }
     }     
 
+    makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+           result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        }
+        return result;
+    }
+
     render() {
         return(
             (this.context.displayComponents[this.props.checkboxIndex] !== undefined)  ?  
@@ -247,14 +257,47 @@ export default class CheckboxComponent extends Component {
                                                 }
                                     } 
                         /> */}
-                        <i className="fa fa-clone px-2" 
-                            style={{cursor: "pointer"}}
-                            onClick={(event) => {
-                                                    this.context.displayComponents.splice(this.props.checkboxIndex, 0, {"field_name": "checkbox"}); 
-                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                       {(this.context.displayComponents[this.props.checkboxIndex].flagclone === false)  ?
+                    <i className="fa fa-clone float-right px-2"
+                        style={{cursor: "pointer"}} 
+                        onClick={(event) => {
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labelcheckbox = this.context.displayComponents[this.props.checkboxIndex].checkboxLabel;
+                                                if(this.context.displayComponents[this.props.checkboxIndex].checkboxtLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.checkboxIndex].checkboxLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labelcheckbox.replace(labelcheckbox.slice(labelcheckbox.indexOf('copy'),labelcheckbox.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
                                                 }
-                                    }
-                        />
+                                                this.context.displayComponents.splice(this.props.checkboxIndex + 1, 0, {"field_name": "checkbox",
+                                                "field_index" : `checkbox${this.props.checkboxIndex+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.checkboxIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "checkboxLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.checkboxIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.checkboxIndex].checkboxLabel+'copy'+ this.context.displayComponents[this.props.checkboxIndex].cloneIndex,
+                                                "checkboxName" : this.context.displayComponents[this.props.checkboxIndex].checkboxName,
+                                                "checkboxInstructions": this.context.displayComponents[this.props.checkboxIndex].checkboxInstructions,
+                                                "checkboxRequired" : this.context.displayComponents[this.props.checkboxIndex].checkboxRequired,
+                                                "checkboxChoices" : this.context.displayComponents[this.props.checkboxIndex].checkboxChoices,
+                                                "checkboxAllowCustom" : this.context.displayComponents[this.props.checkboxIndex].checkboxAllowCustom,
+                                                "checkboxDefaultValue" : this.context.displayComponents[this.props.checkboxIndex].checkboxDefaultValue,
+                                                "checkboxLayout": this.context.displayComponents[this.props.checkboxIndex].checkboxLayout,
+                                                "checkboxToggle": this.context.displayComponents[this.props.checkboxIndex].checkboxToggle,
+                                                "checkboxReturnFormat": this.context.displayComponents[this.props.checkboxIndex].checkboxReturnFormat
+
+                                            }); 
+                                            this.context.displayComponents[this.props.checkboxIndex].cloneIndex++ ;
+                                                this.context.setDisplayComponents(this.context.displayComponents); 
+                                            }
+                                }
+                    ></i>
+                    :
+                        ""}
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}
                             aria-hidden="true"

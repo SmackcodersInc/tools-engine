@@ -264,14 +264,45 @@ export default class ImageComponent extends Component {
                                                 }
                                     } 
                         ></i> */}
-                        <i className="fa fa-clone px-2" 
-                            style={{cursor: "pointer"}}
-                            onClick={(event) => {
-                                                this.context.displayComponents.splice(this.props.imageIndex, 0, {"field_name": "image"}); 
-                                                this.context.setDisplayComponents(this.context.displayComponents);
+                        {(this.context.displayComponents[this.props.imageIndex].flagclone === false)  ?
+                    <i className="fa fa-clone float-right px-2"
+                        style={{cursor: "pointer"}} 
+                        onClick={(event) => {
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labelimage = this.context.displayComponents[this.props.imageIndex].imageLabel;
+                                                if(this.context.displayComponents[this.props.imageIndex].imagetLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.imageIndex].imageLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labelimage.replace(labelimage.slice(labelimage.indexOf('copy'),labelimage.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
+                                                }
+                                                this.context.displayComponents.splice(this.props.imageIndex + 1, 0, {"field_name": "image",
+                                                "field_index" : `image${this.props.imageIndex+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.imageIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "imageLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.imageIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.imageIndex].imageLabel+'copy'+ this.context.displayComponents[this.props.imageIndex].cloneIndex,
+                                                "imageName" : this.context.displayComponents[this.props.imageIndex].imageName,
+                                                "imageInstructions": this.context.displayComponents[this.props.imageIndex].imageInstructions,
+                                                "imageRequired" : this.context.displayComponents[this.props.imageIndex].imageRequired,
+                                                "imageReturnFormat": this.context.displayComponents[this.props.imageIndex].imageReturnFormat,
+                                                "imagePreviewSize" : this.context.displayComponents[this.props.imageIndex].imagePreviewSize,
+                                                "imageLibrary": this.context.displayComponents[this.props.imageIndex].imageLibrary,
+                                                "imageFileType": this.context.displayComponents[this.props.imageIndex].imageFileType
+                                                
+                                            }); 
+                                            this.context.displayComponents[this.props.imageIndex].cloneIndex++ ;
+                                                this.context.setDisplayComponents(this.context.displayComponents); 
                                             }
-                                    }
-                        ></i>
+                                }
+                    ></i>
+                    :
+                        ""}
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}
                             aria-hidden="true"
