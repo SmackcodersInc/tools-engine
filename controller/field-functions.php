@@ -59,7 +59,7 @@ class UltimateFields
 		
 		$excerpt = '';
 
-		//** Handling the clone fields */
+		//** Handling the clone(copy) fields */
 		
 		if(strstr($field['label'],'copy')){
 			$excerpt = explode('copy',$field['label']);
@@ -150,13 +150,30 @@ class UltimateFields
 				$_field = $fields_array;
 				self::$groupInst->extractVars( $_field, array( 'ID', 'key', 'label', 'name', 'prefix', 'value', 'menu_order', 'id', 'class', 'parent', '_name', '_prepare', '_valid' ) );
 
+				$excerpt = '';
+
+				//** Handling the clone(copy) fields */
+				
+				if(strstr($fields_array['label'],'copy')){
+					$excerpt = explode('copy',$fields_array['label']);
+					if(is_numeric($excerpt[1])){
+						$excerpt = $fields_array['name'].'copy'.$excerpt[1];
+					}
+					else {
+						$excerpt = $fields_array['name'];
+					}
+				}
+				else {
+					$excerpt = $fields_array['name'];
+				}
+
 				$save_field = array(
 					'ID'			=> $fields_array['ID'],
 					'post_status'	=> 'publish',
 					'post_type'		=> 'smack-field',
 					'post_title'	=> $fields_array['label'],
 					'post_name'		=> $fields_array['name'],
-					'post_excerpt'	=> $fields_array['name'],
+					'post_excerpt'	=> $excerpt,
 					'post_content'	=> maybe_serialize( $_field ),
 					'post_parent'	=> $fields_array['parent'],
 					'menu_order'	=> $temp,
