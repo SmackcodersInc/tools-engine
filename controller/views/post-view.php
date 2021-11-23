@@ -973,10 +973,10 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 		if($page_type == 'post'){
 			echo "<$element $attributes_html>" . "\n";
 			if( $element !== 'td' ) {
-				echo "<$inner_element class=\"smack-label\">" . "\n";
+				/*echo "<$inner_element class=\"smack-label\">" . "\n";
 				self::$instance->renderFieldLabel( $field );
 					
-				echo "</$inner_element>" . "\n";
+				echo "</$inner_element>" . "\n";*/
 			}
 			echo "<$inner_element class=\"smack-input\">" . "\n";
 		}
