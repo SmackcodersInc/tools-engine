@@ -179,6 +179,17 @@ export default class GalleryComponent extends Component {
         }
     }
 
+    makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+           result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        }
+        return result;
+    }
+
+
     render() {
         return(
             (this.context.displayComponents[this.props.galleryIndex] !== undefined)  ?
@@ -242,14 +253,43 @@ export default class GalleryComponent extends Component {
                                             }
                                 } 
                     ></i> */}
-                    <i className="fa fa-clone px-2" 
-                        style={{cursor: "pointer"}}
+                    {(this.context.displayComponents[this.props.galleryIndex].flagclone === false)  ?
+                    <i className="fa fa-clone float-right px-2"
+                        style={{cursor: "pointer"}} 
                         onClick={(event) => {
-                                            this.context.displayComponents.splice(this.props.galleryIndex, 0, {"field_name": "gallery"}); 
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                        }
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labelgallery = this.context.displayComponents[this.props.galleryIndex].galleryLabel;
+                                                if(this.context.displayComponents[this.props.galleryIndex].gallerytLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.galleryIndex].galleryLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labelgallery.replace(labelgallery.slice(labelgallery.indexOf('copy'),labelgallery.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
+                                                }
+                                                this.context.displayComponents.splice(this.props.galleryIndex + 1, 0, {"field_name": "gallery",
+                                                "field_index" : `gallery${this.props.galleryIndex+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.galleryIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "galleryLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.galleryIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.galleryIndex].galleryLabel+'copy'+ this.context.displayComponents[this.props.galleryIndex].cloneIndex,
+                                                "galleryName" : this.context.displayComponents[this.props.galleryIndex].galleryName,
+                                                "galleryInstructions": this.context.displayComponents[this.props.galleryIndex].galleryInstructions,
+                                                "galleryDefaultValue" : this.context.displayComponents[this.props.galleryIndex].galleryDefaultValue,
+                                                "galleryReturnFormat": this.context.displayComponents[this.props.galleryIndex].galleryReturnFormat,
+                                                "galleryPreviewSize" : this.context.displayComponents[this.props.galleryIndex].galleryPreviewSize,
+                                                "galleryFileType" : this.context.displayComponents[this.props.galleryIndex].galleryFileType
+                                            }); 
+                                            this.context.displayComponents[this.props.galleryIndex].cloneIndex++ ;
+                                                this.context.setDisplayComponents(this.context.displayComponents); 
+                                            }
                                 }
                     ></i>
+                    :
+                        ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

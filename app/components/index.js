@@ -222,15 +222,15 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "Number") {
-                            this.context.displayComponents.push({"field_name": "number", "field_index": `number-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "number", "field_index": `number-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "Range") {
-                            this.context.displayComponents.push({"field_name": "range", "field_index": `range-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "range", "field_index": `range-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Email") {
-                            this.context.displayComponents.push({"field_name": "email", "field_index": `email-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "email", "field_index": `email-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Url") {
@@ -238,47 +238,47 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "Password") {
-                            this.context.displayComponents.push({"field_name": "password", "field_index": `password-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "password", "field_index": `password-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Image") {
-                            this.context.displayComponents.push({"field_name": "image", "field_index": `image-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "image", "field_index": `image-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Gallery") {
-                            this.context.displayComponents.push({"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "File") {
-                            this.context.displayComponents.push({"field_name": "file", "field_index": `file-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "file", "field_index": `file-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Wysiwyg") {
-                            this.context.displayComponents.push({"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "oEmbed") {
-                            this.context.displayComponents.push({"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Select") {
-                            this.context.displayComponents.push({"field_name": "select", "field_index": `select-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "select", "field_index": `select-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Checkbox") {
-                            this.context.displayComponents.push({"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Radio Button") {
-                            this.context.displayComponents.push({"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Button Group") {
-                            this.context.displayComponents.push({"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "True/False") {
-                            this.context.displayComponents.push({"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Link") {
@@ -306,7 +306,7 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Google Map") {
-                            this.context.displayComponents.push({"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Date Picker") {
@@ -314,7 +314,7 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "DateTime Picker") {
-                            this.context.displayComponents.push({"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Time Picker") {
@@ -322,7 +322,7 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Color Picker") {
-                            this.context.displayComponents.push({"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Message") {
@@ -361,15 +361,15 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "Number") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "number", "field_index": `number-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "number", "field_index": `number-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Range") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "range", "field_index": `range-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "range", "field_index": `range-${this.makeid(5)}` ,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Email") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "email", "field_index": `email-${this.makeid(5)}`});
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "email", "field_index": `email-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents);  
                         }
                         if(result.draggableId === "Url") {
@@ -377,47 +377,47 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Password") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "password", "field_index": `password-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "password", "field_index": `password-${this.makeid(5)}` ,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "Image") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "image", "field_index": `image-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "image", "field_index": `image-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "Gallery") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "File") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "file", "field_index": `file-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "file", "field_index": `file-${this.makeid(5)}` ,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "Wysiwyg") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}` ,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "oEmbed") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}` ,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "Select") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "select", "field_index": `select-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "select", "field_index": `select-${this.makeid(5)}` ,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "Checkbox") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}` ,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "Radio Button") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}` ,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "Button Group") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}` ,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "True/False") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}` ,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "Link") {
@@ -445,7 +445,7 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "Google Map") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}` ,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "Date Picker") {
@@ -453,7 +453,7 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "DateTime Picker") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}` ,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "Time Picker") {
@@ -461,7 +461,7 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "Color Picker") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}` ,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "Message") {
@@ -767,7 +767,9 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["numberAppend"] = response.data.fields[i].append;
                             this.context.displayComponents[i]["numberMinimumValue"] = response.data.fields[i].minimum_value; 
                             this.context.displayComponents[i]["numberMaximumValue"] = response.data.fields[i].maximum_value;
-                            this.context.displayComponents[i]["numberStepSize"] = response.data.fields[i].step_size;                    
+                            this.context.displayComponents[i]["numberStepSize"] = response.data.fields[i].step_size; 
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,                   
                             // this.context.displayComponents[i]["numberConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["numberWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -789,7 +791,9 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["rangeMaximumValue"] = response.data.fields[i].maximum_value;
                             this.context.displayComponents[i]["rangeStepSize"] = response.data.fields[i].step_size; 
                             this.context.displayComponents[i]["rangePrepend"] = response.data.fields[i].prepend;
-                            this.context.displayComponents[i]["rangeAppend"] = response.data.fields[i].append;            
+                            this.context.displayComponents[i]["rangeAppend"] = response.data.fields[i].append; 
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,           
                             // this.context.displayComponents[i]["rangeConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["rangeWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -810,6 +814,8 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["emailPlaceholderText"] = response.data.fields[i].placeholder;
                             this.context.displayComponents[i]["emailPrepend"] = response.data.fields[i].prepend;
                             this.context.displayComponents[i]["emailAppend"] = response.data.fields[i].append;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,
                             // this.context.displayComponents[i]["emailConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["emailWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -846,7 +852,9 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["passwordRequired"] = response.data.fields[i].required;
                             this.context.displayComponents[i]["passwordPlaceholderText"] = response.data.fields[i].placeholder;
                             this.context.displayComponents[i]["passwordPrepend"] = response.data.fields[i].prepend;
-                            this.context.displayComponents[i]["passwordAppend"] = response.data.fields[i].append;                        
+                            this.context.displayComponents[i]["passwordAppend"] = response.data.fields[i].append; 
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,                       
                             // this.context.displayComponents[i]["passwwordConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["passwordWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -874,6 +882,8 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["imageLibrary"] = response.data.fields[i].library;                        
                             this.context.displayComponents[i]["libraryAll"] = response.data.fields[i].all;
                             this.context.displayComponents[i]["libararyUploadtoPost"] = response.data.fields[i].uploadedToPost;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,
                             // this.context.displayComponents[i]["imageMinimum"] = response.data.fields[i].minimum;
                             // this.context.displayComponents[i]["imageMaximum"] = response.data.fields[i].maximum;
                             // this.context.displayComponents[i]["imageConditionalLogic"] = response.data.fields[i].conditional_logic;
@@ -899,6 +909,8 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["radiobuttonGalleryArray"] = response.data.fields[i].return_format[0].galleryArray;
                             this.context.displayComponents[i]["radiobuttonGalleryUrl"] = response.data.fields[i].return_format[1].galleryUrl;
                             this.context.displayComponents[i]["radiobuttonGalleryId"] = response.data.fields[i].return_format[2].galleryId;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,
     
                             // this.context.displayComponents[i]["galleryLibrary"] = response.data.fields[i].library;                        
                             // this.context.displayComponents[i]["galleryMinimum"] = response.data.fields[i].minimum;
@@ -928,6 +940,8 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["libraryUploadtoPost"] = response.data.fields[i].uploadedToPost;
                             this.context.displayComponents[i]["fileMinimumSize"] = response.data.fields[i].minimum;
                             this.context.displayComponents[i]["fileMaximumSize"] = response.data.fields[i].maximum;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,
                             // this.context.displayComponents[i]["imageConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -949,6 +963,8 @@ export default class Index extends Component {
                                 this.context.displayComponents[i]["embedWidth"] = response.data.fields[i].embed_size[0].width;
                                 this.context.displayComponents[i]["embedHeight"] = response.data.fields[i].embed_size[1].height;
                             }
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,
                             // this.context.displayComponents[i]["oembedConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -967,6 +983,8 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["wysiwygRequired"] = response.data.fields[i].required;
                             this.context.displayComponents[i]["wysiwygDefaultValue"] = response.data.fields[i].default_value;                   
                             this.context.displayComponents[i]["wysiwygShowMediaUploadButtons"] = response.data.fields[i].show_media_upload_buttons;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,
 
                             // this.context.displayComponents[i]["wysiwygToolbar"] = response.data.fields[i].toolbar;
                             // this.context.displayComponents[i]["wysiwygTabs"] = response.data.fields[i].tabs;     
@@ -996,6 +1014,8 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["selectReturnLabel"] = response.data.fields[i].return_format[0].return_label;
                             this.context.displayComponents[i]["selectReturnValue"] = response.data.fields[i].return_format[1].return_value;
                             this.context.displayComponents[i]["selectReturnBoth"] = response.data.fields[i].return_format[2].return_both;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,
                             
                             // this.context.displayComponents[i]["selectConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["selectWrapperAttributes"] = response.data.fields[i].wrapper;
@@ -1026,6 +1046,8 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["checkboxReturnLabel"] = response.data.fields[i].return_format[0].return_label;
                             this.context.displayComponents[i]["checkboxReturnValue"] = response.data.fields[i].return_format[1].return_value;
                             this.context.displayComponents[i]["checkboxReturnBoth"] = response.data.fields[i].return_format[2].return_both;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,                   
                             // this.context.displayComponents[i]["checkboxConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["checkboxWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -1055,6 +1077,8 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["radiobuttonReturnLabel"] = response.data.fields[i].return_format[0].return_label;
                             this.context.displayComponents[i]["radiobuttonReturnValue"] = response.data.fields[i].return_format[1].return_value;
                             this.context.displayComponents[i]["radiobuttonReturnBoth"] = response.data.fields[i].return_format[2].return_both;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,
                             // this.context.displayComponents[i]["radiobuttonConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["radiobuttonWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -1081,6 +1105,8 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["buttonGroupReturnLabel"] = response.data.fields[i].return_format[0].return_label;
                             this.context.displayComponents[i]["buttonGroupReturnValue"] = response.data.fields[i].return_format[1].return_value;
                             this.context.displayComponents[i]["buttonGroupReturnBoth"] = response.data.fields[i].return_format[2].return_both;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,                   
                             // this.context.displayComponents[i]["buttonGroupConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["buttonGroupWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -1099,6 +1125,8 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["trueFalseInstructions"] = response.data.fields[i].instructions; 
                             this.context.displayComponents[i]["trueFalseMessage"] = response.data.fields[i].message;
                             this.context.displayComponents[i]["trueFalseDefault"] = response.data.fields[i].default; 
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,
                             // this.context.displayComponents[i]["trueFalseStylisedUi"] = response.data.fields[i].stylised_ui;
                             // this.context.displayComponents[i]["trueFalseConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["trueFalseWrapperAttributes"] = response.data.fields[i].wrapper;
@@ -1266,6 +1294,8 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["googleMapCenter"] = response.data.fields[i].center;
                             this.context.displayComponents[i]["googleMapZoom"] = response.data.fields[i].zoom;
                             this.context.displayComponents[i]["googleMapHeight"] = response.data.fields[i].height;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,
                             // this.context.displayComponents[i]["googleMapConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["googleMapWrapperAttiributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -1327,6 +1357,8 @@ export default class Index extends Component {
 
                             this.context.displayComponents[i]["dateTimePickerDateMonthYearDisplayFormat"] = response.data.fields[i].display_format;
                             this.context.displayComponents[i]["dateTimePickerDateMonthYearReturnFormat"] = response.data.fields[i].return_format;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,
                             // this.context.displayComponents[i]["dateTimePickerWeekStartsOn"] = response.data.fields[i].week_starts_on;
                             // this.context.displayComponents[i]["dateTimePickerConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["dateTimePickerWrapperAttiributes"] = response.data.fields[i].wrapper;
@@ -1363,6 +1395,8 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["colorPickerRequired"] = response.data.fields[i].required; 
                             this.context.displayComponents[i]["colorPickerInstructions"] = response.data.fields[i].instructions; 
                             this.context.displayComponents[i]["colorPickerDefaultValue"] = response.data.fields[i].default_value; 
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,
                             // this.context.displayComponents[i]["colorPickerConditional"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["colorPickerWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);

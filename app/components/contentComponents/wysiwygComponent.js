@@ -133,6 +133,17 @@ export default class WysiwygComponent extends Component {
         }
     }
 
+    makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+           result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        }
+        return result;
+    }
+
+
     render() {
         return(
             (this.context.displayComponents[this.props.wysiwygIndex] !== undefined)  ? 
@@ -196,14 +207,41 @@ export default class WysiwygComponent extends Component {
                                             }
                                 } 
                     ></i> */}
-                    <i className="fa fa-clone px-2" 
-                        style={{cursor: "pointer"}}
+                    {(this.context.displayComponents[this.props.wysiwygIndex].flagclone === false)  ?
+                    <i className="fa fa-clone float-right px-2"
+                        style={{cursor: "pointer"}} 
                         onClick={(event) => {
-                                            this.context.displayComponents.splice(this.props.wysiwygIndex, 0, {"field_name": "wysiwyg"}); 
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                        }
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labelwysiwyg = this.context.displayComponents[this.props.wysiwygIndex].wysiwygLabel;
+                                                if(this.context.displayComponents[this.props.wysiwygIndex].wysiwygtLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.wysiwygIndex].wysiwygLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labelwysiwyg.replace(labelwysiwyg.slice(labelwysiwyg.indexOf('copy'),labelwysiwyg.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
+                                                }
+                                                this.context.displayComponents.splice(this.props.wysiwygIndex + 1, 0, {"field_name": "wysiwyg",
+                                                "field_index" : `wysiwyg${this.props.wysiwygIndex+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.wysiwygIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "wysiwygLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.wysiwygIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.wysiwygIndex].wysiwygLabel+'copy'+ this.context.displayComponents[this.props.wysiwygIndex].cloneIndex,
+                                                "wysiwygName" : this.context.displayComponents[this.props.wysiwygIndex].wysiwygName,
+                                                "wysiwygInstructions": this.context.displayComponents[this.props.wysiwygIndex].wysiwygInstructions,
+                                                "wysiwygDefaultValue" : this.context.displayComponents[this.props.wysiwygIndex].wysiwygDefaultValue,
+                                                "wysiwygShowMediaUploadButtons" : this.context.displayComponents[this.props.wysiwygIndex].wysiwygShowMediaUploadButtons
+                                            }); 
+                                            this.context.displayComponents[this.props.wysiwygIndex].cloneIndex++ ;
+                                                this.context.setDisplayComponents(this.context.displayComponents); 
+                                            }
                                 }
                     ></i>
+                    :
+                        ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

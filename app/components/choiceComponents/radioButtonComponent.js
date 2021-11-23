@@ -116,6 +116,16 @@ export default class RadioButtonComponent extends Component {
         }
     }     
 
+    makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+           result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        }
+        return result;
+    }
+
     componentDidMount(){
         if(this.context.displayComponents[this.props.radioButtonIndex] !== undefined) { 
             if(this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonVertical"] == undefined){
@@ -251,14 +261,46 @@ export default class RadioButtonComponent extends Component {
                                                 }
                                     } 
                         /> */}
-                        <i className="fa fa-clone px-2" 
-                            style={{cursor: "pointer"}}
-                            onClick={(event) => {
-                                                    this.context.displayComponents.splice(this.props.radioButtonIndex, 0, {"field_name": "radiobutton"}); 
-                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                        {(this.context.displayComponents[this.props.radioButtonIndex].flagclone === false)  ?
+                    <i className="fa fa-clone float-right px-2"
+                        style={{cursor: "pointer"}} 
+                        onClick={(event) => {
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labeltext = this.context.displayComponents[this.props.radioButtonIndex].radiobuttonLabel;
+                                                if(this.context.displayComponents[this.props.radioButtonIndex].radiobuttontLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.radioButtonIndex].radiobuttonLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
                                                 }
-                                    }
-                        />
+                                                this.context.displayComponents.splice(this.props.radioButtonIndex + 1, 0, {"field_name": "radiobutton",
+                                                "field_index" : `radiobutton${this.props.radioButtonIndex+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.radioButtonIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "radiobuttonLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.radioButtonIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.radioButtonIndex].radiobuttonLabel+'copy'+ this.context.displayComponents[this.props.radioButtonIndex].cloneIndex,
+                                                "radiobuttonName" : this.context.displayComponents[this.props.radioButtonIndex].radiobuttonName,
+                                                "radiobuttonInstructions": this.context.displayComponents[this.props.radioButtonIndex].radiobuttonInstructions,
+                                                "radiobuttonRequired" : this.context.displayComponents[this.props.radioButtonIndex].radiobuttonRequired,
+                                                "radiobuttonChoices" : this.context.displayComponents[this.props.radioButtonIndex].radiobuttonChoices,
+                                                "radiobuttonAllownull" : this.context.displayComponents[this.props.radioButtonIndex].radiobuttonAllownull,
+                                                "radiobuttonOther" : this.context.displayComponents[this.props.radioButtonIndex].radiobuttonOther,
+                                                "radiobuttonDefault": this.context.displayComponents[this.props.radioButtonIndex].radiobuttonDefault,
+                                                "radiobuttonLayout" : this.context.displayComponents[this.props.radioButtonIndex].radiobuttonLayout,
+                                                "radiobuttonReturnFormat": this.context.displayComponents[this.props.radioButtonIndex].radiobuttonReturnFormat
+                                            }); 
+                                            this.context.displayComponents[this.props.radioButtonIndex].cloneIndex++ ;
+                                                this.context.setDisplayComponents(this.context.displayComponents); 
+                                            }
+                                }
+                    ></i>
+                    :
+                        ""}
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}
                             aria-hidden="true"

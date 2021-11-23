@@ -172,6 +172,16 @@ export default class DateTimePickerComponent extends Component {
             this.context.setDisplayComponents(this.context.displayComponents);
         }       
     }
+    makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+           result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        }
+        return result;
+    }
+
 
     render() {
         return(
@@ -236,14 +246,44 @@ export default class DateTimePickerComponent extends Component {
                                         }
                                 } 
                     ></i> */}
-                    <i className="fa fa-clone px-2" 
-                        style={{cursor: "pointer"}}
+                    {(this.context.displayComponents[this.props.dateTimePickerIndex].flagclone === false)  ?
+                    <i className="fa fa-clone float-right px-2"
+                        style={{cursor: "pointer"}} 
                         onClick={(event) => {
-                                            this.context.displayComponents.splice(this.props.dateTimePickerIndex, 0, {"field_name": "datetimepicker"}); 
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                        }
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labeltext = this.context.displayComponents[this.props.dateTimePickerIndex].dateTimePickerLabel;
+                                                if(this.context.displayComponents[this.props.dateTimePickerIndex].dateTimePickertLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.dateTimePickerIndex].dateTimePickerLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
+                                                }
+                                                this.context.displayComponents.splice(this.props.dateTimePickerIndex + 1, 0, {"field_name": "datetimepicker",
+                                                "field_index" : `datetimepicker${this.props.dateTimePickerIndex+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.dateTimePickerIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "dateTimePickerLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.dateTimePickerIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.dateTimePickerIndex].dateTimePickerLabel+'copy'+ this.context.displayComponents[this.props.dateTimePickerIndex].cloneIndex,
+                                                "dateTimePickerName" : this.context.displayComponents[this.props.dateTimePickerIndex].dateTimePickerName,
+                                                "dateTimePickerInstructions": this.context.displayComponents[this.props.dateTimePickerIndex].dateTimePickerInstructions,
+                                                "dateTimePickerRequired" : this.context.displayComponents[this.props.dateTimePickerIndex].dateTimePickerRequired,
+                                                "dateTimePickerDisplayType" : this.context.displayComponents[this.props.dateTimePickerIndex].dateTimePickerDisplayType,
+                                                "dateTimePickerDateMonthYearDisplayFormat" : this.context.displayComponents[this.props.dateTimePickerIndex].dateTimePickerDateMonthYearDisplayFormat,
+                                                "dateTimePickerDateMonthYearReturnFormat" : this.context.displayComponents[this.props.dateTimePickerIndex].dateTimePickerDateMonthYearReturnFormat,
+                                                "textAreaNewLines": this.context.displayComponents[this.props.dateTimePickerIndex].textAreaNewLines
+                                            }); 
+                                            this.context.displayComponents[this.props.dateTimePickerIndex].cloneIndex++ ;
+                                                this.context.setDisplayComponents(this.context.displayComponents); 
+                                            }
                                 }
                     ></i>
+                    :
+                        ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

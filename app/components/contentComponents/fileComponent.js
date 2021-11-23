@@ -177,6 +177,16 @@ export default class FileComponent extends Component {
         }
     }
 
+    makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+           result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        }
+        return result;
+    }
+
     render() {
         return(
             (this.context.displayComponents[this.props.fileIndex] !== undefined)  ?
@@ -240,14 +250,45 @@ export default class FileComponent extends Component {
                                             }
                                 } 
                     ></i> */}
-                    <i className="fa fa-clone px-2" 
-                        style={{cursor: "pointer"}}
+                    {(this.context.displayComponents[this.props.fileIndex].flagclone === false)  ?
+                    <i className="fa fa-clone float-right px-2"
+                        style={{cursor: "pointer"}} 
                         onClick={(event) => {
-                                            this.context.displayComponents.splice(this.props.fileIndex, 0, {"field_name": "file"}); 
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                        }
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labeltext = this.context.displayComponents[this.props.fileIndex].fileLabel;
+                                                if(this.context.displayComponents[this.props.fileIndex].filetLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.fileIndex].fileLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
+                                                }
+                                                this.context.displayComponents.splice(this.props.fileIndex + 1, 0, {"field_name": "file",
+                                                "field_index" : `file${this.props.fileIndex+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.fileIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "fileLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.fileIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.fileIndex].fileLabel+'copy'+ this.context.displayComponents[this.props.fileIndex].cloneIndex,
+                                                "fileName" : this.context.displayComponents[this.props.fileIndex].fileName,
+                                                "fileInstructions": this.context.displayComponents[this.props.fileIndex].fileInstructions,
+                                                "fileRequired" : this.context.displayComponents[this.props.fileIndex].fileRequired,
+                                                "fileReturnFormat" : this.context.displayComponents[this.props.fileIndex].fileReturnFormat,
+                                                "fileLibrary" : this.context.displayComponents[this.props.fileIndex].fileLibrary,
+                                                "fileMinimumSize" : this.context.displayComponents[this.props.fileIndex].fileMinimumSize,
+                                                "fileMaximumSize": this.context.displayComponents[this.props.fileIndex].fileMaximumSize,
+                                                "fileFileType": this.context.displayComponents[this.props.fileIndex].fileFileType
+                                            }); 
+                                            this.context.displayComponents[this.props.fileIndex].cloneIndex++ ;
+                                                this.context.setDisplayComponents(this.context.displayComponents); 
+                                            }
                                 }
                     ></i>
+                    :
+                        ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"
