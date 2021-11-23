@@ -111,6 +111,16 @@ export default class EmailComponent extends Component {
         }
     }
 
+    makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+           result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        }
+        return result;
+    }
+
     render() {
         return(
             (this.context.displayComponents[this.props.emailIndex] !== undefined) ?
@@ -481,14 +491,43 @@ export default class EmailComponent extends Component {
                                             }
                                 }
                     ></i>
+                    {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].flagclone === false)  ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupEmailIndex, 0, {"field_name": "email"}); 
+                            var setlabelname = false;
+                            var alterlabel;
+                            var labeltext = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailLabel;
+                            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailLabel !== undefined){
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailLabel.indexOf('copy') != -1){
+                                    setlabelname = true;
+                                    alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                }
+                                else{
+                                    setlabelname = false;
+                                }
+                            }
+                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupEmailIndex + 1 , 0, {"field_name": "email",
+                                            "field_index" : `email${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex]+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "emailLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].cloneIndex,
+                                                "emailName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailName,
+                                                "emailInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailInstructions,
+                                                "emailDefaultValue" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailDefaultValue,
+                                                "emailPlaceholderText" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailPlaceholderText,
+                                                "emailPrepend" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailPrepend,
+                                                "emailAppend" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailAppend
+                                        }); 
+                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].cloneIndex++ ;
                                             this.context.setDisplayComponents(this.context.displayComponents);
                                         }
                                 }
                     ></i>
+                    :
+                    ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"
@@ -506,7 +545,7 @@ export default class EmailComponent extends Component {
                                 id="emaillabel" 
                                 placeholder="Field Label"
                                 name="emaillabel" 
-                                value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"]["emailLabel"]}
+                                value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex]["emailLabel"]}
                                 onChange={(event) => { 
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex]["emailLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);

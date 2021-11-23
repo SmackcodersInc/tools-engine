@@ -540,7 +540,7 @@ export default class NumberComponent extends Component {
                             var setlabelname = false;
                             var alterlabel;
                             var labeltext = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex].numberLabel;
-                            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex].numbertLabel !== undefined){
+                            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex].numberLabel !== undefined){
                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex].numberLabel.indexOf('copy') != -1){
                                     setlabelname = true;
                                     alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
