@@ -981,7 +981,7 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 			echo "<$inner_element class=\"smack-input\">" . "\n";
 		}
 
-		//$smack_field_label = $field['label'];
+		$smack_field_label = $field['label'];
 		$smack_field_instructions = $field['instructions'];
 		$smack_field_name = 'wp-smack-'. $field['_name'];
 

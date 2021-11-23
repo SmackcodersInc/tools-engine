@@ -555,14 +555,44 @@ export default class TextAreaComponent extends Component {
                                     }
                             }
                 ></i> 
+                {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].flagclone === false)  ?
                 <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
-                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupTextAreaIndex, 0, {"field_name": "textarea"}); 
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labeltext = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaLabel;
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreatLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
+                                                }
+                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupTextAreaIndex + 1 , 0, {"field_name": "textarea",
+                                                "field_index" : `textarea${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex]+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "textAreaLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].cloneIndex,
+                                                "textAreaName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaName,
+                                                "textAreaInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaInstructions,
+                                                "textAreaDefaultValue" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaDefaultValue,
+                                                "textAreaPlaceholderText" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaPlaceholderText,
+                                                "textAreaCharacterLimit" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaCharacterLimit,
+                                                "textAreaRows" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaRows,
+                                                "textAreaNewLines": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaNewLines
+                                            }); 
+                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].cloneIndex++ ;
                                                 this.context.setDisplayComponents(this.context.displayComponents); 
                                             }
                                 }
                     ></i>
+                    :
+                    ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

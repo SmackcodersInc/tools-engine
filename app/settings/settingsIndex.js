@@ -133,6 +133,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textName: "" },
@@ -160,6 +162,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textAreaName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textAreaName: "" },
@@ -183,6 +187,8 @@ export default class SettingsIndex extends Component {
                         var val = [
                             {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                             {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                            {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                            {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                             {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                             {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberLabel : "" },
                             {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].numberName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].numberName: "" },
@@ -209,6 +215,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].rangeName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].rangeName: "" },
@@ -233,6 +241,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailName: "" },
@@ -256,6 +266,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID":(typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].urlLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].urlLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].urlName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].urlName: "" },
@@ -277,6 +289,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].passwordLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].passwordLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].passwordName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].passwordName: "" },
@@ -299,6 +313,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label":(typeof this.context.displayComponents[i]["groupSubGroups"][j].imageLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imageLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].imageName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].imageName: "" },
@@ -324,6 +340,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label":(typeof this.context.displayComponents[i]["groupSubGroups"][j].galleryLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].galleryLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].galleryName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].galleryName: "" },
@@ -347,6 +365,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID":(typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label":(typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileLabel"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileName"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileName: "" },
@@ -370,6 +390,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].oEmbedLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].oEmbedLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].oEmbedName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].oEmbedName : "" },
@@ -389,6 +411,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label":(typeof this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygLabel"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].wysiwygLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygName"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].wysiwygName: "" },
@@ -413,6 +437,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].selectName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].selectName : "" },
@@ -440,6 +466,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxLabel : "" },
                         {"name":(typeof this.context.displayComponents[i]["groupSubGroups"][j].checkboxName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].checkboxName : "" },
@@ -464,6 +492,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].radiobuttonName : "" },
@@ -488,6 +518,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID":(typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].buttonGroupName : "" },
@@ -512,6 +544,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].trueFalseLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].trueFalseLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].trueFalseName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].trueFalseName : "" },
@@ -533,6 +567,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].linkLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].linkLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].linkName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].linkName : "" },
@@ -552,6 +588,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].postObjectLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].postObjectLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].postObjectName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].postObjectName : "" },
@@ -575,6 +613,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].pageLinkLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].pageLinkLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].pageLinkName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].pageLinkName : "" },
@@ -598,6 +638,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID":(typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].relationshipName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].relationshipName : "" },
@@ -623,6 +665,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomyLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomyLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].taxonomyName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].taxonomyName : "" },
@@ -647,6 +691,8 @@ export default class SettingsIndex extends Component {
                         var val = [
                             {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                             {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                            {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                            {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                             {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                             {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].userLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].userLabel : "" },
                             {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].userName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].userName : "" },
@@ -669,6 +715,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].googleMapLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].googleMapLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].googleMapName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].googleMapName : "" },
@@ -690,6 +738,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].datePickerLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].datePickerLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].datePickerName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].datePickerName : "" },
@@ -711,6 +761,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].dateTimePickerName : "" },
@@ -733,6 +785,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].timePickerLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].timePickerLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].timePickerName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].timePickerName : "" },
@@ -753,6 +807,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].colorPickerLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].colorPickerLabel : "" },
                         {"name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].colorPickerName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].colorPickerName : "" },
@@ -772,6 +828,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].messageLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].messageLabel : "" },
                         // {"name" :(typeof this.context.displayComponents[i]["groupSubGroups"][j].messageName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].messageName : "" },
@@ -792,6 +850,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].accordionLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].accordionLabel : "" },
                         {"name":(typeof this.context.displayComponents[i]["groupSubGroups"][j].accordionName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].accordionName : "" },
@@ -813,6 +873,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID":(typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].tabLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].tabLabel : "" },
                         {"name":(typeof this.context.displayComponents[i]["groupSubGroups"][j].tabName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].tabName : "" },
@@ -832,6 +894,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID":(typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].groupLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].groupLabel : "" },
                         {"name":(typeof this.context.displayComponents[i]["groupSubGroups"][j].groupName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].groupName : "" },
@@ -848,6 +912,8 @@ export default class SettingsIndex extends Component {
                     var val = [
                         {"ID":(typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i]["groupSubGroups"][j].flagclone !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].flagclone : "" },
+                        {"cloneIndex":(typeof this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_name !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i]["groupSubGroups"][j].repeaterLabel !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].repeaterLabel : "" },
                         {"name":(typeof this.context.displayComponents[i]["groupSubGroups"][j].repeaterName !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].repeaterName : "" },
