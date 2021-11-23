@@ -315,162 +315,162 @@ export default class GroupComponent extends Component {
                         console.log("Context Display Group Components", this.context.displayGroupComponents);          
                     }
                     if(result.draggableId === "TextArea") {
-                        this.context.displayGroupComponents.push({"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Number") {
-                        this.context.displayGroupComponents.push({"field_name": "number", "field_index": `number-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "number", "field_index": `number-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);  
                     }
                     if(result.draggableId === "Range") {
-                        this.context.displayGroupComponents.push({"field_name": "range", "field_index": `range-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "range", "field_index": `range-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Email") {
-                        this.context.displayGroupComponents.push({"field_name": "email", "field_index": `email-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "email", "field_index": `email-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Url") {
-                        this.context.displayGroupComponents.push({"field_name": "url", "field_index": `url-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "url", "field_index": `url-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);  
                     }
                     if(result.draggableId === "Password") {
-                        this.context.displayGroupComponents.push({"field_name": "password", "field_index": `password-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "password", "field_index": `password-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Image") {
-                        this.context.displayGroupComponents.push({"field_name": "image", "field_index": `image-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "image", "field_index": `image-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Gallery") {
-                        this.context.displayGroupComponents.push({"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "File") {
-                        this.context.displayGroupComponents.push({"field_name": "file", "field_index": `file-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "file", "field_index": `file-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Wysiwyg") {
-                        this.context.displayGroupComponents.push({"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "oEmbed") {
-                        this.context.displayGroupComponents.push({"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Select") {
-                        this.context.displayGroupComponents.push({"field_name": "select", "field_index": `select-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "select", "field_index": `select-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Checkbox") {
-                        this.context.displayGroupComponents.push({"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Radio Button") {
-                        this.context.displayGroupComponents.push({"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Button Group") {
-                        this.context.displayGroupComponents.push({"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "True/False") {
-                        this.context.displayGroupComponents.push({"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Link") {
-                        this.context.displayGroupComponents.push({"field_name": "link", "field_index": `link-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "link", "field_index": `link-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Post Object") {
-                        this.context.displayGroupComponents.push({"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Page Link") {
-                        this.context.displayGroupComponents.push({"field_name": "pagelink", "field_index": `pagelink-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "pagelink", "field_index": `pagelink-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Relationship") {
-                        this.context.displayGroupComponents.push({"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Taxonomy") {
-                        this.context.displayGroupComponents.push({"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "User") {
-                        this.context.displayGroupComponents.push({"field_name": "user", "field_index": `user-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "user", "field_index": `user-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Google Map") {
-                        this.context.displayGroupComponents.push({"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Date Picker") {
-                        this.context.displayGroupComponents.push({"field_name": "datepicker", "field_index": `datepicker-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "datepicker", "field_index": `datepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "DateTime Picker") {
-                        this.context.displayGroupComponents.push({"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Time Picker") {
-                        this.context.displayGroupComponents.push({"field_name": "timepicker", "field_index": `timepicker-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "timepicker", "field_index": `timepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Color Picker") {
-                        this.context.displayGroupComponents.push({"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Message") {
-                        this.context.displayGroupComponents.push({"field_name": "message", "field_index": `message-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "message", "field_index": `message-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Accordion") {
-                        this.context.displayGroupComponents.push({"field_name": "accordion", "field_index": `accordion-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "accordion", "field_index": `accordion-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Tab") {
-                        this.context.displayGroupComponents.push({"field_name": "tab", "field_index": `tab-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "tab", "field_index": `tab-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Group") {
-                        this.context.displayGroupComponents.push({"field_name": "group", "field_index": `group-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Repeater") {
-                        this.context.displayGroupComponents.push({"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
@@ -484,162 +484,162 @@ export default class GroupComponent extends Component {
                         console.log("Context Display Components", this.context.displayComponents);           
                     }
                     if(result.draggableId === "TextArea") {
-                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(destination.index, 0, {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}` });
+                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(destination.index, 0, {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Number") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "number", "field_index": `number-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "number", "field_index": `number-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Range") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "range", "field_index": `range-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "range", "field_index": `range-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Email") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "email", "field_index": `email-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "email", "field_index": `email-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);  
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Url") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "url", "field_index": `url-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "url", "field_index": `url-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Password") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "password", "field_index": `password-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "password", "field_index": `password-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);  
                     }
                     if(result.draggableId === "Image") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "image", "field_index": `image-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "image", "field_index": `image-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Gallery") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "File") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "file", "field_index": `file-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "file", "field_index": `file-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Wysiwyg") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "oEmbed") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Select") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "select", "field_index": `select-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "select", "field_index": `select-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Checkbox") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Radio Button") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Button Group") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "True/False") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Link") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "link", "field_index": `link-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "link", "field_index": `link-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Post Object") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Page Link") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "pagelink", "field_index": `pagelink-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "pagelink", "field_index": `pagelink-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Relationship") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Taxonomy") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "User") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "user", "field_index": `user-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "user", "field_index": `user-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Google Map") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Date Picker") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "datepicker", "field_index": `datepicker-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "datepicker", "field_index": `datepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "DateTime Picker") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Time Picker") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "timepicker", "field_index": `timepicker-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "timepicker", "field_index": `timepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Color Picker") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Message") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "message", "field_index": `message-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Accordion") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "accordion", "field_index": `accordion-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "accordion", "field_index": `accordion-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Tab") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "tab", "field_index": `tab-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "tab", "field_index": `tab-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Group") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "group", "field_index": `group-${this.makeid(5)}` });
+                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                         console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Repeater") {
-                        this.context.displayGroupComponents.push({"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`});
+                        this.context.displayGroupComponents.push({"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                         console.log("Context Display Components", this.context.displayGroupComponents); 
                     }

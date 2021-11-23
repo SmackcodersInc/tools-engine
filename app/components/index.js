@@ -1473,6 +1473,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["textAreaCharacterLimit"] = response.data.fields[i].sub_fields[j].character_limit;                        
                                         this.context.displayComponents[i]["groupSubGroups"][j]["textAreaRows"] = response.data.fields[i].sub_fields[j].rows;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["textAreaNewLines"] = {"label": response.data.fields[i].sub_fields[j].textAreaNewLines['label'], "value": response.data.fields[i].sub_fields[j].textAreaNewLines['value']};
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["textAreaConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["textareaWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1496,6 +1498,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["numberMinimumValue"] = response.data.fields[i].sub_fields[j].minimum_value; 
                                         this.context.displayComponents[i]["groupSubGroups"][j]["numberMaximumValue"] = response.data.fields[i].sub_fields[j].maximum_value;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["numberStepSize"] = response.data.fields[i].sub_fields[j].step_size;                    
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["numberConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["numberWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1518,6 +1522,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["rangeStepSize"] = response.data.fields[i].sub_fields[j].step_size; 
                                         this.context.displayComponents[i]["groupSubGroups"][j]["rangePrepend"] = response.data.fields[i].sub_fields[j].prepend;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["rangeAppend"] = response.data.fields[i].sub_fields[j].append;            
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["rangeConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["rangeWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1538,6 +1544,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["emailPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["emailPrepend"] = response.data.fields[i].sub_fields[j].prepend;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["emailAppend"] = response.data.fields[i].sub_fields[j].append;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["emailConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["emailWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1556,6 +1564,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["urlRequired"] = response.data.fields[i].sub_fields[j].required;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["urlDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["urlPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["urlConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["urlWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1575,6 +1585,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["passwordPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["passwordPrepend"] = response.data.fields[i].sub_fields[j].prepend;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["passwordAppend"] = response.data.fields[i].sub_fields[j].append;                        
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["passwwordConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["passwordWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1598,6 +1610,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonImageArray"] = response.data.fields[i].sub_fields[j].return_format[0].imageArray;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonImageUrl"] = response.data.fields[i].sub_fields[j].return_format[1].imageUrl;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonImageId"] = response.data.fields[i].sub_fields[j].return_format[2].imageId;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                 
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["imageLibrary"] = response.data.fields[i].sub_fields[j].library;                        
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["imageMinimum"] = response.data.fields[i].sub_fields[j].minimum;
@@ -1625,6 +1639,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonGalleryArray"] = response.data.fields[i].sub_fields[j].return_format[0].galleryArray;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonGalleryUrl"] = response.data.fields[i].sub_fields[j].return_format[1].galleryUrl;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonGalleryId"] = response.data.fields[i].sub_fields[j].return_format[2].galleryId;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                 
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["galleryLibrary"] = response.data.fields[i].sub_fields[j].library;                        
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["galleryMinimum"] = response.data.fields[i].sub_fields[j].minimum;
@@ -1649,6 +1665,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonFileArray"] = response.data.fields[i].sub_fields[j].return_format[0].fileArray;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonFileUrl"] = response.data.fields[i].sub_fields[j].return_format[1].fileUrl;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonFileId"] = response.data.fields[i].sub_fields[j].return_format[2].fileId;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                 
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["imageConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["imageWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
@@ -1671,6 +1689,8 @@ export default class Index extends Component {
                                             this.context.displayComponents[i]["groupSubGroups"][j]["embedWidth"] = response.data.fields[i].sub_fields[j].embed_size[0].width;
                                             this.context.displayComponents[i]["groupSubGroups"][j]["embedHeight"] = response.data.fields[i].sub_fields[j].embed_size[1].height;
                                         }
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["oembedConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["imageWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1689,7 +1709,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygRequired"] = response.data.fields[i].sub_fields[j].required;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygDefaultValue"] = response.data.fields[i].sub_fields[j].default_value;                   
                                         this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygShowMediaUploadButtons"] = response.data.fields[i].sub_fields[j].show_media_upload_buttons;
-            
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygToolbar"] = response.data.fields[i].sub_fields[j].toolbar;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygTabs"] = response.data.fields[i].sub_fields[j].tabs;     
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["wysiwygDelayInitialization"] = response.data.fields[i].sub_fields[j].delay_intialization;
@@ -1718,6 +1739,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["selectReturnLabel"] = response.data.fields[i].sub_fields[j].return_format[0].return_label;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["selectReturnValue"] = response.data.fields[i].sub_fields[j].return_format[1].return_value;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["selectReturnBoth"] = response.data.fields[i].sub_fields[j].return_format[2].return_both;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["selectConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["selectWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1747,7 +1770,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["checkboxReturnLabel"] = response.data.fields[i].sub_fields[j].return_format[0].return_label;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["checkboxReturnValue"] = response.data.fields[i].sub_fields[j].return_format[1].return_value;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["checkboxReturnBoth"] = response.data.fields[i].sub_fields[j].return_format[2].return_both;
-                                     
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["checkboxConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["checkboxWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1777,6 +1801,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonReturnValue"] = response.data.fields[i].sub_fields[j].return_format[1].return_value;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonReturnBoth"] = response.data.fields[i].sub_fields[j].return_format[2].return_both;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonOther"] = response.data.fields[i].sub_fields[j].other;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1803,6 +1829,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupReturnLabel"] = response.data.fields[i].sub_fields[j].return_format[0].return_label;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupReturnValue"] = response.data.fields[i].sub_fields[j].return_format[1].return_value;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupReturnBoth"] = response.data.fields[i].sub_fields[j].return_format[2].return_both;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["buttonGroupWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1821,6 +1849,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["trueFalseInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
                                         this.context.displayComponents[i]["groupSubGroups"][j]["trueFalseMessage"] = response.data.fields[i].sub_fields[j].message;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["trueFalseDefault"] = response.data.fields[i].sub_fields[j].default; 
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["trueFalseStylisedUi"] = response.data.fields[i].sub_fields[j].stylised_ui;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["trueFalseConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["trueFalseWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
@@ -1842,7 +1872,8 @@ export default class Index extends Component {
             
                                         this.context.displayComponents[i]["groupSubGroups"][j]["linkLinkArray"] = response.data.fields[i].sub_fields[j].return_value[0].linkarray;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["linkLinkUrl"] = response.data.fields[i].sub_fields[j].return_value[1].linkurl;
-                                        
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["linkConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["linkWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1868,6 +1899,8 @@ export default class Index extends Component {
                                         
                                         this.context.displayComponents[i]["groupSubGroups"][j]["postObjectAllowNull"] = response.data.fields[i].sub_fields[j].allow_null; 
                                         this.context.displayComponents[i]["groupSubGroups"][j]["postObjectSelectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values; 
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["postObjectConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["postObjectAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1888,6 +1921,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkAllowNull"] = response.data.fields[i].sub_fields[j].allow_null; 
                                         this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkFilterByTaxonomy"] = response.data.fields[i].sub_fields[j].filter_by_taxonomy;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkSelectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values; 
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkAllowArchives"] = response.data.fields[i].sub_fields[j].allow_archives_urls;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["pageLinkareaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
@@ -1913,6 +1948,8 @@ export default class Index extends Component {
             
                                         this.context.displayComponents[i]["groupSubGroups"][j]["relationshipPostObject"] = response.data.fields[i].sub_fields[j].return_format[0].postobject;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["relationshipPostId"] = response.data.fields[i].sub_fields[j].return_format[1].postid;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["relationshipFilters"] = response.data.fields[i].sub_fields[j].filters;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["relationshipElements"] = response.data.fields[i].sub_fields[j].elements; 
@@ -1940,6 +1977,8 @@ export default class Index extends Component {
                                         
                                         this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyAppearance"] = response.data.fields[i].sub_fields[j].appearance;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyCreateTerms"] = response.data.fields[i].sub_fields[j].create_terms; 
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["taxonomySaveTerms"] = response.data.fields[i].sub_fields[j].save_terms;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyLoadTerms"] = response.data.fields[i].sub_fields[j].load_terms;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["taxonomyConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
@@ -1967,6 +2006,8 @@ export default class Index extends Component {
                 
                                         this.context.displayComponents[i]["groupSubGroups"][j]["userAllowNull"] = response.data.fields[i].sub_fields[j].allow_null;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["userSelectMultipleValues"] = response.data.fields[i].sub_fields[j].select_multiple_values;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["userAreaConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["userAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -1986,6 +2027,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["googleMapCenter"] = response.data.fields[i].sub_fields[j].center;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["googleMapZoom"] = response.data.fields[i].sub_fields[j].zoom;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["googleMapHeight"] = response.data.fields[i].sub_fields[j].height;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["googleMapConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["googleMapWrapperAttiributes"] = response.data.fields[i].sub_fields[j].wrapper;
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -2004,6 +2047,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["datePickerInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
                                         this.context.displayComponents[i]["groupSubGroups"][j]["datePickerDateMonthYearDisplayFormat"] = response.data.fields[i].sub_fields[j].display_format;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["datePickerDateMonthYearReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["datePickerWeekStartsOn"] = response.data.fields[i].sub_fields[j].week_starts_on;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["datePickerConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["datePickerWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
@@ -2032,6 +2077,8 @@ export default class Index extends Component {
             
                                         this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerDateMonthYearDisplayFormat"] = response.data.fields[i].sub_fields[j].display_format;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerDateMonthYearReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerWeekStartsOn"] = response.data.fields[i].sub_fields[j].week_starts_on;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["dateTimePickerWrapperAttiributes"] = response.data.fields[i].sub_fields[j].wrapper;
@@ -2051,6 +2098,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["timePickerInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
                                         this.context.displayComponents[i]["groupSubGroups"][j]["timePickerHourMinuteDisplayFormat"] = response.data.fields[i].sub_fields[j].display_format;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["timePickerHourMinuteReturnFormat"] = response.data.fields[i].sub_fields[j].return_format;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["timePickerConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["timePickerWrapperAttiributes"] = response.data.fields[i].sub_fields[j].wrapper;
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -2068,6 +2117,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["colorPickerRequired"] = response.data.fields[i].sub_fields[j].required; 
                                         this.context.displayComponents[i]["groupSubGroups"][j]["colorPickerInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
                                         this.context.displayComponents[i]["groupSubGroups"][j]["colorPickerDefaultValue"] = response.data.fields[i].sub_fields[j].default_value; 
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["colorPickerConditional"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["colorPickerWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -2086,6 +2137,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["messageNewLines"] = response.data.fields[i].sub_fields[j].new_lines; 
                                         this.context.displayComponents[i]["groupSubGroups"][j]["messageArea"] = response.data.fields[i].sub_fields[j].message;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["messageAreaEscapeHtml"] = response.data.fields[i].sub_fields[j].escape_html;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["messageAreaConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["messageAreaWrapperAttributes"] = response.data.fields[i].sub_fields[j].wrapper;
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -2106,6 +2159,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["accordionMultiExpand"] = response.data.fields[i].sub_fields[j].multi_expand;
                                         //this.context.displayComponents[i]["groupSubGroups"][j]["accordionConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["accordionEndPoint"] = response.data.fields[i].sub_fields[j].endpoint;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         this.context.setDisplayComponents(this.context.displayComponents);
                                         // this.setState({isPageRefresh: true});
                                         // document.getElementById("accordion").click();
@@ -2121,6 +2176,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["tabRequired"] = response.data.fields[i].sub_fields[j].required; 
                                         this.context.displayComponents[i]["groupSubGroups"][j]["tabPlacement"] = response.data.fields[i].sub_fields[j].placement; 
                                         this.context.displayComponents[i]["groupSubGroups"][j]["tabEndPoint"] = response.data.fields[i].sub_fields[j].endpoint;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         //this.context.displayComponents[i]["groupSubGroups"][j]["tabConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         this.context.setDisplayComponents(this.context.displayComponents);
                                         // this.setState({isPageRefresh: true});
@@ -2134,6 +2191,9 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["groupName"] = response.data.fields[i].sub_fields[j].name;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["type"] = response.data.fields[i].sub_fields[j].type;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["groupRequired"] = response.data.fields[i].sub_fields[j].required; 
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
+
                                         this.context.setDisplayComponents(this.context.displayComponents);
                                         if(response.data.fields[i].sub_fields[j].sub_fields[j].length > 0) {
             
