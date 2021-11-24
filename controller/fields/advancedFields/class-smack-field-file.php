@@ -73,8 +73,8 @@ class SmackFieldFile
 
 		//restrict files not in required file size
 		$get_all_file_ids = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'attachment' AND post_status != 'trash' ", ARRAY_A);
-		$required_minimum_size = $field['minimum'];
-		$required_maximum_size = $field['maximum'];
+		$required_minimum_size = isset($field['minimum']) ? $field['minimum'] : "";
+		$required_maximum_size = isset($field['maximum']) ? $field['maximum'] : "";
 
 		$file_sizes = array();
 		if(!empty($required_minimum_size) || !empty($required_maximum_size)){
