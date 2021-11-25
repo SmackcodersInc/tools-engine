@@ -539,20 +539,49 @@ export default class TrueFalseComponent extends Component {
                             aria-hidden="true" 
                             style={{cursor: "pointer"}}
                             onClick={(event) =>  {
-                                                    this.deleteSubGroupCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].trueFalseName, this.props.groupFieldIndex);
+                                                    this.deleteSubGroupCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].field_index, 
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].trueFalseName, this.props.groupFieldIndex);
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupTrueFalseIndex, 1); 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                 }
                                     }
                         />
+                        {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].flagclone === false)  ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {   
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupTrueFalseIndex, 0, {"field_name": "truefalse"}); 
+                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labeltruefalse = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].trueFalseLabel;
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].trueFalsetLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].trueFalseLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labeltruefalse.replace(labeltruefalse.slice(labeltruefalse.indexOf('copy'),labeltruefalse.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
+                                                }
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupTrueFalseIndex + 1, 0, {"field_name": "truefalse",
+                                                        "field_index" : `truefalse${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex]+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "trueFalseLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].trueFalseLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].cloneIndex,
+                                                "trueFalseName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].trueFalseName,
+                                                "trueFalseInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].trueFalseInstructions,
+                                                "trueFalseRequired" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].trueFalseRequired,
+                                                "trueFalseMessage" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].trueFalseMessage,
+                                                "trueFalseDefault" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].trueFalseDefault
+                                                    }); 
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].cloneIndex++ ;
                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                 }
                                     }
                         />
+                        :
+                        ""}
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}
                             aria-hidden="true"

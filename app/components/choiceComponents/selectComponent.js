@@ -722,15 +722,46 @@ export default class SelectComponent extends Component {
                                             }
                                 }
                     />
-            
+                    {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].flagclone === false)  ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupSelectIndex, 0, {"field_name": "select"}); 
-                                                this.context.setDisplayComponents(this.context.displayComponents);
+                            var setlabelname = false;
+                            var alterlabel;
+                            var labelselect = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selectLabel;
+                            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selecttLabel !== undefined){
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selectLabel.indexOf('copy') != -1){
+                                    setlabelname = true;
+                                    alterlabel = labelselect.replace(labelselect.slice(labelselect.indexOf('copy'),labelselect.length),'');
+                                }
+                                else{
+                                    setlabelname = false;
+                                }
+                            }
+                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupSelectIndex + 1, 0, {"field_name": "select",
+                                                "field_index" : `select${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "selectLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selectLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].cloneIndex,
+                                                "selectName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selectName,
+                                                "selectInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selectInstructions,
+                                                "selectRequired" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selectRequired,
+                                                "selectChoices" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selectChoices,
+                                                "selectDefaultValue" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selectDefaultValue,
+                                                "selectAllowNull" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selectAllowNull,
+                                                "selectMultipleValues": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selectMultipleValues,
+                                                "selectReturnFormat": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selectReturnFormat
+                                            }); 
+                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].cloneIndex++ ;
+                                            this.context.setDisplayComponents(this.context.displayComponents);
                                             }
                                 }
                     />
+                    :
+                    ""
+                            }
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

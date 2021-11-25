@@ -292,7 +292,9 @@ export default class RadioButtonComponent extends Component {
                                                 "radiobuttonOther" : this.context.displayComponents[this.props.radioButtonIndex].radiobuttonOther,
                                                 "radiobuttonDefault": this.context.displayComponents[this.props.radioButtonIndex].radiobuttonDefault,
                                                 "radiobuttonLayout" : this.context.displayComponents[this.props.radioButtonIndex].radiobuttonLayout,
-                                                "radiobuttonReturnFormat": this.context.displayComponents[this.props.radioButtonIndex].radiobuttonReturnFormat
+                                                "radiobuttonReturnFormat": this.context.displayComponents[this.props.radioButtonIndex].radiobuttonReturnFormat,
+                                                "radiobuttonHorizontal" : this.context.displayComponents[this.props.radioButtonIndex].radiobuttonHorizontal,
+                                                "radiobuttonVertical" : this.context.displayComponents[this.props.radioButtonIndex].radiobuttonVertical,
                                             }); 
                                             this.context.displayComponents[this.props.radioButtonIndex].cloneIndex++ ;
                                                 this.context.setDisplayComponents(this.context.displayComponents); 
@@ -768,14 +770,48 @@ export default class RadioButtonComponent extends Component {
                                             }
                                 }
                     />
+                    {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].flagclone === false)  ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupRadioButtonIndex, 0, {"field_name": "radiobutton"}); 
+                            var setlabelname = false;
+                            var alterlabel;
+                            var labeltext = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttonLabel;
+                            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttontLabel !== undefined){
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttonLabel.indexOf('copy') != -1){
+                                    setlabelname = true;
+                                    alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                }
+                                else{
+                                    setlabelname = false;
+                                }
+                            }
+                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupRadioButtonIndex + 1 , 0, {"field_name": "radiobutton",
+                                                "field_index" : `radiobutton${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "radiobuttonLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttonLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].cloneIndex,
+                                                "radiobuttonName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttonName,
+                                                "radiobuttonInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttonInstructions,
+                                                "radiobuttonRequired" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttonRequired,
+                                                "radiobuttonChoices" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttonChoices,
+                                                "radiobuttonAllownull" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttonAllownull,
+                                                "radiobuttonOther" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttonOther,
+                                                "radiobuttonDefault": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttonDefault,
+                                                "radiobuttonLayout" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttonLayout,
+                                                "radiobuttonReturnFormat": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttonReturnFormat,
+                                                "radiobuttonHorizontal" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttonHorizontal,
+                                                "radiobuttonVertical" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttonVertical,
+                                            }); 
+                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].cloneIndex++ ;
                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                             }
                                 }
                     />
+                    :
+                    ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"
