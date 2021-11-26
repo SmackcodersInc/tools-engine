@@ -214,6 +214,15 @@ export default class TaxonomyComponent extends Component {
         }
     }      
 
+    makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+           result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        }
+        return result;
+    }
 
     render() {
         return(
@@ -693,14 +702,45 @@ export default class TaxonomyComponent extends Component {
                                                 }
                                     }
                         ></i>
+                        {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex].flagclone === false)  ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupTaxonomyIndex, 0, {"field_name": "taxonomy"}); 
+                                var setlabelname = false;
+                                var alterlabel;
+                                var labeltaxonomy = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex].taxonomyLabel;
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex].taxonomyLabel !== undefined){
+                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex].taxonomyLabel.indexOf('copy') != -1){
+                                        setlabelname = true;
+                                        alterlabel = labeltaxonomy.replace(labeltaxonomy.slice(labeltaxonomy.indexOf('copy'),labeltaxonomy.length),'');
+                                    }
+                                    else{
+                                        setlabelname = false;
+                                    }
+                                }
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupTaxonomyIndex + 1, 0, {"field_name": "taxonomy",
+                                                    "field_index" : `taxonomy${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex]+1}-${this.makeid(5)}`,
+                                                    "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex].cloneIndex + 1 ,
+                                                    "flagclone" : true,
+                                                    "taxonomyLabel" : setlabelname ? 
+                                                        alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex].cloneIndex
+                                                    : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex].taxonomyLabel+'copy'+
+                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex].cloneIndex,
+                                                    "taxonomyName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex].taxonomyName,
+                                                    "taxonomyInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex].taxonomyInstructions,
+                                                    "taxonomyCreateTerms" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex].taxonomyCreateTerms,
+                                                    "taxonomyAppearance" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex].taxonomyAppearance,
+                                                    "taxonomyObject" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex].taxonomyObject,
+                                                    "taxonomyTaxonomy" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex].taxonomyTaxonomy,
+                                                    "taxonomyTermId" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex].taxonomyTermId,
+                                                    "taxonomyTermObject" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex].taxonomyTermObject,}); 
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex].cloneIndex++ ;
                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                 }
                                     }
                         ></i>
+                        :
+                        ""}
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}
                             aria-hidden="true"
