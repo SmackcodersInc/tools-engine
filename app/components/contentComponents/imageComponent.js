@@ -291,6 +291,9 @@ export default class ImageComponent extends Component {
                                                 "imageInstructions": this.context.displayComponents[this.props.imageIndex].imageInstructions,
                                                 "imageRequired" : this.context.displayComponents[this.props.imageIndex].imageRequired,
                                                 "imageReturnFormat": this.context.displayComponents[this.props.imageIndex].imageReturnFormat,
+                                                "radiobuttonImageArray" : this.context.displayComponents[this.props.imageIndex].radiobuttonImageArray,
+                                                "radiobuttonImageUrl" : this.context.displayComponents[this.props.imageIndex].radiobuttonImageUrl,
+                                                "radiobuttonImageId" : this.context.displayComponents[this.props.imageIndex].radiobuttonImageId,
                                                 "imagePreviewSize" : this.context.displayComponents[this.props.imageIndex].imagePreviewSize,
                                                 "imageLibrary": this.context.displayComponents[this.props.imageIndex].imageLibrary,
                                                 "imageFileType": this.context.displayComponents[this.props.imageIndex].imageFileType
@@ -925,6 +928,9 @@ export default class ImageComponent extends Component {
                                                 "imageName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageName,
                                                 "imageInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageInstructions,
                                                 "imageReturnFormat" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageReturnFormat,
+                                                "radiobuttonImageArray" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].radiobuttonImageArray,
+                                                "radiobuttonImageId" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].radiobuttonImageId,
+                                                "radiobuttonImageUrl" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].radiobuttonImageUrl,
                                                 "imagePreviewSize" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imagePreviewSize,
                                                 "imageFileType" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageFileType
                                             }); 
