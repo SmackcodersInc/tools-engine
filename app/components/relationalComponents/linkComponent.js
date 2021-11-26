@@ -184,6 +184,16 @@ export default class LinkComponent extends Component {
         }
     }   
 
+    makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+           result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        }
+        return result;
+    }
+
     render() {
         return(
             (this.context.displayComponents[this.props.linkIndex] !== undefined)  ?  
@@ -567,14 +577,43 @@ export default class LinkComponent extends Component {
                                             }
                                     }
                         ></i>
+                        {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].flagclone === false)  ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupLinkIndex, 0, {"field_name": "link"}); 
+                                var setlabelname = false;
+                            var alterlabel;
+                            var labellink = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].linkLabel;
+                            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].linkLabel !== undefined){
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].linkLabel.indexOf('copy') != -1){
+                                    setlabelname = true;
+                                    alterlabel = labellink.replace(labellink.slice(labellink.indexOf('copy'),labellink.length),'');
+                                }
+                                else{
+                                    setlabelname = false;
+                                }
+                            }
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupLinkIndex + 1, 0, {"field_name": "link",
+                                                    "field_index" : `link${this.props.LinkIndex+1}-${this.makeid(5)}`,
+                                                    "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].cloneIndex + 1 ,
+                                                    "flagclone" : true,
+                                                    "linkLabel" : setlabelname ? 
+                                                        alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].cloneIndex
+                                                    : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].linkLabel+'copy'+
+                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].cloneIndex,
+                                                    "linkName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].linkName,
+                                                    "linkInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].linkInstructions,
+                                                    "linkReturnValue" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].linkReturnValue,
+                                                    "linkLinkArray" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].linkLinkArray,
+                                                    "linkLinkUrl" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].linkLinkUrl,
+                                                    }); 
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].cloneIndex++ ;
                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                 }
                                     }
                         ></i>
+                        :
+                        ""}
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}
                             aria-hidden="true"
