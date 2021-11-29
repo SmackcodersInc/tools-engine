@@ -112,7 +112,6 @@ class Users{
     }
 
     public static function render( $args = array() ) {
-    
         $args = wp_parse_args($args, array(
             'user_id'	=> 0,
             'view'		=> 'edit',
@@ -196,7 +195,6 @@ class Users{
                     $posttypes = $fieldGroupValues[0]['param'];
                     $operator = $fieldGroupValues[1]['operator'];
                     $posttype = $fieldGroupValues[2]['value']; 
-        
                     if($operator=='is equal to') {
                         if($posttypes=='Current User'){
                             if($posttype=='logged_in'){
@@ -309,8 +307,15 @@ class Users{
                             
                         }
                         if($posttypes=='User Form'){
-                            if($posttype == 'all' || $posttype == 'add' || $posttype == 'add/edit' || $posttype == 'register'){
-                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
+                            $current_screen = get_current_screen();
+                            if($current_screen->base == 'user' && $posttype == 'add'){
+                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
+                            }
+                            if(($current_screen->base == 'profile' || $current_screen->base == 'user') && $posttype == 'add/edit'){
+                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
+                            }
+                            if($posttype == 'all'){
+                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                             }
                         }
                     }
@@ -427,8 +432,15 @@ class Users{
 
                         }
                         if($posttypes=='User Form'){
-                            if($posttype == 'all' || $posttype == 'add' || $posttype == 'add/edit' || $posttype == 'register'){
-                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);    
+                            $current_screen = get_current_screen();
+                            if($current_screen->base == 'user' && $posttype == 'add'){
+                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
+                            }
+                            if(($current_screen->base == 'profile' || $current_screen->base == 'user') && $posttype == 'add/edit'){
+                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
+                            }
+                            if($posttype == 'all'){
+                                self::$instance->displayUserRender($fieldGroup, $before, $after, $post_id, $args, $fields);
                             }
                         }
                     }     
