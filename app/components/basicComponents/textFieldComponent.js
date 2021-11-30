@@ -195,27 +195,24 @@ export default class TextFieldComponent extends Component {
                         <i className="fa fa-clone px-2"
                             style={{cursor: "pointer"}} 
                             onClick={(event) => {
-                                                var setlabelname = false;
+                                                var setlabelname;
                                                 var alterlabel;
-                                                var labeltext = this.context.displayComponents[this.props.textFieldIndex].textLabel;
                                                 if(this.context.displayComponents[this.props.textFieldIndex].textLabel !== undefined){
-                                                    if(this.context.displayComponents[this.props.textFieldIndex].textLabel.indexOf('copy') != -1){
-                                                        setlabelname = true;
-                                                        alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                                    if(this.context.displayComponents[this.props.textFieldIndex].textLabel != ""){
+                                                        setlabelname = this.context.displayComponents[this.props.textFieldIndex].textLabel+'copy'+ this.context.displayComponents[this.props.textFieldIndex].cloneIndex;
                                                     }
                                                     else{
-                                                        setlabelname = false;
+                                                        setlabelname = this.context.displayComponents[this.props.textFieldIndex].textLabel;
                                                     }
                                                 }
-                                                
 
+                                                var labeltext = this.context.displayComponents[this.props.textFieldIndex].textLabel;                                                
                                                 this.context.displayComponents.splice(this.props.textFieldIndex + 1, 0, {"field_name": "textfield",
                                                 "field_index" : `textfield${this.props.textFieldIndex+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.textFieldIndex].cloneIndex + 1 ,
                                                 "flagclone" : true,
-                                                "textLabel" : setlabelname ? 
-                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.textFieldIndex].cloneIndex
-                                                : this.context.displayComponents[this.props.textFieldIndex].textLabel+'copy'+ this.context.displayComponents[this.props.textFieldIndex].cloneIndex,
+                                                "textLabel" : this.context.displayComponents[this.props.textFieldIndex].textLabel === undefined ?
+                                                alterlabel : setlabelname,
                                                 "textName" : this.context.displayComponents[this.props.textFieldIndex].textName,
                                                 "textInstructions": this.context.displayComponents[this.props.textFieldIndex].textInstructions,
                                                 "textRequired": this.context.displayComponents[this.props.textFieldIndex].textRequired,
@@ -591,25 +588,22 @@ export default class TextFieldComponent extends Component {
                         <i className="fa fa-clone px-2"
                             style={{cursor: "pointer"}} 
                             onClick={(event) => {
-                                var setlabelname = false;
-                                var alterlabel;
-                                var labeltext = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].textLabel;
-                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].textLabel !== undefined){
-                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].textLabel.indexOf('copy') != -1){
-                                        setlabelname = true;
-                                        alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
-                                    }
-                                    else{
-                                        setlabelname = false;
-                                    }
-                                }
+                                                var setlabelname;
+                                                var alterlabel;
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].textLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].textLabel != ""){
+                                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].textLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].cloneIndex;
+                                                    }
+                                                    else{
+                                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].textLabel;
+                                                    }
+                                                }
                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupTextFieldIndex + 1, 0, {"field_name": "textfield",
                                                 "field_index" : `textfield${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex]+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].cloneIndex + 1 ,
                                                 "flagclone" : true,
-                                                "textLabel" : setlabelname ? 
-                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].cloneIndex
-                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].textLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].cloneIndex,
+                                                "textLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].textLabel === undefined ?
+                                                alterlabel : setlabelname,
                                                 "textName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].textName,
                                                 "textInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].textInstructions,
                                                 "textDefaultValue" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex].textDefaultValue,
