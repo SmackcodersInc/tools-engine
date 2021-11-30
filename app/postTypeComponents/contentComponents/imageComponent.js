@@ -47,6 +47,7 @@ wp.media.view.MediaFrame.CustomMediaFrame = wp.media.view.MediaFrame.Post.extend
                     library.props.set( 'uploadedTo', wp.media.view.settings.post.id );
                     library.props.set( 'orderby', 'menuOrder' );
                     library.props.set( 'order', 'ASC' );
+                    library.props.set('type',test.state.imageFieldData.file_types);
                 }
             });
         }
@@ -56,9 +57,9 @@ wp.media.view.MediaFrame.CustomMediaFrame = wp.media.view.MediaFrame.Post.extend
 
  frame = new wp.media.view.MediaFrame.CustomMediaFrame({
     // Some options
-    library: {
+   /* library: {
         type: test.state.imageFieldData.file_types,
-    },
+    },*/
   /*  filters: {
         uploaded: {
             text : "Uploaded to this post",
