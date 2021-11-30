@@ -234,7 +234,7 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Url") {
-                            this.context.displayComponents.push({"field_name": "url", "field_index": `url-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "url", "field_index": `url-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "Password") {
@@ -282,7 +282,7 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Link") {
-                            this.context.displayComponents.push({"field_name": "link", "field_index": `link-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "link", "field_index": `link-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Post Object") {
@@ -298,11 +298,11 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Taxonomy") {
-                            this.context.displayComponents.push({"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "User") {
-                            this.context.displayComponents.push({"field_name": "user", "field_index": `user-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "user", "field_index": `user-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Google Map") {
@@ -346,7 +346,7 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Clone"){
-                            this.context.displayComponents.push({"field_name": "clone", "field_index": `clone-${this.makeid(5)}`});
+                            this.context.displayComponents.push({"field_name": "clone", "field_index": `clone-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }     
                     }
@@ -373,7 +373,7 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents);  
                         }
                         if(result.draggableId === "Url") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "url", "field_index": `url-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "url", "field_index": `url-${this.makeid(5)}` ,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents); 
                         }
                         if(result.draggableId === "Password") {
@@ -421,7 +421,7 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "Link") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "link", "field_index": `link-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "link", "field_index": `link-${this.makeid(5)}` ,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "Post Object") {
@@ -437,11 +437,11 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "Taxonomy") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}` ,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "User") {
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "user", "field_index": `user-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "user", "field_index": `user-${this.makeid(5)}` ,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
                         if(result.draggableId === "Google Map") {
@@ -485,7 +485,7 @@ export default class Index extends Component {
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }   
                         if(result.draggableId === "Clone"){
-                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "clone", "field_index": `clone-${this.makeid(5)}` });
+                            this.context.displayComponents.splice(destination.index, 0, {"field_name": "clone", "field_index": `clone-${this.makeid(5)}` ,"cloneIndex": 0,"flagclone": false});
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }                             
                     }          
@@ -834,6 +834,8 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["urlRequired"] = response.data.fields[i].required;
                             this.context.displayComponents[i]["urlDefaultValue"] = response.data.fields[i].default_value;
                             this.context.displayComponents[i]["urlPlaceholderText"] = response.data.fields[i].placeholder;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,
                             // this.context.displayComponents[i]["urlConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["urlWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -1148,6 +1150,8 @@ export default class Index extends Component {
 
                             this.context.displayComponents[i]["linkLinkArray"] = response.data.fields[i].return_value[0].linkarray;
                             this.context.displayComponents[i]["linkLinkUrl"] = response.data.fields[i].return_value[1].linkurl;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,
                             
                             // this.context.displayComponents[i]["linkConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["linkWrapperAttributes"] = response.data.fields[i].wrapper;
@@ -1250,6 +1254,8 @@ export default class Index extends Component {
                             
                             this.context.displayComponents[i]["taxonomyAppearance"] = response.data.fields[i].appearance;
                             this.context.displayComponents[i]["taxonomyCreateTerms"] = response.data.fields[i].create_terms; 
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,
                             // this.context.displayComponents[i]["taxonomySaveTerms"] = response.data.fields[i].save_terms;
                             // this.context.displayComponents[i]["taxonomyLoadTerms"] = response.data.fields[i].load_terms;
                             // this.context.displayComponents[i]["taxonomyConditionalLogic"] = response.data.fields[i].conditional_logic;
@@ -1277,6 +1283,8 @@ export default class Index extends Component {
     
                             this.context.displayComponents[i]["userAllowNull"] = response.data.fields[i].allow_null;
                             this.context.displayComponents[i]["userSelectMultipleValues"] = response.data.fields[i].select_multiple_values;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,
                             // this.context.displayComponents[i]["userAreaConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["userAreaWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -1319,6 +1327,8 @@ export default class Index extends Component {
                             // this.context.displayComponents[i]["cloneAppend"] = response.data.fields[i].append;
                             this.context.displayComponents[i]["cloneDisplay"] = response.data.fields[i].display;
                             this.context.displayComponents[i]["cloneFields"] = response.data.fields[i].fields;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,
                            
                             this.context.setDisplayComponents(this.context.displayComponents);
                         }
