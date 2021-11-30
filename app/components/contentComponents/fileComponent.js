@@ -127,7 +127,7 @@ export default class FileComponent extends Component {
 
     componentDidMount(){
         if(this.context.displayComponents[this.props.fileIndex] !== undefined)  {
-            if(this.context.displayComponents[this.props.fileIndex]["radiobuttonFileArray"] == undefined){
+            if(this.context.displayComponents[this.props.fileIndex]["fileReturnFormat"] == undefined){
                 this.context.displayComponents[this.props.fileIndex]["radiobuttonFileArray"] = true; 
                 this.context.displayComponents[this.props.fileIndex]["radiobuttonFileUrl"] = false; 
                 this.context.displayComponents[this.props.fileIndex]["radiobuttonFileId"] = false; 
@@ -150,7 +150,7 @@ export default class FileComponent extends Component {
             } 
         }
         else if(this.context.displayComponents[this.props.groupFieldIndex] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length > 0) {
-            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["radiobuttonFileArray"] == undefined){
+            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["fileReturnFormat"] == undefined){
                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["radiobuttonFileArray"] = true; 
                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["radiobuttonFileUrl"] = false; 
                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["radiobuttonFileId"] = false; 
@@ -277,6 +277,9 @@ export default class FileComponent extends Component {
                                                 "fileInstructions": this.context.displayComponents[this.props.fileIndex].fileInstructions,
                                                 "fileRequired" : this.context.displayComponents[this.props.fileIndex].fileRequired,
                                                 "fileReturnFormat" : this.context.displayComponents[this.props.fileIndex].fileReturnFormat,
+                                                "radiobuttonFileArray" : this.context.displayComponents[this.props.fileIndex].fileReturnFormat[0]['fileArray'],
+                                                "radiobuttonFileId" : this.context.displayComponents[this.props.fileIndex].fileReturnFormat[2]['fileId'],
+                                                "radiobuttonFileUrl" : this.context.displayComponents[this.props.fileIndex].fileReturnFormat[1]['fileUrl'],
                                                 "fileLibrary" : this.context.displayComponents[this.props.fileIndex].fileLibrary,
                                                 "fileMinimumSize" : this.context.displayComponents[this.props.fileIndex].fileMinimumSize,
                                                 "fileMaximumSize": this.context.displayComponents[this.props.fileIndex].fileMaximumSize,
@@ -736,14 +739,47 @@ export default class FileComponent extends Component {
                                         }
                                 }
                     ></i>
+                    {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].flagclone === false)  ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupFileIndex, 0, {"field_name": "file"}); 
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labeltext = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileLabel;
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].filetLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
+                                                }
+                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupFileIndex + 1, 0, {"field_name": "file",
+                                            "field_index" : `file${this.props.fileIndex+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "fileLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].cloneIndex,
+                                                "fileName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileName,
+                                                "fileInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileInstructions,
+                                                "fileReturnFormat" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileReturnFormat,
+                                                "radiobuttonFileArray" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileReturnFormat[0]['fileArray'],
+                                                "radiobuttonFileId" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileReturnFormat[2]['fileId'],
+                                                "radiobuttonFileUrl" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileReturnFormat[1]['fileUrl'],
+                                                "fileLibrary" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileLibrary,
+                                                "fileMinimumSize" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileMinimumSize,
+                                                "fileMaximumSize": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileMaximumSize,
+                                                "fileFileType": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileFileType
+                                        }); 
+                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].cloneIndex++ ;
                                             this.context.setDisplayComponents(this.context.displayComponents);
                                         }
                                 }
                     ></i>
+                    :
+                    ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

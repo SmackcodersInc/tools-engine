@@ -275,14 +275,21 @@ export default class DateTimePickerComponent extends Component {
                                                 "dateTimePickerDisplayType" : this.context.displayComponents[this.props.dateTimePickerIndex].dateTimePickerDisplayType,
                                                 "dateTimePickerDateMonthYearDisplayFormat" : this.context.displayComponents[this.props.dateTimePickerIndex].dateTimePickerDateMonthYearDisplayFormat,
                                                 "dateTimePickerDateMonthYearReturnFormat" : this.context.displayComponents[this.props.dateTimePickerIndex].dateTimePickerDateMonthYearReturnFormat,
+                                                "datePickerCheckedDateMonthYearDisplayFormat":this.context.displayComponents[this.props.dateTimePickerIndex].datePickerCheckedDateMonthYearDisplayFormat,
+                                                "datePickerCheckedDateMonthYearReturnFormat" : this.context.displayComponents[this.props.dateTimePickerIndex].datePickerCheckedDateMonthYearReturnFormat,
+                                                "datePickerCheckedFullMonthDayYearDisplayFormat" : this.context.displayComponents[this.props.dateTimePickerIndex].datePickerCheckedFullMonthDayYearDisplayFormat,
+                                                "datePickerCheckedFullMonthDayYearReturnFormat" : this.context.displayComponents[this.props.dateTimePickerIndex].datePickerCheckedFullMonthDayYearReturnFormat,
+                                                "datePickerCheckedMonthDateYearDisplayFormat" : this.context.displayComponents[this.props.dateTimePickerIndex].datePickerCheckedMonthDateYearDisplayFormat,
+                                                "datePickerCheckedMonthDateYearReturnFormat" : this.context.displayComponents[this.props.dateTimePickerIndex].datePickerCheckedMonthDateYearReturnFormat,
+                                                "datePickerCheckedYearMonthDateReturnFormat" : this.context.displayComponents[this.props.dateTimePickerIndex].datePickerCheckedYearMonthDateReturnFormat,
+                                                "datePickerCheckedCustomDateMonthYearDisplayFormat" : this.context.displayComponents[this.props.dateTimePickerIndex].datePickerCheckedCustomDateMonthYearDisplayFormat,
+                                                "datePickerCheckedCustomDateMonthYearReturnFormat" : this.context.displayComponents[this.props.dateTimePickerIndex].datePickerCheckedCustomDateMonthYearReturnFormat,
                                                 "flagDatePicker" : this.context.displayComponents[this.props.dateTimePickerIndex].flagDatePicker,
                                                 "flagTimePicker" : this.context.displayComponents[this.props.dateTimePickerIndex].flagTimePicker,
                                                 "flagDateTimePicker" : this.context.displayComponents[this.props.dateTimePickerIndex].flagDateTimePicker,
+                                                "dateTimeValueBoth" : this.context.displayComponents[this.props.dateTimePickerIndex].dateTimeValueBoth,
                                                 "dateTimeValueDate" : this.context.displayComponents[this.props.dateTimePickerIndex].dateTimeValueDate,
                                                 "dateTimeValueTime" : this.context.displayComponents[this.props.dateTimePickerIndex].dateTimeValueTime,
-                                                "dateTimeValueBoth" : this.context.displayComponents[this.props.dateTimePickerIndex].dateTimeValueBoth
-
-
                                             }); 
                                             this.context.displayComponents[this.props.dateTimePickerIndex].cloneIndex++ ;
                                                 this.context.setDisplayComponents(this.context.displayComponents); 
@@ -1361,14 +1368,60 @@ export default class DateTimePickerComponent extends Component {
                                         }
                                 }
                     ></i>
+                    {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].flagclone === false)  ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].splice(this.props.groupDateTimePickerIndex, 0, {"field_name": "datetimepicker"}); 
+                            var setlabelname = false;
+                            var alterlabel;
+                            var labeltext = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerLabel;
+                            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickertLabel !== undefined){
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerLabel.indexOf('copy') != -1){
+                                    setlabelname = true;
+                                    alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                }
+                                else{
+                                    setlabelname = false;
+                                }
+                            }
+                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupDateTimePickerIndex + 1, 0, {"field_name": "datetimepicker",
+                                            "field_index" : `datetimepicker${this.props.dateTimePickerIndex+1}-${this.makeid(5)}`,
+                                            "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].cloneIndex + 1 ,
+                                            "flagclone" : true,
+                                            "dateTimePickerLabel" : setlabelname ? 
+                                                alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].cloneIndex
+                                            : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].cloneIndex,
+                                            "dateTimePickerName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerName,
+                                            "dateTimePickerInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerInstructions,
+                                            "dateTimePickerDisplayType" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerDisplayType,
+
+                                            "dateTimePickerDateMonthYearDisplayFormat" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerDateMonthYearDisplayFormat,                                    
+                                            "datePickerCheckedCustomDateMonthYearDisplayFormat":this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].datePickerCheckedCustomDateMonthYearDisplayFormat,                                    
+                                            "datePickerCheckedDateMonthYearDisplayFormat":this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].datePickerCheckedDateMonthYearDisplayFormat,
+                                            "datePickerCheckedFullMonthDayYearDisplayFormat" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].datePickerCheckedFullMonthDayYearDisplayFormat,
+                                            "datePickerCheckedMonthDateYearDisplayFormat" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].datePickerCheckedMonthDateYearDisplayFormat,
+
+                                            "datePickerCheckedMonthDateYearReturnFormat" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].datePickerCheckedMonthDateYearReturnFormat,
+                                            "datePickerCheckedYearMonthDateReturnFormat" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].datePickerCheckedYearMonthDateReturnFormat,
+                                            "datePickerCheckedFullMonthDayYearReturnFormat" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].datePickerCheckedFullMonthDayYearReturnFormat,
+                                            "datePickerCheckedDateMonthYearReturnFormat" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].datePickerCheckedDateMonthYearReturnFormat,
+                                            "dateTimePickerDateMonthYearReturnFormat" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerDateMonthYearReturnFormat,
+                                            "dateTimeValueBoth" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimeValueBoth,
+                                            "dateTimeValueDate" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimeValueDate,
+                                            "dateTimeValueTime" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimeValueTime,
+
+                                            "flagDatePicker" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].flagDatePicker,
+                                            "flagTimePicker" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].flagTimePicker,
+                                            "flagDateTimePicker" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].flagDateTimePicker,
+                                            }); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
+                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].cloneIndex++ ;
                                         }
                                 }
                     ></i>
+                    :
+                    ""}
+
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

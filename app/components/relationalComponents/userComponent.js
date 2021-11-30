@@ -181,6 +181,16 @@ export default class UserComponent extends Component {
         return result;
     }
 
+    makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+           result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        }
+        return result;
+    }
+
     render() {
         return(
             (this.context.displayComponents[this.props.userIndex] !== undefined)  ?  
@@ -690,14 +700,46 @@ export default class UserComponent extends Component {
                                             }
                                 }
                     ></i>
+                    {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].flagclone === false)  ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupUserIndex, 0, {"field_name": "user"}); 
+                            var setlabelname = false;
+                                var alterlabel;
+                                var labeluser = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].userLabel;
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].userLabel !== undefined){
+                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].userLabel.indexOf('copy') != -1){
+                                        setlabelname = true;
+                                        alterlabel = labeluser.replace(labeluser.slice(labeluser.indexOf('copy'),labeluser.length),'');
+                                    }
+                                    else{
+                                        setlabelname = false;
+                                    }
+                                }
+                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupUserIndex + 1, 0, {"field_name": "user",
+                                                "field_index" : `user${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex]+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "userLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].userLabel+'copy'+
+                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].cloneIndex,
+                                                "userName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].userName,
+                                                "userInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].userInstructions,
+                                                "userAreaNewLines" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].userAreaNewLines,
+                                                "userAllowNull" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].userAllowNull,
+                                                "userSelectMultipleValues" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].userSelectMultipleValues,
+                                                "userRadioButtonReturnFormat" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].userRadioButtonReturnFormat,
+                                                "radiobuttonUserId" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].radiobuttonUserId,
+                                                "radiobuttonUserObject" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].radiobuttonUserObject,
+                                                "radiobuttonUserArray" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].radiobuttonUserArray,}); 
+                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].cloneIndex++ ;
                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                             }
                                 }
                     ></i>
+                    :
+                    ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

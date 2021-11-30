@@ -158,6 +158,7 @@ export default class OembedComponent extends Component {
     }
 
     render() {
+        
         return(
             (this.context.displayComponents[this.props.oEmbedIndex] !== undefined)  ?
             <div className="row border rounded mx-auto my-auto" id="text">
@@ -558,14 +559,43 @@ export default class OembedComponent extends Component {
                                         }
                                 }
                     ></i>
+                    {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].flagclone === false)  ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
-                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupoEmbedIndex, 0, {"field_name": "oEmbed"}); 
+                            var setlabelname = false;
+                            var alterlabel;
+                            var labeloEmbed = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].oEmbedLabel;
+                            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].oEmbedLabel !== undefined){
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].oEmbedLabel.indexOf('copy') != -1){
+                                    setlabelname = true;
+                                    alterlabel = labeloEmbed.replace(labeloEmbed.slice(labeloEmbed.indexOf('copy'),labeloEmbed.length),'');
+                                }
+                                else{
+                                    setlabelname = false;
+                                }
+                            }
+                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupoEmbedIndex + 1, 0, {"field_name": "oEmbed",
+                                            "field_index" : `oEmbed${this.props.oEmbedIndex+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "oEmbedLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].oEmbedLabel+'copy'+
+                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].cloneIndex,
+                                                "oEmbedName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].oEmbedName,
+                                                "oembedInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].oembedInstructions,
+                                                "embedSize" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].embedSize,
+                                                "embedHeight" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].embedHeight,
+                                                "embedWidth" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].embedWidth,
+                                        }); 
+                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].cloneIndex++ ;
                                             this.context.setDisplayComponents(this.context.displayComponents);
                                         }
                                 }
                     ></i>
+                    :
+                    ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

@@ -295,8 +295,8 @@ export default class ButtonGroupComponent extends Component {
                                                 "buttonGroupDefaultValue" : this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupDefaultValue,
                                                 "buttonGroupLayout": this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupLayout,
                                                 "buttonGroupReturnFormat": this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupReturnFormat,
-                                                "buttonGroupVertical": this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupVertical,
-                                                "buttonGroupHorizontal": this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupHorizontal
+                                                "buttonGroupHorizontal" : this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupHorizontal,
+                                                "buttonGroupVertical" : this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupVertical,
                                             }); 
                                             this.context.displayComponents[this.props.buttonGroupIndex].cloneIndex++ ;
                                                 this.context.setDisplayComponents(this.context.displayComponents); 
@@ -751,14 +751,47 @@ export default class ButtonGroupComponent extends Component {
                                                 }
                                     }
                         />
+                        {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].flagclone === false)  ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupButtonGroupIndex, 0, {"field_name": "buttongroup"}); 
+                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labelbuttongroup = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupLabel;
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGrouptLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labelbuttongroup.replace(labelbuttongroup.slice(labelbuttongroup.indexOf('copy'),labelbuttongroup.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
+                                                }
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupButtonGroupIndex + 1, 0, {"field_name": "buttongroup",
+                                                    "field_index" : `buttongroup${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "buttonGroupLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].cloneIndex,
+                                                "buttonGroupName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupName,
+                                                "buttonGroupInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupInstructions,
+                                                "buttonGroupRequired" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupRequired,
+                                                "buttonGroupChoices" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupChoices,
+                                                "buttonGroupAllowNull" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupAllowNull,
+                                                "buttonGroupDefaultValue" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupDefaultValue,
+                                                "buttonGroupLayout": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupLayout,
+                                                "buttonGroupReturnFormat": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupReturnFormat,
+                                                "buttonGroupHorizontal" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupHorizontal,
+                                                "buttonGroupVertical" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupVertical,
+                                                }); 
+                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].cloneIndex++ ;
                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                 }
                                     }
                         />
+                        :
+                        ""}
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}
                             aria-hidden="true"
