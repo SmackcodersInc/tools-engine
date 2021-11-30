@@ -210,6 +210,17 @@ export default class PostObjectComponent extends Component {
         }
     }   
 
+    makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+           result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        }
+        return result;
+    }
+
+
     render() {
         return(
             (this.context.displayComponents[this.props.postObjectIndex] !== undefined)  ?  
@@ -274,14 +285,47 @@ export default class PostObjectComponent extends Component {
                                             }
                                     } 
                         ></i> */}
-                        <i className="fa fa-clone px-2" 
-                            style={{cursor: "pointer"}}
-                            onClick={(event) => {
-                                                this.context.displayComponents.splice(this.props.postObjectIndex, 0, {"field_name": "postobject"}); 
-                                                this.context.setDisplayComponents(this.context.displayComponents);
+                        {(this.context.displayComponents[this.props.postObjectIndex].flagclone === false)  ?
+                    <i className="fa fa-clone float-right px-2"
+                        style={{cursor: "pointer"}} 
+                        onClick={(event) => {
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labelpostobject = this.context.displayComponents[this.props.postObjectIndex].postObjectLabel;
+                                                if(this.context.displayComponents[this.props.postObjectIndex].postObjecttLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.postObjectIndex].postObjectLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labelpostobject.replace(labelpostobject.slice(labelpostobject.indexOf('copy'),labelpostobject.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
                                                 }
-                                    }
-                        ></i>
+                                                this.context.displayComponents.splice(this.props.postObjectIndex + 1, 0, {"field_name": "postobject",
+                                                "field_index" : `postobject${this.props.postObjectIndex+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.postObjectIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "postObjectLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.postObjectIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.postObjectIndex].postObjectLabel+'copy'+ this.context.displayComponents[this.props.postObjectIndex].cloneIndex,
+                                                "postObjectName" : this.context.displayComponents[this.props.postObjectIndex].postObjectName,
+                                                "postObjectInstructions": this.context.displayComponents[this.props.postObjectIndex].postObjectInstructions,
+                                                "postObjectRequired" : this.context.displayComponents[this.props.postObjectIndex].postObjectRequired,
+                                                "postObjectAllowNull" : this.context.displayComponents[this.props.postObjectIndex].postObjectAllowNull,
+                                                "postObjectSelectMultipleValues": this.context.displayComponents[this.props.postObjectIndex].postObjectSelectMultipleValues,
+                                                "postObjectReturnFormat": this.context.displayComponents[this.props.postObjectIndex].postObjectReturnFormat,
+                                                "postObjectPostObject": this.context.displayComponents[this.props.postObjectIndex].postObjectPostObject,
+                                                "postObjectPostId": this.context.displayComponents[this.props.postObjectIndex].postObjectPostId,
+                                                "postObjectFilterByPostType": this.context.displayComponents[this.props.postObjectIndex].postObjectFilterByPostType,
+                                                "postObjectFilterByTaxonomy": this.context.displayComponents[this.props.postObjectIndex].postObjectFilterByTaxonomy
+                                            }); 
+                                            this.context.displayComponents[this.props.postObjectIndex].cloneIndex++ ;
+                                                this.context.setDisplayComponents(this.context.displayComponents); 
+                                            }
+                                }
+                    ></i>
+                    :
+                        ""}
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}
                             aria-hidden="true"
@@ -394,10 +438,11 @@ export default class PostObjectComponent extends Component {
                                             // defaultValue={this.optionsFilterByPostType.options[0]}
                                             isMulti
                                             options={this.optionsFilterByPostTypePostObject}
+                                            value={this.context.displayComponents[this.props.postObjectIndex]["postObjectFilterByPostType"]}
                                             onChange={(options) => { 
                                                                     this.context.displayComponents[this.props.postObjectIndex]["postObjectFilterByPostType"] = options; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents);
+                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                     }
                                         />
@@ -407,20 +452,21 @@ export default class PostObjectComponent extends Component {
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Filter by Taxonomy</b></label>
                                     <div className="col-md-8 nopadding">
                                         <Select 
-                                            className="text-align-left select"
-                                            closeMenuOnSelect={false}
-                                            placeholder="All taxonomies"
-                                            // defaultValue={this.optionsFilterByPostType.options[0]}
-                                            isMulti
-                                            options={this.optionsFilterByTaxonomyPostObject}
-                                            onChange={(options) => {
-                                                                    this.context.displayComponents[this.props.postObjectIndex]["postObjectFilterByTaxonomy"] = options; 
-                                                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents);
-                                                                }
-                                                    }
+                                        className="text-align-left select"
+                                        closeMenuOnSelect={false}
+                                        placeholder="All taxonomies"
+                                        // defaultValue={this.optionsFilterByPostType.options[0]}
+                                        isMulti
+                                        options={this.optionsFilterByTaxonomyPostObject}
+                                        value={this.context.displayComponents[this.props.postObjectIndex]["postObjectFilterByTaxonomy"]}
+                                        onChange={(options) => {
+                                                                this.context.displayComponents[this.props.postObjectIndex]["postObjectFilterByTaxonomy"] = options; 
+                                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                                console.log("Display Components", this.context.displayComponents);
+                                                            }
+                                                }
                                         />
-                                    </div>
+                                    </div>  
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
                                     <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null?</b></label>

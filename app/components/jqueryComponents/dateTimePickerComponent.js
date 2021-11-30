@@ -275,7 +275,14 @@ export default class DateTimePickerComponent extends Component {
                                                 "dateTimePickerDisplayType" : this.context.displayComponents[this.props.dateTimePickerIndex].dateTimePickerDisplayType,
                                                 "dateTimePickerDateMonthYearDisplayFormat" : this.context.displayComponents[this.props.dateTimePickerIndex].dateTimePickerDateMonthYearDisplayFormat,
                                                 "dateTimePickerDateMonthYearReturnFormat" : this.context.displayComponents[this.props.dateTimePickerIndex].dateTimePickerDateMonthYearReturnFormat,
-                                                "textAreaNewLines": this.context.displayComponents[this.props.dateTimePickerIndex].textAreaNewLines
+                                                "flagDatePicker" : this.context.displayComponents[this.props.dateTimePickerIndex].flagDatePicker,
+                                                "flagTimePicker" : this.context.displayComponents[this.props.dateTimePickerIndex].flagTimePicker,
+                                                "flagDateTimePicker" : this.context.displayComponents[this.props.dateTimePickerIndex].flagDateTimePicker,
+                                                "dateTimeValueDate" : this.context.displayComponents[this.props.dateTimePickerIndex].dateTimeValueDate,
+                                                "dateTimeValueTime" : this.context.displayComponents[this.props.dateTimePickerIndex].dateTimeValueTime,
+                                                "dateTimeValueBoth" : this.context.displayComponents[this.props.dateTimePickerIndex].dateTimeValueBoth
+
+
                                             }); 
                                             this.context.displayComponents[this.props.dateTimePickerIndex].cloneIndex++ ;
                                                 this.context.setDisplayComponents(this.context.displayComponents); 

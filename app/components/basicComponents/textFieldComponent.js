@@ -218,6 +218,7 @@ export default class TextFieldComponent extends Component {
                                                 : this.context.displayComponents[this.props.textFieldIndex].textLabel+'copy'+ this.context.displayComponents[this.props.textFieldIndex].cloneIndex,
                                                 "textName" : this.context.displayComponents[this.props.textFieldIndex].textName,
                                                 "textInstructions": this.context.displayComponents[this.props.textFieldIndex].textInstructions,
+                                                "textRequired": this.context.displayComponents[this.props.textFieldIndex].textRequired,
                                                 "textDefaultValue" : this.context.displayComponents[this.props.textFieldIndex].textDefaultValue,
                                                 "textPlaceholderText" : this.context.displayComponents[this.props.textFieldIndex].textPlaceholderText,
                                                 "textPrepend" : this.context.displayComponents[this.props.textFieldIndex].textPrepend,

@@ -185,14 +185,43 @@ export default class PasswordComponent extends Component {
                                             }
                                 } 
                     ></i> */}
-                    <i className="fa fa-clone px-2" 
-                        style={{cursor: "pointer"}}
+                    {(this.context.displayComponents[this.props.passwordIndex].flagclone === false)  ?
+                    <i className="fa fa-clone float-right px-2"
+                        style={{cursor: "pointer"}} 
                         onClick={(event) => {
-                                            this.context.displayComponents.splice(this.props.passwordIndex, 0, {"field_name": "password"}); 
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                        }
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labelpassword = this.context.displayComponents[this.props.passwordIndex].passwordLabel;
+                                                if(this.context.displayComponents[this.props.passwordIndex].passwordtLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.passwordIndex].passwordLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labelpassword.replace(labelpassword.slice(labelpassword.indexOf('copy'),labelpassword.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
+                                                }
+                                                this.context.displayComponents.splice(this.props.passwordIndex + 1, 0, {"field_name": "password",
+                                                "field_index" : `password${this.props.passwordIndex+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.passwordIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "passwordLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.passwordIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.passwordIndex].passwordLabel+'copy'+ this.context.displayComponents[this.props.passwordIndex].cloneIndex,
+                                                "passwordName" : this.context.displayComponents[this.props.passwordIndex].passwordName,
+                                                "passwordInstructions": this.context.displayComponents[this.props.passwordIndex].passwordInstructions,
+                                                "passwordRequired" : this.context.displayComponents[this.props.passwordIndex].passwordRequired,
+                                                "passwordPlaceholderText" : this.context.displayComponents[this.props.passwordIndex].passwordPlaceholderText,
+                                                "passwordPrepend" : this.context.displayComponents[this.props.passwordIndex].passwordPrepend,
+                                                "passwordAppend" : this.context.displayComponents[this.props.passwordIndex].passwordAppend
+                                            }); 
+                                            this.context.displayComponents[this.props.passwordIndex].cloneIndex++ ;
+                                                this.context.setDisplayComponents(this.context.displayComponents); 
+                                            }
                                 }
                     ></i>
+                    :
+                        ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

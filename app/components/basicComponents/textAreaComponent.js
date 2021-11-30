@@ -224,6 +224,7 @@ export default class TextAreaComponent extends Component {
                                                 : this.context.displayComponents[this.props.textAreaIndex].textAreaLabel+'copy'+ this.context.displayComponents[this.props.textAreaIndex].cloneIndex,
                                                 "textAreaName" : this.context.displayComponents[this.props.textAreaIndex].textAreaName,
                                                 "textAreaInstructions": this.context.displayComponents[this.props.textAreaIndex].textAreaInstructions,
+                                                "textAreaRequired": this.context.displayComponents[this.props.textAreaIndex].textAreaRequired,
                                                 "textAreaDefaultValue" : this.context.displayComponents[this.props.textAreaIndex].textAreaDefaultValue,
                                                 "textAreaPlaceholderText" : this.context.displayComponents[this.props.textAreaIndex].textAreaPlaceholderText,
                                                 "textAreaCharacterLimit" : this.context.displayComponents[this.props.textAreaIndex].textAreaCharacterLimit,

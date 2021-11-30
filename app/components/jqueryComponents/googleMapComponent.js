@@ -147,7 +147,9 @@ export default class GoogleMapComponent extends Component {
                                                 "googleMapRequired" : this.context.displayComponents[this.props.googleMapIndex].googleMapRequired,
                                                 "googleMapCenter" : this.context.displayComponents[this.props.googleMapIndex].googleMapCenter,
                                                 "googleMapZoom" : this.context.displayComponents[this.props.googleMapIndex].googleMapZoom,
-                                                "googleMapHeight" : this.context.displayComponents[this.props.googleMapIndex].googleMapHeight
+                                                "googleMapHeight" : this.context.displayComponents[this.props.googleMapIndex].googleMapHeight,
+                                                "googleMapLat" : this.context.displayComponents[this.props.googleMapIndex].googleMapLat,
+                                                "googleMapLng" : this.context.displayComponents[this.props.googleMapIndex].googleMapLng
                                             }); 
                                             this.context.displayComponents[this.props.googleMapIndex].cloneIndex++ ;
                                                 this.context.setDisplayComponents(this.context.displayComponents); 

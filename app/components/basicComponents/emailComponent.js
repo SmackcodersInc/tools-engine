@@ -210,6 +210,7 @@ export default class EmailComponent extends Component {
                                                 : this.context.displayComponents[this.props.emailIndex].emailLabel+'copy'+ this.context.displayComponents[this.props.emailIndex].cloneIndex,
                                                 "emailName" : this.context.displayComponents[this.props.emailIndex].emailName,
                                                 "emailInstructions": this.context.displayComponents[this.props.emailIndex].emailInstructions,
+                                                "emailRequired": this.context.displayComponents[this.props.emailIndex].emailRequired,
                                                 "emailDefaultValue" : this.context.displayComponents[this.props.emailIndex].emailDefaultValue,
                                                 "emailPlaceholderText" : this.context.displayComponents[this.props.emailIndex].emailPlaceholderText,
                                                 "emailPrepend" : this.context.displayComponents[this.props.emailIndex].emailPrepend,

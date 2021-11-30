@@ -212,7 +212,17 @@ export default class TaxonomyComponent extends Component {
                 console.log("Exception", e);
             }
         }
-    }      
+    }     
+    
+    makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+           result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        }
+        return result;
+    }
 
 
     render() {
@@ -279,14 +289,46 @@ export default class TaxonomyComponent extends Component {
                                                 }
                                     } 
                         ></i> */}
-                        <i className="fa fa-clone px-2" 
-                            style={{cursor: "pointer"}}
-                            onClick={(event) => {
-                                                    this.context.displayComponents.splice(this.props.taxonomyIndex, 0, {"field_name": "taxonomy"}); 
-                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                        {(this.context.displayComponents[this.props.taxonomyIndex].flagclone === false)  ?
+                    <i className="fa fa-clone float-right px-2"
+                        style={{cursor: "pointer"}} 
+                        onClick={(event) => {
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labeltaxonomy = this.context.displayComponents[this.props.taxonomyIndex].taxonomyLabel;
+                                                if(this.context.displayComponents[this.props.taxonomyIndex].taxonomytLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.taxonomyIndex].taxonomyLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labeltaxonomy.replace(labeltaxonomy.slice(labeltaxonomy.indexOf('copy'),labeltaxonomy.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
                                                 }
-                                    }
-                        ></i>
+                                                this.context.displayComponents.splice(this.props.taxonomyIndex + 1, 0, {"field_name": "taxonomy",
+                                                "field_index" : `taxonomy${this.props.taxonomyIndex+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.taxonomyIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "taxonomyLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.taxonomyIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.taxonomyIndex].taxonomyLabel+'copy'+ this.context.displayComponents[this.props.taxonomyIndex].cloneIndex,
+                                                "taxonomyName" : this.context.displayComponents[this.props.taxonomyIndex].taxonomyName,
+                                                "taxonomyInstructions": this.context.displayComponents[this.props.taxonomyIndex].taxonomyInstructions,
+                                                "taxonomyRequired" : this.context.displayComponents[this.props.taxonomyIndex].taxonomyRequired,
+                                                "taxonomyTaxonomy" : this.context.displayComponents[this.props.taxonomyIndex].taxonomyTaxonomy,
+                                                "taxonomyAppearance" : this.context.displayComponents[this.props.taxonomyIndex].taxonomyAppearance,
+                                                "taxonomyCreateTerms" : this.context.displayComponents[this.props.taxonomyIndex].taxonomyCreateTerms,
+                                                "taxonomyObject": this.context.displayComponents[this.props.taxonomyIndex].taxonomyObject,
+                                                "taxonomyTermObject": this.context.displayComponents[this.props.taxonomyIndex].taxonomyTermObject,
+                                                "taxonomyTermId": this.context.displayComponents[this.props.taxonomyIndex].taxonomyTermId
+                                            }); 
+                                            this.context.displayComponents[this.props.taxonomyIndex].cloneIndex++ ;
+                                                this.context.setDisplayComponents(this.context.displayComponents); 
+                                            }
+                                }
+                    ></i>
+                    :
+                        ""}
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}
                             aria-hidden="true"

@@ -293,7 +293,10 @@ export default class ImageComponent extends Component {
                                                 "imageReturnFormat": this.context.displayComponents[this.props.imageIndex].imageReturnFormat,
                                                 "imagePreviewSize" : this.context.displayComponents[this.props.imageIndex].imagePreviewSize,
                                                 "imageLibrary": this.context.displayComponents[this.props.imageIndex].imageLibrary,
-                                                "imageFileType": this.context.displayComponents[this.props.imageIndex].imageFileType
+                                                "imageFileType": this.context.displayComponents[this.props.imageIndex].imageFileType,
+                                                "radiobuttonImageArray": this.context.displayComponents[this.props.imageIndex].radiobuttonImageArray,
+                                                "radiobuttonImageUrl": this.context.displayComponents[this.props.imageIndex].radiobuttonImageUrl,
+                                                "radiobuttonImageId": this.context.displayComponents[this.props.imageIndex].radiobuttonImageId
                                                 
                                             }); 
                                             this.context.displayComponents[this.props.imageIndex].cloneIndex++ ;

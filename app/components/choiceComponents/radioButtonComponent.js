@@ -292,7 +292,10 @@ export default class RadioButtonComponent extends Component {
                                                 "radiobuttonOther" : this.context.displayComponents[this.props.radioButtonIndex].radiobuttonOther,
                                                 "radiobuttonDefault": this.context.displayComponents[this.props.radioButtonIndex].radiobuttonDefault,
                                                 "radiobuttonLayout" : this.context.displayComponents[this.props.radioButtonIndex].radiobuttonLayout,
-                                                "radiobuttonReturnFormat": this.context.displayComponents[this.props.radioButtonIndex].radiobuttonReturnFormat
+                                                "radiobuttonReturnFormat": this.context.displayComponents[this.props.radioButtonIndex].radiobuttonReturnFormat,
+                                                "radiobuttonVertical": this.context.displayComponents[this.props.radioButtonIndex].radiobuttonVertical,
+                                                "radiobuttonHorizontal": this.context.displayComponents[this.props.radioButtonIndex].radiobuttonHorizontal,
+
                                             }); 
                                             this.context.displayComponents[this.props.radioButtonIndex].cloneIndex++ ;
                                                 this.context.setDisplayComponents(this.context.displayComponents); 
