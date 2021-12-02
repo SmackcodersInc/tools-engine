@@ -46,6 +46,41 @@ include_once(ABSPATH.'wp-admin/includes/plugin.php');
 /**
  * When plugin loads 
  */
+
+//Gutenberg Blocks
+function SelectBoxValues(){
+	global $wpdb;
+	$response = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE (post_type = 'tools-engine' OR post_type = 'smack-field') AND post_title <> 'Auto Draft'");
+
+	//$response = json_decode(wp_json_encode($response),true);
+	 foreach($response as $res){
+		 $res->post_content = unserialize($res->post_content);
+	 }
+	// $response = 'Hello there!';
+	return rest_ensure_response($response);
+}
+
+
+add_action('rest_api_init', function() {
+	register_rest_route('tools-engine/fields', '/mydata', [
+		'method' => 'GET',
+		'callback' => 'Smackcoders\\TOOLSENGINE\\SelectBoxValues'
+	]);
+});
+
+
+function ToolsEngineBlock(){
+
+	$block_url = plugins_url('app/blocks/',__FILE__);
+
+	wp_enqueue_script('tools-engine-block',$block_url.'tools-engine-block.js',array('wp-blocks','wp-components','wp-element','wp-i18n','wp-editor'),true);
+
+}
+
+
+
+add_action('enqueue_block_editor_assets','Smackcoders\\TOOLSENGINE\\ToolsEngineBlock');
+
 add_action( 'plugins_loaded', 'Smackcoders\\TOOLSENGINE\\pluginInit' );
 
 require_once(__DIR__.'/admin-functions.php');
