@@ -505,11 +505,13 @@ export default class Index extends Component {
     
             
     componentDidMount() {
-	    this.getPostTypes();
-        this.getUsers();
-        this.getTaxonomies();
         var ref = window.location.href;        
         var page = this.parseQueryString("?", ref);
+        if (page.post_type === 'tools-engine'){
+            this.getPostTypes();
+            this.getUsers();
+            this.getTaxonomies();
+        }
         if((page.post !== "") && (page.action === "edit")) {
             this.context.activeOptions.push({"label": "Delete", "value": "Delete"});
             this.context.setActiveOptions(this.context.activeOptions);
@@ -696,7 +698,7 @@ export default class Index extends Component {
                     this.context.setPostTypesFields(response.data.location[0].postTypes);
                     this.context.setUsers(response.data.location[1].users);
                     /** Comment below line for remove the post_format option in taxonomies module */
-                    //this.context.setTaxonomies(response.data.location[2].taxonomies);
+                    this.context.setTaxonomies(response.data.location[2].taxonomies);
                 }
                 
                 // this.context.setLocationRuleArray(this.context.locationRuleArray);
@@ -1662,6 +1664,9 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonImageId"] = response.data.fields[i].sub_fields[j].return_format[2].imageId;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
                                         this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["imageLibrary"] = response.data.fields[i].sub_fields[j].library;        
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["libraryAll"] = response.data.fields[i].sub_fields[j].all;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["libararyUploadtoPost"] = response.data.fields[i].sub_fields[j].uploadedToPost;
                 
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["imageLibrary"] = response.data.fields[i].sub_fields[j].library;                        
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["imageMinimum"] = response.data.fields[i].sub_fields[j].minimum;
@@ -2441,6 +2446,10 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonImageArray"] = response.data.fields[i].sub_fields[j].return_format[0].imageArray;
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonImageUrl"] = response.data.fields[i].sub_fields[j].return_format[1].imageUrl;
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonImageId"] = response.data.fields[i].sub_fields[j].return_format[2].imageId;
+
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["imageLibrary"] = response.data.fields[i].sub_fields[j].library;   
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["libraryAll"] = response.data.fields[i].sub_fields[j].all;
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["libararyUploadtoPost"] = response.data.fields[i].sub_fields[j].uploadedToPost;         
                             
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["imageLibrary"] = response.data.fields[i].sub_fields[j].library;                        
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["imageMinimum"] = response.data.fields[i].sub_fields[j].minimum;
