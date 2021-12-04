@@ -372,13 +372,13 @@ export default class CheckboxComponent extends Component {
                                 />
                                 <br></br>
                             </div> 
-                            <span>------------------Advanced </span>
-                                {(!this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                : (this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                : ""}
-                            <span>--------------------</span>
+                            <span>  
+                            {(!this.state.showAdvancedView) ?
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : (this.state.showAdvancedView) ?
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : ""}
+                            </span>
                         </div>
                     </div>
                     : "" }
@@ -427,10 +427,10 @@ export default class CheckboxComponent extends Component {
                                                     onClick={(event)=>  {   
                                                                             this.context.displayComponents[this.props.checkboxIndex]["checkboxAllowCustom"] = event.target.checked;
                                                                             if(event.target.checked){
-                                                                                this.setState({allowCustom: "yes"});                                                                            
+                                                                                this.setState({allowCustom: "Yes"});                                                                            
                                                                             } 
                                                                             else { 
-                                                                                this.setState({allowCustom: "no"}); 
+                                                                                this.setState({allowCustom: "No"}); 
                                                                             } 
                                                                         }
                                                             }
@@ -505,11 +505,11 @@ export default class CheckboxComponent extends Component {
                                                     onClick={(event)=>  {
                                                                             this.context.displayComponents[this.props.checkboxIndex]["checkboxToggle"] = event.target.checked;
                                                                             if(event.target.checked){
-                                                                                this.setState({toggle: "yes"}); 
+                                                                                this.setState({toggle: "Yes"}); 
                                                                                 
                                                                             } 
                                                                             else {
-                                                                                this.setState({toggle: "no"}); 
+                                                                                this.setState({toggle: "No"}); 
                                                                             } 
                                                                         }
                                                             }
@@ -871,13 +871,13 @@ export default class CheckboxComponent extends Component {
                                 />
                                 <br></br>
                             </div> 
-                            <span>------------------Advanced </span>
-                                {(!this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                : (this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                : ""}
-                            <span>--------------------</span>
+                            <span>  
+                            {(!this.state.showAdvancedView) ?
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : (this.state.showAdvancedView) ?
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : ""}
+                            </span>
                         </div>
                     </div>
                     : "" }
@@ -926,10 +926,10 @@ export default class CheckboxComponent extends Component {
                                                     onClick={(event)=>  {   
                                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxAllowCustom"] = event.target.checked;
                                                                             if(event.target.checked){
-                                                                                this.setState({allowCustom: "yes"});                                                                            
+                                                                                this.setState({allowCustom: "Yes"});                                                                            
                                                                             } 
                                                                             else { 
-                                                                                this.setState({allowCustom: "no"}); 
+                                                                                this.setState({allowCustom: "No"}); 
                                                                             } 
                                                                         }
                                                             }
@@ -1004,11 +1004,11 @@ export default class CheckboxComponent extends Component {
                                                     onClick={(event)=>  {
                                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]["checkboxToggle"] = event.target.checked;
                                                                             if(event.target.checked){
-                                                                                this.setState({toggle: "yes"}); 
+                                                                                this.setState({toggle: "Yes"}); 
                                                                                 
                                                                             } 
                                                                             else {
-                                                                                this.setState({toggle: "no"}); 
+                                                                                this.setState({toggle: "No"}); 
                                                                             } 
                                                                         }
                                                             }
@@ -1238,13 +1238,13 @@ export default class CheckboxComponent extends Component {
                                 />
                                 <br></br>
                             </div> 
-                            <span>------------------Advanced </span>
-                                {(!this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                : (this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                : ""}
-                            <span>--------------------</span>
+                            <span>  
+                            {(!this.state.showAdvancedView) ?
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : (this.state.showAdvancedView) ?
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : ""}
+                            </span>
                         </div>
                     </div>
                     : "" }
@@ -1295,10 +1295,10 @@ export default class CheckboxComponent extends Component {
                                                     onClick={(event)=>  {   
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxAllowCustom"] = event.target.checked;
                                                                             if(event.target.checked){
-                                                                                this.setState({allowCustom: "yes"});                                                                            
+                                                                                this.setState({allowCustom: "Yes"});                                                                            
                                                                             } 
                                                                             else { 
-                                                                                this.setState({allowCustom: "no"}); 
+                                                                                this.setState({allowCustom: "No"}); 
                                                                             } 
                                                                         }
                                                             }
@@ -1376,11 +1376,11 @@ export default class CheckboxComponent extends Component {
                                                     onClick={(event)=>  {
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["checkboxToggle"] = event.target.checked;
                                                                             if(event.target.checked){
-                                                                                this.setState({toggle: "yes"}); 
+                                                                                this.setState({toggle: "Yes"}); 
                                                                                 
                                                                             } 
                                                                             else {
-                                                                                this.setState({toggle: "no"}); 
+                                                                                this.setState({toggle: "No"}); 
                                                                             } 
                                                                         }
                                                             }

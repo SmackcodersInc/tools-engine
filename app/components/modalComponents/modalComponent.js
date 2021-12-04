@@ -115,7 +115,7 @@ const getListStyle = isDraggingOver => ({
     background: isDraggingOver ? 'lightblue' : 'white',
     padding: grid,
     width: 250,
-
+    fontWeight:500,
 });
 
 export default class ModalComponent extends Component {
@@ -2066,8 +2066,7 @@ export default class ModalComponent extends Component {
             <div className='form-group'>
                 <button 
                     type="button" 
-                    style={{backgroundColor: "#00a699",color: "white"}}
-                    className="btn btn-light btn-sm border float-right text-center" 
+                    className="btn btn-light btn-sm border float-right text-center " 
                     onClick={(event)=>{ this.getGroupCustomFields(this.state.groupId); } }
                 >
                     Add Field
@@ -2075,7 +2074,7 @@ export default class ModalComponent extends Component {
                 
                 <button 
                     type="button" 
-                    style={{backgroundColor: "#00a699",color: "white"}}
+                    
                     className="btn btn-light btn-sm border float-right text-center" 
                     onClick={(event)=>{ this.addNewGroup(); } } 
                 >
@@ -2094,7 +2093,7 @@ export default class ModalComponent extends Component {
                             <h2 className="float-left">{this.state.groupName}</h2>
                             <i className="fa fa-times float-right fa-lg p-1" aria-hidden="true" onClick={this.handleCloseModal}></i>
                         </div>
-                        <div className="container">
+                        <div className="">
                             <div className="row">
                                 <DragDropContext onDragEnd={this.onDragEnd}>
                                     <div className="col-md-6 d-flex">
@@ -2255,7 +2254,7 @@ export default class ModalComponent extends Component {
                                 </DragDropContext>
                             </div> 
                             {/* <button type="button" class="smack-btn smack-btn-primary btn-sm float-right mr-3" onClick={(event)=>{ this.publishModalCustomFields(); }}>{(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}</button>                                                      */}
-                            <button type="button" class="smack-btn smack-btn-primary btn-sm float-right mr-3" onClick={(event)=>{ this.publishModalCustomFields(); }}>Update</button>                                                     
+                            <button type="button" class="smack-btn smack-btn-primary btn-sm float-right  " onClick={(event)=>{ this.publishModalCustomFields(); }}>Update &nbsp;	</button>                                                     
                         </div>                            
                     </Modal>
 

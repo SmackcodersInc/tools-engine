@@ -24,7 +24,6 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
-
 .icon-alert-triangle:before {
     content: '\e900';
 }

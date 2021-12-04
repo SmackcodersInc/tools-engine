@@ -317,13 +317,13 @@ export default class WysiwygComponent extends Component {
                                         } 
                             /><br></br>
                         </div>
-                        <span>------------------Advanced </span>
+                        <span>  
                             {(!this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : (this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : ""}
-                        <span>--------------------</span>
+                            </span>
                     </div> 
                 </div>
                 : "" }
@@ -392,8 +392,8 @@ export default class WysiwygComponent extends Component {
                                 </Select>
                             </div> */}
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="wysiwygshowmediauploadbuttons"><b>Show Media Upload Buttons?</b></label><br></br>
-                                <div className="col-md-8 mx-auto my-auto">
+                                <label className="col-md-4 text-left ml-3 my-auto ram chand" for="wysiwygshowmediauploadbuttons"><b>Show Media Upload Buttons?</b></label><br></br>
+                                <div className="col-md-8 mx-auto my-auto chahju">
                                     <label className="switch" for="wysiwygshowmediauploadbuttons">
                                         <input 
                                             type="checkbox" 
@@ -405,22 +405,22 @@ export default class WysiwygComponent extends Component {
                                                                 this.context.displayComponents[this.props.wysiwygIndex]["wysiwygShowMediaUploadButtons"] = event.target.checked; 
                                                                 console.log("Display Components", this.context.displayComponents);
                                                                 if(event.target.checked) { 
-                                                                    this.setState({toggleDisplay: "yes"}); 
+                                                                    this.setState({toggleDisplay: "Yes"}); 
                                                                 } 
                                                                 else {
-                                                                    this.setState({toggleDisplay: "no"}); 
+                                                                    this.setState({toggleDisplay: "No"}); 
                                                                 }
                                                             }
-                                                    }
+                                                    }   
                                         />
-                                        <span className="slider" style={{textAlign:
+                                        <span className="slider" style={{textAlign: 
                                       this.context.displayComponents[
                                         this.props.wysiwygIndex
                                         ].wysiwygShowMediaUploadButtons == true
                                           ? "left"
                                           : "right",}}>{this.context.displayComponents[
                                             this.props.wysiwygIndex
-                                            ].wysiwygShowMediaUploadButtons == true?"yes":"no"}</span>                                
+                                            ].wysiwygShowMediaUploadButtons == true?"  Yes":"No  "}</span>                                
                                     </label>
                                 </div>
                             </div>
@@ -698,13 +698,13 @@ export default class WysiwygComponent extends Component {
                                         } 
                             /><br></br>
                         </div>
-                        <span>------------------Advanced </span>
+                        <span>  
                             {(!this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : (this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : ""}
-                        <span>--------------------</span>
+                            </span>
                     </div> 
                 </div>
                 : "" }
@@ -744,7 +744,7 @@ export default class WysiwygComponent extends Component {
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="wysiwygshowmediauploadbuttons"><b>Show Media Upload Buttons?</b></label><br></br>
-                                <div className="col-md-8 mx-auto my-auto">
+                                <div className="col-md-8 mx-auto my-auto ram smack">
                                     <label className="switch" for="wysiwygshowmediauploadbuttons">
                                         <input 
                                             type="checkbox" 
@@ -756,10 +756,10 @@ export default class WysiwygComponent extends Component {
                                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupWysiwygIndex]["wysiwygShowMediaUploadButtons"] = event.target.checked; 
                                                                 console.log("Display Components", this.context.displayComponents);
                                                                 if(event.target.checked) { 
-                                                                    this.setState({toggleDisplay: "yes"}); 
+                                                                    this.setState({toggleDisplay: "Yes"}); 
                                                                 } 
                                                                 else {
-                                                                    this.setState({toggleDisplay: "no"}); 
+                                                                    this.setState({toggleDisplay: "No"}); 
                                                                 }
                                                             }
                                                     }
@@ -894,13 +894,13 @@ export default class WysiwygComponent extends Component {
                                         } 
                             /><br></br>
                         </div>
-                        <span>------------------Advanced </span>
+                        <span>  
                             {(!this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : (this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : ""}
-                        <span>--------------------</span>
+                            </span>
                     </div> 
                 </div>
                 : "" }
@@ -952,10 +952,10 @@ export default class WysiwygComponent extends Component {
                                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterWysiwygIndex]["wysiwygShowMediaUploadButtons"] = event.target.checked; 
                                                                 console.log("Display Components", this.context.displayComponents);
                                                                 if(event.target.checked) { 
-                                                                    this.setState({toggleDisplay: "yes"}); 
+                                                                    this.setState({toggleDisplay: "Yes"}); 
                                                                 } 
                                                                 else {
-                                                                    this.setState({toggleDisplay: "no"}); 
+                                                                    this.setState({toggleDisplay: "No"}); 
                                                                 }
                                                             }
                                                     }

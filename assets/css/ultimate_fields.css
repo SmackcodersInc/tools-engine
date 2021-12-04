@@ -8,7 +8,71 @@ Author: Jebakumar Gomer Rajadurai
 @import url("https://fonts.googleapis.com/css?family=Roboto:400,500,700");
 @import url("https://fonts.googleapis.com/css?family=Poppins:400,500,600,700");
 
-
+.Advance_expand{
+  padding: 5px;
+  border-bottom: 1px solid #00a699;
+  border-radius: 7px;
+}
+.col-md-4.nopadding.left_align_minus{
+  margin-left: -23px!important;
+}
+.header_title_style{
+  background-color: #00a699;
+  color: white;
+  padding: 10px;
+  border-bottom: 2px solid #797373;
+}
+.col-md-4.nopadding.left_align{
+  margin-left: 50px!important;
+}
+.image-button , .file-button{
+  height: 40px;
+  border-radius: 5px;
+  margin-top: 5px;
+}
+.colorpicker-select-button,.close_color_picker,.map_reset,.link-select-button,.image-close-button {
+  background: #00a699;
+  color: white;
+  border-radius: 5px;
+}
+.link-select-button{
+  height: 40px;
+}
+.css-26l3qy-menu{
+  z-index: 0!important;
+}
+#wpcontent, #wpfooter{
+  background-color: #f0f0f1;
+}
+.btn.btn-light.btn-sm.border.float-right.text-center{
+  background-color: rgb(0, 166, 153);
+  color: white;
+  height: 40px;
+  border-radius: 5px;
+  margin-bottom: 5px;
+}
+.btn.btn-light.btn-sm.border{
+  border-radius: 5px;
+  margin-top: 5px;
+}
+label{
+  font-size: 15px;
+  /* font-weight: 700; */
+}
+.true_false_checkbox{
+  margin-left: 10px;
+}
+.file_close_btn{
+background: red;
+border: 1px solid #0f0000;
+color: white;
+}
+.clone_lable,.group_label{
+  font-weight: 700;
+}
+.colorpicker-color{
+  margin-left: 5px;
+}
 .numberCircle {
     border-radius: 50%;
     width: 36px;
@@ -42,7 +106,7 @@ Author: Jebakumar Gomer Rajadurai
 .slider {
     position: absolute;
     cursor: pointer;
-    top: 0;
+    top: 15px;
     left: 0;
     right: 0;
     bottom: 0;
@@ -54,7 +118,7 @@ Author: Jebakumar Gomer Rajadurai
 .slider:before {
     position: absolute;
     content: "";
-    height: 26px;
+    height: 12px;
     width: 26px;
     left: 4px;
     bottom: 4px;
@@ -89,8 +153,15 @@ Author: Jebakumar Gomer Rajadurai
   background-color: #00a699;
   border: 2px solid #ffffff;
   color:  #ffffff;
+  border-radius: 6px;
+  height: 39px;
 }
-
+.css-yk16xz-control{
+  height: 38px;
+}
+.css-2b097c-container{
+  padding: 0px;
+}
 .field-table {
   border-spacing:10px; 
   border-collapse: separate;
@@ -266,7 +337,9 @@ Author: Jebakumar Gomer Rajadurai
   overflow: auto;
   height: 250px !important;
 }
-
+.nav{
+  font-size: 15px;
+}
 .scroll-theme-code-low {
   overflow: auto;
   height: 100px !important;
@@ -304,7 +377,9 @@ Author: Jebakumar Gomer Rajadurai
   font-size: 15px;
   transition: 0.4s;
 }
-
+input[type="text"]:focus{
+  box-shadow: none!important;
+}
 .active, .accordion:hover {
   background-color: #ccc; 
 }
@@ -403,4 +478,13 @@ Author: Jebakumar Gomer Rajadurai
 
 .btn-vertical{
   flex-direction: column;
+}
+/* small screen lap responsive query */
+@media(max-width:1294px){
+  .col-md-4.nopadding.left_align{
+    margin-left: -20px!important;
+  }
+  .col-md-4.nopadding.left_align_minus{
+    margin-left: 0px!important;
+  }
 }

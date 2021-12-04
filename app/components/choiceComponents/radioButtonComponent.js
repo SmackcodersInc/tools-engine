@@ -379,13 +379,13 @@ export default class RadioButtonComponent extends Component {
                                 />
                                 <br></br>
                             </div>
-                            <span>------------------Advanced </span>
-                                {(!this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                : (this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                : ""}
-                            <span>--------------------</span>
+                            <span>  
+                            {(!this.state.showAdvancedView) ?
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : (this.state.showAdvancedView) ?
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : ""}
+                            </span>
                         </div>
                     </div>
                     : "" }
@@ -433,10 +433,10 @@ export default class RadioButtonComponent extends Component {
                                                     onClick={(event)=>  {
                                                                             this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonAllownull"] = event.target.checked; 
                                                                             if(event.target.checked){
-                                                                                this.setState({allowNullRadioButton: "yes"}); 
+                                                                                this.setState({allowNullRadioButton: "Yes"}); 
                                                                             }
                                                                             else {
-                                                                                this.setState({allowNullRadioButton: "no"});     
+                                                                                this.setState({allowNullRadioButton: "No"});     
                                                                             } 
                                                                         }
                                                             }
@@ -454,10 +454,10 @@ export default class RadioButtonComponent extends Component {
                                                     onClick={(event)=>  {
                                                                             this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonOther"] = event.target.checked; 
                                                                             if(event.target.checked){
-                                                                                this.setState({other: "yes"}); 
+                                                                                this.setState({other: "Yes"}); 
                                                                             }
                                                                             else {
-                                                                                this.setState({other: "no"});       
+                                                                                this.setState({other: "No"});       
                                                                             } 
                                                                         }
                                                             }
@@ -881,13 +881,13 @@ export default class RadioButtonComponent extends Component {
                             />
                             <br></br>
                         </div>
-                        <span>------------------Advanced </span>
+                        <span>  
                             {(!this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : (this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : ""}
-                        <span>--------------------</span>
+                            </span>
                     </div>
                 </div>
                 : "" }
@@ -937,10 +937,10 @@ export default class RadioButtonComponent extends Component {
                                                     onClick={(event)=>  {
                                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonAllownull"] = event.target.checked; 
                                                                             if(event.target.checked){
-                                                                                this.setState({allowNullRadioButton: "yes"}); 
+                                                                                this.setState({allowNullRadioButton: "Yes"}); 
                                                                             }
                                                                             else {
-                                                                                this.setState({allowNullRadioButton: "no"});     
+                                                                                this.setState({allowNullRadioButton: "No"});     
                                                                             } 
                                                                         }
                                                             }
@@ -958,10 +958,10 @@ export default class RadioButtonComponent extends Component {
                                                     onClick={(event)=>  {
                                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonOther"] = event.target.checked; 
                                                                             if(event.target.checked){
-                                                                                this.setState({other: "yes"}); 
+                                                                                this.setState({other: "Yes"}); 
                                                                             }
                                                                             else {
-                                                                                this.setState({other: "no"});       
+                                                                                this.setState({other: "No"});       
                                                                             } 
                                                                         }
                                                             }
@@ -1253,13 +1253,13 @@ export default class RadioButtonComponent extends Component {
                             />
                             <br></br>
                         </div>
-                        <span>------------------Advanced </span>
+                        <span>  
                             {(!this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : (this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : ""}
-                        <span>--------------------</span>
+                            </span>
                     </div>
                 </div>
                 : "" }
@@ -1309,10 +1309,10 @@ export default class RadioButtonComponent extends Component {
                                                     onClick={(event)=>  {
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonAllownull"] = event.target.checked; 
                                                                             if(event.target.checked){
-                                                                                this.setState({allowNullRadioButton: "yes"}); 
+                                                                                this.setState({allowNullRadioButton: "Yes"}); 
                                                                             }
                                                                             else {
-                                                                                this.setState({allowNullRadioButton: "no"});     
+                                                                                this.setState({allowNullRadioButton: "No"});     
                                                                             } 
                                                                         }
                                                             }
@@ -1330,10 +1330,10 @@ export default class RadioButtonComponent extends Component {
                                                     onClick={(event)=>  {
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonOther"] = event.target.checked; 
                                                                             if(event.target.checked){
-                                                                                this.setState({other: "yes"}); 
+                                                                                this.setState({other: "Yes"}); 
                                                                             }
                                                                             else {
-                                                                                this.setState({other: "no"});       
+                                                                                this.setState({other: "No"});       
                                                                             } 
                                                                         }
                                                             }

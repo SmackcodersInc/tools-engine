@@ -55,7 +55,7 @@ export default class FileComponent extends Component {
 
         return (
             <div className="file-wrap">
-                <button type="button" class="file-close" aria-label="Close" onClick={(event)=>{ this.closeFunction(); } }>
+                <button type="button" class="file-close file_close_btn" aria-label="Close" onClick={(event)=>{ this.closeFunction(); } }>
                     <span aria-hidden="true">&times;</span>
                 </button>
                 <div className="file-icon">

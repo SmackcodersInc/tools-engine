@@ -369,13 +369,13 @@ export default class TaxonomyComponent extends Component {
                                             } 
                                 /><br></br>
                             </div>
-                            <span>------------------Advanced </span>
-                                {(!this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                : (this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                : ""}
-                            <span>--------------------</span>
+                            <span>  
+                            {(!this.state.showAdvancedView) ?
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : (this.state.showAdvancedView) ?
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : ""}
+                            </span>
                         </div>
                     </div>
                     : "" }
@@ -439,10 +439,10 @@ export default class TaxonomyComponent extends Component {
                                                                     this.context.displayComponents[this.props.taxonomyIndex]["taxonomyCreateTerms"] = event.target.checked;
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                     if(event.target.checked){
-                                                                        this.setState({createTermsRelation: "yes"}); 
+                                                                        this.setState({createTermsRelation: "Yes"}); 
                                                                     } 
                                                                     else {
-                                                                        this.setState({createTermsRelation: "no"}); 
+                                                                        this.setState({createTermsRelation: "No"}); 
                                                                     } 
                                                                 }
                                                         }
@@ -805,13 +805,13 @@ export default class TaxonomyComponent extends Component {
                                             } 
                                 /><br></br>
                             </div>
-                            <span>------------------Advanced </span>
-                                {(!this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                : (this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                : ""}
-                            <span>--------------------</span>
+                            <span>  
+                            {(!this.state.showAdvancedView) ?
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : (this.state.showAdvancedView) ?
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : ""}
+                            </span>
                         </div>
                     </div>
                     : "" }
@@ -1035,13 +1035,13 @@ export default class TaxonomyComponent extends Component {
                                             } 
                                 /><br></br>
                             </div>
-                            <span>------------------Advanced </span>
-                                {(!this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                : (this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                : ""}
-                            <span>--------------------</span>
+                            <span>  
+                            {(!this.state.showAdvancedView) ?
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : (this.state.showAdvancedView) ?
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : ""}
+                            </span>
                         </div>
                     </div>
                     : "" }

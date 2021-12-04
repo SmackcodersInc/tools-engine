@@ -717,7 +717,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if(divTagNames[i].id.includes("tools-engine-wysiwyg")) {
             ReactDOM.render(
-                <div className='wysiwyg-container'>
+                <div className='wysiwyg-container ram'>
                     <ToastContainer
                         position='top-right'
                         autoClose={4000}

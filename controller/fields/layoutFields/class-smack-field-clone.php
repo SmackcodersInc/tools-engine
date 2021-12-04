@@ -137,9 +137,11 @@ class SmackFieldClone
     public function render_clone_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instruction, $smack_field_prepend, $smack_field_append, $page_type, $screen, $current_screen, $postID){
         $clonefields = $field['fields'];
         $label = array();
-        foreach($clonefields as $value){
+if(is_array($clonefields)){	
+foreach($clonefields as $value){
             $label[] =$value['label'];
-        }
+	}
+}
         $fields_array = $this->smack_clone_fielddetails($label);
         $extract_clone_name = explode('wp-smack-', $smack_field_name);
         $sub_field_array = [];

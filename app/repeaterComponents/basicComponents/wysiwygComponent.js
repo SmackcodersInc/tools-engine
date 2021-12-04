@@ -188,13 +188,13 @@ export default class WysiwygComponent extends Component {
                                         } 
                             /><br></br>
                         </div>
-                        <span>------------------Advanced </span>
+                        <span>  
                             {(!this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : (this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : ""}
-                        <span>--------------------</span>
+                            </span>
                     </div> 
                 </div>
                 : "" }
@@ -234,11 +234,11 @@ export default class WysiwygComponent extends Component {
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="wysiwygshowmediauploadbuttons"><b>Show Media Upload Buttons?</b></label><br></br>
-                                <div className="col-md-8 mx-auto my-auto">
+                                <div className="col-md-8 mx-auto my-auto ram smack">
                                     <label className="switch" for="wysiwygshowmediauploadbuttons">
                                         <input 
                                             type="checkbox" 
-                                            id="wysiwygshowmediauploadbuttons" 
+                                            id="wysiwygshowmediauploadbuttons " 
                                             name="wysiwygshowmediauploadbuttons" 
                                             //value={this.context.displayComponents[this.props.wysiwygIndex]["wysiwygShowMediaUploadButtons"]}
                                             checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygShowMediaUploadButtons"]}
@@ -246,10 +246,10 @@ export default class WysiwygComponent extends Component {
                                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygShowMediaUploadButtons"] = event.target.checked; 
                                                                 console.log("Display Components", this.context.displayComponents);
                                                                 if(event.target.checked) { 
-                                                                    this.setState({toggleDisplay: "yes"}); 
+                                                                    this.setState({toggleDisplay: "Yes"}); 
                                                                 } 
                                                                 else {
-                                                                    this.setState({toggleDisplay: "no"}); 
+                                                                    this.setState({toggleDisplay: "No"}); 
                                                                 }
                                                             }
                                                     }

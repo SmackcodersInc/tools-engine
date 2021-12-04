@@ -381,13 +381,13 @@ export default class ButtonGroupComponent extends Component {
                                 />
                                 <br></br>
                             </div> 
-                            <span>------------------Advanced </span>
-                                {(!this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                : (this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                : ""}
-                            <span>--------------------</span>
+                            <span>  
+                            {(!this.state.showAdvancedView) ?
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : (this.state.showAdvancedView) ?
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : ""}
+                            </span>
                         </div>
                     </div>
                     : "" }
@@ -430,7 +430,7 @@ export default class ButtonGroupComponent extends Component {
                                     />                           
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null?</b></label> 
+                                    <label className="col-md-4 text-left ml-3 my-auto ram"><b>Allow Null?</b></label> 
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch">
                                             <input 
@@ -439,13 +439,14 @@ export default class ButtonGroupComponent extends Component {
                                                 onClick={(event)=>  {
                                                                         this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupAllowNull"] = event.target.checked; 
                                                                         if(event.target.checked){
-                                                                            this.setState({allowNullButtonGroup: "yes"});  
+                                                                            this.setState({allowNullButtonGroup: "Yes"});  
                                                                         } 
                                                                         else {
-                                                                            this.setState({allowNullButtonGroup: "no"}); 
+                                                                            this.setState({allowNullButtonGroup: "No"}); 
                                                                         } 
                                                                     }
-                                                        }
+                                                       }
+                                                        
                                             />
                                             <span className="slider" style={{textAlign: (this.state.allowNullButtonGroup == "yes") ? "left" : "right"}}>{this.state.allowNullButtonGroup}</span>  
                                         </label>
@@ -862,13 +863,13 @@ export default class ButtonGroupComponent extends Component {
                                     />
                                     <br></br>
                                 </div> 
-                                <span>------------------Advanced </span>
-                                    {(!this.state.showAdvancedView) ?
-                                        <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                    : (this.state.showAdvancedView) ?
-                                        <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                    : ""}
-                                <span>--------------------</span>
+                                <span>  
+                            {(!this.state.showAdvancedView) ?
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : (this.state.showAdvancedView) ?
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : ""}
+                            </span>
                             </div>
                         </div>
                     : "" }
@@ -919,10 +920,10 @@ export default class ButtonGroupComponent extends Component {
                                                 onClick={(event)=>  {
                                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupAllowNull"] = event.target.checked; 
                                                                         if(event.target.checked){
-                                                                            this.setState({allowNullButtonGroup: "yes"});  
+                                                                            this.setState({allowNullButtonGroup: "Yes"});  
                                                                         } 
                                                                         else {
-                                                                            this.setState({allowNullButtonGroup: "no"}); 
+                                                                            this.setState({allowNullButtonGroup: "No"}); 
                                                                         } 
                                                                     }
                                                         }
@@ -1209,13 +1210,13 @@ export default class ButtonGroupComponent extends Component {
                                     />
                                     <br></br>
                                 </div> 
-                                <span>------------------Advanced </span>
-                                    {(!this.state.showAdvancedView) ?
-                                        <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                    : (this.state.showAdvancedView) ?
-                                        <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                    : ""}
-                                <span>--------------------</span>
+                                <span>  
+                            {(!this.state.showAdvancedView) ?
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : (this.state.showAdvancedView) ?
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : ""}
+                            </span>
                             </div>
                         </div>
                     : "" }
@@ -1267,10 +1268,10 @@ export default class ButtonGroupComponent extends Component {
                                                 onClick={(event)=>  {
                                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupAllowNull"] = event.target.checked; 
                                                                         if(event.target.checked){
-                                                                            this.setState({allowNullButtonGroup: "yes"});  
+                                                                            this.setState({allowNullButtonGroup: "Yes"});  
                                                                         } 
                                                                         else {
-                                                                            this.setState({allowNullButtonGroup: "no"}); 
+                                                                            this.setState({allowNullButtonGroup: "No"}); 
                                                                         } 
                                                                     }
                                                         }

@@ -70,7 +70,7 @@ export default class TaxonomyComponent extends Component {
                                              }
                                             }}
                                     />
-                                    <label>{field.label}</label>
+                                    <span>{field.label}</span>
                                 </div>
                             );
                         })
@@ -95,7 +95,7 @@ export default class TaxonomyComponent extends Component {
                             checked = {
                                 this.checkSelectedOptions(field)} 
                             />
-                            <label>{field['label']}</label>
+                            <span>{field['label']}</span>
                         </div>
                     );
                 })

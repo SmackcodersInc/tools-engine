@@ -135,7 +135,7 @@ export default class CloneComponent extends Component {
                 <div className="container bg-light justify-content-md-center mt-2 pt-3">
                     <div className="text-center">
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="clonelabel">Field Label</label>
+                            <label className="col-md-4 text-left ml-3 my-auto clone_lable" for="clonelabel">Field Label</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -151,7 +151,7 @@ export default class CloneComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">   
-                            <label className="col-md-4 text-left ml-3 my-auto" for="clonename">Field Name</label>
+                            <label className="col-md-4 text-left ml-3 my-auto clone_lable" for="clonename">Field Name</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -189,13 +189,13 @@ export default class CloneComponent extends Component {
                                             } 
                                 /><br></br>
                             </div>
-                            <span>------------------Advanced </span>
-                                {(!this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                : (this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                : ""}
-                            <span>--------------------</span>
+                            <span>  
+                            {(!this.state.showAdvancedView) ?
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : (this.state.showAdvancedView) ?
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : ""}
+                            </span>
             </div>
             </div>
             : "" }
@@ -220,14 +220,14 @@ export default class CloneComponent extends Component {
                                 </div>
                                 
                                 <div className = "form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="clonefields"><b>Fields</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto ram" for="clonefields"><b>Fields</b></label>
                                 <input type="hidden" id="select-hidden" name="clonefields"   value={this.context.displayComponents[this.props.cloneFieldIndex]["cloneFields"]}></input>   
                                     <Select
                                     isMulti = {set_multiselect}
                                     style = "width:300px;"
                                     options={this.optionclonefield}
                                     value = {this.context.displayComponents[this.props.cloneFieldIndex]["cloneFields"]}
-                                    className="basic-multi-select"
+                                    className="basic-multi-select col-md-8"
                                     classNamePrefix="select"                          
                                     onChange={(value)=>{this.context.displayComponents[this.props.cloneFieldIndex]["cloneFields"] = value;
                                         this.setState({cloneFieldData: this.context.displayComponents[this.props.cloneFieldIndex]["cloneFields"]}); }} 
@@ -240,7 +240,7 @@ export default class CloneComponent extends Component {
                                     style = "width:300px;"
                                     options={this.optionclonedisplay}
                                     value = {this.context.displayComponents[this.props.cloneFieldIndex]["cloneDisplay"]}
-                                    className="basic-multi-select"
+                                    className="basic-multi-select col-md-8"
                                     classNamePrefix="select"                          
                                     onChange={(value)=>{this.context.displayComponents[this.props.cloneFieldIndex]["cloneDisplay"] = value;
                                         this.setState({cloneFieldData: this.context.displayComponents[this.props.cloneFieldIndex]["cloneDisplay"]}); }} 

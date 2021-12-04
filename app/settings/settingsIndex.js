@@ -3321,11 +3321,11 @@ export default class SettingsIndex extends Component {
     render() {
         return(
             (this.state.showUpdateButtonTop) ?
-               <div className="d-flex-row-reverse" style={{width:'90px'}}>
+               <div className="d-flex-row-reverse" >
                     <button 
                         type="button"
                         id="update-top" 
-                        className="smack-btn smack-btn-primary btn-sm float-right" 
+                        className="smack-btn smack-btn-primary btn-sm float-right ml-3" 
                         onClick={(event)=>{ 
                             this.publish(); 
                         }}>
@@ -3338,7 +3338,7 @@ export default class SettingsIndex extends Component {
                                 }
                             </div>
                             <div>
-                                {(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}
+                                {(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}&nbsp;
                             </div>
                         </div>
                     </button> 
@@ -3356,7 +3356,7 @@ export default class SettingsIndex extends Component {
                 </div>    
             : 
             (this.state.showActiveInactiveButton) ?            
-            <div style={{width:'160px'}}>
+            <div style={{width:'160px',marginLeft:'70px'}}>
                 <Select
                     options={this.context.activeOptions}
                     value={this.context.activeField}
@@ -3402,7 +3402,7 @@ export default class SettingsIndex extends Component {
             <div className="col-md-12 mt-2">           
                 <button 
                     type="button" 
-                    className="smack-btn smack-btn-primary btn-sm float-right mr-3" 
+                    className="smack-btn smack-btn-primary btn-sm float-right " 
                     id="update-bottom"
                     onClick={(event)=>{
                         this.publish(); 
@@ -3416,7 +3416,7 @@ export default class SettingsIndex extends Component {
                             }
                         </div>
                         <div>
-                            {(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}
+                            {(!this.context.fieldGroupNameStatus) ? "Publish" : "Update"}&nbsp;
                         </div>
                     </div>
                 </button>        

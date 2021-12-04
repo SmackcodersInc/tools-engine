@@ -136,14 +136,14 @@ export default class LocationIndex extends Component {
                 {/* <div className="row justify-content-center">
                     <h1>Location</h1>
                 </div> */}
-                <h5 className="text-center" style={{backgroundColor:"#00a699",color:"white"}}>Assign to</h5>
+                <h5 className="text-center header_title_style">Assign to</h5>
                     <div className="row d-flex justify-content-end">                    
-                        <div className="col-md-4">
-                            <div className="btn-group" role="group" aria-label="Basic example" style={{height: "30px",float:"inline-end"}}>
+                        <div className="col-md-4 mr-4">
+                            <div className="btn-group ram" role="group" aria-label="Basic example" style={{height: "40px",float:"inline-end"}}>
                                 <button 
                                     type="button" 
-                                    class="btn btn-secondary py-1"
-                                    style={{backgroundColor: (this.context.showBasicLocationComponent) ? "#00a699" : "rgb(185, 15, 15)", color: "white"}}
+                                    class="btn btn-secondary py-1 ram"
+                                    style={{backgroundColor: (this.context.showBasicLocationComponent) ? "#00a699" : "rgb(121, 115, 115)", color: "white"}}
                                     value={ this.context.showBasicLocationComponent }
                                     onClick={(event)=>{
                                                     this.context.showBasicLocationComponent = true;
@@ -159,7 +159,7 @@ export default class LocationIndex extends Component {
                                 <button 
                                     type="button" 
                                     className="btn btn-secondary py-1"
-                                    style={{backgroundColor: (!this.context.showAdvancedLocationComponent) ? "rgb(185, 15, 15)" : "#00a699", color: "white"}}
+                                    style={{backgroundColor: (!this.context.showAdvancedLocationComponent) ? "rgb(121, 115, 115)" : "#00a699", color: "white"}}
                                     onClick={(event)=>{
                                                     this.context.showAdvancedLocationComponent = true;
                                                     this.context.showBasicLocationComponent = false;

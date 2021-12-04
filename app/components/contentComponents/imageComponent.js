@@ -380,13 +380,13 @@ export default class ImageComponent extends Component {
                                         } 
                             /><br></br>
                         </div>
-                        <span>------------------Advanced </span>
+                        <span>  
                             {(!this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : (this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : ""}
-                        <span>--------------------</span>
+                            </span>
                     </div>
                 </div>
                 : "" }
@@ -501,7 +501,7 @@ export default class ImageComponent extends Component {
                                 <label className="col-md-4 text-left ml-3 my-auto"><b>Library</b></label><br></br>
                                 <input 
                                     type="radio" 
-                                    className="mt-1 ml-2"
+                                    className="mt-0 ml-2"
                                     id="libraryall" 
                                     value="libraryall" 
                                     checked={
@@ -530,7 +530,7 @@ export default class ImageComponent extends Component {
 
                                 <input 
                                     type="radio" 
-                                    className="mt-1 ml-2"
+                                    className="mt-0 ml-2"
                                     id="libraryall" 
                                     value="libraryall"
                                     checked={
@@ -1007,13 +1007,13 @@ export default class ImageComponent extends Component {
                                         } 
                             /><br></br>
                         </div>
-                        <span>------------------Advanced </span>
+                        <span>  
                             {(!this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : (this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : ""}
-                        <span>--------------------</span>
+                            </span>
                     </div>
                 </div>
                 : "" }
@@ -1269,13 +1269,13 @@ export default class ImageComponent extends Component {
                                         } 
                             /><br></br>
                         </div>
-                        <span>------------------Advanced </span>
+                        <span>  
                             {(!this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : (this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : ""}
-                        <span>--------------------</span>
+                            </span>
                     </div>
                 </div>
                 : "" }

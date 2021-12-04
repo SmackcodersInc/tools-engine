@@ -73,7 +73,7 @@ export default class EmailComponent extends Component {
             </div>
             :
             (this.state.emailFieldData.field_pagetype === "user") ?
-            <table className="form-table">
+            <table className="form-table ">
                 <tr>
                     <th style={{fontWeight: "bold"}} for="email">{this.state.emailFieldData.field_label}</th>                
                     {(this.state.emailFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.emailFieldData.field_instructions}</p> : ""}

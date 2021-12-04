@@ -23,7 +23,7 @@ export default class BasicView extends Component {
         return(
             <div className="d-flex mt-2">
                 <div className = "col-md-4 nopadding">
-                    <ul className="nav nav-pills flex-column">
+                    <ul className="nav nav-pills flex-column pl-2">
                         <li className="nav-item">
                             <a className={`nav-link ${(this.context.showPostTypes) ? "active" : ""}`} href="#" onClick={(event)=>{ this.context.setShowPostTypes(true); this.context.setShowUsers(false); this.context.setShowTaxonomies(false); }}>Post Types</a>
                         </li>
@@ -35,7 +35,7 @@ export default class BasicView extends Component {
                         </li>
                     </ul>
                 </div>
-                <div className="col-md-8 d-flex flex-wrap scroll-assign-to nopadding">
+                <div className="col-md-8 d-flex flex-wrap scroll-assign-to nopadding ram">
                     {(this.context.showPostTypes && this.context.postTypesFields.length > 0) ? 
                         this.context.postTypesFields.map((postTypes, indexPostTypes) => {
                             return(
@@ -55,7 +55,7 @@ export default class BasicView extends Component {
                                             }
                                         }}
                                     />
-                                    <label for={postTypes.label}>{postTypes.label}</label>
+                                    <label for={postTypes.label} className="mt-2">{postTypes.label}</label>
                                 </div>
                             )
                         })
@@ -79,7 +79,7 @@ export default class BasicView extends Component {
                                             }
                                         }}
                                     />
-                                    <label for={users.label}>{users.label}</label>
+                                    <label for={users.label} className="mt-2">{users.label}</label>
                                 </div>
                             )
                         })
@@ -103,7 +103,7 @@ export default class BasicView extends Component {
                                             }
                                         }} 
                                     />
-                                    <label for={taxonomies.label}>{taxonomies.label}</label>
+                                    <label for={taxonomies.label} className="mt-2">{taxonomies.label}</label>
                                 </div>
                             )
                         })

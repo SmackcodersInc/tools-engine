@@ -96,7 +96,7 @@ const getItemStyle = (isDragging, draggableStyle) => ({
     userSelect: 'none',
     padding: `8px`,
     margin: `0 0 ${grid}px 0`,
-    fontSize: `13px`,
+    fontSize: `15px`,
     
     // change background colour if dragging
     background: isDragging ? '#00a699' : '#cce2e0',
@@ -110,7 +110,7 @@ const getItemStyle1 = (isDragging, draggableStyle) => ({
     userSelect: 'none',
     padding: `7px`,
     margin: `0 0 ${grid}px 0`,
-    fontSize: `13px`,
+    fontSize: `15px`,
     
     // change background colour if dragging
     background: isDragging ? '#00a699' : '#cce2e0',
@@ -123,7 +123,8 @@ const getListStyle = isDraggingOver => ({
     background: isDraggingOver ? 'lightblue' : 'white',
     padding: grid,
     width: 175,
-    
+    marginLeft:"20px",
+    fontWeight:500,
 });
 
 const getListStyle1 = isDraggingOver => ({
@@ -526,7 +527,7 @@ export default class Index extends Component {
         }       
         
         document.getElementById("postbox-container-1").style.display = "none";
-        document.getElementById("postbox-container-2").style.width = "135%";
+        document.getElementById("postbox-container-2").style.width = "130%";
     }
 
     copyThemeCode(themeCode){
@@ -3072,7 +3073,7 @@ export default class Index extends Component {
             console.log("after show");
         };
         return(             
-            <div className="container body-container">
+            <div className="body-container">
                 <div className="row d-flex mt-3" id="fieldgrouptitle">                    
                     <div className="col-md-9">
                         <input className="form-control" type="text" id="textnewfieldgroup" placeholder="Add title" value={this.context.addNewFieldGroupName} onChange={(event)=>{this.context.addNewFieldGroupName = event.target.value; this.context.setAddNewFieldGroupName(this.context.addNewFieldGroupName); }}></input>
@@ -3125,7 +3126,7 @@ export default class Index extends Component {
                                             </li>
                                         </ul>
                                     </div>
-                                    <div className="col-md-4 nopadding">
+                                    <div className="col-md-4 nopadding left_align">
                                         <Droppable droppableId="droppable2">
                                             {(provided, snapshot) => (
                                                 <div
@@ -3188,7 +3189,7 @@ export default class Index extends Component {
                                             )}
                                         </Droppable>
                                     </div>
-                                    <div className="col-md-4 nopadding">
+                                    <div className="col-md-4 nopadding left_align_minus">
                                         <Droppable droppableId="droppable2">
                                             {(provided, snapshot) => (
                                                 <div
@@ -3260,10 +3261,10 @@ export default class Index extends Component {
                                     <LocationIndex/>
                                 </div>
                                 {(this.context.themeCode !== "") ?
-                                <div className="row flex-column border rounded mt-2"> 
+                                <div className="row flex-column border rounded mt-2 "> 
                                                            
                                     <div className="col-md-12 nopadding">
-                                    <h5 className="text-center" style={{backgroundColor:"#00a699",color:"white"}}>Theme Code</h5>
+                                    <h5 className="text-center header_title_style" >Theme Code</h5>
                                     {/* <hr/> */}
                                     <div className = {`${(this.context.themeCode.length < 2) ? `scroll-theme-code-low` : `scroll-theme-code-actual`}`}>
                                     {this.context.themeCode.map((themeCode, index) => {
@@ -3341,8 +3342,8 @@ export default class Index extends Component {
                                     </div>
                                 </div>
                                 : 
-                                <div className = "row flex-column border rounded mt-2">
-                                    <h5 className="text-center" style={{backgroundColor:"#00a699",color:"white"}}>Theme Code</h5>                                
+                                <div className = "row flex-column border rounded mt-2 ">
+                                    <h5 className="text-center header_title_style" >Theme Code</h5>                                
                                         <div className="col-md-12 nopadding">
                                             <div style={{fontSize:"small",textAlign:"center",color:"grey"}}> Theme code will be displayed once the field group published </div>
                                         </div>

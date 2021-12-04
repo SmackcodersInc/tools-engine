@@ -362,13 +362,13 @@ export default class SelectComponent extends Component {
                                 />
                                 <br></br>
                             </div>
-                            <span>------------------Advanced </span>
-                                {(!this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                : (this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                : ""}
-                            <span>--------------------</span>
+                            <span>  
+                            {(!this.state.showAdvancedView) ?
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : (this.state.showAdvancedView) ?
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : ""}
+                            </span>
                         </div>
                     </div>
                     : "" }
@@ -434,10 +434,10 @@ export default class SelectComponent extends Component {
                                                 onClick={(event)=>  {
                                                                         this.context.displayComponents[this.props.selectIndex]["selectAllowNull"] = event.target.checked; 
                                                                         if(event.target.checked){
-                                                                            this.setState({allowNull: "yes"});                                                                    
+                                                                            this.setState({allowNull: "Yes"});                                                                    
                                                                         } 
                                                                         else {
-                                                                            this.setState({allowNull: "no"}); 
+                                                                            this.setState({allowNull: "No"}); 
                                                                         }  
                                                                     }
                                                         }
@@ -455,10 +455,10 @@ export default class SelectComponent extends Component {
                                                 onClick={(event)=>  {
                                                                         this.context.displayComponents[this.props.selectIndex]["selectMultipleValues"] = event.target.checked;  
                                                                         if(event.target.checked){
-                                                                            this.setState({selectMultipleValues: "yes"});                                                                     
+                                                                            this.setState({selectMultipleValues: "Yes"});                                                                     
                                                                         } 
                                                                         else {
-                                                                            this.setState({selectMultipleValues: "no"}); 
+                                                                            this.setState({selectMultipleValues: "No"}); 
                                                                         }  
                                                                     }
                                                         }
@@ -832,13 +832,13 @@ export default class SelectComponent extends Component {
                                 />
                                 <br></br>
                             </div>
-                            <span>------------------Advanced </span>
-                                {(!this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                : (this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                : ""}
-                            <span>--------------------</span>
+                            <span>  
+                            {(!this.state.showAdvancedView) ?
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : (this.state.showAdvancedView) ?
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : ""}
+                            </span>
                         </div>
                     </div>
                 : "" }
@@ -903,10 +903,10 @@ export default class SelectComponent extends Component {
                                                 onClick={(event)=>  {
                                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectAllowNull"] = event.target.checked; 
                                                                         if(event.target.checked){
-                                                                            this.setState({allowNull: "yes"});                                                                    
+                                                                            this.setState({allowNull: "Yes"});                                                                    
                                                                         } 
                                                                         else {
-                                                                            this.setState({allowNull: "no"}); 
+                                                                            this.setState({allowNull: "No"}); 
                                                                         }  
                                                                     }
                                                         }
@@ -924,10 +924,10 @@ export default class SelectComponent extends Component {
                                                 onClick={(event)=>  {
                                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectMultipleValues"] = event.target.checked;  
                                                                         if(event.target.checked){
-                                                                            this.setState({selectMultipleValues: "yes"});                                                                     
+                                                                            this.setState({selectMultipleValues: "Yes"});                                                                     
                                                                         } 
                                                                         else {
-                                                                            this.setState({selectMultipleValues: "no"}); 
+                                                                            this.setState({selectMultipleValues: "No"}); 
                                                                         }  
                                                                     }
                                                         }
@@ -1147,13 +1147,13 @@ export default class SelectComponent extends Component {
                                 />
                                 <br></br>
                             </div>
-                            <span>------------------Advanced </span>
-                                {(!this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                : (this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                : ""}
-                            <span>--------------------</span>
+                            <span>  
+                            {(!this.state.showAdvancedView) ?
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : (this.state.showAdvancedView) ?
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : ""}
+                            </span>
                         </div>
                     </div>
                 : "" }
@@ -1218,10 +1218,10 @@ export default class SelectComponent extends Component {
                                                 onClick={(event)=>  {
                                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterSelectIndex]["selectAllowNull"] = event.target.checked; 
                                                                         if(event.target.checked){
-                                                                            this.setState({allowNull: "yes"});                                                                    
+                                                                            this.setState({allowNull: "Yes"});                                                                    
                                                                         } 
                                                                         else {
-                                                                            this.setState({allowNull: "no"}); 
+                                                                            this.setState({allowNull: "No"}); 
                                                                         }  
                                                                     }
                                                         }
@@ -1239,10 +1239,10 @@ export default class SelectComponent extends Component {
                                                 onClick={(event)=>  {
                                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterSelectIndex]["selectMultipleValues"] = event.target.checked;  
                                                                         if(event.target.checked){
-                                                                            this.setState({selectMultipleValues: "yes"});                                                                     
+                                                                            this.setState({selectMultipleValues: "Yes"});                                                                     
                                                                         } 
                                                                         else {
-                                                                            this.setState({selectMultipleValues: "no"}); 
+                                                                            this.setState({selectMultipleValues: "No"}); 
                                                                         }  
                                                                     }
                                                         }

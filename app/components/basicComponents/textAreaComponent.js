@@ -307,13 +307,13 @@ export default class TextAreaComponent extends Component {
                                             }
                                 /><br></br>
                             </div>
-                            <span>------------------Advanced </span>
+                            <span>  
                             {(!this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : (this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : ""}
-                            <span>--------------------</span>
+                            </span>
                         </div>
                     </div>
                     : "" }
@@ -659,13 +659,13 @@ export default class TextAreaComponent extends Component {
                                             }
                                 /><br></br>
                             </div>
-                            <span>------------------Advanced </span>
+                            <span>  
                             {(!this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : (this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : ""}
-                            <span>--------------------</span>
+                            </span>
                         </div>
                     </div>
                     : "" }
@@ -893,13 +893,13 @@ export default class TextAreaComponent extends Component {
                                             }
                                 /><br></br>
                             </div>
-                            <span>------------------Advanced </span>
+                            <span>  
                             {(!this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : (this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : ""}
-                            <span>--------------------</span>
+                            </span>
                         </div>
                     </div>
                     : "" }
@@ -986,10 +986,10 @@ export default class TextAreaComponent extends Component {
                                     />
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>New Lines</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto "><b>New Lines</b></label>
                                     <Select 
                                         options={this.optionsNewLine} 
-                                        className="col-md-8"
+                                        className="col-md-8 "
                                         value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex]["textAreaNewLines"]}
                                         onChange={(value) => { 
                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex]["textAreaNewLines"] = value;

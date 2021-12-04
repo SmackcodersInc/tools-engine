@@ -204,7 +204,7 @@ class SmackFieldFile1
 		<?php } ?>
 		
 		<?php if($page_type == "user" || $page_type == "taxonomy-edit"){?>
-			<table class="form-table">
+			<table class="form-table ram">
 				<tr>
 					<th>
 						<label for="upload_file"><b><?php echo $smack_field_label ?></b></label>

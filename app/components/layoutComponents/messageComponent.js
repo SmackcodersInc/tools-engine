@@ -287,13 +287,13 @@ export default class MessageComponent extends Component {
                                         }                                         
                             /><br></br>
                         </div> 
-                        <span>------------------Advanced </span>
+                        <span>  
                             {(!this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : (this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : ""}
-                        <span>--------------------</span>
+                            </span>
                     </div>
                 </div>
                 : "" }
@@ -331,10 +331,10 @@ export default class MessageComponent extends Component {
                                                             this.context.displayComponents[this.props.messageIndex]["messageAreaEscapeHtml"] = event.target.checked;  
                                                             console.log("Display Components", this.context.displayComponents);
                                                             if(event.target.checked) { 
-                                                                this.setState({toggleDisplay: "yes"});
+                                                                this.setState({toggleDisplay: "Yes"});
                                                             } 
                                                             else {
-                                                                this.setState({toggleDisplay: "no"}); 
+                                                                this.setState({toggleDisplay: "No"}); 
                                                             }
                                                         }
                                                 }
@@ -589,13 +589,13 @@ export default class MessageComponent extends Component {
                                         } 
                             /><br></br>
                         </div> 
-                        <span>------------------Advanced </span>
+                        <span>  
                             {(!this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : (this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : ""}
-                        <span>--------------------</span>
+                            </span>
                     </div>
                 </div>
                 : "" }
@@ -633,10 +633,10 @@ export default class MessageComponent extends Component {
                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex]["messageAreaEscapeHtml"] = event.target.checked;  
                                                             console.log("Display Components", this.context.displayComponents);
                                                             if(event.target.checked) { 
-                                                                this.setState({toggleDisplay: "yes"});
+                                                                this.setState({toggleDisplay: "Yes"});
                                                             } 
                                                             else {
-                                                                this.setState({toggleDisplay: "no"}); 
+                                                                this.setState({toggleDisplay: "No"}); 
                                                             }
                                                         }
                                                 }
@@ -746,13 +746,13 @@ export default class MessageComponent extends Component {
                                         } 
                             /><br></br>
                         </div> 
-                        <span>------------------Advanced </span>
+                        <span>  
                             {(!this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : (this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : ""}
-                        <span>--------------------</span>
+                            </span>
                     </div>
                 </div>
                 : "" }
@@ -790,10 +790,10 @@ export default class MessageComponent extends Component {
                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterMessageIndex]["messageAreaEscapeHtml"] = event.target.checked;  
                                                             console.log("Display Components", this.context.displayComponents);
                                                             if(event.target.checked) { 
-                                                                this.setState({toggleDisplay: "yes"});
+                                                                this.setState({toggleDisplay: "Yes"});
                                                             } 
                                                             else {
-                                                                this.setState({toggleDisplay: "no"}); 
+                                                                this.setState({toggleDisplay: "No"}); 
                                                             }
                                                         }
                                                 }

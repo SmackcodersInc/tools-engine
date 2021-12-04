@@ -326,13 +326,13 @@ export default class UserComponent extends Component {
                                             }
                                 /><br></br>
                             </div>
-                            <span>------------------Advanced </span>
-                                {(!this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
-                                : (this.state.showAdvancedView) ?
-                                    <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
-                                : ""}
-                            <span>--------------------</span>
+                            <span>  
+                            {(!this.state.showAdvancedView) ?
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : (this.state.showAdvancedView) ?
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            : ""}
+                            </span>
                         </div>
                     </div>
                     : "" }
@@ -383,9 +383,9 @@ export default class UserComponent extends Component {
                                             onClick={(event)=>{
                                                                 this.context.displayComponents[this.props.userIndex]["userAllowNull"] = event.target.checked; 
                                                                 if(event.target.checked){
-                                                                    this.setState({conditionalLogic: "yes"}); 
+                                                                    this.setState({conditionalLogic: "Yes"}); 
                                                                 }else{
-                                                                    this.setState({conditionalLogic: "no"}); 
+                                                                    this.setState({conditionalLogic: "No"}); 
                                                                 }
                                                             }
                                                     }
@@ -404,9 +404,9 @@ export default class UserComponent extends Component {
                                             onClick={(event)=>{
                                                                 this.context.displayComponents[this.props.userIndex]["userSelectMultipleValues"] = event.target.checked; 
                                                                 if(event.target.checked){   
-                                                                    this.setState({conditionalLogic: "yes"}); 
+                                                                    this.setState({conditionalLogic: "Yes"}); 
                                                                 }else{
-                                                                    this.setState({conditionalLogic: "no"}); 
+                                                                    this.setState({conditionalLogic: "No"}); 
                                                                 }
                                                             }
                                                     }
@@ -760,13 +760,13 @@ export default class UserComponent extends Component {
                                         }
                             /><br></br>
                         </div>
-                        <span>------------------Advanced </span>
+                        <span>  
                             {(!this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : (this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : ""}
-                        <span>--------------------</span>
+                            </span>
                     </div>
                 </div>
                 : "" }
@@ -817,9 +817,9 @@ export default class UserComponent extends Component {
                                             onClick={(event)=>{
                                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex]["userAllowNull"] = event.target.checked; 
                                                                 if(event.target.checked){
-                                                                    this.setState({conditionalLogic: "yes"}); 
+                                                                    this.setState({conditionalLogic: "Yes"}); 
                                                                 }else{
-                                                                    this.setState({conditionalLogic: "no"}); 
+                                                                    this.setState({conditionalLogic: "No"}); 
                                                                 }
                                                             }
                                                     }
@@ -838,9 +838,9 @@ export default class UserComponent extends Component {
                                             onClick={(event)=>{
                                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex]["userSelectMultipleValues"] = event.target.checked; 
                                                                 if(event.target.checked){   
-                                                                    this.setState({conditionalLogic: "yes"}); 
+                                                                    this.setState({conditionalLogic: "Yes"}); 
                                                                 }else{
-                                                                    this.setState({conditionalLogic: "no"}); 
+                                                                    this.setState({conditionalLogic: "No"}); 
                                                                 }
                                                             }
                                                     }
@@ -1051,13 +1051,13 @@ export default class UserComponent extends Component {
                                         }
                             /><br></br>
                         </div>
-                        <span>------------------Advanced </span>
+                        <span>  
                             {(!this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : (this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : ""}
-                        <span>--------------------</span>
+                            </span>
                     </div>
                 </div>
                 : "" }
@@ -1108,9 +1108,9 @@ export default class UserComponent extends Component {
                                             onClick={(event)=>{
                                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterUserIndex]["userAllowNull"] = event.target.checked; 
                                                                 if(event.target.checked){
-                                                                    this.setState({conditionalLogic: "yes"}); 
+                                                                    this.setState({conditionalLogic: "Yes"}); 
                                                                 }else{
-                                                                    this.setState({conditionalLogic: "no"}); 
+                                                                    this.setState({conditionalLogic: "No"}); 
                                                                 }
                                                             }
                                                     }
@@ -1129,9 +1129,9 @@ export default class UserComponent extends Component {
                                             onClick={(event)=>{
                                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterUserIndex]["userSelectMultipleValues"] = event.target.checked; 
                                                                 if(event.target.checked){   
-                                                                    this.setState({conditionalLogic: "yes"}); 
+                                                                    this.setState({conditionalLogic: "Yes"}); 
                                                                 }else{
-                                                                    this.setState({conditionalLogic: "no"}); 
+                                                                    this.setState({conditionalLogic: "No"}); 
                                                                 }
                                                             }
                                                     }

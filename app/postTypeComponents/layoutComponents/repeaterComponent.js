@@ -372,7 +372,7 @@ export default class RepeaterComponent extends Component {
                     </table>
                 </div>
                     
-                <div className="float-right">    
+                <div className="float-right ram">    
                     <button 
                         type="button" 
                         style={{backgroundColor: "#00a699",color: "white"}}

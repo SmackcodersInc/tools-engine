@@ -109,7 +109,7 @@ const getItemStyle = (isDragging, draggableStyle) => ({
     userSelect: 'none',
     padding: `8px`,
     margin: `0 0 ${grid}px 0`,
-    fontSize: `13px`,
+    fontSize: `15px`,
     
     // change background colour if dragging
     background: isDragging ? '#00a699' : '#cce2e0',
@@ -123,7 +123,7 @@ const getItemStyle1 = (isDragging, draggableStyle) => ({
     userSelect: 'none',
     padding: `7px`,
     margin: `0 0 ${grid}px 0`,
-    fontSize: `13px`,
+    fontSize: `15px`,
     
     // change background colour if dragging
     background: isDragging ? '#00a699' : '#cce2e0',
@@ -750,7 +750,7 @@ export default class GroupComponent extends Component {
                 <div className="container bg-light justify-content-md-center mt-3 pt-3">
                     <div className="text-center ">
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="grouplabel">Field Label</label>
+                            <label className="col-md-4 text-left ml-3 my-auto group_label" for="grouplabel">Field Label</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -767,7 +767,7 @@ export default class GroupComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="groupname">Field Name</label>
+                            <label className="col-md-4 text-left ml-3 my-auto group_label" for="groupname">Field Name</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -791,7 +791,7 @@ export default class GroupComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="grouprequired">Mandatory</label>
+                            <label className="col-md-4 text-left ml-3 my-auto group_label" for="grouprequired">Mandatory</label>
                             <input 
                                 className="form-control" 
                                 type="checkbox" 
@@ -806,13 +806,13 @@ export default class GroupComponent extends Component {
                                         } 
                             /><br></br>
                         </div>
-                        <span>------------------Advanced </span>
+                        <span>  
                             {(!this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-down fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}></i>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : (this.state.showAdvancedView) ?
-                                <i className="fa fa-caret-up fa-lg px-2 py-2 mx-1 my-1" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}></i>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
                             : ""}
-                        <span>--------------------</span>
+                            </span>
                     </div>
                 </div>
                 : "" }
@@ -837,7 +837,7 @@ export default class GroupComponent extends Component {
                             </div> 
                         </div> 
                         <div className="form-group col-md-12  pl-0">
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            <div className="form-group col-md-12 d-flex pl-3 ">
                                 <label for="groupsubgroup" className="col-md-4 text-left ml-3 my-auto"><b>Sub Group</b></label>
                                 <div className="col-md-8 nopadding">
                                     <Select

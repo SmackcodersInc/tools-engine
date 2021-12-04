@@ -53,7 +53,7 @@ export default class ColorPickerComponent extends Component {
                                 onChange={this.handleChange}
                                 onMouseDown={(event) => {this.setState({showColorPicker: false}); }}
                             />
-                            <button className="mt-2" type="button" style={{width:'100px',height:'28px'}}  onClick={(event)=>{this.setState({showColorPicker:false});}}>Close Field</button>
+                            <button className="mt-2 close_color_picker" type="button" style={{width:'100px',height:'28px'}}  onClick={(event)=>{this.setState({showColorPicker:false});}}>Close Field</button>
                         </>
                     : ""}
                 </div>
@@ -82,7 +82,7 @@ export default class ColorPickerComponent extends Component {
                                     onChange={this.handleChange}
                                     onMouseDown={(event) => {this.setState({showColorPicker: false}); }}
                                 />
-                                <button className="mt-2" type="button" style={{width:'100px',height:'28px'}}  onClick={(event)=>{this.setState({showColorPicker:false});}}>Close Field</button>
+                                <button className="mt-2 close_color_picker" type="button" style={{width:'100px',height:'28px'}}  onClick={(event)=>{this.setState({showColorPicker:false});}}>Close Field</button>
                             </>
                         : ""}
                     </td>
@@ -101,7 +101,7 @@ export default class ColorPickerComponent extends Component {
                 { (this.state.showColorPicker) ? 
                     <>
                         <input className="colorpicker-text ml-2" type="text" style={{height:'25px',width:'8%'}} name={this.state.colorFieldData.field_name} value={this.state.colorFieldData.field_value}/><br></br>
-                        <button className="float-right" type="button" style={{width:'100px',height:'28px'}}  onClick={(event)=>{this.setState({showColorPicker:false});}}>Close Field</button>
+                        <button className="float-right close_color_picker" type="button" style={{width:'100px',height:'28px'}}  onClick={(event)=>{this.setState({showColorPicker:false});}}>Close Field</button>
                         <SketchPicker
                             id="colorpicker"
                             className="colorpicker-wrap"
@@ -140,7 +140,7 @@ export default class ColorPickerComponent extends Component {
                                     onChange={this.handleChange}
                                     onMouseDown={(event) => {this.setState({showColorPicker: false}); }}
                                 />
-                                <button className="mt-2" type="button" style={{width:'100px',height:'28px'}}  onClick={(event)=>{this.setState({showColorPicker:false});}}>Close Field</button>
+                                <button className="mt-2 close_color_picker" type="button" style={{width:'100px',height:'28px'}}  onClick={(event)=>{this.setState({showColorPicker:false});}}>Close Field</button>
                             </>
                         : ""}
                     </td>
